@@ -18,11 +18,11 @@ msgstr ""
 
 #: ../../library/mimetypes.rst:2
 msgid ":mod:`!mimetypes` --- Map filenames to MIME types"
-msgstr ""
+msgstr ":mod:`!mimetypes` --- Dateinamen auf MIME-Typen abbilden"
 
 #: ../../library/mimetypes.rst:7
 msgid "**Source code:** :source:`Lib/mimetypes.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/mimetypes.py`"
 
 #: ../../library/mimetypes.rst:13
 msgid ""
@@ -31,6 +31,10 @@ msgid ""
 "filename to MIME type and from MIME type to filename extension; encodings "
 "are not supported for the latter conversion."
 msgstr ""
+"Das Modul :mod:`!mimetypes` wandelt zwischen einem Dateinamen oder einer URL "
+"und dem MIME-Typ um, der mit der Dateiendung verknüpft ist. Es bietet "
+"Umwandlungen vom Dateinamen zum MIME-Typ und vom MIME-Typ zur Dateiendung. "
+"Kodierungen werden bei der zweiten Umwandlung nicht unterstützt."
 
 #: ../../library/mimetypes.rst:18
 msgid ""
@@ -38,6 +42,9 @@ msgid ""
 "functions are the normal interface to this module, but some applications may "
 "be interested in the class as well."
 msgstr ""
+"Das Modul stellt eine Klasse und eine Reihe von Hilfsfunktionen bereit. Die "
+"Funktionen sind die normale Schnittstelle zu diesem Modul, einige "
+"Anwendungen könnten sich aber auch für die Klasse interessieren."
 
 #: ../../library/mimetypes.rst:22
 msgid ""
@@ -45,12 +52,19 @@ msgid ""
 "module.  If the module has not been initialized, they will call :func:`init` "
 "if they rely on the information :func:`init` sets up."
 msgstr ""
+"Die unten beschriebenen Funktionen bilden die primäre Schnittstelle dieses "
+"Moduls. Wurde das Modul noch nicht initialisiert, rufen sie :func:`init` "
+"auf, sofern sie auf die Informationen angewiesen sind, die :func:`init` "
+"einrichtet."
 
 #: ../../library/mimetypes.rst:31
 msgid ""
 "Guess the type of a file based on its filename, path or URL, given by *url*. "
 "URL can be a string or a :term:`path-like object`."
 msgstr ""
+"Rät den Typ einer Datei anhand ihres Dateinamens, Pfads oder der URL, die "
+"*url* angibt. URL kann eine Zeichenkette oder ein :term:`pfadähnliches "
+"Objekt <path-like object>` sein."
 
 #: ../../library/mimetypes.rst:34
 msgid ""
@@ -58,6 +72,10 @@ msgid ""
 "the type can't be guessed (missing or unknown suffix) or a string of the "
 "form ``'type/subtype'``, usable for a MIME :mailheader:`content-type` header."
 msgstr ""
+"Der Rückgabewert ist ein Tupel ``(type, encoding)``. Dabei ist *type* "
+"``None``, wenn sich der Typ nicht erraten lässt (fehlendes oder unbekanntes "
+"Suffix), oder eine Zeichenkette der Form ``'type/subtype'``, die sich für "
+"einen MIME-Header :mailheader:`content-type` eignet."
 
 #: ../../library/mimetypes.rst:38
 msgid ""
@@ -68,6 +86,14 @@ msgid ""
 "driven. Encoding suffixes are case sensitive; type suffixes are first tried "
 "case sensitively, then case insensitively."
 msgstr ""
+"*encoding* ist ``None``, wenn es keine Kodierung gibt, oder der Name des "
+"Programms, das zum Kodieren verwendet wurde (z. B. :program:`compress` "
+"oder :program:`gzip`). Die Kodierung eignet sich für die Verwendung als "
+"Header :mailheader:`Content-Encoding`, **nicht** als "
+"Header :mailheader:`Content-Transfer-Encoding`. Die Zuordnungen sind "
+"tabellengesteuert. Bei Kodierungssuffixen wird zwischen Groß- und "
+"Kleinschreibung unterschieden. Typsuffixe werden zuerst unter Beachtung und "
+"dann ohne Beachtung der Groß- und Kleinschreibung probiert."
 
 #: ../../library/mimetypes.rst:45
 msgid ""
@@ -81,15 +107,28 @@ msgid ""
 "some additional non-standard but commonly used MIME types are also "
 "recognized."
 msgstr ""
+"Das optionale Argument *strict* ist ein Flag, das angibt, ob die Liste der "
+"bekannten MIME-Typen auf die offiziellen Typen beschränkt ist, die `bei der "
+"IANA registriert sind <https://www.iana.org/assignments/media-types/media-"
+"types.xhtml>`_. Das Verhalten dieses Moduls hängt allerdings auch vom "
+"zugrunde liegenden Betriebssystem ab. Erkannt werden nur Dateitypen, die das "
+"Betriebssystem erkennt oder die ausdrücklich in der internen Datenbank von "
+"Python registriert sind. Ist *strict* ``True`` (der Standardwert), werden "
+"nur die IANA-Typen unterstützt. Ist *strict* ``False``, werden zusätzlich "
+"einige nicht standardisierte, aber häufig verwendete MIME-Typen erkannt."
 
 #: ../../library/mimetypes.rst:54
 msgid "Added support for *url* being a :term:`path-like object`."
 msgstr ""
+"Unterstützung dafür, dass *url* ein :term:`pfadähnliches Objekt <path-like "
+"object>` ist, wurde hinzugefügt."
 
 #: ../../library/mimetypes.rst:57
 msgid ""
 "Passing a file path instead of URL. Use :func:`guess_file_type` for this."
 msgstr ""
+"Die Übergabe eines Dateipfads statt einer URL. Verwende "
+"dafür :func:`guess_file_type`."
 
 #: ../../library/mimetypes.rst:66
 msgid ""
@@ -97,6 +136,10 @@ msgid ""
 "the :func:`guess_type` function, but accepts a path instead of URL. Path can "
 "be a string, a bytes object or a :term:`path-like object`."
 msgstr ""
+"Rät den Typ einer Datei anhand ihres Pfads, den *path* angibt. Ähnlich wie "
+"die Funktion :func:`guess_type`, akzeptiert aber einen Pfad statt einer URL. "
+"Pfad kann eine Zeichenkette, ein Bytes-Objekt oder ein :term:`pfadähnliches "
+"Objekt <path-like object>` sein."
 
 #: ../../library/mimetypes.rst:75
 msgid ""
@@ -106,12 +149,20 @@ msgid ""
 "have been associated with any particular data stream, but would be mapped to "
 "the MIME type *type* by :func:`guess_type` and :func:`guess_file_type`."
 msgstr ""
+"Rät die Dateiendungen einer Datei anhand ihres MIME-Typs, den *type* angibt. "
+"Der Rückgabewert ist eine Liste von Zeichenketten mit allen möglichen "
+"Dateiendungen, einschließlich des führenden Punkts (``'.'``). Es ist nicht "
+"garantiert, dass die Endungen mit einem bestimmten Datenstrom verknüpft "
+"waren, aber :func:`guess_type` und :func:`guess_file_type` würden sie dem "
+"MIME-Typ *type* zuordnen."
 
 #: ../../library/mimetypes.rst:81 ../../library/mimetypes.rst:93
 msgid ""
 "The optional *strict* argument has the same meaning as with "
 "the :func:`guess_type` function."
 msgstr ""
+"Das optionale Argument *strict* hat dieselbe Bedeutung wie bei der "
+"Funktion :func:`guess_type`."
 
 #: ../../library/mimetypes.rst:86
 msgid ""
@@ -122,12 +173,20 @@ msgid ""
 "by :func:`guess_type` and :func:`guess_file_type`. If no extension can be "
 "guessed for *type*, ``None`` is returned."
 msgstr ""
+"Rät die Dateiendung einer Datei anhand ihres MIME-Typs, den *type* angibt. "
+"Der Rückgabewert ist eine Zeichenkette mit einer Dateiendung, einschließlich "
+"des führenden Punkts (``'.'``). Es ist nicht garantiert, dass die Endung mit "
+"einem bestimmten Datenstrom verknüpft war, aber :func:`guess_type` "
+"und :func:`guess_file_type` würden sie dem MIME-Typ *type* zuordnen. Lässt "
+"sich für *type* keine Endung erraten, wird ``None`` zurückgegeben."
 
 #: ../../library/mimetypes.rst:95
 msgid ""
 "Some additional functions and data items are available for controlling the "
 "behavior of the module."
 msgstr ""
+"Einige zusätzliche Funktionen und Datenelemente steuern das Verhalten des "
+"Moduls."
 
 #: ../../library/mimetypes.rst:101
 msgid ""
@@ -138,6 +197,12 @@ msgid ""
 "*files* or :const:`knownfiles` takes precedence over those named before it.  "
 "Calling :func:`init` repeatedly is allowed."
 msgstr ""
+"Initialisiert die internen Datenstrukturen. Falls angegeben, muss *files* "
+"eine Sequenz von Dateinamen sein, mit denen die Standard-Typzuordnung "
+"ergänzt wird. Ohne Angabe stammen die Dateinamen aus :const:`knownfiles`. "
+"Unter Windows werden die aktuellen Registry-Einstellungen geladen. Jede in "
+"*files* oder :const:`knownfiles` genannte Datei hat Vorrang vor den davor "
+"genannten. :func:`init` darf wiederholt aufgerufen werden."
 
 #: ../../library/mimetypes.rst:108
 msgid ""
@@ -145,6 +210,9 @@ msgid ""
 "being applied: only the well-known values will be present from a built-in "
 "list."
 msgstr ""
+"Wird für *files* eine leere Liste angegeben, werden die Systemstandards "
+"nicht angewendet. Dann sind nur die bekannten Werte aus einer integrierten "
+"Liste vorhanden."
 
 #: ../../library/mimetypes.rst:111
 msgid ""
@@ -152,10 +220,13 @@ msgid ""
 "its initial default value. This is a stable operation and will produce the "
 "same results when called multiple times."
 msgstr ""
+"Ist *files* ``None``, wird die interne Datenstruktur vollständig auf ihren "
+"anfänglichen Standardwert neu aufgebaut. Das ist eine stabile Operation und "
+"liefert bei mehrfachem Aufruf dieselben Ergebnisse."
 
 #: ../../library/mimetypes.rst:115
 msgid "Previously, Windows registry settings were ignored."
-msgstr ""
+msgstr "Früher wurden die Einstellungen der Windows-Registry ignoriert."
 
 #: ../../library/mimetypes.rst:121
 msgid ""
@@ -165,6 +236,12 @@ msgid ""
 "(``'.'``), to strings of the form ``'type/subtype'``.  If the file does not "
 "exist or cannot be read, ``None`` is returned."
 msgstr ""
+"Lädt die Typzuordnung aus der Datei, die *file* benennt, sofern sie "
+"existiert. *file* muss eine Zeichenkette mit dem Namen der zu lesenden Datei "
+"sein. Die Typzuordnung wird als Dictionary zurückgegeben, das Dateiendungen "
+"(einschließlich des führenden Punkts ``'.'``) auf Zeichenketten der Form "
+"``'type/subtype'`` abbildet. Existiert die Datei nicht oder lässt sie sich "
+"nicht lesen, wird ``None`` zurückgegeben."
 
 #: ../../library/mimetypes.rst:130
 msgid ""
@@ -173,18 +250,26 @@ msgid ""
 "type is already known the extension will be added to the list of known "
 "extensions."
 msgstr ""
+"Fügt eine Zuordnung vom MIME-Typ *type* zur Endung *ext* hinzu. Ist die "
+"Endung bereits bekannt, ersetzt der neue Typ den alten. Ist der Typ bereits "
+"bekannt, wird die Endung zur Liste der bekannten Endungen hinzugefügt."
 
 #: ../../library/mimetypes.rst:134 ../../library/mimetypes.rst:310
 msgid ""
 "When *strict* is ``True`` (the default), the mapping will be added to the "
 "official MIME types, otherwise to the non-standard ones."
 msgstr ""
+"Ist *strict* ``True`` (der Standardwert), wird die Zuordnung zu den "
+"offiziellen MIME-Typen hinzugefügt, andernfalls zu den nicht "
+"standardisierten."
 
 #: ../../library/mimetypes.rst:140
 msgid ""
 "Flag indicating whether or not the global data structures have been "
 "initialized. This is set to ``True`` by :func:`init`."
 msgstr ""
+"Flag, das angibt, ob die globalen Datenstrukturen initialisiert wurden. Es "
+"wird von :func:`init` auf ``True`` gesetzt."
 
 #: ../../library/mimetypes.rst:148
 msgid ""
@@ -192,6 +277,9 @@ msgid ""
 "named :file:`mime.types` and are installed in different locations by "
 "different packages."
 msgstr ""
+"Liste der üblicherweise installierten Dateinamen für Typzuordnungen. Diese "
+"Dateien heißen typischerweise :file:`mime.types` und werden von "
+"verschiedenen Paketen an unterschiedlichen Orten installiert."
 
 #: ../../library/mimetypes.rst:155
 msgid ""
@@ -201,24 +289,31 @@ msgid ""
 "to :file:`.tar.gz` to allow the encoding and type to be recognized "
 "separately."
 msgstr ""
+"Dictionary, das Suffixe auf Suffixe abbildet. Es dient dazu, kodierte "
+"Dateien zu erkennen, bei denen Kodierung und Typ durch dieselbe Endung "
+"angegeben werden. So wird zum Beispiel die Endung :file:`.tgz` "
+"auf :file:`.tar.gz` abgebildet, damit Kodierung und Typ getrennt erkannt "
+"werden können."
 
 #: ../../library/mimetypes.rst:163
 msgid "Dictionary mapping filename extensions to encoding types."
-msgstr ""
+msgstr "Dictionary, das Dateiendungen auf Kodierungstypen abbildet."
 
 #: ../../library/mimetypes.rst:168
 msgid "Dictionary mapping filename extensions to MIME types."
-msgstr ""
+msgstr "Dictionary, das Dateiendungen auf MIME-Typen abbildet."
 
 #: ../../library/mimetypes.rst:173
 msgid ""
 "Dictionary mapping filename extensions to non-standard, but commonly found "
 "MIME types."
 msgstr ""
+"Dictionary, das Dateiendungen auf nicht standardisierte, aber häufig "
+"vorkommende MIME-Typen abbildet."
 
 #: ../../library/mimetypes.rst:177
 msgid "An example usage of the module::"
-msgstr ""
+msgstr "Ein Anwendungsbeispiel für das Modul::"
 
 #: ../../library/mimetypes.rst:179
 msgid ""
@@ -233,10 +328,20 @@ msgid ""
 ">>> mimetypes.types_map['.tgz']\n"
 "'application/x-tar-gz'"
 msgstr ""
+">>> import mimetypes\n"
+">>> mimetypes.init()\n"
+">>> mimetypes.knownfiles\n"
+"['/etc/mime.types', '/etc/httpd/mime.types', ... ]\n"
+">>> mimetypes.suffix_map['.tgz']\n"
+"'.tar.gz'\n"
+">>> mimetypes.encodings_map['.gz']\n"
+"'gzip'\n"
+">>> mimetypes.types_map['.tgz']\n"
+"'application/x-tar-gz'"
 
 #: ../../library/mimetypes.rst:194
 msgid "MimeTypes objects"
-msgstr ""
+msgstr "MimeTypes-Objekte"
 
 #: ../../library/mimetypes.rst:196
 msgid ""
@@ -244,6 +349,9 @@ msgid ""
 "more than one MIME-type database; it provides an interface similar to the "
 "one of the :mod:`!mimetypes` module."
 msgstr ""
+"Die Klasse :class:`MimeTypes` kann für Anwendungen nützlich sein, die mehr "
+"als eine MIME-Typ-Datenbank benötigen. Sie bietet eine ähnliche "
+"Schnittstelle wie das Modul :mod:`!mimetypes`."
 
 #: ../../library/mimetypes.rst:203
 msgid ""
@@ -255,12 +363,21 @@ msgid ""
 "also be cleared before loading additional data if the default data is not "
 "desired."
 msgstr ""
+"Diese Klasse stellt eine MIME-Typ-Datenbank dar. Standardmäßig bietet sie "
+"Zugriff auf dieselbe Datenbank wie der Rest dieses Moduls. Die anfängliche "
+"Datenbank wird aus den integrierten MIME-Typ-Tabellen von Python erzeugt. "
+"Sie lässt sich erweitern, indem man mit den Methoden :meth:`read` "
+"oder :meth:`readfp` weitere Dateien im Stil von :file:`mime.types` in die "
+"Datenbank lädt. Die Zuordnungs-Dictionarys lassen sich vor dem Laden "
+"zusätzlicher Daten auch leeren, wenn die Standarddaten nicht gewünscht sind."
 
 #: ../../library/mimetypes.rst:210
 msgid ""
 "The optional *filenames* parameter can be used to cause additional files to "
 "be loaded \"on top\" of the default database."
 msgstr ""
+"Mit dem optionalen Parameter *filenames* lassen sich zusätzliche Dateien "
+"„obendrauf“ auf die Standarddatenbank laden."
 
 #: ../../library/mimetypes.rst:216
 msgid ""
@@ -270,12 +387,19 @@ msgid ""
 "to :file:`.tar.gz` to allow the encoding and type to be recognized "
 "separately. This is initialized with some predefined values."
 msgstr ""
+"Dictionary, das Suffixe auf Suffixe abbildet. Es dient dazu, kodierte "
+"Dateien zu erkennen, bei denen Kodierung und Typ durch dieselbe Endung "
+"angegeben werden. So wird zum Beispiel die Endung :file:`.tgz` "
+"auf :file:`.tar.gz` abgebildet, damit Kodierung und Typ getrennt erkannt "
+"werden können. Es wird mit einigen vordefinierten Werten initialisiert."
 
 #: ../../library/mimetypes.rst:225
 msgid ""
 "Dictionary mapping filename extensions to encoding types. This is "
 "initialized with some predefined values."
 msgstr ""
+"Dictionary, das Dateiendungen auf Kodierungstypen abbildet. Es wird mit "
+"einigen vordefinierten Werten initialisiert."
 
 #: ../../library/mimetypes.rst:231
 msgid ""
@@ -285,6 +409,11 @@ msgid ""
 "values and MIME type information loaded from files specified by the "
 "*filenames* argument."
 msgstr ""
+"Tupel mit zwei Dictionarys, die Dateiendungen auf MIME-Typen abbilden: Das "
+"erste Dictionary gilt für die nicht standardisierten Typen, das zweite für "
+"die Standardtypen. Sie werden mit einigen vordefinierten Werten und mit MIME-"
+"Typ-Informationen initialisiert, die aus den über das Argument *filenames* "
+"angegebenen Dateien geladen werden."
 
 #: ../../library/mimetypes.rst:240
 msgid ""
@@ -294,62 +423,83 @@ msgid ""
 "predefined values and MIME type information loaded from files specified by "
 "the *filenames* argument."
 msgstr ""
+"Tupel mit zwei Dictionarys, die MIME-Typen auf eine Liste von Dateiendungen "
+"abbilden: Das erste Dictionary gilt für die nicht standardisierten Typen, "
+"das zweite für die Standardtypen. Sie werden mit einigen vordefinierten "
+"Werten und mit MIME-Typ-Informationen initialisiert, die aus den über das "
+"Argument *filenames* angegebenen Dateien geladen werden."
 
 #: ../../library/mimetypes.rst:249
 msgid ""
 "Similar to the :func:`guess_extension` function, using the tables stored as "
 "part of the object."
 msgstr ""
+"Ähnlich wie die Funktion :func:`guess_extension`, verwendet aber die "
+"Tabellen, die als Teil des Objekts gespeichert sind."
 
 #: ../../library/mimetypes.rst:255
 msgid ""
 "Similar to the :func:`guess_type` function, using the tables stored as part "
 "of the object."
 msgstr ""
+"Ähnlich wie die Funktion :func:`guess_type`, verwendet aber die Tabellen, "
+"die als Teil des Objekts gespeichert sind."
 
 #: ../../library/mimetypes.rst:261
 msgid ""
 "Similar to the :func:`guess_file_type` function, using the tables stored as "
 "part of the object."
 msgstr ""
+"Ähnlich wie die Funktion :func:`guess_file_type`, verwendet aber die "
+"Tabellen, die als Teil des Objekts gespeichert sind."
 
 #: ../../library/mimetypes.rst:269
 msgid ""
 "Similar to the :func:`guess_all_extensions` function, using the tables "
 "stored as part of the object."
 msgstr ""
+"Ähnlich wie die Funktion :func:`guess_all_extensions`, verwendet aber die "
+"Tabellen, die als Teil des Objekts gespeichert sind."
 
 #: ../../library/mimetypes.rst:275
 msgid ""
 "Load MIME information from a file named *filename*.  This "
 "uses :meth:`readfp` to parse the file."
 msgstr ""
+"Lädt MIME-Informationen aus einer Datei namens *filename*. Dabei wird die "
+"Datei mit :meth:`readfp` geparst."
 
 #: ../../library/mimetypes.rst:278
 msgid ""
 "If *strict* is ``True``, information will be added to list of standard "
 "types, else to the list of non-standard types."
 msgstr ""
+"Ist *strict* ``True``, werden die Informationen zur Liste der Standardtypen "
+"hinzugefügt, andernfalls zur Liste der nicht standardisierten Typen."
 
 #: ../../library/mimetypes.rst:284
 msgid ""
 "Load MIME type information from an open file *fp*.  The file must have the "
 "format of the standard :file:`mime.types` files."
 msgstr ""
+"Lädt MIME-Typ-Informationen aus einer geöffneten Datei *fp*. Die Datei muss "
+"das Format der Standarddateien :file:`mime.types` haben."
 
 #: ../../library/mimetypes.rst:287 ../../library/mimetypes.rst:297
 msgid ""
 "If *strict* is ``True``, information will be added to the list of standard "
 "types, else to the list of non-standard types."
 msgstr ""
+"Ist *strict* ``True``, werden die Informationen zur Liste der Standardtypen "
+"hinzugefügt, andernfalls zur Liste der nicht standardisierten Typen."
 
 #: ../../library/mimetypes.rst:293
 msgid "Load MIME type information from the Windows registry."
-msgstr ""
+msgstr "Lädt MIME-Typ-Informationen aus der Windows-Registry."
 
 #: ../../library/mimetypes.rst:295
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/mimetypes.rst:305
 msgid ""
@@ -358,47 +508,58 @@ msgid ""
 "known, the new type will replace the old one. When the type is already known "
 "the extension will be added to the list of known extensions."
 msgstr ""
+"Fügt eine Zuordnung vom MIME-Typ *type* zur Endung *ext* hinzu. Gültige "
+"Endungen beginnen mit einem „.“ oder sind leer. Ist die Endung bereits "
+"bekannt, ersetzt der neue Typ den alten. Ist der Typ bereits bekannt, wird "
+"die Endung zur Liste der bekannten Endungen hinzugefügt."
 
 #: ../../library/mimetypes.rst:313
 msgid ""
 "Invalid, undotted extensions will raise a :exc:`ValueError` in Python 3.16."
 msgstr ""
+"Ungültige Endungen ohne Punkt lösen in Python 3.16 einen :exc:`ValueError` "
+"aus."
 
 #: ../../library/mimetypes.rst:321
 msgid "Command-line usage"
-msgstr ""
+msgstr "Verwendung über die Befehlszeile"
 
 #: ../../library/mimetypes.rst:323
 msgid ""
 "The :mod:`!mimetypes` module can be executed as a script from the command "
 "line."
 msgstr ""
+"Das Modul :mod:`!mimetypes` lässt sich in der Befehlszeile als Skript "
+"ausführen."
 
 #: ../../library/mimetypes.rst:325
 msgid "python -m mimetypes [-h] [-e] [-l] type [type ...]"
-msgstr ""
+msgstr "python -m mimetypes [-h] [-e] [-l] type [type ...]"
 
 #: ../../library/mimetypes.rst:329
 msgid "The following options are accepted:"
-msgstr ""
+msgstr "Die folgenden Optionen werden akzeptiert:"
 
 #: ../../library/mimetypes.rst:336
 msgid "Show the help message and exit."
-msgstr ""
+msgstr "Zeigt die Hilfemeldung an und beendet das Programm."
 
 #: ../../library/mimetypes.rst:341
 msgid "Guess extension instead of type."
-msgstr ""
+msgstr "Rät die Endung statt des Typs."
 
 #: ../../library/mimetypes.rst:346
 msgid "Additionally search for some common, but non-standard types."
 msgstr ""
+"Sucht zusätzlich nach einigen gängigen, aber nicht standardisierten Typen."
 
 #: ../../library/mimetypes.rst:348
 msgid ""
 "By default the script converts MIME types to file extensions. However, if "
 "``--extension`` is specified, it converts file extensions to MIME types."
 msgstr ""
+"Standardmäßig wandelt das Skript MIME-Typen in Dateiendungen um. Ist jedoch "
+"``--extension`` angegeben, wandelt es Dateiendungen in MIME-Typen um."
 
 #: ../../library/mimetypes.rst:352
 msgid ""
@@ -406,16 +567,22 @@ msgid ""
 "stream. If an unknown type occurs, it writes an error message into the "
 "standard output stream and exits with the return code ``1``."
 msgstr ""
+"Für jeden Eintrag ``type`` schreibt das Skript eine Zeile in den "
+"Standardausgabestrom. Tritt ein unbekannter Typ auf, schreibt es eine "
+"Fehlermeldung in den Standardausgabestrom und beendet sich mit dem "
+"Rückgabecode ``1``."
 
 #: ../../library/mimetypes.rst:360
 msgid "Command-line example"
-msgstr ""
+msgstr "Beispiel für die Befehlszeile"
 
 #: ../../library/mimetypes.rst:362
 msgid ""
 "Here are some examples of typical usage of the :mod:`!mimetypes` command-"
 "line interface:"
 msgstr ""
+"Hier einige Beispiele für die typische Verwendung der "
+"Befehlszeilenschnittstelle von :mod:`!mimetypes`:"
 
 #: ../../library/mimetypes.rst:365
 msgid ""
@@ -465,19 +632,64 @@ msgid ""
 ".opus\n"
 "error: unknown type audio/future"
 msgstr ""
+"$ # get a MIME type by a file name\n"
+"$ python -m mimetypes filename.png\n"
+"type: image/png encoding: None\n"
+"\n"
+"$ # get a MIME type by a URL\n"
+"$ python -m mimetypes https://example.com/filename.txt\n"
+"type: text/plain encoding: None\n"
+"\n"
+"$ # get a complex MIME type\n"
+"$ python -m mimetypes filename.tar.gz\n"
+"type: application/x-tar encoding: gzip\n"
+"\n"
+"$ # get a MIME type for a rare file extension\n"
+"$ python -m mimetypes filename.pict\n"
+"error: media type unknown for filename.pict\n"
+"\n"
+"$ # now look in the extended database built into Python\n"
+"$ python -m mimetypes --lenient filename.pict\n"
+"type: image/pict encoding: None\n"
+"\n"
+"$ # get a file extension by a MIME type\n"
+"$ python -m mimetypes --extension text/javascript\n"
+".js\n"
+"\n"
+"$ # get a file extension by a rare MIME type\n"
+"$ python -m mimetypes --extension text/xul\n"
+"error: unknown type text/xul\n"
+"\n"
+"$ # now look in the extended database again\n"
+"$ python -m mimetypes --extension --lenient text/xul\n"
+".xul\n"
+"\n"
+"$ # try to feed an unknown file extension\n"
+"$ python -m mimetypes filename.sh filename.nc filename.xxx filename.txt\n"
+"type: application/x-sh encoding: None\n"
+"type: application/x-netcdf encoding: None\n"
+"error: media type unknown for filename.xxx\n"
+"type: text/plain encoding: None\n"
+"\n"
+"$ # try to feed an unknown MIME type\n"
+"$ python -m mimetypes --extension audio/aac audio/opus audio/future audio/x-"
+"wav\n"
+".aac\n"
+".opus\n"
+"error: unknown type audio/future"
 
 #: ../../library/mimetypes.rst:9 ../../library/mimetypes.rst:29
 #: ../../library/mimetypes.rst:64
 msgid "MIME"
-msgstr ""
+msgstr "MIME"
 
 #: ../../library/mimetypes.rst:9
 msgid "content type"
-msgstr ""
+msgstr "content type"
 
 #: ../../library/mimetypes.rst:29 ../../library/mimetypes.rst:64
 msgid "headers"
-msgstr ""
+msgstr "headers"
 
 #: ../../library/mimetypes.rst:146
 msgid "file"
@@ -485,4 +697,4 @@ msgstr "file"
 
 #: ../../library/mimetypes.rst:146
 msgid "mime.types"
-msgstr ""
+msgstr "mime.types"
