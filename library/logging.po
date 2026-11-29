@@ -22,39 +22,43 @@ msgstr ""
 
 #: ../../library/logging.rst:2
 msgid ":mod:`!logging` --- Logging facility for Python"
-msgstr ""
+msgstr ":mod:`!logging` --- Logging-Funktionen für Python"
 
 #: ../../library/logging.rst:7
 msgid "**Source code:** :source:`Lib/logging/__init__.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/logging/__init__.py`"
 
 #: ../../library/logging.rst:11
 msgid "Important"
-msgstr ""
+msgstr "Wichtig"
 
 #: ../../library/logging.rst:13
 msgid ""
 "This page contains the API reference information. For tutorial information "
 "and discussion of more advanced topics, see"
 msgstr ""
+"Diese Seite enthält die API-Referenzinformationen. Tutorial-Informationen "
+"und die Diskussion fortgeschrittener Themen finden sich unter"
 
 #: ../../library/logging.rst:16
 msgid ":ref:`Basic Tutorial <logging-basic-tutorial>`"
-msgstr ""
+msgstr ":ref:`Grundlegendes Tutorial <logging-basic-tutorial>`"
 
 #: ../../library/logging.rst:17
 msgid ":ref:`Advanced Tutorial <logging-advanced-tutorial>`"
-msgstr ""
+msgstr ":ref:`Fortgeschrittenes Tutorial <logging-advanced-tutorial>`"
 
 #: ../../library/logging.rst:18
 msgid ":ref:`Logging Cookbook <logging-cookbook>`"
-msgstr ""
+msgstr ":ref:`Logging-Kochbuch <logging-cookbook>`"
 
 #: ../../library/logging.rst:22
 msgid ""
 "This module defines functions and classes which implement a flexible event "
 "logging system for applications and libraries."
 msgstr ""
+"Dieses Modul definiert Funktionen und Klassen, die ein flexibles System zur "
+"Ereignisprotokollierung für Anwendungen und Bibliotheken implementieren."
 
 #: ../../library/logging.rst:25
 msgid ""
@@ -63,10 +67,15 @@ msgid ""
 "application log can include your own messages integrated with messages from "
 "third-party modules."
 msgstr ""
+"Der Hauptvorteil einer Logging-API, die von einem Modul der "
+"Standardbibliothek bereitgestellt wird, ist, dass alle Python-Module am "
+"Logging teilnehmen können, sodass das Anwendungsprotokoll deine eigenen "
+"Meldungen zusammen mit den Meldungen von Modulen von Drittanbietern "
+"enthalten kann."
 
 #: ../../library/logging.rst:30
 msgid "Here's a simple example of idiomatic usage: ::"
-msgstr ""
+msgstr "Hier ist ein einfaches Beispiel für idiomatische Verwendung: ::"
 
 #: ../../library/logging.rst:32
 msgid ""
@@ -84,6 +93,19 @@ msgid ""
 "if __name__ == '__main__':\n"
 "    main()"
 msgstr ""
+"# myapp.py\n"
+"import logging\n"
+"import mylib\n"
+"logger = logging.getLogger(__name__)\n"
+"\n"
+"def main():\n"
+"    logging.basicConfig(filename='myapp.log', level=logging.INFO)\n"
+"    logger.info('Started')\n"
+"    mylib.do_something()\n"
+"    logger.info('Finished')\n"
+"\n"
+"if __name__ == '__main__':\n"
+"    main()"
 
 #: ../../library/logging.rst:48
 msgid ""
@@ -94,10 +116,16 @@ msgid ""
 "def do_something():\n"
 "    logger.info('Doing something')"
 msgstr ""
+"# mylib.py\n"
+"import logging\n"
+"logger = logging.getLogger(__name__)\n"
+"\n"
+"def do_something():\n"
+"    logger.info('Doing something')"
 
 #: ../../library/logging.rst:55
 msgid "If you run *myapp.py*, you should see this in *myapp.log*:"
-msgstr ""
+msgstr "Wenn du *myapp.py* ausführst, solltest du dies in *myapp.log* sehen:"
 
 #: ../../library/logging.rst:57
 msgid ""
@@ -105,6 +133,9 @@ msgid ""
 "INFO:mylib:Doing something\n"
 "INFO:__main__:Finished"
 msgstr ""
+"INFO:__main__:Started\n"
+"INFO:mylib:Doing something\n"
+"INFO:__main__:Finished"
 
 #: ../../library/logging.rst:63
 msgid ""
@@ -116,6 +147,14 @@ msgid ""
 "modules, all the way up to the highest-level logger known as the root "
 "logger; this approach is known as hierarchical logging."
 msgstr ""
+"Das Hauptmerkmal dieser idiomatischen Verwendung ist, dass der Großteil des "
+"Codes einfach einen Logger auf Modulebene mit ``getLogger(__name__)`` "
+"erzeugt und diesen Logger für alles nötige Logging verwendet. Das ist kurz "
+"und lässt nachgelagertem Code bei Bedarf eine fein abgestufte Kontrolle. "
+"Geloggte Meldungen an den Logger auf Modulebene werden an die Handler von "
+"Loggern in übergeordneten Modulen weitergeleitet, bis hinauf zum Logger auf "
+"der höchsten Ebene, dem sogenannten Root-Logger. Dieser Ansatz heißt "
+"hierarchisches Logging."
 
 #: ../../library/logging.rst:71
 msgid ""
@@ -127,6 +166,14 @@ msgid ""
 "messages to its handlers.  :func:`~logging.basicConfig` provides a quick way "
 "to configure the root logger that handles many use cases."
 msgstr ""
+"Damit Logging nützlich ist, muss es konfiguriert werden: Level und Ziele für "
+"jeden Logger festlegen und möglicherweise ändern, wie bestimmte Module "
+"loggen, oft anhand von Befehlszeilenargumenten oder der "
+"Anwendungskonfiguration. In den meisten Fällen, wie dem obigen, muss nur der "
+"Root-Logger so konfiguriert werden, da alle untergeordneten Logger auf "
+"Modulebene ihre Meldungen schließlich an dessen Handler "
+"weiterleiten. :func:`~logging.basicConfig` bietet einen schnellen Weg, den "
+"Root-Logger zu konfigurieren, der viele Anwendungsfälle abdeckt."
 
 #: ../../library/logging.rst:79
 msgid ""
@@ -134,36 +181,48 @@ msgid ""
 "unfamiliar with logging, the best way to get to grips with it is to view the "
 "tutorials (**see the links above and on the right**)."
 msgstr ""
+"Das Modul bietet viel Funktionalität und Flexibilität. Wenn du mit Logging "
+"nicht vertraut bist, ist der beste Weg, sich damit vertraut zu machen, die "
+"Tutorials anzusehen (**siehe die Links oben und rechts**)."
 
 #: ../../library/logging.rst:83
 msgid ""
 "The basic classes defined by the module, together with their attributes and "
 "methods, are listed in the sections below."
 msgstr ""
+"Die vom Modul definierten Basisklassen werden zusammen mit ihren Attributen "
+"und Methoden in den folgenden Abschnitten aufgeführt."
 
 #: ../../library/logging.rst:86
 msgid "Loggers expose the interface that application code directly uses."
 msgstr ""
+"Logger stellen die Schnittstelle bereit, die der Anwendungscode direkt "
+"verwendet."
 
 #: ../../library/logging.rst:87
 msgid ""
 "Handlers send the log records (created by loggers) to the appropriate "
 "destination."
 msgstr ""
+"Handler senden die Log-Records (die von Loggern erzeugt werden) an das "
+"passende Ziel."
 
 #: ../../library/logging.rst:89
 msgid ""
 "Filters provide a finer grained facility for determining which log records "
 "to output."
 msgstr ""
+"Filter bieten eine feiner abgestufte Möglichkeit, zu bestimmen, welche Log-"
+"Records ausgegeben werden."
 
 #: ../../library/logging.rst:91
 msgid "Formatters specify the layout of log records in the final output."
 msgstr ""
+"Formatter legen das Layout der Log-Records in der endgültigen Ausgabe fest."
 
 #: ../../library/logging.rst:97
 msgid "Logger Objects"
-msgstr ""
+msgstr "Logger-Objekte"
 
 #: ../../library/logging.rst:99
 msgid ""
@@ -172,6 +231,11 @@ msgid ""
 "function ``logging.getLogger(name)``.  Multiple calls to :func:`getLogger` "
 "with the same name will always return a reference to the same Logger object."
 msgstr ""
+"Logger haben die folgenden Attribute und Methoden. Beachte, dass Logger "
+"*NIEMALS* direkt instanziiert werden sollten, sondern immer über die "
+"Funktion ``logging.getLogger(name)`` auf Modulebene. Mehrere Aufrufe "
+"von :func:`getLogger` mit demselben Namen geben immer eine Referenz auf "
+"dasselbe Logger-Objekt zurück."
 
 #: ../../library/logging.rst:104
 msgid ""
@@ -187,36 +251,55 @@ msgid ""
 "``logging.getLogger(__name__)``.  That's because in a module, ``__name__`` "
 "is the module's name in the Python package namespace."
 msgstr ""
+"Der ``name`` ist möglicherweise ein durch Punkte getrennter hierarchischer "
+"Wert wie ``foo.bar.baz`` (er könnte aber zum Beispiel auch nur ``foo`` "
+"sein). Logger, die in der hierarchischen Liste weiter unten stehen, sind "
+"Kinder von Loggern, die weiter oben in der Liste stehen. Bei einem Logger "
+"mit dem Namen ``foo`` sind zum Beispiel Logger mit den Namen ``foo.bar``, "
+"``foo.bar.baz`` und ``foo.bam`` alle Nachfahren von ``foo``. Außerdem sind "
+"alle Logger Nachfahren des Root-Loggers. Die Hierarchie der Logger-Namen ist "
+"analog zur Hierarchie der Python-Pakete und identisch mit ihr, wenn du deine "
+"Logger pro Modul mit der empfohlenen Konstruktion "
+"``logging.getLogger(__name__)`` organisierst. Das liegt daran, dass in einem "
+"Modul ``__name__`` der Name des Moduls im Namensraum der Python-Pakete ist."
 
 #: ../../library/logging.rst:120
 msgid ""
 "This is the logger's name, and is the value that was passed "
 "to :func:`getLogger` to obtain the logger."
 msgstr ""
+"Das ist der Name des Loggers und der Wert, der an :func:`getLogger` "
+"übergeben wurde, um den Logger zu erhalten."
 
 #: ../../library/logging.rst:123 ../../library/logging.rst:183
 msgid "This attribute should be treated as read-only."
-msgstr ""
+msgstr "Dieses Attribut sollte als schreibgeschützt behandelt werden."
 
 #: ../../library/logging.rst:127
 msgid "The threshold of this logger, as set by the :meth:`setLevel` method."
 msgstr ""
+"Der Schwellenwert dieses Loggers, wie ihn die Methode :meth:`setLevel` setzt."
 
 #: ../../library/logging.rst:129
 msgid ""
 "Do not set this attribute directly - always use :meth:`setLevel`, which has "
 "checks for the level passed to it."
 msgstr ""
+"Setze dieses Attribut nicht direkt -- verwende immer :meth:`setLevel`, das "
+"den übergebenen Level prüft."
 
 #: ../../library/logging.rst:134
 msgid ""
 "The parent logger of this logger. It may change based on later instantiation "
 "of loggers which are higher up in the namespace hierarchy."
 msgstr ""
+"Der Eltern-Logger dieses Loggers. Er kann sich aufgrund späterer "
+"Instanziierung von Loggern ändern, die in der Hierarchie des Namensraums "
+"höher stehen."
 
 #: ../../library/logging.rst:137
 msgid "This value should be treated as read-only."
-msgstr ""
+msgstr "Dieser Wert sollte als schreibgeschützt behandelt werden."
 
 #: ../../library/logging.rst:141
 msgid ""
@@ -226,12 +309,20 @@ msgid ""
 "ancestor loggers' handlers - neither the level nor filters of the ancestor "
 "loggers in question are considered."
 msgstr ""
+"Wird dieses Attribut zu wahr ausgewertet, werden an diesen Logger geloggte "
+"Ereignisse zusätzlich zu allen an diesen Logger angehängten Handlern an die "
+"Handler von Loggern auf höherer Ebene (Vorfahren) weitergegeben. Meldungen "
+"werden direkt an die Handler der Vorfahren-Logger weitergegeben -- weder der "
+"Level noch die Filter der betreffenden Vorfahren-Logger werden "
+"berücksichtigt."
 
 #: ../../library/logging.rst:147
 msgid ""
 "If this evaluates to false, logging messages are not passed to the handlers "
 "of ancestor loggers."
 msgstr ""
+"Wird dies zu falsch ausgewertet, werden Logging-Meldungen nicht an die "
+"Handler von Vorfahren-Loggern weitergegeben."
 
 #: ../../library/logging.rst:150
 msgid ""
@@ -245,10 +336,21 @@ msgid ""
 "false, then that is the last logger whose handlers are offered the event to "
 "handle, and propagation stops at that point."
 msgstr ""
+"Anhand eines Beispiels ausgeschrieben: Wird das Attribut propagate des "
+"Loggers namens ``A.B.C`` zu wahr ausgewertet, wird jedes an ``A.B.C`` "
+"geloggte Ereignis über einen Methodenaufruf wie "
+"``logging.getLogger('A.B.C').error(...)`` [vorbehaltlich der Level- und "
+"Filtereinstellungen dieses Loggers] der Reihe nach an alle Handler "
+"weitergegeben, die an Logger namens ``A.B``, ``A`` und den Root-Logger "
+"angehängt sind, nachdem es zuerst an alle an ``A.B.C`` angehängten Handler "
+"übergeben wurde. Hat irgendein Logger in der Kette ``A.B.C``, ``A.B``, ``A`` "
+"sein Attribut ``propagate`` auf falsch gesetzt, ist dies der letzte Logger, "
+"dessen Handlern das Ereignis zur Behandlung angeboten wird, und die "
+"Weitergabe endet an dieser Stelle."
 
 #: ../../library/logging.rst:159
 msgid "The constructor sets this attribute to ``True``."
-msgstr ""
+msgstr "Der Konstruktor setzt dieses Attribut auf ``True``."
 
 #: ../../library/logging.rst:161
 msgid ""
@@ -261,10 +363,19 @@ msgid ""
 "handlers only to the root logger, and to let propagation take care of the "
 "rest."
 msgstr ""
+"Wenn du einen Handler an einen Logger *und* einen oder mehrere seiner "
+"Vorfahren anhängst, kann er denselben Record mehrfach ausgeben. Im "
+"Allgemeinen solltest du einen Handler nicht an mehr als einen Logger "
+"anhängen müssen -- hängst du ihn einfach an den passenden Logger an, der in "
+"der Logger-Hierarchie am höchsten steht, sieht er alle Ereignisse, die alle "
+"Nachfahren-Logger loggen, sofern ihre Einstellung propagate auf ``True`` "
+"belassen wurde. Ein verbreitetes Szenario ist, Handler nur an den Root-"
+"Logger anzuhängen und die Weitergabe den Rest erledigen zu lassen."
 
 #: ../../library/logging.rst:172
 msgid "The list of handlers directly attached to this logger instance."
 msgstr ""
+"Die Liste der Handler, die direkt an diese Logger-Instanz angehängt sind."
 
 #: ../../library/logging.rst:174
 msgid ""
@@ -272,12 +383,19 @@ msgid ""
 "the :meth:`addHandler` and :meth:`removeHandler` methods, which use locks to "
 "ensure thread-safe operation."
 msgstr ""
+"Dieses Attribut sollte als schreibgeschützt behandelt werden. Es wird "
+"normalerweise über die Methoden :meth:`addHandler` und :meth:`removeHandler` "
+"geändert, die Sperren verwenden, um einen thread-sicheren Betrieb "
+"sicherzustellen."
 
 #: ../../library/logging.rst:180
 msgid ""
 "This attribute disables handling of any events. It is set to ``False`` in "
 "the initializer, and only changed by logging configuration code."
 msgstr ""
+"Dieses Attribut deaktiviert die Behandlung aller Ereignisse. Es wird im "
+"Initialisierer auf ``False`` gesetzt und nur von Logging-Konfigurationscode "
+"geändert."
 
 #: ../../library/logging.rst:187
 msgid ""
@@ -287,6 +405,11 @@ msgid ""
 "service this logger, unless a handler's level has been set to a higher "
 "severity level than *level*."
 msgstr ""
+"Setzt den Schwellenwert für diesen Logger auf *level*. Logging-Meldungen, "
+"die weniger schwerwiegend als *level* sind, werden ignoriert. Logging-"
+"Meldungen mit dem Schweregrad *level* oder höher werden von dem oder den "
+"Handlern ausgegeben, die diesen Logger bedienen, es sei denn, der Level "
+"eines Handlers wurde auf einen höheren Schweregrad als *level* gesetzt."
 
 #: ../../library/logging.rst:192
 msgid ""
@@ -295,6 +418,11 @@ msgid ""
 "delegation to the parent when the logger is a non-root logger). Note that "
 "the root logger is created with level :const:`WARNING`."
 msgstr ""
+"Wird ein Logger erzeugt, wird der Level auf :const:`NOTSET` gesetzt (was "
+"dazu führt, dass alle Meldungen verarbeitet werden, wenn der Logger der Root-"
+"Logger ist, oder dass an den Eltern-Logger delegiert wird, wenn der Logger "
+"kein Root-Logger ist). Beachte, dass der Root-Logger mit dem "
+"Level :const:`WARNING` erzeugt wird."
 
 #: ../../library/logging.rst:197
 msgid ""
@@ -302,6 +430,10 @@ msgid ""
 "NOTSET, its chain of ancestor loggers is traversed until either an ancestor "
 "with a level other than NOTSET is found, or the root is reached."
 msgstr ""
+"Der Begriff „Delegation an den Eltern-Logger“ bedeutet: Hat ein Logger den "
+"Level NOTSET, wird seine Kette von Vorfahren-Loggern durchlaufen, bis "
+"entweder ein Vorfahr mit einem anderen Level als NOTSET gefunden oder die "
+"Wurzel erreicht wird."
 
 #: ../../library/logging.rst:201
 msgid ""
@@ -309,6 +441,10 @@ msgid ""
 "level is treated as the effective level of the logger where the ancestor "
 "search began, and is used to determine how a logging event is handled."
 msgstr ""
+"Wird ein Vorfahr mit einem anderen Level als NOTSET gefunden, wird der Level "
+"dieses Vorfahren als effektiver Level des Loggers behandelt, bei dem die "
+"Suche nach dem Vorfahren begann, und zur Bestimmung verwendet, wie ein "
+"Logging-Ereignis behandelt wird."
 
 #: ../../library/logging.rst:205
 msgid ""
@@ -316,10 +452,13 @@ msgid ""
 "be processed. Otherwise, the root's level will be used as the effective "
 "level."
 msgstr ""
+"Wird die Wurzel erreicht und hat sie den Level NOTSET, werden alle Meldungen "
+"verarbeitet. Andernfalls wird der Level der Wurzel als effektiver Level "
+"verwendet."
 
 #: ../../library/logging.rst:208 ../../library/logging.rst:552
 msgid "See :ref:`levels` for a list of levels."
-msgstr ""
+msgstr "Eine Liste der Level siehe :ref:`levels`."
 
 #: ../../library/logging.rst:210
 msgid ""
@@ -329,6 +468,11 @@ msgid ""
 "such as e.g. :meth:`getEffectiveLevel` and :meth:`isEnabledFor` will return/"
 "expect to be passed integers."
 msgstr ""
+"Der Parameter *level* akzeptiert jetzt eine Zeichenkettendarstellung des "
+"Levels wie ``'INFO'`` als Alternative zu den ganzzahligen Konstanten "
+"wie :const:`INFO`. Beachte jedoch, dass Level intern als ganze Zahlen "
+"gespeichert werden und Methoden wie :meth:`getEffectiveLevel` "
+"und :meth:`isEnabledFor` ganze Zahlen zurückgeben beziehungsweise erwarten."
 
 #: ../../library/logging.rst:220
 msgid ""
@@ -337,6 +481,10 @@ msgid ""
 "``logging.disable(level)`` and then the logger's effective level as "
 "determined by :meth:`getEffectiveLevel`."
 msgstr ""
+"Gibt an, ob eine Meldung mit dem Schweregrad *level* von diesem Logger "
+"verarbeitet würde. Diese Methode prüft zuerst den Level auf Modulebene, den "
+"``logging.disable(level)`` gesetzt hat, und dann den effektiven Level des "
+"Loggers, wie ihn :meth:`getEffectiveLevel` bestimmt."
 
 #: ../../library/logging.rst:228
 msgid ""
@@ -347,6 +495,12 @@ msgid ""
 "returned is an integer, typically one "
 "of :const:`logging.DEBUG`, :const:`logging.INFO` etc."
 msgstr ""
+"Gibt den effektiven Level für diesen Logger an. Wurde mit :meth:`setLevel` "
+"ein anderer Wert als :const:`NOTSET` gesetzt, wird dieser zurückgegeben. "
+"Andernfalls wird die Hierarchie zur Wurzel hin durchlaufen, bis ein anderer "
+"Wert als :const:`NOTSET` gefunden wird, und dieser Wert wird zurückgegeben. "
+"Der zurückgegebene Wert ist eine ganze Zahl, typischerweise eine "
+"von :const:`logging.DEBUG`, :const:`logging.INFO` usw."
 
 #: ../../library/logging.rst:238
 msgid ""
@@ -357,6 +511,11 @@ msgid ""
 "when the parent logger is named using e.g. ``__name__`` rather than a "
 "literal string."
 msgstr ""
+"Gibt einen Logger zurück, der ein Nachfahre dieses Loggers ist, wie es das "
+"Suffix bestimmt. ``logging.getLogger('abc').getChild('def.ghi')`` würde also "
+"denselben Logger zurückgeben wie ``logging.getLogger('abc.def.ghi')``. Das "
+"ist eine Hilfsmethode, die nützlich ist, wenn der Eltern-Logger z. B. mit "
+"``__name__`` statt mit einer wörtlichen Zeichenkette benannt ist."
 
 #: ../../library/logging.rst:249
 msgid ""
@@ -367,6 +526,12 @@ msgid ""
 "might return a set including a logger named ``foo.bar``, but it wouldn't "
 "include one named ``foo.bar.baz``."
 msgstr ""
+"Gibt eine Menge von Loggern zurück, die unmittelbare Kinder dieses Loggers "
+"sind. ``logging.getLogger().getChildren()`` könnte also zum Beispiel eine "
+"Menge mit Loggern namens ``foo`` und ``bar`` zurückgeben, aber ein Logger "
+"namens ``foo.bar`` wäre nicht in der Menge enthalten. Ebenso könnte "
+"``logging.getLogger('foo').getChildren()`` eine Menge mit einem Logger "
+"namens ``foo.bar`` zurückgeben, aber keinen namens ``foo.bar.baz``."
 
 #: ../../library/logging.rst:261
 msgid ""
@@ -377,12 +542,20 @@ msgid ""
 "argument.) No % formatting operation is performed on *msg* when no *args* "
 "are supplied."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`DEBUG` auf diesem Logger. *msg* ist "
+"die Formatzeichenkette der Meldung, und *args* sind die Argumente, die mit "
+"dem Zeichenketten-Formatierungsoperator in *msg* eingefügt werden. (Beachte, "
+"dass das bedeutet, dass du in der Formatzeichenkette zusammen mit einem "
+"einzelnen Dictionary-Argument Schlüsselwörter verwenden kannst.) Es wird "
+"keine %-Formatierung auf *msg* angewendet, wenn keine *args* angegeben sind."
 
 #: ../../library/logging.rst:267
 msgid ""
 "There are four keyword arguments in *kwargs* which are inspected: "
 "*exc_info*, *stack_info*, *stacklevel* and *extra*."
 msgstr ""
+"In *kwargs* gibt es vier Schlüsselwortargumente, die untersucht werden: "
+"*exc_info*, *stack_info*, *stacklevel* und *extra*."
 
 #: ../../library/logging.rst:270
 msgid ""
@@ -392,6 +565,12 @@ msgid ""
 "is used; otherwise, :func:`sys.exc_info` is called to get the exception "
 "information."
 msgstr ""
+"Wertet *exc_info* nicht zu falsch aus, führt das dazu, dass "
+"Ausnahmeinformationen zur Logging-Meldung hinzugefügt werden. Wird ein "
+"Ausnahme-Tupel (im von :func:`sys.exc_info` zurückgegebenen Format) oder "
+"eine Ausnahmeinstanz angegeben, wird sie verwendet. Andernfalls "
+"wird :func:`sys.exc_info` aufgerufen, um die Ausnahmeinformationen zu "
+"erhalten."
 
 #: ../../library/logging.rst:275
 msgid ""
@@ -404,6 +583,14 @@ msgid ""
 "have been unwound, following an exception, while searching for exception "
 "handlers."
 msgstr ""
+"Das zweite optionale Schlüsselwortargument ist *stack_info*, standardmäßig "
+"``False``. Ist es wahr, werden Stack-Informationen einschließlich des "
+"eigentlichen Logging-Aufrufs zur Logging-Meldung hinzugefügt. Beachte, dass "
+"dies nicht dieselben Stack-Informationen sind wie die, die durch Angabe von "
+"*exc_info* angezeigt werden: Erstere sind Stack-Frames vom unteren Ende des "
+"Stacks bis zum Logging-Aufruf im aktuellen Thread, letztere sind "
+"Informationen über Stack-Frames, die nach einer Ausnahme bei der Suche nach "
+"Ausnahmebehandlern abgewickelt wurden."
 
 #: ../../library/logging.rst:284
 msgid ""
@@ -411,16 +598,22 @@ msgid ""
 "how you got to a certain point in your code, even when no exceptions were "
 "raised. The stack frames are printed following a header line which says:"
 msgstr ""
+"Du kannst *stack_info* unabhängig von *exc_info* angeben, z. B. um nur zu "
+"zeigen, wie du an eine bestimmte Stelle in deinem Code gelangt bist, auch "
+"wenn keine Ausnahmen ausgelöst wurden. Die Stack-Frames werden nach einer "
+"Kopfzeile ausgegeben, die lautet:"
 
 #: ../../library/logging.rst:288
 msgid "Stack (most recent call last):"
-msgstr ""
+msgstr "Stack (most recent call last):"
 
 #: ../../library/logging.rst:292
 msgid ""
 "This mimics the ``Traceback (most recent call last):`` which is used when "
 "displaying exception frames."
 msgstr ""
+"Das ahmt das ``Traceback (most recent call last):`` nach, das beim Anzeigen "
+"von Ausnahme-Frames verwendet wird."
 
 #: ../../library/logging.rst:295
 msgid ""
@@ -433,6 +626,15 @@ msgid ""
 "caller. The name of this parameter mirrors the equivalent one in "
 "the :mod:`warnings` module."
 msgstr ""
+"Das dritte optionale Schlüsselwortargument ist *stacklevel*, standardmäßig "
+"``1``. Ist es größer als 1, wird die entsprechende Anzahl von Stack-Frames "
+"übersprungen, wenn die Zeilennummer und der Funktionsname berechnet werden, "
+"die in dem für das Logging-Ereignis erzeugten :class:`LogRecord` gesetzt "
+"werden. Das lässt sich in Logging-Hilfsfunktionen verwenden, damit "
+"Funktionsname, Dateiname und Zeilennummer nicht die Informationen der "
+"Hilfsfunktion oder -methode sind, sondern die ihres Aufrufers. Der Name "
+"dieses Parameters entspricht dem gleichwertigen Parameter im "
+"Modul :mod:`warnings`."
 
 #: ../../library/logging.rst:303
 msgid ""
@@ -442,6 +644,12 @@ msgid ""
 "attributes. These custom attributes can then be used as you like. For "
 "example, they could be incorporated into logged messages. For example::"
 msgstr ""
+"Das vierte Schlüsselwortargument ist *extra*. Damit lässt sich ein "
+"Dictionary übergeben, mit dem das Attribut :attr:`~object.__dict__` des für "
+"das Logging-Ereignis erzeugten :class:`LogRecord` mit benutzerdefinierten "
+"Attributen befüllt wird. Diese eigenen Attribute lassen sich dann nach "
+"Belieben verwenden. Sie könnten zum Beispiel in geloggte Meldungen "
+"eingebunden werden. Zum Beispiel::"
 
 #: ../../library/logging.rst:310
 msgid ""
@@ -451,16 +659,23 @@ msgid ""
 "logger = logging.getLogger('tcpserver')\n"
 "logger.warning('Protocol problem: %s', 'connection reset', extra=d)"
 msgstr ""
+"FORMAT = '%(asctime)s %(clientip)-15s %(user)-8s %(message)s'\n"
+"logging.basicConfig(format=FORMAT)\n"
+"d = {'clientip': '192.168.0.1', 'user': 'fbloggs'}\n"
+"logger = logging.getLogger('tcpserver')\n"
+"logger.warning('Protocol problem: %s', 'connection reset', extra=d)"
 
 #: ../../library/logging.rst:316
 msgid "would print something like"
-msgstr ""
+msgstr "würde etwa Folgendes ausgeben"
 
 #: ../../library/logging.rst:318
 msgid ""
 "2006-02-08 22:20:02,165 192.168.0.1 fbloggs  Protocol problem: connection "
 "reset"
 msgstr ""
+"2006-02-08 22:20:02,165 192.168.0.1 fbloggs  Protocol problem: connection "
+"reset"
 
 #: ../../library/logging.rst:322
 msgid ""
@@ -468,6 +683,10 @@ msgid ""
 "used by the logging system. (See the section on :ref:`logrecord-attributes` "
 "for more information on which keys are used by the logging system.)"
 msgstr ""
+"Die Schlüssel im Dictionary, das in *extra* übergeben wird, sollten nicht "
+"mit den Schlüsseln kollidieren, die das Logging-System verwendet. (Welche "
+"Schlüssel das Logging-System verwendet, steht im Abschnitt :ref:`logrecord-"
+"attributes`.)"
 
 #: ../../library/logging.rst:326
 msgid ""
@@ -479,6 +698,13 @@ msgid ""
 "formatting exception will occur. So in this case, you always need to pass "
 "the *extra* dictionary with these keys."
 msgstr ""
+"Wenn du diese Attribute in geloggten Meldungen verwenden willst, musst du "
+"etwas Sorgfalt walten lassen. Im obigen Beispiel wurde "
+"der :class:`Formatter` zum Beispiel mit einer Formatzeichenkette "
+"eingerichtet, die im Attribut-Dictionary des :class:`LogRecord` „clientip“ "
+"und „user“ erwartet. Fehlen diese, wird die Meldung nicht geloggt, weil eine "
+"Ausnahme bei der Zeichenkettenformatierung auftritt. In diesem Fall musst du "
+"das Dictionary *extra* mit diesen Schlüsseln also immer übergeben."
 
 #: ../../library/logging.rst:333
 msgid ""
@@ -490,6 +716,13 @@ msgid ""
 "likely that specialized :class:`Formatter`\\ s would be used with "
 "particular :class:`Handler`\\ s."
 msgstr ""
+"Auch wenn das lästig sein kann, ist diese Funktion für spezielle Umstände "
+"gedacht, etwa Server mit mehreren Threads, in denen derselbe Code in vielen "
+"Kontexten läuft und interessante Bedingungen, die auftreten, von diesem "
+"Kontext abhängen (wie im obigen Beispiel die IP-Adresse des entfernten "
+"Clients und der authentifizierte Benutzername). Unter solchen Umständen "
+"würden wahrscheinlich spezialisierte :class:`Formatter` mit "
+"bestimmten :class:`Handler`\\ n verwendet."
 
 #: ../../library/logging.rst:340
 msgid ""
@@ -497,30 +730,38 @@ msgid ""
 "into account the relevant :attr:`Logger.propagate` attributes), the message "
 "will be sent to the handler set on :data:`lastResort`."
 msgstr ""
+"Ist an diesen Logger (oder einen seiner Vorfahren, unter Berücksichtigung "
+"der relevanten Attribute :attr:`Logger.propagate`) kein Handler angehängt, "
+"wird die Meldung an den Handler gesendet, der in :data:`lastResort` gesetzt "
+"ist."
 
 #: ../../library/logging.rst:344
 msgid "The *stack_info* parameter was added."
-msgstr ""
+msgstr "Der Parameter *stack_info* wurde hinzugefügt."
 
 #: ../../library/logging.rst:347
 msgid "The *exc_info* parameter can now accept exception instances."
-msgstr ""
+msgstr "Der Parameter *exc_info* kann jetzt Ausnahmeinstanzen akzeptieren."
 
 #: ../../library/logging.rst:350
 msgid "The *stacklevel* parameter was added."
-msgstr ""
+msgstr "Der Parameter *stacklevel* wurde hinzugefügt."
 
 #: ../../library/logging.rst:356
 msgid ""
 "Logs a message with level :const:`INFO` on this logger. The arguments are "
 "interpreted as for :meth:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`INFO` auf diesem Logger. Die "
+"Argumente werden wie bei :meth:`debug` interpretiert."
 
 #: ../../library/logging.rst:362
 msgid ""
 "Logs a message with level :const:`WARNING` on this logger. The arguments are "
 "interpreted as for :meth:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`WARNING` auf diesem Logger. Die "
+"Argumente werden wie bei :meth:`debug` interpretiert."
 
 #: ../../library/logging.rst:365
 msgid ""
@@ -528,24 +769,33 @@ msgid ""
 "``warning``. As ``warn`` is deprecated, please do not use it - use "
 "``warning`` instead."
 msgstr ""
+"Es gibt eine veraltete Methode ``warn``, die funktional mit ``warning`` "
+"identisch ist. Da ``warn`` veraltet ist, verwende sie bitte nicht -- "
+"verwende stattdessen ``warning``."
 
 #: ../../library/logging.rst:371
 msgid ""
 "Logs a message with level :const:`ERROR` on this logger. The arguments are "
 "interpreted as for :meth:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`ERROR` auf diesem Logger. Die "
+"Argumente werden wie bei :meth:`debug` interpretiert."
 
 #: ../../library/logging.rst:377
 msgid ""
 "Logs a message with level :const:`CRITICAL` on this logger. The arguments "
 "are interpreted as for :meth:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`CRITICAL` auf diesem Logger. Die "
+"Argumente werden wie bei :meth:`debug` interpretiert."
 
 #: ../../library/logging.rst:383
 msgid ""
 "Logs a message with integer level *level* on this logger. The other "
 "arguments are interpreted as for :meth:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem ganzzahligen Level *level* auf diesem Logger. Die "
+"übrigen Argumente werden wie bei :meth:`debug` interpretiert."
 
 #: ../../library/logging.rst:389
 msgid ""
@@ -553,14 +803,18 @@ msgid ""
 "interpreted as for :meth:`debug`. Exception info is added to the logging "
 "message. This method should only be called from an exception handler."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`ERROR` auf diesem Logger. Die "
+"Argumente werden wie bei :meth:`debug` interpretiert. Ausnahmeinformationen "
+"werden zur Logging-Meldung hinzugefügt. Diese Methode sollte nur aus einem "
+"Ausnahmebehandler aufgerufen werden."
 
 #: ../../library/logging.rst:396
 msgid "Adds the specified filter *filter* to this logger."
-msgstr ""
+msgstr "Fügt diesem Logger den angegebenen Filter *filter* hinzu."
 
 #: ../../library/logging.rst:401
 msgid "Removes the specified filter *filter* from this logger."
-msgstr ""
+msgstr "Entfernt den angegebenen Filter *filter* von diesem Logger."
 
 #: ../../library/logging.rst:406
 msgid ""
@@ -570,14 +824,20 @@ msgid ""
 "be processed (passed to handlers). If one returns a false value, no further "
 "processing of the record occurs."
 msgstr ""
+"Wendet die Filter dieses Loggers auf den Record an und gibt ``True`` zurück, "
+"wenn der Record verarbeitet werden soll. Die Filter werden der Reihe nach "
+"befragt, bis einer von ihnen einen falschen Wert zurückgibt. Gibt keiner "
+"einen falschen Wert zurück, wird der Record verarbeitet (an Handler "
+"weitergegeben). Gibt einer einen falschen Wert zurück, findet keine weitere "
+"Verarbeitung des Records statt."
 
 #: ../../library/logging.rst:415
 msgid "Adds the specified handler *hdlr* to this logger."
-msgstr ""
+msgstr "Fügt diesem Logger den angegebenen Handler *hdlr* hinzu."
 
 #: ../../library/logging.rst:420
 msgid "Removes the specified handler *hdlr* from this logger."
-msgstr ""
+msgstr "Entfernt den angegebenen Handler *hdlr* von diesem Logger."
 
 #: ../../library/logging.rst:425
 msgid ""
@@ -585,6 +845,10 @@ msgid ""
 "line number, function name and stack information as a 4-element tuple. The "
 "stack information is returned as ``None`` unless *stack_info* is ``True``."
 msgstr ""
+"Findet den Quelldateinamen und die Zeilennummer des Aufrufers. Gibt den "
+"Dateinamen, die Zeilennummer, den Funktionsnamen und die Stack-Informationen "
+"als 4-Tupel zurück. Die Stack-Informationen werden als ``None`` "
+"zurückgegeben, sofern *stack_info* nicht ``True`` ist."
 
 #: ../../library/logging.rst:429
 msgid ""
@@ -595,6 +859,13 @@ msgid ""
 "in the event log refers not to the helper/wrapper code, but to the code that "
 "calls it."
 msgstr ""
+"Der Parameter *stacklevel* wird von dem Code übergeben, der :meth:`debug` "
+"und andere APIs aufruft. Ist er größer als 1, wird der Überschuss verwendet, "
+"um Stack-Frames zu überspringen, bevor die zurückzugebenden Werte bestimmt "
+"werden. Das ist im Allgemeinen nützlich, wenn Logging-APIs aus Hilfs- oder "
+"Wrapper-Code aufgerufen werden, damit sich die Informationen im "
+"Ereignisprotokoll nicht auf den Hilfs- oder Wrapper-Code beziehen, sondern "
+"auf den Code, der ihn aufruft."
 
 #: ../../library/logging.rst:439
 msgid ""
@@ -604,12 +875,20 @@ msgid ""
 "created locally. Logger-level filtering is applied "
 "using :meth:`~Logger.filter`."
 msgstr ""
+"Behandelt einen Record, indem er an alle Handler weitergegeben wird, die "
+"diesem Logger und seinen Vorfahren zugeordnet sind (bis ein falscher Wert "
+"von *propagate* gefunden wird). Diese Methode wird für deserialisierte "
+"Records verwendet, die von einem Socket empfangen wurden, sowie für lokal "
+"erzeugte. Die Filterung auf Logger-Ebene wird mit :meth:`~Logger.filter` "
+"angewendet."
 
 #: ../../library/logging.rst:447
 msgid ""
 "This is a factory method which can be overridden in subclasses to create "
 "specialized :class:`LogRecord` instances."
 msgstr ""
+"Dies ist eine Factory-Methode, die in Unterklassen überschrieben werden "
+"kann, um spezialisierte :class:`LogRecord`-Instanzen zu erzeugen."
 
 #: ../../library/logging.rst:452
 msgid ""
@@ -620,14 +899,20 @@ msgid ""
 "set to false is found - that will be the last logger which is checked for "
 "the existence of handlers."
 msgstr ""
+"Prüft, ob für diesen Logger Handler konfiguriert sind. Dazu wird in diesem "
+"Logger und seinen Eltern in der Logger-Hierarchie nach Handlern gesucht. "
+"Gibt ``True`` zurück, wenn ein Handler gefunden wurde, sonst ``False``. Die "
+"Methode beendet die Suche in der Hierarchie nach oben, sobald ein Logger "
+"gefunden wird, dessen Attribut „propagate“ auf falsch gesetzt ist -- das ist "
+"der letzte Logger, der auf das Vorhandensein von Handlern geprüft wird."
 
 #: ../../library/logging.rst:461
 msgid "Loggers can now be pickled and unpickled."
-msgstr ""
+msgstr "Logger können jetzt serialisiert und deserialisiert werden."
 
 #: ../../library/logging.rst:467
 msgid "Logging Levels"
-msgstr ""
+msgstr "Logging-Level"
 
 #: ../../library/logging.rst:469
 msgid ""
@@ -637,18 +922,23 @@ msgid ""
 "define a level with the same numeric value, it overwrites the predefined "
 "value; the predefined name is lost."
 msgstr ""
+"Die numerischen Werte der Logging-Level stehen in der folgenden Tabelle. Sie "
+"sind vor allem interessant, wenn du eigene Level definieren willst und diese "
+"bestimmte Werte relativ zu den vordefinierten Leveln haben sollen. "
+"Definierst du einen Level mit demselben numerischen Wert, überschreibt er "
+"den vordefinierten Wert, und der vordefinierte Name geht verloren."
 
 #: ../../library/logging.rst:476
 msgid "Level"
-msgstr ""
+msgstr "Level"
 
 #: ../../library/logging.rst:476
 msgid "Numeric value"
-msgstr ""
+msgstr "Numerischer Wert"
 
 #: ../../library/logging.rst:476
 msgid "What it means / When to use it"
-msgstr ""
+msgstr "Bedeutung / Wann zu verwenden"
 
 #: ../../library/logging.rst:478
 msgid "0"
@@ -660,28 +950,34 @@ msgid ""
 "determine the effective level. If that still resolves to :const:`!NOTSET`, "
 "then all events are logged. When set on a handler, all events are handled."
 msgstr ""
+"Bei Verwendung an einem Logger zeigt es an, dass Vorfahren-Logger befragt "
+"werden sollen, um den effektiven Level zu bestimmen. Ergibt das immer "
+"noch :const:`!NOTSET`, werden alle Ereignisse geloggt. Bei Verwendung an "
+"einem Handler werden alle Ereignisse behandelt."
 
 #: ../../library/logging.rst:486
 msgid "10"
-msgstr ""
+msgstr "10"
 
 #: ../../library/logging.rst:486
 msgid ""
 "Detailed information, typically only of interest to a developer trying to "
 "diagnose a problem."
 msgstr ""
+"Detaillierte Informationen, die typischerweise nur für einen Entwickler "
+"interessant sind, der ein Problem diagnostizieren will."
 
 #: ../../library/logging.rst:490
 msgid "20"
-msgstr ""
+msgstr "20"
 
 #: ../../library/logging.rst:490
 msgid "Confirmation that things are working as expected."
-msgstr ""
+msgstr "Bestätigung, dass die Dinge wie erwartet funktionieren."
 
 #: ../../library/logging.rst:493
 msgid "30"
-msgstr ""
+msgstr "30"
 
 #: ../../library/logging.rst:493
 msgid ""
@@ -689,30 +985,37 @@ msgid ""
 "occur in the near future (e.g. 'disk space low'). The software is still "
 "working as expected."
 msgstr ""
+"Ein Hinweis darauf, dass etwas Unerwartetes passiert ist oder in naher "
+"Zukunft ein Problem auftreten könnte (z. B. „Speicherplatz knapp“). Die "
+"Software arbeitet weiterhin wie erwartet."
 
 #: ../../library/logging.rst:500
 msgid "40"
-msgstr ""
+msgstr "40"
 
 #: ../../library/logging.rst:500
 msgid ""
 "Due to a more serious problem, the software has not been able to perform "
 "some function."
 msgstr ""
+"Aufgrund eines schwerwiegenderen Problems konnte die Software eine Funktion "
+"nicht ausführen."
 
 #: ../../library/logging.rst:504
 msgid "50"
-msgstr ""
+msgstr "50"
 
 #: ../../library/logging.rst:504
 msgid ""
 "A serious error, indicating that the program itself may be unable to "
 "continue running."
 msgstr ""
+"Ein schwerer Fehler, der anzeigt, dass das Programm selbst möglicherweise "
+"nicht weiterlaufen kann."
 
 #: ../../library/logging.rst:513
 msgid "Handler Objects"
-msgstr ""
+msgstr "Handler-Objekte"
 
 #: ../../library/logging.rst:515
 msgid ""
@@ -721,6 +1024,10 @@ msgid ""
 "base for more useful subclasses. However, the :meth:`!__init__` method in "
 "subclasses needs to call :meth:`Handler.__init__`."
 msgstr ""
+"Handler haben die folgenden Attribute und Methoden. Beachte, "
+"dass :class:`Handler` nie direkt instanziiert wird. Diese Klasse dient als "
+"Basis für nützlichere Unterklassen. Die Methode :meth:`!__init__` in "
+"Unterklassen muss jedoch :meth:`Handler.__init__` aufrufen."
 
 #: ../../library/logging.rst:524
 msgid ""
@@ -728,20 +1035,27 @@ msgid ""
 "list of filters to the empty list and creating a lock "
 "(using :meth:`createLock`) for serializing access to an I/O mechanism."
 msgstr ""
+"Initialisiert die :class:`Handler`-Instanz, indem ihr Level gesetzt, die "
+"Liste der Filter auf die leere Liste gesetzt und eine Sperre "
+"(mit :meth:`createLock`) zum Serialisieren des Zugriffs auf einen E/A-"
+"Mechanismus erzeugt wird."
 
 #: ../../library/logging.rst:531
 msgid ""
 "Initializes a thread lock which can be used to serialize access to "
 "underlying I/O functionality which may not be threadsafe."
 msgstr ""
+"Initialisiert eine Thread-Sperre, die sich verwenden lässt, um den Zugriff "
+"auf zugrunde liegende E/A-Funktionalität zu serialisieren, die "
+"möglicherweise nicht thread-sicher ist."
 
 #: ../../library/logging.rst:537
 msgid "Acquires the thread lock created with :meth:`createLock`."
-msgstr ""
+msgstr "Erwirbt die mit :meth:`createLock` erzeugte Thread-Sperre."
 
 #: ../../library/logging.rst:542
 msgid "Releases the thread lock acquired with :meth:`acquire`."
-msgstr ""
+msgstr "Gibt die mit :meth:`acquire` erworbene Thread-Sperre frei."
 
 #: ../../library/logging.rst:547
 msgid ""
@@ -749,26 +1063,35 @@ msgid ""
 "less severe than *level* will be ignored. When a handler is created, the "
 "level is set to :const:`NOTSET` (which causes all messages to be processed)."
 msgstr ""
+"Setzt den Schwellenwert für diesen Handler auf *level*. Logging-Meldungen, "
+"die weniger schwerwiegend als *level* sind, werden ignoriert. Wird ein "
+"Handler erzeugt, wird der Level auf :const:`NOTSET` gesetzt (was dazu führt, "
+"dass alle Meldungen verarbeitet werden)."
 
 #: ../../library/logging.rst:554
 msgid ""
 "The *level* parameter now accepts a string representation of the level such "
 "as 'INFO' as an alternative to the integer constants such as :const:`INFO`."
 msgstr ""
+"Der Parameter *level* akzeptiert jetzt eine Zeichenkettendarstellung des "
+"Levels wie ``'INFO'`` als Alternative zu den ganzzahligen Konstanten "
+"wie :const:`INFO`."
 
 #: ../../library/logging.rst:562
 msgid ""
 "Sets the formatter for this handler to *fmt*. The *fmt* argument must be "
 "a :class:`Formatter` instance or ``None``."
 msgstr ""
+"Setzt den Formatter für diesen Handler auf *fmt*. Das Argument *fmt* muss "
+"eine :class:`Formatter`-Instanz oder ``None`` sein."
 
 #: ../../library/logging.rst:568
 msgid "Adds the specified filter *filter* to this handler."
-msgstr ""
+msgstr "Fügt diesem Handler den angegebenen Filter *filter* hinzu."
 
 #: ../../library/logging.rst:573
 msgid "Removes the specified filter *filter* from this handler."
-msgstr ""
+msgstr "Entfernt den angegebenen Filter *filter* von diesem Handler."
 
 #: ../../library/logging.rst:578
 msgid ""
@@ -778,12 +1101,19 @@ msgid ""
 "be emitted. If one returns a false value, the handler will not emit the "
 "record."
 msgstr ""
+"Wendet die Filter dieses Handlers auf den Record an und gibt ``True`` "
+"zurück, wenn der Record verarbeitet werden soll. Die Filter werden der Reihe "
+"nach befragt, bis einer von ihnen einen falschen Wert zurückgibt. Gibt "
+"keiner einen falschen Wert zurück, wird der Record ausgegeben. Gibt einer "
+"einen falschen Wert zurück, gibt der Handler den Record nicht aus."
 
 #: ../../library/logging.rst:587
 msgid ""
 "Ensure all logging output has been flushed. This version does nothing and is "
 "intended to be implemented by subclasses."
 msgstr ""
+"Stellt sicher, dass alle Logging-Ausgaben geleert wurden. Diese Version tut "
+"nichts und ist dafür gedacht, von Unterklassen implementiert zu werden."
 
 #: ../../library/logging.rst:593
 msgid ""
@@ -791,12 +1121,17 @@ msgid ""
 "removes the handler from an internal map of handlers, which is used for "
 "handler lookup by name."
 msgstr ""
+"Räumt alle vom Handler verwendeten Ressourcen auf. Diese Version erzeugt "
+"keine Ausgabe, entfernt aber den Handler aus einer internen Zuordnung von "
+"Handlern, die für das Nachschlagen von Handlern nach Namen verwendet wird."
 
 #: ../../library/logging.rst:597
 msgid ""
 "Subclasses should ensure that this gets called from overridden :meth:`close` "
 "methods."
 msgstr ""
+"Unterklassen sollten sicherstellen, dass dies von "
+"überschriebenen :meth:`close`-Methoden aufgerufen wird."
 
 #: ../../library/logging.rst:603
 msgid ""
@@ -804,6 +1139,9 @@ msgid ""
 "may have been added to the handler. Wraps the actual emission of the record "
 "with acquisition/release of the I/O thread lock."
 msgstr ""
+"Gibt den angegebenen Logging-Record bedingt aus, abhängig von Filtern, die "
+"dem Handler möglicherweise hinzugefügt wurden. Umschließt die tatsächliche "
+"Ausgabe des Records mit dem Erwerben und Freigeben der E/A-Thread-Sperre."
 
 #: ../../library/logging.rst:610
 msgid ""
@@ -818,12 +1156,24 @@ msgid ""
 "of :data:`raiseExceptions` is ``True``, as that is more useful during "
 "development)."
 msgstr ""
+"Diese Methode sollte von Handlern aufgerufen werden, wenn während eines "
+"Aufrufs von :meth:`emit` eine Ausnahme auftritt. Ist das "
+"Attribut :data:`raiseExceptions` auf Modulebene ``False``, werden Ausnahmen "
+"stillschweigend ignoriert. Das ist bei einem Logging-System meist erwünscht "
+"-- die meisten Benutzer kümmern sich nicht um Fehler im Logging-System, sie "
+"interessieren sich mehr für Anwendungsfehler. Du könntest dies aber durch "
+"einen eigenen Handler ersetzen, wenn du möchtest. Der angegebene Record ist "
+"der, der verarbeitet wurde, als die Ausnahme auftrat. (Der Standardwert "
+"von :data:`raiseExceptions` ist ``True``, da das bei der Entwicklung "
+"nützlicher ist.)"
 
 #: ../../library/logging.rst:623
 msgid ""
 "Do formatting for a record - if a formatter is set, use it. Otherwise, use "
 "the default formatter for the module."
 msgstr ""
+"Formatiert einen Record -- ist ein Formatter gesetzt, wird er verwendet. "
+"Andernfalls wird der Standard-Formatter des Moduls verwendet."
 
 #: ../../library/logging.rst:629
 msgid ""
@@ -831,6 +1181,9 @@ msgid ""
 "version is intended to be implemented by subclasses and so raises "
 "a :exc:`NotImplementedError`."
 msgstr ""
+"Tut alles Nötige, um den angegebenen Logging-Record tatsächlich zu loggen. "
+"Diese Version ist dafür gedacht, von Unterklassen implementiert zu werden, "
+"und löst daher eine :exc:`NotImplementedError` aus."
 
 #: ../../library/logging.rst:633
 msgid ""
@@ -840,12 +1193,21 @@ msgid ""
 "logging API which might do locking, because that might result in a deadlock. "
 "Specifically:"
 msgstr ""
+"Diese Methode wird aufgerufen, nachdem eine Sperre auf Handler-Ebene "
+"erworben wurde, die freigegeben wird, nachdem diese Methode zurückgekehrt "
+"ist. Wenn du diese Methode überschreibst, beachte, dass du vorsichtig sein "
+"solltest, wenn du etwas aufrufst, das andere Teile der Logging-API aufruft, "
+"die sperren könnten, weil das zu einer Pattsituation führen kann. "
+"Insbesondere:"
 
 #: ../../library/logging.rst:639
 msgid ""
 "Logging configuration APIs acquire the module-level lock, and then "
 "individual handler-level locks as those handlers are configured."
 msgstr ""
+"Logging-Konfigurations-APIs erwerben die Sperre auf Modulebene und dann "
+"einzelne Sperren auf Handler-Ebene, während diese Handler konfiguriert "
+"werden."
 
 #: ../../library/logging.rst:642
 msgid ""
@@ -856,21 +1218,33 @@ msgid ""
 "the module-level lock *after* the handler-level lock (because in this "
 "method, the handler-level lock has already been acquired)."
 msgstr ""
+"Viele Logging-APIs sperren die Sperre auf Modulebene. Wird eine solche API "
+"aus dieser Methode aufgerufen, kann das zu einer Pattsituation führen, wenn "
+"in einem anderen Thread ein Konfigurationsaufruf erfolgt, weil dieser Thread "
+"versucht, die Sperre auf Modulebene *vor* der Sperre auf Handler-Ebene zu "
+"erwerben, während dieser Thread versucht, die Sperre auf Modulebene *nach* "
+"der Sperre auf Handler-Ebene zu erwerben (weil in dieser Methode die Sperre "
+"auf Handler-Ebene bereits erworben wurde)."
 
 #: ../../library/logging.rst:649
 msgid ""
 "For a list of handlers included as standard, see :mod:`logging.handlers`."
 msgstr ""
+"Eine Liste der standardmäßig enthaltenen Handler "
+"siehe :mod:`logging.handlers`."
 
 #: ../../library/logging.rst:654
 msgid "Formatter Objects"
-msgstr ""
+msgstr "Formatter-Objekte"
 
 #: ../../library/logging.rst:660
 msgid ""
 "Responsible for converting a :class:`LogRecord` to an output string to be "
 "interpreted by a human or external system."
 msgstr ""
+"Verantwortlich für die Umwandlung eines :class:`LogRecord` in eine "
+"Ausgabezeichenkette, die von einem Menschen oder einem externen System "
+"interpretiert werden soll."
 
 #: ../../library/logging.rst:0
 msgid "Parameters"
@@ -883,12 +1257,18 @@ msgid ""
 "object's :ref:`logrecord-attributes`. If not specified, ``'%(message)s'`` is "
 "used, which is just the logged message."
 msgstr ""
+"Eine Formatzeichenkette im angegebenen *style* für die geloggte Ausgabe als "
+"Ganzes. Die möglichen Mapping-Schlüssel stammen aus den :ref:`logrecord-"
+"attributes` des :class:`LogRecord`-Objekts. Ohne Angabe wird ``'%"
+"(message)s'`` verwendet, was einfach die geloggte Meldung ist."
 
 #: ../../library/logging.rst:671
 msgid ""
 "A format string for the date/time portion of the logged output. If not "
 "specified, the default described in :meth:`formatTime` is used."
 msgstr ""
+"Eine Formatzeichenkette für den Datums- und Zeitteil der geloggten Ausgabe. "
+"Ohne Angabe wird der in :meth:`formatTime` beschriebene Standard verwendet."
 
 #: ../../library/logging.rst:675
 msgid ""
@@ -900,6 +1280,14 @@ msgid ""
 "methods. However, there are :ref:`other ways <formatting-styles>` to use "
 "``{``- and ``$``-formatting for log messages."
 msgstr ""
+"Kann ``'%'``, ``'{'`` oder ``'$'`` sein und bestimmt, wie die "
+"Formatzeichenkette mit ihren Daten zusammengeführt wird: mit einer "
+"der :ref:`old-string-formatting` (``%``), :meth:`str.format` (``{``) "
+"oder :class:`string.Template` (``$``). Das gilt nur für *fmt* (z. B. ``'%"
+"(message)s'`` gegenüber ``'{message}'``), nicht für die eigentlichen Logging-"
+"Meldungen, die an die Logging-Methoden übergeben werden. Es gibt "
+"jedoch :ref:`andere Wege <formatting-styles>`, ``{``- und ``$``-Formatierung "
+"für Logging-Meldungen zu verwenden."
 
 #: ../../library/logging.rst:685
 msgid ""
@@ -907,24 +1295,29 @@ msgid ""
 "raise a :exc:`ValueError`; for example, ``logging.Formatter('%(asctime)s - %"
 "(message)s', style='{')``."
 msgstr ""
+"Ist es ``True`` (der Standardwert), lösen falsche oder nicht "
+"zusammenpassende Angaben für *fmt* und *style* eine :exc:`ValueError` aus, "
+"zum Beispiel ``logging.Formatter('%(asctime)s - %(message)s', style='{')``."
 
 #: ../../library/logging.rst:690
 msgid ""
 "A dictionary with default values to use in custom fields. For example, "
 "``logging.Formatter('%(ip)s %(message)s', defaults={\"ip\": None})``"
 msgstr ""
+"Ein Dictionary mit Standardwerten für eigene Felder. Zum Beispiel "
+"``logging.Formatter('%(ip)s %(message)s', defaults={\"ip\": None})``"
 
 #: ../../library/logging.rst:695
 msgid "Added the *style* parameter."
-msgstr ""
+msgstr "Der Parameter *style* wurde hinzugefügt."
 
 #: ../../library/logging.rst:698
 msgid "Added the *validate* parameter."
-msgstr ""
+msgstr "Der Parameter *validate* wurde hinzugefügt."
 
 #: ../../library/logging.rst:701
 msgid "Added the *defaults* parameter."
-msgstr ""
+msgstr "Der Parameter *defaults* wurde hinzugefügt."
 
 #: ../../library/logging.rst:707
 msgid ""
@@ -944,12 +1337,32 @@ msgid ""
 "the next formatter to handle the event doesn't use the cached value, but "
 "recalculates it afresh."
 msgstr ""
+"Das Attribut-Dictionary des Records wird als Operand einer Zeichenketten-"
+"Formatierung verwendet. Gibt die resultierende Zeichenkette zurück. Vor dem "
+"Formatieren des Dictionarys werden einige vorbereitende Schritte ausgeführt. "
+"Das Attribut *message* des Records wird mit *msg* % *args* berechnet. "
+"Enthält die Formatzeichenkette ``'(asctime)'``, wird :meth:`formatTime` "
+"aufgerufen, um die Ereigniszeit zu formatieren. Gibt es "
+"Ausnahmeinformationen, werden sie mit :meth:`formatException` formatiert und "
+"an die Meldung angehängt. Beachte, dass die formatierten "
+"Ausnahmeinformationen im Attribut *exc_text* zwischengespeichert werden. Das "
+"ist nützlich, weil sich die Ausnahmeinformationen serialisieren und über die "
+"Leitung senden lassen, aber du solltest vorsichtig sein, wenn du mehr als "
+"eine :class:`Formatter`-Unterklasse hast, die die Formatierung von "
+"Ausnahmeinformationen anpasst. In diesem Fall musst du den "
+"zwischengespeicherten Wert löschen (indem du das Attribut *exc_text* auf "
+"``None`` setzt), nachdem ein Formatter seine Formatierung erledigt hat, "
+"damit der nächste Formatter, der das Ereignis behandelt, nicht den "
+"zwischengespeicherten Wert verwendet, sondern ihn neu berechnet."
 
 #: ../../library/logging.rst:723
 msgid ""
 "If stack information is available, it's appended after the exception "
 "information, using :meth:`formatStack` to transform it if necessary."
 msgstr ""
+"Sind Stack-Informationen verfügbar, werden sie nach den "
+"Ausnahmeinformationen angehängt, wobei sie bei Bedarf "
+"mit :meth:`formatStack` umgewandelt werden."
 
 #: ../../library/logging.rst:729
 msgid ""
@@ -963,6 +1376,16 @@ msgid ""
 "the :func:`time.strftime` documentation.  An example time in this format is "
 "``2003-01-23 00:29:50,411``.  The resulting string is returned."
 msgstr ""
+"Diese Methode sollte von :meth:`format` aus von einem Formatter aufgerufen "
+"werden, der eine formatierte Zeit verwenden will. Diese Methode kann in "
+"Formattern überschrieben werden, um besondere Anforderungen zu erfüllen, "
+"aber das Grundverhalten ist wie folgt: Ist *datefmt* (eine Zeichenkette) "
+"angegeben, wird sie mit :func:`time.strftime` verwendet, um die "
+"Erstellungszeit des Records zu formatieren. Andernfalls wird das Format '%Y-"
+"%m-%d %H:%M:%S,uuu' verwendet, wobei der Teil uuu ein Millisekundenwert ist "
+"und die anderen Buchstaben der Dokumentation von :func:`time.strftime` "
+"entsprechen. Eine Beispielzeit in diesem Format ist ``2003-01-23 "
+"00:29:50,411``. Die resultierende Zeichenkette wird zurückgegeben."
 
 #: ../../library/logging.rst:739
 msgid ""
@@ -973,6 +1396,14 @@ msgid ""
 "change it for all formatters, for example if you want all logging times to "
 "be shown in GMT, set the ``converter`` attribute in the ``Formatter`` class."
 msgstr ""
+"Diese Funktion verwendet eine vom Benutzer konfigurierbare Funktion, um die "
+"Erstellungszeit in ein Tupel umzuwandeln. Standardmäßig "
+"wird :func:`time.localtime` verwendet. Um das für eine bestimmte Formatter-"
+"Instanz zu ändern, setze das Attribut ``converter`` auf eine Funktion mit "
+"derselben Signatur wie :func:`time.localtime` oder :func:`time.gmtime`. Um "
+"es für alle Formatter zu ändern, zum Beispiel wenn alle Logging-Zeiten in "
+"GMT angezeigt werden sollen, setze das Attribut ``converter`` in der Klasse "
+"``Formatter``."
 
 #: ../../library/logging.rst:747
 msgid ""
@@ -988,10 +1419,21 @@ msgid ""
 "(for the strftime format string) and ``default_msec_format`` (for appending "
 "the millisecond value)."
 msgstr ""
+"Früher war das Standardformat wie in diesem Beispiel fest einprogrammiert: "
+"``2010-09-06 22:38:15,292``, wobei der Teil vor dem Komma von einer strftime-"
+"Formatzeichenkette (``'%Y-%m-%d %H:%M:%S'``) behandelt wird und der Teil "
+"nach dem Komma ein Millisekundenwert ist. Da strftime keinen Format-"
+"Platzhalter für Millisekunden hat, wird der Millisekundenwert mit einer "
+"anderen Formatzeichenkette angehängt, ``'%s,%03d'`` --- und beide "
+"Formatzeichenketten waren in dieser Methode fest einprogrammiert. Mit der "
+"Änderung sind diese Zeichenketten als Attribute auf Klassenebene definiert, "
+"die bei Bedarf auf Instanzebene überschrieben werden können. Die Namen der "
+"Attribute sind ``default_time_format`` (für die strftime-Formatzeichenkette) "
+"und ``default_msec_format`` (zum Anhängen des Millisekundenwerts)."
 
 #: ../../library/logging.rst:760
 msgid "The ``default_msec_format`` can be ``None``."
-msgstr ""
+msgstr "``default_msec_format`` kann ``None`` sein."
 
 #: ../../library/logging.rst:765
 msgid ""
@@ -1000,6 +1442,11 @@ msgid ""
 "just uses :func:`traceback.print_exception`. The resulting string is "
 "returned."
 msgstr ""
+"Formatiert die angegebenen Ausnahmeinformationen (ein Standard-"
+"Ausnahmetupel, wie es :func:`sys.exc_info` zurückgibt) als Zeichenkette. "
+"Diese Standardimplementierung verwendet "
+"einfach :func:`traceback.print_exception`. Die resultierende Zeichenkette "
+"wird zurückgegeben."
 
 #: ../../library/logging.rst:772
 msgid ""
@@ -1007,6 +1454,10 @@ msgid ""
 "by :func:`traceback.print_stack`, but with the last newline removed) as a "
 "string. This default implementation just returns the input value."
 msgstr ""
+"Formatiert die angegebenen Stack-Informationen (eine Zeichenkette, wie "
+"sie :func:`traceback.print_stack` zurückgibt, aber ohne den letzten "
+"Zeilenumbruch) als Zeichenkette. Diese Standardimplementierung gibt einfach "
+"den Eingabewert zurück."
 
 #: ../../library/logging.rst:778
 msgid ""
@@ -1016,6 +1467,11 @@ msgid ""
 "specified, the default formatter (which just outputs the event message) is "
 "used as the line formatter."
 msgstr ""
+"Eine Basisklasse für Formatter, die sich zum Ableiten eignet, wenn du eine "
+"Reihe von Records formatieren willst. Du kannst eine :class:`Formatter`-"
+"Instanz übergeben, die du zum Formatieren jeder Zeile (die einem einzelnen "
+"Record entspricht) verwenden willst. Ohne Angabe wird der Standard-Formatter "
+"(der nur die Ereignismeldung ausgibt) als Zeilen-Formatter verwendet."
 
 #: ../../library/logging.rst:786
 msgid ""
@@ -1024,6 +1480,10 @@ msgid ""
 "specific behaviour, e.g. to show the count of records, a title or a "
 "separator line."
 msgstr ""
+"Gibt einen Kopf für eine Liste von *records* zurück. Die "
+"Basisimplementierung gibt einfach die leere Zeichenkette zurück. Du musst "
+"diese Methode überschreiben, wenn du ein bestimmtes Verhalten willst, z. B. "
+"um die Anzahl der Records, einen Titel oder eine Trennzeile anzuzeigen."
 
 #: ../../library/logging.rst:793
 msgid ""
@@ -1031,6 +1491,10 @@ msgid ""
 "returns the empty string. You will need to override this method if you want "
 "specific behaviour, e.g. to show the count of records or a separator line."
 msgstr ""
+"Gibt einen Fuß für eine Liste von *records* zurück. Die Basisimplementierung "
+"gibt einfach die leere Zeichenkette zurück. Du musst diese Methode "
+"überschreiben, wenn du ein bestimmtes Verhalten willst, z. B. um die Anzahl "
+"der Records oder eine Trennzeile anzuzeigen."
 
 #: ../../library/logging.rst:800
 msgid ""
@@ -1039,10 +1503,14 @@ msgid ""
 "concatenation of the header, each record formatted with the line formatter, "
 "and the footer."
 msgstr ""
+"Gibt formatierten Text für eine Liste von *records* zurück. Die "
+"Basisimplementierung gibt einfach die leere Zeichenkette zurück, wenn es "
+"keine Records gibt. Andernfalls gibt sie die Aneinanderreihung von Kopf, "
+"jedem mit dem Zeilen-Formatter formatierten Record und Fuß zurück."
 
 #: ../../library/logging.rst:808
 msgid "Filter Objects"
-msgstr ""
+msgstr "Filter-Objekte"
 
 #: ../../library/logging.rst:810
 msgid ""
@@ -1053,6 +1521,13 @@ msgid ""
 "loggers 'A.B', 'A.B.C', 'A.B.C.D', 'A.B.D' etc. but not 'A.BB', 'B.A.B' etc. "
 "If initialized with the empty string, all events are passed."
 msgstr ""
+"``Filters`` können von ``Handlers`` und ``Loggers`` für anspruchsvollere "
+"Filterung verwendet werden, als Level sie bieten. Die Basisklasse für Filter "
+"lässt nur Ereignisse zu, die unterhalb eines bestimmten Punkts in der Logger-"
+"Hierarchie liegen. Ein mit 'A.B' initialisierter Filter lässt zum Beispiel "
+"Ereignisse zu, die von den Loggern 'A.B', 'A.B.C', 'A.B.C.D', 'A.B.D' usw. "
+"geloggt wurden, aber nicht von 'A.BB', 'B.A.B' usw. Wird er mit der leeren "
+"Zeichenkette initialisiert, werden alle Ereignisse durchgelassen."
 
 #: ../../library/logging.rst:820
 msgid ""
@@ -1061,6 +1536,10 @@ msgid ""
 "allowed through the filter. If *name* is the empty string, allows every "
 "event."
 msgstr ""
+"Gibt eine Instanz der Klasse :class:`Filter` zurück. Ist *name* angegeben, "
+"benennt es einen Logger, dessen Ereignisse zusammen mit denen seiner Kinder "
+"vom Filter durchgelassen werden. Ist *name* die leere Zeichenkette, wird "
+"jedes Ereignis zugelassen."
 
 #: ../../library/logging.rst:827
 msgid ""
@@ -1069,6 +1548,10 @@ msgid ""
 "different record instance which will replace the original log record in any "
 "future processing of the event."
 msgstr ""
+"Soll der angegebene Record geloggt werden? Gibt false für nein, true für ja "
+"zurück. Filter können Log-Records an Ort und Stelle ändern oder eine völlig "
+"andere Record-Instanz zurückgeben, die den ursprünglichen Log-Record bei "
+"jeder weiteren Verarbeitung des Ereignisses ersetzt."
 
 #: ../../library/logging.rst:832
 msgid ""
@@ -1079,12 +1562,22 @@ msgid ""
 "generated by descendant loggers will not be filtered by a logger's filter "
 "setting, unless the filter has also been applied to those descendant loggers."
 msgstr ""
+"Beachte, dass an Handler angehängte Filter befragt werden, bevor ein "
+"Ereignis vom Handler ausgegeben wird, während an Logger angehängte Filter "
+"immer dann befragt werden, wenn ein Ereignis geloggt wird "
+"(mit :meth:`debug`, :meth:`info` usw.), bevor ein Ereignis an Handler "
+"gesendet wird. Das bedeutet, dass Ereignisse, die von Nachfahren-Loggern "
+"erzeugt wurden, von der Filtereinstellung eines Loggers nicht gefiltert "
+"werden, es sei denn, der Filter wurde auch auf diese Nachfahren-Logger "
+"angewendet."
 
 #: ../../library/logging.rst:839
 msgid ""
 "You don't actually need to subclass ``Filter``: you can pass any instance "
 "which has a ``filter`` method with the same semantics."
 msgstr ""
+"Du musst ``Filter`` eigentlich nicht ableiten: Du kannst jede Instanz "
+"übergeben, die eine Methode ``filter`` mit derselben Semantik hat."
 
 #: ../../library/logging.rst:842
 msgid ""
@@ -1096,6 +1589,15 @@ msgid ""
 "callable and called with the record as the single parameter. The returned "
 "value should conform to that returned by :meth:`~Filter.filter`."
 msgstr ""
+"Du musst keine spezialisierten ``Filter``-Klassen erzeugen oder andere "
+"Klassen mit einer Methode ``filter`` verwenden: Du kannst eine Funktion "
+"(oder ein anderes Callable) als Filter verwenden. Die Filterlogik prüft, ob "
+"das Filterobjekt ein Attribut ``filter`` hat: Ist das der Fall, wird "
+"angenommen, dass es ein ``Filter`` ist, und seine "
+"Methode :meth:`~Filter.filter` wird aufgerufen. Andernfalls wird angenommen, "
+"dass es ein Callable ist, und es wird mit dem Record als einzigem Parameter "
+"aufgerufen. Der Rückgabewert sollte dem entsprechen, "
+"den :meth:`~Filter.filter` zurückgibt."
 
 #: ../../library/logging.rst:852
 msgid ""
@@ -1104,6 +1606,10 @@ msgid ""
 "to a :class:`Handler` to modify the log record before it is emitted, without "
 "having side effects on other handlers."
 msgstr ""
+"Du kannst jetzt aus Filtern eine :class:`LogRecord`-Instanz zurückgeben, um "
+"den Log-Record zu ersetzen, statt ihn an Ort und Stelle zu ändern. Dadurch "
+"können an einen :class:`Handler` angehängte Filter den Log-Record ändern, "
+"bevor er ausgegeben wird, ohne Nebenwirkungen auf andere Handler."
 
 #: ../../library/logging.rst:858
 msgid ""
@@ -1116,10 +1622,19 @@ msgid ""
 "needs to be done with some care, but it does allow the injection of "
 "contextual information into logs (see :ref:`filters-contextual`)."
 msgstr ""
+"Obwohl Filter hauptsächlich dazu verwendet werden, Records nach "
+"anspruchsvolleren Kriterien als Leveln zu filtern, bekommen sie jeden Record "
+"zu sehen, der vom Handler oder Logger verarbeitet wird, an den sie angehängt "
+"sind: Das kann nützlich sein, wenn du zum Beispiel zählen willst, wie viele "
+"Records ein bestimmter Logger oder Handler verarbeitet hat, oder Attribute "
+"des verarbeiteten :class:`LogRecord` hinzufügen, ändern oder entfernen "
+"willst. Natürlich muss der LogRecord mit einer gewissen Sorgfalt geändert "
+"werden, aber so lassen sich Kontextinformationen in Logs einschleusen "
+"(siehe :ref:`filters-contextual`)."
 
 #: ../../library/logging.rst:871
 msgid "LogRecord Objects"
-msgstr ""
+msgstr "LogRecord-Objekte"
 
 #: ../../library/logging.rst:873
 msgid ""
@@ -1128,16 +1643,24 @@ msgid ""
 "manually via :func:`makeLogRecord` (for example, from a pickled event "
 "received over the wire)."
 msgstr ""
+":class:`LogRecord`-Instanzen werden vom :class:`Logger` jedes Mal "
+"automatisch erzeugt, wenn etwas geloggt wird, und lassen sich manuell "
+"mit :func:`makeLogRecord` erzeugen (zum Beispiel aus einem über die Leitung "
+"empfangenen serialisierten Ereignis)."
 
 #: ../../library/logging.rst:881
 msgid "Contains all the information pertinent to the event being logged."
 msgstr ""
+"Enthält alle Informationen, die für das geloggte Ereignis relevant sind."
 
 #: ../../library/logging.rst:883
 msgid ""
 "The primary information is passed in *msg* and *args*, which are combined "
 "using ``msg % args`` to create the :attr:`!message` attribute of the record."
 msgstr ""
+"Die primären Informationen werden in *msg* und *args* übergeben, die mit "
+"``msg % args`` kombiniert werden, um das Attribut :attr:`!message` des "
+"Records zu erzeugen."
 
 #: ../../library/logging.rst:887
 msgid ""
@@ -1146,6 +1669,11 @@ msgid ""
 "have this value, even though it may be emitted by a handler attached to a "
 "different (ancestor) logger."
 msgstr ""
+"Der Name des Loggers, der zum Loggen des Ereignisses verwendet wurde, das "
+"dieser :class:`!LogRecord` darstellt. Beachte, dass der Logger-Name "
+"im :class:`!LogRecord` immer diesen Wert hat, auch wenn der Record von einem "
+"Handler ausgegeben wird, der an einen anderen (Vorfahren-)Logger angehängt "
+"ist."
 
 #: ../../library/logging.rst:895
 msgid ""
@@ -1154,15 +1682,22 @@ msgid ""
 "attributes of the LogRecord: :attr:`!levelno` for the numeric value "
 "and :attr:`!levelname` for the corresponding level name."
 msgstr ""
+"Der :ref:`numerische Level <levels>` des Logging-Ereignisses (etwa ``10`` "
+"für ``DEBUG``, ``20`` für ``INFO`` usw.). Beachte, dass dies in *zwei* "
+"Attribute des LogRecord umgewandelt wird: :attr:`!levelno` für den "
+"numerischen Wert und :attr:`!levelname` für den entsprechenden Level-Namen."
 
 #: ../../library/logging.rst:902
 msgid ""
 "The full string path of the source file where the logging call was made."
 msgstr ""
+"Der vollständige Zeichenkettenpfad der Quelldatei, in der der Logging-Aufruf "
+"erfolgte."
 
 #: ../../library/logging.rst:906
 msgid "The line number in the source file where the logging call was made."
 msgstr ""
+"Die Zeilennummer in der Quelldatei, in der der Logging-Aufruf erfolgte."
 
 #: ../../library/logging.rst:910
 msgid ""
@@ -1170,12 +1705,17 @@ msgid ""
 "placeholders for variable data, or an arbitrary object (see :ref:`arbitrary-"
 "object-messages`)."
 msgstr ""
+"Die Ereignisbeschreibung, die eine %-Formatzeichenkette mit Platzhaltern für "
+"variable Daten oder ein beliebiges Objekt sein kann (siehe :ref:`arbitrary-"
+"object-messages`)."
 
 #: ../../library/logging.rst:915
 msgid ""
 "Variable data to merge into the *msg* argument to obtain the event "
 "description."
 msgstr ""
+"Variable Daten, die in das Argument *msg* eingefügt werden, um die "
+"Ereignisbeschreibung zu erhalten."
 
 #: ../../library/logging.rst:919
 msgid ""
@@ -1183,17 +1723,23 @@ msgid ""
 "by :func:`sys.exc_info`, or ``None`` if no exception information is "
 "available."
 msgstr ""
+"Ein Ausnahme-Tupel mit den aktuellen Ausnahmeinformationen, wie "
+"es :func:`sys.exc_info` zurückgibt, oder ``None``, wenn keine "
+"Ausnahmeinformationen verfügbar sind."
 
 #: ../../library/logging.rst:924
 msgid ""
 "The name of the function or method from which the logging call was invoked."
 msgstr ""
+"Der Name der Funktion oder Methode, aus der der Logging-Aufruf erfolgte."
 
 #: ../../library/logging.rst:928
 msgid ""
 "A text string representing stack information from the base of the stack in "
 "the current thread, up to the logging call."
 msgstr ""
+"Eine Textzeichenkette, die Stack-Informationen vom Anfang des Stacks im "
+"aktuellen Thread bis zum Logging-Aufruf darstellt."
 
 #: ../../library/logging.rst:935
 msgid ""
@@ -1203,6 +1749,13 @@ msgid ""
 "convert it to a string. This allows use of user-defined classes as messages, "
 "whose ``__str__`` method can return the actual format string to be used."
 msgstr ""
+"Gibt die Meldung dieser :class:`LogRecord`-Instanz zurück, nachdem alle vom "
+"Benutzer angegebenen Argumente mit der Meldung zusammengeführt wurden. Ist "
+"das vom Benutzer angegebene Meldungsargument des Logging-Aufrufs keine "
+"Zeichenkette, wird darauf :func:`str` aufgerufen, um es in eine Zeichenkette "
+"umzuwandeln. Das erlaubt die Verwendung benutzerdefinierter Klassen als "
+"Meldungen, deren Methode ``__str__`` die tatsächlich zu verwendende "
+"Formatzeichenkette zurückgeben kann."
 
 #: ../../library/logging.rst:942
 msgid ""
@@ -1211,12 +1764,19 @@ msgid ""
 "set using :func:`getLogRecordFactory` and :func:`setLogRecordFactory` (see "
 "this for the factory's signature)."
 msgstr ""
+"Die Erzeugung eines :class:`LogRecord` wurde konfigurierbarer gemacht, indem "
+"eine Factory bereitgestellt wird, die zum Erzeugen des Records verwendet "
+"wird. Die Factory lässt sich mit :func:`getLogRecordFactory` "
+"und :func:`setLogRecordFactory` setzen (die Signatur der Factory steht dort)."
 
 #: ../../library/logging.rst:948
 msgid ""
 "This functionality can be used to inject your own values into "
 "a :class:`LogRecord` at creation time. You can use the following pattern::"
 msgstr ""
+"Diese Funktionalität lässt sich verwenden, um beim Erzeugen eigene Werte in "
+"einen :class:`LogRecord` einzuschleusen. Du kannst das folgende Muster "
+"verwenden::"
 
 #: ../../library/logging.rst:951
 msgid ""
@@ -1229,6 +1789,14 @@ msgid ""
 "\n"
 "logging.setLogRecordFactory(record_factory)"
 msgstr ""
+"old_factory = logging.getLogRecordFactory()\n"
+"\n"
+"def record_factory(*args, **kwargs):\n"
+"    record = old_factory(*args, **kwargs)\n"
+"    record.custom_attribute = 0xdecafbad\n"
+"    return record\n"
+"\n"
+"logging.setLogRecordFactory(record_factory)"
 
 #: ../../library/logging.rst:960
 msgid ""
@@ -1236,10 +1804,14 @@ msgid ""
 "don't overwrite each other's attributes or unintentionally overwrite the "
 "standard attributes listed above, there should be no surprises."
 msgstr ""
+"Mit diesem Muster könnten mehrere Factorys verkettet werden, und solange sie "
+"die Attribute der anderen nicht überschreiben oder unbeabsichtigt die oben "
+"aufgeführten Standardattribute überschreiben, sollte es keine Überraschungen "
+"geben."
 
 #: ../../library/logging.rst:969
 msgid "LogRecord attributes"
-msgstr ""
+msgstr "LogRecord-Attribute"
 
 #: ../../library/logging.rst:971
 msgid ""
@@ -1251,6 +1823,14 @@ msgid ""
 "attribute names, their meanings and the corresponding placeholder in a %-"
 "style format string."
 msgstr ""
+"Der LogRecord hat eine Reihe von Attributen, von denen die meisten aus den "
+"Parametern des Konstruktors abgeleitet sind. (Beachte, dass die Namen "
+"zwischen den Konstruktorparametern des LogRecord und den Attributen des "
+"LogRecord nicht immer genau übereinstimmen.) Diese Attribute lassen sich "
+"verwenden, um Daten aus dem Record in die Formatzeichenkette einzufügen. Die "
+"folgende Tabelle listet (in alphabetischer Reihenfolge) die Attributnamen, "
+"ihre Bedeutungen und den entsprechenden Platzhalter in einer "
+"Formatzeichenkette im %-Stil auf."
 
 #: ../../library/logging.rst:979
 msgid ""
@@ -1259,6 +1839,11 @@ msgid ""
 "(:class:`string.Template`), use the form ``${attrname}``. In both cases, of "
 "course, replace ``attrname`` with the actual attribute name you want to use."
 msgstr ""
+"Wenn du {}-Formatierung (:func:`str.format`) verwendest, kannst du "
+"``{attrname}`` als Platzhalter in der Formatzeichenkette verwenden. Wenn du "
+"$-Formatierung (:class:`string.Template`) verwendest, verwende die Form ``$"
+"{attrname}``. In beiden Fällen ersetzt du natürlich ``attrname`` durch den "
+"tatsächlichen Attributnamen, den du verwenden willst."
 
 #: ../../library/logging.rst:985
 msgid ""
@@ -1268,14 +1853,19 @@ msgid ""
 "as ``004``. Refer to the :meth:`str.format` documentation for full details "
 "on the options available to you."
 msgstr ""
+"Bei {}-Formatierung kannst du Formatierungs-Flags angeben, indem du sie nach "
+"dem Attributnamen platzierst, durch einen Doppelpunkt davon getrennt. Zum "
+"Beispiel würde ein Platzhalter ``{msecs:03.0f}`` einen Millisekundenwert von "
+"``4`` als ``004`` formatieren. Alle Einzelheiten zu den verfügbaren Optionen "
+"stehen in der Dokumentation von :meth:`str.format`."
 
 #: ../../library/logging.rst:992
 msgid "Attribute name"
-msgstr ""
+msgstr "Attributname"
 
 #: ../../library/logging.rst:992 ../../library/logging.rst:1373
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #: ../../library/logging.rst:992 ../../library/logging.rst:1373
 msgid "Description"
@@ -1283,13 +1873,13 @@ msgstr "Beschreibung"
 
 #: ../../library/logging.rst:0 ../../library/logging.rst:994
 msgid "args"
-msgstr ""
+msgstr "args"
 
 #: ../../library/logging.rst:994 ../../library/logging.rst:1008
 #: ../../library/logging.rst:1011 ../../library/logging.rst:1041
 #: ../../library/logging.rst:1059
 msgid "You shouldn't need to format this yourself."
-msgstr ""
+msgstr "Du solltest das nicht selbst formatieren müssen."
 
 #: ../../library/logging.rst:994
 msgid ""
@@ -1297,14 +1887,17 @@ msgid ""
 "whose values are used for the merge (when there is only one argument, and it "
 "is a dictionary)."
 msgstr ""
+"Das Tupel von Argumenten, das in ``msg`` eingefügt wird, um ``message`` zu "
+"erzeugen, oder ein Dictionary, dessen Werte für das Einfügen verwendet "
+"werden (wenn es nur ein Argument gibt und es ein Dictionary ist)."
 
 #: ../../library/logging.rst:999
 msgid "asctime"
-msgstr ""
+msgstr "asctime"
 
 #: ../../library/logging.rst:999
 msgid "``%(asctime)s``"
-msgstr ""
+msgstr "``%(asctime)s``"
 
 #: ../../library/logging.rst:999
 msgid ""
@@ -1312,34 +1905,41 @@ msgid ""
 "this is of the form '2003-07-08 16:49:45,896' (the numbers after the comma "
 "are millisecond portion of the time)."
 msgstr ""
+"Menschenlesbare Zeit, zu der der :class:`LogRecord` erzeugt wurde. "
+"Standardmäßig hat sie die Form '2003-07-08 16:49:45,896' (die Zahlen nach "
+"dem Komma sind der Millisekundenanteil der Zeit)."
 
 #: ../../library/logging.rst:1005
 msgid "created"
-msgstr ""
+msgstr "created"
 
 #: ../../library/logging.rst:1005
 msgid "``%(created)f``"
-msgstr ""
+msgstr "``%(created)f``"
 
 #: ../../library/logging.rst:1005
 msgid ""
 "Time when the :class:`LogRecord` was created (as returned "
 "by :func:`time.time_ns` / 1e9)."
 msgstr ""
+"Zeit, zu der der :class:`LogRecord` erzeugt wurde (wie "
+"von :func:`time.time_ns` / 1e9 zurückgegeben)."
 
 #: ../../library/logging.rst:0 ../../library/logging.rst:1008
 msgid "exc_info"
-msgstr ""
+msgstr "exc_info"
 
 #: ../../library/logging.rst:1008
 msgid ""
 "Exception tuple (à la ``sys.exc_info``) or, if no exception has occurred, "
 "``None``."
 msgstr ""
+"Ausnahme-Tupel (à la ``sys.exc_info``) oder, wenn keine Ausnahme aufgetreten "
+"ist, ``None``."
 
 #: ../../library/logging.rst:1011
 msgid "exc_text"
-msgstr ""
+msgstr "exc_text"
 
 #: ../../library/logging.rst:1011
 msgid ""
@@ -1347,84 +1947,95 @@ msgid ""
 "when :meth:`Formatter.format` is invoked, or ``None`` if no exception has "
 "occurred."
 msgstr ""
+"Als Zeichenkette formatierte Ausnahmeinformationen. Das wird gesetzt, "
+"wenn :meth:`Formatter.format` aufgerufen wird, oder ``None``, wenn keine "
+"Ausnahme aufgetreten ist."
 
 #: ../../library/logging.rst:1016
 msgid "filename"
-msgstr ""
+msgstr "filename"
 
 #: ../../library/logging.rst:1016
 msgid "``%(filename)s``"
-msgstr ""
+msgstr "``%(filename)s``"
 
 #: ../../library/logging.rst:1016
 msgid "Filename portion of ``pathname``."
-msgstr ""
+msgstr "Dateinamenanteil von ``pathname``."
 
 #: ../../library/logging.rst:1018
 msgid "funcName"
-msgstr ""
+msgstr "funcName"
 
 #: ../../library/logging.rst:1018
 msgid "``%(funcName)s``"
-msgstr ""
+msgstr "``%(funcName)s``"
 
 #: ../../library/logging.rst:1018
 msgid "Name of function containing the logging call."
-msgstr ""
+msgstr "Name der Funktion, die den Logging-Aufruf enthält."
 
 #: ../../library/logging.rst:1020
 msgid "levelname"
-msgstr ""
+msgstr "levelname"
 
 #: ../../library/logging.rst:1020
 msgid "``%(levelname)s``"
-msgstr ""
+msgstr "``%(levelname)s``"
 
 #: ../../library/logging.rst:1020
 msgid ""
 "Text logging level for the message (``'DEBUG'``, ``'INFO'``, ``'WARNING'``, "
 "``'ERROR'``, ``'CRITICAL'``)."
 msgstr ""
+"Textueller Logging-Level für die Meldung (``'DEBUG'``, ``'INFO'``, "
+"``'WARNING'``, ``'ERROR'``, ``'CRITICAL'``)."
 
 #: ../../library/logging.rst:1024
 msgid "levelno"
-msgstr ""
+msgstr "levelno"
 
 #: ../../library/logging.rst:1024
 msgid "``%(levelno)s``"
-msgstr ""
+msgstr "``%(levelno)s``"
 
 #: ../../library/logging.rst:1024
 msgid ""
 "Numeric logging level for the message "
 "(:const:`DEBUG`, :const:`INFO`, :const:`WARNING`, :const:`ERROR`, :const:`CRITICAL`)."
 msgstr ""
+"Numerischer Logging-Level für die Meldung "
+"(:const:`DEBUG`, :const:`INFO`, :const:`WARNING`, :const:`ERROR`, :const:`CRITICAL`)."
 
 #: ../../library/logging.rst:1029
 msgid "lineno"
-msgstr ""
+msgstr "lineno"
 
 #: ../../library/logging.rst:1029
 msgid "``%(lineno)d``"
-msgstr ""
+msgstr "``%(lineno)d``"
 
 #: ../../library/logging.rst:1029
 msgid "Source line number where the logging call was issued (if available)."
 msgstr ""
+"Zeilennummer im Quellcode, an der der Logging-Aufruf erfolgte (falls "
+"verfügbar)."
 
 #: ../../library/logging.rst:1032
 msgid "message"
-msgstr ""
+msgstr "message"
 
 #: ../../library/logging.rst:1032
 msgid "``%(message)s``"
-msgstr ""
+msgstr "``%(message)s``"
 
 #: ../../library/logging.rst:1032
 msgid ""
 "The logged message, computed as ``msg % args``. This is set "
 "when :meth:`Formatter.format` is invoked."
 msgstr ""
+"Die geloggte Meldung, berechnet als ``msg % args``. Das wird gesetzt, "
+"wenn :meth:`Formatter.format` aufgerufen wird."
 
 #: ../../library/logging.rst:1036
 msgid "module"
@@ -1432,28 +2043,29 @@ msgstr "Modul"
 
 #: ../../library/logging.rst:1036
 msgid "``%(module)s``"
-msgstr ""
+msgstr "``%(module)s``"
 
 #: ../../library/logging.rst:1036
 msgid "Module (name portion of ``filename``)."
-msgstr ""
+msgstr "Modul (Namensanteil von ``filename``)."
 
 #: ../../library/logging.rst:1038
 msgid "msecs"
-msgstr ""
+msgstr "msecs"
 
 #: ../../library/logging.rst:1038
 msgid "``%(msecs)d``"
-msgstr ""
+msgstr "``%(msecs)d``"
 
 #: ../../library/logging.rst:1038
 msgid ""
 "Millisecond portion of the time when the :class:`LogRecord` was created."
 msgstr ""
+"Millisekundenanteil der Zeit, zu der der :class:`LogRecord` erzeugt wurde."
 
 #: ../../library/logging.rst:0 ../../library/logging.rst:1041
 msgid "msg"
-msgstr ""
+msgstr "msg"
 
 #: ../../library/logging.rst:1041
 msgid ""
@@ -1461,6 +2073,9 @@ msgid ""
 "to produce ``message``, or an arbitrary object (see :ref:`arbitrary-object-"
 "messages`)."
 msgstr ""
+"Die im ursprünglichen Logging-Aufruf übergebene Formatzeichenkette. Wird mit "
+"``args`` zusammengeführt, um ``message`` zu erzeugen, oder ein beliebiges "
+"Objekt (siehe :ref:`arbitrary-object-messages`)."
 
 #: ../../library/logging.rst:0 ../../library/logging.rst:1046
 msgid "name"
@@ -1468,67 +2083,71 @@ msgstr "Name"
 
 #: ../../library/logging.rst:1046
 msgid "``%(name)s``"
-msgstr ""
+msgstr "``%(name)s``"
 
 #: ../../library/logging.rst:1046
 msgid "Name of the logger used to log the call."
-msgstr ""
+msgstr "Name des Loggers, der zum Loggen des Aufrufs verwendet wurde."
 
 #: ../../library/logging.rst:1048
 msgid "pathname"
-msgstr ""
+msgstr "pathname"
 
 #: ../../library/logging.rst:1048
 msgid "``%(pathname)s``"
-msgstr ""
+msgstr "``%(pathname)s``"
 
 #: ../../library/logging.rst:1048
 msgid ""
 "Full pathname of the source file where the logging call was issued (if "
 "available)."
 msgstr ""
+"Vollständiger Pfadname der Quelldatei, in der der Logging-Aufruf erfolgte "
+"(falls verfügbar)."
 
 #: ../../library/logging.rst:1051
 msgid "process"
-msgstr ""
+msgstr "process"
 
 #: ../../library/logging.rst:1051
 msgid "``%(process)d``"
-msgstr ""
+msgstr "``%(process)d``"
 
 #: ../../library/logging.rst:1051
 msgid "Process ID (if available)."
-msgstr ""
+msgstr "Prozess-ID (falls verfügbar)."
 
 #: ../../library/logging.rst:1053
 msgid "processName"
-msgstr ""
+msgstr "processName"
 
 #: ../../library/logging.rst:1053
 msgid "``%(processName)s``"
-msgstr ""
+msgstr "``%(processName)s``"
 
 #: ../../library/logging.rst:1053
 msgid "Process name (if available)."
-msgstr ""
+msgstr "Prozessname (falls verfügbar)."
 
 #: ../../library/logging.rst:1055
 msgid "relativeCreated"
-msgstr ""
+msgstr "relativeCreated"
 
 #: ../../library/logging.rst:1055
 msgid "``%(relativeCreated)d``"
-msgstr ""
+msgstr "``%(relativeCreated)d``"
 
 #: ../../library/logging.rst:1055
 msgid ""
 "Time in milliseconds when the LogRecord was created, relative to the time "
 "the logging module was loaded."
 msgstr ""
+"Zeit in Millisekunden, zu der der LogRecord erzeugt wurde, relativ zu dem "
+"Zeitpunkt, zu dem das Modul logging geladen wurde."
 
 #: ../../library/logging.rst:1059
 msgid "stack_info"
-msgstr ""
+msgstr "stack_info"
 
 #: ../../library/logging.rst:1059
 msgid ""
@@ -1536,54 +2155,57 @@ msgid ""
 "the current thread, up to and including the stack frame of the logging call "
 "which resulted in the creation of this record."
 msgstr ""
+"Stack-Frame-Informationen (falls verfügbar) vom unteren Ende des Stacks im "
+"aktuellen Thread bis einschließlich zum Stack-Frame des Logging-Aufrufs, der "
+"zur Erzeugung dieses Records geführt hat."
 
 #: ../../library/logging.rst:1065
 msgid "thread"
-msgstr ""
+msgstr "thread"
 
 #: ../../library/logging.rst:1065
 msgid "``%(thread)d``"
-msgstr ""
+msgstr "``%(thread)d``"
 
 #: ../../library/logging.rst:1065
 msgid "Thread ID (if available)."
-msgstr ""
+msgstr "Thread-ID (falls verfügbar)."
 
 #: ../../library/logging.rst:1067
 msgid "threadName"
-msgstr ""
+msgstr "threadName"
 
 #: ../../library/logging.rst:1067
 msgid "``%(threadName)s``"
-msgstr ""
+msgstr "``%(threadName)s``"
 
 #: ../../library/logging.rst:1067
 msgid "Thread name (if available)."
-msgstr ""
+msgstr "Thread-Name (falls verfügbar)."
 
 #: ../../library/logging.rst:1069
 msgid "taskName"
-msgstr ""
+msgstr "taskName"
 
 #: ../../library/logging.rst:1069
 msgid "``%(taskName)s``"
-msgstr ""
+msgstr "``%(taskName)s``"
 
 #: ../../library/logging.rst:1069
 msgid ":class:`asyncio.Task` name (if available)."
-msgstr ""
+msgstr "Name von :class:`asyncio.Task` (falls verfügbar)."
 
 #: ../../library/logging.rst:1072
 msgid "*processName* was added."
-msgstr ""
+msgstr "*processName* wurde hinzugefügt."
 
 #: ../../library/logging.rst:1075
 msgid "*taskName* was added."
-msgstr ""
+msgstr "*taskName* wurde hinzugefügt."
 
 #: ../../library/logging.rst:1081
 msgid "LoggerAdapter Objects"
-msgstr ""
+msgstr "LoggerAdapter-Objekte"
 
 #: ../../library/logging.rst:1083
 msgid ""
@@ -1592,6 +2214,10 @@ msgid ""
 "on :ref:`adding contextual information to your logging output <context-"
 "info>`."
 msgstr ""
+":class:`LoggerAdapter`-Instanzen werden verwendet, um bequem "
+"Kontextinformationen in Logging-Aufrufe einzuschleusen. Ein "
+"Verwendungsbeispiel siehe den Abschnitt :ref:`Kontextinformationen zur "
+"Logging-Ausgabe hinzufügen <context-info>`."
 
 #: ../../library/logging.rst:1089
 msgid ""
@@ -1603,6 +2229,13 @@ msgid ""
 "*extra* argument of individual log calls and only use the one of "
 "the :class:`LoggerAdapter` instance"
 msgstr ""
+"Gibt eine Instanz von :class:`LoggerAdapter` zurück, die mit einer zugrunde "
+"liegenden :class:`Logger`-Instanz, einem optionalen Dictionary-ähnlichen "
+"Objekt (*extra*) und einem optionalen booleschen Wert (*merge_extra*) "
+"initialisiert ist, der angibt, ob das Argument *extra* einzelner Log-Aufrufe "
+"mit dem *extra* des :class:`LoggerAdapter` zusammengeführt werden soll. "
+"Standardmäßig wird das Argument *extra* einzelner Log-Aufrufe ignoriert und "
+"nur das der :class:`LoggerAdapter`-Instanz verwendet"
 
 #: ../../library/logging.rst:1099
 msgid ""
@@ -1612,14 +2245,20 @@ msgid ""
 "'extra'. The return value is a (*msg*, *kwargs*) tuple which has the "
 "(possibly modified) versions of the arguments passed in."
 msgstr ""
+"Ändert die Meldung und/oder die Schlüsselwortargumente, die an einen Logging-"
+"Aufruf übergeben werden, um Kontextinformationen einzufügen. Diese "
+"Implementierung nimmt das dem Konstruktor als *extra* übergebene Objekt und "
+"fügt es unter dem Schlüssel 'extra' zu *kwargs* hinzu. Der Rückgabewert ist "
+"ein Tupel (*msg*, *kwargs*) mit den (möglicherweise geänderten) Versionen "
+"der übergebenen Argumente."
 
 #: ../../library/logging.rst:1107
 msgid "Delegates to the underlying :attr:`!manager` on *logger*."
-msgstr ""
+msgstr "Delegiert an den zugrunde liegenden :attr:`!manager` von *logger*."
 
 #: ../../library/logging.rst:1111
 msgid "Delegates to the underlying :meth:`!_log` method on *logger*."
-msgstr ""
+msgstr "Delegiert an die zugrunde liegende Methode :meth:`!_log` von *logger*."
 
 #: ../../library/logging.rst:1113
 msgid ""
@@ -1630,6 +2269,12 @@ msgid ""
 "their counterparts in :class:`Logger`, so you can use the two types of "
 "instances interchangeably."
 msgstr ""
+"Zusätzlich zu den oben genannten unterstützt :class:`LoggerAdapter` die "
+"folgenden Methoden "
+"von :class:`Logger`: :meth:`~Logger.debug`, :meth:`~Logger.info`, :meth:`~Logger.warning`, :meth:`~Logger.error`, :meth:`~Logger.exception`, :meth:`~Logger.critical`, :meth:`~Logger.log`, :meth:`~Logger.isEnabledFor`, :meth:`~Logger.getEffectiveLevel`, :meth:`~Logger.setLevel` "
+"und :meth:`~Logger.hasHandlers`. Diese Methoden haben dieselben Signaturen "
+"wie ihre Gegenstücke in :class:`Logger`, sodass du die beiden Instanzarten "
+"austauschbar verwenden kannst."
 
 #: ../../library/logging.rst:1124
 msgid ""
@@ -1637,24 +2282,31 @@ msgid ""
 "and :meth:`~Logger.hasHandlers` methods were added "
 "to :class:`LoggerAdapter`.  These methods delegate to the underlying logger."
 msgstr ""
+"Die "
+"Methoden :meth:`~Logger.isEnabledFor`, :meth:`~Logger.getEffectiveLevel`, :meth:`~Logger.setLevel` "
+"und :meth:`~Logger.hasHandlers` wurden zu :class:`LoggerAdapter` "
+"hinzugefügt. Diese Methoden delegieren an den zugrunde liegenden Logger."
 
 #: ../../library/logging.rst:1130
 msgid ""
 "Attribute :attr:`!manager` and method :meth:`!_log` were added, which "
 "delegate to the underlying logger and allow adapters to be nested."
 msgstr ""
+"Das Attribut :attr:`!manager` und die Methode :meth:`!_log` wurden "
+"hinzugefügt, die an den zugrunde liegenden Logger delegieren und das "
+"Verschachteln von Adaptern erlauben."
 
 #: ../../library/logging.rst:1135
 msgid "The *extra* argument is now optional."
-msgstr ""
+msgstr "Das Argument *extra* ist jetzt optional."
 
 #: ../../library/logging.rst:1139
 msgid "The *merge_extra* parameter was added."
-msgstr ""
+msgstr "Der Parameter *merge_extra* wurde hinzugefügt."
 
 #: ../../library/logging.rst:1143
 msgid "Thread Safety"
-msgstr ""
+msgstr "Thread-Sicherheit"
 
 #: ../../library/logging.rst:1145
 msgid ""
@@ -1664,6 +2316,12 @@ msgid ""
 "and each handler also creates a lock to serialize access to its underlying I/"
 "O."
 msgstr ""
+"Das Modul logging ist dafür gedacht, thread-sicher zu sein, ohne dass seine "
+"Clients besondere Arbeit leisten müssen. Das erreicht es durch die "
+"Verwendung von Threading-Sperren: Es gibt eine Sperre, um den Zugriff auf "
+"die gemeinsamen Daten des Moduls zu serialisieren, und jeder Handler erzeugt "
+"außerdem eine Sperre, um den Zugriff auf seine zugrunde liegende E/A zu "
+"serialisieren."
 
 #: ../../library/logging.rst:1150
 msgid ""
@@ -1672,16 +2330,23 @@ msgid ""
 "is because lock implementations in the :mod:`threading` module are not "
 "always re-entrant, and so cannot be invoked from such signal handlers."
 msgstr ""
+"Wenn du asynchrone Signalbehandler mit dem Modul :mod:`signal` "
+"implementierst, kannst du Logging möglicherweise nicht innerhalb solcher "
+"Behandler verwenden. Das liegt daran, dass Sperren-Implementierungen im "
+"Modul :mod:`threading` nicht immer wiedereintrittsfähig (*reentrant*) sind "
+"und daher nicht aus solchen Signalbehandlern aufgerufen werden können."
 
 #: ../../library/logging.rst:1157
 msgid "Module-Level Functions"
-msgstr ""
+msgstr "Funktionen auf Modulebene"
 
 #: ../../library/logging.rst:1159
 msgid ""
 "In addition to the classes described above, there are a number of module-"
 "level functions."
 msgstr ""
+"Zusätzlich zu den oben beschriebenen Klassen gibt es eine Reihe von "
+"Funktionen auf Modulebene."
 
 #: ../../library/logging.rst:1165
 msgid ""
@@ -1692,6 +2357,13 @@ msgid ""
 "is recommended that ``__name__`` be used unless you have a specific reason "
 "for not doing that, as mentioned in :ref:`logger`."
 msgstr ""
+"Gibt einen Logger mit dem angegebenen Namen zurück oder, wenn name ``None`` "
+"ist, den Root-Logger der Hierarchie. Falls angegeben, ist der Name "
+"typischerweise ein durch Punkte getrennter hierarchischer Name wie *'a'*, "
+"*'a.b'* oder *'a.b.c.d'*. Die Wahl dieser Namen liegt ganz beim Entwickler, "
+"der Logging verwendet, wobei empfohlen wird, ``__name__`` zu verwenden, es "
+"sei denn, du hast einen bestimmten Grund, das nicht zu tun, wie "
+"unter :ref:`logger` erwähnt."
 
 #: ../../library/logging.rst:1172
 msgid ""
@@ -1699,6 +2371,9 @@ msgid ""
 "instance. This means that logger instances never need to be passed between "
 "different parts of an application."
 msgstr ""
+"Alle Aufrufe dieser Funktion mit einem bestimmten Namen geben dieselbe "
+"Logger-Instanz zurück. Das bedeutet, dass Logger-Instanzen nie zwischen "
+"verschiedenen Teilen einer Anwendung übergeben werden müssen."
 
 #: ../../library/logging.rst:1179
 msgid ""
@@ -1708,16 +2383,25 @@ msgid ""
 "class will not undo customizations already applied by other code. For "
 "example::"
 msgstr ""
+"Gibt entweder die Standardklasse :class:`Logger` zurück oder die zuletzt "
+"an :func:`setLoggerClass` übergebene Klasse. Diese Funktion kann innerhalb "
+"einer neuen Klassendefinition aufgerufen werden, um sicherzustellen, dass "
+"die Installation einer angepassten :class:`Logger`-Klasse Anpassungen nicht "
+"rückgängig macht, die anderer Code bereits angewendet hat. Zum Beispiel::"
 
 #: ../../library/logging.rst:1184
 msgid ""
 "class MyLogger(logging.getLoggerClass()):\n"
 "    # ... override behaviour here"
 msgstr ""
+"class MyLogger(logging.getLoggerClass()):\n"
+"    # ... override behaviour here"
 
 #: ../../library/logging.rst:1190
 msgid "Return a callable which is used to create a :class:`LogRecord`."
 msgstr ""
+"Gibt ein Callable zurück, das zum Erzeugen eines :class:`LogRecord` "
+"verwendet wird."
 
 #: ../../library/logging.rst:1192
 msgid ""
@@ -1725,12 +2409,17 @@ msgid ""
 "allow developers more control over how the :class:`LogRecord` representing a "
 "logging event is constructed."
 msgstr ""
+"Diese Funktion wurde zusammen mit :func:`setLogRecordFactory` "
+"bereitgestellt, damit Entwickler mehr Kontrolle darüber haben, wie "
+"der :class:`LogRecord`, der ein Logging-Ereignis darstellt, konstruiert wird."
 
 #: ../../library/logging.rst:1197
 msgid ""
 "See :func:`setLogRecordFactory` for more information about the how the "
 "factory is called."
 msgstr ""
+"Weitere Informationen dazu, wie die Factory aufgerufen wird, "
+"siehe :func:`setLogRecordFactory`."
 
 #: ../../library/logging.rst:1202
 msgid ""
@@ -1738,6 +2427,9 @@ msgid ""
 "logger. The handling of the arguments is in every way identical to what is "
 "described in that method."
 msgstr ""
+"Dies ist eine Hilfsfunktion, die :meth:`Logger.debug` auf dem Root-Logger "
+"aufruft. Die Behandlung der Argumente ist in jeder Hinsicht identisch mit "
+"der in dieser Methode beschriebenen."
 
 #: ../../library/logging.rst:1206
 msgid ""
@@ -1745,6 +2437,9 @@ msgid ""
 "then :func:`basicConfig` is called, prior to calling ``debug`` on the root "
 "logger."
 msgstr ""
+"Der einzige Unterschied ist, dass :func:`basicConfig` aufgerufen wird, bevor "
+"``debug`` auf dem Root-Logger aufgerufen wird, wenn der Root-Logger keine "
+"Handler hat."
 
 #: ../../library/logging.rst:1209
 msgid ""
@@ -1755,18 +2450,29 @@ msgid ""
 "and calling :meth:`Logger.debug` (or other level-specific methods) on it, as "
 "described at the beginning of this documentation."
 msgstr ""
+"Für sehr kurze Skripte oder schnelle Demonstrationen der ``logging``-"
+"Funktionen können ``debug`` und die anderen Funktionen auf Modulebene bequem "
+"sein. Die meisten Programme wollen die Logging-Konfiguration jedoch "
+"sorgfältig und ausdrücklich steuern und sollten daher bevorzugen, einen "
+"Logger auf Modulebene zu erzeugen und darauf :meth:`Logger.debug` (oder "
+"andere levelspezifische Methoden) aufzurufen, wie am Anfang dieser "
+"Dokumentation beschrieben."
 
 #: ../../library/logging.rst:1219
 msgid ""
 "Logs a message with level :const:`INFO` on the root logger. The arguments "
 "and behavior are otherwise the same as for :func:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`INFO` auf dem Root-Logger. Die "
+"Argumente und das Verhalten sind ansonsten dieselben wie bei :func:`debug`."
 
 #: ../../library/logging.rst:1225
 msgid ""
 "Logs a message with level :const:`WARNING` on the root logger. The arguments "
 "and behavior are otherwise the same as for :func:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`WARNING` auf dem Root-Logger. Die "
+"Argumente und das Verhalten sind ansonsten dieselben wie bei :func:`debug`."
 
 #: ../../library/logging.rst:1228
 msgid ""
@@ -1774,18 +2480,25 @@ msgid ""
 "``warning``. As ``warn`` is deprecated, please do not use it - use "
 "``warning`` instead."
 msgstr ""
+"Es gibt eine veraltete Funktion ``warn``, die funktional mit ``warning`` "
+"identisch ist. Da ``warn`` veraltet ist, verwende sie bitte nicht -- "
+"verwende stattdessen ``warning``."
 
 #: ../../library/logging.rst:1235
 msgid ""
 "Logs a message with level :const:`ERROR` on the root logger. The arguments "
 "and behavior are otherwise the same as for :func:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`ERROR` auf dem Root-Logger. Die "
+"Argumente und das Verhalten sind ansonsten dieselben wie bei :func:`debug`."
 
 #: ../../library/logging.rst:1241
 msgid ""
 "Logs a message with level :const:`CRITICAL` on the root logger. The "
 "arguments and behavior are otherwise the same as for :func:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`CRITICAL` auf dem Root-Logger. Die "
+"Argumente und das Verhalten sind ansonsten dieselben wie bei :func:`debug`."
 
 #: ../../library/logging.rst:1247
 msgid ""
@@ -1794,12 +2507,18 @@ msgid ""
 "added to the logging message. This function should only be called from an "
 "exception handler."
 msgstr ""
+"Loggt eine Meldung mit dem Level :const:`ERROR` auf dem Root-Logger. Die "
+"Argumente und das Verhalten sind ansonsten dieselben wie bei :func:`debug`. "
+"Ausnahmeinformationen werden zur Logging-Meldung hinzugefügt. Diese Funktion "
+"sollte nur aus einem Ausnahmebehandler aufgerufen werden."
 
 #: ../../library/logging.rst:1253
 msgid ""
 "Logs a message with level *level* on the root logger. The arguments and "
 "behavior are otherwise the same as for :func:`debug`."
 msgstr ""
+"Loggt eine Meldung mit dem Level *level* auf dem Root-Logger. Die Argumente "
+"und das Verhalten sind ansonsten dieselben wie bei :func:`debug`."
 
 #: ../../library/logging.rst:1258
 msgid ""
@@ -1814,6 +2533,17 @@ msgid ""
 "overriding level, so that logging output again depends on the effective "
 "levels of individual loggers."
 msgstr ""
+"Legt einen übergeordneten Level *level* für alle Logger fest, der Vorrang "
+"vor dem eigenen Level des Loggers hat. Wenn der Bedarf entsteht, die Logging-"
+"Ausgabe in der gesamten Anwendung vorübergehend zu drosseln, kann diese "
+"Funktion nützlich sein. Ihre Wirkung ist, alle Logging-Aufrufe mit dem "
+"Schweregrad *level* und darunter zu deaktivieren. Wenn du sie also mit dem "
+"Wert INFO aufrufst, werden alle INFO- und DEBUG-Ereignisse verworfen, "
+"während die mit dem Schweregrad WARNING und höher entsprechend dem "
+"effektiven Level des Loggers verarbeitet werden. Wird "
+"``logging.disable(logging.NOTSET)`` aufgerufen, entfernt das effektiv diesen "
+"übergeordneten Level, sodass die Logging-Ausgabe wieder von den effektiven "
+"Leveln der einzelnen Logger abhängt."
 
 #: ../../library/logging.rst:1269
 msgid ""
@@ -1822,12 +2552,18 @@ msgid ""
 "default value for the *level* parameter, but will have to explicitly supply "
 "a suitable value."
 msgstr ""
+"Beachte: Wenn du einen eigenen Logging-Level höher als ``CRITICAL`` "
+"definiert hast (das wird nicht empfohlen), kannst du dich für den Parameter "
+"*level* nicht auf den Standardwert verlassen, sondern musst ausdrücklich "
+"einen passenden Wert angeben."
 
 #: ../../library/logging.rst:1274
 msgid ""
 "The *level* parameter was defaulted to level ``CRITICAL``. "
 "See :issue:`28524` for more information about this change."
 msgstr ""
+"Der Parameter *level* hatte standardmäßig den Level ``CRITICAL``. Weitere "
+"Informationen zu dieser Änderung siehe :issue:`28524`."
 
 #: ../../library/logging.rst:1280
 msgid ""
@@ -1838,12 +2574,22 @@ msgid ""
 "must be registered using this function, levels should be positive integers "
 "and they should increase in increasing order of severity."
 msgstr ""
+"Ordnet in einem internen Dictionary den Level *level* dem Text *levelName* "
+"zu. Dieses Dictionary dient dazu, numerische Level auf eine textuelle "
+"Darstellung abzubilden, zum Beispiel wenn ein :class:`Formatter` eine "
+"Meldung formatiert. Diese Funktion lässt sich auch verwenden, um eigene "
+"Level zu definieren. Die einzigen Einschränkungen sind, dass alle "
+"verwendeten Level mit dieser Funktion registriert werden müssen, Level "
+"positive ganze Zahlen sein sollten und mit steigendem Schweregrad "
+"aufsteigend sein sollten."
 
 #: ../../library/logging.rst:1287
 msgid ""
 "If you are thinking of defining your own levels, please see the section "
 "on :ref:`custom-levels`."
 msgstr ""
+"Wenn du daran denkst, eigene Level zu definieren, siehe den "
+"Abschnitt :ref:`custom-levels`."
 
 #: ../../library/logging.rst:1292
 msgid ""
@@ -1851,10 +2597,16 @@ msgid ""
 "For example, the string \"CRITICAL\" maps to :const:`CRITICAL`. The returned "
 "mapping is copied from an internal mapping on each call to this function."
 msgstr ""
+"Gibt ein Mapping von Level-Namen auf die entsprechenden Logging-Level "
+"zurück. Zum Beispiel wird die Zeichenkette „CRITICAL“ auf :const:`CRITICAL` "
+"abgebildet. Das zurückgegebene Mapping wird bei jedem Aufruf dieser Funktion "
+"aus einem internen Mapping kopiert."
 
 #: ../../library/logging.rst:1300
 msgid "Returns the textual or numeric representation of logging level *level*."
 msgstr ""
+"Gibt die textuelle oder numerische Darstellung des Logging-Levels *level* "
+"zurück."
 
 #: ../../library/logging.rst:1302
 msgid ""
@@ -1866,6 +2618,13 @@ msgid ""
 "to one of the defined levels is passed in, the corresponding string "
 "representation is returned."
 msgstr ""
+"Ist *level* einer der vordefinierten "
+"Level :const:`CRITICAL`, :const:`ERROR`, :const:`WARNING`, :const:`INFO` "
+"oder :const:`DEBUG`, erhältst du die entsprechende Zeichenkette. Wenn du "
+"Level mit :func:`addLevelName` Namen zugeordnet hast, wird der Name "
+"zurückgegeben, den du *level* zugeordnet hast. Wird ein numerischer Wert "
+"übergeben, der einem der definierten Level entspricht, wird die "
+"entsprechende Zeichenkettendarstellung zurückgegeben."
 
 #: ../../library/logging.rst:1309
 msgid ""
@@ -1873,12 +2632,17 @@ msgid ""
 "as 'INFO'. In such cases, this functions returns the corresponding numeric "
 "value of the level."
 msgstr ""
+"Der Parameter *level* akzeptiert auch eine Zeichenkettendarstellung des "
+"Levels wie 'INFO'. In solchen Fällen gibt diese Funktion den entsprechenden "
+"numerischen Wert des Levels zurück."
 
 #: ../../library/logging.rst:1313
 msgid ""
 "If no matching numeric or string value is passed in, the string 'Level %s' % "
 "level is returned."
 msgstr ""
+"Wird kein passender numerischer oder Zeichenkettenwert übergeben, wird die "
+"Zeichenkette 'Level %s' % level zurückgegeben."
 
 #: ../../library/logging.rst:1316
 msgid ""
@@ -1888,6 +2652,11 @@ msgid ""
 "(levelname)s`` format specifier (see :ref:`logrecord-attributes`), and vice "
 "versa."
 msgstr ""
+"Level sind intern ganze Zahlen (da sie in der Logging-Logik verglichen "
+"werden müssen). Diese Funktion dient dazu, zwischen einem ganzzahligen Level "
+"und dem Level-Namen umzuwandeln, der in der formatierten Log-Ausgabe über "
+"den Format-Spezifizierer ``%(levelname)s`` angezeigt wird "
+"(siehe :ref:`logrecord-attributes`), und umgekehrt."
 
 #: ../../library/logging.rst:1322
 msgid ""
@@ -1897,16 +2666,23 @@ msgid ""
 "Python 3.4, but reinstated in 3.4.2 in order to retain backward "
 "compatibility."
 msgstr ""
+"In Python-Versionen vor 3.4 konnte dieser Funktion auch ein Text-Level "
+"übergeben werden, und sie gab den entsprechenden numerischen Wert des Levels "
+"zurück. Dieses undokumentierte Verhalten wurde als Fehler betrachtet und in "
+"Python 3.4 entfernt, in 3.4.2 aber wieder eingeführt, um die "
+"Abwärtskompatibilität zu erhalten."
 
 #: ../../library/logging.rst:1330
 msgid ""
 "Returns a handler with the specified *name*, or ``None`` if there is no "
 "handler with that name."
 msgstr ""
+"Gibt einen Handler mit dem angegebenen *name* zurück oder ``None``, wenn es "
+"keinen Handler mit diesem Namen gibt."
 
 #: ../../library/logging.rst:1337
 msgid "Returns an immutable set of all known handler names."
-msgstr ""
+msgstr "Gibt eine unveränderliche Menge aller bekannten Handler-Namen zurück."
 
 #: ../../library/logging.rst:1343
 msgid ""
@@ -1915,6 +2691,11 @@ msgid ""
 "pickled :class:`LogRecord` attribute dictionary, sent over a socket, and "
 "reconstituting it as a :class:`LogRecord` instance at the receiving end."
 msgstr ""
+"Erzeugt eine neue :class:`LogRecord`-Instanz, deren Attribute durch "
+"*attrdict* definiert sind, und gibt sie zurück. Diese Funktion ist nützlich, "
+"um ein serialisiertes Attribut-Dictionary eines :class:`LogRecord`, das über "
+"einen Socket gesendet wurde, auf der Empfängerseite wieder "
+"als :class:`LogRecord`-Instanz zu rekonstruieren."
 
 #: ../../library/logging.rst:1351
 msgid ""
@@ -1925,12 +2706,22 @@ msgid ""
 "and :func:`critical` will call :func:`basicConfig` automatically if no "
 "handlers are defined for the root logger."
 msgstr ""
+"Führt die grundlegende Konfiguration des Logging-Systems durch, indem "
+"entweder ein :class:`StreamHandler` mit einem Standard-:class:`Formatter` "
+"erzeugt oder die angegebene *formatter*-Instanz verwendet und dem Root-"
+"Logger hinzugefügt wird. Die "
+"Funktionen :func:`debug`, :func:`info`, :func:`warning`, :func:`error` "
+"und :func:`critical` rufen :func:`basicConfig` automatisch auf, wenn für den "
+"Root-Logger keine Handler definiert sind."
 
 #: ../../library/logging.rst:1358
 msgid ""
 "This function does nothing if the root logger already has handlers "
 "configured, unless the keyword argument *force* is set to ``True``."
 msgstr ""
+"Diese Funktion tut nichts, wenn für den Root-Logger bereits Handler "
+"konfiguriert sind, es sei denn, das Schlüsselwortargument *force* ist auf "
+"``True`` gesetzt."
 
 #: ../../library/logging.rst:1361
 msgid ""
@@ -1940,53 +2731,68 @@ msgid ""
 "handler will be added to the root logger more than once, leading to "
 "unexpected results such as messages being duplicated in the log."
 msgstr ""
+"Diese Funktion sollte aus dem Haupt-Thread aufgerufen werden, bevor andere "
+"Threads gestartet werden. In Python-Versionen vor 2.7.1 und 3.2 ist es, wenn "
+"diese Funktion aus mehreren Threads aufgerufen wird, (unter seltenen "
+"Umständen) möglich, dass ein Handler mehr als einmal zum Root-Logger "
+"hinzugefügt wird, was zu unerwarteten Ergebnissen wie doppelten Meldungen im "
+"Log führt."
 
 #: ../../library/logging.rst:1368
 msgid "The following keyword arguments are supported."
-msgstr ""
+msgstr "Die folgenden Schlüsselwortargumente werden unterstützt."
 
 #: ../../library/logging.rst:1375
 msgid "*filename*"
-msgstr ""
+msgstr "*filename*"
 
 #: ../../library/logging.rst:1375
 msgid ""
 "Specifies that a :class:`FileHandler` be created, using the specified "
 "filename, rather than a :class:`StreamHandler`."
 msgstr ""
+"Gibt an, dass ein :class:`FileHandler` mit dem angegebenen Dateinamen "
+"erzeugt werden soll statt eines :class:`StreamHandler`."
 
 #: ../../library/logging.rst:1379
 msgid "*filemode*"
-msgstr ""
+msgstr "*filemode*"
 
 #: ../../library/logging.rst:1379
 msgid ""
 "If *filename* is specified, open the file in this :ref:`mode <filemodes>`. "
 "Defaults to ``'a'``."
 msgstr ""
+"Ist *filename* angegeben, wird die Datei in diesem :ref:`Modus <filemodes>` "
+"geöffnet. Der Standardwert ist ``'a'``."
 
 #: ../../library/logging.rst:1383
 msgid "*format*"
-msgstr ""
+msgstr "*format*"
 
 #: ../../library/logging.rst:1383
 msgid ""
 "Use the specified format string for the handler. Defaults to attributes "
 "``levelname``, ``name`` and ``message`` separated by colons."
 msgstr ""
+"Verwendet die angegebene Formatzeichenkette für den Handler. Standardmäßig "
+"sind es die Attribute ``levelname``, ``name`` und ``message``, durch "
+"Doppelpunkte getrennt."
 
 #: ../../library/logging.rst:1388
 msgid "*datefmt*"
-msgstr ""
+msgstr "*datefmt*"
 
 #: ../../library/logging.rst:1388
 msgid ""
 "Use the specified date/time format, as accepted by :func:`time.strftime`."
 msgstr ""
+"Verwendet das angegebene Datums- und Zeitformat, wie "
+"es :func:`time.strftime` akzeptiert."
 
 #: ../../library/logging.rst:1391
 msgid "*style*"
-msgstr ""
+msgstr "*style*"
 
 #: ../../library/logging.rst:1391
 msgid ""
@@ -1995,18 +2801,23 @@ msgid ""
 "formatting>`, :meth:`str.format` or :class:`string.Template` respectively. "
 "Defaults to ``'%'``."
 msgstr ""
+"Ist *format* angegeben, wird dieser Stil für die Formatzeichenkette "
+"verwendet. Einer von ``'%'``, ``'{'`` oder ``'$'`` für :ref:`printf-Stil "
+"<old-string-formatting>`, :meth:`str.format` "
+"beziehungsweise :class:`string.Template`. Der Standardwert ist ``'%'``."
 
 #: ../../library/logging.rst:1399
 msgid "*level*"
-msgstr ""
+msgstr "*level*"
 
 #: ../../library/logging.rst:1399
 msgid "Set the root logger level to the specified :ref:`level <levels>`."
 msgstr ""
+"Setzt den Level des Root-Loggers auf den angegebenen :ref:`Level <levels>`."
 
 #: ../../library/logging.rst:1402
 msgid "*stream*"
-msgstr ""
+msgstr "*stream*"
 
 #: ../../library/logging.rst:1402
 msgid ""
@@ -2014,10 +2825,13 @@ msgid ""
 "this argument is incompatible with *filename* - if both are present, a "
 "``ValueError`` is raised."
 msgstr ""
+"Verwendet den angegebenen Datenstrom, um den :class:`StreamHandler` zu "
+"initialisieren. Beachte, dass dieses Argument mit *filename* unvereinbar ist "
+"-- sind beide vorhanden, wird ein ``ValueError`` ausgelöst."
 
 #: ../../library/logging.rst:1408
 msgid "*handlers*"
-msgstr ""
+msgstr "*handlers*"
 
 #: ../../library/logging.rst:1408
 msgid ""
@@ -2027,10 +2841,16 @@ msgid ""
 "this argument is incompatible with *filename* or *stream* - if both are "
 "present, a ``ValueError`` is raised."
 msgstr ""
+"Falls angegeben, sollte dies ein Iterable bereits erzeugter Handler sein, "
+"die dem Root-Logger hinzugefügt werden. Allen Handlern, für die noch kein "
+"Formatter gesetzt ist, wird der in dieser Funktion erzeugte Standard-"
+"Formatter zugewiesen. Beachte, dass dieses Argument mit *filename* oder "
+"*stream* unvereinbar ist -- sind beide vorhanden, wird ein ``ValueError`` "
+"ausgelöst."
 
 #: ../../library/logging.rst:1417
 msgid "*force*"
-msgstr ""
+msgstr "*force*"
 
 #: ../../library/logging.rst:1417
 msgid ""
@@ -2038,10 +2858,14 @@ msgid ""
 "attached to the root logger are removed and closed, before carrying out the "
 "configuration as specified by the other arguments."
 msgstr ""
+"Ist dieses Schlüsselwortargument als wahr angegeben, werden alle vorhandenen "
+"Handler, die an den Root-Logger angehängt sind, entfernt und geschlossen, "
+"bevor die durch die anderen Argumente angegebene Konfiguration durchgeführt "
+"wird."
 
 #: ../../library/logging.rst:1423
 msgid "*encoding*"
-msgstr ""
+msgstr "*encoding*"
 
 #: ../../library/logging.rst:1423
 msgid ""
@@ -2049,10 +2873,13 @@ msgid ""
 "used when the :class:`FileHandler` is created, and thus used when opening "
 "the output file."
 msgstr ""
+"Ist dieses Schlüsselwortargument zusammen mit *filename* angegeben, wird "
+"sein Wert beim Erzeugen des :class:`FileHandler` verwendet und damit beim "
+"Öffnen der Ausgabedatei."
 
 #: ../../library/logging.rst:1428
 msgid "*errors*"
-msgstr ""
+msgstr "*errors*"
 
 #: ../../library/logging.rst:1428
 msgid ""
@@ -2063,10 +2890,16 @@ msgid ""
 "to :func:`open`, which means that it will be treated the same as passing "
 "'errors'."
 msgstr ""
+"Ist dieses Schlüsselwortargument zusammen mit *filename* angegeben, wird "
+"sein Wert beim Erzeugen des :class:`FileHandler` verwendet und damit beim "
+"Öffnen der Ausgabedatei. Ohne Angabe wird der Wert 'backslashreplace' "
+"verwendet. Beachte, dass ein angegebenes ``None`` unverändert "
+"an :func:`open` übergeben wird, was bedeutet, dass es genauso behandelt "
+"wird, als würde 'errors' übergeben."
 
 #: ../../library/logging.rst:1438
 msgid "*formatter*"
-msgstr ""
+msgstr "*formatter*"
 
 #: ../../library/logging.rst:1438
 msgid ""
@@ -2077,10 +2910,17 @@ msgid ""
 "the three arguments *format*, *datefmt* and *style*, a ``ValueError`` is "
 "raised to signal that these arguments would lose meaning otherwise."
 msgstr ""
+"Falls angegeben, wird diese Formatter-Instanz (siehe :ref:`formatter-"
+"objects`) für alle beteiligten Handler gesetzt. Ohne Angabe wird "
+"standardmäßig eine Instanz von :class:`logging.Formatter` auf Grundlage der "
+"Argumente *format*, *datefmt* und *style* erzeugt und verwendet. Wird "
+"*formatter* zusammen mit einem der drei Argumente *format*, *datefmt* und "
+"*style* angegeben, wird ein ``ValueError`` ausgelöst, um zu signalisieren, "
+"dass diese Argumente sonst ihre Bedeutung verlören."
 
 #: ../../library/logging.rst:1452
 msgid "The *style* argument was added."
-msgstr ""
+msgstr "Das Argument *style* wurde hinzugefügt."
 
 #: ../../library/logging.rst:1455
 msgid ""
@@ -2088,18 +2928,22 @@ msgid ""
 "situations where incompatible arguments are specified (e.g. *handlers* "
 "together with *stream* or *filename*, or *stream* together with *filename*)."
 msgstr ""
+"Das Argument *handlers* wurde hinzugefügt. Es wurden zusätzliche Prüfungen "
+"hinzugefügt, die Situationen abfangen, in denen unvereinbare Argumente "
+"angegeben werden (z. B. *handlers* zusammen mit *stream* oder *filename* "
+"oder *stream* zusammen mit *filename*)."
 
 #: ../../library/logging.rst:1461
 msgid "The *force* argument was added."
-msgstr ""
+msgstr "Das Argument *force* wurde hinzugefügt."
 
 #: ../../library/logging.rst:1464
 msgid "The *encoding* and *errors* arguments were added."
-msgstr ""
+msgstr "Die Argumente *encoding* und *errors* wurden hinzugefügt."
 
 #: ../../library/logging.rst:1467
 msgid "The *formatter* argument was added."
-msgstr ""
+msgstr "Das Argument *formatter* wurde hinzugefügt."
 
 #: ../../library/logging.rst:1472
 msgid ""
@@ -2107,12 +2951,19 @@ msgid ""
 "closing all handlers. This should be called at application exit and no "
 "further use of the logging system should be made after this call."
 msgstr ""
+"Weist das Logging-System an, ein ordnungsgemäßes Herunterfahren "
+"durchzuführen, indem alle Handler geleert und geschlossen werden. Das sollte "
+"beim Beenden der Anwendung aufgerufen werden, und nach diesem Aufruf sollte "
+"das Logging-System nicht weiter verwendet werden."
 
 #: ../../library/logging.rst:1476
 msgid ""
 "When the logging module is imported, it registers this function as an exit "
 "handler (see :mod:`atexit`), so normally there's no need to do that manually."
 msgstr ""
+"Wenn das Modul logging importiert wird, registriert es diese Funktion als "
+"Exit-Handler (siehe :mod:`atexit`), sodass das normalerweise nicht manuell "
+"erledigt werden muss."
 
 #: ../../library/logging.rst:1483
 msgid ""
@@ -2125,14 +2976,24 @@ msgid ""
 "the subclass: continue to use the :func:`logging.getLogger` API to get your "
 "loggers."
 msgstr ""
+"Weist das Logging-System an, beim Instanziieren eines Loggers die Klasse "
+"*klass* zu verwenden. Die Klasse sollte :meth:`!__init__` so definieren, "
+"dass nur ein Namensargument erforderlich ist, und :meth:`!__init__` "
+"sollte :meth:`!Logger.__init__` aufrufen. Diese Funktion wird typischerweise "
+"vor dem Instanziieren von Loggern von Anwendungen aufgerufen, die eigenes "
+"Logger-Verhalten brauchen. Instanziiere Logger nach diesem Aufruf, wie zu "
+"jedem anderen Zeitpunkt, nicht direkt mit der Unterklasse: Verwende "
+"weiterhin die API :func:`logging.getLogger`, um deine Logger zu erhalten."
 
 #: ../../library/logging.rst:1494
 msgid "Set a callable which is used to create a :class:`LogRecord`."
 msgstr ""
+"Setzt ein Callable, das zum Erzeugen eines :class:`LogRecord` verwendet wird."
 
 #: ../../library/logging.rst:1496
 msgid "The factory callable to be used to instantiate a log record."
 msgstr ""
+"Das Factory-Callable, das zum Instanziieren eines Log-Records verwendet wird."
 
 #: ../../library/logging.rst:1498
 msgid ""
@@ -2140,86 +3001,95 @@ msgid ""
 "allow developers more control over how the :class:`LogRecord` representing a "
 "logging event is constructed."
 msgstr ""
+"Diese Funktion wurde zusammen mit :func:`getLogRecordFactory` "
+"bereitgestellt, damit Entwickler mehr Kontrolle darüber haben, wie "
+"der :class:`LogRecord`, der ein Logging-Ereignis darstellt, konstruiert wird."
 
 #: ../../library/logging.rst:1503
 msgid "The factory has the following signature:"
-msgstr ""
+msgstr "Die Factory hat die folgende Signatur:"
 
 #: ../../library/logging.rst:1505
 msgid ""
 "``factory(name, level, fn, lno, msg, args, exc_info, func=None, sinfo=None, "
 "**kwargs)``"
 msgstr ""
+"``factory(name, level, fn, lno, msg, args, exc_info, func=None, sinfo=None, "
+"**kwargs)``"
 
 #: ../../library/logging.rst:1507
 msgid "The logger name."
-msgstr ""
+msgstr "Der Name des Loggers."
 
 #: ../../library/logging.rst:0
 msgid "level"
-msgstr ""
+msgstr "level"
 
 #: ../../library/logging.rst:1508
 msgid "The logging level (numeric)."
-msgstr ""
+msgstr "Der (numerische) Logging-Level."
 
 #: ../../library/logging.rst:0
 msgid "fn"
-msgstr ""
+msgstr "fn"
 
 #: ../../library/logging.rst:1509
 msgid "The full pathname of the file where the logging call was made."
 msgstr ""
+"Der vollständige Pfadname der Datei, in der der Logging-Aufruf erfolgte."
 
 #: ../../library/logging.rst:0
 msgid "lno"
-msgstr ""
+msgstr "lno"
 
 #: ../../library/logging.rst:1510
 msgid "The line number in the file where the logging call was made."
-msgstr ""
+msgstr "Die Zeilennummer in der Datei, in der der Logging-Aufruf erfolgte."
 
 #: ../../library/logging.rst:1511
 msgid "The logging message."
-msgstr ""
+msgstr "Die Logging-Meldung."
 
 #: ../../library/logging.rst:1512
 msgid "The arguments for the logging message."
-msgstr ""
+msgstr "Die Argumente für die Logging-Meldung."
 
 #: ../../library/logging.rst:1513
 msgid "An exception tuple, or ``None``."
-msgstr ""
+msgstr "Ein Ausnahme-Tupel oder ``None``."
 
 #: ../../library/logging.rst:0
 msgid "func"
-msgstr ""
+msgstr "func"
 
 #: ../../library/logging.rst:1514
 msgid "The name of the function or method which invoked the logging call."
 msgstr ""
+"Der Name der Funktion oder Methode, die den Logging-Aufruf ausgelöst hat."
 
 #: ../../library/logging.rst:0
 msgid "sinfo"
-msgstr ""
+msgstr "sinfo"
 
 #: ../../library/logging.rst:1516
 msgid ""
 "A stack traceback such as is provided by :func:`traceback.print_stack`, "
 "showing the call hierarchy."
 msgstr ""
+"Ein Stack-Traceback, wie ihn :func:`traceback.print_stack` liefert und der "
+"die Aufrufhierarchie zeigt."
 
 #: ../../library/logging.rst:0
 msgid "kwargs"
-msgstr ""
+msgstr "kwargs"
 
 #: ../../library/logging.rst:1518
 msgid "Additional keyword arguments."
-msgstr ""
+msgstr "Zusätzliche Schlüsselwortargumente."
 
 #: ../../library/logging.rst:1522
 msgid "Module-Level Attributes"
-msgstr ""
+msgstr "Attribute auf Modulebene"
 
 #: ../../library/logging.rst:1526
 msgid ""
@@ -2231,14 +3101,24 @@ msgid ""
 "handlers could be found for logger XYZ\". If you need the earlier behaviour "
 "for some reason, ``lastResort`` can be set to ``None``."
 msgstr ""
+"Über dieses Attribut ist ein „Handler der letzten Instanz“ verfügbar. Das "
+"ist ein :class:`StreamHandler`, der mit dem Level ``WARNING`` nach "
+"``sys.stderr`` schreibt und verwendet wird, um Logging-Ereignisse ohne "
+"jegliche Logging-Konfiguration zu behandeln. Das Endergebnis ist, dass die "
+"Meldung einfach auf ``sys.stderr`` ausgegeben wird. Das ersetzt die frühere "
+"Fehlermeldung, die besagte, dass „für Logger XYZ keine Handler gefunden "
+"werden konnten“. Wenn du aus irgendeinem Grund das frühere Verhalten "
+"brauchst, kann ``lastResort`` auf ``None`` gesetzt werden."
 
 #: ../../library/logging.rst:1538
 msgid "Used to see if exceptions during handling should be propagated."
 msgstr ""
+"Wird verwendet, um zu sehen, ob Ausnahmen während der Behandlung "
+"weitergegeben werden sollen."
 
 #: ../../library/logging.rst:1540
 msgid "Default: ``True``."
-msgstr ""
+msgstr "Standard: ``True``."
 
 #: ../../library/logging.rst:1542
 msgid ""
@@ -2247,21 +3127,29 @@ msgid ""
 "care about errors in the logging system, they are more interested in "
 "application errors."
 msgstr ""
+"Ist :data:`raiseExceptions` ``False``, werden Ausnahmen stillschweigend "
+"ignoriert. Das ist bei einem Logging-System meist erwünscht -- die meisten "
+"Benutzer kümmern sich nicht um Fehler im Logging-System, sie interessieren "
+"sich mehr für Anwendungsfehler."
 
 #: ../../library/logging.rst:1549
 msgid "Integration with the warnings module"
-msgstr ""
+msgstr "Integration mit dem Modul warnings"
 
 #: ../../library/logging.rst:1551
 msgid ""
 "The :func:`captureWarnings` function can be used to integrate :mod:`!"
 "logging` with the :mod:`warnings` module."
 msgstr ""
+"Die Funktion :func:`captureWarnings` lässt sich verwenden, um :mod:`!"
+"logging` mit dem Modul :mod:`warnings` zu integrieren."
 
 #: ../../library/logging.rst:1556
 msgid ""
 "This function is used to turn the capture of warnings by logging on and off."
 msgstr ""
+"Diese Funktion dient dazu, das Erfassen von Warnungen durch Logging ein- und "
+"auszuschalten."
 
 #: ../../library/logging.rst:1559
 msgid ""
@@ -2271,6 +3159,11 @@ msgid ""
 "logged to a logger named ``'py.warnings'`` with a severity "
 "of :const:`WARNING`."
 msgstr ""
+"Ist *capture* ``True``, werden Warnungen, die das Modul :mod:`warnings` "
+"ausgibt, in das Logging-System umgeleitet. Genauer gesagt wird eine Warnung "
+"mit :func:`warnings.formatwarning` formatiert, und die resultierende "
+"Zeichenkette wird mit dem Schweregrad :const:`WARNING` in einen Logger "
+"namens ``'py.warnings'`` geloggt."
 
 #: ../../library/logging.rst:1564
 msgid ""
@@ -2278,38 +3171,45 @@ msgid ""
 "will stop, and warnings will be redirected to their original destinations "
 "(i.e. those in effect before ``captureWarnings(True)`` was called)."
 msgstr ""
+"Ist *capture* ``False``, wird die Umleitung von Warnungen in das Logging-"
+"System beendet, und Warnungen werden an ihre ursprünglichen Ziele umgeleitet "
+"(d. h. die, die galten, bevor ``captureWarnings(True)`` aufgerufen wurde)."
 
 #: ../../library/logging.rst:1571
 msgid "Module :mod:`logging.config`"
-msgstr ""
+msgstr "Modul :mod:`logging.config`"
 
 #: ../../library/logging.rst:1572
 msgid "Configuration API for the logging module."
-msgstr ""
+msgstr "Konfigurations-API für das Modul logging."
 
 #: ../../library/logging.rst:1574
 msgid "Module :mod:`logging.handlers`"
-msgstr ""
+msgstr "Modul :mod:`logging.handlers`"
 
 #: ../../library/logging.rst:1575
 msgid "Useful handlers included with the logging module."
-msgstr ""
+msgstr "Nützliche Handler, die im Modul logging enthalten sind."
 
 #: ../../library/logging.rst:1577
 msgid ":pep:`282` - A Logging System"
-msgstr ""
+msgstr ":pep:`282` - Ein Logging-System"
 
 #: ../../library/logging.rst:1578
 msgid ""
 "The proposal which described this feature for inclusion in the Python "
 "standard library."
 msgstr ""
+"Der Vorschlag, der diese Funktion für die Aufnahme in die Python-"
+"Standardbibliothek beschrieb."
 
 #: ../../library/logging.rst:1581
 msgid ""
 "`Original Python logging package <https://old.red-dove.com/"
 "python_logging.html>`_"
 msgstr ""
+"`Ursprüngliches Python-Logging-Paket <https://old.red-dove.com/"
+"python_logging.html>`_"
 
 #: ../../library/logging.rst:1582
 msgid ""
@@ -2318,11 +3218,15 @@ msgid ""
 "2.1.x and 2.2.x, which do not include the :mod:`!logging` package in the "
 "standard library."
 msgstr ""
+"Dies ist die ursprüngliche Quelle für das Paket :mod:`!logging`. Die auf "
+"dieser Seite verfügbare Version des Pakets eignet sich für die Verwendung "
+"mit Python 1.5.2, 2.1.x und 2.2.x, die das Paket :mod:`!logging` nicht in "
+"der Standardbibliothek enthalten."
 
 #: ../../library/logging.rst:9
 msgid "Errors"
-msgstr ""
+msgstr "Errors"
 
 #: ../../library/logging.rst:9
 msgid "logging"
-msgstr ""
+msgstr "logging"
