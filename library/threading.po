@@ -22,28 +22,32 @@ msgstr ""
 
 #: ../../library/threading.rst:2
 msgid ":mod:`!threading` --- Thread-based parallelism"
-msgstr ""
+msgstr ":mod:`!threading` --- Thread-basierte Parallelität"
 
 #: ../../library/threading.rst:7
 msgid "**Source code:** :source:`Lib/threading.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/threading.py`"
 
 #: ../../library/threading.rst:11
 msgid ""
 "This module constructs higher-level threading interfaces on top of the lower "
 "level :mod:`_thread` module."
 msgstr ""
+"Dieses Modul baut übergeordnete Threading-Schnittstellen auf dem "
+"untergeordneten Modul :mod:`_thread` auf."
 
 #: ../../library/threading.rst:194 ../../library/threading.rst:296
 #: ../../library/threading.rst:684 ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht unter WebAssembly bzw. ist dort nicht "
+"verfügbar. Weitere Informationen siehe :ref:`wasm-availability`."
 
 #: ../../library/threading.rst:17
 msgid "Introduction"
@@ -59,6 +63,14 @@ msgid ""
 "bound, such as file operations or making network requests, where much of the "
 "time is spent waiting for external resources."
 msgstr ""
+"Das Modul :mod:`!threading` bietet eine Möglichkeit, mehrere `Threads "
+"<https://de.wikipedia.org/wiki/Thread_(Informatik)>`_ (kleinere Einheiten "
+"eines Prozesses) gleichzeitig innerhalb eines einzigen Prozesses "
+"auszuführen. Es erlaubt das Erzeugen und Verwalten von Threads und macht es "
+"dadurch möglich, Aufgaben parallel auszuführen und dabei den Speicherbereich "
+"gemeinsam zu nutzen. Threads sind besonders nützlich, wenn Aufgaben E/A-"
+"gebunden sind, etwa Dateioperationen oder Netzwerkanfragen, bei denen viel "
+"Zeit mit dem Warten auf externe Ressourcen verbracht wird."
 
 #: ../../library/threading.rst:27
 msgid ""
@@ -66,6 +78,10 @@ msgid ""
 "threads that can process multiple tasks concurrently.  Here's a basic "
 "example of creating and starting threads using :class:`~threading.Thread`::"
 msgstr ""
+"Ein typischer Anwendungsfall für :mod:`!threading` ist die Verwaltung eines "
+"Pools von Worker-Threads, die mehrere Aufgaben gleichzeitig bearbeiten "
+"können. Hier ist ein einfaches Beispiel für das Erzeugen und Starten von "
+"Threads mit :class:`~threading.Thread`::"
 
 #: ../../library/threading.rst:31
 msgid ""
@@ -99,10 +115,39 @@ msgid ""
 "for t in threads:\n"
 "    t.join()"
 msgstr ""
+"import threading\n"
+"import time\n"
+"\n"
+"def crawl(link, delay=3):\n"
+"    print(f\"crawl started for {link}\")\n"
+"    time.sleep(delay)  # Blocking I/O (simulating a network request)\n"
+"    print(f\"crawl ended for {link}\")\n"
+"\n"
+"links = [\n"
+"    \"https://python.org\",\n"
+"    \"https://docs.python.org\",\n"
+"    \"https://peps.python.org\",\n"
+"]\n"
+"\n"
+"# Start threads for each link\n"
+"threads = []\n"
+"for link in links:\n"
+"    # Using `args` to pass positional arguments and `kwargs` for keyword "
+"arguments\n"
+"    t = threading.Thread(target=crawl, args=(link,), kwargs={\"delay\": 2})\n"
+"    threads.append(t)\n"
+"\n"
+"# Start each thread\n"
+"for t in threads:\n"
+"    t.start()\n"
+"\n"
+"# Wait for all threads to finish\n"
+"for t in threads:\n"
+"    t.join()"
 
 #: ../../library/threading.rst:60
 msgid "This module used to be optional, it is now always available."
-msgstr ""
+msgstr "Dieses Modul war früher optional, ist jetzt aber immer verfügbar."
 
 #: ../../library/threading.rst:65
 msgid ""
@@ -111,18 +156,26 @@ msgid ""
 "the calling thread, while still being able to retrieve their results when "
 "needed."
 msgstr ""
+":class:`concurrent.futures.ThreadPoolExecutor` bietet eine übergeordnete "
+"Schnittstelle, um Aufgaben an einen Hintergrund-Thread zu übergeben, ohne "
+"die Ausführung des aufrufenden Threads zu blockieren, und trotzdem bei "
+"Bedarf deren Ergebnisse abrufen zu können."
 
 #: ../../library/threading.rst:69
 msgid ""
 ":mod:`queue` provides a thread-safe interface for exchanging data between "
 "running threads."
 msgstr ""
+":mod:`queue` bietet eine thread-sichere Schnittstelle zum Austausch von "
+"Daten zwischen laufenden Threads."
 
 #: ../../library/threading.rst:72
 msgid ""
 ":mod:`asyncio` offers an alternative approach to achieving task level "
 "concurrency without requiring the use of multiple operating system threads."
 msgstr ""
+":mod:`asyncio` bietet einen alternativen Ansatz, um Gleichzeitigkeit auf "
+"Aufgabenebene zu erreichen, ohne mehrere Betriebssystem-Threads zu verwenden."
 
 #: ../../library/threading.rst:77
 msgid ""
@@ -130,6 +183,10 @@ msgid ""
 "methods and functions. These are deprecated as of Python 3.10, but they are "
 "still supported for compatibility with Python 2.5 and lower."
 msgstr ""
+"In der Python-2.x-Serie enthielt dieses Modul für einige Methoden und "
+"Funktionen Namen in ``camelCase``. Diese sind seit Python 3.10 veraltet, "
+"werden aber aus Kompatibilitätsgründen mit Python 2.5 und früher weiterhin "
+"unterstützt."
 
 #: ../../library/threading.rst:84
 msgid ""
@@ -142,10 +199,18 @@ msgid ""
 "still an appropriate model if you want to run multiple I/O-bound tasks "
 "simultaneously."
 msgstr ""
+"In CPython kann wegen des :term:`Global Interpreter Lock <global interpreter "
+"lock>` immer nur ein Thread Python-Code ausführen (auch wenn bestimmte "
+"leistungsorientierte Bibliotheken diese Einschränkung überwinden können). "
+"Wenn deine Anwendung die Rechenressourcen von Mehrkernrechnern besser nutzen "
+"soll, wird empfohlen, :mod:`multiprocessing` "
+"oder :class:`concurrent.futures.ProcessPoolExecutor` zu verwenden. Threading "
+"ist aber weiterhin ein geeignetes Modell, wenn du mehrere E/A-gebundene "
+"Aufgaben gleichzeitig ausführen willst."
 
 #: ../../library/threading.rst:95
 msgid "GIL and performance considerations"
-msgstr ""
+msgstr "GIL und Leistungsüberlegungen"
 
 #: ../../library/threading.rst:97
 msgid ""
@@ -157,6 +222,14 @@ msgid ""
 "bytecode at a time. Despite this, threads remain a useful tool for achieving "
 "concurrency in many scenarios."
 msgstr ""
+"Anders als das Modul :mod:`multiprocessing`, das getrennte Prozesse "
+"verwendet, um den :term:`Global Interpreter Lock <global interpreter lock>` "
+"(GIL) zu umgehen, arbeitet das Modul threading innerhalb eines einzigen "
+"Prozesses, das heißt, alle Threads teilen sich denselben Speicherbereich. "
+"Der GIL begrenzt jedoch die Leistungsgewinne durch Threading bei CPU-"
+"gebundenen Aufgaben, da immer nur ein Thread Python-Bytecode ausführen kann. "
+"Trotzdem bleiben Threads in vielen Szenarien ein nützliches Werkzeug, um "
+"Gleichzeitigkeit zu erreichen."
 
 #: ../../library/threading.rst:105
 msgid ""
@@ -164,24 +237,32 @@ msgid ""
 "the GIL, enabling true parallel execution of threads, but this feature is "
 "not available by default (see :pep:`703`)."
 msgstr ""
+"Seit Python 3.13 können :term:`Builds mit freien Threads <free threading>` "
+"den GIL deaktivieren und so eine echt parallele Ausführung von Threads "
+"ermöglichen. Diese Funktion ist aber standardmäßig nicht verfügbar "
+"(siehe :pep:`703`)."
 
 #: ../../library/threading.rst:112
 msgid "Reference"
-msgstr ""
+msgstr "Referenz"
 
 #: ../../library/threading.rst:114
 msgid "This module defines the following functions:"
-msgstr ""
+msgstr "Dieses Modul definiert die folgenden Funktionen:"
 
 #: ../../library/threading.rst:119
 msgid ""
 "Return the number of :class:`Thread` objects currently alive.  The returned "
 "count is equal to the length of the list returned by :func:`.enumerate`."
 msgstr ""
+"Gibt die Anzahl der aktuell lebenden :class:`Thread`-Objekte zurück. Die "
+"zurückgegebene Anzahl entspricht der Länge der Liste, die :func:`.enumerate` "
+"zurückgibt."
 
 #: ../../library/threading.rst:122
 msgid "The function ``activeCount`` is a deprecated alias for this function."
 msgstr ""
+"Die Funktion ``activeCount`` ist ein veralteter Alias für diese Funktion."
 
 #: ../../library/threading.rst:127
 msgid ""
@@ -190,52 +271,66 @@ msgid ""
 "through the :mod:`!threading` module, a dummy thread object with limited "
 "functionality is returned."
 msgstr ""
+"Gibt das aktuelle :class:`Thread`-Objekt zurück, das dem Kontrollfluss des "
+"Aufrufers entspricht. Wurde der Kontrollfluss des Aufrufers nicht über das "
+"Modul :mod:`!threading` erzeugt, wird ein Dummy-Thread-Objekt mit "
+"eingeschränkter Funktionalität zurückgegeben."
 
 #: ../../library/threading.rst:132
 msgid "The function ``currentThread`` is a deprecated alias for this function."
 msgstr ""
+"Die Funktion ``currentThread`` ist ein veralteter Alias für diese Funktion."
 
 #: ../../library/threading.rst:137
 msgid "Handle uncaught exception raised by :func:`Thread.run`."
 msgstr ""
+"Behandelt eine nicht abgefangene Ausnahme, die :func:`Thread.run` ausgelöst "
+"hat."
 
 #: ../../library/threading.rst:139
 msgid "The *args* argument has the following attributes:"
-msgstr ""
+msgstr "Das Argument *args* hat die folgenden Attribute:"
 
 #: ../../library/threading.rst:141
 msgid "*exc_type*: Exception type."
-msgstr ""
+msgstr "*exc_type*: Ausnahmetyp."
 
 #: ../../library/threading.rst:142
 msgid "*exc_value*: Exception value, can be ``None``."
-msgstr ""
+msgstr "*exc_value*: Ausnahmewert, kann ``None`` sein."
 
 #: ../../library/threading.rst:143
 msgid "*exc_traceback*: Exception traceback, can be ``None``."
-msgstr ""
+msgstr "*exc_traceback*: Traceback der Ausnahme, kann ``None`` sein."
 
 #: ../../library/threading.rst:144
 msgid "*thread*: Thread which raised the exception, can be ``None``."
-msgstr ""
+msgstr "*thread*: Thread, der die Ausnahme ausgelöst hat, kann ``None`` sein."
 
 #: ../../library/threading.rst:146
 msgid ""
 "If *exc_type* is :exc:`SystemExit`, the exception is silently ignored. "
 "Otherwise, the exception is printed out on :data:`sys.stderr`."
 msgstr ""
+"Ist *exc_type* :exc:`SystemExit`, wird die Ausnahme stillschweigend "
+"ignoriert. Andernfalls wird die Ausnahme auf :data:`sys.stderr` ausgegeben."
 
 #: ../../library/threading.rst:149
 msgid ""
 "If  this function raises an exception, :func:`sys.excepthook` is called to "
 "handle it."
 msgstr ""
+"Löst diese Funktion eine Ausnahme aus, wird :func:`sys.excepthook` "
+"aufgerufen, um sie zu behandeln."
 
 #: ../../library/threading.rst:152
 msgid ""
 ":func:`threading.excepthook` can be overridden to control how uncaught "
 "exceptions raised by :func:`Thread.run` are handled."
 msgstr ""
+":func:`threading.excepthook` kann überschrieben werden, um zu steuern, wie "
+"von :func:`Thread.run` ausgelöste, nicht abgefangene Ausnahmen behandelt "
+"werden."
 
 #: ../../library/threading.rst:155
 msgid ""
@@ -243,6 +338,9 @@ msgid ""
 "should be cleared explicitly to break the reference cycle when the exception "
 "is no longer needed."
 msgstr ""
+"Das Speichern von *exc_value* mit einem eigenen Hook kann einen "
+"Referenzzyklus erzeugen. Es sollte ausdrücklich gelöscht werden, um den "
+"Referenzzyklus zu durchbrechen, wenn die Ausnahme nicht mehr gebraucht wird."
 
 #: ../../library/threading.rst:159
 msgid ""
@@ -250,10 +348,14 @@ msgid ""
 "object which is being finalized. Avoid storing *thread* after the custom "
 "hook completes to avoid resurrecting objects."
 msgstr ""
+"Das Speichern von *thread* mit einem eigenen Hook kann ihn wiederbeleben, "
+"wenn er auf ein Objekt gesetzt wird, das gerade finalisiert wird. Vermeide "
+"es, *thread* nach Abschluss des eigenen Hooks zu speichern, um keine Objekte "
+"wiederzubeleben."
 
 #: ../../library/threading.rst:164
 msgid ":func:`sys.excepthook` handles uncaught exceptions."
-msgstr ""
+msgstr ":func:`sys.excepthook` behandelt nicht abgefangene Ausnahmen."
 
 #: ../../library/threading.rst:170
 msgid ""
@@ -261,6 +363,9 @@ msgid ""
 "that the original value can be restored in case they happen to get replaced "
 "with broken or alternative objects."
 msgstr ""
+"Enthält den ursprünglichen Wert von :func:`threading.excepthook`. Er wird "
+"gespeichert, damit sich der ursprüngliche Wert wiederherstellen lässt, falls "
+"sie durch defekte oder alternative Objekte ersetzt werden."
 
 #: ../../library/threading.rst:178
 msgid ""
@@ -270,6 +375,12 @@ msgid ""
 "identifiers may be recycled when a thread exits and another thread is "
 "created."
 msgstr ""
+"Gibt die „Thread-Kennung“ des aktuellen Threads zurück. Das ist eine ganze "
+"Zahl ungleich null. Ihr Wert hat keine direkte Bedeutung. Sie ist als "
+"magisches Cookie gedacht, das z. B. verwendet wird, um ein Dictionary mit "
+"Thread-spezifischen Daten zu indizieren. Thread-Kennungen können "
+"wiederverwendet werden, wenn ein Thread endet und ein anderer Thread erzeugt "
+"wird."
 
 #: ../../library/threading.rst:189
 msgid ""
@@ -278,14 +389,19 @@ msgid ""
 "identify this particular thread system-wide (until the thread terminates, "
 "after which the value may be recycled by the OS)."
 msgstr ""
+"Gibt die native ganzzahlige Thread-ID des aktuellen Threads zurück, die der "
+"Kernel vergeben hat. Das ist eine nicht negative ganze Zahl. Ihr Wert lässt "
+"sich verwenden, um genau diesen Thread systemweit eindeutig zu "
+"identifizieren (bis der Thread endet, danach kann der Wert vom "
+"Betriebssystem wiederverwendet werden)."
 
 #: ../../library/threading.rst:198
 msgid "Added support for GNU/kFreeBSD."
-msgstr ""
+msgstr "Unterstützung für GNU/kFreeBSD wurde hinzugefügt."
 
 #: ../../library/threading.rst:201
 msgid "Added support for Solaris."
-msgstr ""
+msgstr "Unterstützung für Solaris wurde hinzugefügt."
 
 #: ../../library/threading.rst:207
 msgid ""
@@ -295,12 +411,20 @@ msgid ""
 "have not yet been started.  However, the main thread is always part of the "
 "result, even when terminated."
 msgstr ""
+"Gibt eine Liste aller aktuell aktiven :class:`Thread`-Objekte zurück. Die "
+"Liste enthält Daemon-Threads und Dummy-Thread-Objekte, "
+"die :func:`current_thread` erzeugt hat. Sie schließt beendete Threads und "
+"noch nicht gestartete Threads aus. Der Haupt-Thread ist jedoch immer Teil "
+"des Ergebnisses, auch wenn er beendet ist."
 
 #: ../../library/threading.rst:216
 msgid ""
 "Return the main :class:`Thread` object.  In normal conditions, the main "
 "thread is the thread from which the Python interpreter was started."
 msgstr ""
+"Gibt das :class:`Thread`-Hauptobjekt zurück. Unter normalen Bedingungen ist "
+"der Haupt-Thread der Thread, von dem aus der Python-Interpreter gestartet "
+"wurde."
 
 #: ../../library/threading.rst:227
 msgid ""
@@ -308,22 +432,31 @@ msgid ""
 "module. The *func* will be passed to  :func:`sys.settrace` for each thread, "
 "before its :meth:`~Thread.run` method is called."
 msgstr ""
+"Setzt eine Trace-Funktion für alle Threads, die über das Modul :mod:`!"
+"threading` gestartet werden. *func* wird für jeden Thread "
+"an :func:`sys.settrace` übergeben, bevor dessen Methode :meth:`~Thread.run` "
+"aufgerufen wird."
 
 #: ../../library/threading.rst:233
 msgid ""
 "Set a trace function for all threads started from the :mod:`!threading` "
 "module and all Python threads that are currently executing."
 msgstr ""
+"Setzt eine Trace-Funktion für alle Threads, die über das Modul :mod:`!"
+"threading` gestartet werden, und für alle Python-Threads, die gerade "
+"ausgeführt werden."
 
 #: ../../library/threading.rst:236
 msgid ""
 "The *func* will be passed to  :func:`sys.settrace` for each thread, before "
 "its :meth:`~Thread.run` method is called."
 msgstr ""
+"*func* wird für jeden Thread an :func:`sys.settrace` übergeben, bevor dessen "
+"Methode :meth:`~Thread.run` aufgerufen wird."
 
 #: ../../library/threading.rst:247
 msgid "Get the trace function as set by :func:`settrace`."
-msgstr ""
+msgstr "Ruft die Trace-Funktion ab, wie sie :func:`settrace` gesetzt hat."
 
 #: ../../library/threading.rst:256
 msgid ""
@@ -331,22 +464,31 @@ msgid ""
 "module. The *func* will be passed to  :func:`sys.setprofile` for each "
 "thread, before its :meth:`~Thread.run` method is called."
 msgstr ""
+"Setzt eine Profilfunktion für alle Threads, die über das Modul :mod:`!"
+"threading` gestartet werden. *func* wird für jeden Thread "
+"an :func:`sys.setprofile` übergeben, bevor dessen "
+"Methode :meth:`~Thread.run` aufgerufen wird."
 
 #: ../../library/threading.rst:262
 msgid ""
 "Set a profile function for all threads started from the :mod:`!threading` "
 "module and all Python threads that are currently executing."
 msgstr ""
+"Setzt eine Profilfunktion für alle Threads, die über das Modul :mod:`!"
+"threading` gestartet werden, und für alle Python-Threads, die gerade "
+"ausgeführt werden."
 
 #: ../../library/threading.rst:265
 msgid ""
 "The *func* will be passed to  :func:`sys.setprofile` for each thread, before "
 "its :meth:`~Thread.run` method is called."
 msgstr ""
+"*func* wird für jeden Thread an :func:`sys.setprofile` übergeben, bevor "
+"dessen Methode :meth:`~Thread.run` aufgerufen wird."
 
 #: ../../library/threading.rst:274
 msgid "Get the profiler function as set by :func:`setprofile`."
-msgstr ""
+msgstr "Ruft die Profilfunktion ab, wie sie :func:`setprofile` gesetzt hat."
 
 #: ../../library/threading.rst:281
 msgid ""
@@ -366,14 +508,30 @@ msgid ""
 "stack size is the suggested approach in the absence of more specific "
 "information)."
 msgstr ""
+"Gibt die Stack-Größe für Threads zurück, die beim Erzeugen neuer Threads "
+"verwendet wird. Das optionale Argument *size* gibt die Stack-Größe an, die "
+"für anschließend erzeugte Threads verwendet wird, und muss 0 (Standard der "
+"Plattform oder der Konfiguration verwenden) oder ein positiver ganzzahliger "
+"Wert von mindestens 32.768 (32 KiB) sein. Ist *size* nicht angegeben, wird 0 "
+"verwendet. Wird das Ändern der Thread-Stack-Größe nicht unterstützt, wird "
+"eine :exc:`RuntimeError` ausgelöst. Ist die angegebene Stack-Größe ungültig, "
+"wird eine :exc:`ValueError` ausgelöst, und die Stack-Größe bleibt "
+"unverändert. 32 KiB ist derzeit der kleinste unterstützte Wert für die Stack-"
+"Größe, um ausreichend Stack-Platz für den Interpreter selbst zu garantieren. "
+"Beachte, dass einige Plattformen besondere Einschränkungen für Werte der "
+"Stack-Größe haben können, etwa eine Mindest-Stack-Größe von mehr als 32 KiB "
+"oder eine Zuweisung in Vielfachen der Speicherseitengröße des Systems -- "
+"weitere Informationen stehen in der Dokumentation der Plattform (4-KiB-"
+"Seiten sind verbreitet, und Vielfache von 4096 für die Stack-Größe sind der "
+"empfohlene Ansatz, wenn es keine genaueren Informationen gibt)."
 
 #: ../../library/threading.rst:298
 msgid "Unix platforms with POSIX threads support."
-msgstr ""
+msgstr "Unix-Plattformen mit Unterstützung für POSIX-Threads."
 
 #: ../../library/threading.rst:301
 msgid "This module also defines the following constant:"
-msgstr ""
+msgstr "Dieses Modul definiert außerdem die folgende Konstante:"
 
 #: ../../library/threading.rst:305
 msgid ""
@@ -382,12 +540,18 @@ msgid ""
 "Specifying a timeout greater than this value will raise "
 "an :exc:`OverflowError`."
 msgstr ""
+"Der größte erlaubte Wert für den Parameter *timeout* blockierender "
+"Funktionen "
+"(:meth:`Lock.acquire`, :meth:`RLock.acquire`, :meth:`Condition.wait` usw.). "
+"Die Angabe eines größeren Timeouts löst eine :exc:`OverflowError` aus."
 
 #: ../../library/threading.rst:313
 msgid ""
 "This module defines a number of classes, which are detailed in the sections "
 "below."
 msgstr ""
+"Dieses Modul definiert eine Reihe von Klassen, die in den folgenden "
+"Abschnitten beschrieben werden."
 
 #: ../../library/threading.rst:316
 msgid ""
@@ -399,14 +563,22 @@ msgid ""
 "stopped, suspended, resumed, or interrupted.  The static methods of Java's "
 "Thread class, when implemented, are mapped to module-level functions."
 msgstr ""
+"Der Entwurf dieses Moduls beruht lose auf dem Threading-Modell von Java. Wo "
+"Java Sperren und Bedingungsvariablen jedoch zum Grundverhalten jedes Objekts "
+"macht, sind sie in Python getrennte Objekte. Die Klasse :class:`Thread` von "
+"Python unterstützt eine Teilmenge des Verhaltens der Klasse Thread von Java. "
+"Derzeit gibt es keine Prioritäten und keine Thread-Gruppen, und Threads "
+"können nicht zerstört, gestoppt, ausgesetzt, fortgesetzt oder unterbrochen "
+"werden. Die statischen Methoden der Klasse Thread von Java werden, sofern "
+"implementiert, auf Funktionen auf Modulebene abgebildet."
 
 #: ../../library/threading.rst:324
 msgid "All of the methods described below are executed atomically."
-msgstr ""
+msgstr "Alle unten beschriebenen Methoden werden atomar ausgeführt."
 
 #: ../../library/threading.rst:328
 msgid "Thread-local data"
-msgstr ""
+msgstr "Thread-lokale Daten"
 
 #: ../../library/threading.rst:330
 msgid ""
@@ -414,6 +586,9 @@ msgid ""
 "that you want to be local to a thread, create a :class:`local` object and "
 "use its attributes::"
 msgstr ""
+"Thread-lokale Daten sind Daten, deren Werte Thread-spezifisch sind. Wenn du "
+"Daten hast, die lokal für einen Thread sein sollen, erzeuge "
+"ein :class:`local`-Objekt und verwende dessen Attribute::"
 
 #: ../../library/threading.rst:334
 msgid ""
@@ -422,10 +597,15 @@ msgid ""
 ">>> mydata.number\n"
 "42"
 msgstr ""
+">>> mydata = local()\n"
+">>> mydata.number = 42\n"
+">>> mydata.number\n"
+"42"
 
 #: ../../library/threading.rst:339
 msgid "You can also access the :class:`local`-object's dictionary::"
 msgstr ""
+"Du kannst auch auf das Dictionary des :class:`local`-Objekts zugreifen::"
 
 #: ../../library/threading.rst:341
 msgid ""
@@ -436,10 +616,16 @@ msgid ""
 ">>> mydata.widgets\n"
 "[]"
 msgstr ""
+">>> mydata.__dict__\n"
+"{'number': 42}\n"
+">>> mydata.__dict__.setdefault('widgets', [])\n"
+"[]\n"
+">>> mydata.widgets\n"
+"[]"
 
 #: ../../library/threading.rst:348
 msgid "If we access the data in a different thread::"
-msgstr ""
+msgstr "Wenn wir in einem anderen Thread auf die Daten zugreifen::"
 
 #: ../../library/threading.rst:350
 msgid ""
@@ -457,18 +643,35 @@ msgid ""
 ">>> log\n"
 "[[], 11]"
 msgstr ""
+">>> log = []\n"
+">>> def f():\n"
+"...     items = sorted(mydata.__dict__.items())\n"
+"...     log.append(items)\n"
+"...     mydata.number = 11\n"
+"...     log.append(mydata.number)\n"
+"\n"
+">>> import threading\n"
+">>> thread = threading.Thread(target=f)\n"
+">>> thread.start()\n"
+">>> thread.join()\n"
+">>> log\n"
+"[[], 11]"
 
 #: ../../library/threading.rst:364
 msgid ""
 "we get different data.  Furthermore, changes made in the other thread don't "
 "affect data seen in this thread::"
 msgstr ""
+"erhalten wir andere Daten. Außerdem wirken sich Änderungen im anderen Thread "
+"nicht auf die Daten aus, die dieser Thread sieht::"
 
 #: ../../library/threading.rst:367
 msgid ""
 ">>> mydata.number\n"
 "42"
 msgstr ""
+">>> mydata.number\n"
+"42"
 
 #: ../../library/threading.rst:370
 msgid ""
@@ -478,12 +681,19 @@ msgid ""
 "don't want to save these values across threads, as they apply only to the "
 "thread they came from."
 msgstr ""
+"Natürlich gelten Werte, die du von einem :class:`local`-Objekt erhältst, "
+"einschließlich ihres Attributs :attr:`~object.__dict__`, für den Thread, der "
+"zum Zeitpunkt des Lesens des Attributs aktuell war. Aus diesem Grund willst "
+"du diese Werte im Allgemeinen nicht über Threads hinweg speichern, da sie "
+"nur für den Thread gelten, aus dem sie stammen."
 
 #: ../../library/threading.rst:376
 msgid ""
 "You can create custom :class:`local` objects by subclassing "
 "the :class:`local` class::"
 msgstr ""
+"Du kannst eigene :class:`local`-Objekte erzeugen, indem du die "
+"Klasse :class:`local` ableitest::"
 
 #: ../../library/threading.rst:379
 msgid ""
@@ -494,6 +704,12 @@ msgid ""
 "...     def squared(self):\n"
 "...         return self.number ** 2"
 msgstr ""
+">>> class MyLocal(local):\n"
+"...     number = 2\n"
+"...     def __init__(self, /, **kw):\n"
+"...         self.__dict__.update(kw)\n"
+"...     def squared(self):\n"
+"...         return self.number ** 2"
 
 #: ../../library/threading.rst:386
 msgid ""
@@ -502,28 +718,35 @@ msgid ""
 "called each time the :class:`local` object is used in a separate thread.  "
 "This is necessary to initialize each thread's dictionary."
 msgstr ""
+"Das kann nützlich sein, um Standardwerte, Methoden und Initialisierung zu "
+"unterstützen. Beachte, dass eine von dir definierte "
+"Methode :py:meth:`~object.__init__` jedes Mal aufgerufen wird, wenn "
+"das :class:`local`-Objekt in einem getrennten Thread verwendet wird. Das ist "
+"nötig, um das Dictionary jedes Threads zu initialisieren."
 
 #: ../../library/threading.rst:392
 msgid "Now if we create a :class:`local` object::"
-msgstr ""
+msgstr "Wenn wir nun ein :class:`local`-Objekt erzeugen::"
 
 #: ../../library/threading.rst:394
 msgid ">>> mydata = MyLocal(color='red')"
-msgstr ""
+msgstr ">>> mydata = MyLocal(color='red')"
 
 #: ../../library/threading.rst:396
 msgid "we have a default number::"
-msgstr ""
+msgstr "haben wir eine Standardzahl::"
 
 #: ../../library/threading.rst:398
 msgid ""
 ">>> mydata.number\n"
 "2"
 msgstr ""
+">>> mydata.number\n"
+"2"
 
 #: ../../library/threading.rst:401
 msgid "an initial color::"
-msgstr ""
+msgstr "eine anfängliche Farbe::"
 
 #: ../../library/threading.rst:403
 msgid ""
@@ -531,20 +754,26 @@ msgid ""
 "'red'\n"
 ">>> del mydata.color"
 msgstr ""
+">>> mydata.color\n"
+"'red'\n"
+">>> del mydata.color"
 
 #: ../../library/threading.rst:407
 msgid "And a method that operates on the data::"
-msgstr ""
+msgstr "Und eine Methode, die auf den Daten arbeitet::"
 
 #: ../../library/threading.rst:409
 msgid ""
 ">>> mydata.squared()\n"
 "4"
 msgstr ""
+">>> mydata.squared()\n"
+"4"
 
 #: ../../library/threading.rst:412
 msgid "As before, we can access the data in a separate thread::"
 msgstr ""
+"Wie zuvor können wir in einem getrennten Thread auf die Daten zugreifen::"
 
 #: ../../library/threading.rst:414
 msgid ""
@@ -555,10 +784,16 @@ msgid ""
 ">>> log\n"
 "[[('color', 'red')], 11]"
 msgstr ""
+">>> log = []\n"
+">>> thread = threading.Thread(target=f)\n"
+">>> thread.start()\n"
+">>> thread.join()\n"
+">>> log\n"
+"[[('color', 'red')], 11]"
 
 #: ../../library/threading.rst:421
 msgid "without affecting this thread's data::"
-msgstr ""
+msgstr "ohne die Daten dieses Threads zu beeinflussen::"
 
 #: ../../library/threading.rst:423
 msgid ""
@@ -569,12 +804,20 @@ msgid ""
 "...\n"
 "AttributeError: 'MyLocal' object has no attribute 'color'"
 msgstr ""
+">>> mydata.number\n"
+"2\n"
+">>> mydata.color\n"
+"Traceback (most recent call last):\n"
+"...\n"
+"AttributeError: 'MyLocal' object has no attribute 'color'"
 
 #: ../../library/threading.rst:430
 msgid ""
 "Note that subclasses can define :term:`__slots__`, but they are not thread "
 "local. They are shared across threads::"
 msgstr ""
+"Beachte, dass Unterklassen :term:`__slots__` definieren können, diese aber "
+"nicht Thread-lokal sind. Sie werden von allen Threads gemeinsam genutzt::"
 
 #: ../../library/threading.rst:433
 msgid ""
@@ -585,10 +828,16 @@ msgid ""
 ">>> mydata.number = 42\n"
 ">>> mydata.color = 'red'"
 msgstr ""
+">>> class MyLocal(local):\n"
+"...     __slots__ = 'number'\n"
+"\n"
+">>> mydata = MyLocal()\n"
+">>> mydata.number = 42\n"
+">>> mydata.color = 'red'"
 
 #: ../../library/threading.rst:440
 msgid "So, the separate thread::"
-msgstr ""
+msgstr "Der getrennte Thread::"
 
 #: ../../library/threading.rst:442
 msgid ""
@@ -596,24 +845,29 @@ msgid ""
 ">>> thread.start()\n"
 ">>> thread.join()"
 msgstr ""
+">>> thread = threading.Thread(target=f)\n"
+">>> thread.start()\n"
+">>> thread.join()"
 
 #: ../../library/threading.rst:446
 msgid "affects what we see::"
-msgstr ""
+msgstr "beeinflusst also, was wir sehen::"
 
 #: ../../library/threading.rst:448
 msgid ""
 ">>> mydata.number\n"
 "11"
 msgstr ""
+">>> mydata.number\n"
+"11"
 
 #: ../../library/threading.rst:454
 msgid "A class that represents thread-local data."
-msgstr ""
+msgstr "Eine Klasse, die Thread-lokale Daten darstellt."
 
 #: ../../library/threading.rst:460
 msgid "Thread objects"
-msgstr ""
+msgstr "Thread-Objekte"
 
 #: ../../library/threading.rst:462
 msgid ""
@@ -624,6 +878,13 @@ msgid ""
 "be overridden in a subclass.  In other words, *only*  override the "
 "``__init__()`` and :meth:`~Thread.run` methods of this class."
 msgstr ""
+"Die Klasse :class:`Thread` stellt eine Aktivität dar, die in einem "
+"getrennten Kontrollfluss ausgeführt wird. Es gibt zwei Möglichkeiten, die "
+"Aktivität anzugeben: indem man dem Konstruktor ein aufrufbares Objekt "
+"übergibt oder indem man die Methode :meth:`~Thread.run` in einer Unterklasse "
+"überschreibt. In einer Unterklasse sollten keine anderen Methoden (außer dem "
+"Konstruktor) überschrieben werden. Mit anderen Worten: Überschreibe *nur* "
+"die Methoden ``__init__()`` und :meth:`~Thread.run` dieser Klasse."
 
 #: ../../library/threading.rst:469
 msgid ""
@@ -631,6 +892,9 @@ msgid ""
 "thread's :meth:`~Thread.start` method.  This invokes the :meth:`~Thread.run` "
 "method in a separate thread of control."
 msgstr ""
+"Sobald ein Thread-Objekt erzeugt wurde, muss seine Aktivität durch Aufruf "
+"der Methode :meth:`~Thread.start` des Threads gestartet werden. Dadurch wird "
+"die Methode :meth:`~Thread.run` in einem getrennten Kontrollfluss aufgerufen."
 
 #: ../../library/threading.rst:473
 msgid ""
@@ -639,6 +903,11 @@ msgid ""
 "normally, or by raising an unhandled exception.  "
 "The :meth:`~Thread.is_alive` method tests whether the thread is alive."
 msgstr ""
+"Sobald die Aktivität des Threads gestartet ist, gilt der Thread als "
+"„lebendig“. Er hört auf, lebendig zu sein, wenn seine "
+"Methode :meth:`~Thread.run` endet -- entweder normal oder durch Auslösen "
+"einer nicht behandelten Ausnahme. Die Methode :meth:`~Thread.is_alive` "
+"prüft, ob der Thread lebendig ist."
 
 #: ../../library/threading.rst:478
 msgid ""
@@ -646,12 +915,17 @@ msgid ""
 "the calling thread until the thread whose :meth:`~Thread.join` method is "
 "called is terminated."
 msgstr ""
+"Andere Threads können die Methode :meth:`~Thread.join` eines Threads "
+"aufrufen. Das blockiert den aufrufenden Thread, bis der Thread, dessen "
+"Methode :meth:`~Thread.join` aufgerufen wird, beendet ist."
 
 #: ../../library/threading.rst:482
 msgid ""
 "A thread has a name.  The name can be passed to the constructor, and read or "
 "changed through the :attr:`~Thread.name` attribute."
 msgstr ""
+"Ein Thread hat einen Namen. Der Name kann dem Konstruktor übergeben und über "
+"das Attribut :attr:`~Thread.name` gelesen oder geändert werden."
 
 #: ../../library/threading.rst:485
 msgid ""
@@ -659,6 +933,10 @@ msgid ""
 "exception, :func:`threading.excepthook` is called to handle it. By "
 "default, :func:`threading.excepthook` ignores silently :exc:`SystemExit`."
 msgstr ""
+"Löst die Methode :meth:`~Thread.run` eine Ausnahme aus, "
+"wird :func:`threading.excepthook` aufgerufen, um sie zu behandeln. "
+"Standardmäßig ignoriert :func:`threading.excepthook` :exc:`SystemExit` "
+"stillschweigend."
 
 #: ../../library/threading.rst:489
 msgid ""
@@ -668,6 +946,11 @@ msgid ""
 "can be set through the :attr:`~Thread.daemon` property or the *daemon* "
 "constructor argument."
 msgstr ""
+"Ein Thread kann als „Daemon-Thread“ gekennzeichnet werden. Die Bedeutung "
+"dieses Flags ist, dass das gesamte Python-Programm beendet wird, wenn nur "
+"noch Daemon-Threads übrig sind. Der Anfangswert wird vom erzeugenden Thread "
+"geerbt. Das Flag kann über die Eigenschaft :attr:`~Thread.daemon` oder das "
+"Konstruktorargument *daemon* gesetzt werden."
 
 #: ../../library/threading.rst:496
 msgid ""
@@ -676,12 +959,19 @@ msgid ""
 "you want your threads to stop gracefully, make them non-daemonic and use a "
 "suitable signalling mechanism such as an :class:`Event`."
 msgstr ""
+"Daemon-Threads werden beim Herunterfahren abrupt angehalten. Ihre Ressourcen "
+"(etwa geöffnete Dateien, Datenbanktransaktionen usw.) werden möglicherweise "
+"nicht ordnungsgemäß freigegeben. Wenn deine Threads sauber anhalten sollen, "
+"mache sie zu Nicht-Daemon-Threads und verwende einen geeigneten "
+"Signalmechanismus wie ein :class:`Event`."
 
 #: ../../library/threading.rst:501
 msgid ""
 "There is a \"main thread\" object; this corresponds to the initial thread of "
 "control in the Python program.  It is not a daemon thread."
 msgstr ""
+"Es gibt ein „Haupt-Thread“-Objekt. Es entspricht dem anfänglichen "
+"Kontrollfluss im Python-Programm. Es ist kein Daemon-Thread."
 
 #: ../../library/threading.rst:504
 msgid ""
@@ -693,24 +983,38 @@ msgid ""
 "are never deleted, since it is impossible to detect the termination of alien "
 "threads."
 msgstr ""
+"Es besteht die Möglichkeit, dass „Dummy-Thread-Objekte“ erzeugt werden. Das "
+"sind Thread-Objekte, die „fremden Threads“ entsprechen, also "
+"Kontrollflüssen, die außerhalb des Moduls threading gestartet wurden, etwa "
+"direkt aus C-Code. Dummy-Thread-Objekte haben eingeschränkte Funktionalität. "
+"Sie gelten immer als lebendig und als Daemon und können nicht :ref:`mit join "
+"zusammengeführt <meth-thread-join>` werden. Sie werden nie gelöscht, da sich "
+"das Ende fremder Threads nicht erkennen lässt."
 
 #: ../../library/threading.rst:515
 msgid ""
 "This constructor should always be called with keyword arguments.  Arguments "
 "are:"
 msgstr ""
+"Dieser Konstruktor sollte immer mit Schlüsselwortargumenten aufgerufen "
+"werden. Die Argumente sind:"
 
 #: ../../library/threading.rst:518
 msgid ""
 "*group* must be ``None`` as it is reserved for future extension when "
 "a :class:`!ThreadGroup` class is implemented."
 msgstr ""
+"*group* muss ``None`` sein, da es für künftige Erweiterungen reserviert ist, "
+"wenn eine Klasse :class:`!ThreadGroup` implementiert wird."
 
 #: ../../library/threading.rst:521
 msgid ""
 "*target* is the callable object to be invoked by the :meth:`run` method. "
 "Defaults to ``None``, meaning nothing is called."
 msgstr ""
+"*target* ist das aufrufbare Objekt, das von der Methode :meth:`run` "
+"aufgerufen wird. Der Standardwert ist ``None``, das heißt, es wird nichts "
+"aufgerufen."
 
 #: ../../library/threading.rst:524
 msgid ""
@@ -719,18 +1023,26 @@ msgid ""
 "(target)\" where \"target\" is ``target.__name__`` if the *target* argument "
 "is specified."
 msgstr ""
+"*name* ist der Name des Threads. Standardmäßig wird ein eindeutiger Name der "
+"Form „Thread-*N*“ gebildet, wobei *N* eine kleine Dezimalzahl ist, oder "
+"„Thread-*N* (target)“, wobei „target“ ``target.__name__`` ist, wenn das "
+"Argument *target* angegeben ist."
 
 #: ../../library/threading.rst:529
 msgid ""
 "*args* is a list or tuple of arguments for the target invocation.  Defaults "
 "to ``()``."
 msgstr ""
+"*args* ist eine Liste oder ein Tupel von Argumenten für den Aufruf von "
+"target. Der Standardwert ist ``()``."
 
 #: ../../library/threading.rst:531
 msgid ""
 "*kwargs* is a dictionary of keyword arguments for the target invocation. "
 "Defaults to ``{}``."
 msgstr ""
+"*kwargs* ist ein Dictionary von Schlüsselwortargumenten für den Aufruf von "
+"target. Der Standardwert ist ``{}``."
 
 #: ../../library/threading.rst:534
 msgid ""
@@ -738,6 +1050,9 @@ msgid ""
 "``None`` (the default), the daemonic property is inherited from the current "
 "thread."
 msgstr ""
+"Wenn nicht ``None``, legt *daemon* ausdrücklich fest, ob der Thread ein "
+"Daemon ist. Bei ``None`` (dem Standardwert) wird die Daemon-Eigenschaft vom "
+"aktuellen Thread geerbt."
 
 #: ../../library/threading.rst:538
 msgid ""
@@ -751,6 +1066,16 @@ msgid ""
 "current context, pass the value from :func:`~contextvars.copy_context`. The "
 "flag defaults true on free-threaded builds and false otherwise."
 msgstr ""
+"*context* ist der :class:`~contextvars.Context`-Wert, der beim Starten des "
+"Threads verwendet wird. Der Standardwert ist ``None``, was anzeigt, dass das "
+"Flag :data:`sys.flags.thread_inherit_context` das Verhalten steuert. Ist das "
+"Flag wahr, starten Threads mit einer Kopie des Kontexts des Aufrufers "
+"von :meth:`~Thread.start`. Ist es falsch, starten sie mit einem leeren "
+"Kontext. Um ausdrücklich mit einem leeren Kontext zu starten, übergib eine "
+"neue Instanz von :class:`~contextvars.Context()`. Um ausdrücklich mit einer "
+"Kopie des aktuellen Kontexts zu starten, übergib den Wert "
+"aus :func:`~contextvars.copy_context`. Das Flag ist bei Builds mit freien "
+"Threads standardmäßig wahr, sonst falsch."
 
 #: ../../library/threading.rst:548
 msgid ""
@@ -758,22 +1083,26 @@ msgid ""
 "base class constructor (``Thread.__init__()``) before doing anything else to "
 "the thread."
 msgstr ""
+"Überschreibt die Unterklasse den Konstruktor, muss sie sicherstellen, dass "
+"sie den Konstruktor der Basisklasse (``Thread.__init__()``) aufruft, bevor "
+"sie irgendetwas anderes mit dem Thread tut."
 
 #: ../../library/threading.rst:552
 msgid "Added the *daemon* parameter."
-msgstr ""
+msgstr "Der Parameter *daemon* wurde hinzugefügt."
 
 #: ../../library/threading.rst:555
 msgid "Use the *target* name if *name* argument is omitted."
 msgstr ""
+"Verwendet den Namen von *target*, wenn das Argument *name* weggelassen wird."
 
 #: ../../library/threading.rst:558
 msgid "Added the *context* parameter."
-msgstr ""
+msgstr "Der Parameter *context* wurde hinzugefügt."
 
 #: ../../library/threading.rst:563
 msgid "Start the thread's activity."
-msgstr ""
+msgstr "Startet die Aktivität des Threads."
 
 #: ../../library/threading.rst:565
 msgid ""
@@ -781,12 +1110,17 @@ msgid ""
 "object's :meth:`~Thread.run` method to be invoked in a separate thread of "
 "control."
 msgstr ""
+"Sie darf höchstens einmal pro Thread-Objekt aufgerufen werden. Sie sorgt "
+"dafür, dass die Methode :meth:`~Thread.run` des Objekts in einem getrennten "
+"Kontrollfluss aufgerufen wird."
 
 #: ../../library/threading.rst:569
 msgid ""
 "This method will raise a :exc:`RuntimeError` if called more than once on the "
 "same thread object."
 msgstr ""
+"Diese Methode löst eine :exc:`RuntimeError` aus, wenn sie mehr als einmal "
+"für dasselbe Thread-Objekt aufgerufen wird."
 
 #: ../../library/threading.rst:572
 msgid ""
@@ -794,14 +1128,17 @@ msgid ""
 "to :attr:`threading.Thread.name`. The name can be truncated depending on the "
 "operating system thread name limits."
 msgstr ""
+"Falls unterstützt, setzt sie den Namen des Betriebssystem-Threads "
+"auf :attr:`threading.Thread.name`. Der Name kann je nach den Grenzen für "
+"Thread-Namen im Betriebssystem gekürzt werden."
 
 #: ../../library/threading.rst:576
 msgid "Set the operating system thread name."
-msgstr ""
+msgstr "Setzt den Namen des Betriebssystem-Threads."
 
 #: ../../library/threading.rst:581
 msgid "Method representing the thread's activity."
-msgstr ""
+msgstr "Methode, die die Aktivität des Threads darstellt."
 
 #: ../../library/threading.rst:583
 msgid ""
@@ -810,12 +1147,19 @@ msgid ""
 "*target* argument, if any, with positional and keyword arguments taken from "
 "the *args* and *kwargs* arguments, respectively."
 msgstr ""
+"Du kannst diese Methode in einer Unterklasse überschreiben. Die "
+"Standardmethode :meth:`run` ruft das aufrufbare Objekt auf, das dem "
+"Konstruktor als Argument *target* übergeben wurde, falls vorhanden, mit "
+"Positions- und Schlüsselwortargumenten aus den Argumenten *args* "
+"beziehungsweise *kwargs*."
 
 #: ../../library/threading.rst:588
 msgid ""
 "Using list or tuple as the *args* argument which passed to "
 "the :class:`Thread` could achieve the same effect."
 msgstr ""
+"Die Verwendung einer Liste oder eines Tupels als Argument *args*, das "
+"an :class:`Thread` übergeben wird, kann denselben Effekt erzielen."
 
 #: ../../library/threading.rst:591
 msgid "Example::"
@@ -831,6 +1175,13 @@ msgid ""
 ">>> t.run()\n"
 "1"
 msgstr ""
+">>> from threading import Thread\n"
+">>> t = Thread(target=print, args=[1])\n"
+">>> t.run()\n"
+"1\n"
+">>> t = Thread(target=print, args=(1,))\n"
+">>> t.run()\n"
+"1"
 
 #: ../../library/threading.rst:605
 msgid ""
@@ -839,6 +1190,10 @@ msgid ""
 "normally or through an unhandled exception -- or until the optional timeout "
 "occurs."
 msgstr ""
+"Wartet, bis der Thread endet. Das blockiert den aufrufenden Thread, bis der "
+"Thread, dessen Methode :meth:`~Thread.join` aufgerufen wird, endet -- "
+"entweder normal oder durch eine nicht behandelte Ausnahme -- oder bis das "
+"optionale Timeout eintritt."
 
 #: ../../library/threading.rst:610
 msgid ""
@@ -849,16 +1204,25 @@ msgid ""
 "timeout happened -- if the thread is still alive, the :meth:`~Thread.join` "
 "call timed out."
 msgstr ""
+"Ist das Argument *timeout* vorhanden und nicht ``None``, sollte es eine "
+"reelle Zahl sein, die ein Timeout für die Operation in Sekunden (oder "
+"Bruchteilen davon) angibt. Da :meth:`~Thread.join` immer ``None`` "
+"zurückgibt, musst du nach :meth:`~Thread.join` :meth:`~Thread.is_alive` "
+"aufrufen, um zu entscheiden, ob ein Timeout eingetreten ist -- ist der "
+"Thread noch lebendig, ist der Aufruf von :meth:`~Thread.join` in ein Timeout "
+"gelaufen."
 
 #: ../../library/threading.rst:617
 msgid ""
 "When the *timeout* argument is not present or ``None``, the operation will "
 "block until the thread terminates."
 msgstr ""
+"Ist das Argument *timeout* nicht vorhanden oder ``None``, blockiert die "
+"Operation, bis der Thread endet."
 
 #: ../../library/threading.rst:620
 msgid "A thread can be joined many times."
-msgstr ""
+msgstr "Auf einen Thread kann mehrfach mit join gewartet werden."
 
 #: ../../library/threading.rst:622
 msgid ""
@@ -867,6 +1231,11 @@ msgid ""
 "to :meth:`~Thread.join` a thread before it has been started and attempts to "
 "do so raise the same exception."
 msgstr ""
+":meth:`~Thread.join` löst eine :exc:`RuntimeError` aus, wenn versucht wird, "
+"auf den aktuellen Thread zu warten, da das zu einer Pattsituation führen "
+"würde. Es ist auch ein Fehler, mit :meth:`~Thread.join` auf einen Thread zu "
+"warten, bevor er gestartet wurde, und entsprechende Versuche lösen dieselbe "
+"Ausnahme aus."
 
 #: ../../library/threading.rst:627
 msgid ""
@@ -874,15 +1243,20 @@ msgid ""
 "of :term:`Python finalization <interpreter shutdown>` :meth:`!join` raises "
 "a :exc:`PythonFinalizationError`."
 msgstr ""
+"Wird in späten Phasen der :term:`Finalisierung von Python <interpreter "
+"shutdown>` versucht, auf einen laufenden Daemon-Thread zu warten, "
+"löst :meth:`!join` eine :exc:`PythonFinalizationError` aus."
 
 #: ../../library/threading.rst:633
 msgid "May raise :exc:`PythonFinalizationError`."
-msgstr ""
+msgstr "Kann :exc:`PythonFinalizationError` auslösen."
 
 #: ../../library/threading.rst:635 ../../library/threading.rst:789
 #: ../../library/threading.rst:899 ../../library/threading.rst:1162
 msgid "Accepts any real number as *timeout*, not only integer or float."
 msgstr ""
+"Akzeptiert jede reelle Zahl als *timeout*, nicht nur ganze Zahlen oder "
+"Fließkommazahlen."
 
 #: ../../library/threading.rst:640
 msgid ""
@@ -890,6 +1264,9 @@ msgid ""
 "Multiple threads may be given the same name.  The initial name is set by the "
 "constructor."
 msgstr ""
+"Eine Zeichenkette, die nur zu Identifikationszwecken dient. Sie hat keine "
+"Semantik. Mehreren Threads kann derselbe Name gegeben werden. Der "
+"Anfangsname wird vom Konstruktor gesetzt."
 
 #: ../../library/threading.rst:644
 msgid ""
@@ -898,6 +1275,10 @@ msgid ""
 "truncated to fit in a system-specific limit (for example, 15 bytes on Linux "
 "or 63 bytes on macOS)."
 msgstr ""
+"Auf manchen Plattformen wird der Thread-Name beim Start des Threads auf "
+"Betriebssystemebene gesetzt, sodass er in Task-Managern sichtbar ist. Dieser "
+"Name kann gekürzt werden, damit er in eine systemspezifische Grenze passt "
+"(zum Beispiel 15 Bytes unter Linux oder 63 Bytes unter macOS)."
 
 #: ../../library/threading.rst:649
 msgid ""
@@ -905,12 +1286,17 @@ msgid ""
 "running thread is renamed. (Setting the *name* attribute of a different "
 "thread only updates the Python Thread object.)"
 msgstr ""
+"Änderungen an *name* werden auf Betriebssystemebene nur dann berücksichtigt, "
+"wenn der aktuell laufende Thread umbenannt wird. (Das Setzen des Attributs "
+"*name* eines anderen Threads aktualisiert nur das Python-Thread-Objekt.)"
 
 #: ../../library/threading.rst:656
 msgid ""
 "Deprecated getter/setter API for :attr:`~Thread.name`; use it directly as a "
 "property instead."
 msgstr ""
+"Veraltete Getter/Setter-API für :attr:`~Thread.name`. Verwende es "
+"stattdessen direkt als Eigenschaft."
 
 #: ../../library/threading.rst:663
 msgid ""
@@ -920,6 +1306,11 @@ msgid ""
 "another thread is created.  The identifier is available even after the "
 "thread has exited."
 msgstr ""
+"Die „Thread-Kennung“ dieses Threads oder ``None``, wenn der Thread nicht "
+"gestartet wurde. Das ist eine ganze Zahl ungleich null. Siehe die "
+"Funktion :func:`get_ident`. Thread-Kennungen können wiederverwendet werden, "
+"wenn ein Thread endet und ein anderer Thread erzeugt wird. Die Kennung ist "
+"auch nach dem Ende des Threads verfügbar."
 
 #: ../../library/threading.rst:671
 msgid ""
@@ -929,6 +1320,12 @@ msgid ""
 "identify this particular thread system-wide (until the thread terminates, "
 "after which the value may be recycled by the OS)."
 msgstr ""
+"Die Thread-ID (``TID``) dieses Threads, wie sie das Betriebssystem (der "
+"Kernel) vergibt. Das ist eine nicht negative ganze Zahl oder ``None``, wenn "
+"der Thread nicht gestartet wurde. Siehe die Funktion :func:`get_native_id`. "
+"Dieser Wert lässt sich verwenden, um genau diesen Thread systemweit "
+"eindeutig zu identifizieren (bis der Thread endet, danach kann der Wert vom "
+"Betriebssystem wiederverwendet werden)."
 
 #: ../../library/threading.rst:680
 msgid ""
@@ -936,10 +1333,12 @@ msgid ""
 "wide) from the time the thread is created until the thread has been "
 "terminated."
 msgstr ""
+"Ähnlich wie Prozess-IDs sind Thread-IDs nur von der Erzeugung des Threads "
+"bis zu seinem Ende gültig (systemweit eindeutig garantiert)."
 
 #: ../../library/threading.rst:690
 msgid "Return whether the thread is alive."
-msgstr ""
+msgstr "Gibt zurück, ob der Thread lebendig ist."
 
 #: ../../library/threading.rst:692
 msgid ""
@@ -947,6 +1346,10 @@ msgid ""
 "starts until just after the :meth:`~Thread.run` method terminates.  The "
 "module function :func:`.enumerate` returns a list of all alive threads."
 msgstr ""
+"Diese Methode gibt ``True`` zurück, kurz bevor die "
+"Methode :meth:`~Thread.run` startet, bis kurz nachdem die "
+"Methode :meth:`~Thread.run` endet. Die Modulfunktion :func:`.enumerate` gibt "
+"eine Liste aller lebendigen Threads zurück."
 
 #: ../../library/threading.rst:698
 msgid ""
@@ -957,21 +1360,32 @@ msgid ""
 "and therefore all threads created in the main thread default "
 "to :attr:`~Thread.daemon` = ``False``."
 msgstr ""
+"Ein boolescher Wert, der angibt, ob dieser Thread ein Daemon-Thread "
+"(``True``) ist oder nicht (``False``). Er muss gesetzt werden, "
+"bevor :meth:`~Thread.start` aufgerufen wird, andernfalls "
+"wird :exc:`RuntimeError` ausgelöst. Sein Anfangswert wird vom erzeugenden "
+"Thread geerbt. Der Haupt-Thread ist kein Daemon-Thread, daher ist bei allen "
+"im Haupt-Thread erzeugten Threads :attr:`~Thread.daemon` standardmäßig = "
+"``False``."
 
 #: ../../library/threading.rst:705
 msgid ""
 "The entire Python program exits when no alive non-daemon threads are left."
 msgstr ""
+"Das gesamte Python-Programm wird beendet, wenn keine lebendigen Nicht-Daemon-"
+"Threads mehr übrig sind."
 
 #: ../../library/threading.rst:710
 msgid ""
 "Deprecated getter/setter API for :attr:`~Thread.daemon`; use it directly as "
 "a property instead."
 msgstr ""
+"Veraltete Getter/Setter-API für :attr:`~Thread.daemon`. Verwende es "
+"stattdessen direkt als Eigenschaft."
 
 #: ../../library/threading.rst:719
 msgid "Lock objects"
-msgstr ""
+msgstr "Sperrobjekte"
 
 #: ../../library/threading.rst:721
 msgid ""
@@ -980,6 +1394,10 @@ msgid ""
 "synchronization primitive available, implemented directly by "
 "the :mod:`_thread` extension module."
 msgstr ""
+"Eine primitive Sperre ist ein Synchronisationsprimitiv, das im gesperrten "
+"Zustand keinem bestimmten Thread gehört. In Python ist sie derzeit das "
+"Synchronisationsprimitiv der untersten Ebene, das direkt vom "
+"Erweiterungsmodul :mod:`_thread` implementiert wird."
 
 #: ../../library/threading.rst:726
 msgid ""
@@ -994,10 +1412,24 @@ msgid ""
 "it changes the state to unlocked and returns immediately. If an attempt is "
 "made to release an unlocked lock, a :exc:`RuntimeError` will be raised."
 msgstr ""
+"Eine primitive Sperre befindet sich in einem von zwei Zuständen, „gesperrt“ "
+"oder „entsperrt“. Sie wird im entsperrten Zustand erzeugt. Sie hat zwei "
+"grundlegende Methoden, :meth:`~Lock.acquire` und :meth:`~Lock.release`. Ist "
+"der Zustand entsperrt, ändert :meth:`~Lock.acquire` den Zustand auf gesperrt "
+"und kehrt sofort zurück. Ist der Zustand gesperrt, "
+"blockiert :meth:`~Lock.acquire`, bis ein Aufruf von :meth:`~Lock.release` in "
+"einem anderen Thread ihn auf entsperrt ändert. Dann setzt der Aufruf "
+"von :meth:`~Lock.acquire` ihn wieder auf gesperrt und kehrt zurück. Die "
+"Methode :meth:`~Lock.release` sollte nur im gesperrten Zustand aufgerufen "
+"werden. Sie ändert den Zustand auf entsperrt und kehrt sofort zurück. Wird "
+"versucht, eine entsperrte Sperre freizugeben, wird eine :exc:`RuntimeError` "
+"ausgelöst."
 
 #: ../../library/threading.rst:737
 msgid "Locks also support the :ref:`context management protocol <with-locks>`."
 msgstr ""
+"Sperren unterstützen außerdem das :ref:`Kontextverwaltungsprotokoll <with-"
+"locks>`."
 
 #: ../../library/threading.rst:739
 msgid ""
@@ -1006,10 +1438,15 @@ msgid ""
 "a :meth:`~Lock.release` call resets the state to unlocked; which one of the "
 "waiting threads proceeds is not defined, and may vary across implementations."
 msgstr ""
+"Wenn mehr als ein Thread in :meth:`~Lock.acquire` blockiert ist und darauf "
+"wartet, dass der Zustand auf entsperrt wechselt, läuft nur ein Thread "
+"weiter, wenn ein Aufruf von :meth:`~Lock.release` den Zustand auf entsperrt "
+"setzt. Welcher der wartenden Threads weiterläuft, ist nicht definiert und "
+"kann zwischen Implementierungen variieren."
 
 #: ../../library/threading.rst:744
 msgid "All methods are executed atomically."
-msgstr ""
+msgstr "Alle Methoden werden atomar ausgeführt."
 
 #: ../../library/threading.rst:749
 msgid ""
@@ -1017,22 +1454,31 @@ msgid ""
 "lock, subsequent attempts to acquire it block, until it is released; any "
 "thread may release it."
 msgstr ""
+"Die Klasse, die primitive Sperrobjekte implementiert. Sobald ein Thread eine "
+"Sperre erworben hat, blockieren nachfolgende Versuche, sie zu erwerben, bis "
+"sie freigegeben wird. Jeder Thread kann sie freigeben."
 
 #: ../../library/threading.rst:753
 msgid ""
 "``Lock`` is now a class. In earlier Pythons, ``Lock`` was a factory function "
 "which returned an instance of the underlying private lock type."
 msgstr ""
+"``Lock`` ist jetzt eine Klasse. In früheren Python-Versionen war ``Lock`` "
+"eine Factory-Funktion, die eine Instanz des zugrunde liegenden privaten "
+"Sperrtyps zurückgab."
 
 #: ../../library/threading.rst:761 ../../library/threading.rst:858
 msgid "Acquire a lock, blocking or non-blocking."
-msgstr ""
+msgstr "Erwirbt eine Sperre, blockierend oder nicht blockierend."
 
 #: ../../library/threading.rst:763
 msgid ""
 "When invoked with the *blocking* argument set to ``True`` (the default), "
 "block until the lock is unlocked, then set it to locked and return ``True``."
 msgstr ""
+"Wird sie mit dem Argument *blocking* gleich ``True`` (dem Standardwert) "
+"aufgerufen, blockiert sie, bis die Sperre entsperrt ist, setzt sie dann auf "
+"gesperrt und gibt ``True`` zurück."
 
 #: ../../library/threading.rst:766
 msgid ""
@@ -1040,6 +1486,10 @@ msgid ""
 "a call with *blocking* set to ``True`` would block, return ``False`` "
 "immediately; otherwise, set the lock to locked and return ``True``."
 msgstr ""
+"Wird sie mit dem Argument *blocking* gleich ``False`` aufgerufen, blockiert "
+"sie nicht. Würde ein Aufruf mit *blocking* gleich ``True`` blockieren, wird "
+"sofort ``False`` zurückgegeben. Andernfalls wird die Sperre auf gesperrt "
+"gesetzt und ``True`` zurückgegeben."
 
 #: ../../library/threading.rst:770
 msgid ""
@@ -1048,33 +1498,46 @@ msgid ""
 "cannot be acquired.  A *timeout* argument of ``-1`` specifies an unbounded "
 "wait.  It is forbidden to specify a *timeout* when *blocking* is ``False``."
 msgstr ""
+"Wird sie mit dem Argument *timeout* auf einen positiven Wert aufgerufen, "
+"blockiert sie höchstens so viele Sekunden, wie *timeout* angibt, und solange "
+"die Sperre nicht erworben werden kann. Ein Argument *timeout* von ``-1`` "
+"gibt ein unbegrenztes Warten an. Es ist verboten, *timeout* anzugeben, wenn "
+"*blocking* ``False`` ist."
 
 #: ../../library/threading.rst:776
 msgid ""
 "The return value is ``True`` if the lock is acquired successfully, ``False`` "
 "if not (for example if the *timeout* expired)."
 msgstr ""
+"Der Rückgabewert ist ``True``, wenn die Sperre erfolgreich erworben wurde, "
+"andernfalls ``False`` (zum Beispiel wenn das *timeout* abgelaufen ist)."
 
 #: ../../library/threading.rst:779 ../../library/threading.rst:896
 #: ../../library/threading.rst:1159
 msgid "The *timeout* parameter is new."
-msgstr ""
+msgstr "Der Parameter *timeout* ist neu."
 
 #: ../../library/threading.rst:782
 msgid ""
 "Lock acquisition can now be interrupted by signals on POSIX if the "
 "underlying threading implementation supports it."
 msgstr ""
+"Das Erwerben einer Sperre kann jetzt unter POSIX durch Signale unterbrochen "
+"werden, wenn die zugrunde liegende Threading-Implementierung das unterstützt."
 
 #: ../../library/threading.rst:786
 msgid "Lock acquisition can now be interrupted by signals on Windows."
 msgstr ""
+"Das Erwerben einer Sperre kann jetzt unter Windows durch Signale "
+"unterbrochen werden."
 
 #: ../../library/threading.rst:795
 msgid ""
 "Release a lock.  This can be called from any thread, not only the thread "
 "which has acquired the lock."
 msgstr ""
+"Gibt eine Sperre frei. Dies kann von jedem Thread aus aufgerufen werden, "
+"nicht nur von dem Thread, der die Sperre erworben hat."
 
 #: ../../library/threading.rst:798
 msgid ""
@@ -1082,22 +1545,27 @@ msgid ""
 "threads are blocked waiting for the lock to become unlocked, allow exactly "
 "one of them to proceed."
 msgstr ""
+"Ist die Sperre gesperrt, wird sie auf entsperrt zurückgesetzt, und die "
+"Methode kehrt zurück. Wenn andere Threads blockiert darauf warten, dass die "
+"Sperre entsperrt wird, darf genau einer von ihnen weiterlaufen."
 
 #: ../../library/threading.rst:802
 msgid "When invoked on an unlocked lock, a :exc:`RuntimeError` is raised."
 msgstr ""
+"Wird sie für eine entsperrte Sperre aufgerufen, wird "
+"eine :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/threading.rst:804 ../../library/threading.rst:915
 msgid "There is no return value."
-msgstr ""
+msgstr "Es gibt keinen Rückgabewert."
 
 #: ../../library/threading.rst:808
 msgid "Return ``True`` if the lock is acquired."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn die Sperre erworben ist."
 
 #: ../../library/threading.rst:815
 msgid "RLock objects"
-msgstr ""
+msgstr "RLock-Objekte"
 
 #: ../../library/threading.rst:817
 msgid ""
@@ -1107,12 +1575,20 @@ msgid ""
 "state used by primitive locks.  In the locked state, some thread owns the "
 "lock; in the unlocked state, no thread owns it."
 msgstr ""
+"Eine wiedereintrittsfähige Sperre (*reentrant lock*) ist ein "
+"Synchronisationsprimitiv, das vom selben Thread mehrfach erworben werden "
+"kann. Intern verwendet sie zusätzlich zum von primitiven Sperren verwendeten "
+"Zustand gesperrt/entsperrt die Konzepte „besitzender Thread“ und "
+"„Rekursionstiefe“. Im gesperrten Zustand besitzt irgendein Thread die "
+"Sperre, im entsperrten Zustand besitzt sie kein Thread."
 
 #: ../../library/threading.rst:823
 msgid ""
 "Threads call a lock's :meth:`~RLock.acquire` method to lock it, and "
 "its :meth:`~RLock.release` method to unlock it."
 msgstr ""
+"Threads rufen die Methode :meth:`~RLock.acquire` einer Sperre auf, um sie zu "
+"sperren, und ihre Methode :meth:`~RLock.release`, um sie zu entsperren."
 
 #: ../../library/threading.rst:828
 msgid ""
@@ -1121,6 +1597,10 @@ msgid ""
 "calling :meth:`~RLock.acquire` and :meth:`~RLock.release` to handle "
 "acquiring and releasing the lock for a block of code."
 msgstr ""
+"Reentrante Sperren unterstützen das :ref:`Kontextverwaltungsprotokoll <with-"
+"locks>`. Es wird daher empfohlen, :keyword:`with` zu verwenden, "
+"statt :meth:`~RLock.acquire` und :meth:`~RLock.release` manuell aufzurufen, "
+"um das Erwerben und Freigeben der Sperre für einen Codeblock zu behandeln."
 
 #: ../../library/threading.rst:833
 msgid ""
@@ -1130,6 +1610,12 @@ msgid ""
 "pair) resets the lock to an unlocked state and allows another thread blocked "
 "in :meth:`~RLock.acquire` to proceed."
 msgstr ""
+"Die Aufrufpaare :meth:`~RLock.acquire`/:meth:`~RLock.release` einer RLock "
+"können verschachtelt sein, anders "
+"als :meth:`~Lock.acquire`/:meth:`~Lock.release` einer Lock. Nur das "
+"letzte :meth:`~RLock.release` (das :meth:`~RLock.release` des äußersten "
+"Paares) setzt die Sperre auf den entsperrten Zustand zurück und lässt einen "
+"anderen, in :meth:`~RLock.acquire` blockierten Thread weiterlaufen."
 
 #: ../../library/threading.rst:839
 msgid ""
@@ -1138,6 +1624,10 @@ msgid ""
 "Failing to call release as many times the lock has been acquired can lead to "
 "deadlock."
 msgstr ""
+":meth:`~RLock.acquire`/:meth:`~RLock.release` müssen paarweise verwendet "
+"werden: Jedes Erwerben muss in dem Thread, der die Sperre erworben hat, eine "
+"Freigabe haben. Wird release nicht so oft aufgerufen, wie die Sperre "
+"erworben wurde, kann das zu einer Pattsituation führen."
 
 #: ../../library/threading.rst:846
 msgid ""
@@ -1146,6 +1636,11 @@ msgid ""
 "reentrant lock, the same thread may acquire it again without blocking; the "
 "thread must release it once for each time it has acquired it."
 msgstr ""
+"Diese Klasse implementiert reentrante Sperrobjekte. Eine reentrante Sperre "
+"muss von dem Thread freigegeben werden, der sie erworben hat. Sobald ein "
+"Thread eine reentrante Sperre erworben hat, kann derselbe Thread sie erneut "
+"erwerben, ohne zu blockieren. Der Thread muss sie so oft freigeben, wie er "
+"sie erworben hat."
 
 #: ../../library/threading.rst:851
 msgid ""
@@ -1153,31 +1648,43 @@ msgid ""
 "of the most efficient version of the concrete RLock class that is supported "
 "by the platform."
 msgstr ""
+"Beachte, dass ``RLock`` tatsächlich eine Factory-Funktion ist, die eine "
+"Instanz der effizientesten Version der konkreten Klasse RLock zurückgibt, "
+"die die Plattform unterstützt."
 
 #: ../../library/threading.rst:862
 msgid ":ref:`Using RLock as a context manager <with-locks>`"
-msgstr ""
+msgstr ":ref:`RLock als Kontextmanager verwenden <with-locks>`"
 
 #: ../../library/threading.rst:863
 msgid ""
 "Recommended over manual :meth:`!acquire` and :meth:`release` calls whenever "
 "practical."
 msgstr ""
+"Wann immer praktikabel, dem manuellen Aufruf von :meth:`!acquire` "
+"und :meth:`release` vorzuziehen."
 
 #: ../../library/threading.rst:867
 msgid ""
 "When invoked with the *blocking* argument set to ``True`` (the default):"
 msgstr ""
+"Wird sie mit dem Argument *blocking* gleich ``True`` (dem Standardwert) "
+"aufgerufen:"
 
 #: ../../library/threading.rst:869 ../../library/threading.rst:881
 msgid "If no thread owns the lock, acquire the lock and return immediately."
 msgstr ""
+"Besitzt kein Thread die Sperre, wird die Sperre erworben, und die Methode "
+"kehrt sofort zurück."
 
 #: ../../library/threading.rst:871
 msgid ""
 "If another thread owns the lock, block until we are able to acquire lock, or "
 "*timeout*, if set to a positive value."
 msgstr ""
+"Besitzt ein anderer Thread die Sperre, blockiert die Methode, bis wir die "
+"Sperre erwerben können, oder bis *timeout* abläuft, falls auf einen "
+"positiven Wert gesetzt."
 
 #: ../../library/threading.rst:874
 msgid ""
@@ -1186,20 +1693,27 @@ msgid ""
 "RLock`; :class:`Lock` handles this case the same as the previous, blocking "
 "until the lock can be acquired."
 msgstr ""
+"Besitzt derselbe Thread die Sperre, wird die Sperre erneut erworben, und die "
+"Methode kehrt sofort zurück. Das ist der Unterschied zwischen :class:`Lock` "
+"und :class:`!RLock`: :class:`Lock` behandelt diesen Fall wie den vorigen und "
+"blockiert, bis die Sperre erworben werden kann."
 
 #: ../../library/threading.rst:879
 msgid "When invoked with the *blocking* argument set to ``False``:"
-msgstr ""
+msgstr "Wird sie mit dem Argument *blocking* gleich ``False`` aufgerufen:"
 
 #: ../../library/threading.rst:883
 msgid "If another thread owns the lock, return immediately."
 msgstr ""
+"Besitzt ein anderer Thread die Sperre, kehrt die Methode sofort zurück."
 
 #: ../../library/threading.rst:885
 msgid ""
 "If the same thread owns the lock, acquire the lock again and return "
 "immediately."
 msgstr ""
+"Besitzt derselbe Thread die Sperre, wird die Sperre erneut erworben, und die "
+"Methode kehrt sofort zurück."
 
 #: ../../library/threading.rst:888
 msgid ""
@@ -1207,6 +1721,10 @@ msgid ""
 "If the thread was unable to acquire the lock (i.e. if not blocking or the "
 "timeout was reached) return ``False``."
 msgstr ""
+"In allen Fällen wird ``True`` zurückgegeben, wenn der Thread die Sperre "
+"erwerben konnte. Konnte der Thread die Sperre nicht erwerben (d. h. wenn "
+"nicht blockiert wird oder das Timeout erreicht wurde), wird ``False`` "
+"zurückgegeben."
 
 #: ../../library/threading.rst:892
 msgid ""
@@ -1214,6 +1732,10 @@ msgid ""
 "times may lead to deadlock. Consider using :class:`!RLock` as a context "
 "manager rather than calling acquire/release directly."
 msgstr ""
+"Bei mehrfachem Aufruf kann es zu einer Pattsituation kommen, "
+"wenn :meth:`~RLock.release` nicht ebenso oft aufgerufen wird. "
+"Erwäge, :class:`!RLock` als Kontextmanager zu verwenden, statt acquire/"
+"release direkt aufzurufen."
 
 #: ../../library/threading.rst:905
 msgid ""
@@ -1223,6 +1745,12 @@ msgid ""
 "exactly one of them to proceed.  If after the decrement the recursion level "
 "is still nonzero, the lock remains locked and owned by the calling thread."
 msgstr ""
+"Gibt eine Sperre frei und verringert die Rekursionstiefe. Ist sie nach der "
+"Verringerung null, wird die Sperre auf entsperrt zurückgesetzt (keinem "
+"Thread gehörend), und wenn andere Threads blockiert darauf warten, dass die "
+"Sperre entsperrt wird, darf genau einer von ihnen weiterlaufen. Ist die "
+"Rekursionstiefe nach der Verringerung weiterhin ungleich null, bleibt die "
+"Sperre gesperrt und gehört dem aufrufenden Thread."
 
 #: ../../library/threading.rst:911
 msgid ""
@@ -1230,14 +1758,19 @@ msgid ""
 "A :exc:`RuntimeError` is raised if this method is called when the lock is "
 "not acquired."
 msgstr ""
+"Rufe diese Methode nur auf, wenn der aufrufende Thread die Sperre besitzt. "
+"Eine :exc:`RuntimeError` wird ausgelöst, wenn diese Methode aufgerufen wird, "
+"wenn die Sperre nicht erworben ist."
 
 #: ../../library/threading.rst:920 ../../library/threading.rst:1019
 msgid "Return a boolean indicating whether this object is locked right now."
 msgstr ""
+"Gibt einen booleschen Wert zurück, der angibt, ob dieses Objekt gerade "
+"gesperrt ist."
 
 #: ../../library/threading.rst:928
 msgid "Condition objects"
-msgstr ""
+msgstr "Condition-Objekte"
 
 #: ../../library/threading.rst:930
 msgid ""
@@ -1246,6 +1779,11 @@ msgid ""
 "when several condition variables must share the same lock.  The lock is part "
 "of the condition object: you don't have to track it separately."
 msgstr ""
+"Eine Bedingungsvariable ist immer mit irgendeiner Art von Sperre verknüpft. "
+"Diese kann übergeben werden, oder es wird standardmäßig eine erzeugt. Eine "
+"zu übergeben ist nützlich, wenn mehrere Bedingungsvariablen dieselbe Sperre "
+"teilen müssen. Die Sperre ist Teil des Condition-Objekts: Du musst sie nicht "
+"getrennt verwalten."
 
 #: ../../library/threading.rst:935
 msgid ""
@@ -1255,6 +1793,11 @@ msgid ""
 "and :meth:`~Condition.release` methods also call the corresponding methods "
 "of the associated lock."
 msgstr ""
+"Eine Bedingungsvariable befolgt das :ref:`Kontextverwaltungsprotokoll <with-"
+"locks>`: Die Verwendung der ``with``-Anweisung erwirbt die zugehörige Sperre "
+"für die Dauer des umschlossenen Blocks. Die "
+"Methoden :meth:`~Condition.acquire` und :meth:`~Condition.release` rufen "
+"ebenfalls die entsprechenden Methoden der zugehörigen Sperre auf."
 
 #: ../../library/threading.rst:941
 msgid ""
@@ -1264,6 +1807,12 @@ msgid ""
 "or :meth:`~Condition.notify_all`.  Once awakened, :meth:`~Condition.wait` re-"
 "acquires the lock and returns.  It is also possible to specify a timeout."
 msgstr ""
+"Andere Methoden müssen aufgerufen werden, während die zugehörige Sperre "
+"gehalten wird. Die Methode :meth:`~Condition.wait` gibt die Sperre frei und "
+"blockiert dann, bis ein anderer Thread sie durch Aufruf "
+"von :meth:`~Condition.notify` oder :meth:`~Condition.notify_all` aufweckt. "
+"Nach dem Aufwecken erwirbt :meth:`~Condition.wait` die Sperre erneut und "
+"kehrt zurück. Es ist auch möglich, ein Timeout anzugeben."
 
 #: ../../library/threading.rst:947
 msgid ""
@@ -1272,6 +1821,10 @@ msgid ""
 "The :meth:`~Condition.notify_all` method wakes up all threads waiting for "
 "the condition variable."
 msgstr ""
+"Die Methode :meth:`~Condition.notify` weckt einen der Threads auf, die auf "
+"die Bedingungsvariable warten, falls welche warten. Die "
+"Methode :meth:`~Condition.notify_all` weckt alle Threads auf, die auf die "
+"Bedingungsvariable warten."
 
 #: ../../library/threading.rst:951
 msgid ""
@@ -1281,6 +1834,12 @@ msgid ""
 "immediately, but only when the thread that called :meth:`~Condition.notify` "
 "or :meth:`~Condition.notify_all` finally relinquishes ownership of the lock."
 msgstr ""
+"Hinweis: Die Methoden :meth:`~Condition.notify` "
+"und :meth:`~Condition.notify_all` geben die Sperre nicht frei. Das bedeutet, "
+"dass der oder die aufgeweckten Threads nicht sofort aus ihrem Aufruf "
+"von :meth:`~Condition.wait` zurückkehren, sondern erst, wenn der Thread, "
+"der :meth:`~Condition.notify` oder :meth:`~Condition.notify_all` aufgerufen "
+"hat, den Besitz der Sperre schließlich abgibt."
 
 #: ../../library/threading.rst:957
 msgid ""
@@ -1293,6 +1852,15 @@ msgid ""
 "one of the waiters.  For example, the following code is a generic producer-"
 "consumer situation with unlimited buffer capacity::"
 msgstr ""
+"Der typische Programmierstil mit Bedingungsvariablen verwendet die Sperre, "
+"um den Zugriff auf einen gemeinsamen Zustand zu synchronisieren. Threads, "
+"die sich für eine bestimmte Zustandsänderung interessieren, rufen "
+"wiederholt :meth:`~Condition.wait` auf, bis sie den gewünschten Zustand "
+"sehen, während Threads, die den Zustand ändern, :meth:`~Condition.notify` "
+"oder :meth:`~Condition.notify_all` aufrufen, wenn sie den Zustand so ändern, "
+"dass er für einen der Wartenden möglicherweise der gewünschte Zustand ist. "
+"Der folgende Code ist zum Beispiel eine allgemeine Produzenten-Konsumenten-"
+"Situation mit unbegrenzter Pufferkapazität::"
 
 #: ../../library/threading.rst:966
 msgid ""
@@ -1307,6 +1875,16 @@ msgid ""
 "    make_an_item_available()\n"
 "    cv.notify()"
 msgstr ""
+"# Consume one item\n"
+"with cv:\n"
+"    while not an_item_is_available():\n"
+"        cv.wait()\n"
+"    get_an_available_item()\n"
+"\n"
+"# Produce one item\n"
+"with cv:\n"
+"    make_an_item_available()\n"
+"    cv.notify()"
 
 #: ../../library/threading.rst:977
 msgid ""
@@ -1317,6 +1895,13 @@ msgid ""
 "The :meth:`~Condition.wait_for` method can be used to automate the condition "
 "checking, and eases the computation of timeouts::"
 msgstr ""
+"Die ``while``-Schleife, die die Bedingung der Anwendung prüft, ist nötig, "
+"weil :meth:`~Condition.wait` nach beliebig langer Zeit zurückkehren kann und "
+"die Bedingung, die den Aufruf von :meth:`~Condition.notify` ausgelöst hat, "
+"möglicherweise nicht mehr gilt. Das liegt in der Natur der Multithread-"
+"Programmierung. Die Methode :meth:`~Condition.wait_for` lässt sich "
+"verwenden, um die Prüfung der Bedingung zu automatisieren, und erleichtert "
+"die Berechnung von Timeouts::"
 
 #: ../../library/threading.rst:984
 msgid ""
@@ -1325,6 +1910,10 @@ msgid ""
 "    cv.wait_for(an_item_is_available)\n"
 "    get_an_available_item()"
 msgstr ""
+"# Consume an item\n"
+"with cv:\n"
+"    cv.wait_for(an_item_is_available)\n"
+"    get_an_available_item()"
 
 #: ../../library/threading.rst:989
 msgid ""
@@ -1334,12 +1923,20 @@ msgid ""
 "producer-consumer situation, adding one item to the buffer only needs to "
 "wake up one consumer thread."
 msgstr ""
+"Um zwischen :meth:`~Condition.notify` und :meth:`~Condition.notify_all` zu "
+"wählen, überlege, ob eine Zustandsänderung nur für einen oder für mehrere "
+"wartende Threads interessant sein kann. In einer typischen Produzenten-"
+"Konsumenten-Situation muss zum Beispiel das Hinzufügen eines Elements zum "
+"Puffer nur einen Konsumenten-Thread aufwecken."
 
 #: ../../library/threading.rst:997
 msgid ""
 "This class implements condition variable objects.  A condition variable "
 "allows one or more threads to wait until they are notified by another thread."
 msgstr ""
+"Diese Klasse implementiert Bedingungsvariablen-Objekte. Eine "
+"Bedingungsvariable erlaubt es einem oder mehreren Threads, zu warten, bis "
+"ein anderer Thread sie benachrichtigt."
 
 #: ../../library/threading.rst:1000
 msgid ""
@@ -1347,24 +1944,33 @@ msgid ""
 "or :class:`RLock` object, and it is used as the underlying lock.  Otherwise, "
 "a new :class:`RLock` object is created and used as the underlying lock."
 msgstr ""
+"Ist das Argument *lock* angegeben und nicht ``None``, muss es "
+"ein :class:`Lock`- oder :class:`RLock`-Objekt sein und wird als zugrunde "
+"liegende Sperre verwendet. Andernfalls wird ein neues :class:`RLock`-Objekt "
+"erzeugt und als zugrunde liegende Sperre verwendet."
 
 #: ../../library/threading.rst:1004 ../../library/threading.rst:1134
 #: ../../library/threading.rst:1183 ../../library/threading.rst:1235
 #: ../../library/threading.rst:1303
 msgid "changed from a factory function to a class."
-msgstr ""
+msgstr "Von einer Factory-Funktion zu einer Klasse geändert."
 
 #: ../../library/threading.rst:1009
 msgid ""
 "Acquire the underlying lock. This method calls the corresponding method on "
 "the underlying lock; the return value is whatever that method returns."
 msgstr ""
+"Erwirbt die zugrunde liegende Sperre. Diese Methode ruft die entsprechende "
+"Methode der zugrunde liegenden Sperre auf. Der Rückgabewert ist das, was "
+"diese Methode zurückgibt."
 
 #: ../../library/threading.rst:1014
 msgid ""
 "Release the underlying lock. This method calls the corresponding method on "
 "the underlying lock; there is no return value."
 msgstr ""
+"Gibt die zugrunde liegende Sperre frei. Diese Methode ruft die entsprechende "
+"Methode der zugrunde liegenden Sperre auf. Es gibt keinen Rückgabewert."
 
 #: ../../library/threading.rst:1025
 msgid ""
@@ -1372,6 +1978,9 @@ msgid ""
 "acquired the lock when this method is called, a :exc:`RuntimeError` is "
 "raised."
 msgstr ""
+"Wartet, bis sie benachrichtigt wird oder ein Timeout eintritt. Hat der "
+"aufrufende Thread die Sperre beim Aufruf dieser Methode nicht erworben, wird "
+"eine :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/threading.rst:1029
 msgid ""
@@ -1380,6 +1989,11 @@ msgid ""
 "condition variable in another thread, or until the optional timeout occurs.  "
 "Once awakened or timed out, it re-acquires the lock and returns."
 msgstr ""
+"Diese Methode gibt die zugrunde liegende Sperre frei und blockiert dann, bis "
+"sie durch einen Aufruf von :meth:`notify` oder :meth:`notify_all` für "
+"dieselbe Bedingungsvariable in einem anderen Thread aufgeweckt wird oder bis "
+"das optionale Timeout eintritt. Nach dem Aufwecken oder dem Timeout erwirbt "
+"sie die Sperre erneut und kehrt zurück."
 
 #: ../../library/threading.rst:1034
 msgid ""
@@ -1387,6 +2001,9 @@ msgid ""
 "number specifying a timeout for the operation in seconds (or fractions "
 "thereof)."
 msgstr ""
+"Ist das Argument *timeout* vorhanden und nicht ``None``, sollte es eine "
+"reelle Zahl sein, die ein Timeout für die Operation in Sekunden (oder "
+"Bruchteilen davon) angibt."
 
 #: ../../library/threading.rst:1038
 msgid ""
@@ -1397,16 +2014,25 @@ msgid ""
 "has been recursively acquired several times. Another internal interface is "
 "then used to restore the recursion level when the lock is reacquired."
 msgstr ""
+"Ist die zugrunde liegende Sperre eine :class:`RLock`, wird sie nicht mit "
+"ihrer Methode :meth:`release` freigegeben, da das die Sperre möglicherweise "
+"nicht wirklich entsperrt, wenn sie mehrfach rekursiv erworben wurde. "
+"Stattdessen wird eine interne Schnittstelle der Klasse :class:`RLock` "
+"verwendet, die sie wirklich entsperrt, auch wenn sie mehrfach rekursiv "
+"erworben wurde. Eine weitere interne Schnittstelle wird dann verwendet, um "
+"die Rekursionstiefe wiederherzustellen, wenn die Sperre erneut erworben wird."
 
 #: ../../library/threading.rst:1046
 msgid ""
 "The return value is ``True`` unless a given *timeout* expired, in which case "
 "it is ``False``."
 msgstr ""
+"Der Rückgabewert ist ``True``, es sei denn, ein angegebenes *timeout* ist "
+"abgelaufen, dann ist er ``False``."
 
 #: ../../library/threading.rst:1049 ../../library/threading.rst:1268
 msgid "Previously, the method always returned ``None``."
-msgstr ""
+msgstr "Früher gab die Methode immer ``None`` zurück."
 
 #: ../../library/threading.rst:1054
 msgid ""
@@ -1414,6 +2040,9 @@ msgid ""
 "which result will be interpreted as a boolean value. A *timeout* may be "
 "provided giving the maximum time to wait."
 msgstr ""
+"Wartet, bis eine Bedingung wahr ist. *predicate* sollte ein aufrufbares "
+"Objekt sein, dessen Ergebnis als boolescher Wert interpretiert wird. Es kann "
+"ein *timeout* angegeben werden, das die maximale Wartezeit festlegt."
 
 #: ../../library/threading.rst:1058
 msgid ""
@@ -1422,18 +2051,26 @@ msgid ""
 "value of the predicate and will evaluate to ``False`` if the method timed "
 "out."
 msgstr ""
+"Diese Hilfsmethode kann :meth:`wait` wiederholt aufrufen, bis das Prädikat "
+"erfüllt ist oder ein Timeout eintritt. Der Rückgabewert ist der letzte "
+"Rückgabewert des Prädikats und wird zu ``False`` ausgewertet, wenn die "
+"Methode in ein Timeout gelaufen ist."
 
 #: ../../library/threading.rst:1063
 msgid ""
 "Ignoring the timeout feature, calling this method is roughly equivalent to "
 "writing::"
 msgstr ""
+"Ohne die Timeout-Funktion entspricht der Aufruf dieser Methode in etwa dem "
+"Schreiben von::"
 
 #: ../../library/threading.rst:1066
 msgid ""
 "while not predicate():\n"
 "    cv.wait()"
 msgstr ""
+"while not predicate():\n"
+"    cv.wait()"
 
 #: ../../library/threading.rst:1069
 msgid ""
@@ -1441,6 +2078,9 @@ msgid ""
 "when called and is re-acquired on return.  The predicate is evaluated with "
 "the lock held."
 msgstr ""
+"Es gelten daher dieselben Regeln wie bei :meth:`wait`: Die Sperre muss beim "
+"Aufruf gehalten werden und wird bei der Rückkehr erneut erworben. Das "
+"Prädikat wird ausgewertet, während die Sperre gehalten wird."
 
 #: ../../library/threading.rst:1077
 msgid ""
@@ -1448,12 +2088,17 @@ msgid ""
 "calling thread has not acquired the lock when this method is called, "
 "a :exc:`RuntimeError` is raised."
 msgstr ""
+"Weckt standardmäßig einen Thread auf, der auf diese Bedingung wartet, falls "
+"vorhanden. Hat der aufrufende Thread die Sperre beim Aufruf dieser Methode "
+"nicht erworben, wird eine :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/threading.rst:1081
 msgid ""
 "This method wakes up at most *n* of the threads waiting for the condition "
 "variable; it is a no-op if no threads are waiting."
 msgstr ""
+"Diese Methode weckt höchstens *n* der Threads auf, die auf die "
+"Bedingungsvariable warten. Sie tut nichts, wenn keine Threads warten."
 
 #: ../../library/threading.rst:1084
 msgid ""
@@ -1462,6 +2107,10 @@ msgid ""
 "future, optimized implementation may occasionally wake up more than *n* "
 "threads."
 msgstr ""
+"Die aktuelle Implementierung weckt genau *n* Threads auf, wenn mindestens "
+"*n* Threads warten. Es ist aber nicht sicher, sich auf dieses Verhalten zu "
+"verlassen. Eine künftige, optimierte Implementierung kann gelegentlich mehr "
+"als *n* Threads aufwecken."
 
 #: ../../library/threading.rst:1089
 msgid ""
@@ -1469,6 +2118,10 @@ msgid ""
 "until it can reacquire the lock.  Since :meth:`notify` does not release the "
 "lock, its caller should."
 msgstr ""
+"Hinweis: Ein aufgeweckter Thread kehrt nicht wirklich aus seinem Aufruf "
+"von :meth:`wait` zurück, bis er die Sperre erneut erwerben kann. "
+"Da :meth:`notify` die Sperre nicht freigibt, sollte sein Aufrufer sie "
+"freigeben."
 
 #: ../../library/threading.rst:1095
 msgid ""
@@ -1477,14 +2130,18 @@ msgid ""
 "calling thread has not acquired the lock when this method is called, "
 "a :exc:`RuntimeError` is raised."
 msgstr ""
+"Weckt alle Threads auf, die auf diese Bedingung warten. Diese Methode "
+"verhält sich wie :meth:`notify`, weckt aber alle wartenden Threads statt "
+"eines auf. Hat der aufrufende Thread die Sperre beim Aufruf dieser Methode "
+"nicht erworben, wird eine :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/threading.rst:1100
 msgid "The method ``notifyAll`` is a deprecated alias for this method."
-msgstr ""
+msgstr "Die Methode ``notifyAll`` ist ein veralteter Alias für diese Methode."
 
 #: ../../library/threading.rst:1106
 msgid "Semaphore objects"
-msgstr ""
+msgstr "Semaphor-Objekte"
 
 #: ../../library/threading.rst:1108
 msgid ""
@@ -1493,6 +2150,10 @@ msgid ""
 "Dijkstra (he used the names ``P()`` and ``V()`` instead "
 "of :meth:`~Semaphore.acquire` and :meth:`~Semaphore.release`)."
 msgstr ""
+"Dies ist eines der ältesten Synchronisationsprimitive in der Geschichte der "
+"Informatik, erfunden vom frühen niederländischen Informatiker Edsger W. "
+"Dijkstra (er verwendete die Namen ``P()`` und ``V()`` "
+"statt :meth:`~Semaphore.acquire` und :meth:`~Semaphore.release`)."
 
 #: ../../library/threading.rst:1113
 msgid ""
@@ -1502,11 +2163,18 @@ msgid ""
 "when :meth:`~Semaphore.acquire` finds that it is zero, it blocks, waiting "
 "until some other thread calls :meth:`~Semaphore.release`."
 msgstr ""
+"Ein Semaphor verwaltet einen internen Zähler, der bei jedem Aufruf "
+"von :meth:`~Semaphore.acquire` verringert und bei jedem Aufruf "
+"von :meth:`~Semaphore.release` erhöht wird. Der Zähler kann nie unter null "
+"fallen. Stellt :meth:`~Semaphore.acquire` fest, dass er null ist, blockiert "
+"es und wartet, bis ein anderer Thread :meth:`~Semaphore.release` aufruft."
 
 #: ../../library/threading.rst:1119
 msgid ""
 "Semaphores also support the :ref:`context management protocol <with-locks>`."
 msgstr ""
+"Semaphore unterstützen außerdem das :ref:`Kontextverwaltungsprotokoll <with-"
+"locks>`."
 
 #: ../../library/threading.rst:1124
 msgid ""
@@ -1516,6 +2184,12 @@ msgid ""
 "blocks if necessary until it can return without making the counter negative. "
 "If not given, *value* defaults to 1."
 msgstr ""
+"Diese Klasse implementiert Semaphor-Objekte. Ein Semaphor verwaltet einen "
+"atomaren Zähler, der die Anzahl der Aufrufe von :meth:`release` minus die "
+"Anzahl der Aufrufe von :meth:`acquire` plus einen Anfangswert darstellt. Die "
+"Methode :meth:`acquire` blockiert bei Bedarf, bis sie zurückkehren kann, "
+"ohne den Zähler negativ zu machen. Ist *value* nicht angegeben, ist der "
+"Standardwert 1."
 
 #: ../../library/threading.rst:1130
 msgid ""
@@ -1523,20 +2197,25 @@ msgid ""
 "defaults to ``1``. If the *value* given is less than 0, :exc:`ValueError` is "
 "raised."
 msgstr ""
+"Das optionale Argument gibt den Anfangswert *value* für den internen Zähler "
+"an. Der Standardwert ist ``1``. Ist der angegebene Wert *value* kleiner als "
+"0, wird :exc:`ValueError` ausgelöst."
 
 #: ../../library/threading.rst:1139
 msgid "Acquire a semaphore."
-msgstr ""
+msgstr "Erwirbt ein Semaphor."
 
 #: ../../library/threading.rst:1141
 msgid "When invoked without arguments:"
-msgstr ""
+msgstr "Bei Aufruf ohne Argumente:"
 
 #: ../../library/threading.rst:1143
 msgid ""
 "If the internal counter is larger than zero on entry, decrement it by one "
 "and return ``True`` immediately."
 msgstr ""
+"Ist der interne Zähler beim Eintritt größer als null, wird er um eins "
+"verringert, und es wird sofort ``True`` zurückgegeben."
 
 #: ../../library/threading.rst:1145
 msgid ""
@@ -1546,6 +2225,13 @@ msgid ""
 "be awoken by each call to :meth:`~Semaphore.release`.  The order in which "
 "threads are awoken should not be relied on."
 msgstr ""
+"Ist der interne Zähler beim Eintritt null, blockiert die Methode, bis sie "
+"durch einen Aufruf von :meth:`~Semaphore.release` aufgeweckt wird. Nach dem "
+"Aufwecken (und wenn der Zähler größer als 0 ist) wird der Zähler um 1 "
+"verringert, und es wird ``True`` zurückgegeben. Durch jeden Aufruf "
+"von :meth:`~Semaphore.release` wird genau ein Thread aufgeweckt. Auf die "
+"Reihenfolge, in der Threads aufgeweckt werden, sollte man sich nicht "
+"verlassen."
 
 #: ../../library/threading.rst:1151
 msgid ""
@@ -1553,6 +2239,10 @@ msgid ""
 "without an argument would block, return ``False`` immediately; otherwise, do "
 "the same thing as when called without arguments, and return ``True``."
 msgstr ""
+"Bei Aufruf mit *blocking* gleich ``False`` wird nicht blockiert. Würde ein "
+"Aufruf ohne Argument blockieren, wird sofort ``False`` zurückgegeben. "
+"Andernfalls geschieht dasselbe wie beim Aufruf ohne Argumente, und es wird "
+"``True`` zurückgegeben."
 
 #: ../../library/threading.rst:1155
 msgid ""
@@ -1560,6 +2250,10 @@ msgid ""
 "*timeout* seconds.  If acquire does not complete successfully in that "
 "interval, return ``False``.  Return ``True`` otherwise."
 msgstr ""
+"Bei Aufruf mit einem *timeout* ungleich ``None`` blockiert die Methode "
+"höchstens *timeout* Sekunden. Wird acquire in diesem Zeitraum nicht "
+"erfolgreich abgeschlossen, wird ``False`` zurückgegeben. Andernfalls wird "
+"``True`` zurückgegeben."
 
 #: ../../library/threading.rst:1167
 msgid ""
@@ -1567,10 +2261,15 @@ msgid ""
 "zero on entry and other threads are waiting for it to become larger than "
 "zero again, wake up *n* of those threads."
 msgstr ""
+"Gibt ein Semaphor frei und erhöht den internen Zähler um *n*. War er beim "
+"Eintritt null und warten andere Threads darauf, dass er wieder größer als "
+"null wird, werden *n* dieser Threads aufgeweckt."
 
 #: ../../library/threading.rst:1171
 msgid "Added the *n* parameter to release multiple waiting threads at once."
 msgstr ""
+"Der Parameter *n* wurde hinzugefügt, um mehrere wartende Threads auf einmal "
+"freizugeben."
 
 #: ../../library/threading.rst:1177
 msgid ""
@@ -1580,10 +2279,17 @@ msgid ""
 "guard resources with limited capacity.  If the semaphore is released too "
 "many times it's a sign of a bug.  If not given, *value* defaults to 1."
 msgstr ""
+"Klasse, die beschränkte Semaphor-Objekte implementiert. Ein beschränktes "
+"Semaphor prüft, dass sein aktueller Wert seinen Anfangswert nicht "
+"übersteigt. Tut er es doch, wird :exc:`ValueError` ausgelöst. In den meisten "
+"Situationen werden Semaphore verwendet, um Ressourcen mit begrenzter "
+"Kapazität zu schützen. Wird das Semaphor zu oft freigegeben, ist das ein "
+"Zeichen für einen Fehler. Ist *value* nicht angegeben, ist der Standardwert "
+"1."
 
 #: ../../library/threading.rst:1190
 msgid ":class:`Semaphore` example"
-msgstr ""
+msgstr "Beispiel für :class:`Semaphore`"
 
 #: ../../library/threading.rst:1192
 msgid ""
@@ -1592,6 +2298,11 @@ msgid ""
 "is fixed, you should use a bounded semaphore.  Before spawning any worker "
 "threads, your main thread would initialize the semaphore::"
 msgstr ""
+"Semaphore werden oft verwendet, um Ressourcen mit begrenzter Kapazität zu "
+"schützen, zum Beispiel einen Datenbankserver. In jeder Situation, in der die "
+"Größe der Ressource fest ist, solltest du ein beschränktes Semaphor "
+"verwenden. Bevor Worker-Threads gestartet werden, würde dein Haupt-Thread "
+"das Semaphor initialisieren::"
 
 #: ../../library/threading.rst:1197
 msgid ""
@@ -1599,12 +2310,17 @@ msgid ""
 "# ...\n"
 "pool_sema = BoundedSemaphore(value=maxconnections)"
 msgstr ""
+"maxconnections = 5\n"
+"# ...\n"
+"pool_sema = BoundedSemaphore(value=maxconnections)"
 
 #: ../../library/threading.rst:1201
 msgid ""
 "Once spawned, worker threads call the semaphore's acquire and release "
 "methods when they need to connect to the server::"
 msgstr ""
+"Nach dem Start rufen die Worker-Threads die Methoden acquire und release des "
+"Semaphors auf, wenn sie sich mit dem Server verbinden müssen::"
 
 #: ../../library/threading.rst:1204
 msgid ""
@@ -1615,6 +2331,12 @@ msgid ""
 "    finally:\n"
 "        conn.close()"
 msgstr ""
+"with pool_sema:\n"
+"    conn = connectdb()\n"
+"    try:\n"
+"        # ... use connection ...\n"
+"    finally:\n"
+"        conn.close()"
 
 #: ../../library/threading.rst:1211
 msgid ""
@@ -1622,16 +2344,22 @@ msgid ""
 "which causes the semaphore to be released more than it's acquired will go "
 "undetected."
 msgstr ""
+"Die Verwendung eines beschränkten Semaphors verringert die "
+"Wahrscheinlichkeit, dass ein Programmierfehler, der dazu führt, dass das "
+"Semaphor öfter freigegeben als erworben wird, unentdeckt bleibt."
 
 #: ../../library/threading.rst:1218
 msgid "Event objects"
-msgstr ""
+msgstr "Event-Objekte"
 
 #: ../../library/threading.rst:1220
 msgid ""
 "This is one of the simplest mechanisms for communication between threads: "
 "one thread signals an event and other threads wait for it."
 msgstr ""
+"Dies ist einer der einfachsten Mechanismen für die Kommunikation zwischen "
+"Threads: Ein Thread signalisiert ein Ereignis, und andere Threads warten "
+"darauf."
 
 #: ../../library/threading.rst:1223
 msgid ""
@@ -1640,6 +2368,10 @@ msgid ""
 "the :meth:`~Event.clear` method.  The :meth:`~Event.wait` method blocks "
 "until the flag is true."
 msgstr ""
+"Ein Event-Objekt verwaltet ein internes Flag, das mit der "
+"Methode :meth:`~Event.set` auf wahr gesetzt und mit der "
+"Methode :meth:`~Event.clear` auf falsch zurückgesetzt werden kann. Die "
+"Methode :meth:`~Event.wait` blockiert, bis das Flag wahr ist."
 
 #: ../../library/threading.rst:1230
 msgid ""
@@ -1648,14 +2380,19 @@ msgid ""
 "the :meth:`clear` method.  The :meth:`wait` method blocks until the flag is "
 "true. The flag is initially false."
 msgstr ""
+"Klasse, die Event-Objekte implementiert. Ein Event verwaltet ein Flag, das "
+"mit der Methode :meth:`~Event.set` auf wahr gesetzt und mit der "
+"Methode :meth:`clear` auf falsch zurückgesetzt werden kann. Die "
+"Methode :meth:`wait` blockiert, bis das Flag wahr ist. Das Flag ist anfangs "
+"falsch."
 
 #: ../../library/threading.rst:1240
 msgid "Return ``True`` if and only if the internal flag is true."
-msgstr ""
+msgstr "Gibt genau dann ``True`` zurück, wenn das interne Flag wahr ist."
 
 #: ../../library/threading.rst:1242
 msgid "The method ``isSet`` is a deprecated alias for this method."
-msgstr ""
+msgstr "Die Methode ``isSet`` ist ein veralteter Alias für diese Methode."
 
 #: ../../library/threading.rst:1246
 msgid ""
@@ -1663,6 +2400,9 @@ msgid ""
 "awakened. Threads that call :meth:`wait` once the flag is true will not "
 "block at all."
 msgstr ""
+"Setzt das interne Flag auf wahr. Alle Threads, die darauf warten, dass es "
+"wahr wird, werden aufgeweckt. Threads, die :meth:`wait` aufrufen, sobald das "
+"Flag wahr ist, blockieren überhaupt nicht."
 
 #: ../../library/threading.rst:1252
 msgid ""
@@ -1670,6 +2410,9 @@ msgid ""
 "will block until :meth:`.set` is called to set the internal flag to true "
 "again."
 msgstr ""
+"Setzt das interne Flag auf falsch zurück. Anschließend blockieren Threads, "
+"die :meth:`wait` aufrufen, bis :meth:`.set` aufgerufen wird, um das interne "
+"Flag wieder auf wahr zu setzen."
 
 #: ../../library/threading.rst:1258
 msgid ""
@@ -1679,6 +2422,12 @@ msgid ""
 "true, or ``False`` if a timeout is given and the internal flag did not "
 "become true within the given wait time."
 msgstr ""
+"Blockiert, solange das interne Flag falsch ist und das Timeout, falls "
+"angegeben, nicht abgelaufen ist. Der Rückgabewert gibt den Grund an, aus dem "
+"diese blockierende Methode zurückgekehrt ist: ``True``, wenn sie "
+"zurückkehrt, weil das interne Flag auf wahr gesetzt wurde, oder ``False``, "
+"wenn ein Timeout angegeben ist und das interne Flag innerhalb der "
+"angegebenen Wartezeit nicht wahr wurde."
 
 #: ../../library/threading.rst:1264
 msgid ""
@@ -1686,10 +2435,13 @@ msgid ""
 "number specifying a timeout for the operation in seconds, or fractions "
 "thereof."
 msgstr ""
+"Ist das Argument timeout vorhanden und nicht ``None``, sollte es eine reelle "
+"Zahl sein, die ein Timeout für die Operation in Sekunden oder Bruchteilen "
+"davon angibt."
 
 #: ../../library/threading.rst:1275
 msgid "Timer objects"
-msgstr ""
+msgstr "Timer-Objekte"
 
 #: ../../library/threading.rst:1277
 msgid ""
@@ -1698,6 +2450,10 @@ msgid ""
 "of :class:`Thread` and as such also functions as an example of creating "
 "custom threads."
 msgstr ""
+"Diese Klasse stellt eine Aktion dar, die erst ausgeführt werden soll, "
+"nachdem eine bestimmte Zeit vergangen ist --- einen Timer. :class:`Timer` "
+"ist eine Unterklasse von :class:`Thread` und dient daher auch als Beispiel "
+"für das Erzeugen eigener Threads."
 
 #: ../../library/threading.rst:1281
 msgid ""
@@ -1707,6 +2463,12 @@ msgid ""
 "will wait before executing its action may not be exactly the same as the "
 "interval specified by the user."
 msgstr ""
+"Timer werden, wie Threads, durch Aufruf ihrer Methode :meth:`Timer.start "
+"<Thread.start>` gestartet. Der Timer kann (bevor seine Aktion begonnen hat) "
+"durch Aufruf der Methode :meth:`~Timer.cancel` gestoppt werden. Das "
+"Intervall, das der Timer vor der Ausführung seiner Aktion wartet, ist "
+"möglicherweise nicht exakt dasselbe wie das vom Benutzer angegebene "
+"Intervall."
 
 #: ../../library/threading.rst:1287
 msgid "For example::"
@@ -1720,6 +2482,11 @@ msgid ""
 "t = Timer(30.0, hello)\n"
 "t.start()  # after 30 seconds, \"hello, world\" will be printed"
 msgstr ""
+"def hello():\n"
+"    print(\"hello, world\")\n"
+"\n"
+"t = Timer(30.0, hello)\n"
+"t.start()  # after 30 seconds, \"hello, world\" will be printed"
 
 #: ../../library/threading.rst:1298
 msgid ""
@@ -1728,16 +2495,23 @@ msgid ""
 "``None`` (the default) then an empty list will be used. If *kwargs* is "
 "``None`` (the default) then an empty dict will be used."
 msgstr ""
+"Erzeugt einen Timer, der *function* mit den Argumenten *args* und den "
+"Schlüsselwortargumenten *kwargs* ausführt, nachdem *interval* Sekunden "
+"vergangen sind. Ist *args* ``None`` (der Standardwert), wird eine leere "
+"Liste verwendet. Ist *kwargs* ``None`` (der Standardwert), wird ein leeres "
+"Dictionary verwendet."
 
 #: ../../library/threading.rst:1308
 msgid ""
 "Stop the timer, and cancel the execution of the timer's action.  This will "
 "only work if the timer is still in its waiting stage."
 msgstr ""
+"Stoppt den Timer und bricht die Ausführung der Aktion des Timers ab. Das "
+"funktioniert nur, wenn sich der Timer noch in seiner Wartephase befindet."
 
 #: ../../library/threading.rst:1313
 msgid "Barrier objects"
-msgstr ""
+msgstr "Barrier-Objekte"
 
 #: ../../library/threading.rst:1317
 msgid ""
@@ -1747,17 +2521,27 @@ msgid ""
 "will block until all of the threads have made their :meth:`~Barrier.wait` "
 "calls. At this point, the threads are released simultaneously."
 msgstr ""
+"Diese Klasse bietet ein einfaches Synchronisationsprimitiv für eine feste "
+"Anzahl von Threads, die aufeinander warten müssen. Jeder der Threads "
+"versucht, die Barriere zu passieren, indem er die "
+"Methode :meth:`~Barrier.wait` aufruft, und blockiert, bis alle Threads ihre "
+"Aufrufe von :meth:`~Barrier.wait` gemacht haben. An diesem Punkt werden die "
+"Threads gleichzeitig freigegeben."
 
 #: ../../library/threading.rst:1323
 msgid ""
 "The barrier can be reused any number of times for the same number of threads."
 msgstr ""
+"Die Barriere kann beliebig oft für dieselbe Anzahl von Threads "
+"wiederverwendet werden."
 
 #: ../../library/threading.rst:1325
 msgid ""
 "As an example, here is a simple way to synchronize a client and server "
 "thread::"
 msgstr ""
+"Als Beispiel hier eine einfache Möglichkeit, einen Client- und einen Server-"
+"Thread zu synchronisieren::"
 
 #: ../../library/threading.rst:1327
 msgid ""
@@ -1776,6 +2560,20 @@ msgid ""
 "        connection = make_connection()\n"
 "        process_client_connection(connection)"
 msgstr ""
+"b = Barrier(2, timeout=5)\n"
+"\n"
+"def server():\n"
+"    start_server()\n"
+"    b.wait()\n"
+"    while True:\n"
+"        connection = accept_connection()\n"
+"        process_server_connection(connection)\n"
+"\n"
+"def client():\n"
+"    b.wait()\n"
+"    while True:\n"
+"        connection = make_connection()\n"
+"        process_client_connection(connection)"
 
 #: ../../library/threading.rst:1345
 msgid ""
@@ -1784,6 +2582,10 @@ msgid ""
 "released.  *timeout* is the default timeout value if none is specified for "
 "the :meth:`wait` method."
 msgstr ""
+"Erzeugt ein Barrier-Objekt für *parties* Threads. Eine *action*, falls "
+"angegeben, ist ein aufrufbares Objekt, das einer der Threads aufruft, wenn "
+"sie freigegeben werden. *timeout* ist der Standardwert für das Timeout, wenn "
+"für die Methode :meth:`wait` keines angegeben wird."
 
 #: ../../library/threading.rst:1352
 msgid ""
@@ -1792,6 +2594,10 @@ msgid ""
 "provided, it is used in preference to any that was supplied to the class "
 "constructor."
 msgstr ""
+"Passiert die Barriere. Wenn alle an der Barriere beteiligten Threads diese "
+"Funktion aufgerufen haben, werden sie alle gleichzeitig freigegeben. Wird "
+"ein *timeout* angegeben, wird es gegenüber jedem bevorzugt, das dem "
+"Klassenkonstruktor übergeben wurde."
 
 #: ../../library/threading.rst:1357
 msgid ""
@@ -1799,6 +2605,9 @@ msgid ""
 "for each thread.  This can be used to select a thread to do some special "
 "housekeeping, e.g.::"
 msgstr ""
+"Der Rückgabewert ist eine ganze Zahl im Bereich von 0 bis *parties* -- 1, "
+"für jeden Thread unterschiedlich. Das lässt sich verwenden, um einen Thread "
+"auszuwählen, der besondere Aufräumarbeiten erledigt, z. B.::"
 
 #: ../../library/threading.rst:1361
 msgid ""
@@ -1807,6 +2616,10 @@ msgid ""
 "    # Only one thread needs to print this\n"
 "    print(\"passed the barrier\")"
 msgstr ""
+"i = barrier.wait()\n"
+"if i == 0:\n"
+"    # Only one thread needs to print this\n"
+"    print(\"passed the barrier\")"
 
 #: ../../library/threading.rst:1366
 msgid ""
@@ -1814,22 +2627,31 @@ msgid ""
 "called it prior to being released.  Should this call raise an error, the "
 "barrier is put into the broken state."
 msgstr ""
+"Wurde dem Konstruktor eine *action* übergeben, hat einer der Threads sie vor "
+"der Freigabe aufgerufen. Löst dieser Aufruf einen Fehler aus, wird die "
+"Barriere in den defekten Zustand versetzt."
 
 #: ../../library/threading.rst:1370
 msgid "If the call times out, the barrier is put into the broken state."
 msgstr ""
+"Läuft der Aufruf in ein Timeout, wird die Barriere in den defekten Zustand "
+"versetzt."
 
 #: ../../library/threading.rst:1372
 msgid ""
 "This method may raise a :class:`BrokenBarrierError` exception if the barrier "
 "is broken or reset while a thread is waiting."
 msgstr ""
+"Diese Methode kann eine :class:`BrokenBarrierError`-Ausnahme auslösen, wenn "
+"die Barriere defekt ist oder zurückgesetzt wird, während ein Thread wartet."
 
 #: ../../library/threading.rst:1377
 msgid ""
 "Return the barrier to the default, empty state.  Any threads waiting on it "
 "will receive the :class:`BrokenBarrierError` exception."
 msgstr ""
+"Versetzt die Barriere in den leeren Standardzustand zurück. Alle Threads, "
+"die auf sie warten, erhalten die Ausnahme :class:`BrokenBarrierError`."
 
 #: ../../library/threading.rst:1380
 msgid ""
@@ -1837,6 +2659,10 @@ msgid ""
 "there are other threads whose state is unknown.  If a barrier is broken it "
 "may be better to just leave it and create a new one."
 msgstr ""
+"Beachte, dass die Verwendung dieser Funktion möglicherweise eine externe "
+"Synchronisation erfordert, wenn es andere Threads gibt, deren Zustand "
+"unbekannt ist. Ist eine Barriere defekt, ist es möglicherweise besser, sie "
+"einfach liegen zu lassen und eine neue zu erzeugen."
 
 #: ../../library/threading.rst:1386
 msgid ""
@@ -1845,35 +2671,49 @@ msgid ""
 "example if one of the threads needs to abort, to avoid deadlocking the "
 "application."
 msgstr ""
+"Versetzt die Barriere in einen defekten Zustand. Dadurch schlagen alle "
+"aktiven oder künftigen Aufrufe von :meth:`wait` "
+"mit :class:`BrokenBarrierError` fehl. Verwende dies zum Beispiel, wenn einer "
+"der Threads abbrechen muss, um eine Pattsituation der Anwendung zu vermeiden."
 
 #: ../../library/threading.rst:1391
 msgid ""
 "It may be preferable to simply create the barrier with a sensible *timeout* "
 "value to automatically guard against one of the threads going awry."
 msgstr ""
+"Es kann vorzuziehen sein, die Barriere einfach mit einem sinnvollen "
+"*timeout*-Wert zu erzeugen, um sich automatisch dagegen abzusichern, dass "
+"einer der Threads aus dem Ruder läuft."
 
 #: ../../library/threading.rst:1397
 msgid "The number of threads required to pass the barrier."
 msgstr ""
+"Die Anzahl der Threads, die zum Passieren der Barriere erforderlich sind."
 
 #: ../../library/threading.rst:1401
 msgid "The number of threads currently waiting in the barrier."
-msgstr ""
+msgstr "Die Anzahl der Threads, die derzeit in der Barriere warten."
 
 #: ../../library/threading.rst:1405
 msgid "A boolean that is ``True`` if the barrier is in the broken state."
 msgstr ""
+"Ein boolescher Wert, der ``True`` ist, wenn sich die Barriere im defekten "
+"Zustand befindet."
 
 #: ../../library/threading.rst:1410
 msgid ""
 "This exception, a subclass of :exc:`RuntimeError`, is raised when "
 "the :class:`Barrier` object is reset or broken."
 msgstr ""
+"Diese Ausnahme, eine Unterklasse von :exc:`RuntimeError`, wird ausgelöst, "
+"wenn das :class:`Barrier`-Objekt zurückgesetzt wird oder defekt ist."
 
 #: ../../library/threading.rst:1417
 msgid ""
 "Using locks, conditions, and semaphores in the :keyword:`!with` statement"
 msgstr ""
+"Sperren, Bedingungen und Semaphore in der :keyword:`!with`-Anweisung "
+"verwenden"
 
 #: ../../library/threading.rst:1419
 msgid ""
@@ -1883,16 +2723,22 @@ msgid ""
 "and ``release`` will be called when the block is exited.  Hence, the "
 "following snippet::"
 msgstr ""
+"Alle von diesem Modul bereitgestellten Objekte, die Methoden ``acquire`` und "
+"``release`` haben, lassen sich als Kontextmanager für eine :keyword:`with`-"
+"Anweisung verwenden. Die Methode ``acquire`` wird beim Betreten des Blocks "
+"aufgerufen und ``release`` beim Verlassen des Blocks. Das folgende Snippet::"
 
 #: ../../library/threading.rst:1425
 msgid ""
 "with some_lock:\n"
 "    # do something..."
 msgstr ""
+"with some_lock:\n"
+"    # do something..."
 
 #: ../../library/threading.rst:1428
 msgid "is equivalent to::"
-msgstr ""
+msgstr "ist also äquivalent zu::"
 
 #: ../../library/threading.rst:1430
 msgid ""
@@ -1902,6 +2748,11 @@ msgid ""
 "finally:\n"
 "    some_lock.release()"
 msgstr ""
+"some_lock.acquire()\n"
+"try:\n"
+"    # do something...\n"
+"finally:\n"
+"    some_lock.release()"
 
 #: ../../library/threading.rst:1436
 msgid ""
@@ -1909,10 +2760,14 @@ msgid ""
 "and :class:`BoundedSemaphore` objects may be used as :keyword:`with` "
 "statement context managers."
 msgstr ""
+"Derzeit lassen "
+"sich :class:`Lock`-, :class:`RLock`-, :class:`Condition`-, :class:`Semaphore`- "
+"und :class:`BoundedSemaphore`-Objekte als Kontextmanager der :keyword:`with`-"
+"Anweisung verwenden."
 
 #: ../../library/threading.rst:1442
 msgid "Iterator synchronization"
-msgstr ""
+msgstr "Iterator-Synchronisation"
 
 #: ../../library/threading.rst:1444
 msgid ""
@@ -1923,6 +2778,13 @@ msgid ""
 "The tools in this section allow reliable concurrency support to be added to "
 "ordinary iterators and iterator-producing callables."
 msgstr ""
+"Standardmäßig unterstützen Python-Iteratoren keinen gleichzeitigen Zugriff. "
+"Die meisten Iteratoren geben keine Garantien, wenn gleichzeitig aus mehreren "
+"Threads auf sie zugegriffen wird. Generator-Iteratoren lösen zum "
+"Beispiel :exc:`ValueError` aus, wenn eine ihrer Iteratormethoden aufgerufen "
+"wird, während der Generator bereits ausgeführt wird. Mit den Werkzeugen in "
+"diesem Abschnitt lässt sich gewöhnlichen Iteratoren und Iterator erzeugenden "
+"Callables zuverlässige Unterstützung für Gleichzeitigkeit hinzufügen."
 
 #: ../../library/threading.rst:1451
 msgid ""
@@ -1931,6 +2793,11 @@ msgid ""
 "``__next__()``, the others block until the iterator becomes available. Each "
 "value produced by the underlying iterator is delivered to exactly one caller."
 msgstr ""
+"Der Wrapper :class:`serialize_iterator` lässt mehrere Threads einen einzigen "
+"Iterator gemeinsam nutzen und abwechselnd daraus konsumieren. Während ein "
+"Thread ``__next__()`` ausführt, blockieren die anderen, bis der Iterator "
+"wieder verfügbar ist. Jeder vom zugrunde liegenden Iterator erzeugte Wert "
+"wird genau einem Aufrufer geliefert."
 
 #: ../../library/threading.rst:1456
 msgid ""
@@ -1939,12 +2806,19 @@ msgid ""
 "iterators that all draw from the same source. Values are buffered until "
 "consumed by all of the derived iterators."
 msgstr ""
+"Die Funktion :func:`concurrent_tee` lässt mehrere Threads jeweils den "
+"vollständigen Strom von Werten eines zugrunde liegenden Iterators erhalten. "
+"Sie erzeugt unabhängige Iteratoren, die alle aus derselben Quelle schöpfen. "
+"Werte werden gepuffert, bis sie von allen abgeleiteten Iteratoren konsumiert "
+"wurden."
 
 #: ../../library/threading.rst:1463
 msgid ""
 "Return an iterator wrapper that serializes concurrent calls "
 "to :meth:`~iterator.__next__` using a lock."
 msgstr ""
+"Gibt einen Iterator-Wrapper zurück, der gleichzeitige Aufrufe "
+"von :meth:`~iterator.__next__` mit einer Sperre serialisiert."
 
 #: ../../library/threading.rst:1466
 msgid ""
@@ -1952,6 +2826,9 @@ msgid ""
 "defines :meth:`~generator.send`, :meth:`~generator.throw`, "
 "or :meth:`~generator.close`, those calls are serialized as well."
 msgstr ""
+"Definiert der umhüllte Iterator "
+"auch :meth:`~generator.send`, :meth:`~generator.throw` "
+"oder :meth:`~generator.close`, werden diese Aufrufe ebenfalls serialisiert."
 
 #: ../../library/threading.rst:1470
 msgid ""
@@ -1960,6 +2837,11 @@ msgid ""
 "one at a time. No values are duplicated or skipped by the wrapper itself. "
 "Each item from the underlying iterator is given to exactly one caller."
 msgstr ""
+"Dadurch ist es möglich, einen einzelnen Iterator, einschließlich eines "
+"Generator-Iterators, zwischen mehreren Threads zu teilen. Eine Sperre stellt "
+"sicher, dass Aufrufe nacheinander behandelt werden. Der Wrapper selbst "
+"dupliziert oder überspringt keine Werte. Jedes Element des zugrunde "
+"liegenden Iterators wird genau einem Aufrufer gegeben."
 
 #: ../../library/threading.rst:1475
 msgid ""
@@ -1967,6 +2849,9 @@ msgid ""
 "while another thread is already advancing the iterator will block until the "
 "active call completes."
 msgstr ""
+"Dieser Wrapper kopiert oder puffert keine Werte. Threads, die :func:`next` "
+"aufrufen, während ein anderer Thread den Iterator bereits weiterschaltet, "
+"blockieren, bis der aktive Aufruf abgeschlossen ist."
 
 #: ../../library/threading.rst:1479 ../../library/threading.rst:1516
 #: ../../library/threading.rst:1567
@@ -1994,24 +2879,50 @@ msgid ""
 "t1.join()\n"
 "t2.join()"
 msgstr ""
+"import threading\n"
+"\n"
+"def squares(n):\n"
+"    for x in range(n):\n"
+"        yield x * x\n"
+"\n"
+"def consume(name, iterable):\n"
+"    for item in iterable:\n"
+"        print(name, item)\n"
+"\n"
+"source = threading.serialize_iterator(squares(5))\n"
+"\n"
+"t1 = threading.Thread(target=consume, args=(\"left\", source))\n"
+"t2 = threading.Thread(target=consume, args=(\"right\", source))\n"
+"t1.start()\n"
+"t2.start()\n"
+"t1.join()\n"
+"t2.join()"
 
 #: ../../library/threading.rst:1502
 msgid ""
 "In this example, each number is printed exactly once, but the work is shared "
 "between the two threads."
 msgstr ""
+"In diesem Beispiel wird jede Zahl genau einmal ausgegeben, aber die Arbeit "
+"wird zwischen den beiden Threads aufgeteilt."
 
 #: ../../library/threading.rst:1510
 msgid ""
 "Wrap an iterator-producing callable so that each iterator it returns is "
 "automatically passed through :class:`serialize_iterator`."
 msgstr ""
+"Umhüllt ein Iterator erzeugendes Callable so, dass jeder von ihm "
+"zurückgegebene Iterator automatisch durch :class:`serialize_iterator` "
+"geleitet wird."
 
 #: ../../library/threading.rst:1513
 msgid ""
 "This is especially useful as a :term:`decorator` for generator functions, "
 "allowing their generator-iterators to be consumed from multiple threads."
 msgstr ""
+"Das ist besonders als :term:`Dekorator <decorator>` für Generatorfunktionen "
+"nützlich und erlaubt es, deren Generator-Iteratoren aus mehreren Threads zu "
+"konsumieren."
 
 #: ../../library/threading.rst:1518
 msgid ""
@@ -2035,18 +2946,42 @@ msgid ""
 "t1.join()\n"
 "t2.join()"
 msgstr ""
+"import threading\n"
+"\n"
+"@threading.synchronized_iterator\n"
+"def squares(n):\n"
+"    for x in range(n):\n"
+"        yield x * x\n"
+"\n"
+"def consume(name, iterable):\n"
+"    for item in iterable:\n"
+"        print(name, item)\n"
+"\n"
+"source = squares(5)\n"
+"\n"
+"t1 = threading.Thread(target=consume, args=(\"left\", source))\n"
+"t2 = threading.Thread(target=consume, args=(\"right\", source))\n"
+"t1.start()\n"
+"t2.start()\n"
+"t1.join()\n"
+"t2.join()"
 
 #: ../../library/threading.rst:1540
 msgid ""
 "The returned wrapper preserves the metadata of *func*, such as its name and "
 "wrapped function reference."
 msgstr ""
+"Der zurückgegebene Wrapper behält die Metadaten von *func*, etwa seinen "
+"Namen und die Referenz auf die umhüllte Funktion."
 
 #: ../../library/threading.rst:1548
 msgid ""
 "Return *n* independent iterators from a single input *iterable*, with "
 "guaranteed behavior when the derived iterators are consumed concurrently."
 msgstr ""
+"Gibt *n* unabhängige Iteratoren aus einem einzelnen Eingabe-*iterable* "
+"zurück, mit garantiertem Verhalten, wenn die abgeleiteten Iteratoren "
+"gleichzeitig konsumiert werden."
 
 #: ../../library/threading.rst:1551
 msgid ""
@@ -2055,12 +2990,18 @@ msgid ""
 "Each returned iterator yields every value from the underlying iterable, in "
 "the same order."
 msgstr ""
+"Diese Funktion ähnelt :func:`itertools.tee`, ist aber für Fälle gedacht, in "
+"denen der Quell-Iterator Konsumenten speisen kann, die in verschiedenen "
+"Threads laufen. Jeder zurückgegebene Iterator liefert jeden Wert des "
+"zugrunde liegenden Iterables in derselben Reihenfolge."
 
 #: ../../library/threading.rst:1556
 msgid ""
 "Internally, values are buffered until every derived iterator has consumed "
 "them."
 msgstr ""
+"Intern werden Werte gepuffert, bis jeder abgeleitete Iterator sie konsumiert "
+"hat."
 
 #: ../../library/threading.rst:1559
 msgid ""
@@ -2069,12 +3010,19 @@ msgid ""
 "time. If a single derived iterator must itself be shared by multiple "
 "threads, wrap it with :class:`serialize_iterator`."
 msgstr ""
+"Die zurückgegebenen Iteratoren teilen sich dieselbe zugrunde liegende "
+"Synchronisationssperre. Jeder einzelne abgeleitete Iterator ist dafür "
+"gedacht, jeweils von einem Thread konsumiert zu werden. Muss ein einzelner "
+"abgeleiteter Iterator selbst von mehreren Threads gemeinsam genutzt werden, "
+"umhülle ihn mit :class:`serialize_iterator`."
 
 #: ../../library/threading.rst:1564
 msgid ""
 "If *n* is ``0``, return an empty tuple. If *n* is negative, "
 "raise :exc:`ValueError`."
 msgstr ""
+"Ist *n* gleich ``0``, wird ein leeres Tupel zurückgegeben. Ist *n* negativ, "
+"wird :exc:`ValueError` ausgelöst."
 
 #: ../../library/threading.rst:1569
 msgid ""
@@ -2098,21 +3046,42 @@ msgid ""
 "t1.join()\n"
 "t2.join()"
 msgstr ""
+"import threading\n"
+"\n"
+"def squares(n):\n"
+"    for x in range(n):\n"
+"        yield x * x\n"
+"\n"
+"def consume(name, iterable):\n"
+"    for item in iterable:\n"
+"        print(name, item)\n"
+"\n"
+"source = squares(5)\n"
+"left, right = threading.concurrent_tee(source)\n"
+"\n"
+"t1 = threading.Thread(target=consume, args=(\"left\", left))\n"
+"t2 = threading.Thread(target=consume, args=(\"right\", right))\n"
+"t1.start()\n"
+"t2.start()\n"
+"t1.join()\n"
+"t2.join()"
 
 #: ../../library/threading.rst:1591
 msgid ""
 "In this example, both consumer threads see the full sequence of squares from "
 "a single generator expression."
 msgstr ""
+"In diesem Beispiel sehen beide Konsumenten-Threads die vollständige Folge "
+"der Quadrate aus einem einzigen Generatorausdruck."
 
 #: ../../library/threading.rst:225 ../../library/threading.rst:243
 msgid "trace function"
-msgstr ""
+msgstr "trace function"
 
 #: ../../library/threading.rst:243
 msgid "debugger"
-msgstr ""
+msgstr "debugger"
 
 #: ../../library/threading.rst:254 ../../library/threading.rst:272
 msgid "profile function"
-msgstr ""
+msgstr "profile function"
