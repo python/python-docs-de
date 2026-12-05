@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-02 22:58+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../library/sys.monitoring.rst:2
 msgid ":mod:`!sys.monitoring` --- Execution event monitoring"
-msgstr ""
+msgstr ":mod:`!sys.monitoring` --- Überwachung von Ausführungsereignissen"
 
 #: ../../library/sys.monitoring.rst:13
 msgid ""
@@ -28,12 +30,18 @@ msgid ""
 "a :exc:`ModuleNotFoundError`. Instead, simply ``import sys`` and then use "
 "``sys.monitoring``."
 msgstr ""
+":mod:`!sys.monitoring` ist ein Namensraum innerhalb des Moduls :mod:`sys`, "
+"kein eigenständiges Modul, und ``import sys.monitoring`` würde mit "
+"einem :exc:`ModuleNotFoundError` fehlschlagen. Verwende stattdessen einfach "
+"``import sys`` und dann ``sys.monitoring``."
 
 #: ../../library/sys.monitoring.rst:19
 msgid ""
 "This namespace provides access to the functions and constants necessary to "
 "activate and control event monitoring."
 msgstr ""
+"Dieser Namensraum bietet Zugriff auf die Funktionen und Konstanten, mit "
+"denen sich die Ereignisüberwachung aktivieren und steuern lässt."
 
 #: ../../library/sys.monitoring.rst:22
 msgid ""
@@ -41,26 +49,30 @@ msgid ""
 "monitor execution. The :mod:`!sys.monitoring` namespace provides means to "
 "receive callbacks when events of interest occur."
 msgstr ""
+"Während Programme laufen, treten Ereignisse auf, die für Werkzeuge "
+"interessant sein können, die die Ausführung überwachen. Der "
+"Namensraum :mod:`!sys.monitoring` bietet Mittel, um Callbacks zu erhalten, "
+"wenn interessante Ereignisse auftreten."
 
 #: ../../library/sys.monitoring.rst:26
 msgid "The monitoring API consists of three components:"
-msgstr ""
+msgstr "Die Überwachungs-API besteht aus drei Komponenten:"
 
 #: ../../library/sys.monitoring.rst:28
 msgid "`Tool identifiers`_"
-msgstr ""
+msgstr "`Tool identifiers`_"
 
 #: ../../library/sys.monitoring.rst:29
 msgid "`Events`_"
-msgstr ""
+msgstr "`Events`_"
 
 #: ../../library/sys.monitoring.rst:30
 msgid ":ref:`Callbacks <callbacks>`"
-msgstr ""
+msgstr ":ref:`Callbacks <callbacks>`"
 
 #: ../../library/sys.monitoring.rst:33
 msgid "Tool identifiers"
-msgstr ""
+msgstr "Werkzeugkennungen"
 
 #: ../../library/sys.monitoring.rst:35
 msgid ""
@@ -70,32 +82,47 @@ msgid ""
 "independent and cannot be used to monitor each other. This restriction may "
 "be lifted in the future."
 msgstr ""
+"Eine Werkzeugkennung ist eine Ganzzahl mit einem zugehörigen Namen. "
+"Werkzeugkennungen sollen verhindern, dass sich Werkzeuge gegenseitig stören, "
+"und erlauben, dass mehrere Werkzeuge gleichzeitig arbeiten. Derzeit sind "
+"Werkzeuge völlig unabhängig voneinander und können nicht verwendet werden, "
+"um sich gegenseitig zu überwachen. Diese Einschränkung kann künftig "
+"aufgehoben werden."
 
 #: ../../library/sys.monitoring.rst:41
 msgid ""
 "Before registering or activating events, a tool should choose an identifier. "
 "Identifiers are integers in the range 0 to 5 inclusive."
 msgstr ""
+"Bevor ein Werkzeug Ereignisse registriert oder aktiviert, sollte es eine "
+"Kennung wählen. Kennungen sind Ganzzahlen im Bereich 0 bis 5 einschließlich."
 
 #: ../../library/sys.monitoring.rst:45
 msgid "Registering and using tools"
-msgstr ""
+msgstr "Werkzeuge registrieren und verwenden"
 
 #: ../../library/sys.monitoring.rst:49
 msgid ""
 "Must be called before *tool_id* can be used. *tool_id* must be in the range "
 "0 to 5 inclusive. Raises a :exc:`ValueError` if *tool_id* is in use."
 msgstr ""
+"Muss aufgerufen werden, bevor *tool_id* verwendet werden kann. *tool_id* "
+"muss im Bereich 0 bis 5 einschließlich liegen. Löst einen :exc:`ValueError` "
+"aus, wenn *tool_id* bereits verwendet wird."
 
 #: ../../library/sys.monitoring.rst:55
 msgid "Unregister all events and callback functions associated with *tool_id*."
 msgstr ""
+"Hebt die Registrierung aller Ereignisse und Callback-Funktionen auf, die zu "
+"*tool_id* gehören."
 
 #: ../../library/sys.monitoring.rst:61
 msgid ""
 "Should be called once a tool no longer requires *tool_id*. Will "
 "call :func:`clear_tool_id` before releasing *tool_id*."
 msgstr ""
+"Sollte aufgerufen werden, sobald ein Werkzeug *tool_id* nicht mehr braucht. "
+"Ruft :func:`clear_tool_id` auf, bevor *tool_id* freigegeben wird."
 
 #: ../../library/sys.monitoring.rst:64
 msgid ""
@@ -103,18 +130,27 @@ msgid ""
 "would not disable global or local events associated with *tool_id*, nor "
 "unregister any callback functions."
 msgstr ""
+"Ruft jetzt :func:`clear_tool_id` auf, bevor *tool_id* freigegeben wird. "
+"Bisher wurden weder globale oder lokale Ereignisse zu *tool_id* deaktiviert "
+"noch Callback-Funktionen abgemeldet."
 
 #: ../../library/sys.monitoring.rst:71
 msgid ""
 "Returns the name of the tool if *tool_id* is in use, otherwise it returns "
 "``None``. *tool_id* must be in the range 0 to 5 inclusive."
 msgstr ""
+"Gibt den Namen des Werkzeugs zurück, wenn *tool_id* verwendet wird, "
+"andernfalls ``None``. *tool_id* muss im Bereich 0 bis 5 einschließlich "
+"liegen."
 
 #: ../../library/sys.monitoring.rst:75
 msgid ""
 "All IDs are treated the same by the VM with regard to events, but the "
 "following IDs are pre-defined to make co-operation of tools easier::"
 msgstr ""
+"Die VM behandelt alle Kennungen in Bezug auf Ereignisse gleich, aber die "
+"folgenden Kennungen sind vordefiniert, um die Zusammenarbeit von Werkzeugen "
+"zu erleichtern::"
 
 #: ../../library/sys.monitoring.rst:78
 msgid ""
@@ -123,18 +159,22 @@ msgid ""
 "sys.monitoring.PROFILER_ID = 2\n"
 "sys.monitoring.OPTIMIZER_ID = 5"
 msgstr ""
+"sys.monitoring.DEBUGGER_ID = 0\n"
+"sys.monitoring.COVERAGE_ID = 1\n"
+"sys.monitoring.PROFILER_ID = 2\n"
+"sys.monitoring.OPTIMIZER_ID = 5"
 
 #: ../../library/sys.monitoring.rst:85
 msgid "Events"
-msgstr ""
+msgstr "Ereignisse"
 
 #: ../../library/sys.monitoring.rst:87
 msgid "The following events are supported:"
-msgstr ""
+msgstr "Folgende Ereignisse werden unterstützt:"
 
 #: ../../library/sys.monitoring.rst:91
 msgid "A conditional branch goes left."
-msgstr ""
+msgstr "Eine bedingte Verzweigung geht nach links."
 
 #: ../../library/sys.monitoring.rst:93
 msgid ""
@@ -142,66 +182,81 @@ msgid ""
 "branches. There is no guarantee which branch is \"left\" and which is "
 "\"right\", except that it will be consistent for the duration of the program."
 msgstr ""
+"Wie „linke“ und „rechte“ Verzweigungen dargestellt werden, entscheidet das "
+"Werkzeug. Es ist nicht garantiert, welche Verzweigung „links“ und welche "
+"„rechts“ ist, außer dass dies für die Dauer des Programms gleich bleibt."
 
 #: ../../library/sys.monitoring.rst:99
 msgid "A conditional branch goes right."
-msgstr ""
+msgstr "Eine bedingte Verzweigung geht nach rechts."
 
 #: ../../library/sys.monitoring.rst:103
 msgid "A call in Python code (event occurs before the call)."
-msgstr ""
+msgstr "Ein Aufruf in Python-Code (das Ereignis tritt vor dem Aufruf auf)."
 
 #: ../../library/sys.monitoring.rst:107
 msgid ""
 "An exception raised from any callable, except for Python functions (event "
 "occurs after the exit)."
 msgstr ""
+"Eine Ausnahme, die von einem aufrufbaren Objekt ausgelöst wird, außer von "
+"Python-Funktionen (das Ereignis tritt nach dem Verlassen auf)."
 
 #: ../../library/sys.monitoring.rst:111
 msgid ""
 "Return from any callable, except for Python functions (event occurs after "
 "the return)."
 msgstr ""
+"Rückkehr aus einem aufrufbaren Objekt, außer aus Python-Funktionen (das "
+"Ereignis tritt nach der Rückkehr auf)."
 
 #: ../../library/sys.monitoring.rst:115
 msgid "An exception is handled."
-msgstr ""
+msgstr "Eine Ausnahme wird behandelt."
 
 #: ../../library/sys.monitoring.rst:119
 msgid "A VM instruction is about to be executed."
-msgstr ""
+msgstr "Eine VM-Anweisung wird gleich ausgeführt."
 
 #: ../../library/sys.monitoring.rst:123
 msgid "An unconditional jump in the control flow graph is made."
-msgstr ""
+msgstr "Im Kontrollflussgraphen erfolgt ein unbedingter Sprung."
 
 #: ../../library/sys.monitoring.rst:127
 msgid ""
 "An instruction is about to be executed that has a different line number from "
 "the preceding instruction."
 msgstr ""
+"Eine Anweisung wird gleich ausgeführt, die eine andere Zeilennummer hat als "
+"die vorherige Anweisung."
 
 #: ../../library/sys.monitoring.rst:131
 msgid ""
 "Resumption of a Python function (for generator and coroutine functions), "
 "except for ``throw()`` calls."
 msgstr ""
+"Fortsetzung einer Python-Funktion (bei Generator- und Koroutinenfunktionen), "
+"außer bei ``throw()``-Aufrufen."
 
 #: ../../library/sys.monitoring.rst:135
 msgid ""
 "Return from a Python function (occurs immediately before the return, the "
 "callee's frame will be on the stack)."
 msgstr ""
+"Rückkehr aus einer Python-Funktion (tritt unmittelbar vor der Rückkehr auf, "
+"der Frame der aufgerufenen Funktion liegt auf dem Stack)."
 
 #: ../../library/sys.monitoring.rst:139
 msgid ""
 "Start of a Python function (occurs immediately after the call, the callee's "
 "frame will be on the stack)"
 msgstr ""
+"Beginn einer Python-Funktion (tritt unmittelbar nach dem Aufruf auf, der "
+"Frame der aufgerufenen Funktion liegt auf dem Stack)"
 
 #: ../../library/sys.monitoring.rst:143
 msgid "A Python function is resumed by a ``throw()`` call."
-msgstr ""
+msgstr "Eine Python-Funktion wird durch einen ``throw()``-Aufruf fortgesetzt."
 
 #: ../../library/sys.monitoring.rst:147
 msgid ""
@@ -209,34 +264,45 @@ msgid ""
 "exceptions raised directly within the function and that are allowed to "
 "continue to propagate."
 msgstr ""
+"Verlassen einer Python-Funktion beim Abbau des Stacks durch eine Ausnahme. "
+"Dazu gehören Ausnahmen, die direkt in der Funktion ausgelöst werden und "
+"weiter propagieren dürfen."
 
 #: ../../library/sys.monitoring.rst:152
 msgid ""
 "Yield from a Python function (occurs immediately before the yield, the "
 "callee's frame will be on the stack)."
 msgstr ""
+"Yield aus einer Python-Funktion (tritt unmittelbar vor dem yield auf, der "
+"Frame der aufgerufenen Funktion liegt auf dem Stack)."
 
 #: ../../library/sys.monitoring.rst:156
 msgid ""
 "An exception is raised, except those that cause a :monitoring-"
 "event:`STOP_ITERATION` event."
 msgstr ""
+"Eine Ausnahme wird ausgelöst, außer solchen, die ein Ereignis :monitoring-"
+"event:`STOP_ITERATION` verursachen."
 
 #: ../../library/sys.monitoring.rst:160
 msgid ""
 "An exception is re-raised, for example at the end of a :keyword:`finally` "
 "block."
 msgstr ""
+"Eine Ausnahme wird erneut ausgelöst, zum Beispiel am Ende "
+"eines :keyword:`finally`-Blocks."
 
 #: ../../library/sys.monitoring.rst:164
 msgid ""
 "An artificial :exc:`StopIteration` is raised; see `the STOP_ITERATION "
 "event`_."
 msgstr ""
+"Eine künstliche :exc:`StopIteration` wird ausgelöst, siehe `the "
+"STOP_ITERATION event`_."
 
 #: ../../library/sys.monitoring.rst:167
 msgid "More events may be added in the future."
-msgstr ""
+msgstr "Künftig können weitere Ereignisse hinzukommen."
 
 #: ../../library/sys.monitoring.rst:169
 msgid ""
@@ -246,24 +312,35 @@ msgid ""
 "specify both :monitoring-event:`PY_RETURN` and :monitoring-event:`PY_START` "
 "events, use the expression ``PY_RETURN | PY_START``."
 msgstr ""
+"Diese Ereignisse sind Attribute des Namensraums :mod:`!"
+"sys.monitoring.events`. Jedes Ereignis wird durch eine ganzzahlige Konstante "
+"dargestellt, die eine Zweierpotenz ist. Um eine Menge von Ereignissen "
+"festzulegen, verknüpfst du die einzelnen Ereignisse einfach bitweise mit "
+"ODER. Um zum Beispiel sowohl :monitoring-event:`PY_RETURN` als "
+"auch :monitoring-event:`PY_START` anzugeben, verwende den Ausdruck "
+"``PY_RETURN | PY_START``."
 
 #: ../../library/sys.monitoring.rst:177
 msgid "An alias for ``0`` so users can do explicit comparisons like::"
 msgstr ""
+"Ein Alias für ``0``, damit Benutzer ausdrückliche Vergleiche wie diesen "
+"schreiben können::"
 
 #: ../../library/sys.monitoring.rst:179
 msgid ""
 "if get_events(DEBUGGER_ID) == NO_EVENTS:\n"
 "    ..."
 msgstr ""
+"if get_events(DEBUGGER_ID) == NO_EVENTS:\n"
+"    ..."
 
 #: ../../library/sys.monitoring.rst:182
 msgid "Setting this event deactivates all events."
-msgstr ""
+msgstr "Wird dieses Ereignis gesetzt, werden alle Ereignisse deaktiviert."
 
 #: ../../library/sys.monitoring.rst:187
 msgid "Local events"
-msgstr ""
+msgstr "Lokale Ereignisse"
 
 #: ../../library/sys.monitoring.rst:189
 msgid ""
@@ -271,58 +348,61 @@ msgid ""
 "at clearly defined locations. All local events can be disabled per location. "
 "The local events are:"
 msgstr ""
+"Lokale Ereignisse gehören zur normalen Ausführung des Programms und treten "
+"an klar definierten Stellen auf. Alle lokalen Ereignisse lassen sich pro "
+"Stelle deaktivieren. Die lokalen Ereignisse sind:"
 
 #: ../../library/sys.monitoring.rst:193
 msgid ":monitoring-event:`PY_START`"
-msgstr ""
+msgstr ":monitoring-event:`PY_START`"
 
 #: ../../library/sys.monitoring.rst:194
 msgid ":monitoring-event:`PY_RESUME`"
-msgstr ""
+msgstr ":monitoring-event:`PY_RESUME`"
 
 #: ../../library/sys.monitoring.rst:195
 msgid ":monitoring-event:`PY_RETURN`"
-msgstr ""
+msgstr ":monitoring-event:`PY_RETURN`"
 
 #: ../../library/sys.monitoring.rst:196
 msgid ":monitoring-event:`PY_YIELD`"
-msgstr ""
+msgstr ":monitoring-event:`PY_YIELD`"
 
 #: ../../library/sys.monitoring.rst:197
 msgid ":monitoring-event:`CALL`"
-msgstr ""
+msgstr ":monitoring-event:`CALL`"
 
 #: ../../library/sys.monitoring.rst:198
 msgid ":monitoring-event:`LINE`"
-msgstr ""
+msgstr ":monitoring-event:`LINE`"
 
 #: ../../library/sys.monitoring.rst:199
 msgid ":monitoring-event:`INSTRUCTION`"
-msgstr ""
+msgstr ":monitoring-event:`INSTRUCTION`"
 
 #: ../../library/sys.monitoring.rst:200
 msgid ":monitoring-event:`JUMP`"
-msgstr ""
+msgstr ":monitoring-event:`JUMP`"
 
 #: ../../library/sys.monitoring.rst:201
 msgid ":monitoring-event:`BRANCH_LEFT`"
-msgstr ""
+msgstr ":monitoring-event:`BRANCH_LEFT`"
 
 #: ../../library/sys.monitoring.rst:202
 msgid ":monitoring-event:`BRANCH_RIGHT`"
-msgstr ""
+msgstr ":monitoring-event:`BRANCH_RIGHT`"
 
 #: ../../library/sys.monitoring.rst:203
 msgid ":monitoring-event:`STOP_ITERATION`"
-msgstr ""
+msgstr ":monitoring-event:`STOP_ITERATION`"
 
 #: ../../library/sys.monitoring.rst:206
 msgid "Deprecated event"
-msgstr ""
+msgstr "Veraltetes Ereignis"
 
 #: ../../library/sys.monitoring.rst:208
 msgid "``BRANCH``"
-msgstr ""
+msgstr "``BRANCH``"
 
 #: ../../library/sys.monitoring.rst:210
 msgid ""
@@ -330,24 +410,30 @@ msgid ""
 "event:`BRANCH_LEFT` and :monitoring-event:`BRANCH_RIGHT` events will give "
 "much better performance as they can be disabled independently."
 msgstr ""
+"Das Ereignis ``BRANCH`` ist seit 3.14 veraltet. Die Ereignisse :monitoring-"
+"event:`BRANCH_LEFT` und :monitoring-event:`BRANCH_RIGHT` bieten eine "
+"deutlich bessere Performance, weil sie sich unabhängig voneinander "
+"deaktivieren lassen."
 
 #: ../../library/sys.monitoring.rst:218
 msgid "Ancillary events"
-msgstr ""
+msgstr "Begleitende Ereignisse"
 
 #: ../../library/sys.monitoring.rst:220
 msgid ""
 "Ancillary events can be monitored like other events, but are controlled by "
 "another event:"
 msgstr ""
+"Begleitende Ereignisse lassen sich wie andere Ereignisse überwachen, werden "
+"aber von einem anderen Ereignis gesteuert:"
 
 #: ../../library/sys.monitoring.rst:223
 msgid ":monitoring-event:`C_RAISE`"
-msgstr ""
+msgstr ":monitoring-event:`C_RAISE`"
 
 #: ../../library/sys.monitoring.rst:224
 msgid ":monitoring-event:`C_RETURN`"
-msgstr ""
+msgstr ":monitoring-event:`C_RETURN`"
 
 #: ../../library/sys.monitoring.rst:226
 msgid ""
@@ -356,40 +442,47 @@ msgid ""
 "event:`C_RETURN` and :monitoring-event:`C_RAISE` events will only be seen if "
 "the corresponding :monitoring-event:`CALL` event is being monitored."
 msgstr ""
+"Die Ereignisse :monitoring-event:`C_RETURN` und :monitoring-event:`C_RAISE` "
+"werden vom Ereignis :monitoring-event:`CALL` gesteuert. Die "
+"Ereignisse :monitoring-event:`C_RETURN` und :monitoring-event:`C_RAISE` "
+"treten nur auf, wenn das zugehörige Ereignis :monitoring-event:`CALL` "
+"überwacht wird."
 
 #: ../../library/sys.monitoring.rst:235
 msgid "Other events"
-msgstr ""
+msgstr "Weitere Ereignisse"
 
 #: ../../library/sys.monitoring.rst:237
 msgid ""
 "Other events are not necessarily tied to a specific location in the program "
 "and cannot be individually disabled per location."
 msgstr ""
+"Weitere Ereignisse sind nicht unbedingt an eine bestimmte Stelle im Programm "
+"gebunden und lassen sich nicht einzeln pro Stelle deaktivieren."
 
 #: ../../library/sys.monitoring.rst:240
 msgid "The other events that can be monitored are:"
-msgstr ""
+msgstr "Folgende weitere Ereignisse lassen sich überwachen:"
 
 #: ../../library/sys.monitoring.rst:242
 msgid ":monitoring-event:`PY_THROW`"
-msgstr ""
+msgstr ":monitoring-event:`PY_THROW`"
 
 #: ../../library/sys.monitoring.rst:243
 msgid ":monitoring-event:`PY_UNWIND`"
-msgstr ""
+msgstr ":monitoring-event:`PY_UNWIND`"
 
 #: ../../library/sys.monitoring.rst:244
 msgid ":monitoring-event:`RAISE`"
-msgstr ""
+msgstr ":monitoring-event:`RAISE`"
 
 #: ../../library/sys.monitoring.rst:245
 msgid ":monitoring-event:`EXCEPTION_HANDLED`"
-msgstr ""
+msgstr ":monitoring-event:`EXCEPTION_HANDLED`"
 
 #: ../../library/sys.monitoring.rst:246
 msgid ":monitoring-event:`RERAISE`"
-msgstr ""
+msgstr ":monitoring-event:`RERAISE`"
 
 #: ../../library/sys.monitoring.rst:248
 msgid ""
@@ -397,10 +490,13 @@ msgid ""
 "Returning :data:`DISABLE` from a callback disables the event for the entire "
 "code object (for the current tool)."
 msgstr ""
+"Weitere Ereignisse lassen sich jetzt pro Codeobjekt aktivieren und "
+"deaktivieren. Gibt ein Callback :data:`DISABLE` zurück, wird das Ereignis "
+"für das ganze Codeobjekt deaktiviert (für das aktuelle Werkzeug)."
 
 #: ../../library/sys.monitoring.rst:255
 msgid "The STOP_ITERATION event"
-msgstr ""
+msgstr "Das Ereignis STOP_ITERATION"
 
 #: ../../library/sys.monitoring.rst:257
 msgid ""
@@ -410,6 +506,12 @@ msgid ""
 "value, so some Python implementations, notably CPython 3.12+, do not raise "
 "an exception unless it would be visible to other code."
 msgstr ""
+":pep:`PEP 380 <380#use-of-stopiteration-to-return-values>` legt fest, dass "
+"beim Zurückgeben eines Werts aus einem Generator oder einer Koroutine eine "
+"Ausnahme :exc:`StopIteration` ausgelöst wird. Das ist aber ein sehr "
+"ineffizienter Weg, einen Wert zurückzugeben. Daher lösen manche Python-"
+"Implementierungen, vor allem CPython ab 3.12, keine Ausnahme aus, sofern sie "
+"für anderen Code nicht sichtbar wäre."
 
 #: ../../library/sys.monitoring.rst:263
 msgid ""
@@ -417,6 +519,10 @@ msgid ""
 "generators and coroutines, the :monitoring-event:`STOP_ITERATION` event is "
 "provided. :monitoring-event:`STOP_ITERATION` can be locally disabled."
 msgstr ""
+"Damit Werkzeuge echte Ausnahmen überwachen können, ohne Generatoren und "
+"Koroutinen zu verlangsamen, gibt es das Ereignis :monitoring-"
+"event:`STOP_ITERATION`. :monitoring-event:`STOP_ITERATION` lässt sich lokal "
+"deaktivieren."
 
 #: ../../library/sys.monitoring.rst:267
 msgid ""
@@ -426,10 +532,16 @@ msgid ""
 "favor :monitoring-event:`STOP_ITERATION` for performance reasons, but may "
 "generate a :monitoring-event:`RAISE` event with a :exc:`StopIteration`."
 msgstr ""
+"Beachte, dass das Ereignis :monitoring-event:`STOP_ITERATION` und das "
+"Ereignis :monitoring-event:`RAISE` für eine Ausnahme :exc:`StopIteration` "
+"gleichwertig sind und beim Erzeugen von Ereignissen als austauschbar "
+"behandelt werden. Implementierungen bevorzugen aus "
+"Performancegründen :monitoring-event:`STOP_ITERATION`, können aber auch ein "
+"Ereignis :monitoring-event:`RAISE` mit einer :exc:`StopIteration` erzeugen."
 
 #: ../../library/sys.monitoring.rst:275
 msgid "Turning events on and off"
-msgstr ""
+msgstr "Ereignisse ein- und ausschalten"
 
 #: ../../library/sys.monitoring.rst:277
 msgid ""
@@ -438,34 +550,42 @@ msgid ""
 "events either globally and/or for a particular code object. An event will "
 "trigger only once, even if it is turned on both globally and locally."
 msgstr ""
+"Um ein Ereignis zu überwachen, muss es eingeschaltet und ein passender "
+"Callback registriert sein. Ereignisse lassen sich global und/oder für ein "
+"bestimmtes Codeobjekt ein- oder ausschalten. Ein Ereignis wird nur einmal "
+"ausgelöst, selbst wenn es global und lokal eingeschaltet ist."
 
 #: ../../library/sys.monitoring.rst:284
 msgid "Setting events globally"
-msgstr ""
+msgstr "Ereignisse global setzen"
 
 #: ../../library/sys.monitoring.rst:286
 msgid ""
 "Events can be controlled globally by modifying the set of events being "
 "monitored."
 msgstr ""
+"Ereignisse lassen sich global steuern, indem man die Menge der überwachten "
+"Ereignisse ändert."
 
 #: ../../library/sys.monitoring.rst:290
 msgid "Returns the ``int`` representing all the active events."
-msgstr ""
+msgstr "Gibt den ``int`` zurück, der alle aktiven Ereignisse darstellt."
 
 #: ../../library/sys.monitoring.rst:294
 msgid ""
 "Activates all events which are set in *event_set*. Raises "
 "a :exc:`ValueError` if *tool_id* is not in use."
 msgstr ""
+"Aktiviert alle Ereignisse, die in *event_set* gesetzt sind. Löst "
+"einen :exc:`ValueError` aus, wenn *tool_id* nicht verwendet wird."
 
 #: ../../library/sys.monitoring.rst:297
 msgid "No events are active by default."
-msgstr ""
+msgstr "Standardmäßig sind keine Ereignisse aktiv."
 
 #: ../../library/sys.monitoring.rst:300
 msgid "Per code object events"
-msgstr ""
+msgstr "Ereignisse pro Codeobjekt"
 
 #: ../../library/sys.monitoring.rst:302
 msgid ""
@@ -474,10 +594,16 @@ msgid ""
 "accept a look-alike object from functions which are not defined in Python "
 "(see :ref:`c-api-monitoring`)."
 msgstr ""
+"Ereignisse lassen sich auch pro Codeobjekt steuern. Die unten definierten "
+"Funktionen, die einen :class:`types.CodeType` annehmen, sollten auch ein "
+"ähnliches Objekt von Funktionen akzeptieren, die nicht in Python definiert "
+"sind (siehe :ref:`c-api-monitoring`)."
 
 #: ../../library/sys.monitoring.rst:309
 msgid "Returns all the :ref:`local events <monitoring-event-local>` for *code*"
 msgstr ""
+"Gibt alle :ref:`lokalen Ereignisse <monitoring-event-local>` für *code* "
+"zurück"
 
 #: ../../library/sys.monitoring.rst:313
 msgid ""
@@ -485,16 +611,21 @@ msgid ""
 "which are set in *event_set*. Raises a :exc:`ValueError` if *tool_id* is not "
 "in use."
 msgstr ""
+"Aktiviert alle :ref:`lokalen Ereignisse <monitoring-event-local>` für "
+"*code*, die in *event_set* gesetzt sind. Löst einen :exc:`ValueError` aus, "
+"wenn *tool_id* nicht verwendet wird."
 
 #: ../../library/sys.monitoring.rst:319
 msgid "Disabling events"
-msgstr ""
+msgstr "Ereignisse deaktivieren"
 
 #: ../../library/sys.monitoring.rst:323
 msgid ""
 "A special value that can be returned from a callback function to disable "
 "events for the current code location."
 msgstr ""
+"Ein besonderer Wert, den eine Callback-Funktion zurückgeben kann, um "
+"Ereignisse für die aktuelle Codestelle zu deaktivieren."
 
 #: ../../library/sys.monitoring.rst:326
 msgid ""
@@ -503,6 +634,10 @@ msgid ""
 "function. This does not change which events are set, or any other code "
 "locations for the same event."
 msgstr ""
+":ref:`Lokale Ereignisse <monitoring-event-local>` lassen sich für eine "
+"bestimmte Codestelle deaktivieren, indem eine Callback-"
+"Funktion :data:`sys.monitoring.DISABLE` zurückgibt. Das ändert weder, welche "
+"Ereignisse gesetzt sind, noch andere Codestellen für dasselbe Ereignis."
 
 #: ../../library/sys.monitoring.rst:331
 msgid ""
@@ -511,6 +646,10 @@ msgid ""
 "function. This disables the event for the entire code object (for the "
 "current tool)."
 msgstr ""
+":ref:`Weitere Ereignisse <monitoring-event-global>` lassen sich pro "
+"Codeobjekt deaktivieren, indem eine Callback-"
+"Funktion :data:`sys.monitoring.DISABLE` zurückgibt. Das deaktiviert das "
+"Ereignis für das ganze Codeobjekt (für das aktuelle Werkzeug)."
 
 #: ../../library/sys.monitoring.rst:336
 msgid ""
@@ -519,20 +658,28 @@ msgid ""
 "with no overhead if the debugger disables all monitoring except for a few "
 "breakpoints."
 msgstr ""
+"Ereignisse für bestimmte Stellen zu deaktivieren ist für eine "
+"leistungsfähige Überwachung sehr wichtig. Ein Programm kann zum Beispiel "
+"ohne Mehraufwand unter einem Debugger laufen, wenn der Debugger bis auf "
+"wenige Haltepunkte die gesamte Überwachung deaktiviert."
 
 #: ../../library/sys.monitoring.rst:342
 msgid ""
 "Enable all the events that were disabled by :data:`sys.monitoring.DISABLE` "
 "for all tools."
 msgstr ""
+"Aktiviert alle Ereignisse, die durch :data:`sys.monitoring.DISABLE` "
+"deaktiviert wurden, für alle Werkzeuge wieder."
 
 #: ../../library/sys.monitoring.rst:349
 msgid "Registering callback functions"
-msgstr ""
+msgstr "Callback-Funktionen registrieren"
 
 #: ../../library/sys.monitoring.rst:353
 msgid "Registers the callable *func* for the *event* with the given *tool_id*"
 msgstr ""
+"Registriert das aufrufbare Objekt *func* für das Ereignis *event* mit der "
+"angegebenen *tool_id*"
 
 #: ../../library/sys.monitoring.rst:355
 msgid ""
@@ -540,22 +687,29 @@ msgid ""
 "is unregistered and returned. Otherwise :func:`register_callback` returns "
 "``None``."
 msgstr ""
+"War für die angegebene *tool_id* und *event* bereits ein anderer Callback "
+"registriert, wird dieser abgemeldet und zurückgegeben. Andernfalls "
+"gibt :func:`register_callback` ``None`` zurück."
 
 #: ../../library/sys.monitoring.rst:359
 msgid ""
 "Raises an :ref:`auditing event <auditing>` "
 "``sys.monitoring.register_callback`` with argument ``func``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` "
+"``sys.monitoring.register_callback`` mit dem Argument ``func`` aus."
 
 #: ../../library/sys.monitoring.rst:361
 msgid ""
 "Functions can be unregistered by calling "
 "``sys.monitoring.register_callback(tool_id, event, None)``."
 msgstr ""
+"Funktionen lassen sich durch den Aufruf "
+"``sys.monitoring.register_callback(tool_id, event, None)`` abmelden."
 
 #: ../../library/sys.monitoring.rst:364
 msgid "Callback functions can be registered and unregistered at any time."
-msgstr ""
+msgstr "Callback-Funktionen lassen sich jederzeit registrieren und abmelden."
 
 #: ../../library/sys.monitoring.rst:366
 msgid ""
@@ -564,16 +718,22 @@ msgid ""
 "global and local events by your code then the callback needs to be written "
 "to handle either trigger."
 msgstr ""
+"Callbacks werden nur einmal aufgerufen, unabhängig davon, ob das Ereignis "
+"global und lokal eingeschaltet ist. Kann dein Code ein Ereignis also sowohl "
+"global als auch lokal einschalten, muss der Callback für beide Auslöser "
+"geschrieben sein."
 
 #: ../../library/sys.monitoring.rst:373
 msgid "Callback function arguments"
-msgstr ""
+msgstr "Argumente von Callback-Funktionen"
 
 #: ../../library/sys.monitoring.rst:377
 msgid ""
 "A special value that is passed to a callback function to indicate that there "
 "are no arguments to the call."
 msgstr ""
+"Ein besonderer Wert, der einer Callback-Funktion übergeben wird, um "
+"anzuzeigen, dass der Aufruf keine Argumente hat."
 
 #: ../../library/sys.monitoring.rst:380
 msgid ""
@@ -582,34 +742,43 @@ msgid ""
 "no effect. Different events will provide the callback function with "
 "different arguments, as follows:"
 msgstr ""
+"Tritt ein aktives Ereignis auf, wird die registrierte Callback-Funktion "
+"aufgerufen. Gibt eine Callback-Funktion ein anderes Objekt "
+"als :data:`DISABLE` zurück, hat das keine Wirkung. Verschiedene Ereignisse "
+"übergeben der Callback-Funktion unterschiedliche Argumente:"
 
 #: ../../library/sys.monitoring.rst:384
 msgid ":monitoring-event:`PY_START` and :monitoring-event:`PY_RESUME`::"
-msgstr ""
+msgstr ":monitoring-event:`PY_START` und :monitoring-event:`PY_RESUME`::"
 
 #: ../../library/sys.monitoring.rst:386 ../../library/sys.monitoring.rst:423
 msgid "func(code: CodeType, instruction_offset: int) -> object"
-msgstr ""
+msgstr "func(code: CodeType, instruction_offset: int) -> object"
 
 #: ../../library/sys.monitoring.rst:388
 msgid ":monitoring-event:`PY_RETURN` and :monitoring-event:`PY_YIELD`::"
-msgstr ""
+msgstr ":monitoring-event:`PY_RETURN` und :monitoring-event:`PY_YIELD`::"
 
 #: ../../library/sys.monitoring.rst:390
 msgid "func(code: CodeType, instruction_offset: int, retval: object) -> object"
 msgstr ""
+"func(code: CodeType, instruction_offset: int, retval: object) -> object"
 
 #: ../../library/sys.monitoring.rst:392
 msgid ""
 ":monitoring-event:`CALL`, :monitoring-event:`C_RAISE` and :monitoring-"
 "event:`C_RETURN` (*arg0* can be :data:`MISSING` specifically)::"
 msgstr ""
+":monitoring-event:`CALL`, :monitoring-event:`C_RAISE` und :monitoring-"
+"event:`C_RETURN` (*arg0* kann ausdrücklich :data:`MISSING` sein)::"
 
 #: ../../library/sys.monitoring.rst:395
 msgid ""
 "func(code: CodeType, instruction_offset: int, callable: object, arg0: "
 "object) -> object"
 msgstr ""
+"func(code: CodeType, instruction_offset: int, callable: object, arg0: "
+"object) -> object"
 
 #: ../../library/sys.monitoring.rst:397
 msgid ""
@@ -618,6 +787,10 @@ msgid ""
 "event). If there are no arguments, *arg0* is set "
 "to :data:`sys.monitoring.MISSING`."
 msgstr ""
+"*code* ist das Codeobjekt, in dem der Aufruf erfolgt, und *callable* ist das "
+"Objekt, das gleich aufgerufen wird (und damit das Ereignis ausgelöst hat). "
+"Gibt es keine Argumente, wird *arg0* auf :data:`sys.monitoring.MISSING` "
+"gesetzt."
 
 #: ../../library/sys.monitoring.rst:402
 msgid ""
@@ -625,6 +798,9 @@ msgid ""
 "class with *arg0* set to the instance (i.e. the ``self`` argument to the "
 "method)."
 msgstr ""
+"Bei Instanzmethoden ist *callable* das Funktionsobjekt, wie es auf der "
+"Klasse zu finden ist, und *arg0* ist die Instanz (also das Argument ``self`` "
+"der Methode)."
 
 #: ../../library/sys.monitoring.rst:406
 msgid ""
@@ -632,37 +808,48 @@ msgid ""
 "event:`EXCEPTION_HANDLED`, :monitoring-event:`PY_UNWIND`, :monitoring-"
 "event:`PY_THROW` and :monitoring-event:`STOP_ITERATION`::"
 msgstr ""
+":monitoring-event:`RAISE`, :monitoring-event:`RERAISE`, :monitoring-"
+"event:`EXCEPTION_HANDLED`, :monitoring-event:`PY_UNWIND`, :monitoring-"
+"event:`PY_THROW` und :monitoring-event:`STOP_ITERATION`::"
 
 #: ../../library/sys.monitoring.rst:409
 msgid ""
 "func(code: CodeType, instruction_offset: int, exception: BaseException) -> "
 "object"
 msgstr ""
+"func(code: CodeType, instruction_offset: int, exception: BaseException) -> "
+"object"
 
 #: ../../library/sys.monitoring.rst:411
 msgid ":monitoring-event:`LINE`::"
-msgstr ""
+msgstr ":monitoring-event:`LINE`::"
 
 #: ../../library/sys.monitoring.rst:413
 msgid "func(code: CodeType, line_number: int) -> object"
-msgstr ""
+msgstr "func(code: CodeType, line_number: int) -> object"
 
 #: ../../library/sys.monitoring.rst:415
 msgid ""
 ":monitoring-event:`BRANCH_LEFT`, :monitoring-event:`BRANCH_RIGHT` "
 "and :monitoring-event:`JUMP`::"
 msgstr ""
+":monitoring-event:`BRANCH_LEFT`, :monitoring-event:`BRANCH_RIGHT` "
+"und :monitoring-event:`JUMP`::"
 
 #: ../../library/sys.monitoring.rst:417
 msgid ""
 "func(code: CodeType, instruction_offset: int, destination_offset: int) -> "
 "object"
 msgstr ""
+"func(code: CodeType, instruction_offset: int, destination_offset: int) -> "
+"object"
 
 #: ../../library/sys.monitoring.rst:419
 msgid "Note that the *destination_offset* is where the code will next execute."
 msgstr ""
+"Beachte, dass *destination_offset* die Stelle ist, an der der Code als "
+"Nächstes ausgeführt wird."
 
 #: ../../library/sys.monitoring.rst:421
 msgid ":monitoring-event:`INSTRUCTION`::"
-msgstr ""
+msgstr ":monitoring-event:`INSTRUCTION`::"
