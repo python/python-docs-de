@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-02 23:26+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/codecs.rst:2
 msgid ":mod:`!codecs` --- Codec registry and base classes"
-msgstr ""
+msgstr ":mod:`!codecs` --- Codec-Registry und Basisklassen"
 
 #: ../../library/codecs.rst:7
 msgid "**Source code:** :source:`Lib/codecs.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/codecs.py`"
 
 #: ../../library/codecs.rst:19
 msgid ""
@@ -36,16 +39,27 @@ msgid ""
 "specifically with :term:`text encodings <text encoding>` or with codecs that "
 "encode to :class:`bytes`."
 msgstr ""
+"Dieses Modul definiert Basisklassen für die Standard-Codecs von Python "
+"(Kodierer und Dekodierer) und bietet Zugriff auf die interne Codec-Registry "
+"von Python, die das Nachschlagen von Codecs und Fehlerbehandlungen "
+"verwaltet. Die meisten Standard-Codecs sind :term:`Textkodierungen <text "
+"encoding>`, die Text in Bytes kodieren (und Bytes in Text dekodieren), es "
+"gibt aber auch Codecs, die Text in Text und Bytes in Bytes kodieren. Eigene "
+"Codecs können zwischen beliebigen Typen kodieren und dekodieren, einige "
+"Features des Moduls sind aber speziell auf :term:`Textkodierungen <text "
+"encoding>` oder auf Codecs beschränkt, die in :class:`bytes` kodieren."
 
 #: ../../library/codecs.rst:29
 msgid ""
 "The module defines the following functions for encoding and decoding with "
 "any codec:"
 msgstr ""
+"Das Modul definiert die folgenden Funktionen zum Kodieren und Dekodieren mit "
+"jedem beliebigen Codec:"
 
 #: ../../library/codecs.rst:34
 msgid "Encodes *obj* using the codec registered for *encoding*."
-msgstr ""
+msgstr "Kodiert *obj* mit dem für *encoding* registrierten Codec."
 
 #: ../../library/codecs.rst:36
 msgid ""
@@ -55,10 +69,15 @@ msgid ""
 "as :exc:`UnicodeEncodeError`). Refer to :ref:`codec-base-classes` for more "
 "information on codec error handling."
 msgstr ""
+"Mit *Errors* lässt sich das gewünschte Schema der Fehlerbehandlung "
+"festlegen. Der Standard-Fehler-Handler ist ``'strict'``, das heißt, "
+"Kodierfehler lösen :exc:`ValueError` aus (oder eine codecspezifischere "
+"Unterklasse wie :exc:`UnicodeEncodeError`). Mehr zur Fehlerbehandlung von "
+"Codecs findest du unter :ref:`codec-base-classes`."
 
 #: ../../library/codecs.rst:44
 msgid "Decodes *obj* using the codec registered for *encoding*."
-msgstr ""
+msgstr "Dekodiert *obj* mit dem für *encoding* registrierten Codec."
 
 #: ../../library/codecs.rst:46
 msgid ""
@@ -68,6 +87,11 @@ msgid ""
 "as :exc:`UnicodeDecodeError`). Refer to :ref:`codec-base-classes` for more "
 "information on codec error handling."
 msgstr ""
+"Mit *Errors* lässt sich das gewünschte Schema der Fehlerbehandlung "
+"festlegen. Der Standard-Fehler-Handler ist ``'strict'``, das heißt, "
+"Dekodierfehler lösen :exc:`ValueError` aus (oder eine codecspezifischere "
+"Unterklasse wie :exc:`UnicodeDecodeError`). Mehr zur Fehlerbehandlung von "
+"Codecs findest du unter :ref:`codec-base-classes`."
 
 #: ../../library/codecs.rst:54
 msgid ""
@@ -77,16 +101,25 @@ msgid ""
 "``EncodingMap`` or a :class:`dictionary <dict>` mapping character ordinals "
 "to byte values. Raises a :exc:`TypeError` on invalid input."
 msgstr ""
+"Gibt eine Zuordnung zurück, die sich zum Kodieren mit einer eigenen "
+"Einzelbyte-Kodierung eignet. Aus einem :class:`str` *string* mit bis zu 256 "
+"Zeichen, der eine Dekodiertabelle darstellt, wird entweder ein kompaktes "
+"internes Zuordnungsobjekt ``EncodingMap`` oder ein :class:`Dictionary "
+"<dict>` zurückgegeben, das Zeichen-Ordinalwerte auf Bytewerte abbildet. Löst "
+"bei ungültiger Eingabe einen :exc:`TypeError` aus."
 
 #: ../../library/codecs.rst:60
 msgid "The full details for each codec can also be looked up directly:"
 msgstr ""
+"Die vollständigen Details jedes Codecs lassen sich auch direkt nachschlagen:"
 
 #: ../../library/codecs.rst:64
 msgid ""
 "Looks up the codec info in the Python codec registry and returns "
 "a :class:`CodecInfo` object as defined below."
 msgstr ""
+"Schlägt die Codec-Informationen in der Codec-Registry von Python nach und "
+"gibt ein wie unten definiertes :class:`CodecInfo`-Objekt zurück."
 
 #: ../../library/codecs.rst:67
 msgid ""
@@ -97,28 +130,41 @@ msgid ""
 "a :exc:`LookupError` is raised. Otherwise, the :class:`CodecInfo` object is "
 "stored in the cache and returned to the caller."
 msgstr ""
+"Diese Funktion normalisiert zuerst *encoding*: Alle ASCII-Buchstaben werden "
+"in Kleinbuchstaben umgewandelt, Leerzeichen durch Bindestriche ersetzt. Dann "
+"wird die Kodierung im Cache der Registry nachgeschlagen. Wird sie nicht "
+"gefunden, wird die Liste der registrierten Suchfunktionen durchsucht. Wird "
+"kein :class:`CodecInfo`-Objekt gefunden, wird ein :exc:`LookupError` "
+"ausgelöst. Andernfalls wird das :class:`CodecInfo`-Objekt im Cache "
+"gespeichert und an den Aufrufer zurückgegeben."
 
 #: ../../library/codecs.rst:74
 msgid ""
 "Any characters except ASCII letters and digits and a dot are converted to "
 "underscore."
 msgstr ""
+"Alle Zeichen außer ASCII-Buchstaben, Ziffern und dem Punkt werden in "
+"Unterstriche umgewandelt."
 
 #: ../../library/codecs.rst:77
 msgid ""
 "No characters are converted to underscore anymore. Spaces are converted to "
 "hyphens."
 msgstr ""
+"Es werden keine Zeichen mehr in Unterstriche umgewandelt. Leerzeichen werden "
+"in Bindestriche umgewandelt."
 
 #: ../../library/codecs.rst:84
 msgid ""
 "Codec details when looking up the codec registry. The constructor arguments "
 "are stored in attributes of the same name:"
 msgstr ""
+"Codec-Details beim Nachschlagen in der Codec-Registry. Die "
+"Konstruktorargumente werden in gleichnamigen Attributen gespeichert:"
 
 #: ../../library/codecs.rst:90
 msgid "The name of the encoding."
-msgstr ""
+msgstr "Der Name der Kodierung."
 
 #: ../../library/codecs.rst:96
 msgid ""
@@ -128,6 +174,11 @@ msgid ""
 "Interface <codec-objects>`). The functions or methods are expected to work "
 "in a stateless mode."
 msgstr ""
+"Die zustandslosen Kodier- und Dekodierfunktionen. Das müssen Funktionen oder "
+"Methoden mit derselben Schnittstelle wie die Methoden :meth:`~Codec.encode` "
+"und :meth:`~Codec.decode` von Codec-Instanzen sein (siehe :ref:`Codec-"
+"Schnittstelle <codec-objects>`). Von den Funktionen oder Methoden wird "
+"erwartet, dass sie zustandslos arbeiten."
 
 #: ../../library/codecs.rst:106
 msgid ""
@@ -136,6 +187,10 @@ msgid ""
 "classes :class:`IncrementalEncoder` and :class:`IncrementalDecoder`, "
 "respectively. Incremental codecs can maintain state."
 msgstr ""
+"Inkrementelle Kodierer- und Dekodiererklassen oder Factory-Funktionen. Sie "
+"müssen die durch die Basisklassen :class:`IncrementalEncoder` "
+"bzw. :class:`IncrementalDecoder` definierte Schnittstelle bereitstellen. "
+"Inkrementelle Codecs können einen Zustand führen."
 
 #: ../../library/codecs.rst:115
 msgid ""
@@ -143,69 +198,95 @@ msgid ""
 "the interface defined by the base classes :class:`StreamWriter` "
 "and :class:`StreamReader`, respectively. Stream codecs can maintain state."
 msgstr ""
+"Stream-Writer- und Stream-Reader-Klassen oder Factory-Funktionen. Sie müssen "
+"die durch die Basisklassen :class:`StreamWriter` bzw. :class:`StreamReader` "
+"definierte Schnittstelle bereitstellen. Stream-Codecs können einen Zustand "
+"führen."
 
 #: ../../library/codecs.rst:120
 msgid ""
 "To simplify access to the various codec components, the module provides "
 "these additional functions which use :func:`lookup` for the codec lookup:"
 msgstr ""
+"Um den Zugriff auf die verschiedenen Codec-Komponenten zu vereinfachen, "
+"bietet das Modul diese zusätzlichen Funktionen, die :func:`lookup` zum "
+"Nachschlagen des Codecs verwenden:"
 
 #: ../../library/codecs.rst:125
 msgid ""
 "Look up the codec for the given encoding and return its encoder function."
 msgstr ""
+"Sucht den Codec für die angegebene Kodierung und gibt seine Kodierfunktion "
+"zurück."
 
 #: ../../library/codecs.rst:127 ../../library/codecs.rst:134
 #: ../../library/codecs.rst:160 ../../library/codecs.rst:168
 msgid "Raises a :exc:`LookupError` in case the encoding cannot be found."
 msgstr ""
+"Löst einen :exc:`LookupError` aus, wenn die Kodierung nicht gefunden wird."
 
 #: ../../library/codecs.rst:132
 msgid ""
 "Look up the codec for the given encoding and return its decoder function."
 msgstr ""
+"Sucht den Codec für die angegebene Kodierung und gibt seine Dekodierfunktion "
+"zurück."
 
 #: ../../library/codecs.rst:139
 msgid ""
 "Look up the codec for the given encoding and return its incremental encoder "
 "class or factory function."
 msgstr ""
+"Sucht den Codec für die angegebene Kodierung und gibt seine inkrementelle "
+"Kodiererklasse oder Factory-Funktion zurück."
 
 #: ../../library/codecs.rst:142
 msgid ""
 "Raises a :exc:`LookupError` in case the encoding cannot be found or the "
 "codec doesn't support an incremental encoder."
 msgstr ""
+"Löst einen :exc:`LookupError` aus, wenn die Kodierung nicht gefunden wird "
+"oder der Codec keinen inkrementellen Kodierer unterstützt."
 
 #: ../../library/codecs.rst:148
 msgid ""
 "Look up the codec for the given encoding and return its incremental decoder "
 "class or factory function."
 msgstr ""
+"Sucht den Codec für die angegebene Kodierung und gibt seine inkrementelle "
+"Dekodiererklasse oder Factory-Funktion zurück."
 
 #: ../../library/codecs.rst:151
 msgid ""
 "Raises a :exc:`LookupError` in case the encoding cannot be found or the "
 "codec doesn't support an incremental decoder."
 msgstr ""
+"Löst einen :exc:`LookupError` aus, wenn die Kodierung nicht gefunden wird "
+"oder der Codec keinen inkrementellen Dekodierer unterstützt."
 
 #: ../../library/codecs.rst:157
 msgid ""
 "Look up the codec for the given encoding and return "
 "its :class:`StreamReader` class or factory function."
 msgstr ""
+"Sucht den Codec für die angegebene Kodierung und gibt "
+"seine :class:`StreamReader`-Klasse oder Factory-Funktion zurück."
 
 #: ../../library/codecs.rst:165
 msgid ""
 "Look up the codec for the given encoding and return "
 "its :class:`StreamWriter` class or factory function."
 msgstr ""
+"Sucht den Codec für die angegebene Kodierung und gibt "
+"seine :class:`StreamWriter`-Klasse oder Factory-Funktion zurück."
 
 #: ../../library/codecs.rst:170
 msgid ""
 "Custom codecs are made available by registering a suitable codec search "
 "function:"
 msgstr ""
+"Eigene Codecs werden verfügbar gemacht, indem man eine passende Codec-"
+"Suchfunktion registriert:"
 
 #: ../../library/codecs.rst:175
 msgid ""
@@ -214,12 +295,19 @@ msgid ""
 "converted to hyphens, and return a :class:`CodecInfo` object. In case a "
 "search function cannot find a given encoding, it should return ``None``."
 msgstr ""
+"Registriert eine Codec-Suchfunktion. Von Suchfunktionen wird erwartet, dass "
+"sie ein Argument annehmen, den Kodierungsnamen in Kleinbuchstaben mit in "
+"Bindestriche umgewandelten Leerzeichen, und ein :class:`CodecInfo`-Objekt "
+"zurückgeben. Findet eine Suchfunktion eine angegebene Kodierung nicht, "
+"sollte sie ``None`` zurückgeben."
 
 #: ../../library/codecs.rst:184
 msgid ""
 "Unregister a codec search function and clear the registry's cache. If the "
 "search function is not registered, do nothing."
 msgstr ""
+"Hebt die Registrierung einer Codec-Suchfunktion auf und leert den Cache der "
+"Registry. Ist die Suchfunktion nicht registriert, passiert nichts."
 
 #: ../../library/codecs.rst:190
 msgid ""
@@ -228,6 +316,10 @@ msgid ""
 "provides additional utility functions and classes that allow the use of a "
 "wider range of codecs when working with binary files:"
 msgstr ""
+"Die integrierte Funktion :func:`open` und das zugehörige Modul :mod:`io` "
+"sind der empfohlene Weg, mit kodierten Textdateien zu arbeiten. Dieses Modul "
+"bietet aber zusätzliche Hilfsfunktionen und -klassen, mit denen sich beim "
+"Arbeiten mit Binärdateien ein breiteres Spektrum an Codecs verwenden lässt:"
 
 #: ../../library/codecs.rst:197
 msgid ""
@@ -235,6 +327,10 @@ msgid ""
 "of :class:`StreamReaderWriter`, providing transparent encoding/decoding. The "
 "default file mode is ``'r'``, meaning to open the file in read mode."
 msgstr ""
+"Öffnet eine kodierte Datei im angegebenen *mode* und gibt eine Instanz "
+"von :class:`StreamReaderWriter` zurück, die transparent kodiert und "
+"dekodiert. Der Standard-Dateimodus ist ``'r'``, die Datei wird also zum "
+"Lesen geöffnet."
 
 #: ../../library/codecs.rst:203
 msgid ""
@@ -243,6 +339,11 @@ msgid ""
 "reading and writing. The *mode* argument may be any binary mode acceptable "
 "to the built-in :func:`open` function; the ``'b'`` is automatically added."
 msgstr ""
+"Ist *encoding* nicht ``None``, werden die zugrunde liegenden kodierten "
+"Dateien immer im Binärmodus geöffnet. Beim Lesen und Schreiben findet keine "
+"automatische Umwandlung von ``'\\n'`` statt. Das Argument *mode* kann jeder "
+"Binärmodus sein, den die integrierte Funktion :func:`open` akzeptiert. Das "
+"``'b'`` wird automatisch hinzugefügt."
 
 #: ../../library/codecs.rst:209
 msgid ""
@@ -250,6 +351,9 @@ msgid ""
 "encoding that encodes to and decodes from bytes is allowed, and the data "
 "types supported by the file methods depend on the codec used."
 msgstr ""
+"*encoding* gibt die Kodierung für die Datei an. Jede Kodierung, die in Bytes "
+"kodiert und aus Bytes dekodiert, ist erlaubt, und die von den Dateimethoden "
+"unterstützten Datentypen hängen vom verwendeten Codec ab."
 
 #: ../../library/codecs.rst:213
 msgid ""
@@ -257,12 +361,18 @@ msgid ""
 "``'strict'`` which causes a :exc:`ValueError` to be raised in case an "
 "encoding error occurs."
 msgstr ""
+"Mit *errors* lässt sich die Fehlerbehandlung festlegen. Standard ist "
+"``'strict'``, wodurch bei einem Kodierfehler ein :exc:`ValueError` ausgelöst "
+"wird."
 
 #: ../../library/codecs.rst:216
 msgid ""
 "*buffering* has the same meaning as for the built-in :func:`open` function. "
 "It defaults to -1 which means that the default buffer size will be used."
 msgstr ""
+"*buffering* hat dieselbe Bedeutung wie bei der integrierten "
+"Funktion :func:`open`. Standard ist -1, d. h. es wird die Standard-"
+"Puffergröße verwendet."
 
 #: ../../library/codecs.rst:219
 msgid "The ``'U'`` mode has been removed."
@@ -270,7 +380,7 @@ msgstr "Der Modus ``'U'`` wurde entfernt."
 
 #: ../../library/codecs.rst:224
 msgid ":func:`codecs.open` has been superseded by :func:`open`."
-msgstr ""
+msgstr ":func:`codecs.open` wurde durch :func:`open` abgelöst."
 
 #: ../../library/codecs.rst:229
 msgid ""
@@ -278,6 +388,9 @@ msgid ""
 "provides transparent transcoding. The original file is closed when the "
 "wrapped version is closed."
 msgstr ""
+"Gibt eine :class:`StreamRecoder`-Instanz zurück, eine umhüllte Version von "
+"*file*, die transparent umkodiert. Die ursprüngliche Datei wird geschlossen, "
+"wenn die umhüllte Version geschlossen wird."
 
 #: ../../library/codecs.rst:233
 msgid ""
@@ -286,10 +399,15 @@ msgid ""
 "*file_encoding*. Bytes read from the original file are decoded according to "
 "*file_encoding*, and the result is encoded using *data_encoding*."
 msgstr ""
+"In die umhüllte Datei geschriebene Daten werden gemäß *data_encoding* "
+"dekodiert und dann mit *file_encoding* als Bytes in die ursprüngliche Datei "
+"geschrieben. Aus der ursprünglichen Datei gelesene Bytes werden gemäß "
+"*file_encoding* dekodiert, und das Ergebnis wird mit *data_encoding* kodiert."
 
 #: ../../library/codecs.rst:239
 msgid "If *file_encoding* is not given, it defaults to *data_encoding*."
 msgstr ""
+"Wird *file_encoding* nicht angegeben, ist es standardmäßig *data_encoding*."
 
 #: ../../library/codecs.rst:241
 msgid ""
@@ -297,6 +415,9 @@ msgid ""
 "``'strict'``, which causes :exc:`ValueError` to be raised in case an "
 "encoding error occurs."
 msgstr ""
+"Mit *errors* lässt sich die Fehlerbehandlung festlegen. Standard ist "
+"``'strict'``, wodurch bei einem Kodierfehler :exc:`ValueError` ausgelöst "
+"wird."
 
 #: ../../library/codecs.rst:248
 msgid ""
@@ -305,6 +426,11 @@ msgid ""
 "a :term:`generator`. The *errors* argument (as well as any other keyword "
 "argument) is passed through to the incremental encoder."
 msgstr ""
+"Verwendet einen inkrementellen Kodierer, um die von *iterator* gelieferte "
+"Eingabe schrittweise zu kodieren. *iterator* muss :class:`str`-Objekte "
+"liefern. Diese Funktion ist ein :term:`Generator <generator>`. Das Argument "
+"*errors* (wie auch jedes andere Schlüsselwortargument) wird an den "
+"inkrementellen Kodierer durchgereicht."
 
 #: ../../library/codecs.rst:253
 msgid ""
@@ -312,6 +438,9 @@ msgid ""
 "encode. Therefore it does not support bytes-to-bytes encoders such as "
 "``base64_codec``."
 msgstr ""
+"Diese Funktion setzt voraus, dass der Codec Text-:class:`str`-Objekte zum "
+"Kodieren akzeptiert. Daher unterstützt sie keine Bytes-zu-Bytes-Kodierer wie "
+"``base64_codec``."
 
 #: ../../library/codecs.rst:260
 msgid ""
@@ -320,6 +449,11 @@ msgid ""
 "a :term:`generator`. The *errors* argument (as well as any other keyword "
 "argument) is passed through to the incremental decoder."
 msgstr ""
+"Verwendet einen inkrementellen Dekodierer, um die von *iterator* gelieferte "
+"Eingabe schrittweise zu dekodieren. *iterator* muss :class:`bytes`-Objekte "
+"liefern. Diese Funktion ist ein :term:`Generator <generator>`. Das Argument "
+"*errors* (wie auch jedes andere Schlüsselwortargument) wird an den "
+"inkrementellen Dekodierer durchgereicht."
 
 #: ../../library/codecs.rst:265
 msgid ""
@@ -328,6 +462,10 @@ msgid ""
 "``rot_13``, although ``rot_13`` may be used equivalently "
 "with :func:`iterencode`."
 msgstr ""
+"Diese Funktion setzt voraus, dass der Codec :class:`bytes`-Objekte zum "
+"Dekodieren akzeptiert. Daher unterstützt sie keine Text-zu-Text-Kodierer wie "
+"``rot_13``, auch wenn sich ``rot_13`` gleichwertig mit :func:`iterencode` "
+"verwenden lässt."
 
 #: ../../library/codecs.rst:273
 msgid ""
@@ -335,22 +473,30 @@ msgid ""
 "compatible object <bufferobjects>` or :class:`str` (encoded to UTF-8 before "
 "processing), and their length in bytes."
 msgstr ""
+"Gibt ein :class:`tuple` mit den rohen Bytes von *buffer* zurück, "
+"einem :ref:`pufferkompatiblen Objekt <bufferobjects>` oder "
+"einem :class:`str` (vor der Verarbeitung in UTF-8 kodiert), und deren Länge "
+"in Bytes."
 
 #: ../../library/codecs.rst:277
 msgid "The *errors* argument is ignored."
-msgstr ""
+msgstr "Das Argument *errors* wird ignoriert."
 
 #: ../../library/codecs.rst:279
 msgid ""
 ">>> codecs.readbuffer_encode(b\"Zito\")\n"
 "(b'Zito', 4)"
 msgstr ""
+">>> codecs.readbuffer_encode(b\"Zito\")\n"
+"(b'Zito', 4)"
 
 #: ../../library/codecs.rst:285
 msgid ""
 "The module also provides the following constants which are useful for "
 "reading and writing to platform dependent files:"
 msgstr ""
+"Das Modul stellt außerdem folgende Konstanten bereit, die beim Lesen und "
+"Schreiben plattformabhängiger Dateien nützlich sind:"
 
 #: ../../library/codecs.rst:300
 msgid ""
@@ -363,10 +509,19 @@ msgid ""
 "for :const:`BOM_UTF16_LE` and :const:`BOM_BE` for :const:`BOM_UTF16_BE`. The "
 "others represent the BOM in UTF-8 and UTF-32 encodings."
 msgstr ""
+"Diese Konstanten definieren verschiedene Bytefolgen, nämlich Unicode-Byte-"
+"Order-Marks (BOMs) für mehrere Kodierungen. Sie werden in UTF-16- und UTF-32-"
+"Datenströmen verwendet, um die verwendete Bytereihenfolge anzuzeigen, und in "
+"UTF-8 als Unicode-Signatur. :const:`BOM_UTF16` ist je nach nativer "
+"Bytereihenfolge der Plattform entweder :const:`BOM_UTF16_BE` "
+"oder :const:`BOM_UTF16_LE`, :const:`BOM` ist ein Alias "
+"für :const:`BOM_UTF16`, :const:`BOM_LE` für :const:`BOM_UTF16_LE` "
+"und :const:`BOM_BE` für :const:`BOM_UTF16_BE`. Die übrigen stehen für das "
+"BOM in den Kodierungen UTF-8 und UTF-32."
 
 #: ../../library/codecs.rst:314
 msgid "Codec Base Classes"
-msgstr ""
+msgstr "Codec-Basisklassen"
 
 #: ../../library/codecs.rst:316
 msgid ""
@@ -374,6 +529,9 @@ msgid ""
 "interfaces for working with codec objects, and can also be used as the basis "
 "for custom codec implementations."
 msgstr ""
+"Das Modul :mod:`!codecs` definiert eine Reihe von Basisklassen, die die "
+"Schnittstellen für die Arbeit mit Codec-Objekten festlegen und auch als "
+"Grundlage für eigene Codec-Implementierungen dienen können."
 
 #: ../../library/codecs.rst:320
 msgid ""
@@ -383,27 +541,38 @@ msgid ""
 "decoder to implement the file protocols. Codec authors also need to define "
 "how the codec will handle encoding and decoding errors."
 msgstr ""
+"Jeder Codec muss vier Schnittstellen definieren, um in Python als Codec "
+"nutzbar zu sein: zustandsloser Kodierer, zustandsloser Dekodierer, Stream-"
+"Reader und Stream-Writer. Stream-Reader und -Writer verwenden typischerweise "
+"den zustandslosen Kodierer/Dekodierer wieder, um die Dateiprotokolle zu "
+"implementieren. Codec-Autoren müssen außerdem festlegen, wie der Codec mit "
+"Kodier- und Dekodierfehlern umgeht."
 
 #: ../../library/codecs.rst:331
 msgid "Error Handlers"
-msgstr ""
+msgstr "Fehler-Handler"
 
 #: ../../library/codecs.rst:333
 msgid ""
 "To simplify and standardize error handling, codecs may implement different "
 "error handling schemes by accepting the *errors* string argument:"
 msgstr ""
+"Um die Fehlerbehandlung zu vereinfachen und zu standardisieren, können "
+"Codecs verschiedene Schemata der Fehlerbehandlung implementieren, indem sie "
+"das String-Argument *errors* annehmen:"
 
 #: ../../library/codecs.rst:353
 msgid ""
 "The following error handlers can be used with all Python :ref:`standard-"
 "encodings` codecs:"
 msgstr ""
+"Die folgenden Fehler-Handler können mit allen Python-Codecs "
+"aus :ref:`standard-encodings` verwendet werden:"
 
 #: ../../library/codecs.rst:359 ../../library/codecs.rst:402
 #: ../../library/codecs.rst:422
 msgid "Value"
-msgstr ""
+msgstr "Wert"
 
 #: ../../library/codecs.rst:359 ../../library/codecs.rst:402
 #: ../../library/codecs.rst:422 ../../library/codecs.rst:1379
@@ -413,27 +582,31 @@ msgstr "Bedeutung"
 
 #: ../../library/codecs.rst:361
 msgid "``'strict'``"
-msgstr ""
+msgstr "``'strict'``"
 
 #: ../../library/codecs.rst:361
 msgid ""
 "Raise :exc:`UnicodeError` (or a subclass), this is the default. Implemented "
 "in :func:`strict_errors`."
 msgstr ""
+"Löst :exc:`UnicodeError` (oder eine Unterklasse) aus. Das ist der Standard. "
+"Implementiert in :func:`strict_errors`."
 
 #: ../../library/codecs.rst:365
 msgid "``'ignore'``"
-msgstr ""
+msgstr "``'ignore'``"
 
 #: ../../library/codecs.rst:365
 msgid ""
 "Ignore the malformed data and continue without further notice. Implemented "
 "in :func:`ignore_errors`."
 msgstr ""
+"Ignoriert die fehlerhaften Daten und fährt ohne weiteren Hinweis fort. "
+"Implementiert in :func:`ignore_errors`."
 
 #: ../../library/codecs.rst:369
 msgid "``'replace'``"
-msgstr ""
+msgstr "``'replace'``"
 
 #: ../../library/codecs.rst:369
 msgid ""
@@ -441,10 +614,13 @@ msgid ""
 "On decoding, use ``�`` (U+FFFD, the official REPLACEMENT CHARACTER). "
 "Implemented in :func:`replace_errors`."
 msgstr ""
+"Ersetzt durch ein Ersatzzeichen. Beim Kodieren wird ``?`` (ASCII-Zeichen) "
+"verwendet, beim Dekodieren ``�`` (U+FFFD, das offizielle REPLACEMENT "
+"CHARACTER). Implementiert in :func:`replace_errors`."
 
 #: ../../library/codecs.rst:375
 msgid "``'backslashreplace'``"
-msgstr ""
+msgstr "``'backslashreplace'``"
 
 #: ../../library/codecs.rst:375
 msgid ""
@@ -454,10 +630,15 @@ msgid ""
 "with format :samp:`\\\\x{hh}`. Implemented "
 "in :func:`backslashreplace_errors`."
 msgstr ""
+"Ersetzt durch Escape-Sequenzen mit Backslash. Beim Kodieren wird die "
+"hexadezimale Form des Unicode-Codepoints in den Formaten :samp:`\\\\x{hh}"
+"` :samp:`\\\\u{xxxx}` :samp:`\\\\U{xxxxxxxx}` verwendet, beim Dekodieren die "
+"hexadezimale Form des Bytewerts im Format :samp:`\\\\x{hh}`. Implementiert "
+"in :func:`backslashreplace_errors`."
 
 #: ../../library/codecs.rst:384
 msgid "``'surrogateescape'``"
-msgstr ""
+msgstr "``'surrogateescape'``"
 
 #: ../../library/codecs.rst:384
 msgid ""
@@ -466,16 +647,22 @@ msgid ""
 "byte when the ``'surrogateescape'`` error handler is used when encoding the "
 "data. (See :pep:`383` for more.)"
 msgstr ""
+"Ersetzt beim Dekodieren ein Byte durch einen einzelnen Surrogat-Code im "
+"Bereich von ``U+DC80`` bis ``U+DCFF``. Dieser Code wird wieder in dasselbe "
+"Byte zurückverwandelt, wenn beim Kodieren der Daten der Fehler-Handler "
+"``'surrogateescape'`` verwendet wird. (Mehr dazu in :pep:`383`.)"
 
 #: ../../library/codecs.rst:398
 msgid ""
 "The following error handlers are only applicable to encoding "
 "(within :term:`text encodings <text encoding>`):"
 msgstr ""
+"Die folgenden Fehler-Handler gelten nur für das Kodieren (innerhalb "
+"von :term:`Textkodierungen <text encoding>`):"
 
 #: ../../library/codecs.rst:404
 msgid "``'xmlcharrefreplace'``"
-msgstr ""
+msgstr "``'xmlcharrefreplace'``"
 
 #: ../../library/codecs.rst:404
 msgid ""
@@ -483,10 +670,13 @@ msgid ""
 "of Unicode code point with format :samp:`&#{num};`. Implemented "
 "in :func:`xmlcharrefreplace_errors`."
 msgstr ""
+"Ersetzt durch eine numerische XML/HTML-Zeichenreferenz, also die dezimale "
+"Form des Unicode-Codepoints im Format :samp:`&#{num};`. Implementiert "
+"in :func:`xmlcharrefreplace_errors`."
 
 #: ../../library/codecs.rst:410
 msgid "``'namereplace'``"
-msgstr ""
+msgstr "``'namereplace'``"
 
 #: ../../library/codecs.rst:410
 msgid ""
@@ -494,23 +684,28 @@ msgid ""
 "the Name property from Unicode Character Database. Implemented "
 "in :func:`namereplace_errors`."
 msgstr ""
+"Ersetzt durch Escape-Sequenzen ``\\N{...}``. In den geschweiften Klammern "
+"steht die Eigenschaft Name aus der Unicode Character Database. Implementiert "
+"in :func:`namereplace_errors`."
 
 #: ../../library/codecs.rst:419
 msgid ""
 "In addition, the following error handler is specific to the given codecs:"
 msgstr ""
+"Außerdem ist der folgende Fehler-Handler spezifisch für die angegebenen "
+"Codecs:"
 
 #: ../../library/codecs.rst:9 ../../library/codecs.rst:422
 msgid "Codecs"
-msgstr ""
+msgstr "Codecs"
 
 #: ../../library/codecs.rst:424
 msgid "``'surrogatepass'``"
-msgstr ""
+msgstr "``'surrogatepass'``"
 
 #: ../../library/codecs.rst:424
 msgid "utf-8, utf-16, utf-32, utf-16-be, utf-16-le, utf-32-be, utf-32-le"
-msgstr ""
+msgstr "utf-8, utf-16, utf-32, utf-16-be, utf-16-le, utf-32-be, utf-32-le"
 
 #: ../../library/codecs.rst:424
 msgid ""
@@ -518,32 +713,41 @@ msgid ""
 "as normal code point. Otherwise these codecs treat the presence of surrogate "
 "code point in :class:`str` as an error."
 msgstr ""
+"Erlaubt das Kodieren und Dekodieren von Surrogat-Codepoints (``U+D800`` - "
+"``U+DFFF``) als normale Codepoints. Andernfalls behandeln diese Codecs "
+"Surrogat-Codepoints in :class:`str` als Fehler."
 
 #: ../../library/codecs.rst:431
 msgid "The ``'surrogateescape'`` and ``'surrogatepass'`` error handlers."
-msgstr ""
+msgstr "Die Fehler-Handler ``'surrogateescape'`` und ``'surrogatepass'``."
 
 #: ../../library/codecs.rst:434
 msgid ""
 "The ``'surrogatepass'`` error handler now works with utf-16\\* and utf-32\\* "
 "codecs."
 msgstr ""
+"Der Fehler-Handler ``'surrogatepass'`` funktioniert jetzt mit den Codecs "
+"utf-16\\* und utf-32\\*."
 
 #: ../../library/codecs.rst:438
 msgid "The ``'namereplace'`` error handler."
-msgstr ""
+msgstr "Der Fehler-Handler ``'namereplace'``."
 
 #: ../../library/codecs.rst:441
 msgid ""
 "The ``'backslashreplace'`` error handler now works with decoding and "
 "translating."
 msgstr ""
+"Der Fehler-Handler ``'backslashreplace'`` funktioniert jetzt beim Dekodieren "
+"und Übersetzen."
 
 #: ../../library/codecs.rst:445
 msgid ""
 "The set of allowed values can be extended by registering a new named error "
 "handler:"
 msgstr ""
+"Die Menge der erlaubten Werte lässt sich erweitern, indem man einen neuen "
+"benannten Fehler-Handler registriert:"
 
 #: ../../library/codecs.rst:450
 msgid ""
@@ -551,6 +755,9 @@ msgid ""
 "The *error_handler* argument will be called during encoding and decoding in "
 "case of an error, when *name* is specified as the errors parameter."
 msgstr ""
+"Registriert die Fehlerbehandlungsfunktion *error_handler* unter dem Namen "
+"*name*. Das Argument *error_handler* wird beim Kodieren und Dekodieren im "
+"Fehlerfall aufgerufen, wenn *name* als Parameter errors angegeben ist."
 
 #: ../../library/codecs.rst:454
 msgid ""
@@ -567,6 +774,18 @@ msgid ""
 "input string. If the resulting position is out of bound an :exc:`IndexError` "
 "will be raised."
 msgstr ""
+"Beim Kodieren wird *error_handler* mit einer :exc:`UnicodeEncodeError`-"
+"Instanz aufgerufen, die Informationen über die Fehlerstelle enthält. Der "
+"Fehler-Handler muss entweder diese oder eine andere Ausnahme auslösen oder "
+"ein Tupel zurückgeben, das einen Ersatz für den nicht kodierbaren Teil der "
+"Eingabe und eine Position enthält, an der das Kodieren fortgesetzt werden "
+"soll. Der Ersatz kann :class:`str` oder :class:`bytes` sein. Ist der Ersatz "
+"Bytes, kopiert der Kodierer sie einfach in den Ausgabepuffer. Ist der Ersatz "
+"ein String, kodiert der Kodierer den Ersatz. Das Kodieren wird an der "
+"angegebenen Position der ursprünglichen Eingabe fortgesetzt. Negative "
+"Positionswerte werden relativ zum Ende des Eingabestrings behandelt. Liegt "
+"die entstehende Position außerhalb der Grenzen, wird ein :exc:`IndexError` "
+"ausgelöst."
 
 #: ../../library/codecs.rst:466
 msgid ""
@@ -574,58 +793,72 @@ msgid ""
 "or :exc:`UnicodeTranslateError` will be passed to the handler and that the "
 "replacement from the error handler will be put into the output directly."
 msgstr ""
+"Dekodieren und Übersetzen funktionieren ähnlich, nur dass dem "
+"Handler :exc:`UnicodeDecodeError` bzw. :exc:`UnicodeTranslateError` "
+"übergeben wird und der Ersatz aus dem Fehler-Handler direkt in die Ausgabe "
+"übernommen wird."
 
 #: ../../library/codecs.rst:471
 msgid ""
 "Previously registered error handlers (including the standard error handlers) "
 "can be looked up by name:"
 msgstr ""
+"Bereits registrierte Fehler-Handler (einschließlich der Standard-Fehler-"
+"Handler) lassen sich über ihren Namen nachschlagen:"
 
 #: ../../library/codecs.rst:476
 msgid "Return the error handler previously registered under the name *name*."
 msgstr ""
+"Gibt den zuvor unter dem Namen *name* registrierten Fehler-Handler zurück."
 
 #: ../../library/codecs.rst:478
 msgid "Raises a :exc:`LookupError` in case the handler cannot be found."
 msgstr ""
+"Löst einen :exc:`LookupError` aus, wenn der Handler nicht gefunden wird."
 
 #: ../../library/codecs.rst:480
 msgid ""
 "The following standard error handlers are also made available as module "
 "level functions:"
 msgstr ""
+"Die folgenden Standard-Fehler-Handler stehen auch als Funktionen auf "
+"Modulebene zur Verfügung:"
 
 #: ../../library/codecs.rst:485
 msgid "Implements the ``'strict'`` error handling."
-msgstr ""
+msgstr "Implementiert die Fehlerbehandlung ``'strict'``."
 
 #: ../../library/codecs.rst:487
 msgid "Each encoding or decoding error raises a :exc:`UnicodeError`."
-msgstr ""
+msgstr "Jeder Kodier- oder Dekodierfehler löst einen :exc:`UnicodeError` aus."
 
 #: ../../library/codecs.rst:492
 msgid "Implements the ``'ignore'`` error handling."
-msgstr ""
+msgstr "Implementiert die Fehlerbehandlung ``'ignore'``."
 
 #: ../../library/codecs.rst:494
 msgid ""
 "Malformed data is ignored; encoding or decoding is continued without further "
 "notice."
 msgstr ""
+"Fehlerhafte Daten werden ignoriert. Das Kodieren oder Dekodieren wird ohne "
+"weiteren Hinweis fortgesetzt."
 
 #: ../../library/codecs.rst:500
 msgid "Implements the ``'replace'`` error handling."
-msgstr ""
+msgstr "Implementiert die Fehlerbehandlung ``'replace'``."
 
 #: ../../library/codecs.rst:502
 msgid ""
 "Substitutes ``?`` (ASCII character) for encoding errors or ``�`` (U+FFFD, "
 "the official REPLACEMENT CHARACTER) for decoding errors."
 msgstr ""
+"Ersetzt Kodierfehler durch ``?`` (ASCII-Zeichen) oder Dekodierfehler durch "
+"``�`` (U+FFFD, das offizielle REPLACEMENT CHARACTER)."
 
 #: ../../library/codecs.rst:508
 msgid "Implements the ``'backslashreplace'`` error handling."
-msgstr ""
+msgstr "Implementiert die Fehlerbehandlung ``'backslashreplace'``."
 
 #: ../../library/codecs.rst:510
 msgid ""
@@ -634,16 +867,23 @@ msgid ""
 "` :samp:`\\\\u{xxxx}` :samp:`\\\\U{xxxxxxxx}`. On decoding, use the "
 "hexadecimal form of byte value with format :samp:`\\\\x{hh}`."
 msgstr ""
+"Fehlerhafte Daten werden durch eine Escape-Sequenz mit Backslash ersetzt. "
+"Beim Kodieren wird die hexadezimale Form des Unicode-Codepoints in den "
+"Formaten :samp:`\\\\x{hh}` :samp:`\\\\u{xxxx}` :samp:`\\\\U{xxxxxxxx}` "
+"verwendet, beim Dekodieren die hexadezimale Form des Bytewerts im "
+"Format :samp:`\\\\x{hh}`."
 
 #: ../../library/codecs.rst:516
 msgid "Works with decoding and translating."
-msgstr ""
+msgstr "Funktioniert beim Dekodieren und Übersetzen."
 
 #: ../../library/codecs.rst:522
 msgid ""
 "Implements the ``'xmlcharrefreplace'`` error handling (for encoding "
 "within :term:`text encoding` only)."
 msgstr ""
+"Implementiert die Fehlerbehandlung ``'xmlcharrefreplace'`` (nur zum Kodieren "
+"innerhalb einer :term:`Textkodierung <text encoding>`)."
 
 #: ../../library/codecs.rst:525
 msgid ""
@@ -651,12 +891,17 @@ msgid ""
 "character reference, which is a decimal form of Unicode code point with "
 "format :samp:`&#{num};` ."
 msgstr ""
+"Das nicht kodierbare Zeichen wird durch eine passende numerische XML/HTML-"
+"Zeichenreferenz ersetzt, also die dezimale Form des Unicode-Codepoints im "
+"Format :samp:`&#{num};` ."
 
 #: ../../library/codecs.rst:532
 msgid ""
 "Implements the ``'namereplace'`` error handling (for encoding "
 "within :term:`text encoding` only)."
 msgstr ""
+"Implementiert die Fehlerbehandlung ``'namereplace'`` (nur zum Kodieren "
+"innerhalb einer :term:`Textkodierung <text encoding>`)."
 
 #: ../../library/codecs.rst:535
 msgid ""
@@ -665,16 +910,24 @@ msgid ""
 "Unicode Character Database. For example, the German lowercase letter ``'ß'`` "
 "will be converted to byte sequence ``\\N{LATIN SMALL LETTER SHARP S}`` ."
 msgstr ""
+"Das nicht kodierbare Zeichen wird durch eine Escape-Sequenz ``\\N{...}`` "
+"ersetzt. Die Zeichen in den geschweiften Klammern sind die Eigenschaft Name "
+"aus der Unicode Character Database. Zum Beispiel wird der deutsche "
+"Kleinbuchstabe ``'ß'`` in die Bytefolge ``\\N{LATIN SMALL LETTER SHARP S}`` "
+"umgewandelt."
 
 #: ../../library/codecs.rst:546
 msgid "Stateless Encoding and Decoding"
-msgstr ""
+msgstr "Zustandsloses Kodieren und Dekodieren"
 
 #: ../../library/codecs.rst:548
 msgid ""
 "The base :class:`Codec` class defines these methods which also define the "
 "function interfaces of the stateless encoder and decoder:"
 msgstr ""
+"Die Basisklasse :class:`Codec` definiert diese Methoden, die auch die "
+"Funktionsschnittstellen des zustandslosen Kodierers und Dekodierers "
+"festlegen:"
 
 #: ../../library/codecs.rst:556
 msgid ""
@@ -683,12 +936,18 @@ msgid ""
 "bytes object using a particular character set encoding (e.g., ``cp1252`` or "
 "``iso-8859-1``)."
 msgstr ""
+"Kodiert das Objekt *input* und gibt ein Tupel (Ausgabeobjekt, verbrauchte "
+"Länge) zurück. Eine :term:`Textkodierung <text encoding>` wandelt zum "
+"Beispiel ein String-Objekt mit einer bestimmten Zeichensatzkodierung (z. B. "
+"``cp1252`` oder ``iso-8859-1``) in ein Bytes-Objekt um."
 
 #: ../../library/codecs.rst:561 ../../library/codecs.rst:583
 msgid ""
 "The *errors* argument defines the error handling to apply. It defaults to "
 "``'strict'`` handling."
 msgstr ""
+"Das Argument *errors* legt die anzuwendende Fehlerbehandlung fest. Standard "
+"ist ``'strict'``."
 
 #: ../../library/codecs.rst:564
 msgid ""
@@ -696,12 +955,17 @@ msgid ""
 "Use :class:`StreamWriter` for codecs which have to keep state in order to "
 "make encoding efficient."
 msgstr ""
+"Die Methode darf keinen Zustand in der :class:`Codec`-Instanz speichern. "
+"Verwende :class:`StreamWriter` für Codecs, die einen Zustand führen müssen, "
+"um effizient zu kodieren."
 
 #: ../../library/codecs.rst:568
 msgid ""
 "The encoder must be able to handle zero length input and return an empty "
 "object of the output object type in this situation."
 msgstr ""
+"Der Kodierer muss Eingaben der Länge null verarbeiten können und in diesem "
+"Fall ein leeres Objekt vom Typ des Ausgabeobjekts zurückgeben."
 
 #: ../../library/codecs.rst:574
 msgid ""
@@ -710,6 +974,10 @@ msgid ""
 "bytes object encoded using a particular character set encoding to a string "
 "object."
 msgstr ""
+"Dekodiert das Objekt *input* und gibt ein Tupel (Ausgabeobjekt, verbrauchte "
+"Länge) zurück. Bei einer :term:`Textkodierung <text encoding>` wandelt das "
+"Dekodieren zum Beispiel ein mit einer bestimmten Zeichensatzkodierung "
+"kodiertes Bytes-Objekt in ein String-Objekt um."
 
 #: ../../library/codecs.rst:579
 msgid ""
@@ -717,6 +985,9 @@ msgid ""
 "or one which provides the read-only buffer interface -- for example, buffer "
 "objects and memory mapped files."
 msgstr ""
+"Bei Textkodierungen und Bytes-zu-Bytes-Codecs muss *input* ein Bytes-Objekt "
+"sein oder eines, das die schreibgeschützte Pufferschnittstelle bietet -- zum "
+"Beispiel Pufferobjekte und Memory-Mapped-Dateien."
 
 #: ../../library/codecs.rst:586
 msgid ""
@@ -724,16 +995,21 @@ msgid ""
 "Use :class:`StreamReader` for codecs which have to keep state in order to "
 "make decoding efficient."
 msgstr ""
+"Die Methode darf keinen Zustand in der :class:`Codec`-Instanz speichern. "
+"Verwende :class:`StreamReader` für Codecs, die einen Zustand führen müssen, "
+"um effizient zu dekodieren."
 
 #: ../../library/codecs.rst:590
 msgid ""
 "The decoder must be able to handle zero length input and return an empty "
 "object of the output object type in this situation."
 msgstr ""
+"Der Dekodierer muss Eingaben der Länge null verarbeiten können und in diesem "
+"Fall ein leeres Objekt vom Typ des Ausgabeobjekts zurückgeben."
 
 #: ../../library/codecs.rst:595
 msgid "Incremental Encoding and Decoding"
-msgstr ""
+msgstr "Inkrementelles Kodieren und Dekodieren"
 
 #: ../../library/codecs.rst:597
 msgid ""
@@ -745,6 +1021,15 @@ msgid ""
 "method of the incremental encoder/decoder. The incremental encoder/decoder "
 "keeps track of the encoding/decoding process during method calls."
 msgstr ""
+"Die Klassen :class:`IncrementalEncoder` und :class:`IncrementalDecoder` "
+"bieten die grundlegende Schnittstelle für inkrementelles Kodieren und "
+"Dekodieren. Die Eingabe wird nicht mit einem einzigen Aufruf der "
+"zustandslosen Kodier-/Dekodierfunktion kodiert bzw. dekodiert, sondern mit "
+"mehreren Aufrufen der "
+"Methode :meth:`~IncrementalEncoder.encode`/:meth:`~IncrementalDecoder.decode` "
+"des inkrementellen Kodierers/Dekodierers. Der inkrementelle Kodierer/"
+"Dekodierer verfolgt den Kodier-/Dekodiervorgang über die Methodenaufrufe "
+"hinweg."
 
 #: ../../library/codecs.rst:605
 msgid ""
@@ -753,10 +1038,15 @@ msgid ""
 "method is the same as if all the single inputs were joined into one, and "
 "this input was encoded/decoded with the stateless encoder/decoder."
 msgstr ""
+"Die zusammengefügte Ausgabe der Aufrufe der "
+"Methode :meth:`~IncrementalEncoder.encode`/:meth:`~IncrementalDecoder.decode` "
+"ist dieselbe, als wären alle einzelnen Eingaben zu einer zusammengefügt und "
+"diese mit dem zustandslosen Kodierer/Dekodierer kodiert bzw. dekodiert "
+"worden."
 
 #: ../../library/codecs.rst:614
 msgid "IncrementalEncoder Objects"
-msgstr ""
+msgstr "IncrementalEncoder-Objekte"
 
 #: ../../library/codecs.rst:616
 msgid ""
@@ -764,10 +1054,14 @@ msgid ""
 "multiple steps. It defines the following methods which every incremental "
 "encoder must define in order to be compatible with the Python codec registry."
 msgstr ""
+"Die Klasse :class:`IncrementalEncoder` dient dazu, eine Eingabe in mehreren "
+"Schritten zu kodieren. Sie definiert die folgenden Methoden, die jeder "
+"inkrementelle Kodierer definieren muss, um mit der Codec-Registry von Python "
+"kompatibel zu sein."
 
 #: ../../library/codecs.rst:623
 msgid "Constructor for an :class:`IncrementalEncoder` instance."
-msgstr ""
+msgstr "Konstruktor für eine :class:`IncrementalEncoder`-Instanz."
 
 #: ../../library/codecs.rst:625
 msgid ""
@@ -775,6 +1069,9 @@ msgid ""
 "free to add additional keyword arguments, but only the ones defined here are "
 "used by the Python codec registry."
 msgstr ""
+"Alle inkrementellen Kodierer müssen diese Konstruktorschnittstelle "
+"bereitstellen. Sie dürfen weitere Schlüsselwortargumente hinzufügen, die "
+"Codec-Registry von Python verwendet aber nur die hier definierten."
 
 #: ../../library/codecs.rst:629
 msgid ""
@@ -782,6 +1079,9 @@ msgid ""
 "schemes by providing the *errors* keyword argument. See :ref:`error-"
 "handlers` for possible values."
 msgstr ""
+"Der :class:`IncrementalEncoder` kann über das Schlüsselwortargument *errors* "
+"verschiedene Schemata der Fehlerbehandlung implementieren. Mögliche Werte "
+"siehe :ref:`error-handlers`."
 
 #: ../../library/codecs.rst:633
 msgid ""
@@ -790,6 +1090,10 @@ msgid ""
 "error handling strategies during the lifetime of "
 "the :class:`IncrementalEncoder` object."
 msgstr ""
+"Das Argument *errors* wird einem gleichnamigen Attribut zugewiesen. Durch "
+"Zuweisung an dieses Attribut kann während der Lebensdauer "
+"des :class:`IncrementalEncoder`-Objekts zwischen verschiedenen Strategien "
+"der Fehlerbehandlung gewechselt werden."
 
 #: ../../library/codecs.rst:641
 msgid ""
@@ -797,6 +1101,9 @@ msgid ""
 "returns the resulting encoded object. If this is the last call "
 "to :meth:`encode` *final* must be true (the default is false)."
 msgstr ""
+"Kodiert *object* (unter Berücksichtigung des aktuellen Zustands des "
+"Kodierers) und gibt das kodierte Objekt zurück. Ist dies der letzte Aufruf "
+"von :meth:`encode`, muss *final* wahr sein (Standard ist falsch)."
 
 #: ../../library/codecs.rst:648
 msgid ""
@@ -804,6 +1111,9 @@ msgid ""
 "``.encode(object, final=True)``, passing an empty byte or text string if "
 "necessary, to reset the encoder and to get the output."
 msgstr ""
+"Setzt den Kodierer in den Anfangszustand zurück. Die Ausgabe wird verworfen: "
+"Rufe ``.encode(object, final=True)`` auf, bei Bedarf mit einem leeren Byte- "
+"oder Textstring, um den Kodierer zurückzusetzen und die Ausgabe zu erhalten."
 
 #: ../../library/codecs.rst:655
 msgid ""
@@ -813,16 +1123,23 @@ msgid ""
 "marshaling/pickling the state and encoding the bytes of the resulting string "
 "into an integer.)"
 msgstr ""
+"Gibt den aktuellen Zustand des Kodierers zurück, der ein Integer sein muss. "
+"Die Implementierung sollte sicherstellen, dass ``0`` der häufigste Zustand "
+"ist. (Zustände, die komplizierter als Integer sind, lassen sich in einen "
+"Integer umwandeln, indem man den Zustand mit marshal/pickle serialisiert und "
+"die Bytes des entstandenen Strings in einen Integer kodiert.)"
 
 #: ../../library/codecs.rst:664
 msgid ""
 "Set the state of the encoder to *state*. *state* must be an encoder state "
 "returned by :meth:`getstate`."
 msgstr ""
+"Setzt den Zustand des Kodierers auf *state*. *state* muss ein "
+"von :meth:`getstate` zurückgegebener Kodiererzustand sein."
 
 #: ../../library/codecs.rst:671
 msgid "IncrementalDecoder Objects"
-msgstr ""
+msgstr "IncrementalDecoder-Objekte"
 
 #: ../../library/codecs.rst:673
 msgid ""
@@ -830,10 +1147,14 @@ msgid ""
 "multiple steps. It defines the following methods which every incremental "
 "decoder must define in order to be compatible with the Python codec registry."
 msgstr ""
+"Die Klasse :class:`IncrementalDecoder` dient dazu, eine Eingabe in mehreren "
+"Schritten zu dekodieren. Sie definiert die folgenden Methoden, die jeder "
+"inkrementelle Dekodierer definieren muss, um mit der Codec-Registry von "
+"Python kompatibel zu sein."
 
 #: ../../library/codecs.rst:680
 msgid "Constructor for an :class:`IncrementalDecoder` instance."
-msgstr ""
+msgstr "Konstruktor für eine :class:`IncrementalDecoder`-Instanz."
 
 #: ../../library/codecs.rst:682
 msgid ""
@@ -841,6 +1162,9 @@ msgid ""
 "free to add additional keyword arguments, but only the ones defined here are "
 "used by the Python codec registry."
 msgstr ""
+"Alle inkrementellen Dekodierer müssen diese Konstruktorschnittstelle "
+"bereitstellen. Sie dürfen weitere Schlüsselwortargumente hinzufügen, die "
+"Codec-Registry von Python verwendet aber nur die hier definierten."
 
 #: ../../library/codecs.rst:686
 msgid ""
@@ -848,6 +1172,9 @@ msgid ""
 "schemes by providing the *errors* keyword argument. See :ref:`error-"
 "handlers` for possible values."
 msgstr ""
+"Der :class:`IncrementalDecoder` kann über das Schlüsselwortargument *errors* "
+"verschiedene Schemata der Fehlerbehandlung implementieren. Mögliche Werte "
+"siehe :ref:`error-handlers`."
 
 #: ../../library/codecs.rst:690
 msgid ""
@@ -856,6 +1183,10 @@ msgid ""
 "error handling strategies during the lifetime of "
 "the :class:`IncrementalDecoder` object."
 msgstr ""
+"Das Argument *errors* wird einem gleichnamigen Attribut zugewiesen. Durch "
+"Zuweisung an dieses Attribut kann während der Lebensdauer "
+"des :class:`IncrementalDecoder`-Objekts zwischen verschiedenen Strategien "
+"der Fehlerbehandlung gewechselt werden."
 
 #: ../../library/codecs.rst:698
 msgid ""
@@ -867,10 +1198,17 @@ msgid ""
 "at the end of the input) it must initiate error handling just like in the "
 "stateless case (which might raise an exception)."
 msgstr ""
+"Dekodiert *object* (unter Berücksichtigung des aktuellen Zustands des "
+"Dekodierers) und gibt das dekodierte Objekt zurück. Ist dies der letzte "
+"Aufruf von :meth:`decode`, muss *final* wahr sein (Standard ist falsch). Ist "
+"*final* wahr, muss der Dekodierer die Eingabe vollständig dekodieren und "
+"alle Puffer leeren. Ist das nicht möglich (z. B. wegen unvollständiger "
+"Bytefolgen am Ende der Eingabe), muss er wie im zustandslosen Fall eine "
+"Fehlerbehandlung einleiten (die eine Ausnahme auslösen kann)."
 
 #: ../../library/codecs.rst:709
 msgid "Reset the decoder to the initial state."
-msgstr ""
+msgstr "Setzt den Dekodierer in den Anfangszustand zurück."
 
 #: ../../library/codecs.rst:714
 msgid ""
@@ -886,16 +1224,31 @@ msgid ""
 "converted into an integer by marshaling/pickling the info and encoding the "
 "bytes of the resulting string into an integer.)"
 msgstr ""
+"Gibt den aktuellen Zustand des Dekodierers zurück. Das muss ein Tupel mit "
+"zwei Elementen sein. Das erste muss der Puffer mit der noch nicht "
+"dekodierten Eingabe sein. Das zweite muss ein Integer sein und kann "
+"zusätzliche Zustandsinformationen enthalten. (Die Implementierung sollte "
+"sicherstellen, dass ``0`` die häufigste zusätzliche Zustandsinformation "
+"ist.) Ist diese zusätzliche Zustandsinformation ``0``, muss es möglich sein, "
+"den Dekodierer in den Zustand ohne gepufferte Eingabe und mit ``0`` als "
+"zusätzlicher Zustandsinformation zu versetzen, sodass das Einspeisen der "
+"zuvor gepufferten Eingabe den Dekodierer in den vorherigen Zustand "
+"zurückbringt, ohne eine Ausgabe zu erzeugen. (Zusätzliche "
+"Zustandsinformationen, die komplizierter als Integer sind, lassen sich in "
+"einen Integer umwandeln, indem man sie mit marshal/pickle serialisiert und "
+"die Bytes des entstandenen Strings in einen Integer kodiert.)"
 
 #: ../../library/codecs.rst:729
 msgid ""
 "Set the state of the decoder to *state*. *state* must be a decoder state "
 "returned by :meth:`getstate`."
 msgstr ""
+"Setzt den Zustand des Dekodierers auf *state*. *state* muss ein "
+"von :meth:`getstate` zurückgegebener Dekodiererzustand sein."
 
 #: ../../library/codecs.rst:734
 msgid "Stream Encoding and Decoding"
-msgstr ""
+msgstr "Stream-Kodierung und -Dekodierung"
 
 #: ../../library/codecs.rst:737
 msgid ""
@@ -903,10 +1256,14 @@ msgid ""
 "working interfaces which can be used to implement new encoding submodules "
 "very easily. See :mod:`!encodings.utf_8` for an example of how this is done."
 msgstr ""
+"Die Klassen :class:`StreamWriter` und :class:`StreamReader` bieten "
+"generische Arbeitsschnittstellen, mit denen sich neue Kodierungs-Untermodule "
+"sehr einfach implementieren lassen. Ein Beispiel dafür findest du in :mod:`!"
+"encodings.utf_8`."
 
 #: ../../library/codecs.rst:745
 msgid "StreamWriter Objects"
-msgstr ""
+msgstr "StreamWriter-Objekte"
 
 #: ../../library/codecs.rst:747
 msgid ""
@@ -914,10 +1271,13 @@ msgid ""
 "the following methods which every stream writer must define in order to be "
 "compatible with the Python codec registry."
 msgstr ""
+"Die Klasse :class:`StreamWriter` ist eine Unterklasse von :class:`Codec` und "
+"definiert die folgenden Methoden, die jeder Stream-Writer definieren muss, "
+"um mit der Codec-Registry von Python kompatibel zu sein."
 
 #: ../../library/codecs.rst:754
 msgid "Constructor for a :class:`StreamWriter` instance."
-msgstr ""
+msgstr "Konstruktor für eine :class:`StreamWriter`-Instanz."
 
 #: ../../library/codecs.rst:756
 msgid ""
@@ -925,12 +1285,17 @@ msgid ""
 "add additional keyword arguments, but only the ones defined here are used by "
 "the Python codec registry."
 msgstr ""
+"Alle Stream-Writer müssen diese Konstruktorschnittstelle bereitstellen. Sie "
+"dürfen weitere Schlüsselwortargumente hinzufügen, die Codec-Registry von "
+"Python verwendet aber nur die hier definierten."
 
 #: ../../library/codecs.rst:760
 msgid ""
 "The *stream* argument must be a file-like object open for writing text or "
 "binary data, as appropriate for the specific codec."
 msgstr ""
+"Das Argument *stream* muss ein dateiähnliches Objekt sein, das je nach Codec "
+"zum Schreiben von Text- oder Binärdaten geöffnet ist."
 
 #: ../../library/codecs.rst:763
 msgid ""
@@ -938,6 +1303,10 @@ msgid ""
 "providing the *errors* keyword argument. See :ref:`error-handlers` for the "
 "standard error handlers the underlying stream codec may support."
 msgstr ""
+"Der :class:`StreamWriter` kann über das Schlüsselwortargument *errors* "
+"verschiedene Schemata der Fehlerbehandlung implementieren. Die Standard-"
+"Fehler-Handler, die der zugrunde liegende Stream-Codec unterstützen kann, "
+"findest du unter :ref:`error-handlers`."
 
 #: ../../library/codecs.rst:767
 msgid ""
@@ -946,10 +1315,14 @@ msgid ""
 "error handling strategies during the lifetime of the :class:`StreamWriter` "
 "object."
 msgstr ""
+"Das Argument *errors* wird einem gleichnamigen Attribut zugewiesen. Durch "
+"Zuweisung an dieses Attribut kann während der Lebensdauer "
+"des :class:`StreamWriter`-Objekts zwischen verschiedenen Strategien der "
+"Fehlerbehandlung gewechselt werden."
 
 #: ../../library/codecs.rst:773
 msgid "Writes the object's contents encoded to the stream."
-msgstr ""
+msgstr "Schreibt den kodierten Inhalt des Objekts in den Stream."
 
 #: ../../library/codecs.rst:778
 msgid ""
@@ -957,10 +1330,14 @@ msgid ""
 "reusing the :meth:`write` method). Infinite or very large iterables are not "
 "supported. The standard bytes-to-bytes codecs do not support this method."
 msgstr ""
+"Schreibt das zusammengefügte Iterable von Strings in den Stream "
+"(möglicherweise durch Wiederverwendung der Methode :meth:`write`). "
+"Unendliche oder sehr große Iterables werden nicht unterstützt. Die Standard-"
+"Bytes-zu-Bytes-Codecs unterstützen diese Methode nicht."
 
 #: ../../library/codecs.rst:786 ../../library/codecs.rst:881
 msgid "Resets the codec buffers used for keeping internal state."
-msgstr ""
+msgstr "Setzt die Codec-Puffer zurück, die den internen Zustand führen."
 
 #: ../../library/codecs.rst:788
 msgid ""
@@ -968,16 +1345,22 @@ msgid ""
 "clean state that allows appending of new fresh data without having to rescan "
 "the whole stream to recover state."
 msgstr ""
+"Der Aufruf dieser Methode sollte sicherstellen, dass die Daten in der "
+"Ausgabe in einen sauberen Zustand gebracht werden, der das Anhängen neuer "
+"Daten erlaubt, ohne den ganzen Stream erneut durchsuchen zu müssen, um den "
+"Zustand wiederherzustellen."
 
 #: ../../library/codecs.rst:793
 msgid ""
 "In addition to the above methods, the :class:`StreamWriter` must also "
 "inherit all other methods and attributes from the underlying stream."
 msgstr ""
+"Zusätzlich zu den obigen Methoden muss der :class:`StreamWriter` auch alle "
+"anderen Methoden und Attribute des zugrunde liegenden Streams erben."
 
 #: ../../library/codecs.rst:800
 msgid "StreamReader Objects"
-msgstr ""
+msgstr "StreamReader-Objekte"
 
 #: ../../library/codecs.rst:802
 msgid ""
@@ -985,10 +1368,13 @@ msgid ""
 "the following methods which every stream reader must define in order to be "
 "compatible with the Python codec registry."
 msgstr ""
+"Die Klasse :class:`StreamReader` ist eine Unterklasse von :class:`Codec` und "
+"definiert die folgenden Methoden, die jeder Stream-Reader definieren muss, "
+"um mit der Codec-Registry von Python kompatibel zu sein."
 
 #: ../../library/codecs.rst:809
 msgid "Constructor for a :class:`StreamReader` instance."
-msgstr ""
+msgstr "Konstruktor für eine :class:`StreamReader`-Instanz."
 
 #: ../../library/codecs.rst:811
 msgid ""
@@ -996,12 +1382,17 @@ msgid ""
 "add additional keyword arguments, but only the ones defined here are used by "
 "the Python codec registry."
 msgstr ""
+"Alle Stream-Reader müssen diese Konstruktorschnittstelle bereitstellen. Sie "
+"dürfen weitere Schlüsselwortargumente hinzufügen, die Codec-Registry von "
+"Python verwendet aber nur die hier definierten."
 
 #: ../../library/codecs.rst:815
 msgid ""
 "The *stream* argument must be a file-like object open for reading text or "
 "binary data, as appropriate for the specific codec."
 msgstr ""
+"Das Argument *stream* muss ein dateiähnliches Objekt sein, das je nach Codec "
+"zum Lesen von Text- oder Binärdaten geöffnet ist."
 
 #: ../../library/codecs.rst:818
 msgid ""
@@ -1009,6 +1400,10 @@ msgid ""
 "providing the *errors* keyword argument. See :ref:`error-handlers` for the "
 "standard error handlers the underlying stream codec may support."
 msgstr ""
+"Der :class:`StreamReader` kann über das Schlüsselwortargument *errors* "
+"verschiedene Schemata der Fehlerbehandlung implementieren. Die Standard-"
+"Fehler-Handler, die der zugrunde liegende Stream-Codec unterstützen kann, "
+"findest du unter :ref:`error-handlers`."
 
 #: ../../library/codecs.rst:822
 msgid ""
@@ -1017,16 +1412,22 @@ msgid ""
 "error handling strategies during the lifetime of the :class:`StreamReader` "
 "object."
 msgstr ""
+"Das Argument *errors* wird einem gleichnamigen Attribut zugewiesen. Durch "
+"Zuweisung an dieses Attribut kann während der Lebensdauer "
+"des :class:`StreamReader`-Objekts zwischen verschiedenen Strategien der "
+"Fehlerbehandlung gewechselt werden."
 
 #: ../../library/codecs.rst:826
 msgid ""
 "The set of allowed values for the *errors* argument can be extended "
 "with :func:`register_error`."
 msgstr ""
+"Die Menge der erlaubten Werte für das Argument *errors* lässt sich "
+"mit :func:`register_error` erweitern."
 
 #: ../../library/codecs.rst:832
 msgid "Decodes data from the stream and returns the resulting object."
-msgstr ""
+msgstr "Dekodiert Daten aus dem Stream und gibt das entstandene Objekt zurück."
 
 #: ../../library/codecs.rst:834
 msgid ""
@@ -1034,6 +1435,10 @@ msgid ""
 "return. The :func:`read` method will never return more data than requested, "
 "but it might return less, if there is not enough available."
 msgstr ""
+"Das Argument *chars* gibt die Anzahl der zurückzugebenden dekodierten "
+"Codepoints oder Bytes an. Die Methode :func:`read` gibt nie mehr Daten "
+"zurück als angefordert, aber möglicherweise weniger, wenn nicht genug "
+"verfügbar ist."
 
 #: ../../library/codecs.rst:839
 msgid ""
@@ -1043,12 +1448,19 @@ msgid ""
 "much as possible. This parameter is intended to prevent having to decode "
 "huge files in one step."
 msgstr ""
+"Das Argument *size* gibt die ungefähre Höchstzahl kodierter Bytes oder "
+"Codepoints an, die zum Dekodieren gelesen werden. Der Dekodierer kann diese "
+"Einstellung passend anpassen. Der Standardwert -1 bedeutet, so viel wie "
+"möglich zu lesen und zu dekodieren. Dieser Parameter soll verhindern, dass "
+"riesige Dateien in einem Schritt dekodiert werden müssen."
 
 #: ../../library/codecs.rst:846
 msgid ""
 "The *firstline* flag indicates that it would be sufficient to only return "
 "the first line, if there are decoding errors on later lines."
 msgstr ""
+"Das Flag *firstline* gibt an, dass es genügen würde, nur die erste Zeile "
+"zurückzugeben, wenn es in späteren Zeilen Dekodierfehler gibt."
 
 #: ../../library/codecs.rst:850
 msgid ""
@@ -1057,67 +1469,92 @@ msgid ""
 "size, e.g.  if optional encoding endings or state markers are available on "
 "the stream, these should be read too."
 msgstr ""
+"Die Methode sollte eine gierige Lesestrategie verwenden, also so viele Daten "
+"lesen, wie es im Rahmen der Kodierungsdefinition und der angegebenen Größe "
+"erlaubt ist. Sind z. B. optionale Kodierungsenden oder Zustandsmarkierungen "
+"im Stream vorhanden, sollten auch diese gelesen werden."
 
 #: ../../library/codecs.rst:858
 msgid "Read one line from the input stream and return the decoded data."
 msgstr ""
+"Liest eine Zeile aus dem Eingabestream und gibt die dekodierten Daten zurück."
 
 #: ../../library/codecs.rst:860
 msgid ""
 "*size*, if given, is passed as size argument to the stream's :meth:`read` "
 "method."
 msgstr ""
+"*size* wird, falls angegeben, als Argument size an die Methode :meth:`read` "
+"des Streams übergeben."
 
 #: ../../library/codecs.rst:863
 msgid ""
 "If *keepends* is false line-endings will be stripped from the lines returned."
 msgstr ""
+"Ist *keepends* falsch, werden Zeilenenden aus den zurückgegebenen Zeilen "
+"entfernt."
 
 #: ../../library/codecs.rst:869
 msgid ""
 "Read all lines available on the input stream and return them as a list of "
 "lines."
 msgstr ""
+"Liest alle im Eingabestream verfügbaren Zeilen und gibt sie als Liste von "
+"Zeilen zurück."
 
 #: ../../library/codecs.rst:872
 msgid ""
 "Line-endings are implemented using the codec's :meth:`decode` method and are "
 "included in the list entries if *keepends* is true."
 msgstr ""
+"Zeilenenden werden mit der Methode :meth:`decode` des Codecs implementiert "
+"und sind in den Listeneinträgen enthalten, wenn *keepends* wahr ist."
 
 #: ../../library/codecs.rst:875
 msgid ""
 "*sizehint*, if given, is passed as the *size* argument to the "
 "stream's :meth:`read` method."
 msgstr ""
+"*sizehint* wird, falls angegeben, als Argument *size* an die "
+"Methode :meth:`read` des Streams übergeben."
 
 #: ../../library/codecs.rst:883
 msgid ""
 "Note that no stream repositioning should take place. This method is "
 "primarily intended to be able to recover from decoding errors."
 msgstr ""
+"Beachte, dass keine Neupositionierung im Stream stattfinden sollte. Diese "
+"Methode ist vor allem dafür gedacht, sich von Dekodierfehlern erholen zu "
+"können."
 
 #: ../../library/codecs.rst:887
 msgid ""
 "In addition to the above methods, the :class:`StreamReader` must also "
 "inherit all other methods and attributes from the underlying stream."
 msgstr ""
+"Zusätzlich zu den obigen Methoden muss der :class:`StreamReader` auch alle "
+"anderen Methoden und Attribute des zugrunde liegenden Streams erben."
 
 #: ../../library/codecs.rst:893
 msgid "StreamReaderWriter Objects"
-msgstr ""
+msgstr "StreamReaderWriter-Objekte"
 
 #: ../../library/codecs.rst:895
 msgid ""
 "The :class:`StreamReaderWriter` is a convenience class that allows wrapping "
 "streams which work in both read and write modes."
 msgstr ""
+"Der :class:`StreamReaderWriter` ist eine Komfortklasse, mit der sich Streams "
+"umhüllen lassen, die sowohl im Lese- als auch im Schreibmodus arbeiten."
 
 #: ../../library/codecs.rst:898 ../../library/codecs.rst:922
 msgid ""
 "The design is such that one can use the factory functions returned by "
 "the :func:`lookup` function to construct the instance."
 msgstr ""
+"Er ist so entworfen, dass man die von der Funktion :func:`lookup` "
+"zurückgegebenen Factory-Funktionen verwenden kann, um die Instanz zu "
+"erzeugen."
 
 #: ../../library/codecs.rst:904
 msgid ""
@@ -1127,6 +1564,11 @@ msgid ""
 "handling is done in the same way as defined for the stream readers and "
 "writers."
 msgstr ""
+"Erzeugt eine :class:`StreamReaderWriter`-Instanz. *stream* muss ein "
+"dateiähnliches Objekt sein. *Reader* und *Writer* müssen Factory-Funktionen "
+"oder Klassen sein, die die Schnittstelle :class:`StreamReader` "
+"bzw. :class:`StreamWriter` bereitstellen. Die Fehlerbehandlung erfolgt "
+"genauso wie für die Stream-Reader und -Writer definiert."
 
 #: ../../library/codecs.rst:909
 msgid ""
@@ -1134,16 +1576,22 @@ msgid ""
 "of :class:`StreamReader` and :class:`StreamWriter` classes. They inherit all "
 "other methods and attributes from the underlying stream."
 msgstr ""
+":class:`StreamReaderWriter`-Instanzen definieren die kombinierten "
+"Schnittstellen der Klassen :class:`StreamReader` und :class:`StreamWriter`. "
+"Sie erben alle anderen Methoden und Attribute vom zugrunde liegenden Stream."
 
 #: ../../library/codecs.rst:917
 msgid "StreamRecoder Objects"
-msgstr ""
+msgstr "StreamRecoder-Objekte"
 
 #: ../../library/codecs.rst:919
 msgid ""
 "The :class:`StreamRecoder` translates data from one encoding to another, "
 "which is sometimes useful when dealing with different encoding environments."
 msgstr ""
+"Der :class:`StreamRecoder` übersetzt Daten von einer Kodierung in eine "
+"andere, was manchmal beim Umgang mit unterschiedlichen Kodierungsumgebungen "
+"nützlich ist."
 
 #: ../../library/codecs.rst:928
 msgid ""
@@ -1152,16 +1600,23 @@ msgid ""
 "code calling :meth:`~StreamReader.read` and :meth:`~StreamWriter.write`, "
 "while *Reader* and *Writer* work on the backend — the data in *stream*."
 msgstr ""
+"Erzeugt eine :class:`StreamRecoder`-Instanz, die eine Umwandlung in beide "
+"Richtungen implementiert: *encode* und *decode* arbeiten am Frontend — den "
+"Daten, die für Code sichtbar sind, der :meth:`~StreamReader.read` "
+"und :meth:`~StreamWriter.write` aufruft — während *Reader* und *Writer* am "
+"Backend arbeiten — den Daten in *stream*."
 
 #: ../../library/codecs.rst:934
 msgid ""
 "You can use these objects to do transparent transcodings, e.g., from Latin-1 "
 "to UTF-8 and back."
 msgstr ""
+"Mit diesen Objekten kannst du transparent umkodieren, z. B. von Latin-1 nach "
+"UTF-8 und zurück."
 
 #: ../../library/codecs.rst:937
 msgid "The *stream* argument must be a file-like object."
-msgstr ""
+msgstr "Das Argument *stream* muss ein dateiähnliches Objekt sein."
 
 #: ../../library/codecs.rst:939
 msgid ""
@@ -1170,12 +1625,18 @@ msgid ""
 "providing objects of the :class:`StreamReader` and :class:`StreamWriter` "
 "interface respectively."
 msgstr ""
+"Die Argumente *encode* und *decode* müssen der Schnittstelle :class:`Codec` "
+"entsprechen. *Reader* und *Writer* müssen Factory-Funktionen oder Klassen "
+"sein, die Objekte der Schnittstelle :class:`StreamReader` "
+"bzw. :class:`StreamWriter` liefern."
 
 #: ../../library/codecs.rst:944
 msgid ""
 "Error handling is done in the same way as defined for the stream readers and "
 "writers."
 msgstr ""
+"Die Fehlerbehandlung erfolgt genauso wie für die Stream-Reader und -Writer "
+"definiert."
 
 #: ../../library/codecs.rst:948
 msgid ""
@@ -1183,10 +1644,13 @@ msgid ""
 "of :class:`StreamReader` and :class:`StreamWriter` classes. They inherit all "
 "other methods and attributes from the underlying stream."
 msgstr ""
+":class:`StreamRecoder`-Instanzen definieren die kombinierten Schnittstellen "
+"der Klassen :class:`StreamReader` und :class:`StreamWriter`. Sie erben alle "
+"anderen Methoden und Attribute vom zugrunde liegenden Stream."
 
 #: ../../library/codecs.rst:956
 msgid "Encodings and Unicode"
-msgstr ""
+msgstr "Kodierungen und Unicode"
 
 #: ../../library/codecs.rst:958
 msgid ""
@@ -1199,6 +1663,15 @@ msgid ""
 "*decoding*. There are a variety of different text serialisation codecs, "
 "which are collectivity referred to as :term:`text encodings <text encoding>`."
 msgstr ""
+"Strings werden intern als Folgen von Codepoints im Bereich ``U+0000``--"
+"``U+10FFFF`` gespeichert. (Mehr zur Implementierung in :pep:`393`.) Sobald "
+"ein String-Objekt außerhalb von CPU und Speicher verwendet wird, werden die "
+"Bytereihenfolge und die Art, wie diese Arrays als Bytes gespeichert werden, "
+"zum Thema. Wie bei anderen Codecs heißt das Serialisieren eines Strings in "
+"eine Bytefolge *Kodieren* und das Wiederherstellen des Strings aus der "
+"Bytefolge *Dekodieren*. Es gibt eine Vielzahl verschiedener Codecs zur "
+"Textserialisierung, die zusammen als :term:`Textkodierungen <text encoding>` "
+"bezeichnet werden."
 
 #: ../../library/codecs.rst:968
 msgid ""
@@ -1210,6 +1683,13 @@ msgid ""
 "``UnicodeEncodeError: 'latin-1' codec can't encode character '\\u1234' in "
 "position 3: ordinal not in range(256)``."
 msgstr ""
+"Die einfachste Textkodierung (``'latin-1'`` oder ``'iso-8859-1'`` genannt) "
+"bildet die Codepoints 0--255 auf die Bytes ``0x0``--``0xff`` ab. Ein String-"
+"Objekt mit Codepoints oberhalb von ``U+00FF`` lässt sich mit diesem Codec "
+"also nicht kodieren. Ein Versuch löst einen :exc:`UnicodeEncodeError` aus, "
+"der etwa so aussieht (die Details der Fehlermeldung können abweichen): "
+"``UnicodeEncodeError: 'latin-1' codec can't encode character '\\u1234' in "
+"position 3: ordinal not in range(256)``."
 
 #: ../../library/codecs.rst:976
 msgid ""
@@ -1220,6 +1700,13 @@ msgid ""
 "used primarily on Windows). There's a string constant with 256 characters "
 "that shows you which character is mapped to which byte value."
 msgstr ""
+"Es gibt eine weitere Gruppe von Kodierungen (die sogenannten Charmap-"
+"Kodierungen), die eine andere Teilmenge aller Unicode-Codepoints wählen und "
+"festlegen, wie diese Codepoints auf die Bytes ``0x0``--``0xff`` abgebildet "
+"werden. Wie das gemacht wird, siehst du, wenn du z. B. :file:`encodings/"
+"cp1252.py` öffnest (eine Kodierung, die vor allem unter Windows verwendet "
+"wird). Dort gibt es eine String-Konstante mit 256 Zeichen, die zeigt, "
+"welches Zeichen auf welchen Bytewert abgebildet wird."
 
 #: ../../library/codecs.rst:983
 msgid ""
@@ -1244,6 +1731,29 @@ msgid ""
 "When the first character of a ``UTF-16`` or ``UTF-32`` byte sequence is "
 "``U+FFFE``, the bytes have to be swapped on decoding."
 msgstr ""
+"Alle diese Kodierungen können nur 256 der 1114112 in Unicode definierten "
+"Codepoints kodieren. Ein einfacher und direkter Weg, jeden Unicode-Codepoint "
+"zu speichern, ist, jeden Codepoint als vier aufeinanderfolgende Bytes "
+"abzulegen. Dafür gibt es zwei Möglichkeiten: die Bytes in Big-Endian- oder "
+"in Little-Endian-Reihenfolge zu speichern. Diese beiden Kodierungen heißen "
+"``UTF-32-BE`` bzw. ``UTF-32-LE``. Ihr Nachteil ist, dass du zum Beispiel bei "
+"Verwendung von ``UTF-32-BE`` auf einer Little-Endian-Maschine beim Kodieren "
+"und Dekodieren immer Bytes vertauschen musst. Die Codecs ``UTF-16`` und "
+"``UTF-32`` von Python vermeiden dieses Problem, indem sie die native "
+"Bytereihenfolge der Plattform verwenden, wenn kein BOM vorhanden ist. Python "
+"folgt der vorherrschenden Plattformpraxis, sodass Daten in nativer "
+"Bytereihenfolge ohne überflüssiges Vertauschen von Bytes hin- und "
+"zurückgewandelt werden, auch wenn der Unicode-Standard bei nicht angegebener "
+"Bytereihenfolge Big-Endian annimmt. Werden diese Bytes von einer CPU mit "
+"anderer Bytereihenfolge gelesen, müssen sie vertauscht werden. Um die "
+"Bytereihenfolge einer ``UTF-16``- oder ``UTF-32``-Bytefolge erkennen zu "
+"können, wird ein BOM („Byte Order Mark“) verwendet. Das ist das Unicode-"
+"Zeichen ``U+FEFF``. Dieses Zeichen kann jeder ``UTF-16``- oder ``UTF-32``-"
+"Bytefolge vorangestellt werden. Die Version dieses Zeichens mit vertauschten "
+"Bytes (``0xFFFE``) ist ein ungültiges Zeichen, das in einem Unicode-Text "
+"nicht vorkommen darf. Ist das erste Zeichen einer ``UTF-16``- oder "
+"``UTF-32``-Bytefolge ``U+FFFE``, müssen die Bytes beim Dekodieren vertauscht "
+"werden."
 
 #: ../../library/codecs.rst:1004
 msgid ""
@@ -1258,6 +1768,16 @@ msgid ""
 "string; as a ``ZERO WIDTH NO-BREAK SPACE`` it's a normal character that will "
 "be decoded like any other."
 msgstr ""
+"Leider hatte das Zeichen ``U+FEFF`` einen zweiten Zweck als ``ZERO WIDTH NO-"
+"BREAK SPACE``: ein Zeichen ohne Breite, das keine Worttrennung zulässt. Es "
+"kann z. B. einem Ligaturalgorithmus Hinweise geben. Mit Unicode 4.0 wurde "
+"die Verwendung von ``U+FEFF`` als ``ZERO WIDTH NO-BREAK SPACE`` als veraltet "
+"markiert (wobei ``U+2060`` (``WORD JOINER``) diese Rolle übernimmt). "
+"Trotzdem muss Unicode-Software ``U+FEFF`` in beiden Rollen verarbeiten "
+"können: Als BOM dient es dazu, das Speicherlayout der kodierten Bytes zu "
+"bestimmen, und verschwindet, sobald die Bytefolge in einen String dekodiert "
+"wurde. Als ``ZERO WIDTH NO-BREAK SPACE`` ist es ein normales Zeichen, das "
+"wie jedes andere dekodiert wird."
 
 #: ../../library/codecs.rst:1014
 msgid ""
@@ -1269,51 +1789,61 @@ msgid ""
 "bit. Unicode characters are encoded like this (with x being payload bits, "
 "which when concatenated give the Unicode character):"
 msgstr ""
+"Es gibt eine weitere Kodierung, die den gesamten Bereich der Unicode-Zeichen "
+"kodieren kann: UTF-8. UTF-8 ist eine 8-Bit-Kodierung, daher gibt es bei "
+"UTF-8 keine Probleme mit der Bytereihenfolge. Jedes Byte einer UTF-8-"
+"Bytefolge besteht aus zwei Teilen: Markierungsbits (den höchstwertigen Bits) "
+"und Nutzdatenbits. Die Markierungsbits sind eine Folge von null bis vier "
+"``1``-Bits, gefolgt von einem ``0``-Bit. Unicode-Zeichen werden so kodiert "
+"(wobei x Nutzdatenbits sind, die aneinandergereiht das Unicode-Zeichen "
+"ergeben):"
 
 #: ../../library/codecs.rst:1023
 msgid "Range"
-msgstr ""
+msgstr "Bereich"
 
 #: ../../library/codecs.rst:1023
 msgid "Encoding"
-msgstr ""
+msgstr "Kodierung"
 
 #: ../../library/codecs.rst:1025
 msgid "``U-00000000`` ... ``U-0000007F``"
-msgstr ""
+msgstr "``U-00000000`` ... ``U-0000007F``"
 
 #: ../../library/codecs.rst:1025
 msgid "0xxxxxxx"
-msgstr ""
+msgstr "0xxxxxxx"
 
 #: ../../library/codecs.rst:1027
 msgid "``U-00000080`` ... ``U-000007FF``"
-msgstr ""
+msgstr "``U-00000080`` ... ``U-000007FF``"
 
 #: ../../library/codecs.rst:1027
 msgid "110xxxxx 10xxxxxx"
-msgstr ""
+msgstr "110xxxxx 10xxxxxx"
 
 #: ../../library/codecs.rst:1029
 msgid "``U-00000800`` ... ``U-0000FFFF``"
-msgstr ""
+msgstr "``U-00000800`` ... ``U-0000FFFF``"
 
 #: ../../library/codecs.rst:1029
 msgid "1110xxxx 10xxxxxx 10xxxxxx"
-msgstr ""
+msgstr "1110xxxx 10xxxxxx 10xxxxxx"
 
 #: ../../library/codecs.rst:1031
 msgid "``U-00010000`` ... ``U-0010FFFF``"
-msgstr ""
+msgstr "``U-00010000`` ... ``U-0010FFFF``"
 
 #: ../../library/codecs.rst:1031
 msgid "11110xxx 10xxxxxx 10xxxxxx 10xxxxxx"
-msgstr ""
+msgstr "11110xxx 10xxxxxx 10xxxxxx 10xxxxxx"
 
 #: ../../library/codecs.rst:1034
 msgid ""
 "The least significant bit of the Unicode character is the rightmost x bit."
 msgstr ""
+"Das niederwertigste Bit des Unicode-Zeichens ist das am weitesten rechts "
+"stehende x-Bit."
 
 #: ../../library/codecs.rst:1036
 msgid ""
@@ -1321,6 +1851,9 @@ msgid ""
 "character in the decoded string (even if it's the first character) is "
 "treated as a ``ZERO WIDTH NO-BREAK SPACE``."
 msgstr ""
+"Da UTF-8 eine 8-Bit-Kodierung ist, ist kein BOM erforderlich, und jedes "
+"Zeichen ``U+FEFF`` im dekodierten String (auch wenn es das erste Zeichen "
+"ist) wird als ``ZERO WIDTH NO-BREAK SPACE`` behandelt."
 
 #: ../../library/codecs.rst:1040
 msgid ""
@@ -1335,18 +1868,29 @@ msgid ""
 "``0xef``, ``0xbb``, ``0xbf``) is written. As it's rather improbable that any "
 "charmap encoded file starts with these byte values (which would e.g. map to"
 msgstr ""
+"Ohne externe Informationen lässt sich nicht zuverlässig bestimmen, mit "
+"welcher Kodierung ein String kodiert wurde. Jede Charmap-Kodierung kann jede "
+"beliebige Bytefolge dekodieren. Mit UTF-8 geht das aber nicht, da UTF-8-"
+"Bytefolgen eine Struktur haben, die keine beliebigen Bytefolgen zulässt. Um "
+"die Zuverlässigkeit zu erhöhen, mit der sich eine UTF-8-Kodierung erkennen "
+"lässt, hat Microsoft für sein Programm Notepad eine Variante von UTF-8 "
+"erfunden (die Python ``\"utf-8-sig\"`` nennt): Bevor eines der Unicode-"
+"Zeichen in die Datei geschrieben wird, wird ein UTF-8-kodiertes BOM "
+"geschrieben (das als Bytefolge so aussieht: ``0xef``, ``0xbb``, ``0xbf``). "
+"Da es recht unwahrscheinlich ist, dass eine Charmap-kodierte Datei mit "
+"diesen Bytewerten beginnt (die z. B. in iso-8859-1 auf"
 
 #: ../../library/codecs.rst:1052
 msgid "LATIN SMALL LETTER I WITH DIAERESIS"
-msgstr ""
+msgstr "LATIN SMALL LETTER I WITH DIAERESIS"
 
 #: ../../library/codecs.rst:1053
 msgid "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"
-msgstr ""
+msgstr "RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"
 
 #: ../../library/codecs.rst:1054
 msgid "INVERTED QUESTION MARK"
-msgstr ""
+msgstr "INVERTED QUESTION MARK"
 
 #: ../../library/codecs.rst:1056
 msgid ""
@@ -1359,10 +1903,19 @@ msgid ""
 "three bytes if they appear as the first three bytes in the file. In UTF-8, "
 "the use of the BOM is discouraged and should generally be avoided."
 msgstr ""
+"abgebildet würden), erhöht das die Wahrscheinlichkeit, dass eine ``utf-8-"
+"sig``-Kodierung anhand der Bytefolge richtig erraten werden kann. Hier wird "
+"das BOM also nicht verwendet, um die Bytereihenfolge bei der Erzeugung der "
+"Bytefolge zu bestimmen, sondern als Signatur, die beim Erraten der Kodierung "
+"hilft. Beim Kodieren schreibt der Codec utf-8-sig ``0xef``, ``0xbb``, "
+"``0xbf`` als die ersten drei Bytes in die Datei. Beim Dekodieren überspringt "
+"``utf-8-sig`` diese drei Bytes, wenn sie die ersten drei Bytes der Datei "
+"sind. In UTF-8 wird von der Verwendung des BOM abgeraten, man sollte es im "
+"Allgemeinen vermeiden."
 
 #: ../../library/codecs.rst:1069
 msgid "Standard Encodings"
-msgstr ""
+msgstr "Standardkodierungen"
 
 #: ../../library/codecs.rst:1071
 msgid ""
@@ -1376,12 +1929,26 @@ msgid ""
 "normalized by :func:`~encodings.normalize_encoding`. For example, "
 "``'utf-8'`` is a valid alias for the ``'utf_8'`` codec."
 msgstr ""
+"Python bringt eine Reihe integrierter Codecs mit, die entweder als C-"
+"Funktionen oder mit Dictionaries als Zuordnungstabellen implementiert sind. "
+"Die folgende Tabelle listet die Codecs nach Namen auf, zusammen mit einigen "
+"gängigen Aliasen und den Sprachen, für die die Kodierung wahrscheinlich "
+"verwendet wird. Weder die Liste der Aliase noch die der Sprachen erhebt "
+"Anspruch auf Vollständigkeit. Beachte, dass Schreibvarianten, die sich nur "
+"in der Groß- und Kleinschreibung unterscheiden oder ein Leerzeichen oder "
+"einen Bindestrich statt eines Unterstrichs verwenden, ebenfalls gültige "
+"Aliase sind, weil sie nach der Normalisierung "
+"durch :func:`~encodings.normalize_encoding` gleichwertig sind. Zum Beispiel "
+"ist ``'utf-8'`` ein gültiger Alias für den Codec ``'utf_8'``."
 
 #: ../../library/codecs.rst:1083
 msgid ""
 "The below table lists the most common aliases, for a complete list refer to "
 "the source :source:`aliases.py <Lib/encodings/aliases.py>` file."
 msgstr ""
+"Die folgende Tabelle listet die gängigsten Aliase auf. Eine vollständige "
+"Liste findest du in der Quelldatei :source:`aliases.py <Lib/encodings/"
+"aliases.py>`."
 
 #: ../../library/codecs.rst:1086
 msgid ""
@@ -1389,6 +1956,9 @@ msgid ""
 "codecs listed in the following table are guaranteed to exist on other "
 "platforms."
 msgstr ""
+"Unter Windows sind ``cpXXX``-Codecs für alle Codepages verfügbar. Auf "
+"anderen Plattformen ist aber nur die Existenz der in der folgenden Tabelle "
+"aufgeführten Codecs garantiert."
 
 #: ../../library/codecs.rst:1092
 msgid ""
@@ -1399,10 +1969,18 @@ msgid ""
 "utf16, utf-32, utf32, and the same using underscores instead of dashes. "
 "Using alternative aliases for these encodings may result in slower execution."
 msgstr ""
+"Einige gängige Kodierungen können den Mechanismus zum Nachschlagen von "
+"Codecs umgehen, um die Leistung zu verbessern. Diese "
+"Optimierungsmöglichkeiten erkennt CPython nur für eine begrenzte Menge von "
+"Aliasen (ohne Beachtung der Groß- und Kleinschreibung): utf-8, utf8, "
+"latin-1, latin1, iso-8859-1, iso8859-1, mbcs (nur Windows), ascii, us-ascii, "
+"utf-16, utf16, utf-32, utf32 sowie dieselben mit Unterstrichen statt "
+"Bindestrichen. Die Verwendung alternativer Aliase für diese Kodierungen kann "
+"zu langsamerer Ausführung führen."
 
 #: ../../library/codecs.rst:1100
 msgid "Optimization opportunity recognized for us-ascii."
-msgstr ""
+msgstr "Optimierungsmöglichkeit für us-ascii wird erkannt."
 
 #: ../../library/codecs.rst:1103
 msgid ""
@@ -1411,325 +1989,332 @@ msgid ""
 "in the assignment of characters to code positions. For the European "
 "languages in particular, the following variants typically exist:"
 msgstr ""
+"Viele der Zeichensätze unterstützen dieselben Sprachen. Sie unterscheiden "
+"sich in einzelnen Zeichen (z. B. ob das EURO-ZEICHEN unterstützt wird) und "
+"in der Zuordnung von Zeichen zu Codepositionen. Insbesondere für die "
+"europäischen Sprachen gibt es typischerweise folgende Varianten:"
 
 #: ../../library/codecs.rst:1108
 msgid "an ISO 8859 codeset"
-msgstr ""
+msgstr "ein ISO-8859-Zeichensatz"
 
 #: ../../library/codecs.rst:1110
 msgid ""
 "a Microsoft Windows code page, which is typically derived from an 8859 "
 "codeset, but replaces control characters with additional graphic characters"
 msgstr ""
+"eine Microsoft-Windows-Codepage, die typischerweise von einem 8859-"
+"Zeichensatz abgeleitet ist, aber Steuerzeichen durch zusätzliche grafische "
+"Zeichen ersetzt"
 
 #: ../../library/codecs.rst:1113
 msgid "an IBM EBCDIC code page"
-msgstr ""
+msgstr "eine IBM-EBCDIC-Codepage"
 
 #: ../../library/codecs.rst:1115
 msgid "an IBM PC code page, which is ASCII compatible"
-msgstr ""
+msgstr "eine IBM-PC-Codepage, die ASCII-kompatibel ist"
 
 #: ../../library/codecs.rst:1120 ../../library/codecs.rst:1379
 #: ../../library/codecs.rst:1468 ../../library/codecs.rst:1553
 msgid "Codec"
-msgstr ""
+msgstr "Codec"
 
 #: ../../library/codecs.rst:1120 ../../library/codecs.rst:1379
 #: ../../library/codecs.rst:1468 ../../library/codecs.rst:1553
 msgid "Aliases"
-msgstr ""
+msgstr "Aliase"
 
 #: ../../library/codecs.rst:1120
 msgid "Languages"
-msgstr ""
+msgstr "Sprachen"
 
 #: ../../library/codecs.rst:1122
 msgid "ascii"
-msgstr ""
+msgstr "ascii"
 
 #: ../../library/codecs.rst:1122
 msgid "646, us-ascii"
-msgstr ""
+msgstr "646, us-ascii"
 
 #: ../../library/codecs.rst:1122 ../../library/codecs.rst:1128
 #: ../../library/codecs.rst:1136
 msgid "English"
-msgstr ""
+msgstr "Englisch"
 
 #: ../../library/codecs.rst:1124
 msgid "big5"
-msgstr ""
+msgstr "big5"
 
 #: ../../library/codecs.rst:1124
 msgid "big5-tw, csbig5"
-msgstr ""
+msgstr "big5-tw, csbig5"
 
 #: ../../library/codecs.rst:1124 ../../library/codecs.rst:1126
 #: ../../library/codecs.rst:1185
 msgid "Traditional Chinese"
-msgstr ""
+msgstr "Traditionelles Chinesisch"
 
 #: ../../library/codecs.rst:1126
 msgid "big5hkscs"
-msgstr ""
+msgstr "big5hkscs"
 
 #: ../../library/codecs.rst:1126
 msgid "big5-hkscs, hkscs"
-msgstr ""
+msgstr "big5-hkscs, hkscs"
 
 #: ../../library/codecs.rst:1128
 msgid "cp037"
-msgstr ""
+msgstr "cp037"
 
 #: ../../library/codecs.rst:1128
 msgid "IBM037, IBM039"
-msgstr ""
+msgstr "IBM037, IBM039"
 
 #: ../../library/codecs.rst:1130
 msgid "cp273"
-msgstr ""
+msgstr "cp273"
 
 #: ../../library/codecs.rst:1130
 msgid "273, IBM273, csIBM273"
-msgstr ""
+msgstr "273, IBM273, csIBM273"
 
 #: ../../library/codecs.rst:1130
 msgid "German"
-msgstr ""
+msgstr "Deutsch"
 
 #: ../../library/codecs.rst:1134
 msgid "cp424"
-msgstr ""
+msgstr "cp424"
 
 #: ../../library/codecs.rst:1134
 msgid "EBCDIC-CP-HE, IBM424"
-msgstr ""
+msgstr "EBCDIC-CP-HE, IBM424"
 
 #: ../../library/codecs.rst:1134 ../../library/codecs.rst:1154
 #: ../../library/codecs.rst:1164 ../../library/codecs.rst:1208
 #: ../../library/codecs.rst:1271
 msgid "Hebrew"
-msgstr ""
+msgstr "Hebräisch"
 
 #: ../../library/codecs.rst:1136
 msgid "cp437"
-msgstr ""
+msgstr "cp437"
 
 #: ../../library/codecs.rst:1136
 msgid "437, IBM437"
-msgstr ""
+msgstr "437, IBM437"
 
 #: ../../library/codecs.rst:1138
 msgid "cp500"
-msgstr ""
+msgstr "cp500"
 
 #: ../../library/codecs.rst:1138
 msgid "EBCDIC-CP-BE, EBCDIC-CP-CH, IBM500"
-msgstr ""
+msgstr "EBCDIC-CP-BE, EBCDIC-CP-CH, IBM500"
 
 #: ../../library/codecs.rst:1138 ../../library/codecs.rst:1147
 #: ../../library/codecs.rst:1158 ../../library/codecs.rst:1195
 #: ../../library/codecs.rst:1202 ../../library/codecs.rst:1255
 #: ../../library/codecs.rst:1283 ../../library/codecs.rst:1311
 msgid "Western Europe"
-msgstr ""
+msgstr "Westeuropa"
 
 #: ../../library/codecs.rst:1141
 msgid "cp720"
-msgstr ""
+msgstr "cp720"
 
 #: ../../library/codecs.rst:1141 ../../library/codecs.rst:1168
 #: ../../library/codecs.rst:1210 ../../library/codecs.rst:1267
 msgid "Arabic"
-msgstr ""
+msgstr "Arabisch"
 
 #: ../../library/codecs.rst:1143
 msgid "cp737"
-msgstr ""
+msgstr "cp737"
 
 #: ../../library/codecs.rst:1143 ../../library/codecs.rst:1174
 #: ../../library/codecs.rst:1178 ../../library/codecs.rst:1204
 #: ../../library/codecs.rst:1269 ../../library/codecs.rst:1304
 msgid "Greek"
-msgstr ""
+msgstr "Griechisch"
 
 #: ../../library/codecs.rst:1145
 msgid "cp775"
-msgstr ""
+msgstr "cp775"
 
 #: ../../library/codecs.rst:1145
 msgid "IBM775"
-msgstr ""
+msgstr "IBM775"
 
 #: ../../library/codecs.rst:1145 ../../library/codecs.rst:1212
 #: ../../library/codecs.rst:1279
 msgid "Baltic languages"
-msgstr ""
+msgstr "Baltische Sprachen"
 
 #: ../../library/codecs.rst:1147
 msgid "cp850"
-msgstr ""
+msgstr "cp850"
 
 #: ../../library/codecs.rst:1147
 msgid "850, IBM850"
-msgstr ""
+msgstr "850, IBM850"
 
 #: ../../library/codecs.rst:1149
 msgid "cp852"
-msgstr ""
+msgstr "cp852"
 
 #: ../../library/codecs.rst:1149
 msgid "852, IBM852"
-msgstr ""
+msgstr "852, IBM852"
 
 #: ../../library/codecs.rst:1149 ../../library/codecs.rst:1197
 #: ../../library/codecs.rst:1258 ../../library/codecs.rst:1308
 msgid "Central and Eastern Europe"
-msgstr ""
+msgstr "Mittel- und Osteuropa"
 
 #: ../../library/codecs.rst:1151
 msgid "cp855"
-msgstr ""
+msgstr "cp855"
 
 #: ../../library/codecs.rst:1151
 msgid "855, IBM855"
-msgstr ""
+msgstr "855, IBM855"
 
 #: ../../library/codecs.rst:1151 ../../library/codecs.rst:1199
 #: ../../library/codecs.rst:1264 ../../library/codecs.rst:1301
 msgid "Belarusian, Bulgarian, Macedonian, Russian, Serbian"
-msgstr ""
+msgstr "Belarussisch, Bulgarisch, Mazedonisch, Russisch, Serbisch"
 
 #: ../../library/codecs.rst:1154
 msgid "cp856"
-msgstr ""
+msgstr "cp856"
 
 #: ../../library/codecs.rst:1156
 msgid "cp857"
-msgstr ""
+msgstr "cp857"
 
 #: ../../library/codecs.rst:1156
 msgid "857, IBM857"
-msgstr ""
+msgstr "857, IBM857"
 
 #: ../../library/codecs.rst:1156 ../../library/codecs.rst:1189
 #: ../../library/codecs.rst:1206 ../../library/codecs.rst:1273
 #: ../../library/codecs.rst:1313
 msgid "Turkish"
-msgstr ""
+msgstr "Türkisch"
 
 #: ../../library/codecs.rst:1158
 msgid "cp858"
-msgstr ""
+msgstr "cp858"
 
 #: ../../library/codecs.rst:1158
 msgid "858, IBM00858"
-msgstr ""
+msgstr "858, IBM00858"
 
 #: ../../library/codecs.rst:1160
 msgid "cp860"
-msgstr ""
+msgstr "cp860"
 
 #: ../../library/codecs.rst:1160
 msgid "860, IBM860"
-msgstr ""
+msgstr "860, IBM860"
 
 #: ../../library/codecs.rst:1160
 msgid "Portuguese"
-msgstr ""
+msgstr "Portugiesisch"
 
 #: ../../library/codecs.rst:1162
 msgid "cp861"
-msgstr ""
+msgstr "cp861"
 
 #: ../../library/codecs.rst:1162
 msgid "861, CP-IS, IBM861"
-msgstr ""
+msgstr "861, CP-IS, IBM861"
 
 #: ../../library/codecs.rst:1162 ../../library/codecs.rst:1306
 msgid "Icelandic"
-msgstr ""
+msgstr "Isländisch"
 
 #: ../../library/codecs.rst:1164
 msgid "cp862"
-msgstr ""
+msgstr "cp862"
 
 #: ../../library/codecs.rst:1164
 msgid "862, IBM862"
-msgstr ""
+msgstr "862, IBM862"
 
 #: ../../library/codecs.rst:1166
 msgid "cp863"
-msgstr ""
+msgstr "cp863"
 
 #: ../../library/codecs.rst:1166
 msgid "863, IBM863"
-msgstr ""
+msgstr "863, IBM863"
 
 #: ../../library/codecs.rst:1166
 msgid "Canadian"
-msgstr ""
+msgstr "Kanadisch"
 
 #: ../../library/codecs.rst:1168
 msgid "cp864"
-msgstr ""
+msgstr "cp864"
 
 #: ../../library/codecs.rst:1168
 msgid "IBM864"
-msgstr ""
+msgstr "IBM864"
 
 #: ../../library/codecs.rst:1170
 msgid "cp865"
-msgstr ""
+msgstr "cp865"
 
 #: ../../library/codecs.rst:1170
 msgid "865, IBM865"
-msgstr ""
+msgstr "865, IBM865"
 
 #: ../../library/codecs.rst:1170
 msgid "Danish, Norwegian"
-msgstr ""
+msgstr "Dänisch, Norwegisch"
 
 #: ../../library/codecs.rst:1172
 msgid "cp866"
-msgstr ""
+msgstr "cp866"
 
 #: ../../library/codecs.rst:1172
 msgid "866, IBM866"
-msgstr ""
+msgstr "866, IBM866"
 
 #: ../../library/codecs.rst:1172 ../../library/codecs.rst:1289
 msgid "Russian"
-msgstr ""
+msgstr "Russisch"
 
 #: ../../library/codecs.rst:1174
 msgid "cp869"
-msgstr ""
+msgstr "cp869"
 
 #: ../../library/codecs.rst:1174
 msgid "869, CP-GR, IBM869"
-msgstr ""
+msgstr "869, CP-GR, IBM869"
 
 #: ../../library/codecs.rst:1176
 msgid "cp874"
-msgstr ""
+msgstr "cp874"
 
 #: ../../library/codecs.rst:1176
 msgid "Thai"
-msgstr ""
+msgstr "Thailändisch"
 
 #: ../../library/codecs.rst:1178
 msgid "cp875"
-msgstr ""
+msgstr "cp875"
 
 #: ../../library/codecs.rst:1180
 msgid "cp932"
-msgstr ""
+msgstr "cp932"
 
 #: ../../library/codecs.rst:1180
 msgid "932, ms932, mskanji, ms-kanji, windows-31j"
-msgstr ""
+msgstr "932, ms932, mskanji, ms-kanji, windows-31j"
 
 #: ../../library/codecs.rst:1180 ../../library/codecs.rst:1216
 #: ../../library/codecs.rst:1218 ../../library/codecs.rst:1220
@@ -1738,542 +2323,545 @@ msgstr ""
 #: ../../library/codecs.rst:1250 ../../library/codecs.rst:1318
 #: ../../library/codecs.rst:1321 ../../library/codecs.rst:1324
 msgid "Japanese"
-msgstr ""
+msgstr "Japanisch"
 
 #: ../../library/codecs.rst:1183
 msgid "cp949"
-msgstr ""
+msgstr "cp949"
 
 #: ../../library/codecs.rst:1183
 msgid "949, ms949, uhc"
-msgstr ""
+msgstr "949, ms949, uhc"
 
 #: ../../library/codecs.rst:1183 ../../library/codecs.rst:1222
 #: ../../library/codecs.rst:1252 ../../library/codecs.rst:1287
 msgid "Korean"
-msgstr ""
+msgstr "Koreanisch"
 
 #: ../../library/codecs.rst:1185
 msgid "cp950"
-msgstr ""
+msgstr "cp950"
 
 #: ../../library/codecs.rst:1185
 msgid "950, ms950"
-msgstr ""
+msgstr "950, ms950"
 
 #: ../../library/codecs.rst:1187
 msgid "cp1006"
-msgstr ""
+msgstr "cp1006"
 
 #: ../../library/codecs.rst:1187
 msgid "Urdu"
-msgstr ""
+msgstr "Urdu"
 
 #: ../../library/codecs.rst:1189
 msgid "cp1026"
-msgstr ""
+msgstr "cp1026"
 
 #: ../../library/codecs.rst:1189
 msgid "ibm1026"
-msgstr ""
+msgstr "ibm1026"
 
 #: ../../library/codecs.rst:1191
 msgid "cp1125"
-msgstr ""
+msgstr "cp1125"
 
 #: ../../library/codecs.rst:1191
 msgid "1125, ibm1125, cp866u, ruscii"
-msgstr ""
+msgstr "1125, ibm1125, cp866u, ruscii"
 
 #: ../../library/codecs.rst:1191 ../../library/codecs.rst:1295
 msgid "Ukrainian"
-msgstr ""
+msgstr "Ukrainisch"
 
 #: ../../library/codecs.rst:1195
 msgid "cp1140"
-msgstr ""
+msgstr "cp1140"
 
 #: ../../library/codecs.rst:1195
 msgid "IBM01140"
-msgstr ""
+msgstr "IBM01140"
 
 #: ../../library/codecs.rst:1197
 msgid "cp1250"
-msgstr ""
+msgstr "cp1250"
 
 #: ../../library/codecs.rst:1197
 msgid "windows-1250"
-msgstr ""
+msgstr "windows-1250"
 
 #: ../../library/codecs.rst:1199
 msgid "cp1251"
-msgstr ""
+msgstr "cp1251"
 
 #: ../../library/codecs.rst:1199
 msgid "windows-1251"
-msgstr ""
+msgstr "windows-1251"
 
 #: ../../library/codecs.rst:1202
 msgid "cp1252"
-msgstr ""
+msgstr "cp1252"
 
 #: ../../library/codecs.rst:1202
 msgid "windows-1252"
-msgstr ""
+msgstr "windows-1252"
 
 #: ../../library/codecs.rst:1204
 msgid "cp1253"
-msgstr ""
+msgstr "cp1253"
 
 #: ../../library/codecs.rst:1204
 msgid "windows-1253"
-msgstr ""
+msgstr "windows-1253"
 
 #: ../../library/codecs.rst:1206
 msgid "cp1254"
-msgstr ""
+msgstr "cp1254"
 
 #: ../../library/codecs.rst:1206
 msgid "windows-1254"
-msgstr ""
+msgstr "windows-1254"
 
 #: ../../library/codecs.rst:1208
 msgid "cp1255"
-msgstr ""
+msgstr "cp1255"
 
 #: ../../library/codecs.rst:1208
 msgid "windows-1255"
-msgstr ""
+msgstr "windows-1255"
 
 #: ../../library/codecs.rst:1210
 msgid "cp1256"
-msgstr ""
+msgstr "cp1256"
 
 #: ../../library/codecs.rst:1210
 msgid "windows-1256"
-msgstr ""
+msgstr "windows-1256"
 
 #: ../../library/codecs.rst:1212
 msgid "cp1257"
-msgstr ""
+msgstr "cp1257"
 
 #: ../../library/codecs.rst:1212
 msgid "windows-1257"
-msgstr ""
+msgstr "windows-1257"
 
 #: ../../library/codecs.rst:1214
 msgid "cp1258"
-msgstr ""
+msgstr "cp1258"
 
 #: ../../library/codecs.rst:1214
 msgid "windows-1258"
-msgstr ""
+msgstr "windows-1258"
 
 #: ../../library/codecs.rst:1214
 msgid "Vietnamese"
-msgstr ""
+msgstr "Vietnamesisch"
 
 #: ../../library/codecs.rst:1216
 msgid "euc_jp"
-msgstr ""
+msgstr "euc_jp"
 
 #: ../../library/codecs.rst:1216
 msgid "eucjp, ujis, u-jis"
-msgstr ""
+msgstr "eucjp, ujis, u-jis"
 
 #: ../../library/codecs.rst:1218
 msgid "euc_jis_2004"
-msgstr ""
+msgstr "euc_jis_2004"
 
 #: ../../library/codecs.rst:1218
 msgid "jisx0213, eucjis2004"
-msgstr ""
+msgstr "jisx0213, eucjis2004"
 
 #: ../../library/codecs.rst:1220
 msgid "euc_jisx0213"
-msgstr ""
+msgstr "euc_jisx0213"
 
 #: ../../library/codecs.rst:1220
 msgid "eucjisx0213"
-msgstr ""
+msgstr "eucjisx0213"
 
 #: ../../library/codecs.rst:1222
 msgid "euc_kr"
-msgstr ""
+msgstr "euc_kr"
 
 #: ../../library/codecs.rst:1222
 msgid "euckr, korean, ksc5601, ks_c-5601, ks_c-5601-1987, ksx1001, ks_x-1001"
-msgstr ""
+msgstr "euckr, korean, ksc5601, ks_c-5601, ks_c-5601-1987, ksx1001, ks_x-1001"
 
 #: ../../library/codecs.rst:1226
 msgid "gb2312"
-msgstr ""
+msgstr "gb2312"
 
 #: ../../library/codecs.rst:1226
 msgid ""
 "chinese, csiso58gb231280, euc-cn, euccn, eucgb2312-cn, gb2312-1980, "
 "gb2312-80, iso-ir-58"
 msgstr ""
+"chinese, csiso58gb231280, euc-cn, euccn, eucgb2312-cn, gb2312-1980, "
+"gb2312-80, iso-ir-58"
 
 #: ../../library/codecs.rst:1226 ../../library/codecs.rst:1235
 msgid "Simplified Chinese"
-msgstr ""
+msgstr "Vereinfachtes Chinesisch"
 
 #: ../../library/codecs.rst:1231
 msgid "gbk"
-msgstr ""
+msgstr "gbk"
 
 #: ../../library/codecs.rst:1231
 msgid "936, cp936, ms936"
-msgstr ""
+msgstr "936, cp936, ms936"
 
 #: ../../library/codecs.rst:1231 ../../library/codecs.rst:1233
 msgid "Unified Chinese"
-msgstr ""
+msgstr "Vereinheitlichtes Chinesisch"
 
 #: ../../library/codecs.rst:1233
 msgid "gb18030"
-msgstr ""
+msgstr "gb18030"
 
 #: ../../library/codecs.rst:1233
 msgid "gb18030-2000"
-msgstr ""
+msgstr "gb18030-2000"
 
 #: ../../library/codecs.rst:1235
 msgid "hz"
-msgstr ""
+msgstr "hz"
 
 #: ../../library/codecs.rst:1235
 msgid "hzgb, hz-gb, hz-gb-2312"
-msgstr ""
+msgstr "hzgb, hz-gb, hz-gb-2312"
 
 #: ../../library/codecs.rst:1237
 msgid "iso2022_jp"
-msgstr ""
+msgstr "iso2022_jp"
 
 #: ../../library/codecs.rst:1237
 msgid "csiso2022jp, iso2022jp, iso-2022-jp"
-msgstr ""
+msgstr "csiso2022jp, iso2022jp, iso-2022-jp"
 
 #: ../../library/codecs.rst:1240
 msgid "iso2022_jp_1"
-msgstr ""
+msgstr "iso2022_jp_1"
 
 #: ../../library/codecs.rst:1240
 msgid "iso2022jp-1, iso-2022-jp-1"
-msgstr ""
+msgstr "iso2022jp-1, iso-2022-jp-1"
 
 #: ../../library/codecs.rst:1242
 msgid "iso2022_jp_2"
-msgstr ""
+msgstr "iso2022_jp_2"
 
 #: ../../library/codecs.rst:1242
 msgid "iso2022jp-2, iso-2022-jp-2"
-msgstr ""
+msgstr "iso2022jp-2, iso-2022-jp-2"
 
 #: ../../library/codecs.rst:1242
 msgid "Japanese, Korean, Simplified Chinese, Western Europe, Greek"
 msgstr ""
+"Japanisch, Koreanisch, vereinfachtes Chinesisch, Westeuropa, Griechisch"
 
 #: ../../library/codecs.rst:1245
 msgid "iso2022_jp_2004"
-msgstr ""
+msgstr "iso2022_jp_2004"
 
 #: ../../library/codecs.rst:1245
 msgid "iso2022jp-2004, iso-2022-jp-2004"
-msgstr ""
+msgstr "iso2022jp-2004, iso-2022-jp-2004"
 
 #: ../../library/codecs.rst:1248
 msgid "iso2022_jp_3"
-msgstr ""
+msgstr "iso2022_jp_3"
 
 #: ../../library/codecs.rst:1248
 msgid "iso2022jp-3, iso-2022-jp-3"
-msgstr ""
+msgstr "iso2022jp-3, iso-2022-jp-3"
 
 #: ../../library/codecs.rst:1250
 msgid "iso2022_jp_ext"
-msgstr ""
+msgstr "iso2022_jp_ext"
 
 #: ../../library/codecs.rst:1250
 msgid "iso2022jp-ext, iso-2022-jp-ext"
-msgstr ""
+msgstr "iso2022jp-ext, iso-2022-jp-ext"
 
 #: ../../library/codecs.rst:1252
 msgid "iso2022_kr"
-msgstr ""
+msgstr "iso2022_kr"
 
 #: ../../library/codecs.rst:1252
 msgid "csiso2022kr, iso2022kr, iso-2022-kr"
-msgstr ""
+msgstr "csiso2022kr, iso2022kr, iso-2022-kr"
 
 #: ../../library/codecs.rst:1255
 msgid "latin_1"
-msgstr ""
+msgstr "latin_1"
 
 #: ../../library/codecs.rst:1255
 msgid "iso-8859-1, iso8859-1, 8859, cp819, latin, latin1, L1"
-msgstr ""
+msgstr "iso-8859-1, iso8859-1, 8859, cp819, latin, latin1, L1"
 
 #: ../../library/codecs.rst:1258
 msgid "iso8859_2"
-msgstr ""
+msgstr "iso8859_2"
 
 #: ../../library/codecs.rst:1258
 msgid "iso-8859-2, latin2, L2"
-msgstr ""
+msgstr "iso-8859-2, latin2, L2"
 
 #: ../../library/codecs.rst:1260
 msgid "iso8859_3"
-msgstr ""
+msgstr "iso8859_3"
 
 #: ../../library/codecs.rst:1260
 msgid "iso-8859-3, latin3, L3"
-msgstr ""
+msgstr "iso-8859-3, latin3, L3"
 
 #: ../../library/codecs.rst:1260
 msgid "Esperanto, Maltese"
-msgstr ""
+msgstr "Esperanto, Maltesisch"
 
 #: ../../library/codecs.rst:1262
 msgid "iso8859_4"
-msgstr ""
+msgstr "iso8859_4"
 
 #: ../../library/codecs.rst:1262
 msgid "iso-8859-4, latin4, L4"
-msgstr ""
+msgstr "iso-8859-4, latin4, L4"
 
 #: ../../library/codecs.rst:1262
 msgid "Northern Europe"
-msgstr ""
+msgstr "Nordeuropa"
 
 #: ../../library/codecs.rst:1264
 msgid "iso8859_5"
-msgstr ""
+msgstr "iso8859_5"
 
 #: ../../library/codecs.rst:1264
 msgid "iso-8859-5, cyrillic"
-msgstr ""
+msgstr "iso-8859-5, cyrillic"
 
 #: ../../library/codecs.rst:1267
 msgid "iso8859_6"
-msgstr ""
+msgstr "iso8859_6"
 
 #: ../../library/codecs.rst:1267
 msgid "iso-8859-6, arabic"
-msgstr ""
+msgstr "iso-8859-6, arabic"
 
 #: ../../library/codecs.rst:1269
 msgid "iso8859_7"
-msgstr ""
+msgstr "iso8859_7"
 
 #: ../../library/codecs.rst:1269
 msgid "iso-8859-7, greek, greek8"
-msgstr ""
+msgstr "iso-8859-7, greek, greek8"
 
 #: ../../library/codecs.rst:1271
 msgid "iso8859_8"
-msgstr ""
+msgstr "iso8859_8"
 
 #: ../../library/codecs.rst:1271
 msgid "iso-8859-8, hebrew"
-msgstr ""
+msgstr "iso-8859-8, hebrew"
 
 #: ../../library/codecs.rst:1273
 msgid "iso8859_9"
-msgstr ""
+msgstr "iso8859_9"
 
 #: ../../library/codecs.rst:1273
 msgid "iso-8859-9, latin5, L5"
-msgstr ""
+msgstr "iso-8859-9, latin5, L5"
 
 #: ../../library/codecs.rst:1275
 msgid "iso8859_10"
-msgstr ""
+msgstr "iso8859_10"
 
 #: ../../library/codecs.rst:1275
 msgid "iso-8859-10, latin6, L6"
-msgstr ""
+msgstr "iso-8859-10, latin6, L6"
 
 #: ../../library/codecs.rst:1275
 msgid "Nordic languages"
-msgstr ""
+msgstr "Nordische Sprachen"
 
 #: ../../library/codecs.rst:1277
 msgid "iso8859_11"
-msgstr ""
+msgstr "iso8859_11"
 
 #: ../../library/codecs.rst:1277
 msgid "iso-8859-11, thai"
-msgstr ""
+msgstr "iso-8859-11, thai"
 
 #: ../../library/codecs.rst:1277
 msgid "Thai languages"
-msgstr ""
+msgstr "Thailändische Sprachen"
 
 #: ../../library/codecs.rst:1279
 msgid "iso8859_13"
-msgstr ""
+msgstr "iso8859_13"
 
 #: ../../library/codecs.rst:1279
 msgid "iso-8859-13, latin7, L7"
-msgstr ""
+msgstr "iso-8859-13, latin7, L7"
 
 #: ../../library/codecs.rst:1281
 msgid "iso8859_14"
-msgstr ""
+msgstr "iso8859_14"
 
 #: ../../library/codecs.rst:1281
 msgid "iso-8859-14, latin8, L8"
-msgstr ""
+msgstr "iso-8859-14, latin8, L8"
 
 #: ../../library/codecs.rst:1281
 msgid "Celtic languages"
-msgstr ""
+msgstr "Keltische Sprachen"
 
 #: ../../library/codecs.rst:1283
 msgid "iso8859_15"
-msgstr ""
+msgstr "iso8859_15"
 
 #: ../../library/codecs.rst:1283
 msgid "iso-8859-15, latin9, L9"
-msgstr ""
+msgstr "iso-8859-15, latin9, L9"
 
 #: ../../library/codecs.rst:1285
 msgid "iso8859_16"
-msgstr ""
+msgstr "iso8859_16"
 
 #: ../../library/codecs.rst:1285
 msgid "iso-8859-16, latin10, L10"
-msgstr ""
+msgstr "iso-8859-16, latin10, L10"
 
 #: ../../library/codecs.rst:1285
 msgid "South-Eastern Europe"
-msgstr ""
+msgstr "Südosteuropa"
 
 #: ../../library/codecs.rst:1287
 msgid "johab"
-msgstr ""
+msgstr "johab"
 
 #: ../../library/codecs.rst:1287
 msgid "cp1361, ms1361"
-msgstr ""
+msgstr "cp1361, ms1361"
 
 #: ../../library/codecs.rst:1289
 msgid "koi8_r"
-msgstr ""
+msgstr "koi8_r"
 
 #: ../../library/codecs.rst:1291
 msgid "koi8_t"
-msgstr ""
+msgstr "koi8_t"
 
 #: ../../library/codecs.rst:1291
 msgid "Tajik"
-msgstr ""
+msgstr "Tadschikisch"
 
 #: ../../library/codecs.rst:1295
 msgid "koi8_u"
-msgstr ""
+msgstr "koi8_u"
 
 #: ../../library/codecs.rst:1297
 msgid "kz1048"
-msgstr ""
+msgstr "kz1048"
 
 #: ../../library/codecs.rst:1297
 msgid "kz_1048, strk1048_2002, rk1048"
-msgstr ""
+msgstr "kz_1048, strk1048_2002, rk1048"
 
 #: ../../library/codecs.rst:1297 ../../library/codecs.rst:1315
 msgid "Kazakh"
-msgstr ""
+msgstr "Kasachisch"
 
 #: ../../library/codecs.rst:1301
 msgid "mac_cyrillic"
-msgstr ""
+msgstr "mac_cyrillic"
 
 #: ../../library/codecs.rst:1301
 msgid "maccyrillic"
-msgstr ""
+msgstr "maccyrillic"
 
 #: ../../library/codecs.rst:1304
 msgid "mac_greek"
-msgstr ""
+msgstr "mac_greek"
 
 #: ../../library/codecs.rst:1304
 msgid "macgreek"
-msgstr ""
+msgstr "macgreek"
 
 #: ../../library/codecs.rst:1306
 msgid "mac_iceland"
-msgstr ""
+msgstr "mac_iceland"
 
 #: ../../library/codecs.rst:1306
 msgid "maciceland"
-msgstr ""
+msgstr "maciceland"
 
 #: ../../library/codecs.rst:1308
 msgid "mac_latin2"
-msgstr ""
+msgstr "mac_latin2"
 
 #: ../../library/codecs.rst:1308
 msgid "maclatin2, maccentraleurope, mac_centeuro"
-msgstr ""
+msgstr "maclatin2, maccentraleurope, mac_centeuro"
 
 #: ../../library/codecs.rst:1311
 msgid "mac_roman"
-msgstr ""
+msgstr "mac_roman"
 
 #: ../../library/codecs.rst:1311
 msgid "macroman, macintosh"
-msgstr ""
+msgstr "macroman, macintosh"
 
 #: ../../library/codecs.rst:1313
 msgid "mac_turkish"
-msgstr ""
+msgstr "mac_turkish"
 
 #: ../../library/codecs.rst:1313
 msgid "macturkish"
-msgstr ""
+msgstr "macturkish"
 
 #: ../../library/codecs.rst:1315
 msgid "ptcp154"
-msgstr ""
+msgstr "ptcp154"
 
 #: ../../library/codecs.rst:1315
 msgid "csptcp154, pt154, cp154, cyrillic-asian"
-msgstr ""
+msgstr "csptcp154, pt154, cp154, cyrillic-asian"
 
 #: ../../library/codecs.rst:1318
 msgid "shift_jis"
-msgstr ""
+msgstr "shift_jis"
 
 #: ../../library/codecs.rst:1318
 msgid "csshiftjis, shiftjis, sjis, s_jis"
-msgstr ""
+msgstr "csshiftjis, shiftjis, sjis, s_jis"
 
 #: ../../library/codecs.rst:1321
 msgid "shift_jis_2004"
-msgstr ""
+msgstr "shift_jis_2004"
 
 #: ../../library/codecs.rst:1321
 msgid "shiftjis2004, sjis_2004, sjis2004"
-msgstr ""
+msgstr "shiftjis2004, sjis_2004, sjis2004"
 
 #: ../../library/codecs.rst:1324
 msgid "shift_jisx0213"
-msgstr ""
+msgstr "shift_jisx0213"
 
 #: ../../library/codecs.rst:1324
 msgid "shiftjisx0213, sjisx0213, s_jisx0213"
-msgstr ""
+msgstr "shiftjisx0213, sjisx0213, s_jisx0213"
 
 #: ../../library/codecs.rst:1327
 msgid "utf_32"
-msgstr ""
+msgstr "utf_32"
 
 #: ../../library/codecs.rst:1327
 msgid "U32, utf32"
-msgstr ""
+msgstr "U32, utf32"
 
 #: ../../library/codecs.rst:1327 ../../library/codecs.rst:1329
 #: ../../library/codecs.rst:1331 ../../library/codecs.rst:1333
@@ -2281,71 +2869,71 @@ msgstr ""
 #: ../../library/codecs.rst:1339 ../../library/codecs.rst:1341
 #: ../../library/codecs.rst:1343
 msgid "all languages"
-msgstr ""
+msgstr "all languages"
 
 #: ../../library/codecs.rst:1329
 msgid "utf_32_be"
-msgstr ""
+msgstr "utf_32_be"
 
 #: ../../library/codecs.rst:1329
 msgid "UTF-32BE"
-msgstr ""
+msgstr "UTF-32BE"
 
 #: ../../library/codecs.rst:1331
 msgid "utf_32_le"
-msgstr ""
+msgstr "utf_32_le"
 
 #: ../../library/codecs.rst:1331
 msgid "UTF-32LE"
-msgstr ""
+msgstr "UTF-32LE"
 
 #: ../../library/codecs.rst:1333
 msgid "utf_16"
-msgstr ""
+msgstr "utf_16"
 
 #: ../../library/codecs.rst:1333
 msgid "U16, utf16"
-msgstr ""
+msgstr "U16, utf16"
 
 #: ../../library/codecs.rst:1335
 msgid "utf_16_be"
-msgstr ""
+msgstr "utf_16_be"
 
 #: ../../library/codecs.rst:1335
 msgid "UTF-16BE"
-msgstr ""
+msgstr "UTF-16BE"
 
 #: ../../library/codecs.rst:1337
 msgid "utf_16_le"
-msgstr ""
+msgstr "utf_16_le"
 
 #: ../../library/codecs.rst:1337
 msgid "UTF-16LE"
-msgstr ""
+msgstr "UTF-16LE"
 
 #: ../../library/codecs.rst:1339
 msgid "utf_7"
-msgstr ""
+msgstr "utf_7"
 
 #: ../../library/codecs.rst:1339
 msgid "U7, unicode-1-1-utf-7"
-msgstr ""
+msgstr "U7, unicode-1-1-utf-7"
 
 #: ../../library/codecs.rst:1341
 msgid "utf_8"
-msgstr ""
+msgstr "utf_8"
 
 #: ../../library/codecs.rst:1341
 msgid "U8, UTF, utf8, cp65001"
-msgstr ""
+msgstr "U8, UTF, utf8, cp65001"
 
 #: ../../library/codecs.rst:1343
 msgid "utf_8_sig"
-msgstr ""
+msgstr "utf_8_sig"
 
 #: ../../library/codecs.rst:1343
 msgid "utf8-sig"
-msgstr ""
+msgstr "utf8-sig"
 
 #: ../../library/codecs.rst:1346
 msgid ""
@@ -2353,18 +2941,22 @@ msgid ""
 "(``U+D800``--``U+DFFF``) to be encoded. The utf-32\\* decoders no longer "
 "decode byte sequences that correspond to surrogate code points."
 msgstr ""
+"Die Kodierer utf-16\\* und utf-32\\* erlauben nicht mehr, Surrogat-"
+"Codepoints (``U+D800``--``U+DFFF``) zu kodieren. Die Dekodierer utf-32\\* "
+"dekodieren keine Bytefolgen mehr, die Surrogat-Codepoints entsprechen."
 
 #: ../../library/codecs.rst:1352
 msgid "``cp65001`` is now an alias to ``utf_8``."
-msgstr ""
+msgstr "``cp65001`` ist jetzt ein Alias für ``utf_8``."
 
 #: ../../library/codecs.rst:1355
 msgid "On Windows, ``cpXXX`` codecs are now available for all code pages."
 msgstr ""
+"Unter Windows sind ``cpXXX``-Codecs jetzt für alle Codepages verfügbar."
 
 #: ../../library/codecs.rst:1360
 msgid "Python Specific Encodings"
-msgstr ""
+msgstr "Python-spezifische Kodierungen"
 
 #: ../../library/codecs.rst:1362
 msgid ""
@@ -2375,10 +2967,17 @@ msgid ""
 "supports arbitrary data transforms rather than just text encodings). For "
 "asymmetric codecs, the stated meaning describes the encoding direction."
 msgstr ""
+"Eine Reihe vordefinierter Codecs ist spezifisch für Python, ihre Codec-Namen "
+"haben außerhalb von Python also keine Bedeutung. Sie sind in den Tabellen "
+"unten nach den erwarteten Ein- und Ausgabetypen aufgeführt (beachte: "
+"Textkodierungen sind zwar der häufigste Anwendungsfall für Codecs, die "
+"zugrunde liegende Codec-Infrastruktur unterstützt aber beliebige "
+"Datentransformationen, nicht nur Textkodierungen). Bei asymmetrischen Codecs "
+"beschreibt die angegebene Bedeutung die Kodierrichtung."
 
 #: ../../library/codecs.rst:1370
 msgid "Text Encodings"
-msgstr ""
+msgstr "Textkodierungen"
 
 #: ../../library/codecs.rst:1372
 msgid ""
@@ -2386,70 +2985,80 @@ msgid ""
 "and :term:`bytes-like object` to :class:`str` decoding, similar to the "
 "Unicode text encodings."
 msgstr ""
+"Die folgenden Codecs kodieren :class:`str` in :class:`bytes` und "
+"dekodieren :term:`bytes-ähnliche Objekte <bytes-like object>` "
+"in :class:`str`, ähnlich wie die Unicode-Textkodierungen."
 
 #: ../../library/codecs.rst:1381
 msgid "idna"
-msgstr ""
+msgstr "idna"
 
 #: ../../library/codecs.rst:1381
 msgid ""
 "Implement :rfc:`3490`, see also :mod:`encodings.idna`. Only "
 "``errors='strict'`` is supported."
 msgstr ""
+"Implementiert :rfc:`3490`, siehe auch :mod:`encodings.idna`. Nur "
+"``errors='strict'`` wird unterstützt."
 
 #: ../../library/codecs.rst:1389
 msgid ""
 "This codec builds on ``punycode``, whose algorithms scale poorly, so limit "
 "the length of untrusted input."
 msgstr ""
+"Dieser Codec baut auf ``punycode`` auf, dessen Algorithmen schlecht "
+"skalieren. Begrenze daher die Länge nicht vertrauenswürdiger Eingaben."
 
 #: ../../library/codecs.rst:1396
 msgid "mbcs"
-msgstr ""
+msgstr "mbcs"
 
 #: ../../library/codecs.rst:1396
 msgid "ansi, dbcs"
-msgstr ""
+msgstr "ansi, dbcs"
 
 #: ../../library/codecs.rst:1396
 msgid ""
 "Windows only: Encode the operand according to the ANSI codepage (CP_ACP)."
-msgstr ""
+msgstr "Nur Windows: Kodiert den Operanden gemäß der ANSI-Codepage (CP_ACP)."
 
 #: ../../library/codecs.rst:1400
 msgid "oem"
-msgstr ""
+msgstr "oem"
 
 #: ../../library/codecs.rst:1400
 msgid ""
 "Windows only: Encode the operand according to the OEM codepage (CP_OEMCP)."
-msgstr ""
+msgstr "Nur Windows: Kodiert den Operanden gemäß der OEM-Codepage (CP_OEMCP)."
 
 #: ../../library/codecs.rst:1406
 msgid "palmos"
-msgstr ""
+msgstr "palmos"
 
 #: ../../library/codecs.rst:1406
 msgid "Encoding of PalmOS 3.5."
-msgstr ""
+msgstr "Kodierung von PalmOS 3.5."
 
 #: ../../library/codecs.rst:1408
 msgid "punycode"
-msgstr ""
+msgstr "punycode"
 
 #: ../../library/codecs.rst:1408
 msgid "Implement :rfc:`3492`. Stateful codecs are not supported."
 msgstr ""
+"Implementiert :rfc:`3492`. Zustandsbehaftete Codecs werden nicht unterstützt."
 
 #: ../../library/codecs.rst:1414
 msgid ""
 "The decoding and encoding algorithms scale poorly, so limit the length of "
 "untrusted input."
 msgstr ""
+"Die Dekodier- und Kodieralgorithmen skalieren schlecht. Begrenze daher die "
+"Länge nicht vertrauenswürdiger Eingaben."
 
 #: ../../library/codecs.rst:1420
 msgid "raw_unicode_escape"
-msgstr ""
+msgstr "raw_unicode_escape"
 
 #: ../../library/codecs.rst:1420
 msgid ""
@@ -2457,24 +3066,29 @@ msgid ""
 "other code points. Existing backslashes are not escaped in any way. It is "
 "used in the Python pickle protocol."
 msgstr ""
+"Latin-1-Kodierung mit :samp:`\\\\u{XXXX}` und :samp:`\\\\U{XXXXXXXX}` für "
+"andere Codepoints. Vorhandene Backslashes werden in keiner Weise maskiert. "
+"Wird im Pickle-Protokoll von Python verwendet."
 
 #: ../../library/codecs.rst:1430
 msgid "undefined"
-msgstr ""
+msgstr "undefined"
 
 #: ../../library/codecs.rst:1430
 msgid "This Codec should only be used for testing purposes."
-msgstr ""
+msgstr "Dieser Codec sollte nur zu Testzwecken verwendet werden."
 
 #: ../../library/codecs.rst:1434
 msgid ""
 "Raise an exception for all conversions, even empty strings. The error "
 "handler is ignored."
 msgstr ""
+"Löst bei allen Umwandlungen eine Ausnahme aus, sogar bei leeren Strings. Der "
+"Fehler-Handler wird ignoriert."
 
 #: ../../library/codecs.rst:1439
 msgid "unicode_escape"
-msgstr ""
+msgstr "unicode_escape"
 
 #: ../../library/codecs.rst:1439
 msgid ""
@@ -2482,14 +3096,18 @@ msgid ""
 "Python source code, except that quotes are not escaped. Decode from Latin-1 "
 "source code. Beware that Python source code actually uses UTF-8 by default."
 msgstr ""
+"Kodierung, die sich als Inhalt eines Unicode-Literals in ASCII-kodiertem "
+"Python-Quellcode eignet, nur dass Anführungszeichen nicht maskiert werden. "
+"Dekodiert aus Latin-1-Quellcode. Beachte, dass Python-Quellcode "
+"standardmäßig eigentlich UTF-8 verwendet."
 
 #: ../../library/codecs.rst:1451
 msgid "\"unicode_internal\" codec is removed."
-msgstr ""
+msgstr "Der Codec „unicode_internal“ wurde entfernt."
 
 #: ../../library/codecs.rst:1458
 msgid "Binary Transforms"
-msgstr ""
+msgstr "Binäre Transformationen"
 
 #: ../../library/codecs.rst:1460
 msgid ""
@@ -2497,110 +3115,120 @@ msgid ""
 "to :class:`bytes` mappings. They are not supported by :meth:`bytes.decode` "
 "(which only produces :class:`str` output)."
 msgstr ""
+"Die folgenden Codecs bieten binäre Transformationen: Abbildungen "
+"von :term:`bytes-ähnlichen Objekten <bytes-like object>` auf :class:`bytes`. "
+"Sie werden von :meth:`bytes.decode` nicht unterstützt (das nur :class:`str`-"
+"Ausgaben erzeugt)."
 
 #: ../../library/codecs.rst:1468
 msgid "Encoder / decoder"
-msgstr ""
+msgstr "Kodierer / Dekodierer"
 
 #: ../../library/codecs.rst:1470
 msgid "base64_codec [#b64]_"
-msgstr ""
+msgstr "base64_codec [#b64]_"
 
 #: ../../library/codecs.rst:1470
 msgid "base64, base_64"
-msgstr ""
+msgstr "base64, base_64"
 
 #: ../../library/codecs.rst:1470
 msgid ""
 "Convert the operand to multiline MIME base64 (the result always includes a "
 "trailing ``'\\n'``)."
 msgstr ""
+"Wandelt den Operanden in mehrzeiliges MIME-base64 um (das Ergebnis endet "
+"immer mit einem ``'\\n'``)."
 
 #: ../../library/codecs.rst:1475
 msgid ""
 "accepts any :term:`bytes-like object` as input for encoding and decoding"
 msgstr ""
+"akzeptiert jedes :term:`bytes-ähnliche Objekt <bytes-like object>` als "
+"Eingabe zum Kodieren und Dekodieren"
 
 #: ../../library/codecs.rst:1470
 msgid ":meth:`base64.encodebytes` / :meth:`base64.decodebytes`"
-msgstr ""
+msgstr ":meth:`base64.encodebytes` / :meth:`base64.decodebytes`"
 
 #: ../../library/codecs.rst:1481
 msgid "bz2_codec"
-msgstr ""
+msgstr "bz2_codec"
 
 #: ../../library/codecs.rst:1481
 msgid "bz2"
-msgstr ""
+msgstr "bz2"
 
 #: ../../library/codecs.rst:1481
 msgid "Compress the operand using bz2."
-msgstr ""
+msgstr "Komprimiert den Operanden mit bz2."
 
 #: ../../library/codecs.rst:1481
 msgid ":meth:`bz2.compress` / :meth:`bz2.decompress`"
-msgstr ""
+msgstr ":meth:`bz2.compress` / :meth:`bz2.decompress`"
 
 #: ../../library/codecs.rst:1484
 msgid "hex_codec"
-msgstr ""
+msgstr "hex_codec"
 
 #: ../../library/codecs.rst:1484
 msgid "hex"
-msgstr ""
+msgstr "hex"
 
 #: ../../library/codecs.rst:1484
 msgid ""
 "Convert the operand to hexadecimal representation, with two digits per byte."
 msgstr ""
+"Wandelt den Operanden in eine hexadezimale Darstellung mit zwei Ziffern pro "
+"Byte um."
 
 #: ../../library/codecs.rst:1484
 msgid ":meth:`binascii.b2a_hex` / :meth:`binascii.a2b_hex`"
-msgstr ""
+msgstr ":meth:`binascii.b2a_hex` / :meth:`binascii.a2b_hex`"
 
 #: ../../library/codecs.rst:1489
 msgid "quopri_codec"
-msgstr ""
+msgstr "quopri_codec"
 
 #: ../../library/codecs.rst:1489
 msgid "quopri, quotedprintable, quoted_printable"
-msgstr ""
+msgstr "quopri, quotedprintable, quoted_printable"
 
 #: ../../library/codecs.rst:1489
 msgid "Convert the operand to MIME quoted printable."
-msgstr ""
+msgstr "Wandelt den Operanden in MIME quoted-printable um."
 
 #: ../../library/codecs.rst:1489
 msgid ":meth:`quopri.encode` with ``quotetabs=True`` / :meth:`quopri.decode`"
-msgstr ""
+msgstr ":meth:`quopri.encode` mit ``quotetabs=True`` / :meth:`quopri.decode`"
 
 #: ../../library/codecs.rst:1493
 msgid "uu_codec"
-msgstr ""
+msgstr "uu_codec"
 
 #: ../../library/codecs.rst:1493
 msgid "uu"
-msgstr ""
+msgstr "uu"
 
 #: ../../library/codecs.rst:1493
 msgid "Convert the operand using uuencode."
-msgstr ""
+msgstr "Wandelt den Operanden mit uuencode um."
 
 #: ../../library/codecs.rst:1496
 msgid "zlib_codec"
-msgstr ""
+msgstr "zlib_codec"
 
 #: ../../library/codecs.rst:1496
 msgid "zip, zlib"
-msgstr ""
+msgstr "zip, zlib"
 
 #: ../../library/codecs.rst:1496
 msgid "Compress the operand using gzip."
-msgstr ""
+msgstr "Komprimiert den Operanden mit gzip."
 
 #: ../../library/codecs.rst:1496
 msgid ":meth:`zlib.compress` / :meth:`zlib.decompress`"
-msgstr ""
+msgstr ":meth:`zlib.compress` / :meth:`zlib.decompress`"
 
 #: ../../library/codecs.rst:1500
 msgid ""
@@ -2608,18 +3236,21 @@ msgid ""
 "``'base64_codec'`` also accepts ASCII-only instances of :class:`str` for "
 "decoding"
 msgstr ""
+"Zusätzlich zu :term:`bytes-ähnlichen Objekten <bytes-like object>` "
+"akzeptiert ``'base64_codec'`` zum Dekodieren auch :class:`str`-Instanzen, "
+"die nur ASCII enthalten"
 
 #: ../../library/codecs.rst:1504
 msgid "Restoration of the binary transforms."
-msgstr ""
+msgstr "Wiederherstellung der binären Transformationen."
 
 #: ../../library/codecs.rst:1507
 msgid "Restoration of the aliases for the binary transforms."
-msgstr ""
+msgstr "Wiederherstellung der Aliase für die binären Transformationen."
 
 #: ../../library/codecs.rst:1514
 msgid "Standalone Codec Functions"
-msgstr ""
+msgstr "Eigenständige Codec-Funktionen"
 
 #: ../../library/codecs.rst:1516
 msgid ""
@@ -2629,34 +3260,45 @@ msgid ""
 "internally (for example, by :mod:`pickle`) and behave similarly to the "
 "``string_escape`` codec that was removed in Python 3."
 msgstr ""
+"Die folgenden Funktionen bieten Kodier- und Dekodierfunktionalität ähnlich "
+"wie Codecs, sind aber nicht als benannte Codecs über :func:`codecs.encode` "
+"oder :func:`codecs.decode` verfügbar. Sie werden intern verwendet (zum "
+"Beispiel von :mod:`pickle`) und verhalten sich ähnlich wie der Codec "
+"``string_escape``, der in Python 3 entfernt wurde."
 
 #: ../../library/codecs.rst:1523
 msgid ""
 "Encode *input* using escape sequences. Similar to how :func:`repr` on bytes "
 "produces escaped byte values."
 msgstr ""
+"Kodiert *input* mit Escape-Sequenzen. Ähnlich wie :func:`repr` bei Bytes "
+"maskierte Bytewerte erzeugt."
 
 #: ../../library/codecs.rst:1526
 msgid "*input* must be a :class:`bytes` object."
-msgstr ""
+msgstr "*input* muss ein :class:`bytes`-Objekt sein."
 
 #: ../../library/codecs.rst:1528 ../../library/codecs.rst:1537
 msgid ""
 "Returns a tuple ``(output, length)`` where *output* is a :class:`bytes` "
 "object and *length* is the number of bytes consumed."
 msgstr ""
+"Gibt ein Tupel ``(output, length)`` zurück, wobei *output* "
+"ein :class:`bytes`-Objekt ist und *length* die Anzahl der verbrauchten Bytes."
 
 #: ../../library/codecs.rst:1533
 msgid "Decode *input* from escape sequences back to the original bytes."
 msgstr ""
+"Dekodiert *input* aus Escape-Sequenzen zurück in die ursprünglichen Bytes."
 
 #: ../../library/codecs.rst:1535
 msgid "*input* must be a :term:`bytes-like object`."
 msgstr ""
+"*input* muss ein :term:`bytes-ähnliches Objekt <bytes-like object>` sein."
 
 #: ../../library/codecs.rst:1544
 msgid "Text Transforms"
-msgstr ""
+msgstr "Texttransformationen"
 
 #: ../../library/codecs.rst:1546
 msgid ""
@@ -2664,38 +3306,41 @@ msgid ""
 "to :class:`str` mapping. It is not supported by :meth:`str.encode` (which "
 "only produces :class:`bytes` output)."
 msgstr ""
+"Der folgende Codec bietet eine Texttransformation: eine Abbildung "
+"von :class:`str` auf :class:`str`. Sie wird von :meth:`str.encode` nicht "
+"unterstützt (das nur :class:`bytes`-Ausgaben erzeugt)."
 
 #: ../../library/codecs.rst:1555
 msgid "rot_13"
-msgstr ""
+msgstr "rot_13"
 
 #: ../../library/codecs.rst:1555
 msgid "rot13"
-msgstr ""
+msgstr "rot13"
 
 #: ../../library/codecs.rst:1555
 msgid "Return the Caesar-cypher encryption of the operand."
-msgstr ""
+msgstr "Gibt die Caesar-Verschlüsselung des Operanden zurück."
 
 #: ../../library/codecs.rst:1560
 msgid "Restoration of the ``rot_13`` text transform."
-msgstr ""
+msgstr "Wiederherstellung der Texttransformation ``rot_13``."
 
 #: ../../library/codecs.rst:1563
 msgid "Restoration of the ``rot13`` alias."
-msgstr ""
+msgstr "Wiederherstellung des Alias ``rot13``."
 
 #: ../../library/codecs.rst:1568
 msgid ":mod:`!encodings` --- Encodings package"
-msgstr ""
+msgstr ":mod:`!encodings` --- Paket für Kodierungen"
 
 #: ../../library/codecs.rst:1573
 msgid "This module implements the following functions:"
-msgstr ""
+msgstr "Dieses Modul implementiert die folgenden Funktionen:"
 
 #: ../../library/codecs.rst:1577
 msgid "Normalize encoding name *encoding*."
-msgstr ""
+msgstr "Normalisiert den Kodierungsnamen *encoding*."
 
 #: ../../library/codecs.rst:1579
 msgid ""
@@ -2704,22 +3349,28 @@ msgid ""
 "underscore, leading and trailing underscores are removed. For example, ``'  "
 "-;#'`` becomes ``'_'``."
 msgstr ""
+"Die Normalisierung funktioniert so: Alle nicht alphanumerischen Zeichen "
+"außer dem für Python-Paketnamen verwendeten Punkt werden zusammengefasst und "
+"durch einen einzelnen Unterstrich ersetzt, führende und abschließende "
+"Unterstriche werden entfernt. Zum Beispiel wird aus ``'  -;#'`` ``'_'``."
 
 #: ../../library/codecs.rst:1584
 msgid "Note that *encoding* should be ASCII only."
-msgstr ""
+msgstr "Beachte, dass *encoding* nur ASCII enthalten sollte."
 
 #: ../../library/codecs.rst:1588
 msgid ""
 "The following functions should not be used directly, except for testing "
 "purposes; :func:`codecs.lookup` should be used instead."
 msgstr ""
+"Die folgenden Funktionen sollten außer zu Testzwecken nicht direkt verwendet "
+"werden. Verwende stattdessen :func:`codecs.lookup`."
 
 #: ../../library/codecs.rst:1594
 msgid ""
 "Search for the codec module corresponding to the given encoding name "
 "*encoding*."
-msgstr ""
+msgstr "Sucht das Codec-Modul zum angegebenen Kodierungsnamen *encoding*."
 
 #: ../../library/codecs.rst:1597
 msgid ""
@@ -2730,40 +3381,52 @@ msgid ""
 "``getregentry()`` function that returns a :class:`codecs.CodecInfo` object, "
 "the codec is cached and returned."
 msgstr ""
+"Diese Funktion normalisiert *encoding* zuerst mit :func:`normalize_encoding` "
+"und sucht dann nach einem passenden Alias. Sie versucht, ein Codec-Modul aus "
+"dem Paket encodings entweder über den Alias oder den normalisierten Namen zu "
+"importieren. Wird das Modul gefunden und definiert es eine gültige Funktion "
+"``getregentry()``, die ein :class:`codecs.CodecInfo`-Objekt zurückgibt, wird "
+"der Codec zwischengespeichert und zurückgegeben."
 
 #: ../../library/codecs.rst:1604
 msgid ""
 "If the codec module defines a ``getaliases()`` function any returned aliases "
 "are registered for future use."
 msgstr ""
+"Definiert das Codec-Modul eine Funktion ``getaliases()``, werden alle "
+"zurückgegebenen Aliase zur künftigen Verwendung registriert."
 
 #: ../../library/codecs.rst:1610
 msgid ""
 "Search for a Windows code page encoding *encoding* of the form ``cpXXXX``."
 msgstr ""
+"Sucht eine Kodierung *encoding* einer Windows-Codepage der Form ``cpXXXX``."
 
 #: ../../library/codecs.rst:1612
 msgid ""
 "If the code page is valid and supported, return a :class:`codecs.CodecInfo` "
 "object for it."
 msgstr ""
+"Ist die Codepage gültig und wird unterstützt, wird "
+"ein :class:`codecs.CodecInfo`-Objekt dafür zurückgegeben."
 
 #: ../../library/codecs.rst:1615 ../../library/codecs.rst:1705
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/codecs.rst:1620
 msgid "This module implements the following exception:"
-msgstr ""
+msgstr "Dieses Modul implementiert die folgende Ausnahme:"
 
 #: ../../library/codecs.rst:1624
 msgid "Raised when a codec is invalid or incompatible."
-msgstr ""
+msgstr "Wird ausgelöst, wenn ein Codec ungültig oder inkompatibel ist."
 
 #: ../../library/codecs.rst:1628
 msgid ""
 ":mod:`!encodings.idna` --- Internationalized Domain Names in Applications"
 msgstr ""
+":mod:`!encodings.idna` --- Internationalisierte Domainnamen in Anwendungen"
 
 #: ../../library/codecs.rst:1633
 msgid ""
@@ -2772,18 +3435,26 @@ msgid ""
 "Internationalized Domain Names (IDN)). It builds upon the ``punycode`` "
 "encoding and :mod:`stringprep`."
 msgstr ""
+"Dieses Modul implementiert :rfc:`3490` (Internationalized Domain Names in "
+"Applications) und :rfc:`3491` (Nameprep: A Stringprep Profile for "
+"Internationalized Domain Names (IDN)). Es baut auf der Kodierung "
+"``punycode`` und auf :mod:`stringprep` auf."
 
 #: ../../library/codecs.rst:1640
 msgid ""
 "This module builds on ``punycode``, whose algorithms scale poorly, so limit "
 "the length of untrusted input."
 msgstr ""
+"Dieses Modul baut auf ``punycode`` auf, dessen Algorithmen schlecht "
+"skalieren. Begrenze daher die Länge nicht vertrauenswürdiger Eingaben."
 
 #: ../../library/codecs.rst:1643
 msgid ""
 "If you need the IDNA 2008 standard from :rfc:`5891` and :rfc:`5895`, use the "
 "third-party :pypi:`idna` module."
 msgstr ""
+"Brauchst du den Standard IDNA 2008 aus :rfc:`5891` und :rfc:`5895`, verwende "
+"das Drittanbietermodul :pypi:`idna`."
 
 #: ../../library/codecs.rst:1646
 msgid ""
@@ -2798,6 +3469,17 @@ msgid ""
 "Unicode domain labels to IDNA on the wire, and convert back ACE labels to "
 "Unicode before presenting them to the user."
 msgstr ""
+"Diese RFCs definieren zusammen ein Protokoll zur Unterstützung von Zeichen "
+"außerhalb von ASCII in Domainnamen. Ein Domainname mit Zeichen außerhalb von "
+"ASCII (etwa ``www.Alliancefrançaise.nu``) wird in eine ASCII-kompatible "
+"Kodierung umgewandelt (ACE, etwa ``www.xn--alliancefranaise-npb.nu``). Die "
+"ACE-Form des Domainnamens wird dann überall dort verwendet, wo das Protokoll "
+"keine beliebigen Zeichen erlaubt, etwa bei DNS-Abfragen, HTTP-"
+"Feldern :mailheader:`Host` und so weiter. Diese Umwandlung erfolgt in der "
+"Anwendung, nach Möglichkeit für den Benutzer unsichtbar: Die Anwendung "
+"sollte Unicode-Domainlabels für die Übertragung transparent in IDNA "
+"umwandeln und ACE-Labels zurück in Unicode, bevor sie dem Benutzer angezeigt "
+"werden."
 
 #: ../../library/codecs.rst:1657
 msgid ""
@@ -2815,6 +3497,19 @@ msgid ""
 "transparently sends an IDNA hostname in the :mailheader:`Host` field if it "
 "sends that field at all)."
 msgstr ""
+"Python unterstützt diese Umwandlung auf mehrere Arten: Der Codec ``idna`` "
+"wandelt zwischen Unicode und ACE um. Er zerlegt einen Eingabestring anhand "
+"der in :rfc:`Abschnitt 3.1 von RFC 3490 <3490#section-3.1>` definierten "
+"Trennzeichen in Labels und wandelt jedes Label bei Bedarf in ACE um. "
+"Umgekehrt zerlegt er einen Eingabe-Bytestring anhand des Trennzeichens ``.`` "
+"in Labels und wandelt gefundene ACE-Labels in Unicode um. Außerdem wandelt "
+"das Modul :mod:`socket` Unicode-Hostnamen transparent in ACE um, sodass sich "
+"Anwendungen nicht selbst um die Umwandlung von Hostnamen kümmern müssen, "
+"wenn sie diese an das Modul socket übergeben. Darüber hinaus akzeptieren "
+"Module, die Hostnamen als Funktionsparameter haben, etwa :mod:`http.client` "
+"und :mod:`ftplib`, Unicode-Hostnamen (:mod:`http.client` sendet dann auch "
+"transparent einen IDNA-Hostnamen im Feld :mailheader:`Host`, sofern es "
+"dieses Feld überhaupt sendet)."
 
 #: ../../library/codecs.rst:1670
 msgid ""
@@ -2822,6 +3517,10 @@ msgid ""
 "automatic conversion to Unicode is performed: applications wishing to "
 "present such host names to the user should decode them to Unicode."
 msgstr ""
+"Beim Empfang von Hostnamen über die Leitung (etwa bei einer "
+"Rückwärtsauflösung) findet keine automatische Umwandlung in Unicode statt: "
+"Anwendungen, die solche Hostnamen dem Benutzer anzeigen wollen, sollten sie "
+"in Unicode dekodieren."
 
 #: ../../library/codecs.rst:1674
 msgid ""
@@ -2830,44 +3529,56 @@ msgid ""
 "insensitivity of international domain names, and to unify similar "
 "characters. The nameprep functions can be used directly if desired."
 msgstr ""
+"Das Modul :mod:`!encodings.idna` implementiert auch das Nameprep-Verfahren, "
+"das bestimmte Normalisierungen an Hostnamen vornimmt, um internationale "
+"Domainnamen unabhängig von der Groß- und Kleinschreibung zu machen und "
+"ähnliche Zeichen zu vereinheitlichen. Die Nameprep-Funktionen lassen sich "
+"bei Bedarf direkt verwenden."
 
 #: ../../library/codecs.rst:1682
 msgid ""
 "Return the nameprepped version of *label*. The implementation currently "
 "assumes query strings, so ``AllowUnassigned`` is true."
 msgstr ""
+"Gibt die per Nameprep bearbeitete Version von *label* zurück. Die "
+"Implementierung geht derzeit von Abfragestrings aus, daher ist "
+"``AllowUnassigned`` wahr."
 
 #: ../../library/codecs.rst:1688
 msgid ""
 "Convert a label to ASCII, as specified in :rfc:`3490`. ``UseSTD3ASCIIRules`` "
 "is assumed to be false."
 msgstr ""
+"Wandelt ein Label gemäß :rfc:`3490` in ASCII um. ``UseSTD3ASCIIRules`` wird "
+"als falsch angenommen."
 
 #: ../../library/codecs.rst:1694
 msgid "Convert a label to Unicode, as specified in :rfc:`3490`."
-msgstr ""
+msgstr "Wandelt ein Label gemäß :rfc:`3490` in Unicode um."
 
 #: ../../library/codecs.rst:1698
 msgid ":mod:`!encodings.mbcs` --- Windows ANSI codepage"
-msgstr ""
+msgstr ":mod:`!encodings.mbcs` --- Windows-ANSI-Codepage"
 
 #: ../../library/codecs.rst:1703
 msgid "This module implements the ANSI codepage (CP_ACP)."
-msgstr ""
+msgstr "Dieses Modul implementiert die ANSI-Codepage (CP_ACP)."
 
 #: ../../library/codecs.rst:1707
 msgid ""
 "Before 3.2, the *errors* argument was ignored; ``'replace'`` was always used "
 "to encode, and ``'ignore'`` to decode."
 msgstr ""
+"Vor 3.2 wurde das Argument *errors* ignoriert. Zum Kodieren wurde immer "
+"``'replace'`` verwendet und zum Dekodieren ``'ignore'``."
 
 #: ../../library/codecs.rst:1711
 msgid "Support any error handler."
-msgstr ""
+msgstr "Unterstützt jeden Fehler-Handler."
 
 #: ../../library/codecs.rst:1716
 msgid ":mod:`!encodings.utf_8_sig` --- UTF-8 codec with BOM signature"
-msgstr ""
+msgstr ":mod:`!encodings.utf_8_sig` --- UTF-8-Codec mit BOM-Signatur"
 
 #: ../../library/codecs.rst:1721
 msgid ""
@@ -2877,92 +3588,97 @@ msgid ""
 "decoding, an optional UTF-8 encoded BOM at the start of the data will be "
 "skipped."
 msgstr ""
+"Dieses Modul implementiert eine Variante des UTF-8-Codecs. Beim Kodieren "
+"wird den UTF-8-kodierten Bytes ein UTF-8-kodiertes BOM vorangestellt. Beim "
+"zustandsbehafteten Kodierer geschieht das nur einmal (beim ersten Schreiben "
+"in den Bytestrom). Beim Dekodieren wird ein optionales UTF-8-kodiertes BOM "
+"am Anfang der Daten übersprungen."
 
 #: ../../library/codecs.rst:9
 msgid "Unicode"
-msgstr ""
+msgstr "Unicode"
 
 #: ../../library/codecs.rst:9
 msgid "encode"
-msgstr ""
+msgstr "encode"
 
 #: ../../library/codecs.rst:9
 msgid "decode"
-msgstr ""
+msgstr "decode"
 
 #: ../../library/codecs.rst:9
 msgid "streams"
-msgstr ""
+msgstr "Streams"
 
 #: ../../library/codecs.rst:9
 msgid "stackable"
-msgstr ""
+msgstr "stapelbar"
 
 #: ../../library/codecs.rst:341
 msgid "strict"
-msgstr ""
+msgstr "strict"
 
 #: ../../library/codecs.rst:341 ../../library/codecs.rst:393
 #: ../../library/codecs.rst:416
 msgid "error handler's name"
-msgstr ""
+msgstr "Name des Fehler-Handlers"
 
 #: ../../library/codecs.rst:341
 msgid "ignore"
-msgstr ""
+msgstr "ignore"
 
 #: ../../library/codecs.rst:341
 msgid "replace"
-msgstr ""
+msgstr "replace"
 
 #: ../../library/codecs.rst:341
 msgid "backslashreplace"
-msgstr ""
+msgstr "backslashreplace"
 
 #: ../../library/codecs.rst:341
 msgid "surrogateescape"
-msgstr ""
+msgstr "surrogateescape"
 
 #: ../../library/codecs.rst:341
 msgid "? (question mark)"
-msgstr ""
+msgstr "? (Fragezeichen)"
 
 #: ../../library/codecs.rst:341
 msgid "replacement character"
-msgstr ""
+msgstr "Ersatzzeichen"
 
 #: ../../library/codecs.rst:341
 msgid "\\ (backslash)"
-msgstr ""
+msgstr "\\ (Backslash)"
 
 #: ../../library/codecs.rst:341 ../../library/codecs.rst:393
 msgid "escape sequence"
-msgstr ""
+msgstr "Escape-Sequenz"
 
 #: ../../library/codecs.rst:341
 msgid "\\x"
-msgstr ""
+msgstr "\\x"
 
 #: ../../library/codecs.rst:341
 msgid "\\u"
-msgstr ""
+msgstr "\\u"
 
 #: ../../library/codecs.rst:341
 msgid "\\U"
-msgstr ""
+msgstr "\\U"
 
 #: ../../library/codecs.rst:393
 msgid "xmlcharrefreplace"
-msgstr ""
+msgstr "xmlcharrefreplace"
 
 #: ../../library/codecs.rst:393
 msgid "namereplace"
-msgstr ""
+msgstr "namereplace"
 
 #: ../../library/codecs.rst:393
 msgid "\\N"
-msgstr ""
+msgstr "\\N"
 
 #: ../../library/codecs.rst:416
 msgid "surrogatepass"
-msgstr ""
+msgstr "surrogatepass"
