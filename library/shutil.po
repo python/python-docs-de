@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-02 23:12+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/shutil.rst:2
 msgid ":mod:`!shutil` --- High-level file operations"
-msgstr ""
+msgstr ":mod:`!shutil` --- Dateioperationen auf hoher Ebene"
 
 #: ../../library/shutil.rst:7
 msgid "**Source code:** :source:`Lib/shutil.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/shutil.py`"
 
 #: ../../library/shutil.rst:15
 msgid ""
@@ -31,12 +34,19 @@ msgid ""
 "support file copying and removal. For operations on individual files, see "
 "also the :mod:`os` module."
 msgstr ""
+"Das Modul :mod:`!shutil` bietet eine Reihe von Operationen auf hoher Ebene "
+"für Dateien und Sammlungen von Dateien. Insbesondere gibt es Funktionen zum "
+"Kopieren und Entfernen von Dateien. Für Operationen auf einzelnen Dateien "
+"siehe auch das Modul :mod:`os`."
 
 #: ../../library/shutil.rst:22
 msgid ""
 "Even the higher-level file copying functions "
 "(:func:`shutil.copy`, :func:`shutil.copy2`) cannot copy all file metadata."
 msgstr ""
+"Selbst die höheren Funktionen zum Kopieren von Dateien "
+"(:func:`shutil.copy`, :func:`shutil.copy2`) können nicht alle Metadaten "
+"einer Datei kopieren."
 
 #: ../../library/shutil.rst:25
 msgid ""
@@ -46,10 +56,15 @@ msgid ""
 "be correct. On Windows, file owners, ACLs and alternate data streams are not "
 "copied."
 msgstr ""
+"Auf POSIX-Plattformen heißt das, dass Dateieigentümer und -gruppe sowie ACLs "
+"verloren gehen. Unter Mac OS werden der Resource Fork und andere Metadaten "
+"nicht verwendet. Dadurch gehen Ressourcen verloren, und Dateityp und Creator-"
+"Codes sind nicht korrekt. Unter Windows werden Dateieigentümer, ACLs und "
+"alternative Datenströme nicht kopiert."
 
 #: ../../library/shutil.rst:35
 msgid "Directory and files operations"
-msgstr ""
+msgstr "Verzeichnis- und Dateioperationen"
 
 #: ../../library/shutil.rst:39
 msgid ""
@@ -61,6 +76,14 @@ msgid ""
 "file position of the *fsrc* object is not 0, only the contents from the "
 "current file position to the end of the file will be copied."
 msgstr ""
+"Kopiert den Inhalt des :term:`dateiähnlichen Objekts <file object>` *fsrc* "
+"in das dateiähnliche Objekt *fdst*. Der Integer *length* gibt, falls "
+"angegeben, die Puffergröße an. Insbesondere bedeutet ein negativer Wert für "
+"*length*, dass die Daten kopiert werden, ohne die Quelldaten stückweise in "
+"einer Schleife zu durchlaufen. Standardmäßig werden die Daten stückweise "
+"gelesen, um unkontrollierten Speicherverbrauch zu vermeiden. Beachte: Ist "
+"die aktuelle Dateiposition des Objekts *fsrc* nicht 0, wird nur der Inhalt "
+"von der aktuellen Dateiposition bis zum Dateiende kopiert."
 
 #: ../../library/shutil.rst:47
 msgid ""
@@ -72,6 +95,13 @@ msgid ""
 "or :func:`~io.IOBase.close` on the file-like object before attempting to "
 "read the destination file."
 msgstr ""
+":func:`copyfileobj` garantiert *nicht*, dass der Zielstream nach Abschluss "
+"des Kopierens geleert (flush) wurde. Willst du nach dem Kopieren aus dem "
+"Ziel lesen (etwa den Inhalt einer temporären Datei, die aus einem HTTP-"
+"Stream kopiert wurde), musst du sicherstellen, dass "
+"du :func:`~io.IOBase.flush` oder :func:`~io.IOBase.close` auf dem "
+"dateiähnlichen Objekt aufgerufen hast, bevor du versuchst, die Zieldatei zu "
+"lesen."
 
 #: ../../library/shutil.rst:57
 msgid ""
@@ -80,6 +110,10 @@ msgid ""
 "are :term:`path-like objects <path-like object>` or path names given as "
 "strings."
 msgstr ""
+"Kopiert den Inhalt (ohne Metadaten) der Datei namens *src* auf möglichst "
+"effiziente Weise in eine Datei namens *dst* und gibt *dst* zurück. *src* und "
+"*dst* sind :term:`pfadähnliche Objekte <path-like object>` oder als Strings "
+"angegebene Pfadnamen."
 
 #: ../../library/shutil.rst:61
 msgid ""
@@ -87,6 +121,9 @@ msgid ""
 "for a copy that accepts a target directory path.  If *src* and *dst* specify "
 "the same file, :exc:`SameFileError` is raised."
 msgstr ""
+"*dst* muss der vollständige Zieldateiname sein. Für eine Kopie, die einen "
+"Zielverzeichnispfad akzeptiert, siehe :func:`~shutil.copy`. Bezeichnen *src* "
+"und *dst* dieselbe Datei, wird :exc:`SameFileError` ausgelöst."
 
 #: ../../library/shutil.rst:65
 msgid ""
@@ -95,12 +132,18 @@ msgid ""
 "Special files such as character or block devices and pipes cannot be copied "
 "with this function."
 msgstr ""
+"Der Zielort muss beschreibbar sein, sonst wird eine Ausnahme :exc:`OSError` "
+"ausgelöst. Existiert *dst* bereits, wird es ersetzt. Spezialdateien wie "
+"Zeichen- oder Blockgeräte und Pipes lassen sich mit dieser Funktion nicht "
+"kopieren."
 
 #: ../../library/shutil.rst:70
 msgid ""
 "If *follow_symlinks* is false and *src* is a symbolic link, a new symbolic "
 "link will be created instead of copying the file *src* points to."
 msgstr ""
+"Ist *follow_symlinks* falsch und *src* ein symbolischer Link, wird ein neuer "
+"symbolischer Link erzeugt, statt die Datei zu kopieren, auf die *src* zeigt."
 
 #: ../../library/shutil.rst:74 ../../library/shutil.rst:188
 #: ../../library/shutil.rst:219
@@ -108,18 +151,24 @@ msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.copyfile`` with "
 "arguments ``src``, ``dst``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.copyfile`` mit den "
+"Argumenten ``src``, ``dst`` aus."
 
 #: ../../library/shutil.rst:76
 msgid ""
 ":exc:`IOError` used to be raised instead of :exc:`OSError`. Added "
 "*follow_symlinks* argument. Now returns *dst*."
 msgstr ""
+"Früher wurde :exc:`IOError` statt :exc:`OSError` ausgelöst. Argument "
+"*follow_symlinks* hinzugefügt. Gibt jetzt *dst* zurück."
 
 #: ../../library/shutil.rst:81
 msgid ""
 "Raise :exc:`SameFileError` instead of :exc:`Error`.  Since the former is a "
 "subclass of the latter, this change is backward compatible."
 msgstr ""
+"Löst :exc:`SameFileError` statt :exc:`Error` aus. Da Ersteres eine "
+"Unterklasse von Letzterem ist, ist diese Änderung abwärtskompatibel."
 
 #: ../../library/shutil.rst:85 ../../library/shutil.rst:196
 #: ../../library/shutil.rst:228 ../../library/shutil.rst:298
@@ -129,18 +178,25 @@ msgid ""
 "the file more efficiently. See :ref:`shutil-platform-dependent-efficient-"
 "copy-operations` section."
 msgstr ""
+"Intern können plattformspezifische Systemaufrufe zum schnellen Kopieren "
+"verwendet werden, um die Datei effizienter zu kopieren. Siehe "
+"Abschnitt :ref:`shutil-platform-dependent-efficient-copy-operations`."
 
 #: ../../library/shutil.rst:92
 msgid ""
 "This exception is raised when :func:`copyfile` or :func:`copytree` attempt "
 "to copy a named pipe."
 msgstr ""
+"Diese Ausnahme wird ausgelöst, wenn :func:`copyfile` oder :func:`copytree` "
+"versuchen, eine benannte Pipe zu kopieren."
 
 #: ../../library/shutil.rst:99
 msgid ""
 "This exception is raised if source and destination in :func:`copyfile` are "
 "the same file."
 msgstr ""
+"Diese Ausnahme wird ausgelöst, wenn Quelle und Ziel in :func:`copyfile` "
+"dieselbe Datei sind."
 
 #: ../../library/shutil.rst:107
 msgid ""
@@ -154,16 +210,27 @@ msgid ""
 "modify symbolic links on the local platform, and it is asked to do so, it "
 "will do nothing and return."
 msgstr ""
+"Kopiert die Berechtigungsbits von *src* nach *dst*. Dateiinhalt, Eigentümer "
+"und Gruppe bleiben unverändert. *src* und *dst* sind :term:`pfadähnliche "
+"Objekte <path-like object>` oder als Strings angegebene Pfadnamen. Ist "
+"*follow_symlinks* falsch und sind *src* und *dst* beide symbolische Links, "
+"versucht :func:`copymode`, den Modus von *dst* selbst zu ändern (statt der "
+"Datei, auf die es zeigt). Diese Funktionalität ist nicht auf jeder Plattform "
+"verfügbar. Mehr dazu unter :func:`copystat`. Kann :func:`copymode` auf der "
+"lokalen Plattform keine symbolischen Links ändern und wird es dazu "
+"aufgefordert, tut es nichts und kehrt zurück."
 
 #: ../../library/shutil.rst:117 ../../library/shutil.rst:190
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.copymode`` with "
 "arguments ``src``, ``dst``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.copymode`` mit den "
+"Argumenten ``src``, ``dst`` aus."
 
 #: ../../library/shutil.rst:119
 msgid "Added *follow_symlinks* argument."
-msgstr ""
+msgstr "Argument *follow_symlinks* hinzugefügt."
 
 #: ../../library/shutil.rst:124
 msgid ""
@@ -173,6 +240,12 @@ msgid ""
 "are unaffected.  *src* and *dst* are :term:`path-like objects <path-like "
 "object>` or path names given as strings."
 msgstr ""
+"Kopiert die Berechtigungsbits, die Zeit des letzten Zugriffs, die Zeit der "
+"letzten Änderung und die Flags von *src* nach *dst*. Unter Linux "
+"kopiert :func:`copystat` nach Möglichkeit auch die „erweiterten Attribute“. "
+"Dateiinhalt, Eigentümer und Gruppe bleiben unverändert. *src* und *dst* "
+"sind :term:`pfadähnliche Objekte <path-like object>` oder als Strings "
+"angegebene Pfadnamen."
 
 #: ../../library/shutil.rst:130
 msgid ""
@@ -181,24 +254,37 @@ msgid ""
 "than the files the symbolic links refer to—reading the information from the "
 "*src* symbolic link, and writing the information to the *dst* symbolic link."
 msgstr ""
+"Ist *follow_symlinks* falsch und verweisen *src* und *dst* beide auf "
+"symbolische Links, arbeitet :func:`copystat` mit den symbolischen Links "
+"selbst statt mit den Dateien, auf die sie verweisen: Es liest die "
+"Informationen aus dem symbolischen Link *src* und schreibt sie in den "
+"symbolischen Link *dst*."
 
 #: ../../library/shutil.rst:139
 msgid ""
 "Not all platforms provide the ability to examine and modify symbolic links.  "
 "Python itself can tell you what functionality is locally available."
 msgstr ""
+"Nicht alle Plattformen bieten die Möglichkeit, symbolische Links zu "
+"untersuchen und zu ändern. Python selbst kann dir sagen, welche "
+"Funktionalität lokal verfügbar ist."
 
 #: ../../library/shutil.rst:143
 msgid ""
 "If ``os.chmod in os.supports_follow_symlinks`` is ``True``, :func:`copystat` "
 "can modify the permission bits of a symbolic link."
 msgstr ""
+"Ist ``os.chmod in os.supports_follow_symlinks`` ``True``, "
+"kann :func:`copystat` die Berechtigungsbits eines symbolischen Links ändern."
 
 #: ../../library/shutil.rst:147
 msgid ""
 "If ``os.utime in os.supports_follow_symlinks`` is ``True``, :func:`copystat` "
 "can modify the last access and modification times of a symbolic link."
 msgstr ""
+"Ist ``os.utime in os.supports_follow_symlinks`` ``True``, "
+"kann :func:`copystat` die Zeiten des letzten Zugriffs und der letzten "
+"Änderung eines symbolischen Links ändern."
 
 #: ../../library/shutil.rst:151
 msgid ""
@@ -206,6 +292,9 @@ msgid ""
 "``True``, :func:`copystat` can modify the flags of a symbolic link.  "
 "(``os.chflags`` is not available on all platforms.)"
 msgstr ""
+"Ist ``os.chflags in os.supports_follow_symlinks`` ``True``, "
+"kann :func:`copystat` die Flags eines symbolischen Links ändern. "
+"(``os.chflags`` ist nicht auf allen Plattformen verfügbar.)"
 
 #: ../../library/shutil.rst:156
 msgid ""
@@ -213,21 +302,29 @@ msgid ""
 "asked to modify a symbolic link, :func:`copystat` will copy everything it "
 "can. :func:`copystat` never returns failure."
 msgstr ""
+"Auf Plattformen, auf denen diese Funktionalität ganz oder teilweise nicht "
+"verfügbar ist, kopiert :func:`copystat` beim Ändern eines symbolischen Links "
+"alles, was es kann. :func:`copystat` meldet nie einen Fehler."
 
 #: ../../library/shutil.rst:161
 msgid "Please see :data:`os.supports_follow_symlinks` for more information."
 msgstr ""
+"Weitere Informationen findest du unter :data:`os.supports_follow_symlinks`."
 
 #: ../../library/shutil.rst:164 ../../library/shutil.rst:221
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.copystat`` with "
 "arguments ``src``, ``dst``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.copystat`` mit den "
+"Argumenten ``src``, ``dst`` aus."
 
 #: ../../library/shutil.rst:166
 msgid ""
 "Added *follow_symlinks* argument and support for Linux extended attributes."
 msgstr ""
+"Argument *follow_symlinks* und Unterstützung für erweiterte Attribute unter "
+"Linux hinzugefügt."
 
 #: ../../library/shutil.rst:171
 msgid ""
@@ -237,6 +334,12 @@ msgid ""
 "filename from *src*. If *dst* specifies a file that already exists, it will "
 "be replaced. Returns the path to the newly created file."
 msgstr ""
+"Kopiert die Datei *src* in die Datei oder das Verzeichnis *dst*. *src* und "
+"*dst* sollten :term:`pfadähnliche Objekte <path-like object>` oder Strings "
+"sein. Bezeichnet *dst* ein Verzeichnis, wird die Datei mit dem "
+"Basisdateinamen von *src* in *dst* kopiert. Bezeichnet *dst* eine bereits "
+"existierende Datei, wird sie ersetzt. Gibt den Pfad zur neu erzeugten Datei "
+"zurück."
 
 #: ../../library/shutil.rst:177
 msgid ""
@@ -244,6 +347,9 @@ msgid ""
 "created as a symbolic link.  If *follow_symlinks* is true and *src* is a "
 "symbolic link, *dst* will be a copy of the file *src* refers to."
 msgstr ""
+"Ist *follow_symlinks* falsch und *src* ein symbolischer Link, wird *dst* als "
+"symbolischer Link erzeugt. Ist *follow_symlinks* wahr und *src* ein "
+"symbolischer Link, ist *dst* eine Kopie der Datei, auf die *src* verweist."
 
 #: ../../library/shutil.rst:182
 msgid ""
@@ -252,17 +358,25 @@ msgid ""
 "modification times, is not preserved. To preserve all file metadata from the "
 "original, use :func:`~shutil.copy2` instead."
 msgstr ""
+":func:`~shutil.copy` kopiert die Dateidaten und den Berechtigungsmodus der "
+"Datei (siehe :func:`os.chmod`). Andere Metadaten wie Erstellungs- und "
+"Änderungszeit der Datei bleiben nicht erhalten. Um alle Metadaten des "
+"Originals zu erhalten, verwende stattdessen :func:`~shutil.copy2`."
 
 #: ../../library/shutil.rst:192
 msgid ""
 "Added *follow_symlinks* argument. Now returns path to the newly created file."
 msgstr ""
+"Argument *follow_symlinks* hinzugefügt. Gibt jetzt den Pfad zur neu "
+"erzeugten Datei zurück."
 
 #: ../../library/shutil.rst:203
 msgid ""
 "Identical to :func:`~shutil.copy` except that :func:`copy2` also attempts to "
 "preserve file metadata."
 msgstr ""
+"Identisch mit :func:`~shutil.copy`, nur dass :func:`copy2` auch versucht, "
+"die Metadaten der Datei zu erhalten."
 
 #: ../../library/shutil.rst:206
 msgid ""
@@ -274,6 +388,13 @@ msgid ""
 "can; :func:`copy2` never raises an exception because it cannot preserve file "
 "metadata."
 msgstr ""
+"Ist *follow_symlinks* falsch und *src* ein symbolischer Link, "
+"versucht :func:`copy2`, alle Metadaten des symbolischen Links *src* auf den "
+"neu erzeugten symbolischen Link *dst* zu kopieren. Diese Funktionalität ist "
+"aber nicht auf allen Plattformen verfügbar. Auf Plattformen, auf denen sie "
+"ganz oder teilweise nicht verfügbar ist, erhält :func:`copy2` alle "
+"Metadaten, die es kann. :func:`copy2` löst nie eine Ausnahme aus, weil es "
+"Metadaten nicht erhalten kann."
 
 #: ../../library/shutil.rst:215
 msgid ""
@@ -281,6 +402,9 @@ msgid ""
 "see :func:`copystat` for more information about platform support for "
 "modifying symbolic link metadata."
 msgstr ""
+":func:`copy2` verwendet :func:`copystat`, um die Metadaten der Datei zu "
+"kopieren. Mehr zur Plattformunterstützung für das Ändern von Metadaten "
+"symbolischer Links findest du unter :func:`copystat`."
 
 #: ../../library/shutil.rst:223
 msgid ""
@@ -288,6 +412,9 @@ msgid ""
 "attributes too (currently Linux only). Now returns path to the newly created "
 "file."
 msgstr ""
+"Argument *follow_symlinks* hinzugefügt. Versucht jetzt auch, erweiterte "
+"Dateisystemattribute zu kopieren (derzeit nur unter Linux). Gibt jetzt den "
+"Pfad zur neu erzeugten Datei zurück."
 
 #: ../../library/shutil.rst:235
 msgid ""
@@ -295,6 +422,10 @@ msgid ""
 "for :func:`copytree`\\'s *ignore* argument, ignoring files and directories "
 "that match one of the glob-style *patterns* provided.  See the example below."
 msgstr ""
+"Diese Factory-Funktion erzeugt eine Funktion, die als aufrufbares Objekt für "
+"das Argument *ignore* von :func:`copytree` verwendet werden kann und Dateien "
+"und Verzeichnisse ignoriert, die zu einem der angegebenen *patterns* im Glob-"
+"Stil passen. Siehe das Beispiel unten."
 
 #: ../../library/shutil.rst:244
 msgid ""
@@ -302,12 +433,18 @@ msgid ""
 "named *dst* and return the destination directory.  All intermediate "
 "directories needed to contain *dst* will also be created by default."
 msgstr ""
+"Kopiert rekursiv einen ganzen Verzeichnisbaum mit der Wurzel *src* in ein "
+"Verzeichnis namens *dst* und gibt das Zielverzeichnis zurück. Alle "
+"Zwischenverzeichnisse, die für *dst* nötig sind, werden standardmäßig "
+"ebenfalls erzeugt."
 
 #: ../../library/shutil.rst:248
 msgid ""
 "Permissions and times of directories are copied with :func:`copystat`, "
 "individual files are copied using :func:`~shutil.copy2`."
 msgstr ""
+"Berechtigungen und Zeiten von Verzeichnissen werden mit :func:`copystat` "
+"kopiert, einzelne Dateien mit :func:`~shutil.copy2`."
 
 #: ../../library/shutil.rst:251
 msgid ""
@@ -316,6 +453,11 @@ msgid ""
 "be copied as far as the platform allows; if false or omitted, the contents "
 "and metadata of the linked files are copied to the new tree."
 msgstr ""
+"Ist *symlinks* wahr, werden symbolische Links im Quellbaum im neuen Baum als "
+"symbolische Links dargestellt, und die Metadaten der ursprünglichen Links "
+"werden kopiert, soweit die Plattform es erlaubt. Ist es falsch oder fehlt "
+"es, werden Inhalt und Metadaten der verlinkten Dateien in den neuen Baum "
+"kopiert."
 
 #: ../../library/shutil.rst:256
 msgid ""
@@ -326,6 +468,12 @@ msgid ""
 "exception. Notice that this option has no effect on platforms that don't "
 "support :func:`os.symlink`."
 msgstr ""
+"Ist *symlinks* falsch und existiert die Datei nicht, auf die der Symlink "
+"zeigt, wird am Ende des Kopiervorgangs eine Ausnahme zur Fehlerliste "
+"hinzugefügt, die in einer Ausnahme :exc:`Error` ausgelöst wird. Willst du "
+"diese Ausnahme unterdrücken, kannst du das optionale Flag "
+"*ignore_dangling_symlinks* auf wahr setzen. Beachte, dass diese Option auf "
+"Plattformen ohne Unterstützung für :func:`os.symlink` keine Wirkung hat."
 
 #: ../../library/shutil.rst:263
 msgid ""
@@ -339,11 +487,23 @@ msgid ""
 "process.  :func:`ignore_patterns` can be used to create such a callable that "
 "ignores names based on glob-style patterns."
 msgstr ""
+"Wird *ignore* angegeben, muss es ein aufrufbares Objekt sein, das als "
+"Argumente das von :func:`copytree` besuchte Verzeichnis und eine Liste "
+"seiner Inhalte erhält, wie von :func:`os.listdir` zurückgegeben. "
+"Da :func:`copytree` rekursiv aufgerufen wird, wird das aufrufbare Objekt "
+"*ignore* für jedes kopierte Verzeichnis einmal aufgerufen. Es muss eine "
+"Sequenz von Verzeichnis- und Dateinamen relativ zum aktuellen Verzeichnis "
+"zurückgeben (also eine Teilmenge der Elemente seines zweiten Arguments). "
+"Diese Namen werden dann beim Kopieren ignoriert. Mit :func:`ignore_patterns` "
+"lässt sich ein solches aufrufbares Objekt erzeugen, das Namen anhand von "
+"Mustern im Glob-Stil ignoriert."
 
 #: ../../library/shutil.rst:273
 msgid ""
 "If exception(s) occur, an :exc:`Error` is raised with a list of reasons."
 msgstr ""
+"Treten Ausnahmen auf, wird ein :exc:`Error` mit einer Liste von Gründen "
+"ausgelöst."
 
 #: ../../library/shutil.rst:275
 msgid ""
@@ -352,6 +512,11 @@ msgid ""
 "as arguments. By default, :func:`~shutil.copy2` is used, but any function "
 "that supports the same signature (like :func:`~shutil.copy`) can be used."
 msgstr ""
+"Wird *copy_function* angegeben, muss es ein aufrufbares Objekt sein, mit dem "
+"jede Datei kopiert wird. Es wird mit Quell- und Zielpfad als Argumenten "
+"aufgerufen. Standardmäßig wird :func:`~shutil.copy2` verwendet, es kann aber "
+"jede Funktion mit derselben Signatur (etwa :func:`~shutil.copy`) verwendet "
+"werden."
 
 #: ../../library/shutil.rst:280
 msgid ""
@@ -361,12 +526,19 @@ msgid ""
 "within the *dst* tree will be overwritten by corresponding files from the "
 "*src* tree."
 msgstr ""
+"Ist *dirs_exist_ok* falsch (Standard) und existiert *dst* bereits, wird "
+"ein :exc:`FileExistsError` ausgelöst. Ist *dirs_exist_ok* wahr, wird der "
+"Kopiervorgang bei bereits existierenden Verzeichnissen fortgesetzt, und "
+"Dateien im Baum *dst* werden durch die entsprechenden Dateien aus dem Baum "
+"*src* überschrieben."
 
 #: ../../library/shutil.rst:286
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.copytree`` with "
 "arguments ``src``, ``dst``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.copytree`` mit den "
+"Argumenten ``src``, ``dst`` aus."
 
 #: ../../library/shutil.rst:288
 msgid ""
@@ -374,14 +546,18 @@ msgid ""
 "function. Added the *ignore_dangling_symlinks* argument to silence dangling "
 "symlinks errors when *symlinks* is false."
 msgstr ""
+"Argument *copy_function* hinzugefügt, um eine eigene Kopierfunktion angeben "
+"zu können. Argument *ignore_dangling_symlinks* hinzugefügt, um Fehler wegen "
+"ins Leere zeigender Symlinks zu unterdrücken, wenn *symlinks* falsch ist."
 
 #: ../../library/shutil.rst:294
 msgid "Copy metadata when *symlinks* is false. Now returns *dst*."
 msgstr ""
+"Kopiert Metadaten, wenn *symlinks* falsch ist. Gibt jetzt *dst* zurück."
 
 #: ../../library/shutil.rst:303
 msgid "Added the *dirs_exist_ok* parameter."
-msgstr ""
+msgstr "Parameter *dirs_exist_ok* hinzugefügt."
 
 #: ../../library/shutil.rst:310
 msgid ""
@@ -391,6 +567,12 @@ msgid ""
 "handled by calling a handler specified by *onexc* or *onerror* or, if both "
 "are omitted, exceptions are propagated to the caller."
 msgstr ""
+"Löscht einen ganzen Verzeichnisbaum. *path* muss auf ein Verzeichnis zeigen "
+"(aber nicht auf einen symbolischen Link zu einem Verzeichnis). Ist "
+"*ignore_errors* wahr, werden Fehler durch fehlgeschlagenes Entfernen "
+"ignoriert. Ist es falsch oder fehlt es, werden solche Fehler durch Aufruf "
+"eines durch *onexc* oder *onerror* angegebenen Handlers behandelt, oder, "
+"wenn beide fehlen, werden Ausnahmen an den Aufrufer weitergegeben."
 
 #: ../../library/shutil.rst:316
 msgid ""
@@ -400,12 +582,20 @@ msgid ""
 "then fails to remove *path* itself.  :class:`pathlib.Path` strips trailing "
 "separators, so ``rmtree(Path('link/'))`` refuses the link as usual."
 msgstr ""
+"Ist *path* ein symbolischer Link zu einem Verzeichnis, gefolgt von einem "
+"abschließenden Pfadtrenner, etwa ``'link/'``, löst das Betriebssystem den "
+"Link auf. :func:`!rmtree` löscht dann den Inhalt des Verzeichnisses, auf das "
+"er zeigt, und kann anschließend *path* selbst nicht "
+"entfernen. :class:`pathlib.Path` entfernt abschließende Trenner, daher lehnt "
+"``rmtree(Path('link/'))`` den Link wie üblich ab."
 
 #: ../../library/shutil.rst:322
 msgid ""
 "This function can support :ref:`paths relative to directory descriptors "
 "<dir_fd>`."
 msgstr ""
+"Diese Funktion unterstützt :ref:`Pfade relativ zu Verzeichnisdeskriptoren "
+"<dir_fd>`."
 
 #: ../../library/shutil.rst:327
 msgid ""
@@ -417,12 +607,23 @@ msgid ""
 "Applications can use the :data:`rmtree.avoids_symlink_attacks` function "
 "attribute to determine which case applies."
 msgstr ""
+"Auf Plattformen, die die nötigen fd-basierten Funktionen unterstützen, wird "
+"standardmäßig eine gegen Symlink-Angriffe resistente Version "
+"von :func:`rmtree` verwendet. Auf anderen Plattformen ist die "
+"Implementierung von :func:`rmtree` anfällig für Symlink-Angriffe: Bei "
+"passendem Timing und passenden Umständen können Angreifer Symlinks im "
+"Dateisystem manipulieren, um Dateien zu löschen, auf die sie sonst keinen "
+"Zugriff hätten. Anwendungen können über das "
+"Funktionsattribut :data:`rmtree.avoids_symlink_attacks` feststellen, welcher "
+"Fall vorliegt."
 
 #: ../../library/shutil.rst:335
 msgid ""
 "If *onexc* is provided, it must be a callable that accepts three parameters: "
 "*function*, *path*, and *excinfo*."
 msgstr ""
+"Wird *onexc* angegeben, muss es ein aufrufbares Objekt sein, das drei "
+"Parameter annimmt: *function*, *path* und *excinfo*."
 
 #: ../../library/shutil.rst:338
 msgid ""
@@ -432,44 +633,59 @@ msgid ""
 "*excinfo*, is the exception that was raised. Exceptions raised by *onexc* "
 "will not be caught."
 msgstr ""
+"Der erste Parameter, *function*, ist die Funktion, die die Ausnahme "
+"ausgelöst hat. Sie hängt von Plattform und Implementierung ab. Der zweite "
+"Parameter, *path*, ist der an *function* übergebene Pfadname. Der dritte "
+"Parameter, *excinfo*, ist die ausgelöste Ausnahme. Von *onexc* ausgelöste "
+"Ausnahmen werden nicht abgefangen."
 
 #: ../../library/shutil.rst:344
 msgid ""
 "The deprecated *onerror* is similar to *onexc*, except that the third "
 "parameter it receives is the tuple returned from :func:`sys.exc_info`."
 msgstr ""
+"Das veraltete *onerror* ähnelt *onexc*, nur dass der dritte Parameter, den "
+"es erhält, das von :func:`sys.exc_info` zurückgegebene Tupel ist."
 
 #: ../../library/shutil.rst:348
 msgid ""
 ":ref:`shutil-rmtree-example` for an example of handling the removal of a "
 "directory tree that contains read-only files."
 msgstr ""
+":ref:`shutil-rmtree-example` zeigt ein Beispiel für das Entfernen eines "
+"Verzeichnisbaums, der schreibgeschützte Dateien enthält."
 
 #: ../../library/shutil.rst:351
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.rmtree`` with arguments "
 "``path``, ``dir_fd``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.rmtree`` mit den "
+"Argumenten ``path``, ``dir_fd`` aus."
 
 #: ../../library/shutil.rst:353
 msgid ""
 "Added a symlink attack resistant version that is used automatically if "
 "platform supports fd-based functions."
 msgstr ""
+"Eine gegen Symlink-Angriffe resistente Version hinzugefügt, die automatisch "
+"verwendet wird, wenn die Plattform fd-basierte Funktionen unterstützt."
 
 #: ../../library/shutil.rst:357
 msgid ""
 "On Windows, will no longer delete the contents of a directory junction "
 "before removing the junction."
 msgstr ""
+"Unter Windows wird der Inhalt einer Directory Junction nicht mehr gelöscht, "
+"bevor die Junction entfernt wird."
 
 #: ../../library/shutil.rst:361
 msgid "Added the *dir_fd* parameter."
-msgstr ""
+msgstr "Parameter *dir_fd* hinzugefügt."
 
 #: ../../library/shutil.rst:364
 msgid "Added the *onexc* parameter, deprecated *onerror*."
-msgstr ""
+msgstr "Parameter *onexc* hinzugefügt, *onerror* als veraltet markiert."
 
 #: ../../library/shutil.rst:367
 msgid ""
@@ -477,6 +693,10 @@ msgid ""
 "the top-level path. Exceptions other than :exc:`OSError` and subclasses "
 "of :exc:`!OSError` are now always propagated to the caller."
 msgstr ""
+":func:`!rmtree` ignoriert jetzt Ausnahmen :exc:`FileNotFoundError` für alle "
+"Pfade außer dem obersten. Andere Ausnahmen als :exc:`OSError` und "
+"Unterklassen von :exc:`!OSError` werden jetzt immer an den Aufrufer "
+"weitergegeben."
 
 #: ../../library/shutil.rst:375
 msgid ""
@@ -484,12 +704,18 @@ msgid ""
 "attack resistant version of :func:`rmtree`.  Currently this is only true for "
 "platforms supporting fd-based directory access functions."
 msgstr ""
+"Gibt an, ob die aktuelle Plattform und Implementierung eine gegen Symlink-"
+"Angriffe resistente Version von :func:`rmtree` bietet. Derzeit trifft das "
+"nur auf Plattformen mit fd-basierten Funktionen für den Verzeichniszugriff "
+"zu."
 
 #: ../../library/shutil.rst:384
 msgid ""
 "Recursively move a file or directory (*src*) to another location and return "
 "the destination."
 msgstr ""
+"Verschiebt rekursiv eine Datei oder ein Verzeichnis (*src*) an einen anderen "
+"Ort und gibt das Ziel zurück."
 
 #: ../../library/shutil.rst:387
 msgid ""
@@ -497,12 +723,17 @@ msgid ""
 "moved inside that directory. The destination path in that directory must not "
 "already exist."
 msgstr ""
+"Ist *dst* ein existierendes Verzeichnis oder ein Symlink auf ein "
+"Verzeichnis, wird *src* in dieses Verzeichnis verschoben. Der Zielpfad in "
+"diesem Verzeichnis darf noch nicht existieren."
 
 #: ../../library/shutil.rst:391
 msgid ""
 "If *dst* already exists but is not a directory, it may be overwritten "
 "depending on :func:`os.rename` semantics."
 msgstr ""
+"Existiert *dst* bereits, ist aber kein Verzeichnis, wird es abhängig von der "
+"Semantik von :func:`os.rename` möglicherweise überschrieben."
 
 #: ../../library/shutil.rst:394
 msgid ""
@@ -513,12 +744,20 @@ msgid ""
 "*copy_function*, in which case *src* is copied to the destination using "
 "*copy_function* and then removed."
 msgstr ""
+"Liegen *src* und das Ziel im selben Dateisystem, wird intern "
+"bevorzugt :func:`os.rename` verwendet. Schlägt :func:`os.rename` "
+"mit :exc:`OSError` fehl (z. B. weil der Benutzer Schreibrechte für die "
+"Zieldatei, aber nicht für deren übergeordnetes Verzeichnis hat), weicht "
+"diese Methode auf *copy_function* aus. Dann wird *src* mit *copy_function* "
+"an das Ziel kopiert und anschließend entfernt."
 
 #: ../../library/shutil.rst:400
 msgid ""
 "In case of symlinks, a new symlink pointing to the target of *src* will be "
 "created in or as the destination, and *src* will be removed."
 msgstr ""
+"Bei Symlinks wird im oder als Ziel ein neuer Symlink erzeugt, der auf das "
+"Ziel von *src* zeigt, und *src* wird entfernt."
 
 #: ../../library/shutil.rst:403
 msgid ""
@@ -530,26 +769,41 @@ msgid ""
 "*copy_function* allows the move to succeed when it is not possible to also "
 "copy the metadata, at the expense of not copying any of the metadata."
 msgstr ""
+"Wird *copy_function* angegeben, muss es ein aufrufbares Objekt mit zwei "
+"Argumenten sein, *src* und dem Ziel. Es wird verwendet, um *src* an das Ziel "
+"zu kopieren, wenn :func:`os.rename` nicht verwendet werden kann. Ist die "
+"Quelle ein Verzeichnis, wird :func:`copytree` aufgerufen und ihm "
+"*copy_function* übergeben. Die Standard-*copy_function* ist :func:`copy2`. "
+"Mit :func:`~shutil.copy` als *copy_function* gelingt das Verschieben auch "
+"dann, wenn die Metadaten nicht mitkopiert werden können, allerdings werden "
+"dann gar keine Metadaten kopiert."
 
 #: ../../library/shutil.rst:411
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.move`` with arguments "
 "``src``, ``dst``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.move`` mit den Argumenten "
+"``src``, ``dst`` aus."
 
 #: ../../library/shutil.rst:413
 msgid ""
 "Added explicit symlink handling for foreign filesystems, thus adapting it to "
 "the behavior of GNU's :program:`mv`. Now returns *dst*."
 msgstr ""
+"Explizite Behandlung von Symlinks für fremde Dateisysteme hinzugefügt und "
+"damit an das Verhalten von GNUs :program:`mv` angepasst. Gibt jetzt *dst* "
+"zurück."
 
 #: ../../library/shutil.rst:418
 msgid "Added the *copy_function* keyword argument."
-msgstr ""
+msgstr "Schlüsselwortargument *copy_function* hinzugefügt."
 
 #: ../../library/shutil.rst:426
 msgid "Accepts a :term:`path-like object` for both *src* and *dst*."
 msgstr ""
+"Akzeptiert ein :term:`pfadähnliches Objekt <path-like object>` sowohl für "
+"*src* als auch für *dst*."
 
 #: ../../library/shutil.rst:431
 msgid ""
@@ -557,6 +811,10 @@ msgid ""
 "with the attributes *total*, *used* and *free*, which are the amount of "
 "total, used and free space, in bytes. *path* may be a file or a directory."
 msgstr ""
+"Gibt Statistiken zur Datenträgernutzung für den angegebenen Pfad "
+"als :term:`benanntes Tupel <named tuple>` mit den Attributen *total*, *used* "
+"und *free* zurück, also gesamtem, belegtem und freiem Speicherplatz in "
+"Bytes. *path* kann eine Datei oder ein Verzeichnis sein."
 
 #: ../../library/shutil.rst:438
 msgid ""
@@ -564,50 +822,64 @@ msgid ""
 "filesystem partition. On those platforms, CPython doesn't attempt to "
 "retrieve disk usage information from non-mounted filesystems."
 msgstr ""
+"In Unix-Dateisystemen muss *path* auf einen Pfad in einer **gemounteten** "
+"Dateisystempartition zeigen. Auf diesen Plattformen versucht CPython nicht, "
+"Informationen zur Datenträgernutzung aus nicht gemounteten Dateisystemen "
+"abzurufen."
 
 #: ../../library/shutil.rst:444
 msgid "On Windows, *path* can now be a file or directory."
-msgstr ""
+msgstr "Unter Windows kann *path* jetzt eine Datei oder ein Verzeichnis sein."
 
 #: ../../library/shutil.rst:447 ../../library/shutil.rst:461
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/shutil.rst:452
 msgid "Change owner *user* and/or *group* of the given *path*."
 msgstr ""
+"Ändert Eigentümer *user* und/oder Gruppe *group* des angegebenen *path*."
 
 #: ../../library/shutil.rst:454
 msgid ""
 "*user* can be a system user name or a uid; the same applies to *group*. At "
 "least one argument is required."
 msgstr ""
+"*user* kann ein Systembenutzername oder eine UID sein, dasselbe gilt für "
+"*group*. Mindestens ein Argument ist erforderlich."
 
 #: ../../library/shutil.rst:457
 msgid "See also :func:`os.chown`, the underlying function."
-msgstr ""
+msgstr "Siehe auch :func:`os.chown`, die zugrunde liegende Funktion."
 
 #: ../../library/shutil.rst:459
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.chown`` with arguments "
 "``path``, ``user``, ``group``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.chown`` mit den "
+"Argumenten ``path``, ``user``, ``group`` aus."
 
 #: ../../library/shutil.rst:465
 msgid "Added *dir_fd* and *follow_symlinks* parameters."
-msgstr ""
+msgstr "Parameter *dir_fd* und *follow_symlinks* hinzugefügt."
 
 #: ../../library/shutil.rst:471
 msgid ""
 "Return the path to an executable which would be run if the given *cmd* was "
 "called.  If no *cmd* would be called, return ``None``."
 msgstr ""
+"Gibt den Pfad zu einer ausführbaren Datei zurück, die beim Aufruf des "
+"angegebenen *cmd* ausgeführt würde. Würde kein *cmd* aufgerufen, wird "
+"``None`` zurückgegeben."
 
 #: ../../library/shutil.rst:474
 msgid ""
 "*mode* is a permission mask passed to :func:`os.access`, by default "
 "determining if the file exists and is executable."
 msgstr ""
+"*mode* ist eine an :func:`os.access` übergebene Berechtigungsmaske, die "
+"standardmäßig prüft, ob die Datei existiert und ausführbar ist."
 
 #: ../../library/shutil.rst:477
 msgid ""
@@ -616,6 +888,10 @@ msgid ""
 "the :envvar:`PATH` environment variable is read from :data:`os.environ`, "
 "falling back to :data:`os.defpath` if it is not set."
 msgstr ""
+"*path* ist ein „``PATH``-String“, der die zu durchsuchenden Verzeichnisse "
+"angibt, getrennt durch :data:`os.pathsep`. Wird kein *path* angegeben, wird "
+"die Umgebungsvariable :envvar:`PATH` aus :data:`os.environ` gelesen. Ist sie "
+"nicht gesetzt, wird auf :data:`os.defpath` zurückgegriffen."
 
 #: ../../library/shutil.rst:482
 msgid ""
@@ -623,6 +899,9 @@ msgid ""
 "specified path directly and does not search the directories listed in *path* "
 "or in the system's :envvar:`PATH` environment variable."
 msgstr ""
+"Enthält *cmd* eine Verzeichniskomponente, prüft :func:`!which` nur den "
+"angegebenen Pfad direkt und durchsucht weder die in *path* noch die in der "
+"Umgebungsvariable :envvar:`PATH` des Systems aufgeführten Verzeichnisse."
 
 #: ../../library/shutil.rst:486
 msgid ""
@@ -633,6 +912,12 @@ msgid ""
 "consulting the current working directory for executables: set the "
 "environment variable ``NoDefaultCurrentDirectoryInExePath``."
 msgstr ""
+"Unter Windows wird das aktuelle Verzeichnis *path* vorangestellt, wenn "
+"*mode* ``os.X_OK`` nicht enthält. Enthält *mode* ``os.X_OK``, wird die "
+"Windows-API ``NeedCurrentDirectoryForExePathW`` befragt, um zu entscheiden, "
+"ob das aktuelle Verzeichnis *path* vorangestellt werden soll. Damit das "
+"aktuelle Arbeitsverzeichnis bei ausführbaren Dateien nicht berücksichtigt "
+"wird, setze die Umgebungsvariable ``NoDefaultCurrentDirectoryInExePath``."
 
 #: ../../library/shutil.rst:493
 msgid ""
@@ -642,30 +927,41 @@ msgid ""
 "to know that it should look for ``python.exe`` within the *path* "
 "directories. For example, on Windows::"
 msgstr ""
+"Ebenfalls unter Windows wird die Umgebungsvariable :envvar:`PATHEXT` "
+"verwendet, um Befehle aufzulösen, die noch keine Erweiterung haben. Rufst du "
+"zum Beispiel ``shutil.which(\"python\")`` auf, durchsucht :func:`which` "
+"``PATHEXT``, um zu wissen, dass es in den Verzeichnissen von *path* nach "
+"``python.exe`` suchen soll. Zum Beispiel unter Windows::"
 
 #: ../../library/shutil.rst:499
 msgid ""
 ">>> shutil.which(\"python\")\n"
 "'C:\\\\Python33\\\\python.EXE'"
 msgstr ""
+">>> shutil.which(\"python\")\n"
+"'C:\\\\Python33\\\\python.EXE'"
 
 #: ../../library/shutil.rst:502
 msgid ""
 "This is also applied when *cmd* is a path that contains a directory "
 "component::"
-msgstr ""
+msgstr "Das gilt auch, wenn *cmd* ein Pfad mit Verzeichniskomponente ist::"
 
 #: ../../library/shutil.rst:505
 msgid ""
 ">>> shutil.which(\"C:\\\\Python33\\\\python\")\n"
 "'C:\\\\Python33\\\\python.EXE'"
 msgstr ""
+">>> shutil.which(\"C:\\\\Python33\\\\python\")\n"
+"'C:\\\\Python33\\\\python.EXE'"
 
 #: ../../library/shutil.rst:510
 msgid ""
 "The :class:`bytes` type is now accepted.  If *cmd* type is :class:`bytes`, "
 "the result type is also :class:`bytes`."
 msgstr ""
+"Der Typ :class:`bytes` wird jetzt akzeptiert. Ist *cmd* vom "
+"Typ :class:`bytes`, ist das Ergebnis ebenfalls vom Typ :class:`bytes`."
 
 #: ../../library/shutil.rst:514
 msgid ""
@@ -677,6 +973,13 @@ msgid ""
 "extension that is in ``PATHEXT``; and filenames that have no extension can "
 "now be found."
 msgstr ""
+"Unter Windows wird das aktuelle Verzeichnis dem Suchpfad nicht mehr "
+"vorangestellt, wenn *mode* ``os.X_OK`` enthält und die WinAPI "
+"``NeedCurrentDirectoryForExePathW(cmd)`` falsch ist. Andernfalls wird das "
+"aktuelle Verzeichnis vorangestellt, auch wenn es bereits im Suchpfad steht. "
+"``PATHEXT`` wird jetzt auch verwendet, wenn *cmd* eine Verzeichniskomponente "
+"enthält oder mit einer Erweiterung aus ``PATHEXT`` endet. Und Dateinamen "
+"ohne Erweiterung können jetzt gefunden werden."
 
 #: ../../library/shutil.rst:525
 msgid ""
@@ -684,10 +987,13 @@ msgid ""
 "operation. For :func:`copytree`, the exception argument is a list of 3-"
 "tuples (*srcname*, *dstname*, *exception*)."
 msgstr ""
+"Unterklasse von :exc:`OSError`, die bei einer Operation auf mehreren Dateien "
+"ausgelöste Ausnahmen sammelt. Bei :func:`copytree` ist das Ausnahmeargument "
+"eine Liste von 3-Tupeln (*srcname*, *dstname*, *exception*)."
 
 #: ../../library/shutil.rst:532
 msgid "Platform-dependent efficient copy operations"
-msgstr ""
+msgstr "Plattformabhängige effiziente Kopieroperationen"
 
 #: ../../library/shutil.rst:534
 msgid ""
@@ -698,18 +1004,28 @@ msgid ""
 "that the copying operation occurs within the kernel, avoiding the use of "
 "userspace buffers in Python as in \"``outfd.write(infd.read())``\"."
 msgstr ""
+"Ab Python 3.8 können alle Funktionen, die eine Datei kopieren "
+"(:func:`copyfile`, :func:`~shutil.copy`, :func:`copy2`, :func:`copytree` "
+"und :func:`move`), plattformspezifische „Fast-Copy“-Systemaufrufe verwenden, "
+"um die Datei effizienter zu kopieren (siehe :issue:`33671`). „Fast-Copy“ "
+"bedeutet, dass der Kopiervorgang im Kernel stattfindet und keine Userspace-"
+"Puffer in Python verwendet werden wie bei „``outfd.write(infd.read())``“."
 
 #: ../../library/shutil.rst:542
 msgid "On macOS `fcopyfile`_ is used to copy the file content (not metadata)."
 msgstr ""
+"Unter macOS wird `fcopyfile`_ verwendet, um den Dateiinhalt (nicht die "
+"Metadaten) zu kopieren."
 
 #: ../../library/shutil.rst:544
 msgid "On Linux :func:`os.copy_file_range` or :func:`os.sendfile` is used."
 msgstr ""
+"Unter Linux wird :func:`os.copy_file_range` oder :func:`os.sendfile` "
+"verwendet."
 
 #: ../../library/shutil.rst:546
 msgid "On Solaris :func:`os.sendfile` is used."
-msgstr ""
+msgstr "Unter Solaris wird :func:`os.sendfile` verwendet."
 
 #: ../../library/shutil.rst:548
 msgid ""
@@ -720,6 +1036,12 @@ msgid ""
 "which is the most efficient method, supports copy-on-write, and preserves "
 "metadata."
 msgstr ""
+"Unter Windows verwendet :func:`shutil.copyfile` eine größere "
+"Standardpuffergröße (1 MiB statt 64 KiB) und eine auf :func:`memoryview` "
+"basierende Variante von :func:`shutil.copyfileobj`, die weiterhin in einer "
+"Schleife liest und schreibt. :func:`shutil.copy2` verwendet unter Windows "
+"den nativen Aufruf ``CopyFile2``. Das ist die effizienteste Methode, sie "
+"unterstützt Copy-on-Write und erhält Metadaten."
 
 #: ../../library/shutil.rst:554
 msgid ""
@@ -727,24 +1049,30 @@ msgid ""
 "file then shutil will silently fall back to less "
 "efficient :func:`copyfileobj` function internally."
 msgstr ""
+"Schlägt die Fast-Copy-Operation fehl und wurden keine Daten in die Zieldatei "
+"geschrieben, weicht shutil intern stillschweigend auf die weniger effiziente "
+"Funktion :func:`copyfileobj` aus."
 
 #: ../../library/shutil.rst:560
 msgid "Solaris now uses :func:`os.sendfile`."
-msgstr ""
+msgstr "Solaris verwendet jetzt :func:`os.sendfile`."
 
 #: ../../library/shutil.rst:563
 msgid ""
 "Copy-on-write or server-side copy may be used internally "
 "via :func:`os.copy_file_range` on supported Linux filesystems."
 msgstr ""
+"Auf unterstützten Linux-Dateisystemen kann intern "
+"über :func:`os.copy_file_range` Copy-on-Write oder serverseitiges Kopieren "
+"verwendet werden."
 
 #: ../../library/shutil.rst:570
 msgid "copytree example"
-msgstr ""
+msgstr "Beispiel für copytree"
 
 #: ../../library/shutil.rst:572
 msgid "An example that uses the :func:`ignore_patterns` helper::"
-msgstr ""
+msgstr "Ein Beispiel mit der Hilfsfunktion :func:`ignore_patterns`::"
 
 #: ../../library/shutil.rst:574
 msgid ""
@@ -752,16 +1080,23 @@ msgid ""
 "\n"
 "copytree(source, destination, ignore=ignore_patterns('*.pyc', 'tmp*'))"
 msgstr ""
+"from shutil import copytree, ignore_patterns\n"
+"\n"
+"copytree(source, destination, ignore=ignore_patterns('*.pyc', 'tmp*'))"
 
 #: ../../library/shutil.rst:578
 msgid ""
 "This will copy everything except ``.pyc`` files and files or directories "
 "whose name starts with ``tmp``."
 msgstr ""
+"Das kopiert alles außer ``.pyc``-Dateien sowie Dateien oder Verzeichnissen, "
+"deren Name mit ``tmp`` beginnt."
 
 #: ../../library/shutil.rst:581
 msgid "Another example that uses the *ignore* argument to add a logging call::"
 msgstr ""
+"Ein weiteres Beispiel, das über das Argument *ignore* einen Logging-Aufruf "
+"hinzufügt::"
 
 #: ../../library/shutil.rst:583
 msgid ""
@@ -774,10 +1109,18 @@ msgid ""
 "\n"
 "copytree(source, destination, ignore=_logpath)"
 msgstr ""
+"from shutil import copytree\n"
+"import logging\n"
+"\n"
+"def _logpath(path, names):\n"
+"    logging.info('Working in %s', path)\n"
+"    return []   # nothing will be ignored\n"
+"\n"
+"copytree(source, destination, ignore=_logpath)"
 
 #: ../../library/shutil.rst:596
 msgid "rmtree example"
-msgstr ""
+msgstr "Beispiel für rmtree"
 
 #: ../../library/shutil.rst:598
 msgid ""
@@ -786,6 +1129,10 @@ msgid ""
 "the readonly bit and reattempt the remove. Any subsequent failure will "
 "propagate. ::"
 msgstr ""
+"Dieses Beispiel zeigt, wie man unter Windows einen Verzeichnisbaum entfernt, "
+"in dem bei einigen Dateien das Schreibschutz-Bit gesetzt ist. Es verwendet "
+"den Callback onexc, um das Schreibschutz-Bit zu löschen und das Entfernen "
+"erneut zu versuchen. Jeder weitere Fehler wird weitergegeben. ::"
 
 #: ../../library/shutil.rst:603
 msgid ""
@@ -799,30 +1146,46 @@ msgid ""
 "\n"
 "shutil.rmtree(directory, onexc=remove_readonly)"
 msgstr ""
+"import os, stat\n"
+"import shutil\n"
+"\n"
+"def remove_readonly(func, path, _):\n"
+"    \"Clear the readonly bit and reattempt the removal\"\n"
+"    os.chmod(path, stat.S_IWRITE)\n"
+"    func(path)\n"
+"\n"
+"shutil.rmtree(directory, onexc=remove_readonly)"
 
 #: ../../library/shutil.rst:616
 msgid "Archiving operations"
-msgstr ""
+msgstr "Archivierungsoperationen"
 
 #: ../../library/shutil.rst:620
 msgid "Added support for the *xztar* format."
-msgstr ""
+msgstr "Unterstützung für das Format *xztar* hinzugefügt."
 
 #: ../../library/shutil.rst:624
 msgid ""
 "High-level utilities to create and read compressed and archived files are "
 "also provided.  They rely on the :mod:`zipfile` and :mod:`tarfile` modules."
 msgstr ""
+"Es gibt auch Werkzeuge auf hoher Ebene, um komprimierte und archivierte "
+"Dateien zu erzeugen und zu lesen. Sie stützen sich auf die "
+"Module :mod:`zipfile` und :mod:`tarfile`."
 
 #: ../../library/shutil.rst:629
 msgid "Create an archive file (such as zip or tar) and return its name."
 msgstr ""
+"Erzeugt eine Archivdatei (etwa zip oder tar) und gibt ihren Namen zurück."
 
 #: ../../library/shutil.rst:631
 msgid ""
 "*base_name* is a string or :term:`path-like object` specifying the name of "
 "the file to create, including the path, minus any format-specific extension."
 msgstr ""
+"*base_name* ist ein String oder :term:`pfadähnliches Objekt <path-like "
+"object>` mit dem Namen der zu erzeugenden Datei, einschließlich Pfad, aber "
+"ohne formatspezifische Erweiterung."
 
 #: ../../library/shutil.rst:634
 msgid ""
@@ -832,6 +1195,11 @@ msgid ""
 "the :mod:`lzma` module is available), or \"zstdtar\" (if "
 "the :mod:`compression.zstd` module is available)."
 msgstr ""
+"*format* ist das Archivformat: eines von „zip“ (wenn das Modul :mod:`zlib` "
+"verfügbar ist), „tar“, „gztar“ (wenn das Modul :mod:`zlib` verfügbar ist), "
+"„bztar“ (wenn das Modul :mod:`bz2` verfügbar ist), „xztar“ (wenn das "
+"Modul :mod:`lzma` verfügbar ist) oder „zstdtar“ (wenn das "
+"Modul :mod:`compression.zstd` verfügbar ist)."
 
 #: ../../library/shutil.rst:640
 msgid ""
@@ -840,6 +1208,10 @@ msgid ""
 "will be relative to it; for example, we typically chdir into *root_dir* "
 "before creating the archive."
 msgstr ""
+"*root_dir* ist ein String oder :term:`pfadähnliches Objekt <path-like "
+"object>` mit einem Verzeichnis, das das Wurzelverzeichnis des Archivs wird. "
+"Alle Pfade im Archiv sind relativ dazu. Typischerweise wechseln wir zum "
+"Beispiel mit chdir nach *root_dir*, bevor wir das Archiv erzeugen."
 
 #: ../../library/shutil.rst:645
 msgid ""
@@ -849,38 +1221,53 @@ msgid ""
 "to *root_dir*.  See :ref:`shutil-archiving-example-with-basedir` for how to "
 "use *base_dir* and *root_dir* together."
 msgstr ""
+"*base_dir* ist ein String oder :term:`pfadähnliches Objekt <path-like "
+"object>` mit einem Verzeichnis, ab dem archiviert wird. *base_dir* ist also "
+"das gemeinsame Präfix aller Dateien und Verzeichnisse im Archiv. *base_dir* "
+"muss relativ zu *root_dir* angegeben werden. Wie man *base_dir* und "
+"*root_dir* zusammen verwendet, zeigt :ref:`shutil-archiving-example-with-"
+"basedir`."
 
 #: ../../library/shutil.rst:651
 msgid "*root_dir* and *base_dir* both default to the current directory."
-msgstr ""
+msgstr "*root_dir* und *base_dir* sind standardmäßig das aktuelle Verzeichnis."
 
 #: ../../library/shutil.rst:653
 msgid ""
 "If *dry_run* is true, no archive is created, but the operations that would "
 "be executed are logged to *logger*."
 msgstr ""
+"Ist *dry_run* wahr, wird kein Archiv erzeugt, die Operationen, die "
+"ausgeführt würden, werden aber in *logger* protokolliert."
 
 #: ../../library/shutil.rst:656
 msgid ""
 "*owner* and *group* are used when creating a tar archive. By default, uses "
 "the current owner and group."
 msgstr ""
+"*owner* und *group* werden beim Erzeugen eines tar-Archivs verwendet. "
+"Standardmäßig werden der aktuelle Eigentümer und die aktuelle Gruppe "
+"verwendet."
 
 #: ../../library/shutil.rst:659
 msgid ""
 "*logger* must be an object compatible with :pep:`282`, usually an instance "
 "of :class:`logging.Logger`."
 msgstr ""
+"*logger* muss ein mit :pep:`282` kompatibles Objekt sein, meist eine Instanz "
+"von :class:`logging.Logger`."
 
 #: ../../library/shutil.rst:662
 msgid "The *verbose* argument is unused and deprecated."
-msgstr ""
+msgstr "Das Argument *verbose* wird nicht verwendet und ist veraltet."
 
 #: ../../library/shutil.rst:664
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.make_archive`` with "
 "arguments ``base_name``, ``format``, ``root_dir``, ``base_dir``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.make_archive`` mit den "
+"Argumenten ``base_name``, ``format``, ``root_dir``, ``base_dir`` aus."
 
 #: ../../library/shutil.rst:668
 msgid ""
@@ -889,71 +1276,95 @@ msgid ""
 "argument.  In this case it temporarily changes the current working directory "
 "of the process to *root_dir* to perform archiving."
 msgstr ""
+"Diese Funktion ist nicht threadsicher, wenn "
+"mit :func:`register_archive_format` registrierte eigene Archivierer das "
+"Argument *root_dir* nicht unterstützen. Dann wechselt sie zum Archivieren "
+"vorübergehend das aktuelle Arbeitsverzeichnis des Prozesses nach *root_dir*."
 
 #: ../../library/shutil.rst:674
 msgid ""
 "The modern pax (POSIX.1-2001) format is now used instead of the legacy GNU "
 "format for archives created with ``format=\"tar\"``."
 msgstr ""
+"Für mit ``format=\"tar\"`` erzeugte Archive wird jetzt das moderne pax-"
+"Format (POSIX.1-2001) statt des alten GNU-Formats verwendet."
 
 #: ../../library/shutil.rst:678
 msgid ""
 "This function is now made thread-safe during creation of standard ``.zip`` "
 "and tar archives."
 msgstr ""
+"Diese Funktion ist jetzt beim Erzeugen von Standard-``.zip``- und tar-"
+"Archiven threadsicher."
 
 #: ../../library/shutil.rst:682
 msgid ""
 "Accepts a :term:`path-like object` for *base_name*, *root_dir* and "
 "*base_dir*."
 msgstr ""
+"Akzeptiert ein :term:`pfadähnliches Objekt <path-like object>` für "
+"*base_name*, *root_dir* und *base_dir*."
 
 #: ../../library/shutil.rst:688
 msgid ""
 "Return a list of supported formats for archiving. Each element of the "
 "returned sequence is a tuple ``(name, description)``."
 msgstr ""
+"Gibt eine Liste der unterstützten Archivierungsformate zurück. Jedes Element "
+"der zurückgegebenen Sequenz ist ein Tupel ``(name, description)``."
 
 #: ../../library/shutil.rst:691 ../../library/shutil.rst:808
 msgid "By default :mod:`!shutil` provides these formats:"
-msgstr ""
+msgstr "Standardmäßig bietet :mod:`!shutil` diese Formate:"
 
 #: ../../library/shutil.rst:693
 msgid "*zip*: ZIP file (if the :mod:`zlib` module is available)."
-msgstr ""
+msgstr "*zip*: ZIP-Datei (wenn das Modul :mod:`zlib` verfügbar ist)."
 
 #: ../../library/shutil.rst:694
 msgid ""
 "*tar*: Uncompressed tar file. Uses POSIX.1-2001 pax format for new archives."
 msgstr ""
+"*tar*: Unkomprimierte tar-Datei. Verwendet für neue Archive das pax-Format "
+"POSIX.1-2001."
 
 #: ../../library/shutil.rst:695 ../../library/shutil.rst:813
 msgid "*gztar*: gzip'ed tar-file (if the :mod:`zlib` module is available)."
 msgstr ""
+"*gztar*: Mit gzip komprimierte tar-Datei (wenn das Modul :mod:`zlib` "
+"verfügbar ist)."
 
 #: ../../library/shutil.rst:696 ../../library/shutil.rst:814
 msgid "*bztar*: bzip2'ed tar-file (if the :mod:`bz2` module is available)."
 msgstr ""
+"*bztar*: Mit bzip2 komprimierte tar-Datei (wenn das Modul :mod:`bz2` "
+"verfügbar ist)."
 
 #: ../../library/shutil.rst:697 ../../library/shutil.rst:815
 msgid "*xztar*: xz'ed tar-file (if the :mod:`lzma` module is available)."
 msgstr ""
+"*xztar*: Mit xz komprimierte tar-Datei (wenn das Modul :mod:`lzma` verfügbar "
+"ist)."
 
 #: ../../library/shutil.rst:698 ../../library/shutil.rst:816
 msgid ""
 "*zstdtar*: Zstandard compressed tar-file (if the :mod:`compression.zstd` "
 "module is available)."
 msgstr ""
+"*zstdtar*: Mit Zstandard komprimierte tar-Datei (wenn das "
+"Modul :mod:`compression.zstd` verfügbar ist)."
 
 #: ../../library/shutil.rst:701
 msgid ""
 "You can register new formats or provide your own archiver for any existing "
 "formats, by using :func:`register_archive_format`."
 msgstr ""
+"Mit :func:`register_archive_format` kannst du neue Formate registrieren oder "
+"für bestehende Formate einen eigenen Archivierer bereitstellen."
 
 #: ../../library/shutil.rst:707
 msgid "Register an archiver for the format *name*."
-msgstr ""
+msgstr "Registriert einen Archivierer für das Format *name*."
 
 #: ../../library/shutil.rst:709
 msgid ""
@@ -963,6 +1374,11 @@ msgid ""
 "Further arguments are passed as keyword arguments: *owner*, *group*, "
 "*dry_run* and *logger* (as passed in :func:`make_archive`)."
 msgstr ""
+"*function* ist das aufrufbare Objekt, mit dem Archive erzeugt werden. Es "
+"erhält den *base_name* der zu erzeugenden Datei, gefolgt vom *base_dir* "
+"(standardmäßig :data:`os.curdir`), ab dem archiviert wird. Weitere Argumente "
+"werden als Schlüsselwortargumente übergeben: *owner*, *group*, *dry_run* und "
+"*logger* (wie an :func:`make_archive` übergeben)."
 
 #: ../../library/shutil.rst:715
 msgid ""
@@ -972,36 +1388,51 @@ msgid ""
 "*root_dir* before calling *function*. In this case :func:`make_archive` is "
 "not thread-safe."
 msgstr ""
+"Hat *function* das eigene Attribut ``function.supports_root_dir`` auf "
+"``True`` gesetzt, wird das Argument *root_dir* als Schlüsselwortargument "
+"übergeben. Andernfalls wird das aktuelle Arbeitsverzeichnis des Prozesses "
+"vor dem Aufruf von *function* vorübergehend nach *root_dir* gewechselt. Dann "
+"ist :func:`make_archive` nicht threadsicher."
 
 #: ../../library/shutil.rst:721
 msgid ""
 "If given, *extra_args* is a sequence of ``(name, value)`` pairs that will be "
 "used as extra keywords arguments when the archiver callable is used."
 msgstr ""
+"Falls angegeben, ist *extra_args* eine Sequenz von Paaren ``(name, value)``, "
+"die beim Aufruf des Archivierers als zusätzliche Schlüsselwortargumente "
+"verwendet werden."
 
 #: ../../library/shutil.rst:724
 msgid ""
 "*description* is used by :func:`get_archive_formats` which returns the list "
 "of archivers.  Defaults to an empty string."
 msgstr ""
+"*description* wird von :func:`get_archive_formats` verwendet, das die Liste "
+"der Archivierer zurückgibt. Standard ist ein leerer String."
 
 #: ../../library/shutil.rst:727
 msgid "Added support for functions supporting the *root_dir* argument."
 msgstr ""
+"Unterstützung für Funktionen mit Unterstützung des Arguments *root_dir* "
+"hinzugefügt."
 
 #: ../../library/shutil.rst:733
 msgid "Remove the archive format *name* from the list of supported formats."
 msgstr ""
+"Entfernt das Archivformat *name* aus der Liste der unterstützten Formate."
 
 #: ../../library/shutil.rst:738
 msgid "Unpack an archive. *filename* is the full path of the archive."
-msgstr ""
+msgstr "Entpackt ein Archiv. *filename* ist der vollständige Pfad des Archivs."
 
 #: ../../library/shutil.rst:740
 msgid ""
 "*extract_dir* is the name of the target directory where the archive is "
 "unpacked. If not provided, the current working directory is used."
 msgstr ""
+"*extract_dir* ist der Name des Zielverzeichnisses, in das das Archiv "
+"entpackt wird. Fehlt es, wird das aktuelle Arbeitsverzeichnis verwendet."
 
 #: ../../library/shutil.rst:743
 msgid ""
@@ -1012,6 +1443,12 @@ msgid ""
 "and see if an unpacker was registered for that extension.  In case none is "
 "found, a :exc:`ValueError` is raised."
 msgstr ""
+"*format* ist das Archivformat: eines von „zip“, „tar“, „gztar“, „bztar“, "
+"„xztar“ oder „zstdtar“. Oder ein anderes mit :func:`register_unpack_format` "
+"registriertes Format. Fehlt es, verwendet :func:`unpack_archive` die "
+"Erweiterung des Archivdateinamens und prüft, ob für diese Erweiterung ein "
+"Entpacker registriert wurde. Wird keiner gefunden, wird "
+"ein :exc:`ValueError` ausgelöst."
 
 #: ../../library/shutil.rst:750
 msgid ""
@@ -1021,12 +1458,19 @@ msgid ""
 "features specific to tar and UNIX-like filesystems. (See :ref:`tarfile-"
 "extraction-filter` for details.)"
 msgstr ""
+"Das Nur-Schlüsselwort-Argument *filter* wird an die zugrunde liegende "
+"Entpackfunktion übergeben. Bei zip-Dateien wird *filter* nicht akzeptiert. "
+"Bei tar-Dateien wird ``'data'`` empfohlen (Standard seit Python 3.14), "
+"sofern du keine Features speziell von tar und UNIX-ähnlichen Dateisystemen "
+"verwendest. (Details siehe :ref:`tarfile-extraction-filter`.)"
 
 #: ../../library/shutil.rst:756
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``shutil.unpack_archive`` with "
 "arguments ``filename``, ``extract_dir``, ``format``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``shutil.unpack_archive`` mit den "
+"Argumenten ``filename``, ``extract_dir``, ``format`` aus."
 
 #: ../../library/shutil.rst:760
 msgid ""
@@ -1035,6 +1479,10 @@ msgid ""
 "*extract_dir* argument, for example, members that have absolute filenames or "
 "filenames with \"..\" components."
 msgstr ""
+"Entpacke niemals Archive aus nicht vertrauenswürdigen Quellen ohne vorherige "
+"Prüfung. Es ist möglich, dass Dateien außerhalb des im Argument "
+"*extract_dir* angegebenen Pfads erzeugt werden, zum Beispiel durch "
+"Mitglieder mit absoluten Dateinamen oder Dateinamen mit „..“-Komponenten."
 
 #: ../../library/shutil.rst:765
 msgid ""
@@ -1043,14 +1491,21 @@ msgid ""
 "prevent *all* unintended behavior. Read the :ref:`tarfile-further-"
 "verification` section for tar-specific details."
 msgstr ""
+"Seit Python 3.14 verhindern die Standardeinstellungen beider integrierten "
+"Formate (zip- und tar-Dateien) die gefährlichsten dieser "
+"Sicherheitsprobleme, aber nicht *jedes* unbeabsichtigte Verhalten. Tar-"
+"spezifische Details findest du im Abschnitt :ref:`tarfile-further-"
+"verification`."
 
 #: ../../library/shutil.rst:771
 msgid "Accepts a :term:`path-like object` for *filename* and *extract_dir*."
 msgstr ""
+"Akzeptiert ein :term:`pfadähnliches Objekt <path-like object>` für "
+"*filename* und *extract_dir*."
 
 #: ../../library/shutil.rst:774
 msgid "Added the *filter* argument."
-msgstr ""
+msgstr "Argument *filter* hinzugefügt."
 
 #: ../../library/shutil.rst:779
 msgid ""
@@ -1058,75 +1513,98 @@ msgid ""
 "*extensions* is a list of extensions corresponding to the format, like "
 "``.zip`` for Zip files."
 msgstr ""
+"Registriert ein Entpackformat. *name* ist der Name des Formats und "
+"*extensions* eine Liste der zum Format gehörenden Erweiterungen, etwa "
+"``.zip`` für Zip-Dateien."
 
 #: ../../library/shutil.rst:783
 msgid ""
 "*function* is the callable that will be used to unpack archives. The "
 "callable will receive:"
 msgstr ""
+"*function* ist das aufrufbare Objekt, mit dem Archive entpackt werden. Es "
+"erhält:"
 
 #: ../../library/shutil.rst:786
 msgid "the path of the archive, as a positional argument;"
-msgstr ""
+msgstr "den Pfad des Archivs als Positionsargument,"
 
 #: ../../library/shutil.rst:787
 msgid ""
 "the directory the archive must be extracted to, as a positional argument;"
 msgstr ""
+"das Verzeichnis, in das das Archiv entpackt werden muss, als "
+"Positionsargument,"
 
 #: ../../library/shutil.rst:788
 msgid ""
 "possibly a *filter* keyword argument, if it was given "
 "to :func:`unpack_archive`;"
 msgstr ""
+"eventuell ein Schlüsselwortargument *filter*, wenn es "
+"an :func:`unpack_archive` übergeben wurde,"
 
 #: ../../library/shutil.rst:790
 msgid ""
 "additional keyword arguments, specified by *extra_args* as a sequence of "
 "``(name, value)`` tuples."
 msgstr ""
+"zusätzliche Schlüsselwortargumente, die durch *extra_args* als Sequenz von "
+"Tupeln ``(name, value)`` angegeben werden."
 
 #: ../../library/shutil.rst:793
 msgid ""
 "*description* can be provided to describe the format, and will be returned "
 "by the :func:`get_unpack_formats` function."
 msgstr ""
+"Mit *description* kann das Format beschrieben werden. Die Beschreibung wird "
+"von der Funktion :func:`get_unpack_formats` zurückgegeben."
 
 #: ../../library/shutil.rst:799
 msgid "Unregister an unpack format. *name* is the name of the format."
 msgstr ""
+"Hebt die Registrierung eines Entpackformats auf. *name* ist der Name des "
+"Formats."
 
 #: ../../library/shutil.rst:804
 msgid ""
 "Return a list of all registered formats for unpacking. Each element of the "
 "returned sequence is a tuple ``(name, extensions, description)``."
 msgstr ""
+"Gibt eine Liste aller registrierten Entpackformate zurück. Jedes Element der "
+"zurückgegebenen Sequenz ist ein Tupel ``(name, extensions, description)``."
 
 #: ../../library/shutil.rst:810
 msgid ""
 "*zip*: ZIP file (unpacking compressed files works only if the corresponding "
 "module is available)."
 msgstr ""
+"*zip*: ZIP-Datei (das Entpacken komprimierter Dateien funktioniert nur, wenn "
+"das entsprechende Modul verfügbar ist)."
 
 #: ../../library/shutil.rst:812
 msgid "*tar*: uncompressed tar file."
-msgstr ""
+msgstr "*tar*: unkomprimierte tar-Datei."
 
 #: ../../library/shutil.rst:819
 msgid ""
 "You can register new formats or provide your own unpacker for any existing "
 "formats, by using :func:`register_unpack_format`."
 msgstr ""
+"Mit :func:`register_unpack_format` kannst du neue Formate registrieren oder "
+"für bestehende Formate einen eigenen Entpacker bereitstellen."
 
 #: ../../library/shutil.rst:826
 msgid "Archiving example"
-msgstr ""
+msgstr "Archivierungsbeispiel"
 
 #: ../../library/shutil.rst:828
 msgid ""
 "In this example, we create a gzip'ed tar-file archive containing all files "
 "found in the :file:`.ssh` directory of the user::"
 msgstr ""
+"In diesem Beispiel erzeugen wir ein mit gzip komprimiertes tar-Archiv mit "
+"allen Dateien aus dem Verzeichnis :file:`.ssh` des Benutzers::"
 
 #: ../../library/shutil.rst:831
 msgid ""
@@ -1137,10 +1615,16 @@ msgid ""
 ">>> make_archive(archive_name, 'gztar', root_dir)\n"
 "'/Users/tarek/myarchive.tar.gz'"
 msgstr ""
+">>> from shutil import make_archive\n"
+">>> import os\n"
+">>> archive_name = os.path.expanduser(os.path.join('~', 'myarchive'))\n"
+">>> root_dir = os.path.expanduser(os.path.join('~', '.ssh'))\n"
+">>> make_archive(archive_name, 'gztar', root_dir)\n"
+"'/Users/tarek/myarchive.tar.gz'"
 
 #: ../../library/shutil.rst:838
 msgid "The resulting archive contains:"
-msgstr ""
+msgstr "Das entstandene Archiv enthält:"
 
 #: ../../library/shutil.rst:840
 msgid ""
@@ -1154,10 +1638,19 @@ msgid ""
 "-rw-r--r-- tarek/staff     397 2008-06-09 13:26:54 ./id_rsa.pub\n"
 "-rw-r--r-- tarek/staff   37192 2010-02-06 18:23:10 ./known_hosts"
 msgstr ""
+"$ tar -tzvf /Users/tarek/myarchive.tar.gz\n"
+"drwx------ tarek/staff       0 2010-02-01 16:23:40 ./\n"
+"-rw-r--r-- tarek/staff     609 2008-06-09 13:26:54 ./authorized_keys\n"
+"-rwxr-xr-x tarek/staff      65 2008-06-09 13:26:54 ./config\n"
+"-rwx------ tarek/staff     668 2008-06-09 13:26:54 ./id_dsa\n"
+"-rwxr-xr-x tarek/staff     609 2008-06-09 13:26:54 ./id_dsa.pub\n"
+"-rw------- tarek/staff    1675 2008-06-09 13:26:54 ./id_rsa\n"
+"-rw-r--r-- tarek/staff     397 2008-06-09 13:26:54 ./id_rsa.pub\n"
+"-rw-r--r-- tarek/staff   37192 2010-02-06 18:23:10 ./known_hosts"
 
 #: ../../library/shutil.rst:856
 msgid "Archiving example with *base_dir*"
-msgstr ""
+msgstr "Archivierungsbeispiel mit *base_dir*"
 
 #: ../../library/shutil.rst:858
 msgid ""
@@ -1165,6 +1658,9 @@ msgid ""
 "show how to use :func:`make_archive`, but this time with the usage of "
 "*base_dir*.  We now have the following directory structure:"
 msgstr ""
+"In diesem Beispiel zeigen wir, ähnlich wie im `Beispiel oben <shutil-"
+"archiving-example_>`_, wie man :func:`make_archive` verwendet, diesmal aber "
+"mit *base_dir*. Wir haben jetzt folgende Verzeichnisstruktur:"
 
 #: ../../library/shutil.rst:862
 msgid ""
@@ -1176,12 +1672,21 @@ msgid ""
 "            └── please_add.txt\n"
 "        └── do_not_add.txt"
 msgstr ""
+"$ tree tmp\n"
+"tmp\n"
+"└── root\n"
+"    └── structure\n"
+"        ├── content\n"
+"            └── please_add.txt\n"
+"        └── do_not_add.txt"
 
 #: ../../library/shutil.rst:872
 msgid ""
 "In the final archive, :file:`please_add.txt` should be included, "
 "but :file:`do_not_add.txt` should not.  Therefore we use the following::"
 msgstr ""
+"Im fertigen Archiv soll :file:`please_add.txt` enthalten "
+"sein, :file:`do_not_add.txt` aber nicht. Daher verwenden wir Folgendes::"
 
 #: ../../library/shutil.rst:875
 msgid ""
@@ -1196,10 +1701,20 @@ msgid ""
 "... )\n"
 "'/Users/tarek/myarchive.tar'"
 msgstr ""
+">>> from shutil import make_archive\n"
+">>> import os\n"
+">>> archive_name = os.path.expanduser(os.path.join('~', 'myarchive'))\n"
+">>> make_archive(\n"
+"...     archive_name,\n"
+"...     'tar',\n"
+"...     root_dir='tmp/root',\n"
+"...     base_dir='structure/content',\n"
+"... )\n"
+"'/Users/tarek/myarchive.tar'"
 
 #: ../../library/shutil.rst:886
 msgid "Listing the files in the resulting archive gives us:"
-msgstr ""
+msgstr "Das Auflisten der Dateien im entstandenen Archiv ergibt:"
 
 #: ../../library/shutil.rst:888
 msgid ""
@@ -1207,14 +1722,17 @@ msgid ""
 "structure/content/\n"
 "structure/content/please_add.txt"
 msgstr ""
+"$ python -m tarfile -l /Users/tarek/myarchive.tar\n"
+"structure/content/\n"
+"structure/content/please_add.txt"
 
 #: ../../library/shutil.rst:896
 msgid "Querying the size of the output terminal"
-msgstr ""
+msgstr "Größe des Ausgabeterminals abfragen"
 
 #: ../../library/shutil.rst:900
 msgid "Get the size of the terminal window."
-msgstr ""
+msgstr "Ermittelt die Größe des Terminalfensters."
 
 #: ../../library/shutil.rst:902
 msgid ""
@@ -1222,6 +1740,9 @@ msgid ""
 "``LINES`` respectively, is checked. If the variable is defined and the value "
 "is a positive integer, it is used."
 msgstr ""
+"Für jede der beiden Dimensionen wird die Umgebungsvariable ``COLUMNS`` bzw. "
+"``LINES`` geprüft. Ist die Variable definiert und ihr Wert ein positiver "
+"Integer, wird er verwendet."
 
 #: ../../library/shutil.rst:906
 msgid ""
@@ -1229,6 +1750,9 @@ msgid ""
 "terminal connected to :data:`sys.__stdout__` is queried by "
 "invoking :func:`os.get_terminal_size`."
 msgstr ""
+"Sind ``COLUMNS`` oder ``LINES`` nicht definiert, was der Normalfall ist, "
+"wird das mit :data:`sys.__stdout__` verbundene Terminal durch Aufruf "
+"von :func:`os.get_terminal_size` abgefragt."
 
 #: ../../library/shutil.rst:910
 msgid ""
@@ -1238,22 +1762,32 @@ msgid ""
 "defaults to ``(80, 24)`` which is the default size used by many terminal "
 "emulators."
 msgstr ""
+"Lässt sich die Terminalgröße nicht abfragen, weil das System die Abfrage "
+"nicht unterstützt oder weil wir nicht mit einem Terminal verbunden sind, "
+"wird der im Parameter ``fallback`` angegebene Wert verwendet. ``fallback`` "
+"ist standardmäßig ``(80, 24)``, die Standardgröße vieler Terminalemulatoren."
 
 #: ../../library/shutil.rst:916
 msgid "The value returned is a named tuple of type :class:`os.terminal_size`."
 msgstr ""
+"Der zurückgegebene Wert ist ein benanntes Tupel vom "
+"Typ :class:`os.terminal_size`."
 
 #: ../../library/shutil.rst:918
 msgid ""
 "See also: The Single UNIX Specification, Version 2, `Other Environment "
 "Variables`_."
 msgstr ""
+"Siehe auch: The Single UNIX Specification, Version 2, `Other Environment "
+"Variables`_."
 
 #: ../../library/shutil.rst:923
 msgid ""
 "The ``fallback`` values are also used if :func:`os.get_terminal_size` "
 "returns zeroes."
 msgstr ""
+"Die Werte von ``fallback`` werden auch verwendet, "
+"wenn :func:`os.get_terminal_size` Nullen zurückgibt."
 
 #: ../../library/shutil.rst:9
 msgid "file"
@@ -1261,16 +1795,16 @@ msgstr "file"
 
 #: ../../library/shutil.rst:9
 msgid "copying"
-msgstr ""
+msgstr "Kopieren"
 
 #: ../../library/shutil.rst:9
 msgid "copying files"
-msgstr ""
+msgstr "Dateien kopieren"
 
 #: ../../library/shutil.rst:308
 msgid "directory"
-msgstr ""
+msgstr "Verzeichnis"
 
 #: ../../library/shutil.rst:308
 msgid "deleting"
-msgstr ""
+msgstr "Löschen"
