@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 20:34+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,13 +21,16 @@ msgstr ""
 
 #: ../../library/asyncio-extending.rst:6
 msgid "Extending"
-msgstr ""
+msgstr "Erweitern"
 
 #: ../../library/asyncio-extending.rst:8
 msgid ""
 "The main direction for :mod:`asyncio` extending is writing custom *event "
 "loop* classes. Asyncio has helpers that could be used to simplify this task."
 msgstr ""
+"Der wichtigste Weg, :mod:`asyncio` zu erweitern, ist das Schreiben eigener "
+"Klassen für *Ereignisschleifen*. Asyncio bietet Hilfsmittel, mit denen sich "
+"diese Aufgabe vereinfachen lässt."
 
 #: ../../library/asyncio-extending.rst:13
 msgid ""
@@ -33,10 +38,13 @@ msgid ""
 "version is free to break backward compatibility in the *internal* part of "
 "the API."
 msgstr ""
+"Drittanbieter sollten vorhandenen asyncio-Code mit Vorsicht wiederverwenden: "
+"Eine neue Python-Version darf die Abwärtskompatibilität im *internen* Teil "
+"der API brechen."
 
 #: ../../library/asyncio-extending.rst:21
 msgid "Writing a custom event loop"
-msgstr ""
+msgstr "Eine eigene Ereignisschleife schreiben"
 
 #: ../../library/asyncio-extending.rst:23
 msgid ""
@@ -44,18 +52,26 @@ msgid ""
 "See :ref:`asyncio-event-loop-methods` for the full list. Implementing them "
 "all from scratch is a tedious job."
 msgstr ""
+":class:`asyncio.AbstractEventLoop` deklariert sehr viele Methoden. Die "
+"vollständige Liste findest du unter :ref:`asyncio-event-loop-methods`. Sie "
+"alle von Grund auf zu implementieren, ist mühsam."
 
 #: ../../library/asyncio-extending.rst:27
 msgid ""
 "A loop can get many common methods implementation for free by inheriting "
 "from :class:`asyncio.BaseEventLoop`."
 msgstr ""
+"Eine Schleife erhält Implementierungen vieler gängiger Methoden umsonst, "
+"wenn sie von :class:`asyncio.BaseEventLoop` erbt."
 
 #: ../../library/asyncio-extending.rst:30
 msgid ""
 "In turn, the successor should implement a bunch of *private* methods "
 "declared but not implemented in :class:`asyncio.BaseEventLoop`."
 msgstr ""
+"Im Gegenzug sollte die abgeleitete Klasse eine Reihe *privater* Methoden "
+"implementieren, die in :class:`asyncio.BaseEventLoop` deklariert, aber nicht "
+"implementiert sind."
 
 #: ../../library/asyncio-extending.rst:33
 msgid ""
@@ -64,10 +80,15 @@ msgid ""
 "implemented by inherited class. The ``_make_socket_transport()`` method is "
 "not documented and is considered as an *internal* API."
 msgstr ""
+"Zum Beispiel prüft ``loop.create_connection()`` die Argumente, löst "
+"DNS-Adressen auf und ruft ``loop._make_socket_transport()`` auf, das von der "
+"erbenden Klasse implementiert werden sollte. Die Methode "
+"``_make_socket_transport()`` ist nicht dokumentiert und gilt als *interne* "
+"API."
 
 #: ../../library/asyncio-extending.rst:41
 msgid "Future and Task private constructors"
-msgstr ""
+msgstr "Private Konstruktoren für Future und Task"
 
 #: ../../library/asyncio-extending.rst:43
 msgid ""
@@ -76,6 +97,10 @@ msgid ""
 "and :meth:`loop.create_task`, or :func:`asyncio.create_task` factories "
 "instead."
 msgstr ""
+":class:`asyncio.Future` und :class:`asyncio.Task` sollten nie direkt erzeugt "
+"werden. Verwende stattdessen die entsprechenden Factorys "
+":meth:`loop.create_future` und :meth:`loop.create_task` oder "
+":func:`asyncio.create_task`."
 
 #: ../../library/asyncio-extending.rst:47
 msgid ""
@@ -83,36 +108,41 @@ msgid ""
 "implementations for the sake of getting a complex and highly optimized code "
 "for free."
 msgstr ""
+"*Ereignisschleifen* von Drittanbietern dürfen die integrierten "
+"Implementierungen von Future und Task aber *wiederverwenden*, um komplexen "
+"und stark optimierten Code umsonst zu erhalten."
 
 #: ../../library/asyncio-extending.rst:50
 msgid "For this purpose the following, *private* constructors are listed:"
-msgstr ""
+msgstr "Dafür werden die folgenden *privaten* Konstruktoren aufgeführt:"
 
 #: ../../library/asyncio-extending.rst:54
 msgid "Create a built-in future instance."
-msgstr ""
+msgstr "Erzeugt eine integrierte Future-Instanz."
 
 #: ../../library/asyncio-extending.rst:56
 msgid "*loop* is an optional event loop instance."
-msgstr ""
+msgstr "*loop* ist eine optionale Instanz einer Ereignisschleife."
 
 #: ../../library/asyncio-extending.rst:60
 msgid "Create a built-in task instance."
-msgstr ""
+msgstr "Erzeugt eine integrierte Task-Instanz."
 
 #: ../../library/asyncio-extending.rst:62
 msgid ""
 "*loop* is an optional event loop instance. The rest of arguments are "
 "described in :meth:`loop.create_task` description."
 msgstr ""
+"*loop* ist eine optionale Instanz einer Ereignisschleife. Die übrigen "
+"Argumente sind in der Beschreibung von :meth:`loop.create_task` erläutert."
 
 #: ../../library/asyncio-extending.rst:67
 msgid "*context* argument is added."
-msgstr ""
+msgstr "Argument *context* hinzugefügt."
 
 #: ../../library/asyncio-extending.rst:72
 msgid "Task lifetime support"
-msgstr ""
+msgstr "Unterstützung für die Lebensdauer von Tasks"
 
 #: ../../library/asyncio-extending.rst:74
 msgid ""
@@ -120,39 +150,49 @@ msgid ""
 "keep a task visible by :func:`asyncio.all_tasks` "
 "and :func:`asyncio.current_task`:"
 msgstr ""
+"Eine Task-Implementierung eines Drittanbieters sollte die folgenden "
+"Funktionen aufrufen, damit eine Task für :func:`asyncio.all_tasks` und "
+":func:`asyncio.current_task` sichtbar bleibt:"
 
 #: ../../library/asyncio-extending.rst:79
 msgid "Register a new *task* as managed by *asyncio*."
-msgstr ""
+msgstr "Registriert eine neue *task* als von *asyncio* verwaltet."
 
 #: ../../library/asyncio-extending.rst:81
 msgid "Call the function from a task constructor."
-msgstr ""
+msgstr "Rufe die Funktion aus einem Task-Konstruktor auf."
 
 #: ../../library/asyncio-extending.rst:85
 msgid "Unregister a *task* from *asyncio* internal structures."
-msgstr ""
+msgstr "Entfernt eine *task* aus den internen Strukturen von *asyncio*."
 
 #: ../../library/asyncio-extending.rst:87
 msgid "The function should be called when a task is about to finish."
 msgstr ""
+"Die Funktion sollte aufgerufen werden, wenn eine Task kurz vor dem Abschluss "
+"steht."
 
 #: ../../library/asyncio-extending.rst:91
 msgid "Switch the current task to the *task* argument."
-msgstr ""
+msgstr "Setzt die aktuelle Task auf das Argument *task*."
 
 #: ../../library/asyncio-extending.rst:93
 msgid ""
 "Call the function just before executing a portion of embedded *coroutine* "
 "(:meth:`coroutine.send` or :meth:`coroutine.throw`)."
 msgstr ""
+"Rufe die Funktion unmittelbar vor der Ausführung eines Teils der "
+"eingebetteten *Koroutine* auf (:meth:`coroutine.send` oder "
+":meth:`coroutine.throw`)."
 
 #: ../../library/asyncio-extending.rst:98
 msgid "Switch the current task back from *task* to ``None``."
-msgstr ""
+msgstr "Setzt die aktuelle Task von *task* zurück auf ``None``."
 
 #: ../../library/asyncio-extending.rst:100
 msgid ""
 "Call the function just after :meth:`coroutine.send` "
 "or :meth:`coroutine.throw` execution."
 msgstr ""
+"Rufe die Funktion unmittelbar nach der Ausführung von :meth:`coroutine.send` "
+"oder :meth:`coroutine.throw` auf."
