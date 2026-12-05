@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:02+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-02 23:30+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../../library/unittest.mock.rst:2
 msgid ":mod:`!unittest.mock` --- mock object library"
-msgstr ""
+msgstr ":mod:`!unittest.mock` --- Bibliothek für Mock-Objekte"
 
 #: ../../library/unittest.mock.rst:11
 msgid "**Source code:** :source:`Lib/unittest/mock.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/unittest/mock.py`"
 
 #: ../../library/unittest.mock.rst:15
 msgid ""
@@ -34,6 +34,9 @@ msgid ""
 "replace parts of your system under test with mock objects and make "
 "assertions about how they have been used."
 msgstr ""
+":mod:`!unittest.mock` ist eine Bibliothek zum Testen in Python. Mit ihr "
+"kannst du Teile des getesteten Systems durch Mock-Objekte ersetzen und "
+"Assertions darüber treffen, wie sie verwendet wurden."
 
 #: ../../library/unittest.mock.rst:19
 msgid ""
@@ -43,6 +46,12 @@ msgid ""
 "and arguments they were called with. You can also specify return values and "
 "set needed attributes in the normal way."
 msgstr ""
+":mod:`!unittest.mock` stellt eine zentrale Klasse :class:`Mock` bereit, die "
+"es überflüssig macht, in deiner Testsuite eine Vielzahl von Stubs anzulegen. "
+"Nach einer Aktion kannst du Assertions darüber treffen, welche Methoden/"
+"Attribute verwendet und mit welchen Argumenten sie aufgerufen wurden. "
+"Außerdem kannst du wie gewohnt Rückgabewerte festlegen und benötigte "
+"Attribute setzen."
 
 #: ../../library/unittest.mock.rst:25
 msgid ""
@@ -52,6 +61,12 @@ msgid ""
 "for some examples of how to use :class:`Mock`, :class:`MagicMock` "
 "and :func:`patch`."
 msgstr ""
+"Zusätzlich bietet mock einen Dekorator :func:`patch`, der das Patchen von "
+"Attributen auf Modul- und Klassenebene innerhalb des Gültigkeitsbereichs "
+"eines Tests übernimmt, sowie :const:`sentinel` zum Erzeugen eindeutiger "
+"Objekte. Einige Beispiele für die Verwendung "
+"von :class:`Mock`, :class:`MagicMock` und :func:`patch` findest du im `quick "
+"guide`_."
 
 #: ../../library/unittest.mock.rst:31
 msgid ""
@@ -59,16 +74,21 @@ msgid ""
 "assertion' pattern instead of 'record -> replay' used by many mocking "
 "frameworks."
 msgstr ""
+"Mock ist für die Verwendung mit :mod:`unittest` gedacht und beruht auf dem "
+"Muster „Aktion -> Assertion“ statt auf „Aufzeichnen -> Wiedergeben“, das "
+"viele Mocking-Frameworks verwenden."
 
 #: ../../library/unittest.mock.rst:35
 msgid ""
 "There is a backport of :mod:`!unittest.mock` for earlier versions of Python, "
 "available as :pypi:`mock` on PyPI."
 msgstr ""
+"Für ältere Python-Versionen gibt es einen Backport von :mod:`!"
+"unittest.mock`, verfügbar als :pypi:`mock` auf PyPI."
 
 #: ../../library/unittest.mock.rst:40
 msgid "Quick Guide"
-msgstr ""
+msgstr "Kurzanleitung"
 
 #: ../../library/unittest.mock.rst:58
 msgid ""
@@ -77,12 +97,19 @@ msgid ""
 "can configure them, to specify return values or limit what attributes are "
 "available, and then make assertions about how they have been used:"
 msgstr ""
+":class:`Mock`- und :class:`MagicMock`-Objekte erzeugen alle Attribute und "
+"Methoden beim Zugriff und speichern Details darüber, wie sie verwendet "
+"wurden. Du kannst sie konfigurieren, um Rückgabewerte festzulegen oder die "
+"verfügbaren Attribute einzuschränken, und dann Assertions darüber treffen, "
+"wie sie verwendet wurden:"
 
 #: ../../library/unittest.mock.rst:70
 msgid ""
 ":attr:`~Mock.side_effect` allows you to perform side effects, including "
 "raising an exception when a mock is called:"
 msgstr ""
+"Mit :attr:`~Mock.side_effect` kannst du Seiteneffekte ausführen, "
+"einschließlich des Auslösens einer Ausnahme beim Aufruf eines Mocks:"
 
 #: ../../library/unittest.mock.rst:91
 msgid ""
@@ -91,6 +118,11 @@ msgid ""
 "from another object. Attempting to access attributes or methods on the mock "
 "that don't exist on the spec will fail with an :exc:`AttributeError`."
 msgstr ""
+"Mock lässt sich auf viele weitere Arten konfigurieren und in seinem "
+"Verhalten steuern. Zum Beispiel sorgt das Argument *spec* dafür, dass der "
+"Mock seine Spezifikation von einem anderen Objekt übernimmt. Der Versuch, "
+"auf Attribute oder Methoden des Mocks zuzugreifen, die es in der "
+"Spezifikation nicht gibt, schlägt mit einem :exc:`AttributeError` fehl."
 
 #: ../../library/unittest.mock.rst:96
 msgid ""
@@ -99,6 +131,10 @@ msgid ""
 "with a mock (or other object) during the test and restored when the test "
 "ends::"
 msgstr ""
+"Der Dekorator/Kontextmanager :func:`patch` macht es einfach, Klassen oder "
+"Objekte in einem getesteten Modul zu mocken. Das angegebene Objekt wird "
+"während des Tests durch einen Mock (oder ein anderes Objekt) ersetzt und "
+"nach Ende des Tests wiederhergestellt::"
 
 #: ../../library/unittest.mock.rst:100
 msgid ""
@@ -115,6 +151,18 @@ msgid ""
 "...\n"
 ">>> test()"
 msgstr ""
+">>> from unittest.mock import patch\n"
+">>> @patch('module.ClassName2')\n"
+"... @patch('module.ClassName1')\n"
+"... def test(MockClass1, MockClass2):\n"
+"...     module.ClassName1()\n"
+"...     module.ClassName2()\n"
+"...     assert MockClass1 is module.ClassName1\n"
+"...     assert MockClass2 is module.ClassName2\n"
+"...     assert MockClass1.called\n"
+"...     assert MockClass2.called\n"
+"...\n"
+">>> test()"
 
 #: ../../library/unittest.mock.rst:115
 msgid ""
@@ -123,6 +171,11 @@ msgid ""
 "decorators are applied). This means from the bottom up, so in the example "
 "above the mock for ``module.ClassName1`` is passed in first."
 msgstr ""
+"Verschachtelst du Patch-Dekoratoren, werden die Mocks in derselben "
+"Reihenfolge an die dekorierte Funktion übergeben, in der sie angewendet "
+"wurden (die normale *Python*-Reihenfolge, in der Dekoratoren angewendet "
+"werden). Das heißt von unten nach oben, im Beispiel oben wird also der Mock "
+"für ``module.ClassName1`` zuerst übergeben."
 
 #: ../../library/unittest.mock.rst:120
 msgid ""
@@ -130,12 +183,18 @@ msgid ""
 "they are looked up. This is normally straightforward, but for a quick guide "
 "read :ref:`where to patch <where-to-patch>`."
 msgstr ""
+"Bei :func:`patch` kommt es darauf an, dass du Objekte in dem Namensraum "
+"patchst, in dem sie nachgeschlagen werden. Das ist normalerweise "
+"unkompliziert, eine kurze Anleitung findest du aber unter :ref:`wo gepatcht "
+"wird <where-to-patch>`."
 
 #: ../../library/unittest.mock.rst:124
 msgid ""
 "As well as a decorator :func:`patch` can be used as a context manager in a "
 "with statement:"
 msgstr ""
+"Neben der Verwendung als Dekorator kann :func:`patch` auch als "
+"Kontextmanager in einer with-Anweisung verwendet werden:"
 
 #: ../../library/unittest.mock.rst:134
 msgid ""
@@ -143,6 +202,9 @@ msgid ""
 "during a scope and restoring the dictionary to its original state when the "
 "test ends:"
 msgstr ""
+"Es gibt auch :func:`patch.dict`, um Werte in einem Dictionary nur innerhalb "
+"eines Gültigkeitsbereichs zu setzen und das Dictionary am Ende des Tests "
+"wieder in den ursprünglichen Zustand zu versetzen:"
 
 #: ../../library/unittest.mock.rst:145
 msgid ""
@@ -150,6 +212,9 @@ msgid ""
 "The easiest way of using magic methods is with the :class:`MagicMock` class. "
 "It allows you to do things like:"
 msgstr ""
+"Mock unterstützt das Mocken von Python-:ref:`magischen Methoden <magic-"
+"methods>`. Am einfachsten verwendest du magische Methoden mit der "
+"Klasse :class:`MagicMock`. Damit kannst du Dinge tun wie:"
 
 #: ../../library/unittest.mock.rst:155
 msgid ""
@@ -158,12 +223,19 @@ msgid ""
 "is just a Mock variant that has all of the magic methods pre-created for you "
 "(well, all the useful ones anyway)."
 msgstr ""
+"Mit Mock kannst du magischen Methoden Funktionen (oder andere Mock-"
+"Instanzen) zuweisen, die dann passend aufgerufen werden. Die "
+"Klasse :class:`MagicMock` ist einfach eine Mock-Variante, bei der alle "
+"magischen Methoden bereits für dich angelegt sind (jedenfalls alle "
+"nützlichen)."
 
 #: ../../library/unittest.mock.rst:160
 msgid ""
 "The following is an example of using magic methods with the ordinary Mock "
 "class:"
 msgstr ""
+"Hier ein Beispiel für die Verwendung magischer Methoden mit der gewöhnlichen "
+"Klasse Mock:"
 
 #: ../../library/unittest.mock.rst:168
 msgid ""
@@ -175,12 +247,21 @@ msgid ""
 "replacing, and any functions and methods (including constructors) have the "
 "same call signature as the real object."
 msgstr ""
+"Um sicherzustellen, dass die Mock-Objekte in deinen Tests dieselbe API haben "
+"wie die Objekte, die sie ersetzen, kannst du :ref:`Auto-Speccing <auto-"
+"speccing>` verwenden. Auto-Speccing erfolgt über das Argument *autospec* von "
+"patch oder über die Funktion :func:`create_autospec`. Auto-Speccing erzeugt "
+"Mock-Objekte mit denselben Attributen und Methoden wie die ersetzten "
+"Objekte, und alle Funktionen und Methoden (einschließlich Konstruktoren) "
+"haben dieselbe Aufrufsignatur wie das echte Objekt."
 
 #: ../../library/unittest.mock.rst:176
 msgid ""
 "This ensures that your mocks will fail in the same way as your production "
 "code if they are used incorrectly:"
 msgstr ""
+"Das stellt sicher, dass deine Mocks bei falscher Verwendung genauso "
+"fehlschlagen wie dein Produktivcode:"
 
 #: ../../library/unittest.mock.rst:192
 msgid ""
@@ -188,10 +269,13 @@ msgid ""
 "signature of the ``__init__`` method, and on callable objects where it "
 "copies the signature of the ``__call__`` method."
 msgstr ""
+":func:`create_autospec` lässt sich auch auf Klassen anwenden, wobei es die "
+"Signatur der Methode ``__init__`` kopiert, und auf aufrufbare Objekte, wobei "
+"es die Signatur der Methode ``__call__`` kopiert."
 
 #: ../../library/unittest.mock.rst:199
 msgid "The Mock Class"
-msgstr ""
+msgstr "Die Klasse Mock"
 
 #: ../../library/unittest.mock.rst:212
 msgid ""
@@ -201,6 +285,12 @@ msgid ""
 "attribute will always return the same mock. Mocks record how you use them, "
 "allowing you to make assertions about what your code has done to them."
 msgstr ""
+":class:`Mock` ist ein flexibles Mock-Objekt, das Stubs und Test-Doubles "
+"überall in deinem Code ersetzen soll. Mocks sind aufrufbar und erzeugen beim "
+"Zugriff Attribute als neue Mocks [#]_. Der Zugriff auf dasselbe Attribut "
+"gibt immer denselben Mock zurück. Mocks zeichnen auf, wie du sie verwendest, "
+"sodass du Assertions darüber treffen kannst, was dein Code mit ihnen gemacht "
+"hat."
 
 #: ../../library/unittest.mock.rst:218
 msgid ""
@@ -209,6 +299,10 @@ msgid ""
 "when you are mocking out objects that aren't "
 "callable: :class:`NonCallableMock` and :class:`NonCallableMagicMock`"
 msgstr ""
+":class:`MagicMock` ist eine Unterklasse von :class:`Mock`, bei der alle "
+"magischen Methoden bereits angelegt und einsatzbereit sind. Es gibt auch "
+"nicht aufrufbare Varianten, nützlich, wenn du Objekte mockst, die nicht "
+"aufrufbar sind: :class:`NonCallableMock` und :class:`NonCallableMagicMock`"
 
 #: ../../library/unittest.mock.rst:223
 msgid ""
@@ -217,12 +311,19 @@ msgid ""
 "will create a :class:`MagicMock` for you. You can specify an alternative "
 "class of :class:`Mock` using the *new_callable* argument to :func:`patch`."
 msgstr ""
+"Die Dekoratoren :func:`patch` machen es einfach, Klassen in einem bestimmten "
+"Modul vorübergehend durch ein :class:`Mock`-Objekt zu ersetzen. "
+"Standardmäßig erzeugt :func:`patch` für dich einen :class:`MagicMock`. Über "
+"das Argument *new_callable* von :func:`patch` kannst du eine andere Klasse "
+"von :class:`Mock` angeben."
 
 #: ../../library/unittest.mock.rst:231
 msgid ""
 "Create a new :class:`Mock` object. :class:`Mock` takes several optional "
 "arguments that specify the behaviour of the Mock object:"
 msgstr ""
+"Erzeugt ein neues :class:`Mock`-Objekt. :class:`Mock` nimmt mehrere "
+"optionale Argumente, die das Verhalten des Mock-Objekts festlegen:"
 
 #: ../../library/unittest.mock.rst:234
 msgid ""
@@ -232,6 +333,12 @@ msgid ""
 "(excluding unsupported magic attributes and methods). Accessing any "
 "attribute not in this list will raise an :exc:`AttributeError`."
 msgstr ""
+"*spec*: Das kann entweder eine Liste von Strings oder ein vorhandenes Objekt "
+"(eine Klasse oder Instanz) sein, das als Spezifikation für das Mock-Objekt "
+"dient. Übergibst du ein Objekt, wird durch Aufruf von dir auf dem Objekt "
+"eine Liste von Strings gebildet (ohne nicht unterstützte magische Attribute "
+"und Methoden). Der Zugriff auf ein Attribut, das nicht in dieser Liste "
+"steht, löst einen :exc:`AttributeError` aus."
 
 #: ../../library/unittest.mock.rst:240
 msgid ""
@@ -239,6 +346,9 @@ msgid ""
 "then :attr:`~object.__class__` returns the class of the spec object. This "
 "allows mocks to pass :func:`isinstance` tests."
 msgstr ""
+"Ist *spec* ein Objekt (und keine Liste von Strings), "
+"gibt :attr:`~object.__class__` die Klasse des Spec-Objekts zurück. Dadurch "
+"bestehen Mocks :func:`isinstance`-Tests."
 
 #: ../../library/unittest.mock.rst:244
 msgid ""
@@ -246,6 +356,9 @@ msgid ""
 "get an attribute on the mock that isn't on the object passed as *spec_set* "
 "will raise an :exc:`AttributeError`."
 msgstr ""
+"*spec_set*: Eine strengere Variante von *spec*. Wird sie verwendet, löst der "
+"Versuch, ein Attribut auf dem Mock zu *setzen* oder zu lesen, das es im als "
+"*spec_set* übergebenen Objekt nicht gibt, einen :exc:`AttributeError` aus."
 
 #: ../../library/unittest.mock.rst:248
 msgid ""
@@ -255,22 +368,33 @@ msgid ""
 "arguments as the mock, and unless it returns :data:`DEFAULT`, the return "
 "value of this function is used as the return value."
 msgstr ""
+"*side_effect*: Eine Funktion, die bei jedem Aufruf des Mocks aufgerufen "
+"wird. Siehe das Attribut :attr:`~Mock.side_effect`. Nützlich, um Ausnahmen "
+"auszulösen oder Rückgabewerte dynamisch zu ändern. Die Funktion wird mit "
+"denselben Argumenten wie der Mock aufgerufen, und sofern sie "
+"nicht :data:`DEFAULT` zurückgibt, wird ihr Rückgabewert als Rückgabewert "
+"verwendet."
 
 #: ../../library/unittest.mock.rst:254
 msgid ""
 "Alternatively *side_effect* can be an exception class or instance. In this "
 "case the exception will be raised when the mock is called."
 msgstr ""
+"Alternativ kann *side_effect* eine Ausnahmeklasse oder -instanz sein. Dann "
+"wird die Ausnahme beim Aufruf des Mocks ausgelöst."
 
 #: ../../library/unittest.mock.rst:257
 msgid ""
 "If *side_effect* is an iterable then each call to the mock will return the "
 "next value from the iterable."
 msgstr ""
+"Ist *side_effect* ein Iterable, gibt jeder Aufruf des Mocks den nächsten "
+"Wert aus dem Iterable zurück."
 
 #: ../../library/unittest.mock.rst:260
 msgid "A *side_effect* can be cleared by setting it to ``None``."
 msgstr ""
+"Ein *side_effect* lässt sich löschen, indem man ihn auf ``None`` setzt."
 
 #: ../../library/unittest.mock.rst:262
 msgid ""
@@ -278,6 +402,9 @@ msgid ""
 "is a new Mock (created on first access). See the :attr:`return_value` "
 "attribute."
 msgstr ""
+"*return_value*: Der Wert, der beim Aufruf des Mocks zurückgegeben wird. "
+"Standardmäßig ist das ein neuer Mock (beim ersten Zugriff erzeugt). Siehe "
+"das Attribut :attr:`return_value`."
 
 #: ../../library/unittest.mock.rst:266
 msgid ""
@@ -286,6 +413,10 @@ msgid ""
 "an :exc:`AttributeError`. Passing ``unsafe=True`` will allow access to these "
 "attributes."
 msgstr ""
+"*unsafe*: Standardmäßig löst der Zugriff auf jedes Attribut, dessen Name mit "
+"*assert*, *assret*, *asert*, *aseert* oder *assrt* beginnt, "
+"einen :exc:`AttributeError` aus. Mit ``unsafe=True`` wird der Zugriff auf "
+"diese Attribute erlaubt."
 
 #: ../../library/unittest.mock.rst:273
 msgid ""
@@ -296,18 +427,30 @@ msgid ""
 "to access an attribute that doesn't exist will raise "
 "an :exc:`AttributeError`)."
 msgstr ""
+"*wraps*: Element, das das Mock-Objekt umhüllen soll. Ist *wraps* nicht "
+"``None``, wird der Aufruf des Mocks an das umhüllte Objekt durchgereicht "
+"(das das echte Ergebnis zurückgibt). Der Attributzugriff auf den Mock gibt "
+"ein Mock-Objekt zurück, das das entsprechende Attribut des umhüllten Objekts "
+"umhüllt (der Zugriff auf ein nicht existierendes Attribut löst also "
+"einen :exc:`AttributeError` aus)."
 
 #: ../../library/unittest.mock.rst:280
 msgid ""
 "If the mock has an explicit *return_value* set then calls are not passed to "
 "the wrapped object and the *return_value* is returned instead."
 msgstr ""
+"Hat der Mock einen explizit gesetzten *return_value*, werden Aufrufe nicht "
+"an das umhüllte Objekt durchgereicht, sondern stattdessen wird "
+"*return_value* zurückgegeben."
 
 #: ../../library/unittest.mock.rst:283
 msgid ""
 "*name*: If the mock has a name then it will be used in the repr of the mock. "
 "This can be useful for debugging. The name is propagated to child mocks."
 msgstr ""
+"*name*: Hat der Mock einen Namen, wird dieser in der repr des Mocks "
+"verwendet. Das kann beim Debuggen nützlich sein. Der Name wird an Kind-Mocks "
+"weitergegeben."
 
 #: ../../library/unittest.mock.rst:287
 msgid ""
@@ -315,30 +458,38 @@ msgid ""
 "used to set attributes on the mock after it is created. See "
 "the :meth:`configure_mock` method for details."
 msgstr ""
+"Mocks können auch mit beliebigen Schlüsselwortargumenten aufgerufen werden. "
+"Diese werden verwendet, um nach dem Erzeugen Attribute auf dem Mock zu "
+"setzen. Details siehe die Methode :meth:`configure_mock`."
 
 #: ../../library/unittest.mock.rst:293
 msgid "Assert that the mock was called at least once."
-msgstr ""
+msgstr "Stellt sicher, dass der Mock mindestens einmal aufgerufen wurde."
 
 #: ../../library/unittest.mock.rst:304
 msgid "Assert that the mock was called exactly once."
-msgstr ""
+msgstr "Stellt sicher, dass der Mock genau einmal aufgerufen wurde."
 
 #: ../../library/unittest.mock.rst:323
 msgid ""
 "This method is a convenient way of asserting that the last call has been "
 "made in a particular way:"
 msgstr ""
+"Diese Methode ist eine bequeme Möglichkeit sicherzustellen, dass der letzte "
+"Aufruf auf eine bestimmte Weise erfolgt ist:"
 
 #: ../../library/unittest.mock.rst:333
 msgid ""
 "Assert that the mock was called exactly once and that call was with the "
 "specified arguments."
 msgstr ""
+"Stellt sicher, dass der Mock genau einmal aufgerufen wurde, und zwar mit den "
+"angegebenen Argumenten."
 
 #: ../../library/unittest.mock.rst:348
 msgid "Assert the mock has been called with the specified arguments."
 msgstr ""
+"Stellt sicher, dass der Mock mit den angegebenen Argumenten aufgerufen wurde."
 
 #: ../../library/unittest.mock.rst:350
 msgid ""
@@ -347,32 +498,44 @@ msgid ""
 "only pass if the call is the most recent one, and in the case "
 "of :meth:`assert_called_once_with` it must also be the only call."
 msgstr ""
+"Die Assertion ist erfolgreich, wenn der Mock *irgendwann* so aufgerufen "
+"wurde, anders als bei :meth:`assert_called_with` "
+"und :meth:`assert_called_once_with`, die nur erfolgreich sind, wenn es der "
+"letzte Aufruf ist, und bei :meth:`assert_called_once_with` muss es außerdem "
+"der einzige Aufruf sein."
 
 #: ../../library/unittest.mock.rst:363
 msgid ""
 "Assert the mock has been called with the specified calls. "
 "The :attr:`mock_calls` list is checked for the calls."
 msgstr ""
+"Stellt sicher, dass der Mock mit den angegebenen Aufrufen aufgerufen wurde. "
+"Die Liste :attr:`mock_calls` wird auf die Aufrufe geprüft."
 
 #: ../../library/unittest.mock.rst:366
 msgid ""
 "If *any_order* is false then the calls must be sequential. There can be "
 "extra calls before or after the specified calls."
 msgstr ""
+"Ist *any_order* falsch, müssen die Aufrufe aufeinanderfolgen. Vor oder nach "
+"den angegebenen Aufrufen kann es weitere Aufrufe geben."
 
 #: ../../library/unittest.mock.rst:370
 msgid ""
 "If *any_order* is true then the calls can be in any order, but they must all "
 "appear in :attr:`mock_calls`."
 msgstr ""
+"Ist *any_order* wahr, können die Aufrufe in beliebiger Reihenfolge stehen, "
+"müssen aber alle in :attr:`mock_calls` vorkommen."
 
 #: ../../library/unittest.mock.rst:385
 msgid "Assert the mock was never called."
-msgstr ""
+msgstr "Stellt sicher, dass der Mock nie aufgerufen wurde."
 
 #: ../../library/unittest.mock.rst:401
 msgid "The reset_mock method resets all the call attributes on a mock object:"
 msgstr ""
+"Die Methode reset_mock setzt alle Aufrufattribute eines Mock-Objekts zurück:"
 
 #: ../../library/unittest.mock.rst:403
 msgid ""
@@ -384,17 +547,28 @@ msgid ""
 ">>> mock.called\n"
 "False"
 msgstr ""
+">>> mock = Mock(return_value=None)\n"
+">>> mock('hello')\n"
+">>> mock.called\n"
+"True\n"
+">>> mock.reset_mock()\n"
+">>> mock.called\n"
+"False"
 
 #: ../../library/unittest.mock.rst:413
 msgid ""
 "This can be useful where you want to make a series of assertions that reuse "
 "the same object."
 msgstr ""
+"Das kann nützlich sein, wenn du eine Reihe von Assertions treffen willst, "
+"die dasselbe Objekt wiederverwenden."
 
 #: ../../library/unittest.mock.rst:416
 msgid ""
 "*return_value* parameter when set to ``True`` resets :attr:`return_value`:"
 msgstr ""
+"Der Parameter *return_value* setzt, wenn er auf ``True`` gesetzt "
+"ist, :attr:`return_value` zurück:"
 
 #: ../../library/unittest.mock.rst:418
 msgid ""
@@ -405,11 +579,19 @@ msgid ""
 ">>> mock('hello')\n"
 "<Mock name='mock()' id='...'>"
 msgstr ""
+">>> mock = Mock(return_value=5)\n"
+">>> mock('hello')\n"
+"5\n"
+">>> mock.reset_mock(return_value=True)\n"
+">>> mock('hello')\n"
+"<Mock name='mock()' id='...'>"
 
 #: ../../library/unittest.mock.rst:427
 msgid ""
 "*side_effect* parameter when set to ``True`` resets :attr:`side_effect`:"
 msgstr ""
+"Der Parameter *side_effect* setzt, wenn er auf ``True`` gesetzt "
+"ist, :attr:`side_effect` zurück:"
 
 #: ../../library/unittest.mock.rst:429
 msgid ""
@@ -422,6 +604,14 @@ msgid ""
 ">>> mock('hello')\n"
 "<Mock name='mock()' id='...'>"
 msgstr ""
+">>> mock = Mock(side_effect=ValueError)\n"
+">>> mock('hello')\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"ValueError\n"
+">>> mock.reset_mock(side_effect=True)\n"
+">>> mock('hello')\n"
+"<Mock name='mock()' id='...'>"
 
 #: ../../library/unittest.mock.rst:440
 msgid ""
@@ -429,24 +619,32 @@ msgid ""
 "the :attr:`return_value`, :attr:`side_effect` or any child attributes you "
 "have set using normal assignment by default."
 msgstr ""
+"Beachte, dass :meth:`reset_mock` :attr:`return_value`, :attr:`side_effect` "
+"und per normaler Zuweisung gesetzte Kind-Attribute standardmäßig *nicht* "
+"löscht."
 
 #: ../../library/unittest.mock.rst:444
 msgid "Child mocks are reset as well."
-msgstr ""
+msgstr "Kind-Mocks werden ebenfalls zurückgesetzt."
 
 #: ../../library/unittest.mock.rst:446
 msgid "Added two keyword-only arguments to the reset_mock function."
 msgstr ""
+"Der Funktion reset_mock wurden zwei Nur-Schlüsselwort-Argumente hinzugefügt."
 
 #: ../../library/unittest.mock.rst:451
 msgid ""
 "Add a spec to a mock. *spec* can either be an object or a list of strings. "
 "Only attributes on the *spec* can be fetched as attributes from the mock."
 msgstr ""
+"Fügt einem Mock eine Spezifikation hinzu. *spec* kann ein Objekt oder eine "
+"Liste von Strings sein. Nur Attribute der *spec* lassen sich als Attribute "
+"vom Mock abrufen."
 
 #: ../../library/unittest.mock.rst:455
 msgid "If *spec_set* is true then only attributes on the spec can be set."
 msgstr ""
+"Ist *spec_set* wahr, lassen sich nur Attribute der Spezifikation setzen."
 
 #: ../../library/unittest.mock.rst:460
 msgid ""
@@ -454,26 +652,35 @@ msgid ""
 "Calls to the attached mock will be recorded in the :attr:`method_calls` "
 "and :attr:`mock_calls` attributes of this one."
 msgstr ""
+"Hängt einen Mock als Attribut an diesen an und ersetzt dabei seinen Namen "
+"und sein Elternobjekt. Aufrufe des angehängten Mocks werden in den "
+"Attributen :attr:`method_calls` und :attr:`mock_calls` dieses Mocks "
+"aufgezeichnet."
 
 #: ../../library/unittest.mock.rst:467
 msgid "Set attributes on the mock through keyword arguments."
-msgstr ""
+msgstr "Setzt Attribute auf dem Mock über Schlüsselwortargumente."
 
 #: ../../library/unittest.mock.rst:469
 msgid ""
 "Attributes plus return values and side effects can be set on child mocks "
 "using standard dot notation and unpacking a dictionary in the method call:"
 msgstr ""
+"Attribute sowie Rückgabewerte und Seiteneffekte lassen sich auf Kind-Mocks "
+"mit der üblichen Punktnotation setzen, indem man im Methodenaufruf ein "
+"Dictionary entpackt:"
 
 #: ../../library/unittest.mock.rst:483
 msgid "The same thing can be achieved in the constructor call to mocks:"
-msgstr ""
+msgstr "Dasselbe lässt sich im Konstruktoraufruf von Mocks erreichen:"
 
 #: ../../library/unittest.mock.rst:496
 msgid ""
 ":meth:`configure_mock` exists to make it easier to do configuration after "
 "the mock has been created."
 msgstr ""
+":meth:`configure_mock` gibt es, um die Konfiguration nach dem Erzeugen des "
+"Mocks zu erleichtern."
 
 #: ../../library/unittest.mock.rst:502
 msgid ""
@@ -481,12 +688,17 @@ msgid ""
 "results. For mocks with a *spec* this includes all the permitted attributes "
 "for the mock."
 msgstr ""
+":class:`Mock`-Objekte beschränken die Ergebnisse von ``dir(some_mock)`` auf "
+"nützliche Ergebnisse. Bei Mocks mit *spec* umfasst das alle für den Mock "
+"erlaubten Attribute."
 
 #: ../../library/unittest.mock.rst:506
 msgid ""
 "See :data:`FILTER_DIR` for what this filtering does, and how to switch it "
 "off."
 msgstr ""
+"Was diese Filterung macht und wie man sie abschaltet, steht "
+"unter :data:`FILTER_DIR`."
 
 #: ../../library/unittest.mock.rst:512
 msgid ""
@@ -494,40 +706,51 @@ msgid ""
 "mocks will be the same type as the parent. Subclasses of Mock may want to "
 "override this to customize the way child mocks are made."
 msgstr ""
+"Erzeugt die Kind-Mocks für Attribute und den Rückgabewert. Standardmäßig "
+"sind Kind-Mocks vom selben Typ wie das Elternobjekt. Unterklassen von Mock "
+"können das überschreiben, um anzupassen, wie Kind-Mocks erzeugt werden."
 
 #: ../../library/unittest.mock.rst:517
 msgid ""
 "For non-callable mocks the callable variant will be used (rather than any "
 "custom subclass)."
 msgstr ""
+"Bei nicht aufrufbaren Mocks wird die aufrufbare Variante verwendet (statt "
+"einer eigenen Unterklasse)."
 
 #: ../../library/unittest.mock.rst:523
 msgid "A boolean representing whether or not the mock object has been called:"
-msgstr ""
+msgstr "Ein boolescher Wert, der angibt, ob das Mock-Objekt aufgerufen wurde:"
 
 #: ../../library/unittest.mock.rst:534
 msgid "An integer telling you how many times the mock object has been called:"
-msgstr ""
+msgstr "Ein Integer, der angibt, wie oft das Mock-Objekt aufgerufen wurde:"
 
 #: ../../library/unittest.mock.rst:546
 msgid "Set this to configure the value returned by calling the mock:"
 msgstr ""
+"Setze dies, um den Wert zu konfigurieren, der beim Aufruf des Mocks "
+"zurückgegeben wird:"
 
 #: ../../library/unittest.mock.rst:553
 msgid ""
 "The default return value is a mock object and you can configure it in the "
 "normal way:"
 msgstr ""
+"Der Standard-Rückgabewert ist ein Mock-Objekt, das du wie gewohnt "
+"konfigurieren kannst:"
 
 #: ../../library/unittest.mock.rst:562
 msgid ":attr:`return_value` can also be set in the constructor:"
-msgstr ""
+msgstr ":attr:`return_value` kann auch im Konstruktor gesetzt werden:"
 
 #: ../../library/unittest.mock.rst:573
 msgid ""
 "This can either be a function to be called when the mock is called, an "
 "iterable or an exception (class or instance) to be raised."
 msgstr ""
+"Das kann entweder eine Funktion sein, die beim Aufruf des Mocks aufgerufen "
+"wird, ein Iterable oder eine auszulösende Ausnahme (Klasse oder Instanz)."
 
 #: ../../library/unittest.mock.rst:576
 msgid ""
@@ -537,6 +760,11 @@ msgid ""
 "returns :data:`DEFAULT` then the mock will return its normal value (from "
 "the :attr:`return_value`)."
 msgstr ""
+"Übergibst du eine Funktion, wird sie mit denselben Argumenten wie der Mock "
+"aufgerufen, und sofern sie nicht das Singleton :data:`DEFAULT` zurückgibt, "
+"gibt der Aufruf des Mocks dann zurück, was die Funktion zurückgibt. Gibt die "
+"Funktion :data:`DEFAULT` zurück, gibt der Mock seinen normalen Wert zurück "
+"(aus :attr:`return_value`)."
 
 #: ../../library/unittest.mock.rst:582
 msgid ""
@@ -545,30 +773,39 @@ msgid ""
 "to be raised, or a value to be returned from the call to the mock "
 "(:data:`DEFAULT` handling is identical to the function case)."
 msgstr ""
+"Übergibst du ein Iterable, wird daraus ein Iterator geholt, der bei jedem "
+"Aufruf einen Wert liefern muss. Dieser Wert kann entweder eine auszulösende "
+"Ausnahmeinstanz sein oder ein Wert, den der Aufruf des Mocks zurückgibt (die "
+"Behandlung von :data:`DEFAULT` ist dieselbe wie im Funktionsfall)."
 
 #: ../../library/unittest.mock.rst:587
 msgid ""
 "An example of a mock that raises an exception (to test exception handling of "
 "an API):"
 msgstr ""
+"Ein Beispiel für einen Mock, der eine Ausnahme auslöst (um die "
+"Ausnahmebehandlung einer API zu testen):"
 
 #: ../../library/unittest.mock.rst:597
 msgid "Using :attr:`side_effect` to return a sequence of values:"
-msgstr ""
+msgstr "Mit :attr:`side_effect` eine Folge von Werten zurückgeben:"
 
 #: ../../library/unittest.mock.rst:604
 msgid "Using a callable:"
-msgstr ""
+msgstr "Mit einem aufrufbaren Objekt:"
 
 #: ../../library/unittest.mock.rst:614
 msgid ""
 ":attr:`side_effect` can be set in the constructor. Here's an example that "
 "adds one to the value the mock is called with and returns it:"
 msgstr ""
+":attr:`side_effect` kann im Konstruktor gesetzt werden. Hier ein Beispiel, "
+"das zu dem Wert, mit dem der Mock aufgerufen wird, eins addiert und das "
+"Ergebnis zurückgibt:"
 
 #: ../../library/unittest.mock.rst:624
 msgid "Setting :attr:`side_effect` to ``None`` clears it:"
-msgstr ""
+msgstr "Setzt man :attr:`side_effect` auf ``None``, wird es gelöscht:"
 
 #: ../../library/unittest.mock.rst:638
 msgid ""
@@ -579,6 +816,12 @@ msgid ""
 "the second member, which can also be accessed through the ``kwargs`` "
 "property, is any keyword arguments (or an empty dictionary)."
 msgstr ""
+"Das ist entweder ``None`` (wenn der Mock nicht aufgerufen wurde) oder die "
+"Argumente, mit denen der Mock zuletzt aufgerufen wurde. Sie haben die Form "
+"eines Tupels: Das erste Element, auch über die Property ``args`` zugänglich, "
+"sind die Positionsargumente, mit denen der Mock aufgerufen wurde (oder ein "
+"leeres Tupel), und das zweite Element, auch über die Property ``kwargs`` "
+"zugänglich, sind die Schlüsselwortargumente (oder ein leeres Dictionary)."
 
 #: ../../library/unittest.mock.rst:671
 msgid ""
@@ -588,10 +831,15 @@ msgid ""
 "at the individual arguments and make more complex assertions. "
 "See :ref:`calls as tuples <calls-as-tuples>`."
 msgstr ""
+":attr:`call_args` sowie die Elemente der "
+"Listen :attr:`call_args_list`, :attr:`method_calls` und :attr:`mock_calls` "
+"sind :data:`call`-Objekte. Das sind Tupel, die sich entpacken lassen, um an "
+"die einzelnen Argumente zu kommen und komplexere Assertions zu treffen. "
+"Siehe :ref:`Aufrufe als Tupel <calls-as-tuples>`."
 
 #: ../../library/unittest.mock.rst:677
 msgid "Added ``args`` and ``kwargs`` properties."
-msgstr ""
+msgstr "Properties ``args`` und ``kwargs`` hinzugefügt."
 
 #: ../../library/unittest.mock.rst:683
 msgid ""
@@ -601,6 +849,10 @@ msgid ""
 "used for conveniently constructing lists of calls to compare "
 "with :attr:`call_args_list`."
 msgstr ""
+"Dies ist eine Liste aller Aufrufe des Mock-Objekts in Reihenfolge (die Länge "
+"der Liste ist also die Anzahl der Aufrufe). Bevor Aufrufe erfolgt sind, ist "
+"sie eine leere Liste. Mit dem Objekt :data:`call` lassen sich bequem Listen "
+"von Aufrufen zum Vergleich mit :attr:`call_args_list` erstellen."
 
 #: ../../library/unittest.mock.rst:699
 msgid ""
@@ -608,12 +860,17 @@ msgid ""
 "unpacked as tuples to get at the individual arguments. See :ref:`calls as "
 "tuples <calls-as-tuples>`."
 msgstr ""
+"Die Elemente von :attr:`call_args_list` sind :data:`call`-Objekte. Sie "
+"lassen sich als Tupel entpacken, um an die einzelnen Argumente zu kommen. "
+"Siehe :ref:`Aufrufe als Tupel <calls-as-tuples>`."
 
 #: ../../library/unittest.mock.rst:706
 msgid ""
 "As well as tracking calls to themselves, mocks also track calls to methods "
 "and attributes, and *their* methods and attributes:"
 msgstr ""
+"Neben Aufrufen von sich selbst verfolgen Mocks auch Aufrufe von Methoden und "
+"Attributen sowie von *deren* Methoden und Attributen:"
 
 #: ../../library/unittest.mock.rst:717
 msgid ""
@@ -621,12 +878,17 @@ msgid ""
 "unpacked as tuples to get at the individual arguments. See :ref:`calls as "
 "tuples <calls-as-tuples>`."
 msgstr ""
+"Die Elemente von :attr:`method_calls` sind :data:`call`-Objekte. Sie lassen "
+"sich als Tupel entpacken, um an die einzelnen Argumente zu kommen. "
+"Siehe :ref:`Aufrufe als Tupel <calls-as-tuples>`."
 
 #: ../../library/unittest.mock.rst:724
 msgid ""
 ":attr:`mock_calls` records *all* calls to the mock object, its methods, "
 "magic methods *and* return value mocks."
 msgstr ""
+":attr:`mock_calls` zeichnet *alle* Aufrufe des Mock-Objekts, seiner "
+"Methoden, magischen Methoden *und* Rückgabewert-Mocks auf."
 
 #: ../../library/unittest.mock.rst:742
 msgid ""
@@ -634,6 +896,9 @@ msgid ""
 "unpacked as tuples to get at the individual arguments. See :ref:`calls as "
 "tuples <calls-as-tuples>`."
 msgstr ""
+"Die Elemente von :attr:`mock_calls` sind :data:`call`-Objekte. Sie lassen "
+"sich als Tupel entpacken, um an die einzelnen Argumente zu kommen. "
+"Siehe :ref:`Aufrufe als Tupel <calls-as-tuples>`."
 
 #: ../../library/unittest.mock.rst:748
 msgid ""
@@ -641,6 +906,9 @@ msgid ""
 "made, the parameters of ancestor calls are not recorded and so will always "
 "compare equal:"
 msgstr ""
+"Durch die Art, wie :attr:`mock_calls` aufgezeichnet werden, werden bei "
+"verschachtelten Aufrufen die Parameter der Vorfahren-Aufrufe nicht "
+"aufgezeichnet und sind daher beim Vergleich immer gleich:"
 
 #: ../../library/unittest.mock.rst:762
 msgid ""
@@ -649,12 +917,20 @@ msgid ""
 "class instead. This allows mock objects to pass :func:`isinstance` tests for "
 "the object they are replacing / masquerading as:"
 msgstr ""
+"Normalerweise gibt das Attribut :attr:`!__class__` eines Objekts dessen Typ "
+"zurück. Bei einem Mock-Objekt mit :attr:`!spec` gibt :attr:`!__class__` "
+"stattdessen die Spec-Klasse zurück. Dadurch bestehen Mock-"
+"Objekte :func:`isinstance`-Tests für das Objekt, das sie ersetzen bzw. "
+"darstellen:"
 
 #: ../../library/unittest.mock.rst:771
 msgid ""
 ":attr:`!__class__` is assignable to, this allows a mock to pass "
 "an :func:`isinstance` check without forcing you to use a spec:"
 msgstr ""
+":attr:`!__class__` ist zuweisbar. So besteht ein Mock "
+"eine :func:`isinstance`-Prüfung, ohne dass du eine Spezifikation verwenden "
+"musst:"
 
 #: ../../library/unittest.mock.rst:781
 msgid ""
@@ -662,18 +938,26 @@ msgid ""
 "same meaning of :class:`Mock`, with the exception of *return_value* and "
 "*side_effect* which have no meaning on a non-callable mock."
 msgstr ""
+"Eine nicht aufrufbare Version von :class:`Mock`. Die Parameter des "
+"Konstruktors haben dieselbe Bedeutung wie bei :class:`Mock`, mit Ausnahme "
+"von *return_value* und *side_effect*, die bei einem nicht aufrufbaren Mock "
+"keine Bedeutung haben."
 
 #: ../../library/unittest.mock.rst:785
 msgid ""
 "Mock objects that use a class or an instance as a :attr:`!spec` or :attr:`!"
 "spec_set` are able to pass :func:`isinstance` tests:"
 msgstr ""
+"Mock-Objekte, die eine Klasse oder Instanz als :attr:`!spec` oder :attr:`!"
+"spec_set` verwenden, bestehen :func:`isinstance`-Tests:"
 
 #: ../../library/unittest.mock.rst:795
 msgid ""
 "The :class:`Mock` classes have support for mocking magic methods. "
 "See :ref:`magic methods <magic-methods>` for the full details."
 msgstr ""
+"Die :class:`Mock`-Klassen unterstützen das Mocken magischer Methoden. Alle "
+"Details findest du unter :ref:`magische Methoden <magic-methods>`."
 
 #: ../../library/unittest.mock.rst:798
 msgid ""
@@ -682,6 +966,11 @@ msgid ""
 "are passed to the constructor of the mock being created. The keyword "
 "arguments are for configuring attributes of the mock:"
 msgstr ""
+"Die Mock-Klassen und die Dekoratoren :func:`patch` nehmen alle beliebige "
+"Schlüsselwortargumente zur Konfiguration an. Bei den "
+"Dekoratoren :func:`patch` werden die Schlüsselwörter an den Konstruktor des "
+"erzeugten Mocks übergeben. Die Schlüsselwortargumente dienen dazu, Attribute "
+"des Mocks zu konfigurieren:"
 
 #: ../../library/unittest.mock.rst:809
 msgid ""
@@ -689,6 +978,10 @@ msgid ""
 "using dotted notation. As you can't use dotted names directly in a call you "
 "have to create a dictionary and unpack it using ``**``:"
 msgstr ""
+"Rückgabewert und Seiteneffekt von Kind-Mocks lassen sich auf dieselbe Weise "
+"mit Punktnotation setzen. Da du gepunktete Namen nicht direkt in einem "
+"Aufruf verwenden kannst, musst du ein Dictionary erstellen und es mit ``**`` "
+"entpacken:"
 
 #: ../../library/unittest.mock.rst:824
 msgid ""
@@ -697,6 +990,11 @@ msgid ""
 "mock.  Therefore, it can match the actual call's arguments regardless of "
 "whether they were passed positionally or by name::"
 msgstr ""
+"Ein aufrufbarer Mock, der mit einer *spec* (oder *spec_set*) erzeugt wurde, "
+"untersucht beim Abgleich von Aufrufen die Signatur des "
+"Spezifikationsobjekts. Daher kann er die Argumente des tatsächlichen Aufrufs "
+"zuordnen, unabhängig davon, ob sie als Positionsargumente oder über ihren "
+"Namen übergeben wurden::"
 
 #: ../../library/unittest.mock.rst:829
 msgid ""
@@ -708,6 +1006,13 @@ msgid ""
 ">>> mock.assert_called_with(1, 2, 3)\n"
 ">>> mock.assert_called_with(a=1, b=2, c=3)"
 msgstr ""
+">>> def f(a, b, c): pass\n"
+"...\n"
+">>> mock = Mock(spec=f)\n"
+">>> mock(1, 2, c=3)\n"
+"<Mock name='mock()' id='140161580456576'>\n"
+">>> mock.assert_called_with(1, 2, 3)\n"
+">>> mock.assert_called_with(a=1, b=2, c=3)"
 
 #: ../../library/unittest.mock.rst:837
 msgid ""
@@ -716,10 +1021,16 @@ msgid ""
 "and :meth:`~Mock.assert_any_call`.  When :ref:`auto-speccing`, it will also "
 "apply to method calls on the mock object."
 msgstr ""
+"Das gilt "
+"für :meth:`~Mock.assert_called_with`, :meth:`~Mock.assert_called_once_with`, :meth:`~Mock.assert_has_calls` "
+"und :meth:`~Mock.assert_any_call`. Bei :ref:`auto-speccing` gilt es auch für "
+"Methodenaufrufe auf dem Mock-Objekt."
 
 #: ../../library/unittest.mock.rst:842
 msgid "Added signature introspection on specced and autospecced mock objects."
 msgstr ""
+"Introspektion von Signaturen bei gespecten und autogespecten Mock-Objekten "
+"hinzugefügt."
 
 #: ../../library/unittest.mock.rst:848
 msgid ""
@@ -728,12 +1039,19 @@ msgid ""
 "provides :meth:`~object.__get__` and :meth:`~object.__set__` methods so you "
 "can specify a return value when it is fetched."
 msgstr ""
+"Ein Mock, der als :class:`property` oder anderer :term:`Deskriptor "
+"<descriptor>` auf einer Klasse verwendet werden soll. :class:`PropertyMock` "
+"bietet die Methoden :meth:`~object.__get__` und :meth:`~object.__set__`, "
+"sodass du einen Rückgabewert für den Abruf festlegen kannst."
 
 #: ../../library/unittest.mock.rst:853
 msgid ""
 "Fetching a :class:`PropertyMock` instance from an object calls the mock, "
 "with no args. Setting it calls the mock with the value being set. ::"
 msgstr ""
+"Das Abrufen einer :class:`PropertyMock`-Instanz von einem Objekt ruft den "
+"Mock ohne Argumente auf. Das Setzen ruft den Mock mit dem gesetzten Wert "
+"auf. ::"
 
 #: ../../library/unittest.mock.rst:856
 msgid ""
@@ -755,6 +1073,23 @@ msgid ""
 ">>> mock_foo.mock_calls\n"
 "[call(), call(6)]"
 msgstr ""
+">>> class Foo:\n"
+"...     @property\n"
+"...     def foo(self):\n"
+"...         return 'something'\n"
+"...     @foo.setter\n"
+"...     def foo(self, value):\n"
+"...         pass\n"
+"...\n"
+">>> with patch('__main__.Foo.foo', new_callable=PropertyMock) as mock_foo:\n"
+"...     mock_foo.return_value = 'mockity-mock'\n"
+"...     this_foo = Foo()\n"
+"...     print(this_foo.foo)\n"
+"...     this_foo.foo = 6\n"
+"...\n"
+"mockity-mock\n"
+">>> mock_foo.mock_calls\n"
+"[call(), call(6)]"
 
 #: ../../library/unittest.mock.rst:874
 msgid ""
@@ -762,6 +1097,9 @@ msgid ""
 "a :class:`PropertyMock` to a mock object. Instead you can attach it to the "
 "mock type object::"
 msgstr ""
+"Wegen der Art, wie Mock-Attribute gespeichert werden, kannst du "
+"einen :class:`PropertyMock` nicht direkt an ein Mock-Objekt anhängen. "
+"Stattdessen kannst du ihn an das Typobjekt des Mocks anhängen::"
 
 #: ../../library/unittest.mock.rst:878
 msgid ""
@@ -772,6 +1110,12 @@ msgid ""
 "3\n"
 ">>> p.assert_called_once_with()"
 msgstr ""
+">>> m = MagicMock()\n"
+">>> p = PropertyMock(return_value=3)\n"
+">>> type(m).foo = p\n"
+">>> m.foo\n"
+"3\n"
+">>> p.assert_called_once_with()"
 
 #: ../../library/unittest.mock.rst:887
 msgid ""
@@ -779,6 +1123,9 @@ msgid ""
 "interpreted as a missing descriptor and :meth:`~object.__getattr__` will be "
 "called on the parent mock::"
 msgstr ""
+"Löst :class:`PropertyMock` einen :exc:`AttributeError` aus, wird das als "
+"fehlender Deskriptor interpretiert und :meth:`~object.__getattr__` auf dem "
+"Eltern-Mock aufgerufen::"
 
 #: ../../library/unittest.mock.rst:891
 msgid ""
@@ -788,10 +1135,15 @@ msgid ""
 ">>> m.my_property\n"
 "<MagicMock name='mock.my_property' id='140165240345424'>"
 msgstr ""
+">>> m = MagicMock()\n"
+">>> no_attribute = PropertyMock(side_effect=AttributeError)\n"
+">>> type(m).my_property = no_attribute\n"
+">>> m.my_property\n"
+"<MagicMock name='mock.my_property' id='140165240345424'>"
 
 #: ../../library/unittest.mock.rst:897
 msgid "See :meth:`~object.__getattr__` for details."
-msgstr ""
+msgstr "Details siehe :meth:`~object.__getattr__`."
 
 #: ../../library/unittest.mock.rst:902
 msgid ""
@@ -799,24 +1151,32 @@ msgid ""
 "will behave so the object is recognized as an async function, and the result "
 "of a call is an awaitable."
 msgstr ""
+"Eine asynchrone Version von :class:`MagicMock`. Das :class:`AsyncMock`-"
+"Objekt verhält sich so, dass es als async-Funktion erkannt wird, und das "
+"Ergebnis eines Aufrufs ist ein Awaitable."
 
 #: ../../library/unittest.mock.rst:912
 msgid ""
 "The result of ``mock()`` is an async function which will have the outcome of "
 "``side_effect`` or ``return_value`` after it has been awaited:"
 msgstr ""
+"Das Ergebnis von ``mock()`` ist eine async-Funktion, die nach dem await das "
+"Ergebnis von ``side_effect`` oder ``return_value`` liefert:"
 
 #: ../../library/unittest.mock.rst:915
 msgid ""
 "if ``side_effect`` is a function, the async function will return the result "
 "of that function,"
 msgstr ""
+"Ist ``side_effect`` eine Funktion, gibt die async-Funktion das Ergebnis "
+"dieser Funktion zurück,"
 
 #: ../../library/unittest.mock.rst:917
 msgid ""
 "if ``side_effect`` is an exception, the async function will raise the "
 "exception,"
 msgstr ""
+"ist ``side_effect`` eine Ausnahme, löst die async-Funktion die Ausnahme aus,"
 
 #: ../../library/unittest.mock.rst:919
 msgid ""
@@ -824,6 +1184,9 @@ msgid ""
 "value of the iterable, however, if the sequence of result "
 "is :term:`exhausted`, ``StopAsyncIteration`` is raised immediately,"
 msgstr ""
+"ist ``side_effect`` ein Iterable, gibt die async-Funktion den nächsten Wert "
+"des Iterables zurück. Ist die Ergebnisfolge aber :term:`erschöpft "
+"<exhausted>`, wird sofort ``StopAsyncIteration`` ausgelöst,"
 
 #: ../../library/unittest.mock.rst:922
 msgid ""
@@ -831,12 +1194,17 @@ msgid ""
 "defined by ``return_value``, hence, by default, the async function returns a "
 "new :class:`AsyncMock` object."
 msgstr ""
+"ist ``side_effect`` nicht definiert, gibt die async-Funktion den durch "
+"``return_value`` definierten Wert zurück, standardmäßig also ein "
+"neues :class:`AsyncMock`-Objekt."
 
 #: ../../library/unittest.mock.rst:927
 msgid ""
 "Setting the *spec* of a :class:`Mock` or :class:`MagicMock` to an async "
 "function will result in a coroutine object being returned after calling."
 msgstr ""
+"Setzt man die *spec* eines :class:`Mock` oder :class:`MagicMock` auf eine "
+"async-Funktion, wird nach dem Aufruf ein Koroutinenobjekt zurückgegeben."
 
 #: ../../library/unittest.mock.rst:939
 msgid ""
@@ -847,63 +1215,86 @@ msgid ""
 "or :class:`MagicMock`) or :class:`Mock` (if the parent mock "
 "is :class:`Mock`). All asynchronous functions will be :class:`AsyncMock`."
 msgstr ""
+"Setzt man die *spec* eines :class:`Mock`, :class:`MagicMock` "
+"oder :class:`AsyncMock` auf eine Klasse mit asynchronen und synchronen "
+"Funktionen, werden die synchronen Funktionen automatisch erkannt und "
+"als :class:`MagicMock` (wenn der Eltern-Mock :class:`AsyncMock` "
+"oder :class:`MagicMock` ist) bzw. :class:`Mock` (wenn der Eltern-"
+"Mock :class:`Mock` ist) gesetzt. Alle asynchronen Funktionen "
+"werden :class:`AsyncMock`."
 
 #: ../../library/unittest.mock.rst:967
 msgid ""
 "Assert that the mock was awaited at least once. Note that this is separate "
 "from the object having been called, the ``await`` keyword must be used:"
 msgstr ""
+"Stellt sicher, dass der Mock mindestens einmal mit await abgewartet wurde. "
+"Beachte, dass das unabhängig davon ist, ob das Objekt aufgerufen wurde. Das "
+"Schlüsselwort ``await`` muss verwendet werden:"
 
 #: ../../library/unittest.mock.rst:986
 msgid "Assert that the mock was awaited exactly once."
-msgstr ""
+msgstr "Stellt sicher, dass der Mock genau einmal abgewartet wurde."
 
 #: ../../library/unittest.mock.rst:1002
 msgid "Assert that the last await was with the specified arguments."
 msgstr ""
+"Stellt sicher, dass das letzte await mit den angegebenen Argumenten erfolgte."
 
 #: ../../library/unittest.mock.rst:1019
 msgid ""
 "Assert that the mock was awaited exactly once and with the specified "
 "arguments."
 msgstr ""
+"Stellt sicher, dass der Mock genau einmal und mit den angegebenen Argumenten "
+"abgewartet wurde."
 
 #: ../../library/unittest.mock.rst:1036
 msgid "Assert the mock has ever been awaited with the specified arguments."
 msgstr ""
+"Stellt sicher, dass der Mock irgendwann mit den angegebenen Argumenten "
+"abgewartet wurde."
 
 #: ../../library/unittest.mock.rst:1052
 msgid ""
 "Assert the mock has been awaited with the specified calls. "
 "The :attr:`await_args_list` list is checked for the awaits."
 msgstr ""
+"Stellt sicher, dass der Mock mit den angegebenen Aufrufen abgewartet wurde. "
+"Die Liste :attr:`await_args_list` wird auf die awaits geprüft."
 
 #: ../../library/unittest.mock.rst:1055
 msgid ""
 "If *any_order* is false then the awaits must be sequential. There can be "
 "extra calls before or after the specified awaits."
 msgstr ""
+"Ist *any_order* falsch, müssen die awaits aufeinanderfolgen. Vor oder nach "
+"den angegebenen awaits kann es weitere Aufrufe geben."
 
 #: ../../library/unittest.mock.rst:1059
 msgid ""
 "If *any_order* is true then the awaits can be in any order, but they must "
 "all appear in :attr:`await_args_list`."
 msgstr ""
+"Ist *any_order* wahr, können die awaits in beliebiger Reihenfolge stehen, "
+"müssen aber alle in :attr:`await_args_list` vorkommen."
 
 #: ../../library/unittest.mock.rst:1079
 msgid "Assert that the mock was never awaited."
-msgstr ""
+msgstr "Stellt sicher, dass der Mock nie abgewartet wurde."
 
 #: ../../library/unittest.mock.rst:1086
 msgid ""
 "See :func:`Mock.reset_mock`. Also sets :attr:`await_count` to "
 "0, :attr:`await_args` to None, and clears the :attr:`await_args_list`."
 msgstr ""
+"Siehe :func:`Mock.reset_mock`. Setzt außerdem :attr:`await_count` auf 0 "
+"und :attr:`await_args` auf None und leert :attr:`await_args_list`."
 
 #: ../../library/unittest.mock.rst:1091
 msgid ""
 "An integer keeping track of how many times the mock object has been awaited."
-msgstr ""
+msgstr "Ein Integer, der angibt, wie oft das Mock-Objekt abgewartet wurde."
 
 #: ../../library/unittest.mock.rst:1106
 msgid ""
@@ -911,6 +1302,9 @@ msgid ""
 "that the mock was last awaited with. Functions the same "
 "as :attr:`Mock.call_args`."
 msgstr ""
+"Das ist entweder ``None`` (wenn der Mock nicht abgewartet wurde) oder die "
+"Argumente, mit denen der Mock zuletzt abgewartet wurde. Funktioniert genauso "
+"wie :attr:`Mock.call_args`."
 
 #: ../../library/unittest.mock.rst:1124
 msgid ""
@@ -918,6 +1312,9 @@ msgid ""
 "length of the list is the number of times it has been awaited). Before any "
 "awaits have been made it is an empty list."
 msgstr ""
+"Dies ist eine Liste aller awaits des Mock-Objekts in Reihenfolge (die Länge "
+"der Liste ist also die Anzahl der awaits). Bevor awaits erfolgt sind, ist "
+"sie eine leere Liste."
 
 #: ../../library/unittest.mock.rst:1144
 msgid ""
@@ -925,6 +1322,10 @@ msgid ""
 "The :class:`ThreadingMock` object provides extra methods to wait for a call "
 "to be invoked, rather than assert on it immediately."
 msgstr ""
+"Eine Version von :class:`MagicMock` für Multithreading-Tests. "
+"Das :class:`ThreadingMock`-Objekt bietet zusätzliche Methoden, um darauf zu "
+"warten, dass ein Aufruf erfolgt, statt sofort eine Assertion darüber zu "
+"treffen."
 
 #: ../../library/unittest.mock.rst:1148
 msgid ""
@@ -932,16 +1333,22 @@ msgid ""
 "the :attr:`ThreadingMock.DEFAULT_TIMEOUT` attribute, which defaults to "
 "blocking (``None``)."
 msgstr ""
+"Das Standard-Timeout wird durch das Argument ``timeout`` festgelegt oder, "
+"wenn es nicht gesetzt ist, durch das "
+"Attribut :attr:`ThreadingMock.DEFAULT_TIMEOUT`, das standardmäßig blockiert "
+"(``None``)."
 
 #: ../../library/unittest.mock.rst:1151
 msgid ""
 "You can configure the global default timeout by "
 "setting :attr:`ThreadingMock.DEFAULT_TIMEOUT`."
 msgstr ""
+"Das globale Standard-Timeout kannst du "
+"über :attr:`ThreadingMock.DEFAULT_TIMEOUT` konfigurieren."
 
 #: ../../library/unittest.mock.rst:1155
 msgid "Waits until the mock is called."
-msgstr ""
+msgstr "Wartet, bis der Mock aufgerufen wird."
 
 #: ../../library/unittest.mock.rst:1157
 msgid ""
@@ -949,26 +1356,33 @@ msgid ""
 "is passed to this function, the function raises an :exc:`AssertionError` if "
 "the call is not performed in time."
 msgstr ""
+"Wurde beim Erzeugen des Mocks ein Timeout übergeben oder wird dieser "
+"Funktion ein Argument timeout übergeben, löst die Funktion "
+"einen :exc:`AssertionError` aus, wenn der Aufruf nicht rechtzeitig erfolgt."
 
 #: ../../library/unittest.mock.rst:1169
 msgid "Waits until the mock is called with the specified arguments."
-msgstr ""
+msgstr "Wartet, bis der Mock mit den angegebenen Argumenten aufgerufen wird."
 
 #: ../../library/unittest.mock.rst:1171
 msgid ""
 "If a timeout was passed at the creation of the mock the function raises "
 "an :exc:`AssertionError` if the call is not performed in time."
 msgstr ""
+"Wurde beim Erzeugen des Mocks ein Timeout übergeben, löst die Funktion "
+"einen :exc:`AssertionError` aus, wenn der Aufruf nicht rechtzeitig erfolgt."
 
 #: ../../library/unittest.mock.rst:1182
 msgid ""
 "Global default timeout in seconds to create instances "
 "of :class:`ThreadingMock`."
 msgstr ""
+"Globales Standard-Timeout in Sekunden zum Erzeugen von Instanzen "
+"von :class:`ThreadingMock`."
 
 #: ../../library/unittest.mock.rst:1188
 msgid "Calling"
-msgstr ""
+msgstr "Aufrufen"
 
 #: ../../library/unittest.mock.rst:1190
 msgid ""
@@ -978,12 +1392,19 @@ msgid ""
 "(either explicitly or by calling the Mock) - but it is stored and the same "
 "one returned each time."
 msgstr ""
+"Mock-Objekte sind aufrufbar. Der Aufruf gibt den als "
+"Attribut :attr:`~Mock.return_value` gesetzten Wert zurück. Der Standard-"
+"Rückgabewert ist ein neues Mock-Objekt. Es wird beim ersten Zugriff auf den "
+"Rückgabewert erzeugt (entweder explizit oder durch Aufruf des Mocks), dann "
+"aber gespeichert, und jedes Mal wird dasselbe zurückgegeben."
 
 #: ../../library/unittest.mock.rst:1196
 msgid ""
 "Calls made to the object will be recorded in the attributes "
 "like :attr:`~Mock.call_args` and :attr:`~Mock.call_args_list`."
 msgstr ""
+"Aufrufe des Objekts werden in Attributen wie :attr:`~Mock.call_args` "
+"und :attr:`~Mock.call_args_list` aufgezeichnet."
 
 #: ../../library/unittest.mock.rst:1199
 msgid ""
@@ -991,12 +1412,18 @@ msgid ""
 "has been recorded, so if :attr:`!side_effect` raises an exception the call "
 "is still recorded."
 msgstr ""
+"Ist :attr:`~Mock.side_effect` gesetzt, wird es aufgerufen, nachdem der "
+"Aufruf aufgezeichnet wurde. Löst :attr:`!side_effect` also eine Ausnahme "
+"aus, ist der Aufruf trotzdem aufgezeichnet."
 
 #: ../../library/unittest.mock.rst:1203
 msgid ""
 "The simplest way to make a mock raise an exception when called is to "
 "make :attr:`~Mock.side_effect` an exception class or instance:"
 msgstr ""
+"Am einfachsten bringst du einen Mock dazu, beim Aufruf eine Ausnahme "
+"auszulösen, indem du :attr:`~Mock.side_effect` auf eine Ausnahmeklasse oder "
+"-instanz setzt:"
 
 #: ../../library/unittest.mock.rst:1221
 msgid ""
@@ -1005,6 +1432,10 @@ msgid ""
 "is called with the same arguments as the mock. This allows you to vary the "
 "return value of the call dynamically, based on the input:"
 msgstr ""
+"Ist :attr:`~Mock.side_effect` eine Funktion, geben Aufrufe des Mocks zurück, "
+"was diese Funktion zurückgibt. Die Funktion :attr:`!side_effect` wird mit "
+"denselben Argumenten wie der Mock aufgerufen. So kannst du den Rückgabewert "
+"des Aufrufs dynamisch abhängig von der Eingabe variieren:"
 
 #: ../../library/unittest.mock.rst:1237
 msgid ""
@@ -1013,12 +1444,18 @@ msgid ""
 "return :attr:`~Mock.return_value` from inside :attr:`~Mock.side_effect`, or "
 "return :data:`DEFAULT`:"
 msgstr ""
+"Soll der Mock trotzdem den Standard-Rückgabewert (einen neuen Mock) oder "
+"einen gesetzten Rückgabewert liefern, gibt es zwei Möglichkeiten: Entweder "
+"gibst du in :attr:`~Mock.side_effect` :attr:`~Mock.return_value` zurück "
+"oder :data:`DEFAULT`:"
 
 #: ../../library/unittest.mock.rst:1256
 msgid ""
 "To remove a :attr:`~Mock.side_effect`, and return to the default behaviour, "
 "set the :attr:`!side_effect` to ``None``:"
 msgstr ""
+"Um ein :attr:`~Mock.side_effect` zu entfernen und zum Standardverhalten "
+"zurückzukehren, setze :attr:`!side_effect` auf ``None``:"
 
 #: ../../library/unittest.mock.rst:1270
 msgid ""
@@ -1026,12 +1463,18 @@ msgid ""
 "calls to the mock will return values from the iterable (until the iterable "
 "is :term:`exhausted` and a :exc:`StopIteration` is raised):"
 msgstr ""
+":attr:`~Mock.side_effect` kann auch ein beliebiges iterierbares Objekt sein. "
+"Wiederholte Aufrufe des Mocks geben Werte aus dem Iterable zurück (bis das "
+"Iterable :term:`erschöpft <exhausted>` ist und eine :exc:`StopIteration` "
+"ausgelöst wird):"
 
 #: ../../library/unittest.mock.rst:1286
 msgid ""
 "If any members of the iterable are exceptions they will be raised instead of "
 "returned::"
 msgstr ""
+"Sind Elemente des Iterables Ausnahmen, werden sie ausgelöst statt "
+"zurückgegeben::"
 
 #: ../../library/unittest.mock.rst:1289
 msgid ""
@@ -1046,16 +1489,28 @@ msgid ""
 ">>> m()\n"
 "66"
 msgstr ""
+">>> iterable = (33, ValueError, 66)\n"
+">>> m = MagicMock(side_effect=iterable)\n"
+">>> m()\n"
+"33\n"
+">>> m()\n"
+"Traceback (most recent call last):\n"
+" ...\n"
+"ValueError\n"
+">>> m()\n"
+"66"
 
 #: ../../library/unittest.mock.rst:1304
 msgid "Deleting Attributes"
-msgstr ""
+msgstr "Attribute löschen"
 
 #: ../../library/unittest.mock.rst:1306
 msgid ""
 "Mock objects create attributes on demand. This allows them to pretend to be "
 "objects of any type."
 msgstr ""
+"Mock-Objekte erzeugen Attribute bei Bedarf. Dadurch können sie sich als "
+"Objekte beliebigen Typs ausgeben."
 
 #: ../../library/unittest.mock.rst:1309
 msgid ""
@@ -1064,16 +1519,22 @@ msgid ""
 "by providing an object as a :attr:`!spec` for a mock, but that isn't always "
 "convenient."
 msgstr ""
+"Vielleicht soll ein Mock-Objekt bei einem Aufruf von :func:`hasattr` "
+"``False`` zurückgeben oder beim Abruf eines Attributs "
+"einen :exc:`AttributeError` auslösen. Das erreichst du, indem du ein Objekt "
+"als :attr:`!spec` für einen Mock angibst, aber das ist nicht immer praktisch."
 
 #: ../../library/unittest.mock.rst:1313
 msgid ""
 "You \"block\" attributes by deleting them. Once deleted, accessing an "
 "attribute will raise an :exc:`AttributeError`."
 msgstr ""
+"Du „blockierst“ Attribute, indem du sie löschst. Nach dem Löschen löst der "
+"Zugriff auf ein Attribut einen :exc:`AttributeError` aus."
 
 #: ../../library/unittest.mock.rst:1330
 msgid "Mock names and the name attribute"
-msgstr ""
+msgstr "Mock-Namen und das Attribut name"
 
 #: ../../library/unittest.mock.rst:1332
 msgid ""
@@ -1082,6 +1543,10 @@ msgid ""
 "creation time. There are two alternatives. One option is to "
 "use :meth:`~Mock.configure_mock`::"
 msgstr ""
+"Da „name“ ein Argument des Konstruktors von :class:`Mock` ist, kannst du es "
+"nicht einfach beim Erzeugen übergeben, wenn dein Mock-Objekt ein Attribut "
+"„name“ haben soll. Es gibt zwei Alternativen. Eine Möglichkeit "
+"ist :meth:`~Mock.configure_mock`::"
 
 #: ../../library/unittest.mock.rst:1337
 msgid ""
@@ -1090,22 +1555,29 @@ msgid ""
 ">>> mock.name\n"
 "'my_name'"
 msgstr ""
+">>> mock = MagicMock()\n"
+">>> mock.configure_mock(name='my_name')\n"
+">>> mock.name\n"
+"'my_name'"
 
 #: ../../library/unittest.mock.rst:1342
 msgid ""
 "A simpler option is to simply set the \"name\" attribute after mock "
 "creation::"
 msgstr ""
+"Einfacher ist es, das Attribut „name“ nach dem Erzeugen des Mocks zu setzen::"
 
 #: ../../library/unittest.mock.rst:1344
 msgid ""
 ">>> mock = MagicMock()\n"
 ">>> mock.name = \"foo\""
 msgstr ""
+">>> mock = MagicMock()\n"
+">>> mock.name = \"foo\""
 
 #: ../../library/unittest.mock.rst:1349
 msgid "Attaching Mocks as Attributes"
-msgstr ""
+msgstr "Mocks als Attribute anhängen"
 
 #: ../../library/unittest.mock.rst:1351
 msgid ""
@@ -1117,12 +1589,22 @@ msgid ""
 "calls to the children and allows you to make assertions about the order of "
 "calls between mocks:"
 msgstr ""
+"Hängst du einen Mock als Attribut an einen anderen Mock (oder als "
+"Rückgabewert), wird er zu einem „Kind“ dieses Mocks. Aufrufe des Kindes "
+"werden in den Attributen :attr:`~Mock.method_calls` "
+"und :attr:`~Mock.mock_calls` des Elternobjekts aufgezeichnet. Das ist "
+"nützlich, um Kind-Mocks zu konfigurieren und dann an das Elternobjekt "
+"anzuhängen, oder um Mocks an ein Elternobjekt anzuhängen, das alle Aufrufe "
+"der Kinder aufzeichnet und dir erlaubt, Assertions über die Reihenfolge der "
+"Aufrufe zwischen Mocks zu treffen:"
 
 #: ../../library/unittest.mock.rst:1369
 msgid ""
 "The exception to this is if the mock has a name. This allows you to prevent "
 "the \"parenting\" if for some reason you don't want it to happen."
 msgstr ""
+"Eine Ausnahme gilt, wenn der Mock einen Namen hat. So kannst du die "
+"„Elternschaft“ verhindern, falls du sie aus irgendeinem Grund nicht willst."
 
 #: ../../library/unittest.mock.rst:1380
 msgid ""
@@ -1130,6 +1612,9 @@ msgid ""
 "attach mocks that have names to a parent you use "
 "the :meth:`~Mock.attach_mock` method::"
 msgstr ""
+"Von :func:`patch` für dich erzeugte Mocks erhalten automatisch Namen. Um "
+"Mocks mit Namen an ein Elternobjekt anzuhängen, verwendest du die "
+"Methode :meth:`~Mock.attach_mock`::"
 
 #: ../../library/unittest.mock.rst:1384
 msgid ""
@@ -1146,6 +1631,18 @@ msgid ""
 ">>> parent.mock_calls\n"
 "[call.child1('one'), call.child2('two')]"
 msgstr ""
+">>> thing1 = object()\n"
+">>> thing2 = object()\n"
+">>> parent = MagicMock()\n"
+">>> with patch('__main__.thing1', return_value=None) as child1:\n"
+"...     with patch('__main__.thing2', return_value=None) as child2:\n"
+"...         parent.attach_mock(child1, 'child1')\n"
+"...         parent.attach_mock(child2, 'child2')\n"
+"...         child1('one')\n"
+"...         child2('two')\n"
+"...\n"
+">>> parent.mock_calls\n"
+"[call.child1('one'), call.child2('two')]"
 
 #: ../../library/unittest.mock.rst:1398
 msgid ""
@@ -1156,10 +1653,17 @@ msgid ""
 "a new Mock object when it expects a magic method. If you need magic method "
 "support see :ref:`magic methods <magic-methods>`."
 msgstr ""
+"Die einzigen Ausnahmen sind magische Methoden und Attribute (solche mit "
+"doppelten Unterstrichen am Anfang und Ende). Mock erzeugt diese nicht, "
+"sondern löst einen :exc:`AttributeError` aus. Das liegt daran, dass der "
+"Interpreter diese Methoden oft implizit anfordert und *sehr* verwirrt ist, "
+"wenn er statt einer magischen Methode ein neues Mock-Objekt bekommt. "
+"Brauchst du Unterstützung für magische Methoden, siehe :ref:`magische "
+"Methoden <magic-methods>`."
 
 #: ../../library/unittest.mock.rst:1407
 msgid "The patchers"
-msgstr ""
+msgstr "Die Patcher"
 
 #: ../../library/unittest.mock.rst:1409
 msgid ""
@@ -1168,16 +1672,23 @@ msgid ""
 "you, even if exceptions are raised. All of these functions can also be used "
 "in with statements or as class decorators."
 msgstr ""
+"Die Patch-Dekoratoren dienen dazu, Objekte nur innerhalb des "
+"Gültigkeitsbereichs der dekorierten Funktion zu patchen. Sie machen das "
+"Patchen automatisch wieder rückgängig, auch wenn Ausnahmen ausgelöst werden. "
+"Alle diese Funktionen lassen sich auch in with-Anweisungen oder als "
+"Klassendekoratoren verwenden."
 
 #: ../../library/unittest.mock.rst:1416
 msgid "patch"
-msgstr ""
+msgstr "patch"
 
 #: ../../library/unittest.mock.rst:1420
 msgid ""
 "The key is to do the patching in the right namespace. See the section `where "
 "to patch`_."
 msgstr ""
+"Entscheidend ist, im richtigen Namensraum zu patchen. Siehe den Abschnitt "
+"`where to patch`_."
 
 #: ../../library/unittest.mock.rst:1424
 msgid ""
@@ -1186,6 +1697,10 @@ msgid ""
 "patched with a *new* object. When the function/with statement exits the "
 "patch is undone."
 msgstr ""
+":func:`patch` funktioniert als Funktionsdekorator, Klassendekorator oder "
+"Kontextmanager. Im Rumpf der Funktion oder with-Anweisung wird *target* "
+"durch ein *new*-Objekt ersetzt. Beim Verlassen der Funktion bzw. with-"
+"Anweisung wird der Patch rückgängig gemacht."
 
 #: ../../library/unittest.mock.rst:1429
 msgid ""
@@ -1196,6 +1711,12 @@ msgid ""
 "If :func:`patch` is used as a context manager the created mock is returned "
 "by the context manager."
 msgstr ""
+"Fehlt *new*, wird das Ziel durch einen :class:`AsyncMock` ersetzt, wenn das "
+"gepatchte Objekt eine async-Funktion ist, sonst durch "
+"einen :class:`MagicMock`. Wird :func:`patch` als Dekorator verwendet und "
+"fehlt *new*, wird der erzeugte Mock als zusätzliches Argument an die "
+"dekorierte Funktion übergeben. Wird :func:`patch` als Kontextmanager "
+"verwendet, gibt der Kontextmanager den erzeugten Mock zurück."
 
 #: ../../library/unittest.mock.rst:1437
 msgid ""
@@ -1205,18 +1726,27 @@ msgid ""
 "calling :func:`patch` from. The target is imported when the decorated "
 "function is executed, not at decoration time."
 msgstr ""
+"*target* sollte ein String der Form ``'package.module.ClassName'`` sein. "
+"*target* wird importiert und das angegebene Objekt durch das *new*-Objekt "
+"ersetzt. *target* muss also aus der Umgebung importierbar sein, aus der "
+"du :func:`patch` aufrufst. Das Ziel wird beim Ausführen der dekorierten "
+"Funktion importiert, nicht beim Dekorieren."
 
 #: ../../library/unittest.mock.rst:1443
 msgid ""
 "The *spec* and *spec_set* keyword arguments are passed to "
 "the :class:`MagicMock` if patch is creating one for you."
 msgstr ""
+"Die Schlüsselwortargumente *spec* und *spec_set* werden an "
+"den :class:`MagicMock` übergeben, wenn patch einen für dich erzeugt."
 
 #: ../../library/unittest.mock.rst:1446
 msgid ""
 "In addition you can pass ``spec=True`` or ``spec_set=True``, which causes "
 "patch to pass in the object being mocked as the spec/spec_set object."
 msgstr ""
+"Zusätzlich kannst du ``spec=True`` oder ``spec_set=True`` übergeben. Dann "
+"übergibt patch das gemockte Objekt als spec/spec_set-Objekt."
 
 #: ../../library/unittest.mock.rst:1449
 msgid ""
@@ -1225,6 +1755,10 @@ msgid ""
 "default :class:`AsyncMock` is used for async functions "
 "and :class:`MagicMock` for the rest."
 msgstr ""
+"Mit *new_callable* kannst du eine andere Klasse oder ein anderes aufrufbares "
+"Objekt angeben, das zum Erzeugen des *new*-Objekts aufgerufen wird. "
+"Standardmäßig wird für async-Funktionen :class:`AsyncMock` verwendet und für "
+"alles andere :class:`MagicMock`."
 
 #: ../../library/unittest.mock.rst:1453
 msgid ""
@@ -1237,12 +1771,23 @@ msgid ""
 "return value (the 'instance') will have the same spec as the class. See "
 "the :func:`create_autospec` function and :ref:`auto-speccing`."
 msgstr ""
+"Eine leistungsfähigere Form von *spec* ist *autospec*. Setzt du "
+"``autospec=True``, wird der Mock mit einer Spezifikation aus dem ersetzten "
+"Objekt erzeugt. Alle Attribute des Mocks erhalten ebenfalls die "
+"Spezifikation des entsprechenden Attributs des ersetzten Objekts. Bei "
+"gemockten Methoden und Funktionen werden die Argumente geprüft, und bei "
+"falscher Signatur wird ein :exc:`TypeError` ausgelöst. Bei Mocks, die eine "
+"Klasse ersetzen, hat der Rückgabewert (die „Instanz“) dieselbe Spezifikation "
+"wie die Klasse. Siehe die Funktion :func:`create_autospec` und :ref:`auto-"
+"speccing`."
 
 #: ../../library/unittest.mock.rst:1463
 msgid ""
 "Instead of ``autospec=True`` you can pass ``autospec=some_object`` to use an "
 "arbitrary object as the spec instead of the one being replaced."
 msgstr ""
+"Statt ``autospec=True`` kannst du ``autospec=some_object`` übergeben, um ein "
+"beliebiges Objekt statt des ersetzten als Spezifikation zu verwenden."
 
 #: ../../library/unittest.mock.rst:1466
 msgid ""
@@ -1254,12 +1799,22 @@ msgid ""
 "off by default because it can be dangerous. With it switched on you can "
 "write passing tests against APIs that don't actually exist!"
 msgstr ""
+"Standardmäßig kann :func:`patch` keine nicht existierenden Attribute "
+"ersetzen. Übergibst du ``create=True`` und existiert das Attribut nicht, "
+"legt patch es beim Aufruf der gepatchten Funktion für dich an und löscht es "
+"nach Verlassen der gepatchten Funktion wieder. Das ist nützlich, um Tests "
+"gegen Attribute zu schreiben, die dein Produktivcode zur Laufzeit erzeugt. "
+"Standardmäßig ist es ausgeschaltet, weil es gefährlich sein kann. Ist es "
+"eingeschaltet, kannst du erfolgreiche Tests gegen APIs schreiben, die es gar "
+"nicht gibt!"
 
 #: ../../library/unittest.mock.rst:1476
 msgid ""
 "If you are patching builtins in a module then you don't need to pass "
 "``create=True``, it will be added by default."
 msgstr ""
+"Patchst du integrierte Funktionen in einem Modul, musst du ``create=True`` "
+"nicht übergeben, es wird standardmäßig hinzugefügt."
 
 #: ../../library/unittest.mock.rst:1480
 msgid ""
@@ -1271,6 +1826,13 @@ msgid ""
 "way :mod:`unittest` finds tests. You can specify an alternative prefix by "
 "setting ``patch.TEST_PREFIX``."
 msgstr ""
+"Patch kann als Klassendekorator für :class:`~unittest.TestCase` verwendet "
+"werden. Er dekoriert dann jede Testmethode der Klasse. Das verringert "
+"Boilerplate-Code, wenn deine Testmethoden gemeinsame Patches "
+"verwenden. :func:`patch` findet Tests, indem es nach Methodennamen sucht, "
+"die mit ``patch.TEST_PREFIX`` beginnen. Standardmäßig ist das ``'test'``, "
+"was der Art entspricht, wie :mod:`unittest` Tests findet. Ein anderes Präfix "
+"legst du fest, indem du ``patch.TEST_PREFIX`` setzt."
 
 #: ../../library/unittest.mock.rst:1487
 msgid ""
@@ -1279,6 +1841,11 @@ msgid ""
 "\"as\" then the patched object will be bound to the name after the \"as\"; "
 "very useful if :func:`patch` is creating a mock object for you."
 msgstr ""
+"Patch kann als Kontextmanager mit der with-Anweisung verwendet werden. Dann "
+"gilt das Patchen für den eingerückten Block nach der with-Anweisung. "
+"Verwendest du „as“, wird das gepatchte Objekt an den Namen nach dem „as“ "
+"gebunden. Das ist sehr nützlich, wenn :func:`patch` ein Mock-Objekt für dich "
+"erzeugt."
 
 #: ../../library/unittest.mock.rst:1492
 msgid ""
@@ -1286,18 +1853,25 @@ msgid ""
 "to :class:`AsyncMock` if the patched object is asynchronous, "
 "to :class:`MagicMock` otherwise or to *new_callable* if specified."
 msgstr ""
+":func:`patch` nimmt beliebige Schlüsselwortargumente an. Diese werden "
+"an :class:`AsyncMock` übergeben, wenn das gepatchte Objekt asynchron ist, "
+"sonst an :class:`MagicMock` oder, falls angegeben, an *new_callable*."
 
 #: ../../library/unittest.mock.rst:1496
 msgid ""
 "``patch.dict(...)``, ``patch.multiple(...)`` and ``patch.object(...)`` are "
 "available for alternate use-cases."
 msgstr ""
+"Für andere Anwendungsfälle gibt es ``patch.dict(...)``, "
+"``patch.multiple(...)`` und ``patch.object(...)``."
 
 #: ../../library/unittest.mock.rst:1499
 msgid ""
 ":func:`patch` as function decorator, creating the mock for you and passing "
 "it into the decorated function::"
 msgstr ""
+":func:`patch` als Funktionsdekorator, der den Mock für dich erzeugt und an "
+"die dekorierte Funktion übergibt::"
 
 #: ../../library/unittest.mock.rst:1502
 msgid ""
@@ -1308,6 +1882,12 @@ msgid ""
 ">>> function(None)\n"
 "True"
 msgstr ""
+">>> @patch('__main__.SomeClass')\n"
+"... def function(normal_argument, mock_class):\n"
+"...     print(mock_class is SomeClass)\n"
+"...\n"
+">>> function(None)\n"
+"True"
 
 #: ../../library/unittest.mock.rst:1509
 msgid ""
@@ -1315,6 +1895,9 @@ msgid ""
 "the class is instantiated in the code under test then it will be "
 "the :attr:`~Mock.return_value` of the mock that will be used."
 msgstr ""
+"Patchst du eine Klasse, wird sie durch eine :class:`MagicMock`-*Instanz* "
+"ersetzt. Wird die Klasse im getesteten Code instanziiert, wird "
+"der :attr:`~Mock.return_value` des Mocks verwendet."
 
 #: ../../library/unittest.mock.rst:1513
 msgid ""
@@ -1322,12 +1905,18 @@ msgid ""
 "use :attr:`~Mock.side_effect` to return a new mock each time. Alternatively "
 "you can set the *return_value* to be anything you want."
 msgstr ""
+"Wird die Klasse mehrmals instanziiert, kannst du "
+"mit :attr:`~Mock.side_effect` jedes Mal einen neuen Mock zurückgeben. "
+"Alternativ kannst du *return_value* auf einen beliebigen Wert setzen."
 
 #: ../../library/unittest.mock.rst:1517
 msgid ""
 "To configure return values on methods of *instances* on the patched class "
 "you must do this on the :attr:`~Mock.return_value`. For example::"
 msgstr ""
+"Um Rückgabewerte von Methoden auf *Instanzen* der gepatchten Klasse zu "
+"konfigurieren, musst du das auf dem :attr:`~Mock.return_value` tun. Zum "
+"Beispiel::"
 
 #: ../../library/unittest.mock.rst:1520
 msgid ""
@@ -1342,12 +1931,24 @@ msgid ""
 "...     assert Class().method() == 'foo'\n"
 "..."
 msgstr ""
+">>> class Class:\n"
+"...     def method(self):\n"
+"...         pass\n"
+"...\n"
+">>> with patch('__main__.Class') as MockClass:\n"
+"...     instance = MockClass.return_value\n"
+"...     instance.method.return_value = 'foo'\n"
+"...     assert Class() is instance\n"
+"...     assert Class().method() == 'foo'\n"
+"..."
 
 #: ../../library/unittest.mock.rst:1531
 msgid ""
 "If you use *spec* or *spec_set* and :func:`patch` is replacing a *class*, "
 "then the return value of the created mock will have the same spec. ::"
 msgstr ""
+"Verwendest du *spec* oder *spec_set* und ersetzt :func:`patch` eine "
+"*Klasse*, hat der Rückgabewert des erzeugten Mocks dieselbe Spezifikation. ::"
 
 #: ../../library/unittest.mock.rst:1534
 msgid ""
@@ -1358,6 +1959,12 @@ msgid ""
 ">>> assert isinstance(instance, Original)\n"
 ">>> patcher.stop()"
 msgstr ""
+">>> Original = Class\n"
+">>> patcher = patch('__main__.Class', spec=True)\n"
+">>> MockClass = patcher.start()\n"
+">>> instance = MockClass()\n"
+">>> assert isinstance(instance, Original)\n"
+">>> patcher.stop()"
 
 #: ../../library/unittest.mock.rst:1541
 msgid ""
@@ -1365,6 +1972,9 @@ msgid ""
 "class to the default :class:`MagicMock` for the created mock. For example, "
 "if you wanted a :class:`NonCallableMock` to be used::"
 msgstr ""
+"Das Argument *new_callable* ist nützlich, wenn du für den erzeugten Mock "
+"eine andere Klasse als den Standard :class:`MagicMock` verwenden willst. Zum "
+"Beispiel, wenn ein :class:`NonCallableMock` verwendet werden soll::"
 
 #: ../../library/unittest.mock.rst:1545
 msgid ""
@@ -1378,12 +1988,23 @@ msgid ""
 "  ...\n"
 "TypeError: 'NonCallableMock' object is not callable"
 msgstr ""
+">>> thing = object()\n"
+">>> with patch('__main__.thing', new_callable=NonCallableMock) as "
+"mock_thing:\n"
+"...     assert thing is mock_thing\n"
+"...     thing()\n"
+"...\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"TypeError: 'NonCallableMock' object is not callable"
 
 #: ../../library/unittest.mock.rst:1554
 msgid ""
 "Another use case might be to replace an object with an :class:`io.StringIO` "
 "instance::"
 msgstr ""
+"Ein weiterer Anwendungsfall könnte sein, ein Objekt durch "
+"eine :class:`io.StringIO`-Instanz zu ersetzen::"
 
 #: ../../library/unittest.mock.rst:1556
 msgid ""
@@ -1398,6 +2019,16 @@ msgid ""
 "...\n"
 ">>> test()"
 msgstr ""
+">>> from io import StringIO\n"
+">>> def foo():\n"
+"...     print('Something')\n"
+"...\n"
+">>> @patch('sys.stdout', new_callable=StringIO)\n"
+"... def test(mock_stdout):\n"
+"...     foo()\n"
+"...     assert mock_stdout.getvalue() == 'Something\\n'\n"
+"...\n"
+">>> test()"
 
 #: ../../library/unittest.mock.rst:1567
 msgid ""
@@ -1406,6 +2037,10 @@ msgid ""
 "can be done in the call to patch. Any arbitrary keywords you pass into the "
 "call will be used to set attributes on the created mock::"
 msgstr ""
+"Erzeugt :func:`patch` einen Mock für dich, musst du ihn meist als Erstes "
+"konfigurieren. Ein Teil dieser Konfiguration kann im Aufruf von patch "
+"erfolgen. Alle beliebigen Schlüsselwörter, die du dem Aufruf übergibst, "
+"werden verwendet, um Attribute auf dem erzeugten Mock zu setzen::"
 
 #: ../../library/unittest.mock.rst:1572
 msgid ""
@@ -1416,6 +2051,12 @@ msgid ""
 ">>> mock_thing.second\n"
 "'two'"
 msgstr ""
+">>> patcher = patch('__main__.thing', first='one', second='two')\n"
+">>> mock_thing = patcher.start()\n"
+">>> mock_thing.first\n"
+"'one'\n"
+">>> mock_thing.second\n"
+"'two'"
 
 #: ../../library/unittest.mock.rst:1579
 msgid ""
@@ -1425,6 +2066,12 @@ msgid ""
 "as keyword arguments, but a dictionary with these as keys can still be "
 "expanded into a :func:`patch` call using ``**``::"
 msgstr ""
+"Neben Attributen des erzeugten Mocks lassen sich auch Attribute von Kind-"
+"Mocks konfigurieren, etwa :attr:`~Mock.return_value` "
+"und :attr:`~Mock.side_effect`. Diese lassen sich syntaktisch nicht direkt "
+"als Schlüsselwortargumente übergeben, ein Dictionary mit ihnen als "
+"Schlüsseln kann aber trotzdem mit ``**`` in einen Aufruf von :func:`patch` "
+"entpackt werden::"
 
 #: ../../library/unittest.mock.rst:1585
 msgid ""
@@ -1438,6 +2085,15 @@ msgid ""
 "  ...\n"
 "KeyError"
 msgstr ""
+">>> config = {'method.return_value': 3, 'other.side_effect': KeyError}\n"
+">>> patcher = patch('__main__.thing', **config)\n"
+">>> mock_thing = patcher.start()\n"
+">>> mock_thing.method()\n"
+"3\n"
+">>> mock_thing.other()\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"KeyError"
 
 #: ../../library/unittest.mock.rst:1595
 msgid ""
@@ -1445,6 +2101,9 @@ msgid ""
 "attribute in a class) that does not exist will fail "
 "with :exc:`AttributeError`::"
 msgstr ""
+"Standardmäßig schlägt der Versuch, eine nicht existierende Funktion in einem "
+"Modul (oder eine Methode oder ein Attribut in einer Klasse) zu patchen, "
+"mit :exc:`AttributeError` fehl::"
 
 #: ../../library/unittest.mock.rst:1598
 msgid ""
@@ -1458,12 +2117,23 @@ msgid ""
 "AttributeError: <module 'sys' (built-in)> does not have the attribute "
 "'non_existing_attribute'"
 msgstr ""
+">>> @patch('sys.non_existing_attribute', 42)\n"
+"... def test():\n"
+"...     assert sys.non_existing_attribute == 42\n"
+"...\n"
+">>> test()\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"AttributeError: <module 'sys' (built-in)> does not have the attribute "
+"'non_existing_attribute'"
 
 #: ../../library/unittest.mock.rst:1607
 msgid ""
 "but adding ``create=True`` in the call to :func:`patch` will make the "
 "previous example work as expected::"
 msgstr ""
+"Mit ``create=True`` im Aufruf von :func:`patch` funktioniert das vorherige "
+"Beispiel aber wie erwartet::"
 
 #: ../../library/unittest.mock.rst:1610
 msgid ""
@@ -1473,22 +2143,31 @@ msgid ""
 "...\n"
 ">>> test()"
 msgstr ""
+">>> @patch('sys.non_existing_attribute', 42, create=True)\n"
+"... def test(mock_stdout):\n"
+"...     assert sys.non_existing_attribute == 42\n"
+"...\n"
+">>> test()"
 
 #: ../../library/unittest.mock.rst:1618
 msgid ""
 ":func:`patch` now returns an :class:`AsyncMock` if the target is an async "
 "function."
 msgstr ""
+":func:`patch` gibt jetzt einen :class:`AsyncMock` zurück, wenn das Ziel eine "
+"async-Funktion ist."
 
 #: ../../library/unittest.mock.rst:1622
 msgid "patch.object"
-msgstr ""
+msgstr "patch.object"
 
 #: ../../library/unittest.mock.rst:1626
 msgid ""
 "patch the named member (*attribute*) on an object (*target*) with a mock "
 "object."
 msgstr ""
+"Patcht das angegebene Mitglied (*attribute*) eines Objekts (*target*) mit "
+"einem Mock-Objekt."
 
 #: ../../library/unittest.mock.rst:1629
 msgid ""
@@ -1498,12 +2177,19 @@ msgid ""
 "Like :func:`patch`, :func:`patch.object` takes arbitrary keyword arguments "
 "for configuring the mock object it creates."
 msgstr ""
+":func:`patch.object` kann als Dekorator, Klassendekorator oder "
+"Kontextmanager verwendet werden. Die Argumente *new*, *spec*, *create*, "
+"*spec_set*, *autospec* und *new_callable* haben dieselbe Bedeutung wie "
+"bei :func:`patch`. Wie :func:`patch` nimmt :func:`patch.object` beliebige "
+"Schlüsselwortargumente zur Konfiguration des erzeugten Mock-Objekts an."
 
 #: ../../library/unittest.mock.rst:1635
 msgid ""
 "When used as a class decorator :func:`patch.object` honours "
 "``patch.TEST_PREFIX`` for choosing which methods to wrap."
 msgstr ""
+"Als Klassendekorator berücksichtigt :func:`patch.object` "
+"``patch.TEST_PREFIX`` bei der Wahl der zu umhüllenden Methoden."
 
 #: ../../library/unittest.mock.rst:1638
 msgid ""
@@ -1511,6 +2197,9 @@ msgid ""
 "arguments. The three argument form takes the object to be patched, the "
 "attribute name and the object to replace the attribute with."
 msgstr ""
+"Du kannst :func:`patch.object` mit drei oder zwei Argumenten aufrufen. Die "
+"Form mit drei Argumenten nimmt das zu patchende Objekt, den Attributnamen "
+"und das Objekt, durch das das Attribut ersetzt werden soll."
 
 #: ../../library/unittest.mock.rst:1642
 msgid ""
@@ -1518,16 +2207,21 @@ msgid ""
 "a mock is created for you and passed in as an extra argument to the "
 "decorated function:"
 msgstr ""
+"Bei der Form mit zwei Argumenten lässt du das Ersatzobjekt weg. Dann wird "
+"ein Mock für dich erzeugt und als zusätzliches Argument an die dekorierte "
+"Funktion übergeben:"
 
 #: ../../library/unittest.mock.rst:1653
 msgid ""
 "*spec*, *create* and the other arguments to :func:`patch.object` have the "
 "same meaning as they do for :func:`patch`."
 msgstr ""
+"*spec*, *create* und die anderen Argumente von :func:`patch.object` haben "
+"dieselbe Bedeutung wie bei :func:`patch`."
 
 #: ../../library/unittest.mock.rst:1658
 msgid "patch.dict"
-msgstr ""
+msgstr "patch.dict"
 
 #: ../../library/unittest.mock.rst:1662
 msgid ""
@@ -1535,6 +2229,9 @@ msgid ""
 "its original state after the test, where the restored dictionary is a copy "
 "of the dictionary as it was before the test."
 msgstr ""
+"Patcht ein Dictionary oder dictionaryähnliches Objekt und stellt nach dem "
+"Test den ursprünglichen Zustand wieder her, wobei das wiederhergestellte "
+"Dictionary eine Kopie des Dictionarys vor dem Test ist."
 
 #: ../../library/unittest.mock.rst:1666
 msgid ""
@@ -1542,42 +2239,58 @@ msgid ""
 "mapping then it must at least support getting, setting and deleting items "
 "plus iterating over keys."
 msgstr ""
+"*in_dict* kann ein Dictionary oder ein mappingartiger Container sein. Ist es "
+"ein Mapping, muss es mindestens das Abrufen, Setzen und Löschen von "
+"Elementen sowie das Iterieren über die Schlüssel unterstützen."
 
 #: ../../library/unittest.mock.rst:1670
 msgid ""
 "*in_dict* can also be a string specifying the name of the dictionary, which "
 "will then be fetched by importing it."
 msgstr ""
+"*in_dict* kann auch ein String mit dem Namen des Dictionarys sein, das dann "
+"durch Importieren geholt wird."
 
 #: ../../library/unittest.mock.rst:1673
 msgid ""
 "*values* can be a dictionary of values to set in the dictionary. *values* "
 "can also be an iterable of ``(key, value)`` pairs."
 msgstr ""
+"*values* kann ein Dictionary mit Werten sein, die im Dictionary gesetzt "
+"werden sollen. *values* kann auch ein Iterable von Paaren ``(key, value)`` "
+"sein."
 
 #: ../../library/unittest.mock.rst:1676
 msgid ""
 "If *clear* is true then the dictionary will be cleared before the new values "
 "are set."
 msgstr ""
+"Ist *clear* wahr, wird das Dictionary geleert, bevor die neuen Werte gesetzt "
+"werden."
 
 #: ../../library/unittest.mock.rst:1679
 msgid ""
 ":func:`patch.dict` can also be called with arbitrary keyword arguments to "
 "set values in the dictionary."
 msgstr ""
+":func:`patch.dict` kann auch mit beliebigen Schlüsselwortargumenten "
+"aufgerufen werden, um Werte im Dictionary zu setzen."
 
 #: ../../library/unittest.mock.rst:1684
 msgid ""
 ":func:`patch.dict` now returns the patched dictionary when used as a context "
 "manager."
 msgstr ""
+":func:`patch.dict` gibt jetzt das gepatchte Dictionary zurück, wenn es als "
+"Kontextmanager verwendet wird."
 
 #: ../../library/unittest.mock.rst:1687
 msgid ""
 ":func:`patch.dict` can be used as a context manager, decorator or class "
 "decorator:"
 msgstr ""
+":func:`patch.dict` kann als Kontextmanager, Dekorator oder Klassendekorator "
+"verwendet werden:"
 
 #: ../../library/unittest.mock.rst:1698
 msgid ""
@@ -1585,6 +2298,8 @@ msgid ""
 "``patch.TEST_PREFIX`` (default to ``'test'``) for choosing which methods to "
 "wrap:"
 msgstr ""
+"Als Klassendekorator berücksichtigt :func:`patch.dict` ``patch.TEST_PREFIX`` "
+"(standardmäßig ``'test'``) bei der Wahl der zu umhüllenden Methoden:"
 
 #: ../../library/unittest.mock.rst:1709
 msgid ""
@@ -1592,6 +2307,9 @@ msgid ""
 "patchers of the different prefix by setting ``patch.TEST_PREFIX``. For more "
 "details about how to change the value of see :ref:`test-prefix`."
 msgstr ""
+"Willst du für deine Tests ein anderes Präfix verwenden, kannst du es den "
+"Patchern mitteilen, indem du ``patch.TEST_PREFIX`` setzt. Mehr dazu, wie man "
+"diesen Wert ändert, unter :ref:`test-prefix`."
 
 #: ../../library/unittest.mock.rst:1713
 msgid ""
@@ -1599,12 +2317,17 @@ msgid ""
 "a test change a dictionary, and ensure the dictionary is restored when the "
 "test ends."
 msgstr ""
+"Mit :func:`patch.dict` lassen sich einem Dictionary Mitglieder hinzufügen, "
+"oder ein Test darf einfach ein Dictionary ändern, wobei sichergestellt wird, "
+"dass das Dictionary nach dem Test wiederhergestellt wird."
 
 #: ../../library/unittest.mock.rst:1734
 msgid ""
 "Keywords can be used in the :func:`patch.dict` call to set values in the "
 "dictionary:"
 msgstr ""
+"Im Aufruf von :func:`patch.dict` können Schlüsselwörter verwendet werden, um "
+"Werte im Dictionary zu setzen:"
 
 #: ../../library/unittest.mock.rst:1744
 msgid ""
@@ -1615,10 +2338,16 @@ msgid ""
 "methods :meth:`~object.__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__delitem__` "
 "and either :meth:`~container.__iter__` or :meth:`~object.__contains__`."
 msgstr ""
+":func:`patch.dict` lässt sich mit dictionaryähnlichen Objekten verwenden, "
+"die eigentlich keine Dictionaries sind. Sie müssen mindestens das Abrufen, "
+"Setzen und Löschen von Elementen und entweder Iteration oder "
+"Mitgliedschaftstest unterstützen. Das entspricht den magischen "
+"Methoden :meth:`~object.__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__delitem__` "
+"und entweder :meth:`~container.__iter__` oder :meth:`~object.__contains__`."
 
 #: ../../library/unittest.mock.rst:1774
 msgid "patch.multiple"
-msgstr ""
+msgstr "patch.multiple"
 
 #: ../../library/unittest.mock.rst:1778
 msgid ""
@@ -1626,12 +2355,17 @@ msgid ""
 "(either as an object or a string to fetch the object by importing) and "
 "keyword arguments for the patches::"
 msgstr ""
+"Führt mehrere Patches in einem einzigen Aufruf aus. Nimmt das zu patchende "
+"Objekt (entweder als Objekt oder als String, über den das Objekt durch "
+"Importieren geholt wird) und Schlüsselwortargumente für die Patches::"
 
 #: ../../library/unittest.mock.rst:1782
 msgid ""
 "with patch.multiple(settings, FIRST_PATCH='one', SECOND_PATCH='two'):\n"
 "    ..."
 msgstr ""
+"with patch.multiple(settings, FIRST_PATCH='one', SECOND_PATCH='two'):\n"
+"    ..."
 
 #: ../../library/unittest.mock.rst:1785
 msgid ""
@@ -1640,6 +2374,11 @@ msgid ""
 "decorated function by keyword, and a dictionary is returned "
 "when :func:`patch.multiple` is used as a context manager."
 msgstr ""
+"Verwende :data:`DEFAULT` als Wert, wenn :func:`patch.multiple` Mocks für "
+"dich erzeugen soll. Dann werden die erzeugten Mocks per Schlüsselwort an "
+"eine dekorierte Funktion übergeben, und bei Verwendung "
+"von :func:`patch.multiple` als Kontextmanager wird ein Dictionary "
+"zurückgegeben."
 
 #: ../../library/unittest.mock.rst:1790
 msgid ""
@@ -1648,12 +2387,19 @@ msgid ""
 "*new_callable* have the same meaning as for :func:`patch`. These arguments "
 "will be applied to *all* patches done by :func:`patch.multiple`."
 msgstr ""
+":func:`patch.multiple` kann als Dekorator, Klassendekorator oder "
+"Kontextmanager verwendet werden. Die Argumente *spec*, *spec_set*, *create*, "
+"*autospec* und *new_callable* haben dieselbe Bedeutung wie "
+"bei :func:`patch`. Diese Argumente gelten für *alle* "
+"von :func:`patch.multiple` ausgeführten Patches."
 
 #: ../../library/unittest.mock.rst:1795
 msgid ""
 "When used as a class decorator :func:`patch.multiple` honours "
 "``patch.TEST_PREFIX`` for choosing which methods to wrap."
 msgstr ""
+"Als Klassendekorator berücksichtigt :func:`patch.multiple` "
+"``patch.TEST_PREFIX`` bei der Wahl der zu umhüllenden Methoden."
 
 #: ../../library/unittest.mock.rst:1798
 msgid ""
@@ -1662,6 +2408,10 @@ msgid ""
 "decorator then the created mocks are passed into the decorated function by "
 "keyword. ::"
 msgstr ""
+"Soll :func:`patch.multiple` Mocks für dich erzeugen, kannst "
+"du :data:`DEFAULT` als Wert verwenden. Verwendest du :func:`patch.multiple` "
+"als Dekorator, werden die erzeugten Mocks per Schlüsselwort an die "
+"dekorierte Funktion übergeben. ::"
 
 #: ../../library/unittest.mock.rst:1802
 msgid ""
@@ -1675,6 +2425,15 @@ msgid ""
 "...\n"
 ">>> test_function()"
 msgstr ""
+">>> thing = object()\n"
+">>> other = object()\n"
+"\n"
+">>> @patch.multiple('__main__', thing=DEFAULT, other=DEFAULT)\n"
+"... def test_function(thing, other):\n"
+"...     assert isinstance(thing, MagicMock)\n"
+"...     assert isinstance(other, MagicMock)\n"
+"...\n"
+">>> test_function()"
 
 #: ../../library/unittest.mock.rst:1812
 msgid ""
@@ -1682,6 +2441,9 @@ msgid ""
 "put arguments passed by keyword *after* any of the standard arguments "
 "created by :func:`patch`::"
 msgstr ""
+":func:`patch.multiple` lässt sich mit anderen ``patch``-Dekoratoren "
+"verschachteln, setze per Schlüsselwort übergebene Argumente aber *nach* die "
+"von :func:`patch` erzeugten Standardargumente::"
 
 #: ../../library/unittest.mock.rst:1815
 msgid ""
@@ -1694,6 +2456,14 @@ msgid ""
 "...\n"
 ">>> test_function()"
 msgstr ""
+">>> @patch('sys.exit')\n"
+"... @patch.multiple('__main__', thing=DEFAULT, other=DEFAULT)\n"
+"... def test_function(mock_exit, other, thing):\n"
+"...     assert 'other' in repr(other)\n"
+"...     assert 'thing' in repr(thing)\n"
+"...     assert 'exit' in repr(mock_exit)\n"
+"...\n"
+">>> test_function()"
 
 #: ../../library/unittest.mock.rst:1824
 msgid ""
@@ -1701,6 +2471,9 @@ msgid ""
 "by the context manager is a dictionary where created mocks are keyed by "
 "name::"
 msgstr ""
+"Wird :func:`patch.multiple` als Kontextmanager verwendet, ist der vom "
+"Kontextmanager zurückgegebene Wert ein Dictionary, in dem die erzeugten "
+"Mocks nach Namen abgelegt sind::"
 
 #: ../../library/unittest.mock.rst:1827
 msgid ""
@@ -1712,10 +2485,17 @@ msgid ""
 "...     assert values['other'] is other\n"
 "..."
 msgstr ""
+">>> with patch.multiple('__main__', thing=DEFAULT, other=DEFAULT) as "
+"values:\n"
+"...     assert 'other' in repr(values['other'])\n"
+"...     assert 'thing' in repr(values['thing'])\n"
+"...     assert values['thing'] is thing\n"
+"...     assert values['other'] is other\n"
+"..."
 
 #: ../../library/unittest.mock.rst:1838
 msgid "patch methods: start and stop"
-msgstr ""
+msgstr "Patch-Methoden: start und stop"
 
 #: ../../library/unittest.mock.rst:1840
 msgid ""
@@ -1723,6 +2503,9 @@ msgid ""
 "it simpler to do patching in ``setUp`` methods or where you want to do "
 "multiple patches without nesting decorators or with statements."
 msgstr ""
+"Alle Patcher haben die Methoden :meth:`!start` und :meth:`!stop`. Damit wird "
+"das Patchen in ``setUp``-Methoden einfacher, oder wenn du mehrere Patches "
+"ohne verschachtelte Dekoratoren oder with-Anweisungen ausführen willst."
 
 #: ../../library/unittest.mock.rst:1844
 msgid ""
@@ -1731,12 +2514,18 @@ msgid ""
 "then call :meth:`!start` to put the patch in place and :meth:`!stop` to undo "
 "it."
 msgstr ""
+"Dazu rufst du :func:`patch`, :func:`patch.object` oder :func:`patch.dict` "
+"wie gewohnt auf und behältst eine Referenz auf das zurückgegebene "
+"``patcher``-Objekt. Dann kannst du :meth:`!start` aufrufen, um den Patch "
+"einzusetzen, und :meth:`!stop`, um ihn rückgängig zu machen."
 
 #: ../../library/unittest.mock.rst:1848
 msgid ""
 "If you are using :func:`patch` to create a mock for you then it will be "
 "returned by the call to ``patcher.start``. ::"
 msgstr ""
+"Lässt du dir von :func:`patch` einen Mock erzeugen, wird er vom Aufruf von "
+"``patcher.start`` zurückgegeben. ::"
 
 #: ../../library/unittest.mock.rst:1851
 msgid ""
@@ -1750,12 +2539,23 @@ msgid ""
 ">>> assert module.ClassName is original\n"
 ">>> assert module.ClassName is not new_mock"
 msgstr ""
+">>> patcher = patch('package.module.ClassName')\n"
+">>> from package import module\n"
+">>> original = module.ClassName\n"
+">>> new_mock = patcher.start()\n"
+">>> assert module.ClassName is not original\n"
+">>> assert module.ClassName is new_mock\n"
+">>> patcher.stop()\n"
+">>> assert module.ClassName is original\n"
+">>> assert module.ClassName is not new_mock"
 
 #: ../../library/unittest.mock.rst:1862
 msgid ""
 "A typical use case for this might be for doing multiple patches in the "
 "``setUp`` method of a :class:`~unittest.TestCase`::"
 msgstr ""
+"Ein typischer Anwendungsfall dafür sind mehrere Patches in der Methode "
+"``setUp`` eines :class:`~unittest.TestCase`::"
 
 #: ../../library/unittest.mock.rst:1865
 msgid ""
@@ -1776,6 +2576,22 @@ msgid ""
 "...\n"
 ">>> MyTest('test_something').run()"
 msgstr ""
+">>> class MyTest(unittest.TestCase):\n"
+"...     def setUp(self):\n"
+"...         self.patcher1 = patch('package.module.Class1')\n"
+"...         self.patcher2 = patch('package.module.Class2')\n"
+"...         self.MockClass1 = self.patcher1.start()\n"
+"...         self.MockClass2 = self.patcher2.start()\n"
+"...\n"
+"...     def tearDown(self):\n"
+"...         self.patcher1.stop()\n"
+"...         self.patcher2.stop()\n"
+"...\n"
+"...     def test_something(self):\n"
+"...         assert package.module.Class1 is self.MockClass1\n"
+"...         assert package.module.Class2 is self.MockClass2\n"
+"...\n"
+">>> MyTest('test_something').run()"
 
 #: ../../library/unittest.mock.rst:1884
 msgid ""
@@ -1784,6 +2600,10 @@ msgid ""
 "exception is raised in the ``setUp`` then ``tearDown`` is not "
 "called. :meth:`unittest.TestCase.addCleanup` makes this easier::"
 msgstr ""
+"Verwendest du diese Technik, musst du sicherstellen, dass das Patchen durch "
+"Aufruf von ``stop`` „rückgängig gemacht“ wird. Das kann kniffliger sein, als "
+"man denkt, denn wird in ``setUp`` eine Ausnahme ausgelöst, wird ``tearDown`` "
+"nicht aufgerufen. :meth:`unittest.TestCase.addCleanup` macht das einfacher::"
 
 #: ../../library/unittest.mock.rst:1889
 msgid ""
@@ -1797,32 +2617,48 @@ msgid ""
 "...         assert package.module.Class is self.MockClass\n"
 "..."
 msgstr ""
+">>> class MyTest(unittest.TestCase):\n"
+"...     def setUp(self):\n"
+"...         patcher = patch('package.module.Class')\n"
+"...         self.MockClass = patcher.start()\n"
+"...         self.addCleanup(patcher.stop)\n"
+"...\n"
+"...     def test_something(self):\n"
+"...         assert package.module.Class is self.MockClass\n"
+"..."
 
 #: ../../library/unittest.mock.rst:1899
 msgid ""
 "As an added bonus you no longer need to keep a reference to the ``patcher`` "
 "object."
 msgstr ""
+"Als zusätzlicher Vorteil musst du keine Referenz mehr auf das ``patcher``-"
+"Objekt behalten."
 
 #: ../../library/unittest.mock.rst:1902
 msgid ""
 "It is also possible to stop all patches which have been started by "
 "using :func:`patch.stopall`."
 msgstr ""
+"Mit :func:`patch.stopall` lassen sich auch alle gestarteten Patches beenden."
 
 #: ../../library/unittest.mock.rst:1907
 msgid "Stop all active patches. Only stops patches started with ``start``."
 msgstr ""
+"Beendet alle aktiven Patches. Beendet nur Patches, die mit ``start`` "
+"gestartet wurden."
 
 #: ../../library/unittest.mock.rst:1913
 msgid "patch builtins"
-msgstr ""
+msgstr "Integrierte Funktionen patchen"
 
 #: ../../library/unittest.mock.rst:1914
 msgid ""
 "You can patch any builtins within a module. The following example patches "
 "builtin :func:`ord`::"
 msgstr ""
+"Du kannst beliebige integrierte Funktionen innerhalb eines Moduls patchen. "
+"Das folgende Beispiel patcht die integrierte Funktion :func:`ord`::"
 
 #: ../../library/unittest.mock.rst:1917
 msgid ""
@@ -1834,10 +2670,17 @@ msgid ""
 ">>> test()\n"
 "101"
 msgstr ""
+">>> @patch('__main__.ord')\n"
+"... def test(mock_ord):\n"
+"...     mock_ord.return_value = 101\n"
+"...     print(ord('c'))\n"
+"...\n"
+">>> test()\n"
+"101"
 
 #: ../../library/unittest.mock.rst:1929
 msgid "TEST_PREFIX"
-msgstr ""
+msgstr "TEST_PREFIX"
 
 #: ../../library/unittest.mock.rst:1931
 msgid ""
@@ -1846,6 +2689,10 @@ msgid ""
 "that start with ``'test'`` as being test methods. This is the same way that "
 "the :class:`unittest.TestLoader` finds test methods by default."
 msgstr ""
+"Alle Patcher lassen sich als Klassendekoratoren verwenden. So verwendet, "
+"umhüllen sie jede Testmethode der Klasse. Die Patcher erkennen Methoden, die "
+"mit ``'test'`` beginnen, als Testmethoden. Auf dieselbe Weise findet auch "
+"der :class:`unittest.TestLoader` standardmäßig Testmethoden."
 
 #: ../../library/unittest.mock.rst:1936
 msgid ""
@@ -1853,6 +2700,8 @@ msgid ""
 "can inform the patchers of the different prefix by setting "
 "``patch.TEST_PREFIX``::"
 msgstr ""
+"Vielleicht willst du für deine Tests ein anderes Präfix verwenden. Du kannst "
+"es den Patchern mitteilen, indem du ``patch.TEST_PREFIX`` setzt::"
 
 #: ../../library/unittest.mock.rst:1939
 msgid ""
@@ -1874,20 +2723,39 @@ msgid ""
 ">>> value\n"
 "3"
 msgstr ""
+">>> patch.TEST_PREFIX = 'foo'\n"
+">>> value = 3\n"
+">>>\n"
+">>> @patch('__main__.value', 'not three')\n"
+"... class Thing:\n"
+"...     def foo_one(self):\n"
+"...         print(value)\n"
+"...     def foo_two(self):\n"
+"...         print(value)\n"
+"...\n"
+">>>\n"
+">>> Thing().foo_one()\n"
+"not three\n"
+">>> Thing().foo_two()\n"
+"not three\n"
+">>> value\n"
+"3"
 
 #: ../../library/unittest.mock.rst:1959
 msgid "Nesting Patch Decorators"
-msgstr ""
+msgstr "Patch-Dekoratoren verschachteln"
 
 #: ../../library/unittest.mock.rst:1961
 msgid ""
 "If you want to perform multiple patches then you can simply stack up the "
 "decorators."
 msgstr ""
+"Willst du mehrere Patches ausführen, kannst du die Dekoratoren einfach "
+"stapeln."
 
 #: ../../library/unittest.mock.rst:1964
 msgid "You can stack up multiple patch decorators using this pattern:"
-msgstr ""
+msgstr "Mit diesem Muster kannst du mehrere Patch-Dekoratoren stapeln:"
 
 #: ../../library/unittest.mock.rst:1980
 msgid ""
@@ -1895,10 +2763,13 @@ msgid ""
 "standard way that Python applies decorators. The order of the created mocks "
 "passed into your test function matches this order."
 msgstr ""
+"Beachte, dass die Dekoratoren von unten nach oben angewendet werden. So "
+"wendet Python Dekoratoren standardmäßig an. Die Reihenfolge der an deine "
+"Testfunktion übergebenen erzeugten Mocks entspricht dieser Reihenfolge."
 
 #: ../../library/unittest.mock.rst:1988
 msgid "Where to patch"
-msgstr ""
+msgstr "Wo gepatcht wird"
 
 #: ../../library/unittest.mock.rst:1990
 msgid ""
@@ -1907,6 +2778,10 @@ msgid ""
 "individual object, so for patching to work you must ensure that you patch "
 "the name used by the system under test."
 msgstr ""
+":func:`patch` arbeitet, indem es das Objekt, auf das ein *Name* zeigt, "
+"(vorübergehend) durch ein anderes ersetzt. Auf jedes einzelne Objekt können "
+"viele Namen zeigen. Damit das Patchen funktioniert, musst du also "
+"sicherstellen, dass du den Namen patchst, den das getestete System verwendet."
 
 #: ../../library/unittest.mock.rst:1995
 msgid ""
@@ -1914,11 +2789,15 @@ msgid ""
 "is not necessarily the same place as where it is defined. A couple of "
 "examples will help to clarify this."
 msgstr ""
+"Das Grundprinzip ist, dort zu patchen, wo ein Objekt *nachgeschlagen* wird, "
+"was nicht unbedingt derselbe Ort ist, an dem es definiert ist. Ein paar "
+"Beispiele machen das klarer."
 
 #: ../../library/unittest.mock.rst:1999
 msgid ""
 "Imagine we have a project that we want to test with the following structure::"
 msgstr ""
+"Stell dir vor, wir haben ein zu testendes Projekt mit folgender Struktur::"
 
 #: ../../library/unittest.mock.rst:2001
 msgid ""
@@ -1929,6 +2808,12 @@ msgid ""
 "    -> from a import SomeClass\n"
 "    -> some_function instantiates SomeClass"
 msgstr ""
+"a.py\n"
+"    -> Defines SomeClass\n"
+"\n"
+"b.py\n"
+"    -> from a import SomeClass\n"
+"    -> some_function instantiates SomeClass"
 
 #: ../../library/unittest.mock.rst:2008
 msgid ""
@@ -1939,6 +2824,12 @@ msgid ""
 "our test; module b already has a reference to the *real* ``SomeClass`` and "
 "it looks like our patching had no effect."
 msgstr ""
+"Jetzt wollen wir ``some_function`` testen, aber ``SomeClass`` "
+"mit :func:`patch` mocken. Das Problem ist: Wenn wir Modul b importieren, was "
+"wir tun müssen, importiert es ``SomeClass`` aus Modul a. Mocken wir "
+"mit :func:`patch` ``a.SomeClass``, hat das keine Auswirkung auf unseren "
+"Test. Modul b hat bereits eine Referenz auf die *echte* ``SomeClass``, und "
+"es sieht so aus, als hätte unser Patchen keine Wirkung gehabt."
 
 #: ../../library/unittest.mock.rst:2015
 msgid ""
@@ -1947,10 +2838,14 @@ msgid ""
 "``SomeClass`` in module b, where we have imported it. The patching should "
 "look like::"
 msgstr ""
+"Entscheidend ist, ``SomeClass`` dort wegzupatchen, wo es verwendet (bzw. "
+"nachgeschlagen) wird. In diesem Fall schlägt ``some_function`` ``SomeClass`` "
+"tatsächlich in Modul b nach, wohin wir es importiert haben. Das Patchen "
+"sollte so aussehen::"
 
 #: ../../library/unittest.mock.rst:2019
 msgid "@patch('b.SomeClass')"
-msgstr ""
+msgstr "@patch('b.SomeClass')"
 
 #: ../../library/unittest.mock.rst:2021
 msgid ""
@@ -1960,14 +2855,19 @@ msgid ""
 "class we want to patch is being looked up in the module and so we have to "
 "patch ``a.SomeClass`` instead::"
 msgstr ""
+"Betrachte aber das alternative Szenario, in dem Modul b statt ``from a "
+"import SomeClass`` ``import a`` ausführt und ``some_function`` "
+"``a.SomeClass`` verwendet. Beide Importformen sind üblich. In diesem Fall "
+"wird die zu patchende Klasse im Modul nachgeschlagen, daher müssen wir "
+"stattdessen ``a.SomeClass`` patchen::"
 
 #: ../../library/unittest.mock.rst:2026
 msgid "@patch('a.SomeClass')"
-msgstr ""
+msgstr "@patch('a.SomeClass')"
 
 #: ../../library/unittest.mock.rst:2030
 msgid "Patching Descriptors and Proxy Objects"
-msgstr ""
+msgstr "Deskriptoren und Proxy-Objekte patchen"
 
 #: ../../library/unittest.mock.rst:2032
 msgid ""
@@ -1978,14 +2878,20 @@ msgid ""
 "web.archive.org/web/20200603181648/http://www.voidspace.org.uk/python/weblog/"
 "arch_d7_2010_12_04.shtml#e1198>`_."
 msgstr ""
+"Sowohl patch_ als auch patch.object_ patchen und restaurieren Deskriptoren "
+"korrekt: Klassenmethoden, statische Methoden und Properties. Du solltest sie "
+"auf der *Klasse* statt auf einer Instanz patchen. Sie funktionieren auch mit "
+"*manchen* Objekten, die den Attributzugriff per Proxy weiterleiten, etwa dem "
+"`Django-Settings-Objekt <https://web.archive.org/web/20200603181648/http://"
+"www.voidspace.org.uk/python/weblog/arch_d7_2010_12_04.shtml#e1198>`_."
 
 #: ../../library/unittest.mock.rst:2040
 msgid "MagicMock and magic method support"
-msgstr ""
+msgstr "MagicMock und Unterstützung magischer Methoden"
 
 #: ../../library/unittest.mock.rst:2045
 msgid "Mocking Magic Methods"
-msgstr ""
+msgstr "Magische Methoden mocken"
 
 #: ../../library/unittest.mock.rst:2047
 msgid ""
@@ -1993,6 +2899,10 @@ msgid ""
 "as :term:`\"magic methods\" <magic method>`. This allows mock objects to "
 "replace containers or other objects that implement Python protocols."
 msgstr ""
+":class:`Mock` unterstützt das Mocken der Python-Protokollmethoden, auch "
+"bekannt als :term:`„magische Methoden“ <magic method>`. Dadurch können Mock-"
+"Objekte Container oder andere Objekte ersetzen, die Python-Protokolle "
+"implementieren."
 
 #: ../../library/unittest.mock.rst:2051
 msgid ""
@@ -2001,6 +2911,10 @@ msgid ""
 "magic methods are supported. The supported list includes *almost* all of "
 "them. If there are any missing that you need please let us know."
 msgstr ""
+"Da magische Methoden anders nachgeschlagen werden als normale Methoden [#]_, "
+"wurde diese Unterstützung speziell implementiert. Daher werden nur bestimmte "
+"magische Methoden unterstützt. Die Liste umfasst *fast* alle. Fehlt eine, "
+"die du brauchst, sag uns bitte Bescheid."
 
 #: ../../library/unittest.mock.rst:2056
 msgid ""
@@ -2008,18 +2922,25 @@ msgid ""
 "function or a mock instance. If you are using a function then it *must* take "
 "``self`` as the first argument [#]_."
 msgstr ""
+"Du mockst magische Methoden, indem du die gewünschte Methode auf eine "
+"Funktion oder eine Mock-Instanz setzt. Verwendest du eine Funktion, *muss* "
+"sie ``self`` als erstes Argument nehmen [#]_."
 
 #: ../../library/unittest.mock.rst:2079
 msgid ""
 "One use case for this is for mocking objects used as context managers in "
 "a :keyword:`with` statement:"
 msgstr ""
+"Ein Anwendungsfall dafür ist das Mocken von Objekten, die als Kontextmanager "
+"in einer :keyword:`with`-Anweisung verwendet werden:"
 
 #: ../../library/unittest.mock.rst:2091
 msgid ""
 "Calls to magic methods do not appear in :attr:`~Mock.method_calls`, but they "
 "are recorded in :attr:`~Mock.mock_calls`."
 msgstr ""
+"Aufrufe magischer Methoden erscheinen nicht in :attr:`~Mock.method_calls`, "
+"werden aber in :attr:`~Mock.mock_calls` aufgezeichnet."
 
 #: ../../library/unittest.mock.rst:2096
 msgid ""
@@ -2027,28 +2948,33 @@ msgid ""
 "set a magic method that isn't in the spec will raise "
 "an :exc:`AttributeError`."
 msgstr ""
+"Erzeugst du einen Mock mit dem Schlüsselwortargument *spec*, löst der "
+"Versuch, eine magische Methode zu setzen, die nicht in der Spezifikation "
+"steht, einen :exc:`AttributeError` aus."
 
 #: ../../library/unittest.mock.rst:2099
 msgid "The full list of supported magic methods is:"
-msgstr ""
+msgstr "Die vollständige Liste der unterstützten magischen Methoden ist:"
 
 #: ../../library/unittest.mock.rst:2101
 msgid "``__hash__``, ``__sizeof__``, ``__repr__`` and ``__str__``"
-msgstr ""
+msgstr "``__hash__``, ``__sizeof__``, ``__repr__`` und ``__str__``"
 
 #: ../../library/unittest.mock.rst:2102
 msgid "``__dir__``, ``__format__`` and ``__subclasses__``"
-msgstr ""
+msgstr "``__dir__``, ``__format__`` und ``__subclasses__``"
 
 #: ../../library/unittest.mock.rst:2103
 msgid "``__round__``, ``__floor__``, ``__trunc__`` and ``__ceil__``"
-msgstr ""
+msgstr "``__round__``, ``__floor__``, ``__trunc__`` und ``__ceil__``"
 
 #: ../../library/unittest.mock.rst:2104
 msgid ""
 "Comparisons: ``__lt__``, ``__gt__``, ``__le__``, ``__ge__``, ``__eq__`` and "
 "``__ne__``"
 msgstr ""
+"Vergleiche: ``__lt__``, ``__gt__``, ``__le__``, ``__ge__``, ``__eq__`` und "
+"``__ne__``"
 
 #: ../../library/unittest.mock.rst:2106
 msgid ""
@@ -2056,16 +2982,20 @@ msgid ""
 "``__contains__``, ``__len__``, ``__iter__``, ``__reversed__`` and "
 "``__missing__``"
 msgstr ""
+"Container-Methoden: ``__getitem__``, ``__setitem__``, ``__delitem__``, "
+"``__contains__``, ``__len__``, ``__iter__``, ``__reversed__`` und "
+"``__missing__``"
 
 #: ../../library/unittest.mock.rst:2109
 msgid ""
 "Context manager: ``__enter__``, ``__exit__``, ``__aenter__`` and "
 "``__aexit__``"
 msgstr ""
+"Kontextmanager: ``__enter__``, ``__exit__``, ``__aenter__`` und ``__aexit__``"
 
 #: ../../library/unittest.mock.rst:2110
 msgid "Unary numeric methods: ``__neg__``, ``__pos__`` and ``__invert__``"
-msgstr ""
+msgstr "Unäre numerische Methoden: ``__neg__``, ``__pos__`` und ``__invert__``"
 
 #: ../../library/unittest.mock.rst:2111
 msgid ""
@@ -2074,65 +3004,82 @@ msgid ""
 "``__floordiv__``, ``__mod__``, ``__divmod__``, ``__lshift__``, "
 "``__rshift__``, ``__and__``, ``__xor__``, ``__or__``, and ``__pow__``"
 msgstr ""
+"Die numerischen Methoden (einschließlich der rechtsseitigen und In-place-"
+"Varianten): ``__add__``, ``__sub__``, ``__mul__``, ``__matmul__``, "
+"``__truediv__``, ``__floordiv__``, ``__mod__``, ``__divmod__``, "
+"``__lshift__``, ``__rshift__``, ``__and__``, ``__xor__``, ``__or__`` und "
+"``__pow__``"
 
 #: ../../library/unittest.mock.rst:2115
 msgid ""
 "Numeric conversion methods: ``__complex__``, ``__int__``, ``__float__`` and "
 "``__index__``"
 msgstr ""
+"Numerische Umwandlungsmethoden: ``__complex__``, ``__int__``, ``__float__`` "
+"und ``__index__``"
 
 #: ../../library/unittest.mock.rst:2117
 msgid "Descriptor methods: ``__get__``, ``__set__`` and ``__delete__``"
-msgstr ""
+msgstr "Deskriptormethoden: ``__get__``, ``__set__`` und ``__delete__``"
 
 #: ../../library/unittest.mock.rst:2118
 msgid ""
 "Pickling: ``__reduce__``, ``__reduce_ex__``, ``__getinitargs__``, "
 "``__getnewargs__``, ``__getstate__`` and ``__setstate__``"
 msgstr ""
+"Pickling: ``__reduce__``, ``__reduce_ex__``, ``__getinitargs__``, "
+"``__getnewargs__``, ``__getstate__`` und ``__setstate__``"
 
 #: ../../library/unittest.mock.rst:2120
 msgid "File system path representation: ``__fspath__``"
-msgstr ""
+msgstr "Darstellung als Dateisystempfad: ``__fspath__``"
 
 #: ../../library/unittest.mock.rst:2121
 msgid "Asynchronous iteration methods: ``__aiter__`` and ``__anext__``"
-msgstr ""
+msgstr "Methoden für asynchrone Iteration: ``__aiter__`` und ``__anext__``"
 
 #: ../../library/unittest.mock.rst:2123
 msgid "Added support for :func:`os.PathLike.__fspath__`."
-msgstr ""
+msgstr "Unterstützung für :func:`os.PathLike.__fspath__` hinzugefügt."
 
 #: ../../library/unittest.mock.rst:2126
 msgid ""
 "Added support for ``__aenter__``, ``__aexit__``, ``__aiter__`` and "
 "``__anext__``."
 msgstr ""
+"Unterstützung für ``__aenter__``, ``__aexit__``, ``__aiter__`` und "
+"``__anext__`` hinzugefügt."
 
 #: ../../library/unittest.mock.rst:2130
 msgid ""
 "The following methods exist but are *not* supported as they are either in "
 "use by mock, can't be set dynamically, or can cause problems:"
 msgstr ""
+"Die folgenden Methoden existieren, werden aber *nicht* unterstützt, da sie "
+"entweder von mock verwendet werden, sich nicht dynamisch setzen lassen oder "
+"Probleme verursachen können:"
 
 #: ../../library/unittest.mock.rst:2133
 msgid "``__getattr__``, ``__setattr__``, ``__init__`` and ``__new__``"
-msgstr ""
+msgstr "``__getattr__``, ``__setattr__``, ``__init__`` und ``__new__``"
 
 #: ../../library/unittest.mock.rst:2134
 msgid ""
 "``__prepare__``, ``__instancecheck__``, ``__subclasscheck__``, ``__del__``"
 msgstr ""
+"``__prepare__``, ``__instancecheck__``, ``__subclasscheck__``, ``__del__``"
 
 #: ../../library/unittest.mock.rst:2139
 msgid "Magic Mock"
-msgstr ""
+msgstr "Magic Mock"
 
 #: ../../library/unittest.mock.rst:2141
 msgid ""
 "There are two ``MagicMock`` variants: :class:`MagicMock` "
 "and :class:`NonCallableMagicMock`."
 msgstr ""
+"Es gibt zwei ``MagicMock``-Varianten: :class:`MagicMock` "
+"und :class:`NonCallableMagicMock`."
 
 #: ../../library/unittest.mock.rst:2146
 msgid ""
@@ -2140,20 +3087,28 @@ msgid ""
 "most of the :term:`magic methods <magic method>`. You can use ``MagicMock`` "
 "without having to configure the magic methods yourself."
 msgstr ""
+"``MagicMock`` ist eine Unterklasse von :class:`Mock` mit "
+"Standardimplementierungen der meisten :term:`magischen Methoden <magic "
+"method>`. Du kannst ``MagicMock`` verwenden, ohne die magischen Methoden "
+"selbst konfigurieren zu müssen."
 
 #: ../../library/unittest.mock.rst:2150
 msgid "The constructor parameters have the same meaning as for :class:`Mock`."
 msgstr ""
+"Die Parameter des Konstruktors haben dieselbe Bedeutung wie "
+"bei :class:`Mock`."
 
 #: ../../library/unittest.mock.rst:2152
 msgid ""
 "If you use the *spec* or *spec_set* arguments then *only* magic methods that "
 "exist in the spec will be created."
 msgstr ""
+"Verwendest du die Argumente *spec* oder *spec_set*, werden *nur* magische "
+"Methoden erzeugt, die es in der Spezifikation gibt."
 
 #: ../../library/unittest.mock.rst:2158
 msgid "A non-callable version of :class:`MagicMock`."
-msgstr ""
+msgstr "Eine nicht aufrufbare Version von :class:`MagicMock`."
 
 #: ../../library/unittest.mock.rst:2160
 msgid ""
@@ -2161,12 +3116,17 @@ msgid ""
 "with the exception of *return_value* and *side_effect* which have no meaning "
 "on a non-callable mock."
 msgstr ""
+"Die Parameter des Konstruktors haben dieselbe Bedeutung wie "
+"bei :class:`MagicMock`, mit Ausnahme von *return_value* und *side_effect*, "
+"die bei einem nicht aufrufbaren Mock keine Bedeutung haben."
 
 #: ../../library/unittest.mock.rst:2164
 msgid ""
 "The magic methods are setup with :class:`MagicMock` objects, so you can "
 "configure them and use them in the usual way:"
 msgstr ""
+"Die magischen Methoden sind mit :class:`MagicMock`-Objekten eingerichtet, du "
+"kannst sie also wie gewohnt konfigurieren und verwenden:"
 
 #: ../../library/unittest.mock.rst:2174
 msgid ""
@@ -2176,78 +3136,83 @@ msgid ""
 "interested in the return value. You can still *set* the return value "
 "manually if you want to change the default."
 msgstr ""
+"Standardmäßig müssen viele der Protokollmethoden Objekte eines bestimmten "
+"Typs zurückgeben. Diese Methoden sind mit einem Standard-Rückgabewert "
+"vorkonfiguriert, sodass sie ohne dein Zutun verwendet werden können, wenn "
+"dich der Rückgabewert nicht interessiert. Du kannst den Rückgabewert "
+"trotzdem manuell *setzen*, wenn du den Standard ändern willst."
 
 #: ../../library/unittest.mock.rst:2180
 msgid "Methods and their defaults:"
-msgstr ""
+msgstr "Methoden und ihre Standardwerte:"
 
 #: ../../library/unittest.mock.rst:2182
 msgid "``__lt__``: :data:`NotImplemented`"
-msgstr ""
+msgstr "``__lt__``: :data:`NotImplemented`"
 
 #: ../../library/unittest.mock.rst:2183
 msgid "``__gt__``: :data:`!NotImplemented`"
-msgstr ""
+msgstr "``__gt__``: :data:`!NotImplemented`"
 
 #: ../../library/unittest.mock.rst:2184
 msgid "``__le__``: :data:`!NotImplemented`"
-msgstr ""
+msgstr "``__le__``: :data:`!NotImplemented`"
 
 #: ../../library/unittest.mock.rst:2185
 msgid "``__ge__``: :data:`!NotImplemented`"
-msgstr ""
+msgstr "``__ge__``: :data:`!NotImplemented`"
 
 #: ../../library/unittest.mock.rst:2186
 msgid "``__int__``: ``1``"
-msgstr ""
+msgstr "``__int__``: ``1``"
 
 #: ../../library/unittest.mock.rst:2187
 msgid "``__contains__``: ``False``"
-msgstr ""
+msgstr "``__contains__``: ``False``"
 
 #: ../../library/unittest.mock.rst:2188
 msgid "``__len__``: ``0``"
-msgstr ""
+msgstr "``__len__``: ``0``"
 
 #: ../../library/unittest.mock.rst:2189
 msgid "``__iter__``: ``iter([])``"
-msgstr ""
+msgstr "``__iter__``: ``iter([])``"
 
 #: ../../library/unittest.mock.rst:2190
 msgid "``__exit__``: ``False``"
-msgstr ""
+msgstr "``__exit__``: ``False``"
 
 #: ../../library/unittest.mock.rst:2191
 msgid "``__aexit__``: ``False``"
-msgstr ""
+msgstr "``__aexit__``: ``False``"
 
 #: ../../library/unittest.mock.rst:2192
 msgid "``__complex__``: ``1j``"
-msgstr ""
+msgstr "``__complex__``: ``1j``"
 
 #: ../../library/unittest.mock.rst:2193
 msgid "``__float__``: ``1.0``"
-msgstr ""
+msgstr "``__float__``: ``1.0``"
 
 #: ../../library/unittest.mock.rst:2194
 msgid "``__bool__``: ``True``"
-msgstr ""
+msgstr "``__bool__``: ``True``"
 
 #: ../../library/unittest.mock.rst:2195
 msgid "``__index__``: ``1``"
-msgstr ""
+msgstr "``__index__``: ``1``"
 
 #: ../../library/unittest.mock.rst:2196
 msgid "``__hash__``: default hash for the mock"
-msgstr ""
+msgstr "``__hash__``: Standard-Hash für den Mock"
 
 #: ../../library/unittest.mock.rst:2197
 msgid "``__str__``: default str for the mock"
-msgstr ""
+msgstr "``__str__``: Standard-str für den Mock"
 
 #: ../../library/unittest.mock.rst:2198
 msgid "``__sizeof__``: default sizeof for the mock"
-msgstr ""
+msgstr "``__sizeof__``: Standard-sizeof für den Mock"
 
 #: ../../library/unittest.mock.rst:2200
 msgid "For example:"
@@ -2260,6 +3225,10 @@ msgid ""
 "the :attr:`~Mock.side_effect` attribute, unless you change their return "
 "value to return something else::"
 msgstr ""
+"Die beiden Gleichheitsmethoden :meth:`!__eq__` und :meth:`!__ne__` sind "
+"besonders. Sie führen den Standard-Gleichheitsvergleich über die Identität "
+"durch, wobei sie das Attribut :attr:`~Mock.side_effect` verwenden, sofern du "
+"ihren Rückgabewert nicht so änderst, dass er etwas anderes liefert::"
 
 #: ../../library/unittest.mock.rst:2217
 msgid ""
@@ -2272,18 +3241,30 @@ msgid ""
 ">>> mock == 3\n"
 "True"
 msgstr ""
+">>> MagicMock() == 3\n"
+"False\n"
+">>> MagicMock() != 3\n"
+"True\n"
+">>> mock = MagicMock()\n"
+">>> mock.__eq__.return_value = True\n"
+">>> mock == 3\n"
+"True"
 
 #: ../../library/unittest.mock.rst:2226
 msgid ""
 "The return value of :meth:`!__iter__` can be any iterable object and isn't "
 "required to be an iterator:"
 msgstr ""
+"Der Rückgabewert von :meth:`!__iter__` kann ein beliebiges iterierbares "
+"Objekt sein und muss kein Iterator sein:"
 
 #: ../../library/unittest.mock.rst:2236
 msgid ""
 "If the return value *is* an iterator, then iterating over it once will "
 "consume it and subsequent iterations will result in an empty list:"
 msgstr ""
+"*Ist* der Rückgabewert ein Iterator, wird er beim ersten Iterieren "
+"verbraucht, und weitere Iterationen ergeben eine leere Liste:"
 
 #: ../../library/unittest.mock.rst:2245
 msgid ""
@@ -2291,42 +3272,49 @@ msgid ""
 "some of the obscure and obsolete ones. You can still set these up if you "
 "want."
 msgstr ""
+"``MagicMock`` hat alle unterstützten magischen Methoden konfiguriert, außer "
+"einigen obskuren und veralteten. Du kannst diese bei Bedarf trotzdem "
+"einrichten."
 
 #: ../../library/unittest.mock.rst:2248
 msgid ""
 "Magic methods that are supported but not setup by default in ``MagicMock`` "
 "are:"
 msgstr ""
+"Magische Methoden, die unterstützt, in ``MagicMock`` aber standardmäßig "
+"nicht eingerichtet werden, sind:"
 
 #: ../../library/unittest.mock.rst:2250
 msgid "``__subclasses__``"
-msgstr ""
+msgstr "``__subclasses__``"
 
 #: ../../library/unittest.mock.rst:2251
 msgid "``__dir__``"
-msgstr ""
+msgstr "``__dir__``"
 
 #: ../../library/unittest.mock.rst:2252
 msgid "``__format__``"
-msgstr ""
+msgstr "``__format__``"
 
 #: ../../library/unittest.mock.rst:2253
 msgid "``__get__``, ``__set__`` and ``__delete__``"
-msgstr ""
+msgstr "``__get__``, ``__set__`` und ``__delete__``"
 
 #: ../../library/unittest.mock.rst:2254
 msgid "``__reversed__`` and ``__missing__``"
-msgstr ""
+msgstr "``__reversed__`` und ``__missing__``"
 
 #: ../../library/unittest.mock.rst:2255
 msgid ""
 "``__reduce__``, ``__reduce_ex__``, ``__getinitargs__``, ``__getnewargs__``, "
 "``__getstate__`` and ``__setstate__``"
 msgstr ""
+"``__reduce__``, ``__reduce_ex__``, ``__getinitargs__``, ``__getnewargs__``, "
+"``__getstate__`` und ``__setstate__``"
 
 #: ../../library/unittest.mock.rst:2257
 msgid "``__getformat__``"
-msgstr ""
+msgstr "``__getformat__``"
 
 #: ../../library/unittest.mock.rst:2261
 msgid ""
@@ -2334,26 +3322,34 @@ msgid ""
 "Different versions of Python are inconsistent about applying this rule. The "
 "supported protocol methods should work with all supported versions of Python."
 msgstr ""
+"Magische Methoden *sollten* auf der Klasse statt auf der Instanz "
+"nachgeschlagen werden. Verschiedene Python-Versionen wenden diese Regel "
+"uneinheitlich an. Die unterstützten Protokollmethoden sollten mit allen "
+"unterstützten Python-Versionen funktionieren."
 
 #: ../../library/unittest.mock.rst:2265
 msgid ""
 "The function is basically hooked up to the class, but each ``Mock`` instance "
 "is kept isolated from the others."
 msgstr ""
+"Die Funktion ist im Grunde an die Klasse gebunden, aber jede ``Mock``-"
+"Instanz bleibt von den anderen isoliert."
 
 #: ../../library/unittest.mock.rst:2270
 msgid "Helpers"
-msgstr ""
+msgstr "Hilfsmittel"
 
 #: ../../library/unittest.mock.rst:2273
 msgid "sentinel"
-msgstr ""
+msgstr "sentinel"
 
 #: ../../library/unittest.mock.rst:2277
 msgid ""
 "The ``sentinel`` object provides a convenient way of providing unique "
 "objects for your tests."
 msgstr ""
+"Das Objekt ``sentinel`` bietet eine bequeme Möglichkeit, eindeutige Objekte "
+"für deine Tests bereitzustellen."
 
 #: ../../library/unittest.mock.rst:2280
 msgid ""
@@ -2361,12 +3357,18 @@ msgid ""
 "same attribute will always return the same object. The objects returned have "
 "a sensible repr so that test failure messages are readable."
 msgstr ""
+"Attribute werden bei Bedarf erzeugt, wenn du über ihren Namen darauf "
+"zugreifst. Der Zugriff auf dasselbe Attribut gibt immer dasselbe Objekt "
+"zurück. Die zurückgegebenen Objekte haben eine sinnvolle repr, sodass "
+"Fehlermeldungen von Tests lesbar sind."
 
 #: ../../library/unittest.mock.rst:2284
 msgid ""
 "The ``sentinel`` attributes now preserve their identity when they "
 "are :mod:`copied <copy>` or :mod:`pickled <pickle>`."
 msgstr ""
+"Die ``sentinel``-Attribute behalten jetzt ihre Identität, wenn "
+"sie :mod:`kopiert <copy>` oder :mod:`gepickelt <pickle>` werden."
 
 #: ../../library/unittest.mock.rst:2288
 msgid ""
@@ -2375,16 +3377,22 @@ msgid ""
 "sentinel objects to test this. :data:`sentinel` provides a convenient way of "
 "creating and testing the identity of objects like this."
 msgstr ""
+"Manchmal musst du beim Testen prüfen, ob ein bestimmtes Objekt als Argument "
+"an eine andere Methode übergeben oder zurückgegeben wird. Dafür werden "
+"häufig benannte Sentinel-Objekte erzeugt. :data:`sentinel` bietet eine "
+"bequeme Möglichkeit, solche Objekte zu erzeugen und ihre Identität zu prüfen."
 
 #: ../../library/unittest.mock.rst:2293
 msgid ""
 "In this example we monkey patch ``method`` to return "
 "``sentinel.some_object``:"
 msgstr ""
+"In diesem Beispiel ersetzen wir ``method`` per Monkey-Patching, sodass es "
+"``sentinel.some_object`` zurückgibt:"
 
 #: ../../library/unittest.mock.rst:2305
 msgid "DEFAULT"
-msgstr ""
+msgstr "DEFAULT"
 
 #: ../../library/unittest.mock.rst:2310
 msgid ""
@@ -2392,6 +3400,10 @@ msgid ""
 "``sentinel.DEFAULT``). It can be used by :attr:`~Mock.side_effect` functions "
 "to indicate that the normal return value should be used."
 msgstr ""
+"Das Objekt :data:`DEFAULT` ist ein vorab erzeugter Sentinel (eigentlich "
+"``sentinel.DEFAULT``). Funktionen in :attr:`~Mock.side_effect` können es "
+"verwenden, um anzuzeigen, dass der normale Rückgabewert verwendet werden "
+"soll."
 
 #: ../../library/unittest.mock.rst:2316
 msgid "call"
@@ -2404,12 +3416,18 @@ msgid ""
 "and :attr:`~Mock.method_calls`. :func:`call` can also be used "
 "with :meth:`~Mock.assert_has_calls`."
 msgstr ""
+":func:`call` ist ein Hilfsobjekt für einfachere Assertions, zum Vergleich "
+"mit :attr:`~Mock.call_args`, :attr:`~Mock.call_args_list`, :attr:`~Mock.mock_calls` "
+"und :attr:`~Mock.method_calls`. :func:`call` lässt sich auch "
+"mit :meth:`~Mock.assert_has_calls` verwenden."
 
 #: ../../library/unittest.mock.rst:2333
 msgid ""
 "For a call object that represents multiple calls, :meth:`call_list` returns "
 "a list of all the intermediate calls as well as the final call."
 msgstr ""
+"Bei einem call-Objekt, das mehrere Aufrufe darstellt, gibt :meth:`call_list` "
+"eine Liste aller Zwischenaufrufe sowie des letzten Aufrufs zurück."
 
 #: ../../library/unittest.mock.rst:2337
 msgid ""
@@ -2418,12 +3436,19 @@ msgid ""
 "results in multiple entries in :attr:`~Mock.mock_calls` on a mock. Manually "
 "constructing the sequence of calls can be tedious."
 msgstr ""
+"``call_list`` ist besonders nützlich, um Assertions über „verkettete "
+"Aufrufe“ zu treffen. Ein verketteter Aufruf besteht aus mehreren Aufrufen in "
+"einer einzigen Codezeile. Das ergibt mehrere Einträge "
+"in :attr:`~Mock.mock_calls` eines Mocks. Die Aufruffolge manuell aufzubauen, "
+"kann mühsam sein."
 
 #: ../../library/unittest.mock.rst:2342
 msgid ""
 ":meth:`~call.call_list` can construct the sequence of calls from the same "
 "chained call:"
 msgstr ""
+":meth:`~call.call_list` kann die Aufruffolge aus demselben verketteten "
+"Aufruf aufbauen:"
 
 #: ../../library/unittest.mock.rst:2359
 msgid ""
@@ -2435,6 +3460,13 @@ msgid ""
 "and :attr:`Mock.mock_calls` attributes can be introspected to get at the "
 "individual arguments they contain."
 msgstr ""
+"Ein ``call``-Objekt ist je nach Art der Erzeugung entweder ein Tupel aus "
+"(Positionsargumente, Schlüsselwortargumente) oder aus (Name, "
+"Positionsargumente, Schlüsselwortargumente). Erzeugst du sie selbst, ist das "
+"nicht besonders interessant, aber die ``call``-Objekte in den "
+"Attributen :attr:`Mock.call_args`, :attr:`Mock.call_args_list` "
+"und :attr:`Mock.mock_calls` lassen sich untersuchen, um an die einzelnen "
+"enthaltenen Argumente zu kommen."
 
 #: ../../library/unittest.mock.rst:2366
 msgid ""
@@ -2444,6 +3476,11 @@ msgid ""
 "ones you construct yourself, are three-tuples of (name, positional args, "
 "keyword args)."
 msgstr ""
+"Die ``call``-Objekte in :attr:`Mock.call_args` "
+"und :attr:`Mock.call_args_list` sind Zweiertupel aus (Positionsargumente, "
+"Schlüsselwortargumente), während die ``call``-Objekte "
+"in :attr:`Mock.mock_calls` sowie selbst erzeugte Dreiertupel aus (Name, "
+"Positionsargumente, Schlüsselwortargumente) sind."
 
 #: ../../library/unittest.mock.rst:2371
 msgid ""
@@ -2452,28 +3489,39 @@ msgid ""
 "tuple (an empty tuple if there are no positional arguments) and the keyword "
 "arguments are a dictionary:"
 msgstr ""
+"Du kannst ihre „Tupel-Natur“ nutzen, um die einzelnen Argumente für "
+"komplexere Untersuchungen und Assertions herauszuziehen. Die "
+"Positionsargumente sind ein Tupel (ein leeres Tupel, wenn es keine gibt) und "
+"die Schlüsselwortargumente ein Dictionary:"
 
 #: ../../library/unittest.mock.rst:2404
 msgid "create_autospec"
-msgstr ""
+msgstr "create_autospec"
 
 #: ../../library/unittest.mock.rst:2408
 msgid ""
 "Create a mock object using another object as a spec. Attributes on the mock "
 "will use the corresponding attribute on the *spec* object as their spec."
 msgstr ""
+"Erzeugt ein Mock-Objekt mit einem anderen Objekt als Spezifikation. "
+"Attribute des Mocks verwenden das entsprechende Attribut des *spec*-Objekts "
+"als ihre Spezifikation."
 
 #: ../../library/unittest.mock.rst:2412
 msgid ""
 "Functions or methods being mocked will have their arguments checked to "
 "ensure that they are called with the correct signature."
 msgstr ""
+"Bei gemockten Funktionen oder Methoden werden die Argumente geprüft, um "
+"sicherzustellen, dass sie mit der richtigen Signatur aufgerufen werden."
 
 #: ../../library/unittest.mock.rst:2415
 msgid ""
 "If *spec_set* is ``True`` then attempting to set attributes that don't exist "
 "on the spec object will raise an :exc:`AttributeError`."
 msgstr ""
+"Ist *spec_set* ``True``, löst der Versuch, Attribute zu setzen, die es im "
+"Spec-Objekt nicht gibt, einen :exc:`AttributeError` aus."
 
 #: ../../library/unittest.mock.rst:2418
 msgid ""
@@ -2482,28 +3530,39 @@ msgid ""
 "an instance object by passing ``instance=True``. The returned mock will only "
 "be callable if instances of the mock are callable."
 msgstr ""
+"Wird eine Klasse als Spezifikation verwendet, hat der Rückgabewert des Mocks "
+"(die Instanz der Klasse) dieselbe Spezifikation. Mit ``instance=True`` "
+"kannst du eine Klasse als Spezifikation für ein Instanzobjekt verwenden. Der "
+"zurückgegebene Mock ist nur aufrufbar, wenn Instanzen des Mocks aufrufbar "
+"sind."
 
 #: ../../library/unittest.mock.rst:2423
 msgid ""
 ":func:`create_autospec` also takes arbitrary keyword arguments that are "
 "passed to the constructor of the created mock."
 msgstr ""
+":func:`create_autospec` nimmt außerdem beliebige Schlüsselwortargumente an, "
+"die an den Konstruktor des erzeugten Mocks übergeben werden."
 
 #: ../../library/unittest.mock.rst:2426
 msgid ""
 "See :ref:`auto-speccing` for examples of how to use auto-speccing "
 "with :func:`create_autospec` and the *autospec* argument to :func:`patch`."
 msgstr ""
+"Beispiele für Auto-Speccing mit :func:`create_autospec` und dem Argument "
+"*autospec* von :func:`patch` findest du unter :ref:`auto-speccing`."
 
 #: ../../library/unittest.mock.rst:2432
 msgid ""
 ":func:`create_autospec` now returns an :class:`AsyncMock` if the target is "
 "an async function."
 msgstr ""
+":func:`create_autospec` gibt jetzt einen :class:`AsyncMock` zurück, wenn das "
+"Ziel eine async-Funktion ist."
 
 #: ../../library/unittest.mock.rst:2437
 msgid "ANY"
-msgstr ""
+msgstr "ANY"
 
 #: ../../library/unittest.mock.rst:2441
 msgid ""
@@ -2512,6 +3571,10 @@ msgid ""
 "pull them individually out of :attr:`~Mock.call_args` and make more complex "
 "assertions on them."
 msgstr ""
+"Manchmal musst du Assertions über *einige* der Argumente eines Mock-Aufrufs "
+"treffen, während dir andere Argumente egal sind oder du sie einzeln "
+"aus :attr:`~Mock.call_args` herausziehen und komplexere Assertions darüber "
+"treffen willst."
 
 #: ../../library/unittest.mock.rst:2446
 msgid ""
@@ -2520,18 +3583,26 @@ msgid ""
 "and :meth:`~Mock.assert_called_once_with` will then succeed no matter what "
 "was passed in."
 msgstr ""
+"Um bestimmte Argumente zu ignorieren, kannst du Objekte übergeben, die mit "
+"*allem* gleich sind. Aufrufe von :meth:`~Mock.assert_called_with` "
+"und :meth:`~Mock.assert_called_once_with` sind dann erfolgreich, egal was "
+"übergeben wurde."
 
 #: ../../library/unittest.mock.rst:2455
 msgid ""
 ":data:`ANY` can also be used in comparisons with call lists "
 "like :attr:`~Mock.mock_calls`:"
 msgstr ""
+":data:`ANY` lässt sich auch in Vergleichen mit Aufruflisten "
+"wie :attr:`~Mock.mock_calls` verwenden:"
 
 #: ../../library/unittest.mock.rst:2465
 msgid ""
 ":data:`ANY` is not limited to comparisons with call objects and so can also "
 "be used in test assertions::"
 msgstr ""
+":data:`ANY` ist nicht auf Vergleiche mit call-Objekten beschränkt und lässt "
+"sich daher auch in Test-Assertions verwenden::"
 
 #: ../../library/unittest.mock.rst:2468
 msgid ""
@@ -2541,10 +3612,15 @@ msgid ""
 "        s = 'hello world'\n"
 "        self.assertEqual(s.split(), ['hello', ANY])"
 msgstr ""
+"class TestStringMethods(unittest.TestCase):\n"
+"\n"
+"    def test_split(self):\n"
+"        s = 'hello world'\n"
+"        self.assertEqual(s.split(), ['hello', ANY])"
 
 #: ../../library/unittest.mock.rst:2476
 msgid "FILTER_DIR"
-msgstr ""
+msgstr "FILTER_DIR"
 
 #: ../../library/unittest.mock.rst:2480
 msgid ""
@@ -2554,6 +3630,11 @@ msgid ""
 "filtering, or need to switch it off for diagnostic purposes, then set "
 "``mock.FILTER_DIR = False``."
 msgstr ""
+":data:`FILTER_DIR` ist eine Variable auf Modulebene, die steuert, wie Mock-"
+"Objekte auf :func:`dir` reagieren. Standard ist ``True``. Dann wird die "
+"unten beschriebene Filterung verwendet, um nur nützliche Mitglieder "
+"anzuzeigen. Magst du diese Filterung nicht oder musst du sie zu "
+"Diagnosezwecken abschalten, setze ``mock.FILTER_DIR = False``."
 
 #: ../../library/unittest.mock.rst:2486
 msgid ""
@@ -2563,6 +3644,11 @@ msgid ""
 "attributes from the original are shown, even if they haven't been accessed "
 "yet:"
 msgstr ""
+"Bei eingeschalteter Filterung zeigt ``dir(some_mock)`` nur nützliche "
+"Attribute an, einschließlich dynamisch erzeugter Attribute, die "
+"normalerweise nicht angezeigt würden. Wurde der Mock mit einer *spec* (oder "
+"natürlich *autospec*) erzeugt, werden alle Attribute des Originals "
+"angezeigt, auch wenn noch nicht auf sie zugegriffen wurde:"
 
 #: ../../library/unittest.mock.rst:2492
 msgid ""
@@ -2584,6 +3670,23 @@ msgid ""
 " 'BaseHandler',\n"
 " ..."
 msgstr ""
+">>> dir(Mock())\n"
+"['assert_any_call',\n"
+" 'assert_called',\n"
+" 'assert_called_once',\n"
+" 'assert_called_once_with',\n"
+" 'assert_called_with',\n"
+" 'assert_has_calls',\n"
+" 'assert_not_called',\n"
+" 'attach_mock',\n"
+" ...\n"
+">>> from urllib import request\n"
+">>> dir(Mock(spec=request))\n"
+"['AbstractBasicAuthHandler',\n"
+" 'AbstractDigestAuthHandler',\n"
+" 'AbstractHTTPHandler',\n"
+" 'BaseHandler',\n"
+" ..."
 
 #: ../../library/unittest.mock.rst:2513
 msgid ""
@@ -2593,6 +3696,11 @@ msgid ""
 "dislike this behaviour you can switch it off by setting the module level "
 "switch :data:`FILTER_DIR`:"
 msgstr ""
+"Viele der wenig nützlichen (eher zu :class:`Mock` gehörenden als zum "
+"gemockten Objekt) Attribute mit einfachem oder doppeltem Unterstrich-Präfix "
+"wurden aus dem Ergebnis des Aufrufs von :func:`dir` auf einem :class:`Mock` "
+"herausgefiltert. Magst du dieses Verhalten nicht, kannst du es über den "
+"Schalter :data:`FILTER_DIR` auf Modulebene abschalten:"
 
 #: ../../library/unittest.mock.rst:2519
 msgid ""
@@ -2608,6 +3716,17 @@ msgid ""
 " '__class__',\n"
 " ..."
 msgstr ""
+">>> from unittest import mock\n"
+">>> mock.FILTER_DIR = False\n"
+">>> dir(mock.Mock())\n"
+"['_NonCallableMock__get_return_value',\n"
+" '_NonCallableMock__get_side_effect',\n"
+" '_NonCallableMock__return_value_doc',\n"
+" '_NonCallableMock__set_return_value',\n"
+" '_NonCallableMock__set_side_effect',\n"
+" '__call__',\n"
+" '__class__',\n"
+" ..."
 
 #: ../../library/unittest.mock.rst:2534
 msgid ""
@@ -2615,16 +3734,22 @@ msgid ""
 "``dir(type(my_mock))`` (type members) to bypass the filtering irrespective "
 "of :const:`FILTER_DIR`."
 msgstr ""
+"Alternativ kannst du einfach ``vars(my_mock)`` (Instanzmitglieder) und "
+"``dir(type(my_mock))`` (Typmitglieder) verwenden, um die Filterung "
+"unabhängig von :const:`FILTER_DIR` zu umgehen."
 
 #: ../../library/unittest.mock.rst:2540
 msgid "mock_open"
-msgstr ""
+msgstr "mock_open"
 
 #: ../../library/unittest.mock.rst:2544
 msgid ""
 "A helper function to create a mock to replace the use of :func:`open`. It "
 "works for :func:`open` called directly or used as a context manager."
 msgstr ""
+"Eine Hilfsfunktion, um einen Mock zu erzeugen, der die Verwendung "
+"von :func:`open` ersetzt. Sie funktioniert für direkt "
+"aufgerufenes :func:`open` ebenso wie für die Verwendung als Kontextmanager."
 
 #: ../../library/unittest.mock.rst:2547
 msgid ""
@@ -2632,6 +3757,9 @@ msgid ""
 "default) then a :class:`MagicMock` will be created for you, with the API "
 "limited to methods or attributes available on standard file handles."
 msgstr ""
+"Das Argument *mock* ist das zu konfigurierende Mock-Objekt. Ist es ``None`` "
+"(Standard), wird ein :class:`MagicMock` für dich erzeugt, dessen API auf die "
+"Methoden oder Attribute von Standard-Dateihandles beschränkt ist."
 
 #: ../../library/unittest.mock.rst:2551
 msgid ""
@@ -2646,6 +3774,15 @@ msgid ""
 "in-memory filesystem packages on `PyPI <https://pypi.org>`_ can offer a "
 "realistic filesystem for testing."
 msgstr ""
+"*read_data* ist ein String, den die "
+"Methoden :meth:`~io.RawIOBase.read`, :meth:`~io.IOBase.readline` "
+"und :meth:`~io.IOBase.readlines` des Dateihandles zurückgeben. Aufrufe "
+"dieser Methoden entnehmen Daten aus *read_data*, bis es aufgebraucht ist. "
+"Der Mock dieser Methoden ist recht einfach: Bei jedem Aufruf von *mock* wird "
+"*read_data* an den Anfang zurückgespult. Brauchst du mehr Kontrolle über die "
+"Daten, die du dem getesteten Code zuführst, musst du diesen Mock selbst "
+"anpassen. Reicht das nicht, kann eines der In-Memory-Dateisystempakete auf "
+"`PyPI <https://pypi.org>`_ ein realistisches Dateisystem zum Testen bieten."
 
 #: ../../library/unittest.mock.rst:2561
 msgid ""
@@ -2653,28 +3790,39 @@ msgid ""
 "The mock of :meth:`~io.RawIOBase.read` changed to consume *read_data* rather "
 "than returning it on each call."
 msgstr ""
+"Unterstützung für :meth:`~io.IOBase.readline` "
+"und :meth:`~io.IOBase.readlines` hinzugefügt. Der Mock "
+"von :meth:`~io.RawIOBase.read` verbraucht jetzt *read_data*, statt es bei "
+"jedem Aufruf zurückzugeben."
 
 #: ../../library/unittest.mock.rst:2566
 msgid "*read_data* is now reset on each call to the *mock*."
-msgstr ""
+msgstr "*read_data* wird jetzt bei jedem Aufruf von *mock* zurückgesetzt."
 
 #: ../../library/unittest.mock.rst:2569
 msgid ""
 "Added :meth:`~container.__iter__` to implementation so that iteration (such "
 "as in for loops) correctly consumes *read_data*."
 msgstr ""
+":meth:`~container.__iter__` wurde der Implementierung hinzugefügt, sodass "
+"Iteration (etwa in for-Schleifen) *read_data* korrekt verbraucht."
 
 #: ../../library/unittest.mock.rst:2573
 msgid ""
 "Using :func:`open` as a context manager is a great way to ensure your file "
 "handles are closed properly and is becoming common::"
 msgstr ""
+":func:`open` als Kontextmanager zu verwenden, ist eine gute Möglichkeit "
+"sicherzustellen, dass deine Dateihandles ordnungsgemäß geschlossen werden, "
+"und wird immer üblicher::"
 
 #: ../../library/unittest.mock.rst:2576
 msgid ""
 "with open('/some/path', 'w') as f:\n"
 "    f.write('something')"
 msgstr ""
+"with open('/some/path', 'w') as f:\n"
+"    f.write('something')"
 
 #: ../../library/unittest.mock.rst:2579
 msgid ""
@@ -2682,12 +3830,17 @@ msgid ""
 "*returned object* that is used as a context manager (and "
 "has :meth:`~object.__enter__` and :meth:`~object.__exit__` called)."
 msgstr ""
+"Das Problem ist: Selbst wenn du den Aufruf von :func:`open` mockst, wird das "
+"*zurückgegebene Objekt* als Kontextmanager verwendet (und "
+"darauf :meth:`~object.__enter__` und :meth:`~object.__exit__` aufgerufen)."
 
 #: ../../library/unittest.mock.rst:2583
 msgid ""
 "Mocking context managers with a :class:`MagicMock` is common enough and "
 "fiddly enough that a helper function is useful. ::"
 msgstr ""
+"Das Mocken von Kontextmanagern mit einem :class:`MagicMock` ist häufig und "
+"kniffelig genug, dass eine Hilfsfunktion nützlich ist. ::"
 
 #: ../../library/unittest.mock.rst:2586
 msgid ""
@@ -2705,10 +3858,23 @@ msgid ""
 ">>> handle = m()\n"
 ">>> handle.write.assert_called_once_with('some stuff')"
 msgstr ""
+">>> m = mock_open()\n"
+">>> with patch('__main__.open', m):\n"
+"...     with open('foo', 'w') as h:\n"
+"...         h.write('some stuff')\n"
+"...\n"
+">>> m.mock_calls\n"
+"[call('foo', 'w'),\n"
+" call().__enter__(),\n"
+" call().write('some stuff'),\n"
+" call().__exit__(None, None, None)]\n"
+">>> m.assert_called_once_with('foo', 'w')\n"
+">>> handle = m()\n"
+">>> handle.write.assert_called_once_with('some stuff')"
 
 #: ../../library/unittest.mock.rst:2600
 msgid "And for reading files::"
-msgstr ""
+msgstr "Und zum Lesen von Dateien::"
 
 #: ../../library/unittest.mock.rst:2602
 msgid ""
@@ -2719,10 +3885,16 @@ msgid ""
 ">>> m.assert_called_once_with('foo')\n"
 ">>> assert result == 'bibble'"
 msgstr ""
+">>> with patch('__main__.open', mock_open(read_data='bibble')) as m:\n"
+"...     with open('foo') as h:\n"
+"...         result = h.read()\n"
+"...\n"
+">>> m.assert_called_once_with('foo')\n"
+">>> assert result == 'bibble'"
 
 #: ../../library/unittest.mock.rst:2613
 msgid "Autospeccing"
-msgstr ""
+msgstr "Auto-Speccing"
 
 #: ../../library/unittest.mock.rst:2615
 msgid ""
@@ -2733,10 +3905,19 @@ msgid ""
 "methods have the same call signature as the original so they raise "
 "a :exc:`TypeError` if they are called incorrectly."
 msgstr ""
+"Auto-Speccing beruht auf dem vorhandenen Feature :attr:`!spec` von mock. Es "
+"beschränkt die API von Mocks auf die API eines ursprünglichen Objekts (der "
+"Spezifikation), arbeitet aber rekursiv (verzögert implementiert), sodass "
+"auch Attribute von Mocks nur dieselbe API haben wie die Attribute der "
+"Spezifikation. Außerdem haben gemockte Funktionen/Methoden dieselbe "
+"Aufrufsignatur wie das Original, sodass sie bei falschem Aufruf "
+"einen :exc:`TypeError` auslösen."
 
 #: ../../library/unittest.mock.rst:2622
 msgid "Before I explain how auto-speccing works, here's why it is needed."
 msgstr ""
+"Bevor ich erkläre, wie Auto-Speccing funktioniert, hier der Grund, warum es "
+"nötig ist."
 
 #: ../../library/unittest.mock.rst:2624
 msgid ""
@@ -2746,6 +3927,12 @@ msgid ""
 "uses mocks instead of the real objects will still pass. This means your "
 "tests can all pass even though your code is broken."
 msgstr ""
+":class:`Mock` ist ein sehr leistungsfähiges und flexibles Objekt, hat aber "
+"eine Schwäche, die beim Mocking allgemein auftritt. Refaktorierst du Teile "
+"deines Codes, benennst Mitglieder um und so weiter, bestehen alle Tests für "
+"Code, der noch die *alte API* verwendet, aber Mocks statt der echten Objekte "
+"nutzt, weiterhin. Deine Tests können also alle erfolgreich sein, obwohl dein "
+"Code kaputt ist."
 
 #: ../../library/unittest.mock.rst:2632
 msgid ""
@@ -2753,6 +3940,9 @@ msgid ""
 "they should raise an error. You can still achieve this behavior by passing "
 "``unsafe=True`` to Mock."
 msgstr ""
+"Vor 3.5 bestanden Tests mit einem Tippfehler im Wort assert stillschweigend, "
+"obwohl sie einen Fehler auslösen sollten. Dieses Verhalten erreichst du "
+"weiterhin, indem du ``unsafe=True`` an Mock übergibst."
 
 #: ../../library/unittest.mock.rst:2635
 msgid ""
@@ -2761,6 +3951,10 @@ msgid ""
 "you don't test how your units are \"wired together\" there is still lots of "
 "room for bugs that tests might have caught."
 msgstr ""
+"Beachte, dass das ein weiterer Grund ist, warum du neben Unit-Tests auch "
+"Integrationstests brauchst. Alles isoliert zu testen, ist schön und gut, "
+"aber wenn du nicht testest, wie deine Einheiten „zusammengeschaltet“ sind, "
+"bleibt viel Raum für Fehler, die Tests hätten finden können."
 
 #: ../../library/unittest.mock.rst:2640
 msgid ""
@@ -2768,12 +3962,18 @@ msgid ""
 "speccing. If you use a class or instance as the :attr:`!spec` for a mock "
 "then you can only access attributes on the mock that exist on the real class:"
 msgstr ""
+":mod:`!unittest.mock` bietet bereits ein Feature, das dabei hilft: das "
+"Speccing. Verwendest du eine Klasse oder Instanz als :attr:`!spec` für einen "
+"Mock, kannst du auf dem Mock nur auf Attribute zugreifen, die es in der "
+"echten Klasse gibt:"
 
 #: ../../library/unittest.mock.rst:2651
 msgid ""
 "The spec only applies to the mock itself, so we still have the same issue "
 "with any methods on the mock:"
 msgstr ""
+"Die Spezifikation gilt nur für den Mock selbst, wir haben also bei allen "
+"Methoden des Mocks weiterhin dasselbe Problem:"
 
 #: ../../library/unittest.mock.rst:2654
 msgid ""
@@ -2781,6 +3981,9 @@ msgid ""
 "<mock.Mock object at 0x...>\n"
 ">>> mock.header_items.assret_called_with()  # Intentional typo!"
 msgstr ""
+">>> mock.header_items()\n"
+"<mock.Mock object at 0x...>\n"
+">>> mock.header_items.assret_called_with()  # Intentional typo!"
 
 #: ../../library/unittest.mock.rst:2660
 msgid ""
@@ -2793,10 +3996,19 @@ msgid ""
 "complex or deeply nested objects (like modules that import modules that "
 "import modules) without a big performance hit."
 msgstr ""
+"Auto-Speccing löst dieses Problem. Du kannst entweder ``autospec=True`` "
+"an :func:`patch` / :func:`patch.object` übergeben oder mit der "
+"Funktion :func:`create_autospec` einen Mock mit Spezifikation erzeugen. "
+"Verwendest du das Argument ``autospec=True`` von :func:`patch`, wird das "
+"ersetzte Objekt als Spec-Objekt verwendet. Da das Speccing „verzögert“ "
+"erfolgt (die Spezifikation wird erzeugt, sobald auf Attribute des Mocks "
+"zugegriffen wird), kannst du es auch mit sehr komplexen oder tief "
+"verschachtelten Objekten (etwa Modulen, die Module importieren, die Module "
+"importieren) ohne große Leistungseinbußen verwenden."
 
 #: ../../library/unittest.mock.rst:2669
 msgid "Here's an example of it in use::"
-msgstr ""
+msgstr "Hier ein Beispiel für die Verwendung::"
 
 #: ../../library/unittest.mock.rst:2671
 msgid ""
@@ -2808,6 +4020,13 @@ msgid ""
 ">>> mock_request.Request\n"
 "<MagicMock name='request.Request' spec='Request' id='...'>"
 msgstr ""
+">>> from urllib import request\n"
+">>> patcher = patch('__main__.request', autospec=True)\n"
+">>> mock_request = patcher.start()\n"
+">>> request is mock_request\n"
+"True\n"
+">>> mock_request.Request\n"
+"<MagicMock name='request.Request' spec='Request' id='...'>"
 
 #: ../../library/unittest.mock.rst:2679
 msgid ""
@@ -2815,6 +4034,9 @@ msgid ""
 "request.Request` takes two arguments in the constructor (one of which is "
 "*self*). Here's what happens if we try to call it incorrectly::"
 msgstr ""
+"Du siehst, dass :class:`!request.Request` eine Spezifikation hat. :class:`!"
+"request.Request` nimmt im Konstruktor zwei Argumente (eines davon ist "
+"*self*). Das passiert, wenn wir es falsch aufrufen::"
 
 #: ../../library/unittest.mock.rst:2683
 msgid ""
@@ -2823,12 +4045,18 @@ msgid ""
 " ...\n"
 "TypeError: <lambda>() takes at least 2 arguments (1 given)"
 msgstr ""
+">>> req = request.Request()\n"
+"Traceback (most recent call last):\n"
+" ...\n"
+"TypeError: <lambda>() takes at least 2 arguments (1 given)"
 
 #: ../../library/unittest.mock.rst:2688
 msgid ""
 "The spec also applies to instantiated classes (i.e. the return value of "
 "specced mocks)::"
 msgstr ""
+"Die Spezifikation gilt auch für instanziierte Klassen (also den Rückgabewert "
+"gespecter Mocks)::"
 
 #: ../../library/unittest.mock.rst:2691
 msgid ""
@@ -2836,6 +4064,9 @@ msgid ""
 ">>> req\n"
 "<NonCallableMagicMock name='request.Request()' spec='Request' id='...'>"
 msgstr ""
+">>> req = request.Request('foo')\n"
+">>> req\n"
+"<NonCallableMagicMock name='request.Request()' spec='Request' id='...'>"
 
 #: ../../library/unittest.mock.rst:2695
 msgid ""
@@ -2844,6 +4075,10 @@ msgid ""
 "mock. With the spec in place any typos in our asserts will raise the correct "
 "error::"
 msgstr ""
+":class:`!Request`-Objekte sind nicht aufrufbar, daher ist der Rückgabewert "
+"der Instanziierung unseres gemockten :class:`!request.Request` ein nicht "
+"aufrufbarer Mock. Mit der Spezifikation lösen alle Tippfehler in unseren "
+"Assertions den richtigen Fehler aus::"
 
 #: ../../library/unittest.mock.rst:2699
 msgid ""
@@ -2855,6 +4090,13 @@ msgid ""
 "AttributeError: Mock object has no attribute 'assret_called_with'\n"
 ">>> req.add_header.assert_called_with('spam', 'eggs')"
 msgstr ""
+">>> req.add_header('spam', 'eggs')\n"
+"<MagicMock name='request.Request().add_header()' id='...'>\n"
+">>> req.add_header.assret_called_with  # Intentional typo!\n"
+"Traceback (most recent call last):\n"
+" ...\n"
+"AttributeError: Mock object has no attribute 'assret_called_with'\n"
+">>> req.add_header.assert_called_with('spam', 'eggs')"
 
 #: ../../library/unittest.mock.rst:2707
 msgid ""
@@ -2862,12 +4104,17 @@ msgid ""
 "existing :func:`patch` calls and then be protected against bugs due to typos "
 "and api changes."
 msgstr ""
+"In vielen Fällen kannst du deinen vorhandenen Aufrufen von :func:`patch` "
+"einfach ``autospec=True`` hinzufügen und bist dann vor Fehlern durch "
+"Tippfehler und API-Änderungen geschützt."
 
 #: ../../library/unittest.mock.rst:2711
 msgid ""
 "As well as using *autospec* through :func:`patch` there is "
 "a :func:`create_autospec` for creating autospecced mocks directly:"
 msgstr ""
+"Neben der Verwendung von *autospec* über :func:`patch` gibt "
+"es :func:`create_autospec`, um autogespecte Mocks direkt zu erzeugen:"
 
 #: ../../library/unittest.mock.rst:2719
 msgid ""
@@ -2880,6 +4127,15 @@ msgid ""
 "be able to use autospec. On the other hand it is much better to design your "
 "objects so that introspection is safe [#]_."
 msgstr ""
+"Das ist allerdings nicht ohne Vorbehalte und Einschränkungen, weshalb es "
+"nicht das Standardverhalten ist. Um zu wissen, welche Attribute das Spec-"
+"Objekt hat, muss autospec die Spezifikation untersuchen (auf Attribute "
+"zugreifen). Durchläufst du Attribute des Mocks, findet im Hintergrund ein "
+"entsprechender Durchlauf des ursprünglichen Objekts statt. Haben deine "
+"gespecten Objekte Properties oder Deskriptoren, die Codeausführung auslösen "
+"können, kannst du autospec möglicherweise nicht verwenden. Andererseits ist "
+"es viel besser, deine Objekte so zu entwerfen, dass die Introspektion sicher "
+"ist [#]_."
 
 #: ../../library/unittest.mock.rst:2728
 msgid ""
@@ -2888,6 +4144,10 @@ msgid ""
 "at all. *autospec* can't know about any dynamically created attributes and "
 "restricts the api to visible attributes. ::"
 msgstr ""
+"Ein ernsteres Problem ist, dass Instanzattribute häufig in der "
+"Methode :meth:`~object.__init__` erzeugt werden und in der Klasse gar nicht "
+"existieren. *autospec* kann nichts über dynamisch erzeugte Attribute wissen "
+"und beschränkt die API auf sichtbare Attribute. ::"
 
 #: ../../library/unittest.mock.rst:2733
 msgid ""
@@ -2903,6 +4163,17 @@ msgid ""
 "  ...\n"
 "AttributeError: Mock object has no attribute 'a'"
 msgstr ""
+">>> class Something:\n"
+"...   def __init__(self):\n"
+"...     self.a = 33\n"
+"...\n"
+">>> with patch('__main__.Something', autospec=True):\n"
+"...   thing = Something()\n"
+"...   thing.a\n"
+"...\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"AttributeError: Mock object has no attribute 'a'"
 
 #: ../../library/unittest.mock.rst:2745
 msgid ""
@@ -2912,6 +4183,11 @@ msgid ""
 "you to fetch attributes that don't exist on the spec it doesn't prevent you "
 "setting them::"
 msgstr ""
+"Es gibt mehrere Möglichkeiten, dieses Problem zu lösen. Die einfachste, aber "
+"nicht unbedingt die am wenigsten lästige, ist, die benötigten Attribute nach "
+"dem Erzeugen einfach auf dem Mock zu setzen. Nur weil *autospec* dir nicht "
+"erlaubt, Attribute abzurufen, die es in der Spezifikation nicht gibt, "
+"hindert es dich nicht daran, sie zu setzen::"
 
 #: ../../library/unittest.mock.rst:2751
 msgid ""
@@ -2920,6 +4196,10 @@ msgid ""
 "...   thing.a = 33\n"
 "..."
 msgstr ""
+">>> with patch('__main__.Something', autospec=True):\n"
+"...   thing = Something()\n"
+"...   thing.a = 33\n"
+"..."
 
 #: ../../library/unittest.mock.rst:2756
 msgid ""
@@ -2928,6 +4208,10 @@ msgid ""
 "ensure your code only *sets* valid attributes too, but obviously it prevents "
 "this particular scenario:"
 msgstr ""
+"Es gibt eine aggressivere Version von *spec* und *autospec*, die das Setzen "
+"nicht existierender Attribute *sehr wohl* verhindert. Das ist nützlich, wenn "
+"du sicherstellen willst, dass dein Code auch nur gültige Attribute *setzt*, "
+"verhindert aber natürlich genau dieses Szenario:"
 
 #: ../../library/unittest.mock.rst:2769
 msgid ""
@@ -2937,12 +4221,20 @@ msgid ""
 "then providing them via class attributes (shared between instances of "
 "course) is faster too. e.g."
 msgstr ""
+"Am besten löst man das Problem vermutlich, indem man Klassenattribute als "
+"Standardwerte für Instanzmitglieder hinzufügt, die "
+"in :meth:`~object.__init__` initialisiert werden. Beachte: Setzt du "
+"in :meth:`!__init__` nur Standardattribute, ist es auch schneller, sie über "
+"Klassenattribute bereitzustellen (die natürlich von allen Instanzen geteilt "
+"werden). Z. B."
 
 #: ../../library/unittest.mock.rst:2775
 msgid ""
 "class Something:\n"
 "    a = 33"
 msgstr ""
+"class Something:\n"
+"    a = 33"
 
 #: ../../library/unittest.mock.rst:2780
 msgid ""
@@ -2954,6 +4246,14 @@ msgid ""
 "type, autospec doesn't use a spec for members that are set to ``None``. "
 "These will just be ordinary mocks (well - MagicMocks):"
 msgstr ""
+"Das führt zu einem weiteren Problem. Es ist relativ üblich, für Mitglieder, "
+"die später ein Objekt eines anderen Typs sein werden, ``None`` als "
+"Standardwert vorzusehen. ``None`` wäre als Spezifikation nutzlos, weil es "
+"keinen Zugriff auf *irgendwelche* Attribute oder Methoden erlauben würde. Da "
+"``None`` als Spezifikation *nie* nützlich ist und wahrscheinlich ein "
+"Mitglied anzeigt, das normalerweise einen anderen Typ hat, verwendet "
+"autospec für auf ``None`` gesetzte Mitglieder keine Spezifikation. Das sind "
+"dann einfach gewöhnliche Mocks (genauer gesagt MagicMocks):"
 
 #: ../../library/unittest.mock.rst:2795
 msgid ""
@@ -2965,6 +4265,14 @@ msgid ""
 "the spec. Thankfully :func:`patch` supports this - you can simply pass the "
 "alternative object as the *autospec* argument::"
 msgstr ""
+"Gefällt es dir nicht, deine Produktivklassen um Standardwerte zu ergänzen, "
+"gibt es weitere Möglichkeiten. Eine ist, einfach eine Instanz statt der "
+"Klasse als Spezifikation zu verwenden. Die andere ist, eine Unterklasse der "
+"Produktivklasse zu erstellen und die Standardwerte der Unterklasse "
+"hinzuzufügen, ohne die Produktivklasse zu verändern. Beide erfordern, dass "
+"du ein alternatives Objekt als Spezifikation verwendest. Zum Glück "
+"unterstützt :func:`patch` das - du kannst das alternative Objekt einfach als "
+"Argument *autospec* übergeben::"
 
 #: ../../library/unittest.mock.rst:2803
 msgid ""
@@ -2980,6 +4288,17 @@ msgid ""
 ">>> mock.a\n"
 "<NonCallableMagicMock name='Something.a' spec='int' id='...'>"
 msgstr ""
+">>> class Something:\n"
+"...   def __init__(self):\n"
+"...     self.a = 33\n"
+"...\n"
+">>> class SomethingForTest(Something):\n"
+"...   a = 33\n"
+"...\n"
+">>> p = patch('__main__.Something', autospec=SomethingForTest)\n"
+">>> mock = p.start()\n"
+">>> mock.a\n"
+"<NonCallableMagicMock name='Something.a' spec='int' id='...'>"
 
 #: ../../library/unittest.mock.rst:2816
 msgid ""
@@ -2987,10 +4306,14 @@ msgid ""
 "mocked class to create a mock instance *does not* create a real instance. It "
 "is only attribute lookups - along with calls to :func:`dir` - that are done."
 msgstr ""
+"Das gilt nur für Klassen oder bereits instanziierte Objekte. Der Aufruf "
+"einer gemockten Klasse zum Erzeugen einer Mock-Instanz erzeugt *keine* echte "
+"Instanz. Es werden nur Attribut-Lookups - sowie Aufrufe von :func:`dir` - "
+"durchgeführt."
 
 #: ../../library/unittest.mock.rst:2821
 msgid "Sealing mocks"
-msgstr ""
+msgstr "Mocks versiegeln"
 
 #: ../../library/unittest.mock.rst:2830
 msgid ""
@@ -2998,6 +4321,9 @@ msgid ""
 "attribute of the mock being sealed or any of its attributes that are already "
 "mocks recursively."
 msgstr ""
+"Seal deaktiviert die automatische Erzeugung von Mocks beim Zugriff auf ein "
+"Attribut des versiegelten Mocks oder rekursiv eines seiner Attribute, die "
+"bereits Mocks sind."
 
 #: ../../library/unittest.mock.rst:2833
 msgid ""
@@ -3005,6 +4331,9 @@ msgid ""
 "won't be considered in the sealing chain. This allows one to prevent seal "
 "from fixing part of the mock object. ::"
 msgstr ""
+"Wird einem Attribut eine Mock-Instanz mit Namen oder Spezifikation "
+"zugewiesen, wird sie in der Versiegelungskette nicht berücksichtigt. So "
+"lässt sich verhindern, dass seal einen Teil des Mock-Objekts festschreibt. ::"
 
 #: ../../library/unittest.mock.rst:2837
 msgid ""
@@ -3016,28 +4345,35 @@ msgid ""
 ">>> mock.submock.attribute2  # This will raise AttributeError.\n"
 ">>> mock.not_submock.attribute2  # This won't raise."
 msgstr ""
+">>> mock = Mock()\n"
+">>> mock.submock.attribute1 = 2\n"
+">>> mock.not_submock = mock.Mock(name=\"sample_name\")\n"
+">>> seal(mock)\n"
+">>> mock.new_attribute  # This will raise AttributeError.\n"
+">>> mock.submock.attribute2  # This will raise AttributeError.\n"
+">>> mock.not_submock.attribute2  # This won't raise."
 
 #: ../../library/unittest.mock.rst:2849
 msgid ""
 "Order of precedence of :attr:`!side_effect`, :attr:`!return_value` and "
 "*wraps*"
-msgstr ""
+msgstr "Rangfolge von :attr:`!side_effect`, :attr:`!return_value` und *wraps*"
 
 #: ../../library/unittest.mock.rst:2851
 msgid "The order of their precedence is:"
-msgstr ""
+msgstr "Ihre Rangfolge ist:"
 
 #: ../../library/unittest.mock.rst:2853
 msgid ":attr:`~Mock.side_effect`"
-msgstr ""
+msgstr ":attr:`~Mock.side_effect`"
 
 #: ../../library/unittest.mock.rst:2854
 msgid ":attr:`~Mock.return_value`"
-msgstr ""
+msgstr ":attr:`~Mock.return_value`"
 
 #: ../../library/unittest.mock.rst:2855
 msgid "*wraps*"
-msgstr ""
+msgstr "*wraps*"
 
 #: ../../library/unittest.mock.rst:2857
 msgid ""
@@ -3047,6 +4383,11 @@ msgid ""
 "precedence will return the value. Regardless of the order of which was set "
 "first, the order of precedence remains unchanged."
 msgstr ""
+"Sind alle drei gesetzt, gibt der Mock den Wert aus :attr:`~Mock.side_effect` "
+"zurück und ignoriert :attr:`~Mock.return_value` und das umhüllte Objekt "
+"vollständig. Sind zwei gesetzt, liefert das mit dem höheren Rang den Wert. "
+"Unabhängig davon, welches zuerst gesetzt wurde, bleibt die Rangfolge "
+"unverändert."
 
 #: ../../library/unittest.mock.rst:2875
 msgid ""
@@ -3055,6 +4396,10 @@ msgid ""
 "between :attr:`~Mock.return_value` and the wrapped object, "
 "ignoring :attr:`~Mock.side_effect`."
 msgstr ""
+"Da ``None`` der Standardwert von :attr:`~Mock.side_effect` ist, wird beim "
+"erneuten Setzen auf ``None`` die Rangfolge "
+"zwischen :attr:`~Mock.return_value` und dem umhüllten Objekt geprüft "
+"und :attr:`~Mock.side_effect` ignoriert."
 
 #: ../../library/unittest.mock.rst:2884
 msgid ""
@@ -3062,18 +4407,25 @@ msgid ""
 "it is ignored and the order of precedence moves to the successor to obtain "
 "the value to return."
 msgstr ""
+"Ist der von :attr:`~Mock.side_effect` zurückgegebene Wert :data:`DEFAULT`, "
+"wird er ignoriert, und die Rangfolge geht zum Nachfolger über, um den "
+"zurückzugebenden Wert zu ermitteln."
 
 #: ../../library/unittest.mock.rst:2893
 msgid ""
 "When :class:`Mock` wraps an object, the default value "
 "of :attr:`~Mock.return_value` will be :data:`DEFAULT`."
 msgstr ""
+"Umhüllt :class:`Mock` ein Objekt, ist der Standardwert "
+"von :attr:`~Mock.return_value` :data:`DEFAULT`."
 
 #: ../../library/unittest.mock.rst:2902
 msgid ""
 "The order of precedence will ignore this value and it will move to the last "
 "successor which is the wrapped object."
 msgstr ""
+"Die Rangfolge ignoriert diesen Wert und geht zum letzten Nachfolger über, "
+"dem umhüllten Objekt."
 
 #: ../../library/unittest.mock.rst:2905
 msgid ""
@@ -3081,6 +4433,9 @@ msgid ""
 "of this mock will return the real instance of the class. The positional "
 "arguments, if any, required by the wrapped object must be passed."
 msgstr ""
+"Da der echte Aufruf an das umhüllte Objekt geht, gibt das Erzeugen einer "
+"Instanz dieses Mocks die echte Instanz der Klasse zurück. Die vom umhüllten "
+"Objekt gegebenenfalls benötigten Positionsargumente müssen übergeben werden."
 
 #: ../../library/unittest.mock.rst:2923
 msgid ""
@@ -3088,12 +4443,17 @@ msgid ""
 "explicit assignment. So, the order of precedence will not move to the "
 "wrapped object."
 msgstr ""
+"Weist du ihm aber ``None`` zu, wird das nicht ignoriert, da es eine "
+"explizite Zuweisung ist. Die Rangfolge geht also nicht zum umhüllten Objekt "
+"über."
 
 #: ../../library/unittest.mock.rst:2931
 msgid ""
 "Even if you set all three at once when initializing the mock, the order of "
 "precedence remains the same:"
 msgstr ""
+"Selbst wenn du beim Initialisieren des Mocks alle drei auf einmal setzt, "
+"bleibt die Rangfolge gleich:"
 
 #: ../../library/unittest.mock.rst:2948
 msgid ""
@@ -3101,3 +4461,6 @@ msgid ""
 "will not cause a value to be obtained from the successors. Instead, "
 "``StopIteration`` exception is raised."
 msgstr ""
+"Ist :attr:`~Mock.side_effect` :term:`erschöpft <exhausted>`, führt die "
+"Rangfolge nicht dazu, dass ein Wert von den Nachfolgern geholt wird. "
+"Stattdessen wird eine Ausnahme ``StopIteration`` ausgelöst."
