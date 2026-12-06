@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:15+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/hashlib.rst:2
 msgid ":mod:`!hashlib` --- Secure hashes and message digests"
-msgstr ""
+msgstr ":mod:`!hashlib` --- Sichere Hashes und Message Digests"
 
 #: ../../library/hashlib.rst:7
 msgid "**Source code:** :source:`Lib/hashlib.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/hashlib.py`"
 
 #: ../../library/hashlib.rst:20
 msgid ""
@@ -32,16 +35,22 @@ msgid ""
 "FIPS 202 standard`_) as well as the legacy algorithms SHA1 (`formerly part "
 "of FIPS`_) and the MD5 algorithm (defined in internet :rfc:`1321`)."
 msgstr ""
+"Dieses Modul implementiert eine gemeinsame Schnittstelle zu vielen "
+"verschiedenen Hash-Algorithmen. Enthalten sind die sicheren FIPS-Hash-"
+"Algorithmen SHA224, SHA256, SHA384, SHA512 (definiert in `the FIPS 180-4 "
+"standard`_), die SHA-3-Reihe (definiert in `the FIPS 202 standard`_) sowie "
+"die älteren Algorithmen SHA1 (`formerly part of FIPS`_) und der Algorithmus "
+"MD5 (definiert in :rfc:`1321`)."
 
 #: ../../library/hashlib.rst:28
 msgid ""
 "If you want the adler32 or crc32 hash functions, they are available in "
 "the :mod:`zlib` module."
-msgstr ""
+msgstr "Die Hash-Funktionen adler32 und crc32 findest du im Modul :mod:`zlib`."
 
 #: ../../library/hashlib.rst:35
 msgid "Hash algorithms"
-msgstr ""
+msgstr "Hash-Algorithmen"
 
 #: ../../library/hashlib.rst:37
 msgid ""
@@ -54,6 +63,15 @@ msgid ""
 "data fed to it so far using the :meth:`digest()<hash.digest>` "
 "or :meth:`hexdigest()<hash.hexdigest>` methods."
 msgstr ""
+"Für jede Art von :dfn:`Hash` gibt es eine eigene Konstruktormethode. Alle "
+"geben ein Hash-Objekt mit derselben einfachen Schnittstelle zurück. Zum "
+"Beispiel: Mit :func:`sha256` erzeugst du ein SHA-256-Hash-Objekt. Dieses "
+"Objekt kannst du nun mit der Methode :meth:`update<hash.update>` "
+"mit :term:`bytes-ähnlichen Objekten <bytes-like object>` "
+"(normalerweise :class:`bytes`) füttern. Jederzeit kannst du mit den "
+"Methoden :meth:`digest()<hash.digest>` "
+"oder :meth:`hexdigest()<hash.hexdigest>` den :dfn:`Digest` der Verkettung "
+"der bisher übergebenen Daten abfragen."
 
 #: ../../library/hashlib.rst:45
 msgid ""
@@ -61,6 +79,10 @@ msgid ""
 "a hash supplied more than 2047 bytes of data at once in its constructor "
 "or :meth:`.update<hash.update>` method."
 msgstr ""
+"Um Multithreading zu ermöglichen, wird der :term:`GIL` von Python "
+"freigegeben, während ein Hash berechnet wird, dem in seinem Konstruktor oder "
+"seiner Methode :meth:`.update<hash.update>` mehr als 2047 Bytes Daten auf "
+"einmal übergeben wurden."
 
 #: ../../library/hashlib.rst:52
 msgid ""
@@ -68,6 +90,10 @@ msgid ""
 "are :func:`md5`, :func:`sha1`, :func:`sha224`, :func:`sha256`, :func:`sha384`, :func:`sha512`, :func:`sha3_224`, :func:`sha3_256`, :func:`sha3_384`, :func:`sha3_512`, :func:`shake_128`, :func:`shake_256`, :func:`blake2b`, "
 "and :func:`blake2s`.  These correspond to :data:`algorithms_guaranteed`."
 msgstr ""
+"Konstruktoren für Hash-Algorithmen, die in diesem Modul immer vorhanden "
+"sind, "
+"sind :func:`md5`, :func:`sha1`, :func:`sha224`, :func:`sha256`, :func:`sha384`, :func:`sha512`, :func:`sha3_224`, :func:`sha3_256`, :func:`sha3_384`, :func:`sha3_512`, :func:`shake_128`, :func:`shake_256`, :func:`blake2b` "
+"und :func:`blake2s`. Sie entsprechen :data:`algorithms_guaranteed`."
 
 #: ../../library/hashlib.rst:58
 msgid ""
@@ -77,6 +103,11 @@ msgid ""
 "Calling the constructor of an algorithm that is unavailable "
 "raises :exc:`ValueError`."
 msgstr ""
+"Jeder davon kann in ungewöhnlichen Umgebungen dennoch fehlen oder blockiert "
+"sein, etwa bei einem seltenen „FIPS-konformen“ Build von Python oder wenn "
+"der „FIPS-Modus“ von OpenSSL so konfiguriert ist, dass manche Algorithmen "
+"aus seinem Standard-Provider ausgeschlossen sind. Der Aufruf des "
+"Konstruktors eines nicht verfügbaren Algorithmus löst :exc:`ValueError` aus."
 
 #: ../../library/hashlib.rst:63
 msgid ""
@@ -86,6 +117,11 @@ msgid ""
 "and will only be accessible by name via :func:`new`.  "
 "See :data:`algorithms_available`."
 msgstr ""
+"Weitere Algorithmen können verfügbar sein, wenn :mod:`!hashlib` deiner "
+"Python-Distribution gegen einen Build von OpenSSL gelinkt wurde, der weitere "
+"bereitstellt. Diese sind *nicht garantiert* auf allen Installationen "
+"verfügbar und nur über ihren Namen mit :func:`new` zugänglich. "
+"Siehe :data:`algorithms_available`."
 
 #: ../../library/hashlib.rst:70
 msgid ""
@@ -93,6 +129,9 @@ msgid ""
 "SHA1). Refer to `Attacks on cryptographic hash algorithms`_ and the `hashlib-"
 "seealso`_ section at the end of this document."
 msgstr ""
+"Bei manchen Algorithmen sind Schwächen bezüglich Hash-Kollisionen bekannt "
+"(darunter MD5 und SHA1). Siehe `Attacks on cryptographic hash algorithms`_ "
+"und den Abschnitt `hashlib-seealso`_ am Ende dieses Dokuments."
 
 #: ../../library/hashlib.rst:74
 msgid ""
@@ -100,6 +139,10 @@ msgid ""
 "constructors :func:`sha3_224`, :func:`sha3_256`, :func:`sha3_384`, :func:`sha3_512`, :func:`shake_128`, :func:`shake_256` "
 "were added. :func:`blake2b` and :func:`blake2s` were added."
 msgstr ""
+"Die SHA3-(Keccak-) und SHAKE-"
+"Konstruktoren :func:`sha3_224`, :func:`sha3_256`, :func:`sha3_384`, :func:`sha3_512`, :func:`shake_128` "
+"und :func:`shake_256` wurden hinzugefügt. :func:`blake2b` "
+"und :func:`blake2s` wurden hinzugefügt."
 
 #: ../../library/hashlib.rst:82
 msgid ""
@@ -109,10 +152,18 @@ msgid ""
 "hashing algorithm is not used in a security context, e.g. as a non-"
 "cryptographic one-way compression function."
 msgstr ""
+"Alle Konstruktoren von hashlib nehmen ein Nur-Schlüsselwort-Argument "
+"*usedforsecurity* mit dem Standardwert ``True``. Ein falscher Wert erlaubt "
+"in eingeschränkten Umgebungen die Verwendung unsicherer und blockierter Hash-"
+"Algorithmen. ``False`` zeigt an, dass der Hash-Algorithmus nicht in einem "
+"Sicherheitskontext verwendet wird, z. B. als nicht kryptografische Einweg-"
+"Kompressionsfunktion."
 
 #: ../../library/hashlib.rst:89
 msgid "Hashlib now uses SHA3 and SHAKE from OpenSSL if it provides it."
 msgstr ""
+"Hashlib verwendet jetzt SHA3 und SHAKE aus OpenSSL, sofern es diese "
+"bereitstellt."
 
 #: ../../library/hashlib.rst:92
 msgid ""
@@ -120,6 +171,9 @@ msgid ""
 "does not provide we fall back to a verified implementation from the `HACL\\* "
 "project`_."
 msgstr ""
+"Für alle Algorithmen aus MD5, SHA1, SHA2 oder SHA3, die das gelinkte OpenSSL "
+"nicht bereitstellt, greifen wir auf eine verifizierte Implementierung aus "
+"dem `HACL\\* project`_ zurück."
 
 #: ../../library/hashlib.rst:97
 msgid ""
@@ -128,16 +182,22 @@ msgid ""
 "passing the initial data as a positional argument for maximum backwards "
 "compatibility."
 msgstr ""
+"Der undokumentierte Schlüsselwortparameter ``string`` in :func:`!"
+"_hashlib.new` und in nach Hashes benannten Konstruktoren wie :func:`!"
+"_md5.md5` ist veraltet. Übergib die Anfangsdaten für maximale "
+"Abwärtskompatibilität besser als Positionsargument."
 
 #: ../../library/hashlib.rst:105
 msgid "Usage"
-msgstr ""
+msgstr "Verwendung"
 
 #: ../../library/hashlib.rst:107
 msgid ""
 "To obtain the digest of the byte string ``b\"Nobody inspects the spammish "
 "repetition\"``::"
 msgstr ""
+"Um den Digest des Byte-Strings ``b\"Nobody inspects the spammish "
+"repetition\"`` zu erhalten::"
 
 #: ../../library/hashlib.rst:110
 msgid ""
@@ -151,14 +211,23 @@ msgid ""
 ">>> m.hexdigest()\n"
 "'031edd7d41651593c5fe5c006fa5752b37fddff7bc4e843aa6af0c950f4b9406'"
 msgstr ""
+">>> import hashlib\n"
+">>> m = hashlib.sha256()\n"
+">>> m.update(b\"Nobody inspects\")\n"
+">>> m.update(b\" the spammish repetition\")\n"
+">>> m.digest()\n"
+"b'\\x03\\x1e\\xdd}Ae\\x15\\x93\\xc5\\xfe\\\\"
+"\\x00o\\xa5u+7\\xfd\\xdf\\xf7\\xbcN\\x84:\\xa6\\xaf\\x0c\\x95\\x0fK\\x94\\x06'\n"
+">>> m.hexdigest()\n"
+"'031edd7d41651593c5fe5c006fa5752b37fddff7bc4e843aa6af0c950f4b9406'"
 
 #: ../../library/hashlib.rst:119
 msgid "More condensed:"
-msgstr ""
+msgstr "Kompakter:"
 
 #: ../../library/hashlib.rst:125
 msgid "Constructors"
-msgstr ""
+msgstr "Konstruktoren"
 
 #: ../../library/hashlib.rst:129
 msgid ""
@@ -167,24 +236,30 @@ msgid ""
 "above listed hashes as well as any other algorithms that your OpenSSL "
 "library may offer."
 msgstr ""
+"Ein generischer Konstruktor, der als ersten Parameter den String *name* des "
+"gewünschten Algorithmus nimmt. Er ermöglicht außerdem den Zugriff auf die "
+"oben aufgeführten Hashes sowie auf alle anderen Algorithmen, die deine "
+"OpenSSL-Bibliothek eventuell anbietet."
 
 #: ../../library/hashlib.rst:134
 msgid "Using :func:`new` with an algorithm name:"
-msgstr ""
+msgstr "Verwendung von :func:`new` mit einem Algorithmusnamen:"
 
 #: ../../library/hashlib.rst:153
 msgid ""
 "Named constructors such as these are faster than passing an algorithm name "
 "to :func:`new`."
 msgstr ""
+"Benannte Konstruktoren wie diese sind schneller, als einen Algorithmusnamen "
+"an :func:`new` zu übergeben."
 
 #: ../../library/hashlib.rst:157
 msgid "Attributes"
-msgstr ""
+msgstr "Attribute"
 
 #: ../../library/hashlib.rst:159
 msgid "Hashlib provides the following constant module attributes:"
-msgstr ""
+msgstr "Hashlib stellt folgende konstante Modulattribute bereit:"
 
 #: ../../library/hashlib.rst:163
 msgid ""
@@ -193,6 +268,10 @@ msgid ""
 "some upstream vendors offering an odd \"FIPS compliant\" Python build that "
 "excludes it."
 msgstr ""
+"Eine Menge mit den Namen der Hash-Algorithmen, deren Unterstützung durch "
+"dieses Modul auf allen Plattformen garantiert ist. Beachte, dass „md5“ in "
+"dieser Liste steht, obwohl manche Upstream-Anbieter einen seltsamen „FIPS-"
+"konformen“ Python-Build anbieten, der ihn ausschließt."
 
 #: ../../library/hashlib.rst:172
 msgid ""
@@ -202,34 +281,44 @@ msgid ""
 "same algorithm may appear multiple times in this set under different names "
 "(thanks to OpenSSL)."
 msgstr ""
+"Eine Menge mit den Namen der Hash-Algorithmen, die im laufenden Python-"
+"Interpreter verfügbar sind. Diese Namen werden erkannt, wenn sie "
+"an :func:`new` übergeben werden. :attr:`algorithms_guaranteed` ist immer "
+"eine Teilmenge davon. Derselbe Algorithmus kann in dieser Menge mehrmals "
+"unter verschiedenen Namen vorkommen (dank OpenSSL)."
 
 #: ../../library/hashlib.rst:181
 msgid "Hash Objects"
-msgstr ""
+msgstr "Hash-Objekte"
 
 #: ../../library/hashlib.rst:183
 msgid ""
 "The following values are provided as constant attributes of the hash objects "
 "returned by the constructors:"
 msgstr ""
+"Folgende Werte werden als konstante Attribute der von den Konstruktoren "
+"zurückgegebenen Hash-Objekte bereitgestellt:"
 
 #: ../../library/hashlib.rst:188
 msgid "The size of the resulting hash in bytes."
-msgstr ""
+msgstr "Die Größe des resultierenden Hashes in Bytes."
 
 #: ../../library/hashlib.rst:192
 msgid "The internal block size of the hash algorithm in bytes."
-msgstr ""
+msgstr "Die interne Blockgröße des Hash-Algorithmus in Bytes."
 
 #: ../../library/hashlib.rst:194
 msgid "A hash object has the following attributes:"
-msgstr ""
+msgstr "Ein Hash-Objekt hat folgende Attribute:"
 
 #: ../../library/hashlib.rst:198
 msgid ""
 "The canonical name of this hash, always lowercase and always suitable as a "
 "parameter to :func:`new` to create another hash of this type."
 msgstr ""
+"Der kanonische Name dieses Hashes, immer in Kleinbuchstaben und immer als "
+"Parameter für :func:`new` geeignet, um einen weiteren Hash dieses Typs zu "
+"erzeugen."
 
 #: ../../library/hashlib.rst:201
 msgid ""
@@ -237,10 +326,13 @@ msgid ""
 "until Python 3.4 was not formally specified, so may not exist on some "
 "platforms."
 msgstr ""
+"Das Attribut name gibt es in CPython seit Anbeginn, es war aber bis Python "
+"3.4 nicht formal spezifiziert und existiert daher auf manchen Plattformen "
+"eventuell nicht."
 
 #: ../../library/hashlib.rst:206
 msgid "A hash object has the following methods:"
-msgstr ""
+msgstr "Ein Hash-Objekt hat folgende Methoden:"
 
 #: ../../library/hashlib.rst:211
 msgid ""
@@ -248,6 +340,10 @@ msgid ""
 "are equivalent to a single call with the concatenation of all the arguments: "
 "``m.update(a); m.update(b)`` is equivalent to ``m.update(a+b)``."
 msgstr ""
+"Aktualisiert das Hash-Objekt mit dem :term:`bytes-ähnlichen Objekt <bytes-"
+"like object>`. Wiederholte Aufrufe entsprechen einem einzigen Aufruf mit der "
+"Verkettung aller Argumente: ``m.update(a); m.update(b)`` entspricht "
+"``m.update(a+b)``."
 
 #: ../../library/hashlib.rst:219
 msgid ""
@@ -255,6 +351,9 @@ msgid ""
 "This is a bytes object of size :attr:`digest_size` which may contain bytes "
 "in the whole range from 0 to 255."
 msgstr ""
+"Gibt den Digest der bisher an die Methode :meth:`update` übergebenen Daten "
+"zurück. Das ist ein Bytes-Objekt der Größe :attr:`digest_size`, das Bytes im "
+"gesamten Bereich von 0 bis 255 enthalten kann."
 
 #: ../../library/hashlib.rst:226
 msgid ""
@@ -262,16 +361,22 @@ msgid ""
 "double length, containing only hexadecimal digits.  This may be used to "
 "exchange the value safely in email or other non-binary environments."
 msgstr ""
+"Wie :meth:`digest`, aber der Digest wird als String-Objekt doppelter Länge "
+"zurückgegeben, das nur Hexadezimalziffern enthält. So lässt sich der Wert "
+"sicher in E-Mails oder anderen nicht binären Umgebungen austauschen."
 
 #: ../../library/hashlib.rst:233
 msgid ""
 "Return a copy (\"clone\") of the hash object.  This can be used to "
 "efficiently compute the digests of data sharing a common initial substring."
 msgstr ""
+"Gibt eine Kopie („Klon“) des Hash-Objekts zurück. Damit lassen sich die "
+"Digests von Daten mit einem gemeinsamen Anfangsteilstring effizient "
+"berechnen."
 
 #: ../../library/hashlib.rst:238
 msgid "SHAKE variable length digests"
-msgstr ""
+msgstr "SHAKE-Digests variabler Länge"
 
 #: ../../library/hashlib.rst:243
 msgid ""
@@ -280,6 +385,10 @@ msgid ""
 "such, their digest methods require a length. Maximum length is not limited "
 "by the SHAKE algorithm."
 msgstr ""
+"Die Algorithmen :func:`shake_128` und :func:`shake_256` liefern Digests "
+"variabler Länge mit length_in_bits//2 bis zu 128 bzw. 256 Bit Sicherheit. "
+"Daher erfordern ihre Digest-Methoden eine Länge. Die maximale Länge ist "
+"durch den SHAKE-Algorithmus nicht begrenzt."
 
 #: ../../library/hashlib.rst:250
 msgid ""
@@ -287,6 +396,9 @@ msgid ""
 "far. This is a bytes object of size *length* which may contain bytes in the "
 "whole range from 0 to 255."
 msgstr ""
+"Gibt den Digest der bisher an die Methode :meth:`~hash.update` übergebenen "
+"Daten zurück. Das ist ein Bytes-Objekt der Größe *length*, das Bytes im "
+"gesamten Bereich von 0 bis 255 enthalten kann."
 
 #: ../../library/hashlib.rst:257
 msgid ""
@@ -294,25 +406,32 @@ msgid ""
 "double length, containing only hexadecimal digits.  This may be used to "
 "exchange the value in email or other non-binary environments."
 msgstr ""
+"Wie :meth:`digest`, aber der Digest wird als String-Objekt doppelter Länge "
+"zurückgegeben, das nur Hexadezimalziffern enthält. So lässt sich der Wert in "
+"E-Mails oder anderen nicht binären Umgebungen austauschen."
 
 #: ../../library/hashlib.rst:261
 msgid "Example use:"
-msgstr ""
+msgstr "Beispiel:"
 
 #: ../../library/hashlib.rst:268
 msgid "File hashing"
-msgstr ""
+msgstr "Hashen von Dateien"
 
 #: ../../library/hashlib.rst:270
 msgid ""
 "The hashlib module provides a helper function for efficient hashing of a "
 "file or file-like object."
 msgstr ""
+"Das Modul hashlib bietet eine Hilfsfunktion zum effizienten Hashen einer "
+"Datei oder eines dateiähnlichen Objekts."
 
 #: ../../library/hashlib.rst:275
 msgid ""
 "Return a digest object that has been updated with contents of file object."
 msgstr ""
+"Gibt ein Digest-Objekt zurück, das mit dem Inhalt des Dateiobjekts "
+"aktualisiert wurde."
 
 #: ../../library/hashlib.rst:277
 msgid ""
@@ -322,6 +441,12 @@ msgid ""
 "similar. *fileobj* must be opened in blocking mode, otherwise "
 "a :exc:`BlockingIOError` may be raised."
 msgstr ""
+"*fileobj* muss ein dateiähnliches Objekt sein, das zum Lesen im Binärmodus "
+"geöffnet ist. Akzeptiert werden Dateiobjekte der integrierten "
+"Funktion :func:`open`, :class:`~io.BytesIO`-Instanzen, SocketIO-Objekte "
+"aus :meth:`socket.socket.makefile` und Ähnliches. *fileobj* muss im "
+"blockierenden Modus geöffnet sein, sonst kann ein :exc:`BlockingIOError` "
+"ausgelöst werden."
 
 #: ../../library/hashlib.rst:283
 msgid ""
@@ -330,12 +455,18 @@ msgid ""
 "an unknown state after this function returns or raises. It is up to the "
 "caller to close *fileobj*."
 msgstr ""
+"Die Funktion kann die I/O von Python umgehen und den Dateideskriptor "
+"aus :meth:`~io.IOBase.fileno` direkt verwenden. Nach Rückkehr oder Auslösen "
+"einer Ausnahme muss man annehmen, dass *fileobj* in einem unbekannten "
+"Zustand ist. Der Aufrufer ist dafür verantwortlich, *fileobj* zu schließen."
 
 #: ../../library/hashlib.rst:288
 msgid ""
 "*digest* must either be a hash algorithm name as a *str*, a hash "
 "constructor, or a callable that returns a hash object."
 msgstr ""
+"*digest* muss entweder ein Hash-Algorithmusname als *str*, ein Hash-"
+"Konstruktor oder ein aufrufbares Objekt sein, das ein Hash-Objekt zurückgibt."
 
 #: ../../library/hashlib.rst:291
 msgid "Example:"
@@ -346,10 +477,13 @@ msgid ""
 "Now raises a :exc:`BlockingIOError` if the file is opened in non-blocking "
 "mode. Previously, spurious null bytes were added to the digest."
 msgstr ""
+"Löst jetzt einen :exc:`BlockingIOError` aus, wenn die Datei im nicht "
+"blockierenden Modus geöffnet ist. Zuvor wurden dem Digest fälschlich Null-"
+"Bytes hinzugefügt."
 
 #: ../../library/hashlib.rst:318
 msgid "Key derivation"
-msgstr ""
+msgstr "Schlüsselableitung"
 
 #: ../../library/hashlib.rst:320
 msgid ""
@@ -359,12 +493,19 @@ msgid ""
 "be tunable, slow, and include a `salt <https://en.wikipedia.org/wiki/"
 "Salt_%28cryptography%29>`_."
 msgstr ""
+"Algorithmen zur Schlüsselableitung und Schlüsselstreckung sind für das "
+"sichere Hashen von Passwörtern gedacht. Naive Algorithmen wie "
+"``sha1(password)`` sind nicht widerstandsfähig gegen Brute-Force-Angriffe. "
+"Eine gute Passwort-Hash-Funktion muss einstellbar und langsam sein und einen "
+"`Salt <https://en.wikipedia.org/wiki/Salt_%28cryptography%29>`_ verwenden."
 
 #: ../../library/hashlib.rst:328
 msgid ""
 "The function provides PKCS#5 password-based key derivation function 2. It "
 "uses HMAC as pseudorandom function."
 msgstr ""
+"Die Funktion stellt die passwortbasierte Schlüsselableitungsfunktion 2 aus "
+"PKCS#5 bereit. Sie verwendet HMAC als Pseudozufallsfunktion."
 
 #: ../../library/hashlib.rst:331
 msgid ""
@@ -374,6 +515,11 @@ msgid ""
 "sensible length (e.g. 1024). *salt* should be about 16 or more bytes from a "
 "proper source, e.g. :func:`os.urandom`."
 msgstr ""
+"Der String *hash_name* ist der gewünschte Name des Hash-Digest-Algorithmus "
+"für HMAC, z. B. „sha1“ oder „sha256“. *password* und *salt* werden als Byte-"
+"Puffer interpretiert. Anwendungen und Bibliotheken sollten *password* auf "
+"eine vernünftige Länge begrenzen (z. B. 1024). *salt* sollte etwa 16 oder "
+"mehr Bytes aus einer geeigneten Quelle umfassen, z. B. :func:`os.urandom`."
 
 #: ../../library/hashlib.rst:337
 msgid ""
@@ -383,6 +529,11 @@ msgid ""
 "your application, read *Appendix A.2.2* of NIST-SP-800-132_. The answers on "
 "the `stackexchange pbkdf2 iterations question`_ explain in detail."
 msgstr ""
+"Die Anzahl der *iterations* sollte anhand des Hash-Algorithmus und der "
+"Rechenleistung gewählt werden. Stand 2022 werden Hunderttausende Iterationen "
+"von SHA-256 empfohlen. Warum und wie du den besten Wert für deine Anwendung "
+"wählst, erfährst du in *Appendix A.2.2* von NIST-SP-800-132_. Die Antworten "
+"auf die `stackexchange pbkdf2 iterations question`_ erklären es ausführlich."
 
 #: ../../library/hashlib.rst:343
 msgid ""
@@ -390,22 +541,30 @@ msgid ""
 "then the digest size of the hash algorithm *hash_name* is used, e.g. 64 for "
 "SHA-512."
 msgstr ""
+"*dklen* ist die Länge des abgeleiteten Schlüssels in Bytes. Ist *dklen* "
+"``None``, wird die Digest-Größe des Hash-Algorithmus *hash_name* verwendet, "
+"z. B. 64 bei SHA-512."
 
 #: ../../library/hashlib.rst:352
 msgid "Function only available when Python is compiled with OpenSSL."
 msgstr ""
+"Die Funktion ist nur verfügbar, wenn Python mit OpenSSL kompiliert wurde."
 
 #: ../../library/hashlib.rst:356
 msgid ""
 "Function now only available when Python is built with OpenSSL. The slow pure "
 "Python implementation has been removed."
 msgstr ""
+"Die Funktion ist jetzt nur noch verfügbar, wenn Python mit OpenSSL gebaut "
+"wurde. Die langsame reine Python-Implementierung wurde entfernt."
 
 #: ../../library/hashlib.rst:362
 msgid ""
 "The function provides scrypt password-based key derivation function as "
 "defined in :rfc:`7914`."
 msgstr ""
+"Die Funktion stellt die passwortbasierte Schlüsselableitungsfunktion scrypt "
+"bereit, wie in :rfc:`7914` definiert."
 
 #: ../../library/hashlib.rst:365
 msgid ""
@@ -414,6 +573,10 @@ msgid ""
 "length (e.g. 1024).  *salt* should be about 16 or more bytes from a proper "
 "source, e.g. :func:`os.urandom`."
 msgstr ""
+"*password* und *salt* müssen :term:`bytes-ähnliche Objekte <bytes-like "
+"object>` sein. Anwendungen und Bibliotheken sollten *password* auf eine "
+"vernünftige Länge begrenzen (z. B. 1024). *salt* sollte etwa 16 oder mehr "
+"Bytes aus einer geeigneten Quelle umfassen, z. B. :func:`os.urandom`."
 
 #: ../../library/hashlib.rst:370
 msgid ""
@@ -421,114 +584,142 @@ msgid ""
 "factor and *maxmem* limits memory (OpenSSL 1.1.0 defaults to 32 MiB). "
 "*dklen* is the length of the derived key in bytes."
 msgstr ""
+"*n* ist der CPU-/Speicher-Kostenfaktor, *r* die Blockgröße, *p* der "
+"Parallelisierungsfaktor, und *maxmem* begrenzt den Speicher (OpenSSL 1.1.0 "
+"verwendet standardmäßig 32 MiB). *dklen* ist die Länge des abgeleiteten "
+"Schlüssels in Bytes."
 
 #: ../../library/hashlib.rst:380
 msgid "BLAKE2"
-msgstr ""
+msgstr "BLAKE2"
 
 #: ../../library/hashlib.rst:385
 msgid ""
 "BLAKE2_ is a cryptographic hash function defined in :rfc:`7693` that comes "
 "in two flavors:"
 msgstr ""
+"BLAKE2_ ist eine kryptografische Hash-Funktion, definiert in :rfc:`7693`, "
+"die es in zwei Varianten gibt:"
 
 #: ../../library/hashlib.rst:388
 msgid ""
 "**BLAKE2b**, optimized for 64-bit platforms and produces digests of any size "
 "between 1 and 64 bytes,"
 msgstr ""
+"**BLAKE2b**, optimiert für 64-Bit-Plattformen, erzeugt Digests beliebiger "
+"Größe zwischen 1 und 64 Bytes,"
 
 #: ../../library/hashlib.rst:391
 msgid ""
 "**BLAKE2s**, optimized for 8- to 32-bit platforms and produces digests of "
 "any size between 1 and 32 bytes."
 msgstr ""
+"**BLAKE2s**, optimiert für 8- bis 32-Bit-Plattformen, erzeugt Digests "
+"beliebiger Größe zwischen 1 und 32 Bytes."
 
 #: ../../library/hashlib.rst:394
 msgid ""
 "BLAKE2 supports **keyed mode** (a faster and simpler replacement for HMAC_), "
 "**salted hashing**, **personalization**, and **tree hashing**."
 msgstr ""
+"BLAKE2 unterstützt einen **Schlüsselmodus** (ein schnellerer und einfacherer "
+"Ersatz für HMAC_), **Hashing mit Salt**, **Personalisierung** und **Baum-"
+"Hashing**."
 
 #: ../../library/hashlib.rst:397
 msgid ""
 "Hash objects from this module follow the API of standard library's :mod:`!"
 "hashlib` objects."
 msgstr ""
+"Hash-Objekte aus diesem Modul folgen der API der :mod:`!hashlib`-Objekte der "
+"Standardbibliothek."
 
 #: ../../library/hashlib.rst:402
 msgid "Creating hash objects"
-msgstr ""
+msgstr "Hash-Objekte erzeugen"
 
 #: ../../library/hashlib.rst:404
 msgid "New hash objects are created by calling constructor functions:"
 msgstr ""
+"Neue Hash-Objekte werden durch Aufruf von Konstruktorfunktionen erzeugt:"
 
 #: ../../library/hashlib.rst:418
 msgid ""
 "These functions return the corresponding hash objects for calculating "
 "BLAKE2b or BLAKE2s. They optionally take these general parameters:"
 msgstr ""
+"Diese Funktionen geben die entsprechenden Hash-Objekte zum Berechnen von "
+"BLAKE2b oder BLAKE2s zurück. Optional nehmen sie diese allgemeinen Parameter:"
 
 #: ../../library/hashlib.rst:421
 msgid ""
 "*data*: initial chunk of data to hash, which must be :term:`bytes-like "
 "object`.  It can be passed only as positional argument."
 msgstr ""
+"*data*: erster zu hashender Datenblock, der ein :term:`bytes-ähnliches "
+"Objekt <bytes-like object>` sein muss. Er kann nur als Positionsargument "
+"übergeben werden."
 
 #: ../../library/hashlib.rst:424
 msgid "*digest_size*: size of output digest in bytes."
-msgstr ""
+msgstr "*digest_size*: Größe des Ausgabe-Digests in Bytes."
 
 #: ../../library/hashlib.rst:426
 msgid ""
 "*key*: key for keyed hashing (up to 64 bytes for BLAKE2b, up to 32 bytes for "
 "BLAKE2s)."
 msgstr ""
+"*key*: Schlüssel für Hashing mit Schlüssel (bis zu 64 Bytes bei BLAKE2b, bis "
+"zu 32 Bytes bei BLAKE2s)."
 
 #: ../../library/hashlib.rst:429
 msgid ""
 "*salt*: salt for randomized hashing (up to 16 bytes for BLAKE2b, up to 8 "
 "bytes for BLAKE2s)."
 msgstr ""
+"*salt*: Salt für randomisiertes Hashing (bis zu 16 Bytes bei BLAKE2b, bis zu "
+"8 Bytes bei BLAKE2s)."
 
 #: ../../library/hashlib.rst:432
 msgid ""
 "*person*: personalization string (up to 16 bytes for BLAKE2b, up to 8 bytes "
 "for BLAKE2s)."
 msgstr ""
+"*person*: Personalisierungs-String (bis zu 16 Bytes bei BLAKE2b, bis zu 8 "
+"Bytes bei BLAKE2s)."
 
 #: ../../library/hashlib.rst:435
 msgid "The following table shows limits for general parameters (in bytes):"
 msgstr ""
+"Die folgende Tabelle zeigt die Grenzen der allgemeinen Parameter (in Bytes):"
 
 #: ../../library/hashlib.rst:438
 msgid "Hash"
-msgstr ""
+msgstr "Hash"
 
 #: ../../library/hashlib.rst:438
 msgid "digest_size"
-msgstr ""
+msgstr "digest_size"
 
 #: ../../library/hashlib.rst:438
 msgid "len(key)"
-msgstr ""
+msgstr "len(key)"
 
 #: ../../library/hashlib.rst:438
 msgid "len(salt)"
-msgstr ""
+msgstr "len(salt)"
 
 #: ../../library/hashlib.rst:438
 msgid "len(person)"
-msgstr ""
+msgstr "len(person)"
 
 #: ../../library/hashlib.rst:440
 msgid "BLAKE2b"
-msgstr ""
+msgstr "BLAKE2b"
 
 #: ../../library/hashlib.rst:440
 msgid "64"
-msgstr ""
+msgstr "64"
 
 #: ../../library/hashlib.rst:440
 msgid "16"
@@ -536,11 +727,11 @@ msgstr "16"
 
 #: ../../library/hashlib.rst:441
 msgid "BLAKE2s"
-msgstr ""
+msgstr "BLAKE2s"
 
 #: ../../library/hashlib.rst:441
 msgid "32"
-msgstr ""
+msgstr "32"
 
 #: ../../library/hashlib.rst:441
 msgid "8"
@@ -555,85 +746,111 @@ msgid ""
 "example, ``b'salt'`` and ``b'salt\\x00'`` is the same value. (This is not "
 "the case for *key*.)"
 msgstr ""
+"Die BLAKE2-Spezifikation definiert konstante Längen für die Parameter Salt "
+"und Personalisierung. Der Einfachheit halber akzeptiert diese "
+"Implementierung aber Byte-Strings beliebiger Größe bis zur angegebenen "
+"Länge. Ist der Parameter kürzer als angegeben, wird er mit Nullen "
+"aufgefüllt, sodass zum Beispiel ``b'salt'`` und ``b'salt\\x00'`` derselbe "
+"Wert sind. (Für *key* gilt das nicht.)"
 
 #: ../../library/hashlib.rst:453
 msgid "These sizes are available as module `constants`_ described below."
-msgstr ""
+msgstr "Diese Größen sind als unten beschriebene Modul-`constants`_ verfügbar."
 
 #: ../../library/hashlib.rst:455
 msgid ""
 "Constructor functions also accept the following tree hashing parameters:"
 msgstr ""
+"Konstruktorfunktionen akzeptieren außerdem folgende Parameter für das Baum-"
+"Hashing:"
 
 #: ../../library/hashlib.rst:457
 msgid "*fanout*: fanout (0 to 255, 0 if unlimited, 1 in sequential mode)."
 msgstr ""
+"*fanout*: Fanout (0 bis 255, 0 für unbegrenzt, 1 im sequenziellen Modus)."
 
 #: ../../library/hashlib.rst:459
 msgid ""
 "*depth*: maximal depth of tree (1 to 255, 255 if unlimited, 1 in sequential "
 "mode)."
 msgstr ""
+"*depth*: maximale Tiefe des Baums (1 bis 255, 255 für unbegrenzt, 1 im "
+"sequenziellen Modus)."
 
 #: ../../library/hashlib.rst:462
 msgid ""
 "*leaf_size*: maximal byte length of leaf (0 to ``2**32-1``, 0 if unlimited "
 "or in sequential mode)."
 msgstr ""
+"*leaf_size*: maximale Länge eines Blatts in Bytes (0 bis ``2**32-1``, 0 für "
+"unbegrenzt oder im sequenziellen Modus)."
 
 #: ../../library/hashlib.rst:465
 msgid ""
 "*node_offset*: node offset (0 to ``2**64-1`` for BLAKE2b, 0 to ``2**48-1`` "
 "for BLAKE2s, 0 for the first, leftmost, leaf, or in sequential mode)."
 msgstr ""
+"*node_offset*: Knoten-Offset (0 bis ``2**64-1`` bei BLAKE2b, 0 bis "
+"``2**48-1`` bei BLAKE2s, 0 für das erste, am weitesten links liegende Blatt "
+"oder im sequenziellen Modus)."
 
 #: ../../library/hashlib.rst:468
 msgid ""
 "*node_depth*: node depth (0 to 255, 0 for leaves, or in sequential mode)."
 msgstr ""
+"*node_depth*: Knotentiefe (0 bis 255, 0 für Blätter oder im sequenziellen "
+"Modus)."
 
 #: ../../library/hashlib.rst:470
 msgid ""
 "*inner_size*: inner digest size (0 to 64 for BLAKE2b, 0 to 32 for BLAKE2s, 0 "
 "in sequential mode)."
 msgstr ""
+"*inner_size*: Größe des inneren Digests (0 bis 64 bei BLAKE2b, 0 bis 32 bei "
+"BLAKE2s, 0 im sequenziellen Modus)."
 
 #: ../../library/hashlib.rst:473
 msgid ""
 "*last_node*: boolean indicating whether the processed node is the last one "
 "(``False`` for sequential mode)."
 msgstr ""
+"*last_node*: boolescher Wert, der angibt, ob der verarbeitete Knoten der "
+"letzte ist (``False`` im sequenziellen Modus)."
 
 #: ../../library/hashlib.rst:476
 msgid "Explanation of tree mode parameters."
-msgstr ""
+msgstr "Erklärung der Parameter des Baummodus."
 
 #: ../../library/hashlib.rst:480
 msgid ""
 "See section 2.10 in `BLAKE2 specification <https://www.blake2.net/"
 "blake2_20130129.pdf>`_ for comprehensive review of tree hashing."
 msgstr ""
+"Eine umfassende Darstellung des Baum-Hashings findest du in Abschnitt 2.10 "
+"der `BLAKE2-Spezifikation <https://www.blake2.net/blake2_20130129.pdf>`_."
 
 #: ../../library/hashlib.rst:486
 msgid "Constants"
-msgstr ""
+msgstr "Konstanten"
 
 #: ../../library/hashlib.rst:491
 msgid "Salt length (maximum length accepted by constructors)."
-msgstr ""
+msgstr "Länge des Salts (maximale von den Konstruktoren akzeptierte Länge)."
 
 #: ../../library/hashlib.rst:497
 msgid ""
 "Personalization string length (maximum length accepted by constructors)."
 msgstr ""
+"Länge des Personalisierungs-Strings (maximale von den Konstruktoren "
+"akzeptierte Länge)."
 
 #: ../../library/hashlib.rst:503
 msgid "Maximum key size."
-msgstr ""
+msgstr "Maximale Schlüsselgröße."
 
 #: ../../library/hashlib.rst:509
 msgid "Maximum digest size that the hash function can output."
-msgstr ""
+msgstr "Maximale Digest-Größe, die die Hash-Funktion ausgeben kann."
 
 #: ../../library/hashlib.rst:513
 msgid "Examples"
@@ -641,7 +858,7 @@ msgstr "Beispiele"
 
 #: ../../library/hashlib.rst:516
 msgid "Simple hashing"
-msgstr ""
+msgstr "Einfaches Hashing"
 
 #: ../../library/hashlib.rst:518
 msgid ""
@@ -652,22 +869,32 @@ msgid ""
 "of the object by calling :meth:`~hash.digest` (or :meth:`~hash.hexdigest` "
 "for hex-encoded string)."
 msgstr ""
+"Um den Hash von Daten zu berechnen, erzeugst du zuerst durch Aufruf der "
+"passenden Konstruktorfunktion (:func:`blake2b` oder :func:`blake2s`) ein "
+"Hash-Objekt, aktualisierst es dann mit den Daten, indem "
+"du :meth:`~hash.update` auf dem Objekt aufrufst, und erhältst schließlich "
+"den Digest durch Aufruf von :meth:`~hash.digest` "
+"(oder :meth:`~hash.hexdigest` für einen hexadezimal kodierten String)."
 
 #: ../../library/hashlib.rst:531
 msgid ""
 "As a shortcut, you can pass the first chunk of data to update directly to "
 "the constructor as the positional argument:"
 msgstr ""
+"Abkürzend kannst du den ersten Datenblock direkt als Positionsargument an "
+"den Konstruktor übergeben:"
 
 #: ../../library/hashlib.rst:538
 msgid ""
 "You can call :meth:`hash.update` as many times as you need to iteratively "
 "update the hash:"
 msgstr ""
+"Du kannst :meth:`hash.update` so oft aufrufen, wie nötig, um den Hash "
+"schrittweise zu aktualisieren:"
 
 #: ../../library/hashlib.rst:552
 msgid "Using different digest sizes"
-msgstr ""
+msgstr "Verschiedene Digest-Größen verwenden"
 
 #: ../../library/hashlib.rst:554
 msgid ""
@@ -675,6 +902,10 @@ msgid ""
 "32 bytes for BLAKE2s. For example, to replace SHA-1 with BLAKE2b without "
 "changing the size of output, we can tell BLAKE2b to produce 20-byte digests:"
 msgstr ""
+"BLAKE2 hat eine konfigurierbare Digest-Größe von bis zu 64 Bytes bei BLAKE2b "
+"und bis zu 32 Bytes bei BLAKE2s. Um zum Beispiel SHA-1 durch BLAKE2b zu "
+"ersetzen, ohne die Ausgabegröße zu ändern, können wir BLAKE2b anweisen, 20-"
+"Byte-Digests zu erzeugen:"
 
 #: ../../library/hashlib.rst:568
 msgid ""
@@ -682,10 +913,14 @@ msgid ""
 "(shorter hashes are *not* prefixes of longer hashes); BLAKE2b and BLAKE2s "
 "produce different outputs even if the output length is the same:"
 msgstr ""
+"Hash-Objekte mit verschiedenen Digest-Größen haben völlig verschiedene "
+"Ausgaben (kürzere Hashes sind *keine* Präfixe längerer Hashes). BLAKE2b und "
+"BLAKE2s erzeugen verschiedene Ausgaben, auch wenn die Ausgabelänge gleich "
+"ist:"
 
 #: ../../library/hashlib.rst:584
 msgid "Keyed hashing"
-msgstr ""
+msgstr "Hashing mit Schlüssel"
 
 #: ../../library/hashlib.rst:586
 msgid ""
@@ -694,12 +929,20 @@ msgid ""
 "en.wikipedia.org/wiki/HMAC>`_ (HMAC). BLAKE2 can be securely used in prefix-"
 "MAC mode thanks to the indifferentiability property inherited from BLAKE."
 msgstr ""
+"Hashing mit Schlüssel lässt sich zur Authentifizierung als schnellerer und "
+"einfacherer Ersatz für den `Hash-based message authentication code <https://"
+"en.wikipedia.org/wiki/HMAC>`_ (HMAC) verwenden. BLAKE2 lässt sich dank der "
+"von BLAKE geerbten Eigenschaft der Indifferenzierbarkeit sicher im Präfix-"
+"MAC-Modus verwenden."
 
 #: ../../library/hashlib.rst:592
 msgid ""
 "This example shows how to get a (hex-encoded) 128-bit authentication code "
 "for message ``b'message data'`` with key ``b'pseudorandom key'``::"
 msgstr ""
+"Dieses Beispiel zeigt, wie man einen (hexadezimal kodierten) 128-Bit-"
+"Authentifizierungscode für die Nachricht ``b'message data'`` mit dem "
+"Schlüssel ``b'pseudorandom key'`` erhält::"
 
 #: ../../library/hashlib.rst:595
 msgid ""
@@ -709,12 +952,20 @@ msgid ""
 ">>> h.hexdigest()\n"
 "'3d363ff7401e02026f4a4687d4863ced'"
 msgstr ""
+">>> from hashlib import blake2b\n"
+">>> h = blake2b(key=b'pseudorandom key', digest_size=16)\n"
+">>> h.update(b'message data')\n"
+">>> h.hexdigest()\n"
+"'3d363ff7401e02026f4a4687d4863ced'"
 
 #: ../../library/hashlib.rst:602
 msgid ""
 "As a practical example, a web application can symmetrically sign cookies "
 "sent to users and later verify them to make sure they weren't tampered with::"
 msgstr ""
+"Als praktisches Beispiel kann eine Webanwendung Cookies, die an Benutzer "
+"gesendet werden, symmetrisch signieren und später prüfen, um "
+"sicherzustellen, dass sie nicht manipuliert wurden::"
 
 #: ../../library/hashlib.rst:605
 msgid ""
@@ -744,12 +995,40 @@ msgid ""
 ">>> verify(cookie, b'0102030405060708090a0b0c0d0e0f00')\n"
 "False"
 msgstr ""
+">>> from hashlib import blake2b\n"
+">>> from hmac import compare_digest\n"
+">>>\n"
+">>> SECRET_KEY = b'pseudorandomly generated server secret key'\n"
+">>> AUTH_SIZE = 16\n"
+">>>\n"
+">>> def sign(cookie):\n"
+"...     h = blake2b(digest_size=AUTH_SIZE, key=SECRET_KEY)\n"
+"...     h.update(cookie)\n"
+"...     return h.hexdigest().encode('utf-8')\n"
+">>>\n"
+">>> def verify(cookie, sig):\n"
+"...     good_sig = sign(cookie)\n"
+"...     return compare_digest(good_sig, sig)\n"
+">>>\n"
+">>> cookie = b'user-alice'\n"
+">>> sig = sign(cookie)\n"
+">>> print(\"{0},{1}\".format(cookie.decode('utf-8'), sig))\n"
+"user-alice,b'43b3c982cf697e0c5ab22172d1ca7421'\n"
+">>> verify(cookie, sig)\n"
+"True\n"
+">>> verify(b'user-bob', sig)\n"
+"False\n"
+">>> verify(cookie, b'0102030405060708090a0b0c0d0e0f00')\n"
+"False"
 
 #: ../../library/hashlib.rst:631
 msgid ""
 "Even though there's a native keyed hashing mode, BLAKE2 can, of course, be "
 "used in HMAC construction with :mod:`hmac` module::"
 msgstr ""
+"Obwohl es einen nativen Modus für Hashing mit Schlüssel gibt, lässt sich "
+"BLAKE2 natürlich auch in einer HMAC-Konstruktion mit dem Modul :mod:`hmac` "
+"verwenden::"
 
 #: ../../library/hashlib.rst:634
 msgid ""
@@ -759,10 +1038,15 @@ msgid ""
 ">>> m.hexdigest()\n"
 "'e3c8102868d28b5ff85fc35dda07329970d1a01e273c37481326fe0c861c8142'"
 msgstr ""
+">>> import hmac, hashlib\n"
+">>> m = hmac.new(b'secret key', digestmod=hashlib.blake2s)\n"
+">>> m.update(b'message')\n"
+">>> m.hexdigest()\n"
+"'e3c8102868d28b5ff85fc35dda07329970d1a01e273c37481326fe0c861c8142'"
 
 #: ../../library/hashlib.rst:642
 msgid "Randomized hashing"
-msgstr ""
+msgstr "Randomisiertes Hashing"
 
 #: ../../library/hashlib.rst:644
 msgid ""
@@ -770,6 +1054,10 @@ msgid ""
 "function. Randomized hashing is useful for protecting against collision "
 "attacks on the hash function used in digital signatures."
 msgstr ""
+"Durch Setzen des Parameters *salt* können Benutzer Zufälligkeit in die Hash-"
+"Funktion einbringen. Randomisiertes Hashing ist nützlich, um sich gegen "
+"Kollisionsangriffe auf die in digitalen Signaturen verwendete Hash-Funktion "
+"zu schützen."
 
 #: ../../library/hashlib.rst:648
 msgid ""
@@ -791,18 +1079,41 @@ msgid ""
 "hashing may reduce the amount of security provided by a digital signature "
 "when all portions of the message are prepared by the signer."
 msgstr ""
+"Randomisiertes Hashing ist für Situationen gedacht, in denen eine Partei, "
+"der Ersteller der Nachricht, eine Nachricht ganz oder teilweise erzeugt, die "
+"von einer zweiten Partei, dem Unterzeichner, signiert werden soll. Kann der "
+"Ersteller Kollisionen der kryptografischen Hash-Funktion finden (also zwei "
+"Nachrichten mit demselben Hashwert), könnte er sinnvolle Versionen der "
+"Nachricht vorbereiten, die denselben Hashwert und dieselbe digitale Signatur "
+"ergeben, aber unterschiedliche Folgen haben (z. B. die Überweisung von "
+"1.000.000 $ auf ein Konto statt 10 $). Kryptografische Hash-Funktionen "
+"wurden mit Kollisionsresistenz als wichtigem Ziel entworfen, die aktuelle "
+"Konzentration auf Angriffe auf kryptografische Hash-Funktionen kann aber "
+"dazu führen, dass eine Hash-Funktion weniger Kollisionsresistenz bietet als "
+"erwartet. Randomisiertes Hashing bietet dem Unterzeichner zusätzlichen "
+"Schutz, indem es die Wahrscheinlichkeit verringert, dass ein Ersteller zwei "
+"oder mehr Nachrichten erzeugen kann, die bei der Erzeugung der digitalen "
+"Signatur letztlich denselben Hashwert ergeben --- selbst wenn es praktisch "
+"möglich ist, Kollisionen für die Hash-Funktion zu finden. Die Verwendung von "
+"randomisiertem Hashing kann aber das Sicherheitsniveau einer digitalen "
+"Signatur verringern, wenn alle Teile der Nachricht vom Unterzeichner "
+"erstellt werden."
 
 #: ../../library/hashlib.rst:667
 msgid ""
 "(`NIST SP-800-106 \"Randomized Hashing for Digital Signatures\" <https://"
 "csrc.nist.gov/pubs/sp/800/106/final>`_)"
 msgstr ""
+"(`NIST SP-800-106 \"Randomized Hashing for Digital Signatures\" <https://"
+"csrc.nist.gov/pubs/sp/800/106/final>`_)"
 
 #: ../../library/hashlib.rst:670
 msgid ""
 "In BLAKE2 the salt is processed as a one-time input to the hash function "
 "during initialization, rather than as an input to each compression function."
 msgstr ""
+"Bei BLAKE2 wird der Salt während der Initialisierung einmalig als Eingabe "
+"der Hash-Funktion verarbeitet, statt als Eingabe jeder Kompressionsfunktion."
 
 #: ../../library/hashlib.rst:675
 msgid ""
@@ -811,10 +1122,14 @@ msgid ""
 "passwords.  See `BLAKE2 FAQ <https://www.blake2.net/#qa>`_ for more "
 "information."
 msgstr ""
+"*Hashing mit Salt* (oder einfaches Hashing) mit BLAKE2 oder einer anderen "
+"allgemeinen kryptografischen Hash-Funktion wie SHA-256 ist nicht zum Hashen "
+"von Passwörtern geeignet. Weitere Informationen findest du in den `BLAKE2-"
+"FAQ <https://www.blake2.net/#qa>`_."
 
 #: ../../library/hashlib.rst:698
 msgid "Personalization"
-msgstr ""
+msgstr "Personalisierung"
 
 #: ../../library/hashlib.rst:700
 msgid ""
@@ -822,6 +1137,9 @@ msgid ""
 "for the same input for different purposes. Quoting the authors of the Skein "
 "hash function:"
 msgstr ""
+"Manchmal ist es nützlich, eine Hash-Funktion zu zwingen, für dieselbe "
+"Eingabe zu verschiedenen Zwecken verschiedene Digests zu erzeugen. Ein Zitat "
+"der Autoren der Hash-Funktion Skein:"
 
 #: ../../library/hashlib.rst:704
 msgid ""
@@ -832,16 +1150,27 @@ msgid ""
 "force the application to make the hash inputs the same. Personalizing each "
 "hash function used in the protocol summarily stops this type of attack."
 msgstr ""
+"Wir empfehlen allen Anwendungsentwicklern, ernsthaft darüber nachzudenken. "
+"Wir haben viele Protokolle gesehen, in denen ein in einem Teil des "
+"Protokolls berechneter Hash in einem völlig anderen Teil verwendet werden "
+"kann, weil zwei Hash-Berechnungen auf ähnlichen oder verwandten Daten "
+"erfolgten und der Angreifer die Anwendung zwingen kann, die Hash-Eingaben "
+"gleich zu machen. Die Personalisierung jeder im Protokoll verwendeten Hash-"
+"Funktion unterbindet diese Art von Angriff vollständig."
 
 #: ../../library/hashlib.rst:711
 msgid ""
 "(`The Skein Hash Function Family <https://www.schneier.com/wp-content/"
 "uploads/2016/02/skein.pdf>`_, p. 21)"
 msgstr ""
+"(`The Skein Hash Function Family <https://www.schneier.com/wp-content/"
+"uploads/2016/02/skein.pdf>`_, p. 21)"
 
 #: ../../library/hashlib.rst:715
 msgid "BLAKE2 can be personalized by passing bytes to the *person* argument::"
 msgstr ""
+"BLAKE2 lässt sich personalisieren, indem man Bytes an das Argument *person* "
+"übergibt::"
 
 #: ../../library/hashlib.rst:717
 msgid ""
@@ -857,20 +1186,34 @@ msgid ""
 ">>> h.hexdigest()\n"
 "'cf68fb5761b9c44e7878bfb2c4c9aea52264a80b75005e65619778de59f383a3'"
 msgstr ""
+">>> from hashlib import blake2b\n"
+">>> FILES_HASH_PERSON = b'MyApp Files Hash'\n"
+">>> BLOCK_HASH_PERSON = b'MyApp Block Hash'\n"
+">>> h = blake2b(digest_size=32, person=FILES_HASH_PERSON)\n"
+">>> h.update(b'the same content')\n"
+">>> h.hexdigest()\n"
+"'20d9cd024d4fb086aae819a1432dd2466de12947831b75c5a30cf2676095d3b4'\n"
+">>> h = blake2b(digest_size=32, person=BLOCK_HASH_PERSON)\n"
+">>> h.update(b'the same content')\n"
+">>> h.hexdigest()\n"
+"'cf68fb5761b9c44e7878bfb2c4c9aea52264a80b75005e65619778de59f383a3'"
 
 #: ../../library/hashlib.rst:729
 msgid ""
 "Personalization together with the keyed mode can also be used to derive "
 "different keys from a single one."
 msgstr ""
+"Personalisierung zusammen mit dem Schlüsselmodus lässt sich auch verwenden, "
+"um aus einem einzigen Schlüssel verschiedene Schlüssel abzuleiten."
 
 #: ../../library/hashlib.rst:743
 msgid "Tree mode"
-msgstr ""
+msgstr "Baummodus"
 
 #: ../../library/hashlib.rst:745
 msgid "Here's an example of hashing a minimal tree with two leaf nodes::"
 msgstr ""
+"Hier ein Beispiel für das Hashen eines minimalen Baums mit zwei Blattknoten::"
 
 #: ../../library/hashlib.rst:747
 msgid ""
@@ -878,12 +1221,17 @@ msgid ""
 " /  \\\n"
 "00  01"
 msgstr ""
+"  10\n"
+" /  \\\n"
+"00  01"
 
 #: ../../library/hashlib.rst:751
 msgid ""
 "This example uses 64-byte internal digests, and returns the 32-byte final "
 "digest::"
 msgstr ""
+"Dieses Beispiel verwendet interne Digests von 64 Bytes und gibt den finalen "
+"Digest von 32 Bytes zurück::"
 
 #: ../../library/hashlib.rst:754
 msgid ""
@@ -913,10 +1261,35 @@ msgid ""
 ">>> h10.hexdigest()\n"
 "'3ad2a9b37c6070e374c7a8c508fe20ca86b6ed54e286e93a0318e95e881db5aa'"
 msgstr ""
+">>> from hashlib import blake2b\n"
+">>>\n"
+">>> FANOUT = 2\n"
+">>> DEPTH = 2\n"
+">>> LEAF_SIZE = 4096\n"
+">>> INNER_SIZE = 64\n"
+">>>\n"
+">>> buf = bytearray(6000)\n"
+">>>\n"
+">>> # Left leaf\n"
+"... h00 = blake2b(buf[0:LEAF_SIZE], fanout=FANOUT, depth=DEPTH,\n"
+"...               leaf_size=LEAF_SIZE, inner_size=INNER_SIZE,\n"
+"...               node_offset=0, node_depth=0, last_node=False)\n"
+">>> # Right leaf\n"
+"... h01 = blake2b(buf[LEAF_SIZE:], fanout=FANOUT, depth=DEPTH,\n"
+"...               leaf_size=LEAF_SIZE, inner_size=INNER_SIZE,\n"
+"...               node_offset=1, node_depth=0, last_node=True)\n"
+">>> # Root node\n"
+"... h10 = blake2b(digest_size=32, fanout=FANOUT, depth=DEPTH,\n"
+"...               leaf_size=LEAF_SIZE, inner_size=INNER_SIZE,\n"
+"...               node_offset=0, node_depth=1, last_node=True)\n"
+">>> h10.update(h00.digest())\n"
+">>> h10.update(h01.digest())\n"
+">>> h10.hexdigest()\n"
+"'3ad2a9b37c6070e374c7a8c508fe20ca86b6ed54e286e93a0318e95e881db5aa'"
 
 #: ../../library/hashlib.rst:781
 msgid "Credits"
-msgstr ""
+msgstr "Danksagungen"
 
 #: ../../library/hashlib.rst:783
 msgid ""
@@ -925,12 +1298,18 @@ msgid ""
 "created by *Jean-Philippe Aumasson*, *Luca Henzen*, *Willi Meier*, and "
 "*Raphael C.-W. Phan*."
 msgstr ""
+"BLAKE2_ wurde von *Jean-Philippe Aumasson*, *Samuel Neves*, *Zooko Wilcox-"
+"O'Hearn* und *Christian Winnerlein* entworfen, basierend auf dem SHA-3_-"
+"Finalisten BLAKE_ von *Jean-Philippe Aumasson*, *Luca Henzen*, *Willi Meier* "
+"und *Raphael C.-W. Phan*."
 
 #: ../../library/hashlib.rst:788
 msgid ""
 "It uses core algorithm from ChaCha_ cipher designed by *Daniel J.  "
 "Bernstein*."
 msgstr ""
+"Es verwendet den Kernalgorithmus der von *Daniel J. Bernstein* entworfenen "
+"Chiffre ChaCha_."
 
 #: ../../library/hashlib.rst:790
 msgid ""
@@ -938,16 +1317,23 @@ msgid ""
 "*Dmitry Chestnykh* based on C implementation written by *Samuel Neves*. The "
 "documentation was copied from pyblake2_ and written by *Dmitry Chestnykh*."
 msgstr ""
+"Die Implementierung in der Standardbibliothek basiert auf dem Modul "
+"pyblake2_. Es wurde von *Dmitry Chestnykh* auf Basis einer C-Implementierung "
+"von *Samuel Neves* geschrieben. Die Dokumentation wurde aus pyblake2_ "
+"kopiert und von *Dmitry Chestnykh* geschrieben."
 
 #: ../../library/hashlib.rst:794
 msgid "The C code was partly rewritten for Python by *Christian Heimes*."
 msgstr ""
+"Der C-Code wurde teilweise von *Christian Heimes* für Python neu geschrieben."
 
 #: ../../library/hashlib.rst:796
 msgid ""
 "The following public domain dedication applies for both C hash function "
 "implementation, extension code, and this documentation:"
 msgstr ""
+"Die folgende Public-Domain-Widmung gilt sowohl für die Implementierung der "
+"Hash-Funktion in C als auch für den Erweiterungscode und diese Dokumentation:"
 
 #: ../../library/hashlib.rst:799
 msgid ""
@@ -955,6 +1341,9 @@ msgid ""
 "and related and neighboring rights to this software to the public domain "
 "worldwide. This software is distributed without any warranty."
 msgstr ""
+"To the extent possible under law, the author(s) have dedicated all copyright "
+"and related and neighboring rights to this software to the public domain "
+"worldwide. This software is distributed without any warranty."
 
 #: ../../library/hashlib.rst:803
 msgid ""
@@ -962,6 +1351,9 @@ msgid ""
 "with this software. If not, see https://creativecommons.org/publicdomain/"
 "zero/1.0/."
 msgstr ""
+"You should have received a copy of the CC0 Public Domain Dedication along "
+"with this software. If not, see https://creativecommons.org/publicdomain/"
+"zero/1.0/."
 
 #: ../../library/hashlib.rst:807
 msgid ""
@@ -969,96 +1361,107 @@ msgid ""
 "changes to the project and the public domain according to the Creative "
 "Commons Public Domain Dedication 1.0 Universal:"
 msgstr ""
+"Folgende Personen haben bei der Entwicklung geholfen oder ihre Änderungen "
+"gemäß der Creative Commons Public Domain Dedication 1.0 Universal zum "
+"Projekt und zur Public Domain beigetragen:"
 
 #: ../../library/hashlib.rst:811
 msgid "*Alexandr Sokolovskiy*"
-msgstr ""
+msgstr "*Alexandr Sokolovskiy*"
 
 #: ../../library/hashlib.rst:832
 msgid "Module :mod:`hmac`"
-msgstr ""
+msgstr "Module :mod:`hmac`"
 
 #: ../../library/hashlib.rst:833
 msgid "A module to generate message authentication codes using hashes."
 msgstr ""
+"Ein Modul zum Erzeugen von Nachrichtenauthentifizierungscodes mit Hashes."
 
 #: ../../library/hashlib.rst:835
 msgid "Module :mod:`base64`"
-msgstr ""
+msgstr "Module :mod:`base64`"
 
 #: ../../library/hashlib.rst:836
 msgid "Another way to encode binary hashes for non-binary environments."
 msgstr ""
+"Eine weitere Möglichkeit, binäre Hashes für nicht binäre Umgebungen zu "
+"kodieren."
 
 #: ../../library/hashlib.rst:838
 msgid "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.180-4.pdf"
-msgstr ""
+msgstr "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.180-4.pdf"
 
 #: ../../library/hashlib.rst:839
 msgid "The FIPS 180-4 publication on Secure Hash Algorithms."
-msgstr ""
+msgstr "Die FIPS-Veröffentlichung 180-4 zu sicheren Hash-Algorithmen."
 
 #: ../../library/hashlib.rst:841
 msgid "https://csrc.nist.gov/pubs/fips/202/final"
-msgstr ""
+msgstr "https://csrc.nist.gov/pubs/fips/202/final"
 
 #: ../../library/hashlib.rst:842
 msgid "The FIPS 202 publication on the SHA-3 Standard."
-msgstr ""
+msgstr "Die FIPS-Veröffentlichung 202 zum SHA-3-Standard."
 
 #: ../../library/hashlib.rst:844
 msgid "https://www.blake2.net/"
-msgstr ""
+msgstr "https://www.blake2.net/"
 
 #: ../../library/hashlib.rst:845
 msgid "Official BLAKE2 website."
-msgstr ""
+msgstr "Offizielle BLAKE2-Website."
 
 #: ../../library/hashlib.rst:847
 msgid "https://en.wikipedia.org/wiki/Cryptographic_hash_function"
-msgstr ""
+msgstr "https://en.wikipedia.org/wiki/Cryptographic_hash_function"
 
 #: ../../library/hashlib.rst:848
 msgid ""
 "Wikipedia article with information on which algorithms have known issues and "
 "what that means regarding their use."
 msgstr ""
+"Wikipedia-Artikel mit Informationen dazu, bei welchen Algorithmen Probleme "
+"bekannt sind und was das für ihre Verwendung bedeutet."
 
 #: ../../library/hashlib.rst:851
 msgid "https://www.ietf.org/rfc/rfc8018.txt"
-msgstr ""
+msgstr "https://www.ietf.org/rfc/rfc8018.txt"
 
 #: ../../library/hashlib.rst:852
 msgid "PKCS #5: Password-Based Cryptography Specification Version 2.1"
-msgstr ""
+msgstr "PKCS #5: Password-Based Cryptography Specification Version 2.1"
 
 #: ../../library/hashlib.rst:854
 msgid ""
 "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf"
 msgstr ""
+"https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf"
 
 #: ../../library/hashlib.rst:855
 msgid "NIST Recommendation for Password-Based Key Derivation."
-msgstr ""
+msgstr "NIST-Empfehlung zur passwortbasierten Schlüsselableitung."
 
 #: ../../library/hashlib.rst:9
 msgid "message digest, MD5"
-msgstr ""
+msgstr "Message Digest, MD5"
 
 #: ../../library/hashlib.rst:9
 msgid ""
 "secure hash algorithm, SHA1, SHA2, SHA224, SHA256, SHA384, SHA512, SHA3, "
 "Shake, Blake2"
 msgstr ""
+"Secure Hash Algorithm, SHA1, SHA2, SHA224, SHA256, SHA384, SHA512, SHA3, "
+"Shake, Blake2"
 
 #: ../../library/hashlib.rst:50
 msgid "OpenSSL"
-msgstr ""
+msgstr "OpenSSL"
 
 #: ../../library/hashlib.rst:50
 msgid "(use in module hashlib)"
-msgstr ""
+msgstr "(Verwendung im Modul hashlib)"
 
 #: ../../library/hashlib.rst:382
 msgid "blake2b, blake2s"
-msgstr ""
+msgstr "blake2b, blake2s"
