@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:03+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,17 +22,19 @@ msgstr ""
 
 #: ../../library/heapq.rst:2
 msgid ":mod:`!heapq` --- Heap queue algorithm"
-msgstr ""
+msgstr ":mod:`!heapq` --- Heap-Queue-Algorithmus"
 
 #: ../../library/heapq.rst:7
 msgid "**Source code:** :source:`Lib/heapq.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/heapq.py`"
 
 #: ../../library/heapq.rst:11
 msgid ""
 "This module provides an implementation of the heap queue algorithm, also "
 "known as the priority queue algorithm."
 msgstr ""
+"Dieses Modul bietet eine Implementierung des Heap-Queue-Algorithmus, auch "
+"als Prioritätswarteschlangen-Algorithmus bekannt."
 
 #: ../../library/heapq.rst:14
 msgid ""
@@ -40,6 +42,9 @@ msgid ""
 "or equal to any of its children. We refer to this condition as the heap "
 "invariant."
 msgstr ""
+"Min-Heaps sind Binärbäume, bei denen jeder Elternknoten einen Wert hat, der "
+"kleiner oder gleich dem jedes seiner Kinder ist. Diese Bedingung nennen wir "
+"die Heap-Invariante."
 
 #: ../../library/heapq.rst:18
 msgid ""
@@ -49,6 +54,11 @@ msgid ""
 "property of a min-heap is that its smallest element is always the root, "
 "``heap[0]``."
 msgstr ""
+"Für Min-Heaps verwendet diese Implementierung Listen, für die ``heap[k] <= "
+"heap[2*k+1]`` und ``heap[k] <= heap[2*k+2]`` für alle *k* gilt, für die die "
+"verglichenen Elemente existieren. Die Elemente werden ab null gezählt. Die "
+"interessante Eigenschaft eines Min-Heaps ist, dass sein kleinstes Element "
+"immer die Wurzel ``heap[0]`` ist."
 
 #: ../../library/heapq.rst:24
 msgid ""
@@ -59,6 +69,12 @@ msgid ""
 "contains the *largest* element; ``heap.sort(reverse=True)`` maintains the "
 "max-heap invariant."
 msgstr ""
+"Max-Heaps erfüllen die umgekehrte Invariante: Jeder Elternknoten hat einen "
+"Wert, der *größer* ist als der jedes seiner Kinder. Sie sind als Listen "
+"implementiert, für die ``maxheap[2*k+1] <= maxheap[k]`` und ``maxheap[2*k+2] "
+"<= maxheap[k]`` für alle *k* gilt, für die die verglichenen Elemente "
+"existieren. Die Wurzel ``maxheap[0]`` enthält das *größte* Element. "
+"``heap.sort(reverse=True)`` erhält die Max-Heap-Invariante."
 
 #: ../../library/heapq.rst:31
 msgid ""
@@ -70,6 +86,14 @@ msgid ""
 "implementation favors min-heaps as they better correspond to "
 "Python :class:`lists <list>`."
 msgstr ""
+"Die API von :mod:`!heapq` unterscheidet sich in zwei Punkten von Heap-"
+"Algorithmen aus Lehrbüchern: (a) Wir verwenden nullbasierte Indizierung. "
+"Dadurch ist die Beziehung zwischen dem Index eines Knotens und den Indizes "
+"seiner Kinder etwas weniger offensichtlich, das passt aber besser, da Python "
+"nullbasierte Indizierung verwendet. (b) Lehrbücher konzentrieren sich oft "
+"auf Max-Heaps, weil sie sich für das Sortieren an Ort und Stelle eignen. "
+"Unsere Implementierung bevorzugt Min-Heaps, weil sie besser zu "
+"Python-:class:`Listen <list>` passen."
 
 #: ../../library/heapq.rst:38
 msgid ""
@@ -77,12 +101,17 @@ msgid ""
 "without surprises: ``heap[0]`` is the smallest item, and ``heap.sort()`` "
 "maintains the heap invariant!"
 msgstr ""
+"Diese beiden Punkte ermöglichen es, den Heap ohne Überraschungen als "
+"reguläre Python-Liste zu betrachten: ``heap[0]`` ist das kleinste Element, "
+"und ``heap.sort()`` erhält die Heap-Invariante!"
 
 #: ../../library/heapq.rst:42
 msgid ""
 "Like :meth:`list.sort`, this implementation uses only the ``<`` operator for "
 "comparisons, for both min-heaps and max-heaps."
 msgstr ""
+"Wie :meth:`list.sort` verwendet diese Implementierung für Vergleiche nur den "
+"Operator ``<``, sowohl bei Min-Heaps als auch bei Max-Heaps."
 
 #: ../../library/heapq.rst:45
 msgid ""
@@ -90,6 +119,9 @@ msgid ""
 "generally refers to a min-heap. The API for max-heaps is named using a "
 "``_max``  suffix."
 msgstr ""
+"In der API unten und in dieser Dokumentation bezeichnet der Begriff *Heap* "
+"ohne Zusatz im Allgemeinen einen Min-Heap. Die API für Max-Heaps trägt das "
+"Suffix ``_max``."
 
 #: ../../library/heapq.rst:49
 msgid ""
@@ -97,19 +129,25 @@ msgid ""
 "list into a min-heap or max-heap using the :func:`heapify` "
 "or :func:`heapify_max` functions, respectively."
 msgstr ""
+"Um einen Heap zu erstellen, verwende eine mit ``[]`` initialisierte Liste "
+"oder wandle eine vorhandene Liste mit den Funktionen :func:`heapify` "
+"bzw. :func:`heapify_max` in einen Min-Heap bzw. Max-Heap um."
 
 #: ../../library/heapq.rst:53
 msgid "The following functions are provided for min-heaps:"
-msgstr ""
+msgstr "Für Min-Heaps stehen folgende Funktionen bereit:"
 
 #: ../../library/heapq.rst:58
 msgid "Transform list *x* into a min-heap, in-place, in linear time."
 msgstr ""
+"Wandelt die Liste *x* an Ort und Stelle in linearer Zeit in einen Min-Heap "
+"um."
 
 #: ../../library/heapq.rst:63
 msgid ""
 "Push the value *item* onto the *heap*, maintaining the min-heap invariant."
 msgstr ""
+"Legt den Wert *item* auf den *heap* und erhält dabei die Min-Heap-Invariante."
 
 #: ../../library/heapq.rst:68
 msgid ""
@@ -117,6 +155,10 @@ msgid ""
 "invariant.  If the heap is empty, :exc:`IndexError` is raised.  To access "
 "the smallest item without popping it, use ``heap[0]``."
 msgstr ""
+"Entnimmt das kleinste Element aus dem *heap* und gibt es zurück, wobei die "
+"Min-Heap-Invariante erhalten bleibt. Ist der Heap leer, "
+"wird :exc:`IndexError` ausgelöst. Um auf das kleinste Element zuzugreifen, "
+"ohne es zu entnehmen, verwende ``heap[0]``."
 
 #: ../../library/heapq.rst:75
 msgid ""
@@ -124,6 +166,9 @@ msgid ""
 "*heap*.  The combined action runs more efficiently than :func:`heappush` "
 "followed by a separate call to :func:`heappop`."
 msgstr ""
+"Legt *item* auf den Heap, entnimmt dann das kleinste Element aus dem *heap* "
+"und gibt es zurück. Die kombinierte Aktion läuft effizienter "
+"als :func:`heappush`, gefolgt von einem separaten Aufruf von :func:`heappop`."
 
 #: ../../library/heapq.rst:82
 msgid ""
@@ -131,6 +176,9 @@ msgid ""
 "*item*. The heap size doesn't change. If the heap is "
 "empty, :exc:`IndexError` is raised."
 msgstr ""
+"Entnimmt das kleinste Element aus dem *heap*, gibt es zurück und legt "
+"außerdem das neue *item* auf den Heap. Die Größe des Heaps ändert sich "
+"nicht. Ist der Heap leer, wird :exc:`IndexError` ausgelöst."
 
 #: ../../library/heapq.rst:85
 msgid ""
@@ -139,6 +187,10 @@ msgid ""
 "heap. The pop/push combination always returns an element from the heap and "
 "replaces it with *item*."
 msgstr ""
+"Diese Operation in einem Schritt ist effizienter als :func:`heappop`, "
+"gefolgt von :func:`heappush`, und kann bei einem Heap fester Größe besser "
+"geeignet sein. Die Kombination aus Entnehmen und Ablegen gibt immer ein "
+"Element aus dem Heap zurück und ersetzt es durch *item*."
 
 #: ../../library/heapq.rst:90
 msgid ""
@@ -147,20 +199,28 @@ msgid ""
 "combination returns the smaller of the two values, leaving the larger value "
 "on the heap."
 msgstr ""
+"Der zurückgegebene Wert kann größer sein als das hinzugefügte *item*. Ist "
+"das unerwünscht, verwende stattdessen :func:`heappushpop`. Dessen "
+"Kombination aus Ablegen und Entnehmen gibt den kleineren der beiden Werte "
+"zurück und lässt den größeren auf dem Heap."
 
 #: ../../library/heapq.rst:96
 msgid "For max-heaps, the following functions are provided:"
-msgstr ""
+msgstr "Für Max-Heaps stehen folgende Funktionen bereit:"
 
 #: ../../library/heapq.rst:101
 msgid "Transform list *x* into a max-heap, in-place, in linear time."
 msgstr ""
+"Wandelt die Liste *x* an Ort und Stelle in linearer Zeit in einen Max-Heap "
+"um."
 
 #: ../../library/heapq.rst:108
 msgid ""
 "Push the value *item* onto the max-heap *heap*, maintaining the max-heap "
 "invariant."
 msgstr ""
+"Legt den Wert *item* auf den Max-Heap *heap* und erhält dabei die Max-Heap-"
+"Invariante."
 
 #: ../../library/heapq.rst:116
 msgid ""
@@ -168,6 +228,10 @@ msgid ""
 "max-heap invariant.  If the max-heap is empty, :exc:`IndexError` is raised. "
 "To access the largest item without popping it, use ``maxheap[0]``."
 msgstr ""
+"Entnimmt das größte Element aus dem Max-Heap *heap* und gibt es zurück, "
+"wobei die Max-Heap-Invariante erhalten bleibt. Ist der Max-Heap leer, "
+"wird :exc:`IndexError` ausgelöst. Um auf das größte Element zuzugreifen, "
+"ohne es zu entnehmen, verwende ``maxheap[0]``."
 
 #: ../../library/heapq.rst:125
 msgid ""
@@ -175,6 +239,10 @@ msgid ""
 "from *heap*. The combined action runs more efficiently "
 "than :func:`heappush_max` followed by a separate call to :func:`heappop_max`."
 msgstr ""
+"Legt *item* auf den Max-Heap *heap*, entnimmt dann das größte Element aus "
+"*heap* und gibt es zurück. Die kombinierte Aktion läuft effizienter "
+"als :func:`heappush_max`, gefolgt von einem separaten Aufruf "
+"von :func:`heappop_max`."
 
 #: ../../library/heapq.rst:135
 msgid ""
@@ -182,16 +250,23 @@ msgid ""
 "new *item*. The max-heap size doesn't change. If the max-heap is "
 "empty, :exc:`IndexError` is raised."
 msgstr ""
+"Entnimmt das größte Element aus dem Max-Heap *heap*, gibt es zurück und legt "
+"außerdem das neue *item* auf den Heap. Die Größe des Max-Heaps ändert sich "
+"nicht. Ist der Max-Heap leer, wird :exc:`IndexError` ausgelöst."
 
 #: ../../library/heapq.rst:140
 msgid ""
 "The value returned may be smaller than the *item* added.  Refer to the "
 "analogous function :func:`heapreplace` for detailed usage notes."
 msgstr ""
+"Der zurückgegebene Wert kann kleiner sein als das hinzugefügte *item*. "
+"Ausführliche Hinweise zur Verwendung findest du bei der entsprechenden "
+"Funktion :func:`heapreplace`."
 
 #: ../../library/heapq.rst:146
 msgid "The module also offers three general purpose functions based on heaps."
 msgstr ""
+"Das Modul bietet außerdem drei allgemeine Funktionen auf Basis von Heaps."
 
 #: ../../library/heapq.rst:151
 msgid ""
@@ -199,6 +274,10 @@ msgid ""
 "timestamped entries from multiple log files).  Returns an :term:`iterator` "
 "over the sorted values."
 msgstr ""
+"Führt mehrere sortierte Eingaben zu einer einzigen sortierten Ausgabe "
+"zusammen (zum Beispiel, um Einträge mit Zeitstempel aus mehreren Logdateien "
+"zusammenzuführen). Gibt einen :term:`Iterator <iterator>` über die "
+"sortierten Werte zurück."
 
 #: ../../library/heapq.rst:155
 msgid ""
@@ -206,6 +285,9 @@ msgid ""
 "does not pull the data into memory all at once, and assumes that each of the "
 "input streams is already sorted (smallest to largest)."
 msgstr ""
+"Ähnlich wie ``sorted(itertools.chain(*iterables))``, gibt aber ein Iterable "
+"zurück, lädt die Daten nicht auf einmal in den Speicher und setzt voraus, "
+"dass jeder Eingabestrom bereits sortiert ist (vom kleinsten zum größten)."
 
 #: ../../library/heapq.rst:159
 msgid ""
@@ -220,6 +302,9 @@ msgid ""
 "extract a comparison key from each input element.  The default value is "
 "``None`` (compare the elements directly)."
 msgstr ""
+"*key* gibt eine :term:`Schlüsselfunktion <key function>` mit einem Argument "
+"an, mit der aus jedem Eingabeelement ein Vergleichsschlüssel gewonnen wird. "
+"Der Standardwert ist ``None`` (die Elemente werden direkt verglichen)."
 
 #: ../../library/heapq.rst:165
 msgid ""
@@ -228,10 +313,15 @@ msgid ""
 "to ``sorted(itertools.chain(*iterables), reverse=True)``, all iterables must "
 "be sorted from largest to smallest."
 msgstr ""
+"*reverse* ist ein boolescher Wert. Ist er ``True``, werden die "
+"Eingabeelemente so zusammengeführt, als wäre jeder Vergleich umgekehrt. Um "
+"ein ähnliches Verhalten wie ``sorted(itertools.chain(*iterables), "
+"reverse=True)`` zu erreichen, müssen alle Iterables vom größten zum "
+"kleinsten sortiert sein."
 
 #: ../../library/heapq.rst:170
 msgid "Added the optional *key* and *reverse* parameters."
-msgstr ""
+msgstr "Optionale Parameter *key* und *reverse* hinzugefügt."
 
 #: ../../library/heapq.rst:176
 msgid ""
@@ -241,6 +331,11 @@ msgid ""
 "example, ``key=str.lower``).  Equivalent to:  ``sorted(iterable, key=key, "
 "reverse=True)[:n]``."
 msgstr ""
+"Gibt eine Liste mit den *n* größten Elementen aus dem durch *iterable* "
+"definierten Datenbestand zurück. Falls angegeben, ist *key* eine Funktion "
+"mit einem Argument, mit der aus jedem Element von *iterable* ein "
+"Vergleichsschlüssel gewonnen wird (zum Beispiel ``key=str.lower``). "
+"Entspricht ``sorted(iterable, key=key, reverse=True)[:n]``."
 
 #: ../../library/heapq.rst:185
 msgid ""
@@ -250,6 +345,11 @@ msgid ""
 "example, ``key=str.lower``).  Equivalent to:  ``sorted(iterable, key=key)"
 "[:n]``."
 msgstr ""
+"Gibt eine Liste mit den *n* kleinsten Elementen aus dem durch *iterable* "
+"definierten Datenbestand zurück. Falls angegeben, ist *key* eine Funktion "
+"mit einem Argument, mit der aus jedem Element von *iterable* ein "
+"Vergleichsschlüssel gewonnen wird (zum Beispiel ``key=str.lower``). "
+"Entspricht ``sorted(iterable, key=key)[:n]``."
 
 #: ../../library/heapq.rst:191
 msgid ""
@@ -259,10 +359,15 @@ msgid ""
 "and :func:`max` functions.  If repeated usage of these functions is "
 "required, consider turning the iterable into an actual heap."
 msgstr ""
+"Die letzten beiden Funktionen arbeiten am besten bei kleineren Werten von "
+"*n*. Bei größeren Werten ist es effizienter, die Funktion :func:`sorted` zu "
+"verwenden. Bei ``n==1`` ist es außerdem effizienter, die integrierten "
+"Funktionen :func:`min` und :func:`max` zu verwenden. Werden diese Funktionen "
+"wiederholt benötigt, erwäge, das Iterable in einen echten Heap umzuwandeln."
 
 #: ../../library/heapq.rst:199
 msgid "Basic Examples"
-msgstr ""
+msgstr "Grundlegende Beispiele"
 
 #: ../../library/heapq.rst:201
 msgid ""
@@ -270,6 +375,9 @@ msgid ""
 "pushing all values onto a heap and then popping off the smallest values one "
 "at a time::"
 msgstr ""
+"Ein `Heapsort <https://en.wikipedia.org/wiki/Heapsort>`_ lässt sich "
+"implementieren, indem man alle Werte auf einen Heap legt und dann die "
+"kleinsten Werte einzeln entnimmt::"
 
 #: ../../library/heapq.rst:205
 msgid ""
@@ -282,18 +390,30 @@ msgid ""
 ">>> heapsort([1, 3, 5, 7, 9, 2, 4, 6, 8, 0])\n"
 "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
 msgstr ""
+">>> def heapsort(iterable):\n"
+"...     h = []\n"
+"...     for value in iterable:\n"
+"...         heappush(h, value)\n"
+"...     return [heappop(h) for i in range(len(h))]\n"
+"...\n"
+">>> heapsort([1, 3, 5, 7, 9, 2, 4, 6, 8, 0])\n"
+"[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
 
 #: ../../library/heapq.rst:214
 msgid ""
 "This is similar to ``sorted(iterable)``, but unlike :func:`sorted`, this "
 "implementation is not stable."
 msgstr ""
+"Das ähnelt ``sorted(iterable)``, aber anders als :func:`sorted` ist diese "
+"Implementierung nicht stabil."
 
 #: ../../library/heapq.rst:217
 msgid ""
 "Heap elements can be tuples.  This is useful for assigning comparison values "
 "(such as task priorities) alongside the main record being tracked::"
 msgstr ""
+"Heap-Elemente können Tupel sein. Das ist nützlich, um neben dem eigentlichen "
+"Datensatz Vergleichswerte (etwa Task-Prioritäten) zuzuordnen::"
 
 #: ../../library/heapq.rst:220
 msgid ""
@@ -305,10 +425,17 @@ msgid ""
 ">>> heappop(h)\n"
 "(1, 'write spec')"
 msgstr ""
+">>> h = []\n"
+">>> heappush(h, (5, 'write code'))\n"
+">>> heappush(h, (7, 'release product'))\n"
+">>> heappush(h, (1, 'write spec'))\n"
+">>> heappush(h, (3, 'create tests'))\n"
+">>> heappop(h)\n"
+"(1, 'write spec')"
 
 #: ../../library/heapq.rst:230
 msgid "Other Applications"
-msgstr ""
+msgstr "Weitere Anwendungen"
 
 #: ../../library/heapq.rst:232
 msgid ""
@@ -318,6 +445,12 @@ msgid ""
 "running median is an `online algorithm <https://en.wikipedia.org/wiki/"
 "Online_algorithm>`_ that updates continuously as new data arrives."
 msgstr ""
+"`Mediane <https://en.wikipedia.org/wiki/Median>`_ sind ein Maß für die "
+"zentrale Tendenz einer Zahlenmenge. Bei durch Ausreißer verzerrten "
+"Verteilungen liefert der Median eine stabilere Schätzung als der "
+"Durchschnitt (arithmetisches Mittel). Ein laufender Median ist ein `Online-"
+"Algorithmus <https://en.wikipedia.org/wiki/Online_algorithm>`_, der sich "
+"laufend aktualisiert, wenn neue Daten eintreffen."
 
 #: ../../library/heapq.rst:239
 msgid ""
@@ -327,6 +460,11 @@ msgid ""
 "average of the tops of the two heaps; otherwise, the median is at the top of "
 "the larger heap::"
 msgstr ""
+"Ein laufender Median lässt sich effizient implementieren, indem man zwei "
+"Heaps im Gleichgewicht hält: einen Max-Heap für Werte am oder unter dem "
+"Mittelpunkt und einen Min-Heap für Werte über dem Mittelpunkt. Sind beide "
+"Heaps gleich groß, ist der neue Median der Durchschnitt der Spitzen beider "
+"Heaps, sonst liegt der Median an der Spitze des größeren Heaps::"
 
 #: ../../library/heapq.rst:245
 msgid ""
@@ -344,6 +482,19 @@ msgid ""
 "            heappush(hi, heappushpop_max(lo, x))\n"
 "            yield (lo[0] + hi[0]) / 2"
 msgstr ""
+"def running_median(iterable):\n"
+"    \"Yields the cumulative median of values seen so far.\"\n"
+"\n"
+"    lo = []  # max-heap\n"
+"    hi = []  # min-heap (same size as or one smaller than lo)\n"
+"\n"
+"    for x in iterable:\n"
+"        if len(lo) == len(hi):\n"
+"            heappush_max(lo, heappushpop(hi, x))\n"
+"            yield lo[0]\n"
+"        else:\n"
+"            heappush(hi, heappushpop_max(lo, x))\n"
+"            yield (lo[0] + hi[0]) / 2"
 
 #: ../../library/heapq.rst:259
 msgid "For example::"
@@ -354,40 +505,54 @@ msgid ""
 ">>> list(running_median([5.0, 9.0, 4.0, 12.0, 8.0, 9.0]))\n"
 "[5.0, 7.0, 5.0, 7.0, 8.0, 8.5]"
 msgstr ""
+">>> list(running_median([5.0, 9.0, 4.0, 12.0, 8.0, 9.0]))\n"
+"[5.0, 7.0, 5.0, 7.0, 8.0, 8.5]"
 
 #: ../../library/heapq.rst:266
 msgid "Priority Queue Implementation Notes"
-msgstr ""
+msgstr "Hinweise zur Implementierung einer Prioritätswarteschlange"
 
 #: ../../library/heapq.rst:268
 msgid ""
 "A `priority queue <https://en.wikipedia.org/wiki/Priority_queue>`_ is common "
 "use for a heap, and it presents several implementation challenges:"
 msgstr ""
+"Eine `Prioritätswarteschlange <https://en.wikipedia.org/wiki/"
+"Priority_queue>`_ ist eine häufige Anwendung eines Heaps und bringt mehrere "
+"Herausforderungen bei der Implementierung mit sich:"
 
 #: ../../library/heapq.rst:271
 msgid ""
 "Sort stability:  how do you get two tasks with equal priorities to be "
 "returned in the order they were originally added?"
 msgstr ""
+"Stabilität der Sortierung: Wie erreicht man, dass zwei Tasks mit gleicher "
+"Priorität in der Reihenfolge zurückgegeben werden, in der sie ursprünglich "
+"hinzugefügt wurden?"
 
 #: ../../library/heapq.rst:274
 msgid ""
 "Tuple comparison breaks for (priority, task) pairs if the priorities are "
 "equal and the tasks do not have a default comparison order."
 msgstr ""
+"Der Tupelvergleich bei Paaren (Priorität, Task) bricht zusammen, wenn die "
+"Prioritäten gleich sind und die Tasks keine Standard-Vergleichsordnung haben."
 
 #: ../../library/heapq.rst:277
 msgid ""
 "If the priority of a task changes, how do you move it to a new position in "
 "the heap?"
 msgstr ""
+"Wie verschiebt man eine Task an eine neue Position im Heap, wenn sich ihre "
+"Priorität ändert?"
 
 #: ../../library/heapq.rst:280
 msgid ""
 "Or if a pending task needs to be deleted, how do you find it and remove it "
 "from the queue?"
 msgstr ""
+"Oder wie findet man eine ausstehende Task und entfernt sie aus der Queue, "
+"wenn sie gelöscht werden muss?"
 
 #: ../../library/heapq.rst:283
 msgid ""
@@ -397,6 +562,12 @@ msgid ""
 "returned in the order they were added. And since no two entry counts are the "
 "same, the tuple comparison will never attempt to directly compare two tasks."
 msgstr ""
+"Eine Lösung für die ersten beiden Herausforderungen ist, Einträge als Liste "
+"aus 3 Elementen zu speichern: Priorität, Eintragszähler und Task. Der "
+"Eintragszähler dient als Entscheidungshilfe bei Gleichstand, sodass zwei "
+"Tasks mit gleicher Priorität in der Reihenfolge zurückgegeben werden, in der "
+"sie hinzugefügt wurden. Und da keine zwei Eintragszähler gleich sind, "
+"versucht der Tupelvergleich nie, zwei Tasks direkt zu vergleichen."
 
 #: ../../library/heapq.rst:289
 msgid ""
@@ -404,6 +575,9 @@ msgid ""
 "wrapper class that ignores the task item and only compares the priority "
 "field::"
 msgstr ""
+"Eine andere Lösung für das Problem nicht vergleichbarer Tasks ist eine "
+"Wrapper-Klasse, die das Task-Element ignoriert und nur das Prioritätsfeld "
+"vergleicht::"
 
 #: ../../library/heapq.rst:292
 msgid ""
@@ -415,6 +589,13 @@ msgid ""
 "    priority: int\n"
 "    item: Any=field(compare=False)"
 msgstr ""
+"from dataclasses import dataclass, field\n"
+"from typing import Any\n"
+"\n"
+"@dataclass(order=True)\n"
+"class PrioritizedItem:\n"
+"    priority: int\n"
+"    item: Any=field(compare=False)"
 
 #: ../../library/heapq.rst:300
 msgid ""
@@ -422,6 +603,10 @@ msgid ""
 "changes to its priority or removing it entirely.  Finding a task can be done "
 "with a dictionary pointing to an entry in the queue."
 msgstr ""
+"Die übrigen Herausforderungen drehen sich darum, eine ausstehende Task zu "
+"finden und ihre Priorität zu ändern oder sie ganz zu entfernen. Eine Task "
+"lässt sich mit einem Dictionary finden, das auf einen Eintrag in der Queue "
+"zeigt."
 
 #: ../../library/heapq.rst:304
 msgid ""
@@ -429,6 +614,10 @@ msgid ""
 "would break the heap structure invariants.  So, a possible solution is to "
 "mark the entry as removed and add a new entry with the revised priority::"
 msgstr ""
+"Den Eintrag zu entfernen oder seine Priorität zu ändern, ist schwieriger, "
+"weil das die Invarianten der Heap-Struktur verletzen würde. Eine mögliche "
+"Lösung ist daher, den Eintrag als entfernt zu markieren und einen neuen "
+"Eintrag mit der geänderten Priorität hinzuzufügen::"
 
 #: ../../library/heapq.rst:308
 msgid ""
@@ -460,10 +649,37 @@ msgid ""
 "            return task\n"
 "    raise KeyError('pop from an empty priority queue')"
 msgstr ""
+"pq = []                         # list of entries arranged in a heap\n"
+"entry_finder = {}               # mapping of tasks to entries\n"
+"REMOVED = '<removed-task>'      # placeholder for a removed task\n"
+"counter = itertools.count()     # unique sequence count\n"
+"\n"
+"def add_task(task, priority=0):\n"
+"    'Add a new task or update the priority of an existing task'\n"
+"    if task in entry_finder:\n"
+"        remove_task(task)\n"
+"    count = next(counter)\n"
+"    entry = [priority, count, task]\n"
+"    entry_finder[task] = entry\n"
+"    heappush(pq, entry)\n"
+"\n"
+"def remove_task(task):\n"
+"    'Mark an existing task as REMOVED.  Raise KeyError if not found.'\n"
+"    entry = entry_finder.pop(task)\n"
+"    entry[-1] = REMOVED\n"
+"\n"
+"def pop_task():\n"
+"    'Remove and return the lowest priority task. Raise KeyError if empty.'\n"
+"    while pq:\n"
+"        priority, count, task = heappop(pq)\n"
+"        if task is not REMOVED:\n"
+"            del entry_finder[task]\n"
+"            return task\n"
+"    raise KeyError('pop from an empty priority queue')"
 
 #: ../../library/heapq.rst:338
 msgid "Theory"
-msgstr ""
+msgstr "Theorie"
 
 #: ../../library/heapq.rst:340
 msgid ""
@@ -472,16 +688,22 @@ msgid ""
 "elements are considered to be infinite.  The interesting property of a heap "
 "is that ``a[0]`` is always its smallest element."
 msgstr ""
+"Heaps sind Arrays, für die ``a[k] <= a[2*k+1]`` und ``a[k] <= a[2*k+2]`` für "
+"alle *k* gilt, wobei die Elemente ab 0 gezählt werden. Für den Vergleich "
+"gelten nicht existierende Elemente als unendlich. Die interessante "
+"Eigenschaft eines Heaps ist, dass ``a[0]`` immer sein kleinstes Element ist."
 
 #: ../../library/heapq.rst:345
 msgid ""
 "The strange invariant above is meant to be an efficient memory "
 "representation for a tournament.  The numbers below are *k*, not ``a[k]``:"
 msgstr ""
+"Die merkwürdige Invariante oben soll eine speichereffiziente Darstellung "
+"eines Turniers sein. Die Zahlen unten sind *k*, nicht ``a[k]``:"
 
 #: ../../library/heapq.rst:348
 msgid "Example (min-heap) binary tree."
-msgstr ""
+msgstr "Beispiel für einen Binärbaum (Min-Heap)."
 
 #: ../../library/heapq.rst:353
 msgid ""
@@ -495,6 +717,16 @@ msgid ""
 "two cells it tops contain three different items, but the top cell \"wins\" "
 "over the two topped cells."
 msgstr ""
+"Im Baum oben steht jede Zelle *k* über ``2*k+1`` und ``2*k+2``. In einem "
+"üblichen K.-o.-Turnier, wie wir es aus dem Sport kennen, ist jede Zelle der "
+"Sieger über die beiden Zellen darunter, und wir können den Sieger durch den "
+"Baum zurückverfolgen, um alle seine Gegner zu sehen. In vielen "
+"Computeranwendungen solcher Turniere müssen wir die Geschichte eines Siegers "
+"aber nicht nachverfolgen. Um speichereffizienter zu sein, versuchen wir, "
+"einen aufsteigenden Sieger durch etwas anderes auf einer tieferen Ebene zu "
+"ersetzen. Die Regel lautet dann, dass eine Zelle und die beiden Zellen "
+"darunter drei verschiedene Elemente enthalten, die obere Zelle aber über die "
+"beiden unteren „gewinnt“."
 
 #: ../../library/heapq.rst:362
 msgid ""
@@ -506,6 +738,14 @@ msgid ""
 "logarithmic on the total number of items in the tree. By iterating over all "
 "items, you get an *O*\\ (*n* log *n*) sort."
 msgstr ""
+"Wird diese Heap-Invariante jederzeit eingehalten, ist Index 0 eindeutig der "
+"Gesamtsieger. Der algorithmisch einfachste Weg, ihn zu entfernen und den "
+"„nächsten“ Sieger zu finden, ist, einen Verlierer (sagen wir Zelle 30 im "
+"Diagramm oben) an Position 0 zu setzen und diese neue 0 dann durch den Baum "
+"nach unten sickern zu lassen, wobei Werte getauscht werden, bis die "
+"Invariante wiederhergestellt ist. Das ist offensichtlich logarithmisch in "
+"der Gesamtzahl der Elemente im Baum. Iteriert man über alle Elemente, erhält "
+"man eine Sortierung in *O*\\ (*n* log *n*)."
 
 #: ../../library/heapq.rst:369
 msgid ""
@@ -518,6 +758,15 @@ msgid ""
 "they can easily go into the heap.  So, a heap is a good structure for "
 "implementing schedulers (this is what I used for my MIDI sequencer :-)."
 msgstr ""
+"Eine schöne Eigenschaft dieser Sortierung ist, dass man effizient neue "
+"Elemente einfügen kann, während die Sortierung läuft, sofern die eingefügten "
+"Elemente nicht „besser“ sind als das zuletzt entnommene Element an Position "
+"0. Das ist besonders in Simulationen nützlich, wo der Baum alle eingehenden "
+"Ereignisse enthält und die Bedingung „gewinnen“ die kleinste geplante Zeit "
+"bedeutet. Plant ein Ereignis andere Ereignisse zur Ausführung ein, liegen "
+"diese in der Zukunft und können daher leicht in den Heap. Ein Heap ist also "
+"eine gute Struktur zur Implementierung von Schedulern (dafür habe ich ihn in "
+"meinem MIDI-Sequenzer verwendet :-)."
 
 #: ../../library/heapq.rst:378
 msgid ""
@@ -527,6 +776,12 @@ msgid ""
 "average case. However, there are other representations which are more "
 "efficient overall, yet the worst cases might be terrible."
 msgstr ""
+"Verschiedene Strukturen zur Implementierung von Schedulern wurden "
+"ausführlich untersucht, und Heaps eignen sich gut dafür, da sie einigermaßen "
+"schnell sind, die Geschwindigkeit nahezu konstant ist und der schlechteste "
+"Fall sich kaum vom Durchschnittsfall unterscheidet. Es gibt aber andere "
+"Darstellungen, die insgesamt effizienter sind, deren schlechteste Fälle aber "
+"furchtbar sein können."
 
 #: ../../library/heapq.rst:384
 msgid ""
@@ -541,6 +796,16 @@ msgid ""
 "which are twice the size of the memory for random input, and much better for "
 "input fuzzily ordered."
 msgstr ""
+"Heaps sind auch beim Sortieren großer Datenmengen auf der Festplatte sehr "
+"nützlich. Ihr wisst wahrscheinlich alle, dass eine große Sortierung „Runs“ "
+"erzeugt (vorsortierte Folgen, deren Größe meist von der Größe des "
+"Arbeitsspeichers abhängt), gefolgt von Mischdurchläufen für diese Runs, "
+"wobei das Mischen oft sehr geschickt organisiert ist [#]_. Es ist sehr "
+"wichtig, dass die erste Sortierung möglichst lange Runs erzeugt. Turniere "
+"sind ein guter Weg dahin. Nutzt man den gesamten verfügbaren Speicher für "
+"ein Turnier und ersetzt und versickert Elemente, die zum aktuellen Run "
+"passen, erzeugt man bei zufälliger Eingabe Runs, die doppelt so groß sind "
+"wie der Speicher, und bei grob vorsortierter Eingabe noch viel größere."
 
 #: ../../library/heapq.rst:394
 msgid ""
@@ -552,12 +817,23 @@ msgid ""
 "the first heap is melting.  When the first heap completely vanishes, you "
 "switch heaps and start a new run.  Clever and quite effective!"
 msgstr ""
+"Gibt man außerdem das Element an Position 0 auf die Festplatte aus und "
+"erhält eine Eingabe, die nicht ins aktuelle Turnier passt (weil der Wert "
+"über den zuletzt ausgegebenen Wert „gewinnt“), kann sie nicht in den Heap, "
+"und der Heap wird kleiner. Der frei gewordene Speicher könnte sofort "
+"geschickt wiederverwendet werden, um schrittweise einen zweiten Heap "
+"aufzubauen, der genau so schnell wächst, wie der erste schrumpft. "
+"Verschwindet der erste Heap vollständig, tauscht man die Heaps und beginnt "
+"einen neuen Run. Clever und recht wirkungsvoll!"
 
 #: ../../library/heapq.rst:402
 msgid ""
 "In a word, heaps are useful memory structures to know.  I use them in a few "
 "applications, and I think it is good to keep a 'heap' module around. :-)"
 msgstr ""
+"Kurz gesagt: Heaps sind nützliche Speicherstrukturen, die man kennen sollte. "
+"Ich verwende sie in einigen Anwendungen und finde es gut, ein Modul „heap“ "
+"zur Hand zu haben. :-)"
 
 #: ../../library/heapq.rst:406
 msgid "Footnotes"
@@ -575,3 +851,12 @@ msgid ""
 "Believe me, real good tape sorts were quite spectacular to watch! From all "
 "times, sorting has always been a Great Art! :-)"
 msgstr ""
+"Die heute üblichen Algorithmen zum Ausgleich auf Festplatten sind eher "
+"lästig als clever, eine Folge der Suchfähigkeiten von Festplatten. Bei "
+"Geräten, die nicht suchen können, etwa großen Bandlaufwerken, sah das ganz "
+"anders aus, und man musste sehr geschickt sein, um (lange im Voraus) "
+"sicherzustellen, dass jede Bandbewegung so wirkungsvoll wie möglich ist "
+"(also am besten zum „Fortschritt“ des Mischens beiträgt). Manche Bänder "
+"konnten sogar rückwärts lesen, was ebenfalls genutzt wurde, um die "
+"Rückspulzeit zu sparen. Glaubt mir, wirklich gute Bandsortierungen waren ein "
+"echtes Spektakel! Sortieren war schon immer eine hohe Kunst! :-)"
