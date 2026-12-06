@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:11+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,16 +24,19 @@ msgstr ""
 msgid ""
 ":mod:`!concurrent.interpreters` --- Multiple interpreters in the same process"
 msgstr ""
+":mod:`!concurrent.interpreters` --- Mehrere Interpreter im selben Prozess"
 
 #: ../../library/concurrent.interpreters.rst:9
 msgid "**Source code:** :source:`Lib/concurrent/interpreters`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/concurrent/interpreters`"
 
 #: ../../library/concurrent.interpreters.rst:13
 msgid ""
 "The :mod:`!concurrent.interpreters` module constructs higher-level "
 "interfaces on top of the lower level :mod:`!_interpreters` module."
 msgstr ""
+"Das Modul :mod:`!concurrent.interpreters` baut Schnittstellen auf höherer "
+"Ebene auf dem Modul :mod:`!_interpreters` der niedrigeren Ebene auf."
 
 #: ../../library/concurrent.interpreters.rst:16
 msgid ""
@@ -42,6 +45,10 @@ msgid ""
 "mostly involves switching to an interpreter (in the current thread) and "
 "calling a function in that execution context."
 msgstr ""
+"Das Modul soll vor allem eine grundlegende API bereitstellen, um Interpreter "
+"(auch „Subinterpreter“ genannt) zu verwalten und Dinge darin auszuführen. "
+"Ausführen bedeutet dabei meist, (im aktuellen Thread) zu einem Interpreter "
+"zu wechseln und in diesem Ausführungskontext eine Funktion aufzurufen."
 
 #: ../../library/concurrent.interpreters.rst:21
 msgid ""
@@ -50,66 +57,78 @@ msgid ""
 "is available separately through :mod:`threads <threading>` -- see `below "
 "<interp-concurrency_>`_."
 msgstr ""
+"Für Nebenläufigkeit bieten Interpreter selbst (und dieses Modul) kaum mehr "
+"als Isolation, die für sich allein nicht nützlich ist. Echte Nebenläufigkeit "
+"gibt es separat über :mod:`Threads <threading>` -- siehe `below <interp-"
+"concurrency_>`_."
 
 #: ../../library/concurrent.interpreters.rst:28
 msgid ":class:`~concurrent.futures.InterpreterPoolExecutor`"
-msgstr ""
+msgstr ":class:`~concurrent.futures.InterpreterPoolExecutor`"
 
 #: ../../library/concurrent.interpreters.rst:29
 msgid "Combines threads with interpreters in a familiar interface."
-msgstr ""
+msgstr "Kombiniert Threads und Interpreter in einer vertrauten Schnittstelle."
 
 #: ../../library/concurrent.interpreters.rst:33
 msgid ":ref:`isolating-extensions-howto`"
-msgstr ""
+msgstr ":ref:`isolating-extensions-howto`"
 
 #: ../../library/concurrent.interpreters.rst:34
 msgid "How to update an extension module to support multiple interpreters."
 msgstr ""
+"Wie man ein Erweiterungsmodul so anpasst, dass es mehrere Interpreter "
+"unterstützt."
 
 #: ../../library/concurrent.interpreters.rst:36
 msgid ":pep:`554`"
-msgstr ""
+msgstr ":pep:`554`"
 
 #: ../../library/concurrent.interpreters.rst:38
 msgid ":pep:`734`"
-msgstr ""
+msgstr ":pep:`734`"
 
 #: ../../library/concurrent.interpreters.rst:40
 msgid ":pep:`684`"
-msgstr ""
+msgstr ":pep:`684`"
 
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/concurrent.interpreters.rst:48
 msgid "Key details"
-msgstr ""
+msgstr "Wichtige Details"
 
 #: ../../library/concurrent.interpreters.rst:50
 msgid ""
 "Before we dive in further, there are a small number of details to keep in "
 "mind about using multiple interpreters:"
 msgstr ""
+"Bevor wir tiefer einsteigen, gibt es ein paar Details, die du bei der "
+"Verwendung mehrerer Interpreter im Hinterkopf behalten solltest:"
 
 #: ../../library/concurrent.interpreters.rst:53
 msgid "`isolated <interp-isolation_>`_, by default"
-msgstr ""
+msgstr "standardmäßig `isolated <interp-isolation_>`_"
 
 #: ../../library/concurrent.interpreters.rst:54
 msgid "no implicit threads"
-msgstr ""
+msgstr "keine impliziten Threads"
 
 #: ../../library/concurrent.interpreters.rst:55
 msgid "not all PyPI packages support use in multiple interpreters yet"
 msgstr ""
+"noch nicht alle PyPI-Pakete unterstützen die Verwendung in mehreren "
+"Interpretern"
 
 #: ../../library/concurrent.interpreters.rst:63
 msgid "Introduction"
@@ -124,6 +143,12 @@ msgid ""
 "in addition to the current interpreter, related to the current exception and "
 "the bytecode eval loop.)"
 msgstr ""
+"Ein „Interpreter“ ist im Grunde der Ausführungskontext der Python-"
+"Laufzeitumgebung. Er enthält den gesamten Zustand, den die Laufzeitumgebung "
+"zum Ausführen eines Programms braucht, etwa den Importzustand und die "
+"integrierten Objekte. (Jeder Thread, auch wenn es nur den Haupt-Thread gibt, "
+"hat zusätzlich zum aktuellen Interpreter etwas eigenen Laufzeitzustand, der "
+"die aktuelle Ausnahme und die Bytecode-Auswertungsschleife betrifft.)"
 
 #: ../../library/concurrent.interpreters.rst:72
 msgid ""
@@ -132,10 +157,14 @@ msgid ""
 "not well known, and the `isolation <interp-isolation_>`_ was relatively "
 "incomplete until version 3.12."
 msgstr ""
+"Konzept und Funktionalität des Interpreters sind seit Version 2.2 Teil von "
+"Python, die Funktion war aber nur über die C-API verfügbar und wenig "
+"bekannt, und die `isolation <interp-isolation_>`_ war bis Version 3.12 "
+"relativ unvollständig."
 
 #: ../../library/concurrent.interpreters.rst:80
 msgid "Multiple Interpreters and Isolation"
-msgstr ""
+msgstr "Mehrere Interpreter und Isolation"
 
 #: ../../library/concurrent.interpreters.rst:82
 msgid ""
@@ -144,6 +173,10 @@ msgid ""
 "isolated from the others (with a limited number of carefully managed process-"
 "global exceptions to the rule)."
 msgstr ""
+"Eine Python-Implementierung kann die Verwendung mehrerer Interpreter im "
+"selben Prozess unterstützen. CPython bietet diese Unterstützung. Jeder "
+"Interpreter ist im Grunde von den anderen isoliert (mit einer begrenzten "
+"Anzahl sorgfältig verwalteter prozessweiter Ausnahmen von dieser Regel)."
 
 #: ../../library/concurrent.interpreters.rst:87
 msgid ""
@@ -151,6 +184,9 @@ msgid ""
 "logical components of a program, where you want to have careful control of "
 "how those components interact."
 msgstr ""
+"Diese Isolation ist vor allem als starke Trennung zwischen verschiedenen "
+"logischen Komponenten eines Programms nützlich, wenn du genau steuern "
+"willst, wie diese Komponenten zusammenwirken."
 
 #: ../../library/concurrent.interpreters.rst:93
 msgid ""
@@ -161,10 +197,16 @@ msgid ""
 "interpreters in security-sensitive situations, where they shouldn't have "
 "access to each other's data."
 msgstr ""
+"Interpreter im selben Prozess können technisch nie strikt voneinander "
+"isoliert sein, da es innerhalb desselben Prozesses kaum Einschränkungen beim "
+"Speicherzugriff gibt. Die Python-Laufzeitumgebung bemüht sich nach Kräften "
+"um Isolation, aber Erweiterungsmodule können sie leicht verletzen. Verwende "
+"mehrere Interpreter daher nicht in sicherheitskritischen Situationen, in "
+"denen sie keinen Zugriff auf die Daten der anderen haben sollen."
 
 #: ../../library/concurrent.interpreters.rst:101
 msgid "Running in an Interpreter"
-msgstr ""
+msgstr "Ausführen in einem Interpreter"
 
 #: ../../library/concurrent.interpreters.rst:103
 msgid ""
@@ -174,6 +216,12 @@ msgid ""
 "concurrent.interpreters` module provides a basic API for creating and "
 "managing interpreters, as well as the switch-and-call operation."
 msgstr ""
+"Um in einem anderen Interpreter etwas auszuführen, wechselt man im aktuellen "
+"Thread zu ihm und ruft dann eine Funktion auf. Die Laufzeitumgebung führt "
+"die Funktion mit dem Zustand des aktuellen Interpreters aus. Das "
+"Modul :mod:`!concurrent.interpreters` bietet eine grundlegende API zum "
+"Erzeugen und Verwalten von Interpretern sowie den Vorgang „wechseln und "
+"aufrufen“."
 
 #: ../../library/concurrent.interpreters.rst:110
 msgid ""
@@ -181,6 +229,10 @@ msgid ""
 "helper <interp-call-in-thread_>`_ for that though. There is another "
 "dedicated helper for calling the builtin :func:`exec` in an interpreter."
 msgstr ""
+"Für den Vorgang werden nicht automatisch weitere Threads gestartet. Dafür "
+"gibt es aber `a helper <interp-call-in-thread_>`_. Ein weiteres eigenes "
+"Hilfsmittel gibt es, um die integrierte Funktion :func:`exec` in einem "
+"Interpreter aufzurufen."
 
 #: ../../library/concurrent.interpreters.rst:115
 msgid ""
@@ -190,10 +242,15 @@ msgid ""
 "module.  This is the same as how scripts invoked from the command-line run "
 "in the :mod:`!__main__` module."
 msgstr ""
+"Werden :func:`exec` (oder :func:`eval`) in einem Interpreter aufgerufen, "
+"verwenden sie das Modul :mod:`!__main__` des Interpreters als „globalen“ "
+"Namensraum. Dasselbe gilt für Funktionen, die keinem Modul zugeordnet sind. "
+"Das entspricht der Art, wie Skripte, die über die Befehlszeile aufgerufen "
+"werden, im Modul :mod:`!__main__` laufen."
 
 #: ../../library/concurrent.interpreters.rst:125
 msgid "Concurrency and Parallelism"
-msgstr ""
+msgstr "Nebenläufigkeit und Parallelität"
 
 #: ../../library/concurrent.interpreters.rst:127
 msgid ""
@@ -202,6 +259,11 @@ msgid ""
 "*in the current thread*.  That isolation makes them similar to processes, "
 "but they still enjoy in-process efficiency, like threads."
 msgstr ""
+"Wie bereits erwähnt, bieten Interpreter selbst keine Nebenläufigkeit. Sie "
+"stellen ausschließlich den isolierten Ausführungskontext dar, den die "
+"Laufzeitumgebung *im aktuellen Thread* verwendet. Diese Isolation macht sie "
+"Prozessen ähnlich, sie genießen aber dennoch die Effizienz innerhalb eines "
+"Prozesses, wie Threads."
 
 #: ../../library/concurrent.interpreters.rst:133
 msgid ""
@@ -211,6 +273,11 @@ msgid ""
 "It's a similar concurrency model to CSP or the actor model, a model which is "
 "relatively easy to reason about."
 msgstr ""
+"Abgesehen davon unterstützen Interpreter von Natur aus bestimmte Arten von "
+"Nebenläufigkeit. Die Isolation hat einen mächtigen Nebeneffekt: Sie "
+"ermöglicht einen anderen Ansatz für Nebenläufigkeit als async oder Threads. "
+"Es ist ein Nebenläufigkeitsmodell ähnlich wie CSP oder das Aktormodell, ein "
+"Modell, über das man relativ leicht nachdenken kann."
 
 #: ../../library/concurrent.interpreters.rst:140
 msgid ""
@@ -220,6 +287,11 @@ msgid ""
 "threads.  This mostly involves starting a new thread, where you switch to "
 "another interpreter and run what you want there."
 msgstr ""
+"Du kannst dieses Nebenläufigkeitsmodell in einem einzigen Thread nutzen, "
+"indem du im Stil von Stackless zwischen Interpretern hin- und herwechselst. "
+"Nützlicher ist das Modell aber, wenn du Interpreter mit mehreren Threads "
+"kombinierst. Dazu startet man meist einen neuen Thread, wechselt darin zu "
+"einem anderen Interpreter und führt dort aus, was man möchte."
 
 #: ../../library/concurrent.interpreters.rst:146
 msgid ""
@@ -227,12 +299,17 @@ msgid ""
 "thread, has its own *current* execution context.  Multiple threads can use "
 "the same interpreter or different ones."
 msgstr ""
+"Jeder echte Thread in Python hat, auch wenn du nur im Haupt-Thread "
+"arbeitest, seinen eigenen *aktuellen* Ausführungskontext. Mehrere Threads "
+"können denselben Interpreter oder verschiedene verwenden."
 
 #: ../../library/concurrent.interpreters.rst:150
 msgid ""
 "At a high level, you can think of the combination of threads and "
 "interpreters as threads with opt-in sharing."
 msgstr ""
+"Auf hoher Ebene kannst du dir die Kombination aus Threads und Interpretern "
+"als Threads mit optionaler gemeinsamer Nutzung vorstellen."
 
 #: ../../library/concurrent.interpreters.rst:153
 msgid ""
@@ -241,10 +318,14 @@ msgid ""
 "interpreters enables full multi-core parallelism. (This has been the case "
 "since Python 3.12.)"
 msgstr ""
+"Ein bedeutender Vorteil: Interpreter sind ausreichend isoliert, dass sie "
+"den :term:`GIL` nicht teilen. Die Kombination von Threads mit mehreren "
+"Interpretern ermöglicht daher volle Parallelität auf mehreren Kernen. (Das "
+"ist seit Python 3.12 der Fall.)"
 
 #: ../../library/concurrent.interpreters.rst:159
 msgid "Communication Between Interpreters"
-msgstr ""
+msgstr "Kommunikation zwischen Interpretern"
 
 #: ../../library/concurrent.interpreters.rst:161
 msgid ""
@@ -252,6 +333,10 @@ msgid ""
 "communicate between them.  This usually involves some form of message "
 "passing, but can even mean sharing data in some carefully managed way."
 msgstr ""
+"In der Praxis sind mehrere Interpreter nur nützlich, wenn wir zwischen ihnen "
+"kommunizieren können. Das geschieht meist über eine Form von "
+"Nachrichtenaustausch, kann aber auch bedeuten, Daten auf sorgfältig "
+"verwaltete Weise gemeinsam zu nutzen."
 
 #: ../../library/concurrent.interpreters.rst:166
 msgid ""
@@ -259,10 +344,12 @@ msgid ""
 "a :class:`queue.Queue` implementation, available "
 "through :func:`create_queue`."
 msgstr ""
+"Daher bietet das Modul :mod:`!concurrent.interpreters` eine Implementierung "
+"von :class:`queue.Queue`, die über :func:`create_queue` verfügbar ist."
 
 #: ../../library/concurrent.interpreters.rst:173
 msgid "\"Sharing\" Objects"
-msgstr ""
+msgstr "Objekte „teilen“"
 
 #: ../../library/concurrent.interpreters.rst:175
 msgid ""
@@ -273,6 +360,12 @@ msgid ""
 "Instead, a copy must be created, which means mutable objects won't stay in "
 "sync."
 msgstr ""
+"Daten, die tatsächlich zwischen Interpretern geteilt werden, verlieren die "
+"Thread-Sicherheit, die der :term:`GIL` bietet. In Erweiterungsmodulen gibt "
+"es verschiedene Möglichkeiten, damit umzugehen. In Python-Code bedeutet die "
+"fehlende Thread-Sicherheit aber, dass Objekte bis auf wenige Ausnahmen nicht "
+"wirklich geteilt werden können. Stattdessen muss eine Kopie erzeugt werden, "
+"veränderbare Objekte bleiben also nicht synchron."
 
 #: ../../library/concurrent.interpreters.rst:182
 msgid ""
@@ -280,67 +373,77 @@ msgid ""
 "to another interpreter.  Nearly all of the immutable builtin objects are "
 "either directly shared or copied efficiently.  For example:"
 msgstr ""
+"Standardmäßig werden die meisten Objekte mit :mod:`pickle` kopiert, wenn sie "
+"an einen anderen Interpreter übergeben werden. Fast alle unveränderlichen "
+"integrierten Objekte werden entweder direkt geteilt oder effizient kopiert. "
+"Zum Beispiel:"
 
 #: ../../library/concurrent.interpreters.rst:186
 msgid ":const:`None`"
-msgstr ""
+msgstr ":const:`None`"
 
 #: ../../library/concurrent.interpreters.rst:187
 msgid ":class:`bool` (:const:`True` and :const:`False`)"
-msgstr ""
+msgstr ":class:`bool` (:const:`True` und :const:`False`)"
 
 #: ../../library/concurrent.interpreters.rst:188
 msgid ":class:`bytes`"
-msgstr ""
+msgstr ":class:`bytes`"
 
 #: ../../library/concurrent.interpreters.rst:189
 msgid ":class:`str`"
-msgstr ""
+msgstr ":class:`str`"
 
 #: ../../library/concurrent.interpreters.rst:190
 msgid ":class:`int`"
-msgstr ""
+msgstr ":class:`int`"
 
 #: ../../library/concurrent.interpreters.rst:191
 msgid ":class:`float`"
-msgstr ""
+msgstr ":class:`float`"
 
 #: ../../library/concurrent.interpreters.rst:192
 msgid ":class:`tuple` (of similarly supported objects)"
-msgstr ""
+msgstr ":class:`tuple` (aus ebenso unterstützten Objekten)"
 
 #: ../../library/concurrent.interpreters.rst:194
 msgid ""
 "There are a small number of Python types that actually share mutable data "
 "between interpreters:"
 msgstr ""
+"Es gibt eine kleine Anzahl von Python-Typen, die tatsächlich veränderbare "
+"Daten zwischen Interpretern teilen:"
 
 #: ../../library/concurrent.interpreters.rst:197
 msgid ":class:`memoryview`"
-msgstr ""
+msgstr ":class:`memoryview`"
 
 #: ../../library/concurrent.interpreters.rst:198
 msgid ":class:`Queue`"
-msgstr ""
+msgstr ":class:`Queue`"
 
 #: ../../library/concurrent.interpreters.rst:202
 msgid "Reference"
-msgstr ""
+msgstr "Referenz"
 
 #: ../../library/concurrent.interpreters.rst:204
 msgid "This module defines the following functions:"
-msgstr ""
+msgstr "Dieses Modul definiert folgende Funktionen:"
 
 #: ../../library/concurrent.interpreters.rst:208
 msgid ""
 "Return a :class:`list` of :class:`Interpreter` objects, one for each "
 "existing interpreter."
 msgstr ""
+"Gibt eine :class:`list` von :class:`Interpreter`-Objekten zurück, eines für "
+"jeden existierenden Interpreter."
 
 #: ../../library/concurrent.interpreters.rst:213
 msgid ""
 "Return an :class:`Interpreter` object for the currently running interpreter."
 msgstr ""
+"Gibt ein :class:`Interpreter`-Objekt für den gerade laufenden Interpreter "
+"zurück."
 
 #: ../../library/concurrent.interpreters.rst:218
 msgid ""
@@ -348,18 +451,26 @@ msgid ""
 "interpreter the runtime created to run the :term:`REPL` or the script given "
 "at the command-line.  It is usually the only one."
 msgstr ""
+"Gibt ein :class:`Interpreter`-Objekt für den Hauptinterpreter zurück. Das "
+"ist der Interpreter, den die Laufzeitumgebung erzeugt hat, um "
+"die :term:`REPL` oder das auf der Befehlszeile angegebene Skript "
+"auszuführen. Meist ist er der einzige."
 
 #: ../../library/concurrent.interpreters.rst:224
 msgid ""
 "Initialize a new (idle) Python interpreter and return a :class:`Interpreter` "
 "object for it."
 msgstr ""
+"Initialisiert einen neuen (untätigen) Python-Interpreter und gibt "
+"ein :class:`Interpreter`-Objekt dafür zurück."
 
 #: ../../library/concurrent.interpreters.rst:229
 msgid ""
 "Initialize a new cross-interpreter queue and return a :class:`Queue` object "
 "for it."
 msgstr ""
+"Initialisiert eine neue Queue zwischen Interpretern und gibt "
+"ein :class:`Queue`-Objekt dafür zurück."
 
 #: ../../library/concurrent.interpreters.rst:232
 msgid ""
@@ -368,48 +479,56 @@ msgid ""
 "size has been reached, until queue items are consumed. If *maxsize* is less "
 "than or equal to zero, the queue size is infinite."
 msgstr ""
+"*maxsize* ist eine Ganzzahl, die die Obergrenze für die Anzahl der Elemente "
+"festlegt, die in die Queue gelegt werden können. Ist diese Größe erreicht, "
+"wird das Einfügen blockiert, bis Elemente der Queue verbraucht werden. Ist "
+"*maxsize* kleiner oder gleich null, ist die Größe der Queue unbegrenzt."
 
 #: ../../library/concurrent.interpreters.rst:238
 msgid "Interpreter objects"
-msgstr ""
+msgstr "Interpreter-Objekte"
 
 #: ../../library/concurrent.interpreters.rst:242
 msgid "A single interpreter in the current process."
-msgstr ""
+msgstr "Ein einzelner Interpreter im aktuellen Prozess."
 
 #: ../../library/concurrent.interpreters.rst:244
 msgid ""
 "Generally, :class:`Interpreter` shouldn't be called directly. Instead, "
 "use :func:`create` or one of the other module functions."
 msgstr ""
+":class:`Interpreter` sollte im Allgemeinen nicht direkt aufgerufen werden. "
+"Verwende stattdessen :func:`create` oder eine der anderen Modulfunktionen."
 
 #: ../../library/concurrent.interpreters.rst:249
 #: ../../library/concurrent.interpreters.rst:255
 #: ../../library/concurrent.interpreters.rst:336
 msgid "(read-only)"
-msgstr ""
+msgstr "(schreibgeschützt)"
 
 #: ../../library/concurrent.interpreters.rst:251
 msgid "The underlying interpreter's ID."
-msgstr ""
+msgstr "Die ID des zugrunde liegenden Interpreters."
 
 #: ../../library/concurrent.interpreters.rst:257
 msgid "A string describing where the interpreter came from."
-msgstr ""
+msgstr "Ein String, der beschreibt, woher der Interpreter stammt."
 
 #: ../../library/concurrent.interpreters.rst:261
 msgid ""
 "Return ``True`` if the interpreter is currently executing code in its :mod:`!"
 "__main__` module and ``False`` otherwise."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Interpreter gerade Code in seinem "
+"Modul :mod:`!__main__` ausführt, sonst ``False``."
 
 #: ../../library/concurrent.interpreters.rst:266
 msgid "Finalize and destroy the interpreter."
-msgstr ""
+msgstr "Finalisiert und zerstört den Interpreter."
 
 #: ../../library/concurrent.interpreters.rst:270
 msgid "Bind objects in the interpreter's :mod:`!__main__` module."
-msgstr ""
+msgstr "Bindet Objekte im Modul :mod:`!__main__` des Interpreters."
 
 #: ../../library/concurrent.interpreters.rst:272
 #: ../../library/concurrent.interpreters.rst:331
@@ -417,20 +536,26 @@ msgid ""
 "Some objects are actually shared and some are copied efficiently, but most "
 "are copied via :mod:`pickle`.  See :ref:`interp-object-sharing`."
 msgstr ""
+"Manche Objekte werden tatsächlich geteilt und manche effizient kopiert, die "
+"meisten aber über :mod:`pickle` kopiert. Siehe :ref:`interp-object-sharing`."
 
 #: ../../library/concurrent.interpreters.rst:277
 msgid "Run the given source code in the interpreter (in the current thread)."
 msgstr ""
+"Führt den angegebenen Quellcode im Interpreter aus (im aktuellen Thread)."
 
 #: ../../library/concurrent.interpreters.rst:281
 msgid ""
 "Return the result of running the given function in the interpreter (in the "
 "current thread)."
 msgstr ""
+"Gibt das Ergebnis der Ausführung der angegebenen Funktion im Interpreter "
+"zurück (im aktuellen Thread)."
 
 #: ../../library/concurrent.interpreters.rst:288
 msgid "Run the given function in the interpreter (in a new thread)."
 msgstr ""
+"Führt die angegebene Funktion im Interpreter aus (in einem neuen Thread)."
 
 #: ../../library/concurrent.interpreters.rst:291
 msgid "Exceptions"
@@ -441,32 +566,42 @@ msgid ""
 "This exception, a subclass of :exc:`Exception`, is raised when an "
 "interpreter-related error happens."
 msgstr ""
+"Diese Ausnahme, eine Unterklasse von :exc:`Exception`, wird ausgelöst, wenn "
+"ein Fehler im Zusammenhang mit einem Interpreter auftritt."
 
 #: ../../library/concurrent.interpreters.rst:300
 msgid ""
 "This exception, a subclass of :exc:`InterpreterError`, is raised when the "
 "targeted interpreter no longer exists."
 msgstr ""
+"Diese Ausnahme, eine Unterklasse von :exc:`InterpreterError`, wird "
+"ausgelöst, wenn der Ziel-Interpreter nicht mehr existiert."
 
 #: ../../library/concurrent.interpreters.rst:305
 msgid ""
 "This exception, a subclass of :exc:`InterpreterError`, is raised when the "
 "running code raised an uncaught exception."
 msgstr ""
+"Diese Ausnahme, eine Unterklasse von :exc:`InterpreterError`, wird "
+"ausgelöst, wenn der ausgeführte Code eine nicht abgefangene Ausnahme "
+"ausgelöst hat."
 
 #: ../../library/concurrent.interpreters.rst:310
 msgid "A basic snapshot of the exception raised in the other interpreter."
 msgstr ""
+"Eine einfache Momentaufnahme der im anderen Interpreter ausgelösten Ausnahme."
 
 #: ../../library/concurrent.interpreters.rst:316
 msgid ""
 "This exception, a subclass of :exc:`TypeError`, is raised when an object "
 "cannot be sent to another interpreter."
 msgstr ""
+"Diese Ausnahme, eine Unterklasse von :exc:`TypeError`, wird ausgelöst, wenn "
+"ein Objekt nicht an einen anderen Interpreter gesendet werden kann."
 
 #: ../../library/concurrent.interpreters.rst:321
 msgid "Communicating Between Interpreters"
-msgstr ""
+msgstr "Kommunikation zwischen Interpretern"
 
 #: ../../library/concurrent.interpreters.rst:325
 msgid ""
@@ -476,22 +611,27 @@ msgid ""
 "and :meth:`~queue.Queue.shutdown`.  The underlying queue can only be created "
 "through :func:`create_queue`."
 msgstr ""
+"Ein Wrapper um eine Queue der niedrigen Ebene zwischen Interpretern, der "
+"alle Methoden von :class:`queue.Queue` "
+"außer :meth:`~queue.Queue.task_done`, :meth:`~queue.Queue.join` "
+"und :meth:`~queue.Queue.shutdown` implementiert. Die zugrunde liegende Queue "
+"kann nur über :func:`create_queue` erzeugt werden."
 
 #: ../../library/concurrent.interpreters.rst:338
 msgid "The queue's ID."
-msgstr ""
+msgstr "Die ID der Queue."
 
 #: ../../library/concurrent.interpreters.rst:342
 msgid "Return the number of items in the queue."
-msgstr ""
+msgstr "Gibt die Anzahl der Elemente in der Queue zurück."
 
 #: ../../library/concurrent.interpreters.rst:346
 msgid "Return ``True`` if the queue is empty, ``False`` otherwise."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn die Queue leer ist, sonst ``False``."
 
 #: ../../library/concurrent.interpreters.rst:350
 msgid "Return ``True`` if the queue is full, ``False`` otherwise."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn die Queue voll ist, sonst ``False``."
 
 #: ../../library/concurrent.interpreters.rst:354
 msgid ""
@@ -503,10 +643,18 @@ msgid ""
 "free slot is immediately available, else raise the :exc:`QueueFull` "
 "exception (*timeout* is ignored in that case)."
 msgstr ""
+"Legt *obj* in die Queue. Ist das optionale Argument *block* wahr und "
+"*timeout* ``None`` (Standard), wird bei Bedarf blockiert, bis ein freier "
+"Platz verfügbar ist. Ist *timeout* eine positive Zahl, wird höchstens "
+"*timeout* Sekunden blockiert und die Ausnahme :exc:`QueueFull` ausgelöst, "
+"wenn in dieser Zeit kein freier Platz verfügbar wurde. Andernfalls (*block* "
+"ist falsch) wird ein Objekt in die Queue gelegt, wenn sofort ein freier "
+"Platz verfügbar ist, sonst wird die Ausnahme :exc:`QueueFull` ausgelöst "
+"(*timeout* wird in diesem Fall ignoriert)."
 
 #: ../../library/concurrent.interpreters.rst:365
 msgid "Equivalent to ``put(obj, block=False)``."
-msgstr ""
+msgstr "Entspricht ``put(obj, block=False)``."
 
 #: ../../library/concurrent.interpreters.rst:369
 msgid ""
@@ -518,22 +666,37 @@ msgid ""
 "object if one is immediately available, else raise the :exc:`QueueEmpty` "
 "exception (*timeout* is ignored in that case)."
 msgstr ""
+"Entfernt ein Objekt aus der Queue und gibt es zurück. Ist das optionale "
+"Argument *block* wahr und *timeout* ``None`` (Standard), wird bei Bedarf "
+"blockiert, bis ein Objekt verfügbar ist. Ist *timeout* eine positive Zahl, "
+"wird höchstens *timeout* Sekunden blockiert und die "
+"Ausnahme :exc:`QueueEmpty` ausgelöst, wenn in dieser Zeit kein Objekt "
+"verfügbar wurde. Andernfalls (*block* ist falsch) wird ein Objekt "
+"zurückgegeben, wenn sofort eines verfügbar ist, sonst wird die "
+"Ausnahme :exc:`QueueEmpty` ausgelöst (*timeout* wird in diesem Fall "
+"ignoriert)."
 
 #: ../../library/concurrent.interpreters.rst:380
 msgid "Equivalent to ``get(block=False)``."
-msgstr ""
+msgstr "Entspricht ``get(block=False)``."
 
 #: ../../library/concurrent.interpreters.rst:385
 msgid ""
 "This exception, a subclass of :exc:`queue.Empty`, is raised "
 "from :meth:`Queue.get` and :meth:`Queue.get_nowait` when the queue is empty."
 msgstr ""
+"Diese Ausnahme, eine Unterklasse von :exc:`queue.Empty`, wird "
+"von :meth:`Queue.get` und :meth:`Queue.get_nowait` ausgelöst, wenn die Queue "
+"leer ist."
 
 #: ../../library/concurrent.interpreters.rst:391
 msgid ""
 "This exception, a subclass of :exc:`queue.Full`, is raised "
 "from :meth:`Queue.put` and :meth:`Queue.put_nowait` when the queue is full."
 msgstr ""
+"Diese Ausnahme, eine Unterklasse von :exc:`queue.Full`, wird "
+"von :meth:`Queue.put` und :meth:`Queue.put_nowait` ausgelöst, wenn die Queue "
+"voll ist."
 
 #: ../../library/concurrent.interpreters.rst:397
 msgid "Basic usage"
@@ -541,7 +704,7 @@ msgstr "Grundlegende Verwendung"
 
 #: ../../library/concurrent.interpreters.rst:399
 msgid "Creating an interpreter and running code in it::"
-msgstr ""
+msgstr "Einen Interpreter erzeugen und Code darin ausführen::"
 
 #: ../../library/concurrent.interpreters.rst:401
 msgid ""
@@ -578,10 +741,42 @@ msgid ""
 "t = interp.call_in_thread(run)\n"
 "t.join()"
 msgstr ""
+"from concurrent import interpreters\n"
+"\n"
+"interp = interpreters.create()\n"
+"\n"
+"# Run in the current OS thread.\n"
+"\n"
+"interp.exec('print(\"spam!\")')\n"
+"\n"
+"interp.exec(\"\"\"if True:\n"
+"    print('spam!')\n"
+"    \"\"\")\n"
+"\n"
+"from textwrap import dedent\n"
+"interp.exec(dedent(\"\"\"\n"
+"    print('spam!')\n"
+"    \"\"\"))\n"
+"\n"
+"def run(arg):\n"
+"    return arg\n"
+"\n"
+"res = interp.call(run, 'spam!')\n"
+"print(res)\n"
+"\n"
+"def run():\n"
+"    print('spam!')\n"
+"\n"
+"interp.call(run)\n"
+"\n"
+"# Run in new OS thread.\n"
+"\n"
+"t = interp.call_in_thread(run)\n"
+"t.join()"
 
 #: ../../library/concurrent.interpreters.rst:434
 msgid "Communicating between interpreters with a queue::"
-msgstr ""
+msgstr "Kommunikation zwischen Interpretern mit einer Queue::"
 
 #: ../../library/concurrent.interpreters.rst:436
 msgid ""
@@ -597,3 +792,14 @@ msgid ""
 "print(queue.get())\n"
 "t.join()"
 msgstr ""
+"from concurrent import interpreters\n"
+"\n"
+"interp = interpreters.create()\n"
+"queue = interpreters.create_queue()\n"
+"\n"
+"def worker(queue):\n"
+"    queue.put('spam!')\n"
+"\n"
+"t = interp.call_in_thread(worker, queue)\n"
+"print(queue.get())\n"
+"t.join()"
