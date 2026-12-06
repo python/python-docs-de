@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:10+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../../library/difflib.rst:2
 msgid ":mod:`!difflib` --- Helpers for computing deltas"
-msgstr ""
+msgstr ":mod:`!difflib` --- Hilfsmittel zum Berechnen von Unterschieden"
 
 #: ../../library/difflib.rst:7
 msgid "**Source code:** :source:`Lib/difflib.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/difflib.py`"
 
 #: ../../library/difflib.rst:16
 msgid ""
@@ -37,6 +37,13 @@ msgid ""
 "and context and unified diffs -- formats produced by tools "
 "like :manpage:`diff <diff(1)>` and :manpage:`git diff <git-diff(1)>`."
 msgstr ""
+"Dieses Modul bietet Klassen und Funktionen zum Vergleichen von Sequenzen. "
+"Die meisten vergleichen Sequenzen von Textzeilen (zum Beispiel Listen von "
+"Strings oder :term:`Dateiobjekte <file object>`) und erzeugen :dfn:`Diffs` "
+"-- Berichte über die Unterschiede. Diffs lassen sich in verschiedenen "
+"Formaten erzeugen, darunter HTML sowie Kontext- und Unified-Diffs -- "
+"Formate, wie sie Werkzeuge wie :manpage:`diff <diff(1)>` und :manpage:`git "
+"diff <git-diff(1)>` erzeugen."
 
 #: ../../library/difflib.rst:24
 msgid ""
@@ -45,10 +52,14 @@ msgid ""
 "sequences of any type, not just text, so long as the sequence elements "
 "are :term:`hashable`."
 msgstr ""
+"Verglichen wird mit einem Abgleichsalgorithmus, der "
+"in :class:`SequenceMatcher` implementiert ist -- einer flexiblen Klasse zum "
+"Vergleichen von Sequenzpaaren beliebigen Typs, nicht nur Text, solange die "
+"Elemente der Sequenzen :term:`hashbar <hashable>` sind."
 
 #: ../../library/difflib.rst:33
 msgid "Junk heuristic"
-msgstr ""
+msgstr "Junk-Heuristik"
 
 #: ../../library/difflib.rst:35
 msgid ""
@@ -56,6 +67,10 @@ msgid ""
 "be :dfn:`junk`, and ignored when searching for similarities. Ideally, these "
 "are uninteresting or common items, such as blank lines or whitespace."
 msgstr ""
+":mod:`!difflib` verwendet eine :dfn:`Junk`-Heuristik: Manche Elemente gelten "
+"als :dfn:`Junk` (Ausschuss) und werden bei der Suche nach Ähnlichkeiten "
+"ignoriert. Idealerweise sind das uninteressante oder häufige Elemente wie "
+"Leerzeilen oder Leerraum."
 
 #: ../../library/difflib.rst:40
 msgid ""
@@ -64,12 +79,18 @@ msgid ""
 "understandable for humans (typically breaking on whitespace). But it can "
 "also cause pathological cases:"
 msgstr ""
+"Diese Heuristik kann den Algorithmus beschleunigen (weil sie die Anzahl "
+"möglicher Kombinationen verringert) und Ergebnisse liefern, die für Menschen "
+"verständlicher sind (typischerweise mit Trennungen an Leerraum). Sie kann "
+"aber auch pathologische Fälle verursachen:"
 
 #: ../../library/difflib.rst:45
 msgid ""
 "Inappropriately chosen junk items can cause an unexpectedly **large** (but "
 "still correct) result."
 msgstr ""
+"Ungeeignet gewählte Junk-Elemente können zu einem unerwartet **großen** "
+"(aber trotzdem korrekten) Ergebnis führen."
 
 #: ../../library/difflib.rst:47
 msgid ""
@@ -77,12 +98,18 @@ msgid ""
 "inspected when determining what is considered junk, so comparing A to B can "
 "give different results than comparing B to A and reversing the result."
 msgstr ""
+"Die Standardheuristik ist **asymmetrisch**: Nur die zweite Sequenz wird "
+"untersucht, um festzustellen, was als Junk gilt. Ein Vergleich von A mit B "
+"kann daher andere Ergebnisse liefern als ein Vergleich von B mit A mit "
+"anschließender Umkehrung des Ergebnisses."
 
 #: ../../library/difflib.rst:51
 msgid ""
 "By default, if the second input sequence is at least 200 items long, items "
 "that account for more than 1% it are considered *junk*."
 msgstr ""
+"Ist die zweite Eingabesequenz mindestens 200 Elemente lang, gelten "
+"standardmäßig Elemente, die mehr als 1 % davon ausmachen, als *Junk*."
 
 #: ../../library/difflib.rst:54
 msgid ""
@@ -91,10 +118,14 @@ msgid ""
 "``False``) or tuning it (using the *isjunk* argument, perhaps to one of "
 "the :ref:`predefined functions <difflib-isjunk-functions>`)."
 msgstr ""
+"Je nach deinen Daten solltest du erwägen, diese Heuristik abzuschalten "
+"(indem du das Argument *autojunk* von :class:`~difflib.SequenceMatcher` auf "
+"``False`` setzt) oder sie anzupassen (mit dem Argument *isjunk*, etwa mit "
+"einer der :ref:`vordefinierten Funktionen <difflib-isjunk-functions>`)."
 
 #: ../../library/difflib.rst:61
 msgid "The :mod:`!difflib` algorithm"
-msgstr ""
+msgstr "Der Algorithmus von :mod:`!difflib`"
 
 #: ../../library/difflib.rst:63
 msgid ""
@@ -105,18 +136,28 @@ msgid ""
 "recursively handle the pieces of the sequences to the left and to the right "
 "of the matching subsequence."
 msgstr ""
+"Der in :class:`SequenceMatcher` verwendete Algorithmus ist älter und etwas "
+"ausgefeilter als ein Algorithmus, den Ratcliff und Obershelp Ende der 1980er-"
+"Jahre unter dem übertriebenen Namen „Gestalt Pattern Matching“ "
+"veröffentlichten. Die Idee ist, die längste zusammenhängende Teilfolge zu "
+"finden, die beiden Eingaben gemeinsam ist, und dann rekursiv die Teile der "
+"Sequenzen links und rechts der übereinstimmenden Teilfolge zu behandeln."
 
 #: ../../library/difflib.rst:72
 msgid ""
 "`Pattern Matching: The Gestalt Approach <https://jacobfilipp.com/DrDobbs/"
 "articles/DDJ/1988/8807/8807c/8807c.htm>`_"
 msgstr ""
+"`Pattern Matching: The Gestalt Approach <https://jacobfilipp.com/DrDobbs/"
+"articles/DDJ/1988/8807/8807c/8807c.htm>`_"
 
 #: ../../library/difflib.rst:73
 msgid ""
 "Discussion of a similar algorithm by John W. Ratcliff and D. E. Metzener. "
 "This was published in Dr. Dobb's Journal in July, 1988."
 msgstr ""
+"Erörterung eines ähnlichen Algorithmus von John W. Ratcliff und D. E. "
+"Metzener. Veröffentlicht im Dr. Dobb's Journal im Juli 1988."
 
 #: ../../library/difflib.rst:76
 msgid ""
@@ -124,10 +165,13 @@ msgid ""
 "searches for the longest *junk-free* contiguous subsequence. See "
 "the :ref:`difflib-junk` section for details."
 msgstr ""
+"Als Erweiterung des Algorithmus von Ratcliff und Obershelp sucht :mod:`!"
+"difflib` nach der längsten zusammenhängenden Teilfolge *ohne Junk*. Details "
+"im Abschnitt :ref:`difflib-junk`."
 
 #: ../../library/difflib.rst:80
 msgid "Timing"
-msgstr ""
+msgstr "Laufzeit"
 
 #: ../../library/difflib.rst:82
 msgid ""
@@ -137,10 +181,16 @@ msgid ""
 "complicated way on how many elements the sequences have in common; best case "
 "time is linear."
 msgstr ""
+"Der grundlegende Ratcliff-Obershelp-Algorithmus hat im schlechtesten Fall "
+"kubische und im erwarteten Fall quadratische Laufzeit. Der Algorithmus "
+"von :mod:`difflib` hat im schlechtesten Fall quadratische Laufzeit, und sein "
+"Verhalten im erwarteten Fall hängt auf komplizierte Weise davon ab, wie "
+"viele Elemente die Sequenzen gemeinsam haben. Im besten Fall ist die "
+"Laufzeit linear."
 
 #: ../../library/difflib.rst:93
 msgid "Diff generation"
-msgstr ""
+msgstr "Erzeugen von Diffs"
 
 #: ../../library/difflib.rst:99
 msgid ""
@@ -149,14 +199,21 @@ msgid ""
 "both to compare sequences of lines, and to compare sequences of characters "
 "within similar (near-matching) lines."
 msgstr ""
+"Diese Klasse dient dazu, Sequenzen von Textzeilen zu vergleichen und für "
+"Menschen lesbare Unterschiede oder Deltas zu erzeugen. Differ "
+"verwendet :class:`SequenceMatcher` sowohl zum Vergleichen von "
+"Zeilensequenzen als auch zum Vergleichen von Zeichensequenzen in ähnlichen "
+"(fast übereinstimmenden) Zeilen."
 
 #: ../../library/difflib.rst:104
 msgid "Each line of a :class:`Differ` delta begins with a two-letter code:"
 msgstr ""
+"Jede Zeile eines :class:`Differ`-Deltas beginnt mit einem Code aus zwei "
+"Zeichen:"
 
 #: ../../library/difflib.rst:107
 msgid "Code"
-msgstr ""
+msgstr "Code"
 
 #: ../../library/difflib.rst:107 ../../library/difflib.rst:584
 msgid "Meaning"
@@ -164,35 +221,35 @@ msgstr "Bedeutung"
 
 #: ../../library/difflib.rst:109
 msgid "``'- '``"
-msgstr ""
+msgstr "``'- '``"
 
 #: ../../library/difflib.rst:109
 msgid "line unique to sequence 1"
-msgstr ""
+msgstr "Zeile nur in Sequenz 1"
 
 #: ../../library/difflib.rst:111
 msgid "``'+ '``"
-msgstr ""
+msgstr "``'+ '``"
 
 #: ../../library/difflib.rst:111
 msgid "line unique to sequence 2"
-msgstr ""
+msgstr "Zeile nur in Sequenz 2"
 
 #: ../../library/difflib.rst:113
 msgid "``'  '``"
-msgstr ""
+msgstr "``'  '``"
 
 #: ../../library/difflib.rst:113
 msgid "line common to both sequences"
-msgstr ""
+msgstr "Zeile in beiden Sequenzen"
 
 #: ../../library/difflib.rst:115
 msgid "``'? '``"
-msgstr ""
+msgstr "``'? '``"
 
 #: ../../library/difflib.rst:115
 msgid "line not present in either input sequence"
-msgstr ""
+msgstr "Zeile in keiner der beiden Eingabesequenzen vorhanden"
 
 #: ../../library/difflib.rst:118
 msgid ""
@@ -201,6 +258,10 @@ msgid ""
 "be confusing if the sequences contain whitespace characters, such as spaces, "
 "tabs or line breaks."
 msgstr ""
+"Zeilen, die mit „``?``“ beginnen, sollen das Auge zu Unterschieden innerhalb "
+"einer Zeile führen und waren in keiner der beiden Eingabesequenzen "
+"vorhanden. Diese Zeilen können verwirrend sein, wenn die Sequenzen "
+"Leerraumzeichen wie Leerzeichen, Tabulatoren oder Zeilenumbrüche enthalten."
 
 #: ../../library/difflib.rst:122
 msgid ""
@@ -211,16 +272,25 @@ msgid ""
 "matches preserves some notion of locality, at the occasional cost of "
 "producing a longer diff."
 msgstr ""
+"Beachte, dass von :class:`Differ`\\ erzeugte Deltas nicht den Anspruch "
+"erheben, **minimale** Diffs zu sein. Im Gegenteil: Minimale Diffs sind für "
+"Menschen oft schwer nachvollziehbar, weil sie sich überall synchronisieren, "
+"wo es möglich ist, manchmal an zufälligen Übereinstimmungen, die 100 Seiten "
+"auseinanderliegen. Beschränkt man die Synchronisationspunkte auf "
+"zusammenhängende Übereinstimmungen, bleibt eine gewisse Lokalität erhalten, "
+"auf Kosten gelegentlich längerer Diffs."
 
 #: ../../library/difflib.rst:129
 msgid "The :class:`Differ` class has this constructor:"
-msgstr ""
+msgstr "Die Klasse :class:`Differ` hat diesen Konstruktor:"
 
 #: ../../library/difflib.rst:133
 msgid ""
 "Optional keyword parameters *linejunk* and *charjunk* are for filter "
 "functions (or ``None``):"
 msgstr ""
+"Die optionalen Schlüsselwortparameter *linejunk* und *charjunk* sind für "
+"Filterfunktionen (oder ``None``) gedacht:"
 
 #: ../../library/difflib.rst:136
 msgid ""
@@ -228,6 +298,9 @@ msgid ""
 "true if the string is junk.  The default is ``None``, meaning that no line "
 "is considered junk."
 msgstr ""
+"*linejunk*: Eine Funktion, die ein einzelnes String-Argument nimmt und wahr "
+"zurückgibt, wenn der String Junk ist. Standard ist ``None``, keine Zeile "
+"gilt also als Junk."
 
 #: ../../library/difflib.rst:140
 msgid ""
@@ -235,6 +308,9 @@ msgid ""
 "length 1), and returns true if the character is junk. The default is "
 "``None``, meaning that no character is considered junk."
 msgstr ""
+"*charjunk*: Eine Funktion, die ein einzelnes Zeichen als Argument nimmt "
+"(einen String der Länge 1) und wahr zurückgibt, wenn das Zeichen Junk ist. "
+"Standard ist ``None``, kein Zeichen gilt also als Junk."
 
 #: ../../library/difflib.rst:144
 msgid ""
@@ -243,16 +319,24 @@ msgid ""
 "description of the :meth:`~SequenceMatcher.find_longest_match` method's "
 "*isjunk* parameter for an explanation."
 msgstr ""
+"Diese Junk-Filterfunktionen beschleunigen den Abgleich bei der Suche nach "
+"Unterschieden und führen nicht dazu, dass abweichende Zeilen oder Zeichen "
+"ignoriert werden. Eine Erklärung findest du in der Beschreibung des "
+"Parameters *isjunk* der Methode :meth:`~SequenceMatcher.find_longest_match`."
 
 #: ../../library/difflib.rst:150
 msgid ""
 ":class:`Differ` objects are used (deltas generated) via a single method:"
 msgstr ""
+":class:`Differ`-Objekte werden über eine einzige Methode verwendet (Deltas "
+"erzeugt):"
 
 #: ../../library/difflib.rst:155
 msgid ""
 "Compare two sequences of lines, and generate the delta (a sequence of lines)."
 msgstr ""
+"Vergleicht zwei Sequenzen von Zeilen und erzeugt das Delta (eine Sequenz von "
+"Zeilen)."
 
 #: ../../library/difflib.rst:157
 msgid ""
@@ -262,6 +346,12 @@ msgid ""
 "delta also consists of newline-terminated strings, ready to be printed as-is "
 "via the :meth:`~io.IOBase.writelines` method of a file-like object."
 msgstr ""
+"Jede Sequenz muss einzelne einzeilige Strings enthalten, die mit "
+"Zeilenumbrüchen enden. Solche Sequenzen erhält man aus der "
+"Methode :meth:`~io.IOBase.readlines` dateiähnlicher Objekte. Auch das "
+"erzeugte Delta besteht aus Strings mit Zeilenumbruch am Ende, die sich "
+"unverändert mit der Methode :meth:`~io.IOBase.writelines` eines "
+"dateiähnlichen Objekts ausgeben lassen."
 
 #: ../../library/difflib.rst:166
 msgid ""
@@ -270,32 +360,44 @@ msgid ""
 "text with inter-line and intra-line change highlights.  The table can be "
 "generated in either full or contextual difference mode."
 msgstr ""
+"Mit dieser Klasse lässt sich eine HTML-Tabelle (oder eine vollständige HTML-"
+"Datei mit der Tabelle) erzeugen, die einen Text nebeneinander und "
+"zeilenweise vergleicht und Änderungen zwischen und innerhalb von Zeilen "
+"hervorhebt. Die Tabelle lässt sich im vollständigen oder im kontextuellen "
+"Differenzmodus erzeugen."
 
 #: ../../library/difflib.rst:173
 msgid ""
 "The trailing newlines get stripped before the diff, so the result can be "
 "incomplete. See :gh:`71896` for details."
 msgstr ""
+"Die abschließenden Zeilenumbrüche werden vor dem Diff entfernt, daher kann "
+"das Ergebnis unvollständig sein. Details siehe :gh:`71896`."
 
 #: ../../library/difflib.rst:176
 msgid "The constructor for this class is:"
-msgstr ""
+msgstr "Der Konstruktor dieser Klasse ist:"
 
 #: ../../library/difflib.rst:181
 msgid "Initializes instance of :class:`HtmlDiff`."
-msgstr ""
+msgstr "Initialisiert eine Instanz von :class:`HtmlDiff`."
 
 #: ../../library/difflib.rst:183
 msgid ""
 "*tabsize* is an optional keyword argument to specify tab stop spacing and "
 "defaults to ``8``."
 msgstr ""
+"*tabsize* ist ein optionales Schlüsselwortargument, das den Abstand der "
+"Tabulatorstopps angibt. Standard ist ``8``."
 
 #: ../../library/difflib.rst:186
 msgid ""
 "*wrapcolumn* is an optional keyword to specify column number where lines are "
 "broken and wrapped, defaults to ``None`` where lines are not wrapped."
 msgstr ""
+"*wrapcolumn* ist ein optionales Schlüsselwort, das die Spaltennummer angibt, "
+"an der Zeilen getrennt und umbrochen werden. Standard ist ``None``, Zeilen "
+"werden dann nicht umbrochen."
 
 #: ../../library/difflib.rst:189
 msgid ""
@@ -304,10 +406,14 @@ msgid ""
 "HTML differences).  See :func:`ndiff` documentation for argument default "
 "values and descriptions."
 msgstr ""
+"*linejunk* und *charjunk* sind optionale Schlüsselwortargumente, die "
+"an :func:`ndiff` übergeben werden (das :class:`HtmlDiff` zum Erzeugen der "
+"HTML-Unterschiede nebeneinander verwendet). Standardwerte und Beschreibungen "
+"der Argumente siehe die Dokumentation von :func:`ndiff`."
 
 #: ../../library/difflib.rst:193
 msgid "The following methods are public:"
-msgstr ""
+msgstr "Folgende Methoden sind öffentlich:"
 
 #: ../../library/difflib.rst:198
 msgid ""
@@ -315,12 +421,19 @@ msgid ""
 "which is a complete HTML file containing a table showing line by line "
 "differences with inter-line and intra-line changes highlighted."
 msgstr ""
+"Vergleicht *fromlines* und *tolines* (Listen von Strings) und gibt einen "
+"String zurück, der eine vollständige HTML-Datei mit einer Tabelle ist, die "
+"zeilenweise Unterschiede mit hervorgehobenen Änderungen zwischen und "
+"innerhalb von Zeilen zeigt."
 
 #: ../../library/difflib.rst:202
 msgid ""
 "*fromdesc* and *todesc* are optional keyword arguments to specify from/to "
 "file column header strings (both default to an empty string)."
 msgstr ""
+"*fromdesc* und *todesc* sind optionale Schlüsselwortargumente, die die "
+"Strings für die Spaltenüberschriften der Quell- und Zieldatei angeben (beide "
+"standardmäßig ein leerer String)."
 
 #: ../../library/difflib.rst:205
 msgid ""
@@ -334,18 +447,34 @@ msgid ""
 "hyperlinks to place the next difference highlight at the top of the browser "
 "without any leading context)."
 msgstr ""
+"*context* und *numlines* sind beides optionale Schlüsselwortargumente. Setze "
+"*context* auf ``True``, wenn kontextuelle Unterschiede angezeigt werden "
+"sollen, sonst ist der Standard ``False``, um die vollständigen Dateien "
+"anzuzeigen. *numlines* ist standardmäßig ``5``. Ist *context* ``True``, "
+"steuert *numlines* die Anzahl der Kontextzeilen um die hervorgehobenen "
+"Unterschiede. Ist *context* ``False``, steuert *numlines* die Anzahl der "
+"Zeilen, die bei Verwendung der Hyperlinks „next“ vor einem hervorgehobenen "
+"Unterschied angezeigt werden (bei null würden die Hyperlinks „next“ den "
+"nächsten hervorgehobenen Unterschied ohne vorangehenden Kontext oben im "
+"Browser platzieren)."
 
 #: ../../library/difflib.rst:216
 msgid ""
 "*fromdesc* and *todesc* are interpreted as unescaped HTML and should be "
 "properly escaped while receiving input from untrusted sources."
 msgstr ""
+"*fromdesc* und *todesc* werden als nicht maskiertes HTML interpretiert und "
+"sollten ordnungsgemäß maskiert werden, wenn Eingaben aus nicht "
+"vertrauenswürdigen Quellen stammen."
 
 #: ../../library/difflib.rst:219
 msgid ""
 "*charset* keyword-only argument was added.  The default charset of HTML "
 "document changed from ``'ISO-8859-1'`` to ``'utf-8'``."
 msgstr ""
+"Das Nur-Schlüsselwort-Argument *charset* wurde hinzugefügt. Der "
+"Standardzeichensatz des HTML-Dokuments wurde von ``'ISO-8859-1'`` auf "
+"``'utf-8'`` geändert."
 
 #: ../../library/difflib.rst:225
 msgid ""
@@ -353,18 +482,27 @@ msgid ""
 "which is a complete HTML table showing line by line differences with inter-"
 "line and intra-line changes highlighted."
 msgstr ""
+"Vergleicht *fromlines* und *tolines* (Listen von Strings) und gibt einen "
+"String zurück, der eine vollständige HTML-Tabelle ist, die zeilenweise "
+"Unterschiede mit hervorgehobenen Änderungen zwischen und innerhalb von "
+"Zeilen zeigt."
 
 #: ../../library/difflib.rst:229
 msgid ""
 "The arguments for this method are the same as those for "
 "the :meth:`make_file` method."
 msgstr ""
+"Die Argumente dieser Methode sind dieselben wie bei der "
+"Methode :meth:`make_file`."
 
 #: ../../library/difflib.rst:236
 msgid ""
 "Compare *a* and *b* (lists of strings); return a delta (a :term:`generator` "
 "generating the delta lines) in context diff format."
 msgstr ""
+"Vergleicht *a* und *b* (Listen von Strings) und gibt ein Delta "
+"(einen :term:`Generator <generator>`, der die Delta-Zeilen erzeugt) im "
+"Format des Kontextdiffs zurück."
 
 #: ../../library/difflib.rst:239
 msgid ""
@@ -372,6 +510,10 @@ msgid ""
 "plus a few lines of context.  The changes are shown in a before/after "
 "style.  The number of context lines is set by *n* which defaults to three."
 msgstr ""
+"Kontextdiffs sind eine kompakte Möglichkeit, nur die geänderten Zeilen und "
+"einige Kontextzeilen anzuzeigen. Die Änderungen werden im Vorher-Nachher-"
+"Stil angezeigt. Die Anzahl der Kontextzeilen wird durch *n* festgelegt, "
+"standardmäßig drei."
 
 #: ../../library/difflib.rst:243
 msgid ""
@@ -381,12 +523,19 @@ msgid ""
 "with :func:`io.IOBase.writelines` since both the inputs and outputs have "
 "trailing newlines."
 msgstr ""
+"Standardmäßig werden die Diff-Steuerzeilen (die mit ``***`` oder ``---``) "
+"mit einem abschließenden Zeilenumbruch erzeugt. Das ist hilfreich, damit "
+"aus :func:`io.IOBase.readlines` erzeugte Eingaben Diffs ergeben, die sich "
+"für :func:`io.IOBase.writelines` eignen, da sowohl Eingaben als auch "
+"Ausgaben abschließende Zeilenumbrüche haben."
 
 #: ../../library/difflib.rst:249 ../../library/difflib.rst:381
 msgid ""
 "For inputs that do not have trailing newlines, set the *lineterm* argument "
 "to ``\"\"`` so that the output will be uniformly newline free."
 msgstr ""
+"Bei Eingaben ohne abschließende Zeilenumbrüche setze das Argument *lineterm* "
+"auf ``\"\"``, damit die Ausgabe einheitlich ohne Zeilenumbrüche ist."
 
 #: ../../library/difflib.rst:252
 msgid ""
@@ -396,10 +545,16 @@ msgid ""
 "normally expressed in the ISO 8601 format. If not specified, the strings "
 "default to blanks."
 msgstr ""
+"Das Kontext-Diff-Format hat normalerweise einen Header für Dateinamen und "
+"Änderungszeiten. Einige oder alle davon lassen sich mit Strings für "
+"*fromfile*, *tofile*, *fromfiledate* und *tofiledate* angeben. Die "
+"Änderungszeiten werden normalerweise im Format ISO 8601 angegeben. Werden "
+"sie nicht angegeben, sind die Strings standardmäßig leer."
 
 #: ../../library/difflib.rst:278 ../../library/difflib.rst:408
 msgid "See :ref:`difflib-interface` for a more detailed example."
 msgstr ""
+"Ein ausführlicheres Beispiel findest du unter :ref:`difflib-interface`."
 
 #: ../../library/difflib.rst:283
 msgid ""
@@ -408,36 +563,54 @@ msgid ""
 "a list of sequences against which to match *word* (typically a list of "
 "strings)."
 msgstr ""
+"Gibt eine Liste der besten „ausreichend guten“ Übereinstimmungen zurück. "
+"*word* ist eine Sequenz, für die ähnliche Übereinstimmungen gesucht werden "
+"(typischerweise ein String), und *possibilities* ist eine Liste von "
+"Sequenzen, mit denen *word* abgeglichen wird (typischerweise eine Liste von "
+"Strings)."
 
 #: ../../library/difflib.rst:287
 msgid ""
 "Optional argument *n* (default ``3``) is the maximum number of close matches "
 "to return; *n* must be greater than ``0``."
 msgstr ""
+"Das optionale Argument *n* (Standard ``3``) ist die maximale Anzahl "
+"zurückzugebender ähnlicher Übereinstimmungen. *n* muss größer als ``0`` sein."
 
 #: ../../library/difflib.rst:290
 msgid ""
 "Optional argument *cutoff* (default ``0.6``) is a float in the range [0, 1]. "
 "Possibilities that don't score at least that similar to *word* are ignored."
 msgstr ""
+"Das optionale Argument *cutoff* (Standard ``0.6``) ist ein Float im Bereich "
+"[0, 1]. Möglichkeiten, die keine mindestens so hohe Ähnlichkeit mit *word* "
+"erreichen, werden ignoriert."
 
 #: ../../library/difflib.rst:293
 msgid ""
 "The best (no more than *n*) matches among the possibilities are returned in "
 "a list, sorted by similarity score, most similar first."
 msgstr ""
+"Die besten (höchstens *n*) Übereinstimmungen unter den Möglichkeiten werden "
+"in einer Liste zurückgegeben, sortiert nach Ähnlichkeitswert, die ähnlichste "
+"zuerst."
 
 #: ../../library/difflib.rst:309
 msgid ""
 "Compare *a* and *b* (lists of strings); return a :class:`Differ`\\ -style "
 "delta (a :term:`generator` generating the delta lines)."
 msgstr ""
+"Vergleicht *a* und *b* (Listen von Strings) und gibt ein Delta im Stil "
+"von :class:`Differ`\\ zurück (einen :term:`Generator <generator>`, der die "
+"Delta-Zeilen erzeugt)."
 
 #: ../../library/difflib.rst:312
 msgid ""
 "Optional keyword parameters *linejunk* and *charjunk* are filtering "
 "functions (or ``None``):"
 msgstr ""
+"Die optionalen Schlüsselwortparameter *linejunk* und *charjunk* sind "
+"Filterfunktionen (oder ``None``):"
 
 #: ../../library/difflib.rst:315
 msgid ""
@@ -449,6 +622,14 @@ msgid ""
 "dynamic analysis of which lines are so frequent as to constitute noise, and "
 "this usually works better than using this function."
 msgstr ""
+"*linejunk*: Eine Funktion, die ein einzelnes String-Argument nimmt und wahr "
+"zurückgibt, wenn der String Junk ist, sonst falsch. Standard ist ``None``. "
+"Es gibt auch eine Funktion :func:`IS_LINE_JUNK` auf Modulebene, die Zeilen "
+"ohne sichtbare Zeichen herausfiltert, abgesehen von höchstens einem "
+"Rautenzeichen (``'#'``) -- die zugrunde liegende "
+"Klasse :class:`SequenceMatcher` analysiert aber dynamisch, welche Zeilen so "
+"häufig sind, dass sie Rauschen darstellen, und das funktioniert "
+"normalerweise besser als diese Funktion."
 
 #: ../../library/difflib.rst:323
 msgid ""
@@ -457,10 +638,16 @@ msgid ""
 "level function :func:`IS_CHARACTER_JUNK`, which filters out whitespace "
 "characters (a blank or tab; it's a bad idea to include newline in this!)."
 msgstr ""
+"*charjunk*: Eine Funktion, die ein Zeichen (einen String der Länge 1) nimmt "
+"und zurückgibt, ob das Zeichen Junk ist oder nicht. Standard ist die "
+"Funktion :func:`IS_CHARACTER_JUNK` auf Modulebene, die Leerraumzeichen "
+"herausfiltert (ein Leerzeichen oder einen Tabulator; Zeilenumbrüche hier "
+"einzubeziehen, ist eine schlechte Idee!)."
 
 #: ../../library/difflib.rst:344
 msgid "Return one of the two sequences that generated a delta."
 msgstr ""
+"Gibt eine der beiden Sequenzen zurück, aus denen ein Delta erzeugt wurde."
 
 #: ../../library/difflib.rst:346
 msgid ""
@@ -468,6 +655,9 @@ msgid ""
 "extract lines originating from file 1 or 2 (parameter *which*), stripping "
 "off line prefixes."
 msgstr ""
+"Extrahiert aus einer von :meth:`Differ.compare` oder :func:`ndiff` erzeugten "
+"*sequence* die Zeilen, die aus Datei 1 oder 2 stammen (Parameter *which*), "
+"und entfernt dabei die Zeilenpräfixe."
 
 #: ../../library/difflib.rst:350
 msgid "Example:"
@@ -478,6 +668,9 @@ msgid ""
 "Compare *a* and *b* (lists of strings); return a delta (a :term:`generator` "
 "generating the delta lines) in unified diff format."
 msgstr ""
+"Vergleicht *a* und *b* (Listen von Strings) und gibt ein Delta "
+"(einen :term:`Generator <generator>`, der die Delta-Zeilen erzeugt) im "
+"Format des Unified-Diffs zurück."
 
 #: ../../library/difflib.rst:370
 msgid ""
@@ -486,6 +679,10 @@ msgid ""
 "(instead of separate before/after blocks).  The number of context lines is "
 "set by *n* which defaults to three."
 msgstr ""
+"Unified-Diffs sind eine kompakte Möglichkeit, nur die geänderten Zeilen und "
+"einige Kontextzeilen anzuzeigen. Die Änderungen werden inline angezeigt "
+"(statt in getrennten Vorher-Nachher-Blöcken). Die Anzahl der Kontextzeilen "
+"wird durch *n* festgelegt, standardmäßig drei."
 
 #: ../../library/difflib.rst:375
 msgid ""
@@ -495,6 +692,11 @@ msgid ""
 "with :func:`io.IOBase.writelines` since both the inputs and outputs have "
 "trailing newlines."
 msgstr ""
+"Standardmäßig werden die Diff-Steuerzeilen (die mit ``---``, ``+++`` oder "
+"``@@``) mit einem abschließenden Zeilenumbruch erzeugt. Das ist hilfreich, "
+"damit aus :func:`io.IOBase.readlines` erzeugte Eingaben Diffs ergeben, die "
+"sich für :func:`io.IOBase.writelines` eignen, da sowohl Eingaben als auch "
+"Ausgaben abschließende Zeilenumbrüche haben."
 
 #: ../../library/difflib.rst:384
 msgid ""
@@ -502,6 +704,10 @@ msgid ""
 "diff --color`. Even if enabled, it can be :ref:`controlled using environment "
 "variables <using-on-controlling-color>`."
 msgstr ""
+"Setze *color* auf ``True``, um eine farbige Ausgabe ähnlich "
+"wie :program:`git diff --color` zu aktivieren. Auch wenn sie aktiviert ist, "
+"lässt sie sich :ref:`über Umgebungsvariablen steuern <using-on-controlling-"
+"color>`."
 
 #: ../../library/difflib.rst:388
 msgid ""
@@ -511,10 +717,15 @@ msgid ""
 "normally expressed in the ISO 8601 format. If not specified, the strings "
 "default to blanks."
 msgstr ""
+"Das Unified-Diff-Format hat normalerweise einen Header für Dateinamen und "
+"Änderungszeiten. Einige oder alle davon lassen sich mit Strings für "
+"*fromfile*, *tofile*, *fromfiledate* und *tofiledate* angeben. Die "
+"Änderungszeiten werden normalerweise im Format ISO 8601 angegeben. Werden "
+"sie nicht angegeben, sind die Strings standardmäßig leer."
 
 #: ../../library/difflib.rst:410
 msgid "Added the *color* parameter."
-msgstr ""
+msgstr "Parameter *color* hinzugefügt."
 
 #: ../../library/difflib.rst:416
 msgid ""
@@ -522,6 +733,10 @@ msgid ""
 "of delta lines (also bytes) in the format returned by *dfunc*. *dfunc* must "
 "be a callable, typically either :func:`unified_diff` or :func:`context_diff`."
 msgstr ""
+"Vergleicht *a* und *b* (Listen von Bytes-Objekten) mit *dfunc* und liefert "
+"eine Folge von Delta-Zeilen (ebenfalls Bytes) im Format, das *dfunc* "
+"zurückgibt. *dfunc* muss ein aufrufbares Objekt sein, "
+"typischerweise :func:`unified_diff` oder :func:`context_diff`."
 
 #: ../../library/difflib.rst:421
 msgid ""
@@ -532,10 +747,17 @@ msgid ""
 "converted back to bytes, so the delta lines that you receive have the same "
 "unknown/inconsistent encodings as *a* and *b*."
 msgstr ""
+"Ermöglicht den Vergleich von Daten mit unbekannter oder inkonsistenter "
+"Kodierung. Alle Eingaben außer *n* müssen Bytes-Objekte sein, nicht str. "
+"Dazu werden alle Eingaben (außer *n*) verlustfrei in str umgewandelt, und "
+"``dfunc(a, b, fromfile, tofile, fromfiledate, tofiledate, n, lineterm)`` "
+"wird aufgerufen. Die Ausgabe von *dfunc* wird dann wieder in Bytes "
+"umgewandelt, sodass die erhaltenen Delta-Zeilen dieselben unbekannten bzw. "
+"inkonsistenten Kodierungen haben wie *a* und *b*."
 
 #: ../../library/difflib.rst:434
 msgid "Junk definition functions"
-msgstr ""
+msgstr "Funktionen zur Definition von Junk"
 
 #: ../../library/difflib.rst:438
 msgid ""
@@ -543,6 +765,10 @@ msgid ""
 "is blank or contains a single ``'#'``, otherwise it is not ignorable.  Used "
 "as a default for parameter *linejunk* in :func:`ndiff` in older versions."
 msgstr ""
+"Gibt ``True`` für ignorierbare Zeilen zurück. Die Zeile *line* ist "
+"ignorierbar, wenn *line* leer ist oder ein einzelnes ``'#'`` enthält, sonst "
+"nicht. Wurde in älteren Versionen als Standard für den Parameter *linejunk* "
+"von :func:`ndiff` verwendet."
 
 #: ../../library/difflib.rst:445
 msgid ""
@@ -550,10 +776,13 @@ msgid ""
 "if *ch* is a space or tab, otherwise it is not ignorable.  Used as a default "
 "for parameter *charjunk* in :func:`ndiff`."
 msgstr ""
+"Gibt ``True`` für ignorierbare Zeichen zurück. Das Zeichen *ch* ist "
+"ignorierbar, wenn *ch* ein Leerzeichen oder Tabulator ist, sonst nicht. Wird "
+"als Standard für den Parameter *charjunk* von :func:`ndiff` verwendet."
 
 #: ../../library/difflib.rst:453
 msgid "SequenceMatcher objects"
-msgstr ""
+msgstr "SequenceMatcher-Objekte"
 
 #: ../../library/difflib.rst:457
 msgid ""
@@ -563,16 +792,24 @@ msgid ""
 "equivalent to passing ``lambda x: False``; in other words, no elements are "
 "ignored. For example, pass::"
 msgstr ""
+"Das optionale Argument *isjunk* muss ``None`` (Standard) oder eine Funktion "
+"mit einem Argument sein, die ein Sequenzelement nimmt und genau dann wahr "
+"zurückgibt, wenn das Element „Junk“ ist und ignoriert werden soll. ``None`` "
+"für *isjunk* zu übergeben, entspricht der Übergabe von ``lambda x: False``. "
+"Mit anderen Worten: Es werden keine Elemente ignoriert. Übergib zum "
+"Beispiel::"
 
 #: ../../library/difflib.rst:463
 msgid "lambda x: x in \" \\t\""
-msgstr ""
+msgstr "lambda x: x in \" \\t\""
 
 #: ../../library/difflib.rst:465
 msgid ""
 "if you're comparing lines as sequences of characters, and don't want to "
 "synch up on blanks or hard tabs."
 msgstr ""
+"wenn du Zeilen als Zeichensequenzen vergleichst und dich nicht an "
+"Leerzeichen oder Tabulatoren synchronisieren willst."
 
 #: ../../library/difflib.rst:468
 msgid ""
@@ -580,16 +817,21 @@ msgid ""
 "default to empty strings.  The elements of both sequences must "
 "be :term:`hashable`."
 msgstr ""
+"Die optionalen Argumente *a* und *b* sind die zu vergleichenden Sequenzen, "
+"beide standardmäßig leere Strings. Die Elemente beider Sequenzen "
+"müssen :term:`hashbar <hashable>` sein."
 
 #: ../../library/difflib.rst:471
 msgid ""
 "The optional argument *autojunk* can be used to disable the automatic junk "
 "heuristic."
 msgstr ""
+"Mit dem optionalen Argument *autojunk* lässt sich die automatische Junk-"
+"Heuristik deaktivieren."
 
 #: ../../library/difflib.rst:474
 msgid "Added the *autojunk* parameter."
-msgstr ""
+msgstr "Parameter *autojunk* hinzugefügt."
 
 #: ../../library/difflib.rst:477
 msgid ""
@@ -600,18 +842,25 @@ msgid ""
 "where they occur. All three are reset whenever *b* is reset "
 "with :meth:`set_seqs` or :meth:`set_seq2`."
 msgstr ""
+"SequenceMatcher-Objekte haben drei Datenattribute: *bjunk* ist die Menge der "
+"Elemente von *b*, für die *isjunk* ``True`` ist. *bpopular* ist die Menge "
+"der Nicht-Junk-Elemente, die von der Heuristik als häufig eingestuft werden "
+"(sofern sie nicht deaktiviert ist). *b2j* ist ein Dictionary, das die "
+"übrigen Elemente von *b* einer Liste der Positionen zuordnet, an denen sie "
+"vorkommen. Alle drei werden zurückgesetzt, wenn *b* mit :meth:`set_seqs` "
+"oder :meth:`set_seq2` neu gesetzt wird."
 
 #: ../../library/difflib.rst:484
 msgid "The *bjunk* and *bpopular* attributes."
-msgstr ""
+msgstr "Die Attribute *bjunk* und *bpopular*."
 
 #: ../../library/difflib.rst:487
 msgid ":class:`SequenceMatcher` objects have the following methods:"
-msgstr ""
+msgstr ":class:`SequenceMatcher`-Objekte haben folgende Methoden:"
 
 #: ../../library/difflib.rst:491
 msgid "Set the two sequences to be compared."
-msgstr ""
+msgstr "Setzt die beiden zu vergleichenden Sequenzen."
 
 #: ../../library/difflib.rst:493
 msgid ""
@@ -620,22 +869,33 @@ msgid ""
 "sequences, use :meth:`set_seq2` to set the commonly used sequence once and "
 "call :meth:`set_seq1` repeatedly, once for each of the other sequences."
 msgstr ""
+":class:`SequenceMatcher` berechnet ausführliche Informationen über die "
+"zweite Sequenz und speichert sie zwischen. Willst du eine Sequenz mit vielen "
+"anderen vergleichen, setze die gemeinsam verwendete Sequenz einmal "
+"mit :meth:`set_seq2` und rufe :meth:`set_seq1` wiederholt auf, einmal für "
+"jede der anderen Sequenzen."
 
 #: ../../library/difflib.rst:501
 msgid ""
 "Set the first sequence to be compared.  The second sequence to be compared "
 "is not changed."
 msgstr ""
+"Setzt die erste zu vergleichende Sequenz. Die zweite zu vergleichende "
+"Sequenz bleibt unverändert."
 
 #: ../../library/difflib.rst:507
 msgid ""
 "Set the second sequence to be compared.  The first sequence to be compared "
 "is not changed."
 msgstr ""
+"Setzt die zweite zu vergleichende Sequenz. Die erste zu vergleichende "
+"Sequenz bleibt unverändert."
 
 #: ../../library/difflib.rst:513
 msgid "Find longest matching block in ``a[alo:ahi]`` and ``b[blo:bhi]``."
 msgstr ""
+"Findet den längsten übereinstimmenden Block in ``a[alo:ahi]`` und "
+"``b[blo:bhi]``."
 
 #: ../../library/difflib.rst:515
 msgid ""
@@ -648,6 +908,15 @@ msgid ""
 "all those maximal matching blocks that start earliest in *a*, return the one "
 "that starts earliest in *b*."
 msgstr ""
+"Wurde *isjunk* weggelassen oder ist ``None``, "
+"gibt :meth:`find_longest_match` ``(i, j, k)`` zurück, sodass ``a[i:i+k]`` "
+"gleich ``b[j:j+k]`` ist, wobei ``alo <= i <= i+k <= ahi`` und ``blo <= j <= "
+"j+k <= bhi`` gilt. Für alle ``(i', j', k')``, die diese Bedingungen "
+"erfüllen, gelten außerdem ``k >= k'``, ``i <= i'`` und, falls ``i == i'``, "
+"``j <= j'``. Mit anderen Worten: Von allen maximalen übereinstimmenden "
+"Blöcken wird derjenige zurückgegeben, der in *a* am frühesten beginnt, und "
+"von allen maximalen Blöcken, die in *a* am frühesten beginnen, derjenige, "
+"der in *b* am frühesten beginnt."
 
 #: ../../library/difflib.rst:528
 msgid ""
@@ -657,6 +926,12 @@ msgid ""
 "(only) junk elements on both sides. So the resulting block never matches on "
 "junk except as identical junk happens to be adjacent to an interesting match."
 msgstr ""
+"Wurde *isjunk* angegeben, wird zuerst wie oben der längste übereinstimmende "
+"Block bestimmt, aber mit der zusätzlichen Einschränkung, dass kein Junk-"
+"Element im Block vorkommt. Dann wird dieser Block so weit wie möglich "
+"erweitert, indem auf beiden Seiten (nur) Junk-Elemente abgeglichen werden. "
+"Der entstehende Block stimmt also nie bei Junk überein, außer wenn "
+"identischer Junk zufällig neben einer interessanten Übereinstimmung liegt."
 
 #: ../../library/difflib.rst:535
 msgid ""
@@ -665,18 +940,24 @@ msgid ""
 "second sequence directly.  Instead only the ``'abcd'`` can match, and "
 "matches the leftmost ``'abcd'`` in the second sequence:"
 msgstr ""
+"Hier dasselbe Beispiel wie zuvor, aber mit Leerzeichen als Junk. Das "
+"verhindert, dass ``' abcd'`` direkt mit dem ``' abcd'`` am Ende der zweiten "
+"Sequenz übereinstimmt. Stattdessen kann nur ``'abcd'`` übereinstimmen, und "
+"zwar mit dem am weitesten links stehenden ``'abcd'`` in der zweiten Sequenz:"
 
 #: ../../library/difflib.rst:544
 msgid "If no blocks match, this returns ``(alo, blo, 0)``."
-msgstr ""
+msgstr "Stimmen keine Blöcke überein, wird ``(alo, blo, 0)`` zurückgegeben."
 
 #: ../../library/difflib.rst:546
 msgid "This method returns a :term:`named tuple` ``Match(a, b, size)``."
 msgstr ""
+"Diese Methode gibt ein :term:`benanntes Tupel <named tuple>` ``Match(a, b, "
+"size)`` zurück."
 
 #: ../../library/difflib.rst:548
 msgid "Added default arguments."
-msgstr ""
+msgstr "Standardargumente hinzugefügt."
 
 #: ../../library/difflib.rst:554
 msgid ""
@@ -684,6 +965,10 @@ msgid ""
 "Each triple is of the form ``(i, j, n)``, and means that ``a[i:i+n] == "
 "b[j:j+n]``.  The triples are monotonically increasing in *i* and *j*."
 msgstr ""
+"Gibt eine Liste von Tripeln zurück, die nicht überlappende übereinstimmende "
+"Teilfolgen beschreiben. Jedes Tripel hat die Form ``(i, j, n)`` und "
+"bedeutet, dass ``a[i:i+n] == b[j:j+n]`` gilt. Die Tripel sind in *i* und *j* "
+"monoton steigend."
 
 #: ../../library/difflib.rst:559
 msgid ""
@@ -693,6 +978,12 @@ msgid ""
 "the list, then ``i+n < i'`` or ``j+n < j'``; in other words, adjacent "
 "triples always describe non-adjacent equal blocks."
 msgstr ""
+"Das letzte Tripel ist ein Platzhalter und hat den Wert ``(len(a), len(b), "
+"0)``. Es ist das einzige Tripel mit ``n == 0``. Sind ``(i, j, n)`` und "
+"``(i', j', n')`` benachbarte Tripel in der Liste und ist das zweite nicht "
+"das letzte Tripel der Liste, gilt ``i+n < i'`` oder ``j+n < j'``. Mit "
+"anderen Worten: Benachbarte Tripel beschreiben immer nicht benachbarte "
+"gleiche Blöcke."
 
 #: ../../library/difflib.rst:567
 msgid ""
@@ -700,6 +991,9 @@ msgid ""
 ">>> s.get_matching_blocks()\n"
 "[Match(a=0, b=0, size=2), Match(a=3, b=2, size=2), Match(a=5, b=4, size=0)]"
 msgstr ""
+">>> s = SequenceMatcher(None, \"abxcd\", \"abcd\")\n"
+">>> s.get_matching_blocks()\n"
+"[Match(a=0, b=0, size=2), Match(a=3, b=2, size=2), Match(a=5, b=4, size=0)]"
 
 #: ../../library/difflib.rst:576
 msgid ""
@@ -708,48 +1002,56 @@ msgid ""
 "0``, and remaining tuples have *i1* equal to the *i2* from the preceding "
 "tuple, and, likewise, *j1* equal to the previous *j2*."
 msgstr ""
+"Gibt eine Liste von 5-Tupeln zurück, die beschreiben, wie man *a* in *b* "
+"umwandelt. Jedes Tupel hat die Form ``(tag, i1, i2, j1, j2)``. Das erste "
+"Tupel hat ``i1 == j1 == 0``, und bei den übrigen Tupeln ist *i1* gleich dem "
+"*i2* des vorhergehenden Tupels und ebenso *j1* gleich dem vorherigen *j2*."
 
 #: ../../library/difflib.rst:581
 msgid "The *tag* values are strings, with these meanings:"
-msgstr ""
+msgstr "Die Werte von *tag* sind Strings mit folgenden Bedeutungen:"
 
 #: ../../library/difflib.rst:584
 msgid "Value"
-msgstr ""
+msgstr "Wert"
 
 #: ../../library/difflib.rst:586
 msgid "``'replace'``"
-msgstr ""
+msgstr "``'replace'``"
 
 #: ../../library/difflib.rst:586
 msgid "``a[i1:i2]`` should be replaced by ``b[j1:j2]``."
-msgstr ""
+msgstr "``a[i1:i2]`` soll durch ``b[j1:j2]`` ersetzt werden."
 
 #: ../../library/difflib.rst:589
 msgid "``'delete'``"
-msgstr ""
+msgstr "``'delete'``"
 
 #: ../../library/difflib.rst:589
 msgid "``a[i1:i2]`` should be deleted.  Note that ``j1 == j2`` in this case."
 msgstr ""
+"``a[i1:i2]`` soll gelöscht werden. Beachte, dass in diesem Fall ``j1 == j2`` "
+"gilt."
 
 #: ../../library/difflib.rst:592
 msgid "``'insert'``"
-msgstr ""
+msgstr "``'insert'``"
 
 #: ../../library/difflib.rst:592
 msgid ""
 "``b[j1:j2]`` should be inserted at ``a[i1:i1]``. Note that ``i1 == i2`` in "
 "this case."
 msgstr ""
+"``b[j1:j2]`` soll bei ``a[i1:i1]`` eingefügt werden. Beachte, dass in diesem "
+"Fall ``i1 == i2`` gilt."
 
 #: ../../library/difflib.rst:596
 msgid "``'equal'``"
-msgstr ""
+msgstr "``'equal'``"
 
 #: ../../library/difflib.rst:596
 msgid "``a[i1:i2] == b[j1:j2]`` (the sub-sequences are equal)."
-msgstr ""
+msgstr "``a[i1:i2] == b[j1:j2]`` (die Teilfolgen sind gleich)."
 
 #: ../../library/difflib.rst:600
 msgid "For example::"
@@ -769,10 +1071,23 @@ msgid ""
 "equal     a[4:6] --> b[3:5]     'cd' --> 'cd'\n"
 "insert    a[6:6] --> b[5:6]       '' --> 'f'"
 msgstr ""
+">>> a = \"qabxcd\"\n"
+">>> b = \"abycdf\"\n"
+">>> s = SequenceMatcher(None, a, b)\n"
+">>> for tag, i1, i2, j1, j2 in s.get_opcodes():\n"
+"...     print('{:7}   a[{}:{}] --> b[{}:{}] {!r:>8} --> {!r}'.format(\n"
+"...         tag, i1, i2, j1, j2, a[i1:i2], b[j1:j2]))\n"
+"delete    a[0:1] --> b[0:0]      'q' --> ''\n"
+"equal     a[1:3] --> b[0:2]     'ab' --> 'ab'\n"
+"replace   a[3:4] --> b[2:3]      'x' --> 'y'\n"
+"equal     a[4:6] --> b[3:5]     'cd' --> 'cd'\n"
+"insert    a[6:6] --> b[5:6]       '' --> 'f'"
 
 #: ../../library/difflib.rst:617
 msgid "Return a :term:`generator` of groups with up to *n* lines of context."
 msgstr ""
+"Gibt einen :term:`Generator <generator>` von Gruppen mit bis zu *n* "
+"Kontextzeilen zurück."
 
 #: ../../library/difflib.rst:619
 msgid ""
@@ -780,15 +1095,22 @@ msgid ""
 "out smaller change clusters and eliminates intervening ranges which have no "
 "changes."
 msgstr ""
+"Ausgehend von den von :meth:`get_opcodes` zurückgegebenen Gruppen teilt "
+"diese Methode kleinere Änderungscluster ab und entfernt dazwischenliegende "
+"Bereiche ohne Änderungen."
 
 #: ../../library/difflib.rst:623
 msgid "The groups are returned in the same format as :meth:`get_opcodes`."
 msgstr ""
+"Die Gruppen werden im selben Format wie bei :meth:`get_opcodes` "
+"zurückgegeben."
 
 #: ../../library/difflib.rst:628
 msgid ""
 "Return a measure of the sequences' similarity as a float in the range [0, 1]."
 msgstr ""
+"Gibt ein Maß für die Ähnlichkeit der Sequenzen als Float im Bereich [0, 1] "
+"zurück."
 
 #: ../../library/difflib.rst:631
 msgid ""
@@ -796,6 +1118,9 @@ msgid ""
 "number of matches, this is 2.0\\*M / T. Note that this is ``1.0`` if the "
 "sequences are identical, and ``0.0`` if they have nothing in common."
 msgstr ""
+"Ist T die Gesamtzahl der Elemente in beiden Sequenzen und M die Anzahl der "
+"Übereinstimmungen, ist das 2.0\\*M / T. Beachte, dass dies ``1.0`` ist, wenn "
+"die Sequenzen identisch sind, und ``0.0``, wenn sie nichts gemeinsam haben."
 
 #: ../../library/difflib.rst:635
 msgid ""
@@ -804,14 +1129,18 @@ msgid ""
 "want to try :meth:`quick_ratio` or :meth:`real_quick_ratio` first to get an "
 "upper bound."
 msgstr ""
+"Die Berechnung ist aufwendig, wenn :meth:`get_matching_blocks` "
+"oder :meth:`get_opcodes` noch nicht aufgerufen wurden. Dann solltest du "
+"vielleicht zuerst :meth:`quick_ratio` oder :meth:`real_quick_ratio` "
+"versuchen, um eine obere Schranke zu erhalten."
 
 #: ../../library/difflib.rst:643
 msgid "Return an upper bound on :meth:`ratio` relatively quickly."
-msgstr ""
+msgstr "Gibt relativ schnell eine obere Schranke für :meth:`ratio` zurück."
 
 #: ../../library/difflib.rst:648
 msgid "Return an upper bound on :meth:`ratio` very quickly."
-msgstr ""
+msgstr "Gibt sehr schnell eine obere Schranke für :meth:`ratio` zurück."
 
 #: ../../library/difflib.rst:651
 msgid ""
@@ -821,6 +1150,11 @@ msgid ""
 "and :meth:`~SequenceMatcher.real_quick_ratio` are always at least as large "
 "as :meth:`~SequenceMatcher.ratio`:"
 msgstr ""
+"Die drei Methoden, die das Verhältnis von übereinstimmenden zu allen Zeichen "
+"zurückgeben, können wegen unterschiedlich starker Näherung verschiedene "
+"Ergebnisse liefern, wobei :meth:`~SequenceMatcher.quick_ratio` "
+"und :meth:`~SequenceMatcher.real_quick_ratio` immer mindestens so groß sind "
+"wie :meth:`~SequenceMatcher.ratio`:"
 
 #: ../../library/difflib.rst:666
 msgid "Examples"
@@ -828,11 +1162,13 @@ msgstr "Beispiele"
 
 #: ../../library/difflib.rst:671
 msgid "SequenceMatcher examples"
-msgstr ""
+msgstr "Beispiele für SequenceMatcher"
 
 #: ../../library/difflib.rst:673
 msgid "This example compares two strings, considering blanks to be \"junk\":"
 msgstr ""
+"Dieses Beispiel vergleicht zwei Strings und betrachtet Leerzeichen als "
+"„Junk“:"
 
 #: ../../library/difflib.rst:679
 msgid ""
@@ -841,12 +1177,18 @@ msgid ""
 "a :meth:`~SequenceMatcher.ratio` value over 0.6 means the sequences are "
 "close matches:"
 msgstr ""
+":meth:`~SequenceMatcher.ratio` gibt einen Float in [0, 1] zurück, der die "
+"Ähnlichkeit der Sequenzen misst. Als Faustregel bedeutet ein Wert "
+"von :meth:`~SequenceMatcher.ratio` über 0.6, dass die Sequenzen sich stark "
+"ähneln:"
 
 #: ../../library/difflib.rst:686
 msgid ""
 "If you're only interested in where the sequences "
 "match, :meth:`~SequenceMatcher.get_matching_blocks` is handy:"
 msgstr ""
+"Interessiert dich nur, wo die Sequenzen übereinstimmen, "
+"ist :meth:`~SequenceMatcher.get_matching_blocks` praktisch:"
 
 #: ../../library/difflib.rst:695
 msgid ""
@@ -855,18 +1197,27 @@ msgid ""
 "``(len(a), len(b), 0)``, and this is the only case in which the last tuple "
 "element (number of elements matched) is ``0``."
 msgstr ""
+"Beachte, dass das letzte von :meth:`~SequenceMatcher.get_matching_blocks` "
+"zurückgegebene Tupel immer ein Platzhalter ist, ``(len(a), len(b), 0)``, und "
+"das der einzige Fall ist, in dem das letzte Tupelelement (Anzahl der "
+"übereinstimmenden Elemente) ``0`` ist."
 
 #: ../../library/difflib.rst:699
 msgid ""
 "If you want to know how to change the first sequence into the second, "
 "use :meth:`~SequenceMatcher.get_opcodes`:"
 msgstr ""
+"Willst du wissen, wie man die erste Sequenz in die zweite umwandelt, "
+"verwende :meth:`~SequenceMatcher.get_opcodes`:"
 
 #: ../../library/difflib.rst:710
 msgid ""
 "The :func:`get_close_matches` function in this module which shows how simple "
 "code building on :class:`SequenceMatcher` can be used to do useful work."
 msgstr ""
+"Die Funktion :func:`get_close_matches` in diesem Modul zeigt, wie sich mit "
+"einfachem Code auf Basis von :class:`SequenceMatcher` nützliche Arbeit "
+"erledigen lässt."
 
 #: ../../library/difflib.rst:714
 msgid ""
@@ -874,6 +1225,9 @@ msgid ""
 "simple-version-control/>`_ for a small application built "
 "with :class:`SequenceMatcher`."
 msgstr ""
+"`Rezept für eine einfache Versionsverwaltung <https://code.activestate.com/"
+"recipes/576729-simple-version-control/>`_ für eine kleine Anwendung, die "
+"mit :class:`SequenceMatcher` gebaut ist."
 
 #: ../../library/difflib.rst:722
 msgid "Differ example"
@@ -886,10 +1240,14 @@ msgid ""
 "be obtained from the :meth:`~io.IOBase.readlines` method of file-like "
 "objects):"
 msgstr ""
+"Dieses Beispiel vergleicht zwei Texte. Zuerst richten wir die Texte ein, "
+"Sequenzen einzelner einzeiliger Strings, die mit Zeilenumbrüchen enden "
+"(solche Sequenzen erhält man auch aus der "
+"Methode :meth:`~io.IOBase.readlines` dateiähnlicher Objekte):"
 
 #: ../../library/difflib.rst:743
 msgid "Next we instantiate a Differ object:"
-msgstr ""
+msgstr "Als Nächstes instanziieren wir ein Differ-Objekt:"
 
 #: ../../library/difflib.rst:747
 msgid ""
@@ -897,27 +1255,34 @@ msgid ""
 "to filter out line and character \"junk.\"  See the :meth:`Differ` "
 "constructor for details."
 msgstr ""
+"Beachte, dass wir beim Instanziieren eines :class:`Differ`-Objekts "
+"Funktionen übergeben können, um „Junk“ bei Zeilen und Zeichen "
+"herauszufiltern. Details siehe den Konstruktor von :meth:`Differ`."
 
 #: ../../library/difflib.rst:751
 msgid "Finally, we compare the two:"
-msgstr ""
+msgstr "Schließlich vergleichen wir die beiden:"
 
 #: ../../library/difflib.rst:755
 msgid "``result`` is a list of strings, so let's pretty-print it:"
 msgstr ""
+"``result`` ist eine Liste von Strings, geben wir sie also schön formatiert "
+"aus:"
 
 #: ../../library/difflib.rst:770
 msgid "As a single multi-line string it looks like this:"
-msgstr ""
+msgstr "Als einzelner mehrzeiliger String sieht es so aus:"
 
 #: ../../library/difflib.rst:789
 msgid "A command-line interface to difflib"
-msgstr ""
+msgstr "Eine Befehlszeilenschnittstelle für difflib"
 
 #: ../../library/difflib.rst:791
 msgid ""
 "This example shows how to use difflib to create a ``diff``-like utility."
 msgstr ""
+"Dieses Beispiel zeigt, wie man mit difflib ein Werkzeug ähnlich wie ``diff`` "
+"erstellt."
 
 #: ../../library/difflib.rst:793
 msgid ""
@@ -985,14 +1350,77 @@ msgid ""
 "if __name__ == '__main__':\n"
 "    main()\n"
 msgstr ""
+"\"\"\" Command-line interface to difflib.py providing diffs in four "
+"formats:\n"
+"\n"
+"* ndiff:    lists every line and highlights interline changes.\n"
+"* context:  highlights clusters of changes in a before/after format.\n"
+"* unified:  highlights clusters of changes in an inline format.\n"
+"* html:     generates side by side comparison with change highlights.\n"
+"\n"
+"\"\"\"\n"
+"\n"
+"import sys, os, difflib, argparse\n"
+"import datetime as dt\n"
+"\n"
+"def file_mtime(path):\n"
+"    t = dt.datetime.fromtimestamp(os.stat(path).st_mtime,\n"
+"                                  dt.timezone.utc)\n"
+"    return t.astimezone().isoformat()\n"
+"\n"
+"def main():\n"
+"\n"
+"    parser = argparse.ArgumentParser()\n"
+"    parser.add_argument('-c', action='store_true', default=False,\n"
+"                        help='Produce a context format diff (default)')\n"
+"    parser.add_argument('-u', action='store_true', default=False,\n"
+"                        help='Produce a unified format diff')\n"
+"    parser.add_argument('-m', action='store_true', default=False,\n"
+"                        help='Produce HTML side by side diff '\n"
+"                             '(can use -c and -l in conjunction)')\n"
+"    parser.add_argument('-n', action='store_true', default=False,\n"
+"                        help='Produce a ndiff format diff')\n"
+"    parser.add_argument('-l', '--lines', type=int, default=3,\n"
+"                        help='Set number of context lines (default 3)')\n"
+"    parser.add_argument('fromfile')\n"
+"    parser.add_argument('tofile')\n"
+"    options = parser.parse_args()\n"
+"\n"
+"    n = options.lines\n"
+"    fromfile = options.fromfile\n"
+"    tofile = options.tofile\n"
+"\n"
+"    fromdate = file_mtime(fromfile)\n"
+"    todate = file_mtime(tofile)\n"
+"    with open(fromfile) as ff:\n"
+"        fromlines = ff.readlines()\n"
+"    with open(tofile) as tf:\n"
+"        tolines = tf.readlines()\n"
+"\n"
+"    if options.u:\n"
+"        diff = difflib.unified_diff(fromlines, tolines, fromfile, tofile, "
+"fromdate, todate, n=n)\n"
+"    elif options.n:\n"
+"        diff = difflib.ndiff(fromlines, tolines)\n"
+"    elif options.m:\n"
+"        diff = "
+"difflib.HtmlDiff().make_file(fromlines,tolines,fromfile,tofile,context=options.c,numlines=n)\n"
+"    else:\n"
+"        diff = difflib.context_diff(fromlines, tolines, fromfile, tofile, "
+"fromdate, todate, n=n)\n"
+"\n"
+"    sys.stdout.writelines(diff)\n"
+"\n"
+"if __name__ == '__main__':\n"
+"    main()\n"
 
 #: ../../library/difflib.rst:796
 msgid "ndiff example"
-msgstr ""
+msgstr "Beispiel für ndiff"
 
 #: ../../library/difflib.rst:798
 msgid "This example shows how to use :func:`difflib.ndiff`."
-msgstr ""
+msgstr "Dieses Beispiel zeigt, wie man :func:`difflib.ndiff` verwendet."
 
 #: ../../library/difflib.rst:800
 msgid ""
@@ -1110,3 +1538,116 @@ msgid ""
 "if __name__ == '__main__':\n"
 "    main(sys.argv[1:])\n"
 msgstr ""
+"\"\"\"ndiff [-q] file1 file2\n"
+"    or\n"
+"ndiff (-r1 | -r2) < ndiff_output > file1_or_file2\n"
+"\n"
+"Print a human-friendly file difference report to stdout.  Both inter-\n"
+"and intra-line differences are noted.  In the second form, recreate file1\n"
+"(-r1) or file2 (-r2) on stdout, from an ndiff report on stdin.\n"
+"\n"
+"In the first form, if -q (\"quiet\") is not specified, the first two lines\n"
+"of output are\n"
+"\n"
+"-: file1\n"
+"+: file2\n"
+"\n"
+"Each remaining line begins with a two-letter code:\n"
+"\n"
+"    \"- \"    line unique to file1\n"
+"    \"+ \"    line unique to file2\n"
+"    \"  \"    line common to both files\n"
+"    \"? \"    line not present in either input file\n"
+"\n"
+"Lines beginning with \"? \" attempt to guide the eye to intraline\n"
+"differences, and were not present in either input file.  These lines can be\n"
+"confusing if the source files contain tab characters.\n"
+"\n"
+"The first file can be recovered by retaining only lines that begin with\n"
+"\"  \" or \"- \", and deleting those 2-character prefixes; use ndiff with "
+"-r1.\n"
+"\n"
+"The second file can be recovered similarly, but by retaining only \"  \" "
+"and\n"
+"\"+ \" lines; use ndiff with -r2; or, on Unix, the second file can be\n"
+"recovered by piping the output through\n"
+"\n"
+"    sed -n '/^[+ ] /s/^..//p'\n"
+"\"\"\"\n"
+"\n"
+"__version__ = 1, 7, 0\n"
+"\n"
+"import difflib, sys\n"
+"\n"
+"def fail(msg):\n"
+"    out = sys.stderr.write\n"
+"    out(msg + \"\\n\\n\")\n"
+"    out(__doc__)\n"
+"    return 0\n"
+"\n"
+"# open a file & return the file object; gripe and return 0 if it\n"
+"# couldn't be opened\n"
+"def fopen(fname):\n"
+"    try:\n"
+"        return open(fname)\n"
+"    except IOError as detail:\n"
+"        return fail(\"couldn't open \" + fname + \": \" + str(detail))\n"
+"\n"
+"# open two files & spray the diff to stdout; return false iff a problem\n"
+"def fcompare(f1name, f2name):\n"
+"    f1 = fopen(f1name)\n"
+"    f2 = fopen(f2name)\n"
+"    if not f1 or not f2:\n"
+"        return 0\n"
+"\n"
+"    a = f1.readlines(); f1.close()\n"
+"    b = f2.readlines(); f2.close()\n"
+"    for line in difflib.ndiff(a, b):\n"
+"        print(line, end=' ')\n"
+"\n"
+"    return 1\n"
+"\n"
+"# crack args (sys.argv[1:] is normal) & compare;\n"
+"# return false iff a problem\n"
+"\n"
+"def main(args):\n"
+"    import getopt\n"
+"    try:\n"
+"        opts, args = getopt.getopt(args, \"qr:\")\n"
+"    except getopt.error as detail:\n"
+"        return fail(str(detail))\n"
+"    noisy = 1\n"
+"    qseen = rseen = 0\n"
+"    for opt, val in opts:\n"
+"        if opt == \"-q\":\n"
+"            qseen = 1\n"
+"            noisy = 0\n"
+"        elif opt == \"-r\":\n"
+"            rseen = 1\n"
+"            whichfile = val\n"
+"    if qseen and rseen:\n"
+"        return fail(\"can't specify both -q and -r\")\n"
+"    if rseen:\n"
+"        if args:\n"
+"            return fail(\"no args allowed with -r option\")\n"
+"        if whichfile in (\"1\", \"2\"):\n"
+"            restore(whichfile)\n"
+"            return 1\n"
+"        return fail(\"-r value must be 1 or 2\")\n"
+"    if len(args) != 2:\n"
+"        return fail(\"need 2 filename args\")\n"
+"    f1name, f2name = args\n"
+"    if noisy:\n"
+"        print('-:', f1name)\n"
+"        print('+:', f2name)\n"
+"    return fcompare(f1name, f2name)\n"
+"\n"
+"# read ndiff output from stdin, and print file1 (which=='1') or\n"
+"# file2 (which=='2') to stdout\n"
+"\n"
+"def restore(which):\n"
+"    restored = difflib.restore(sys.stdin.readlines(), which)\n"
+"    sys.stdout.writelines(restored)\n"
+"\n"
+"if __name__ == '__main__':\n"
+"    main(sys.argv[1:])\n"
