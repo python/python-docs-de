@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:06+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/runpy.rst:2
 msgid ":mod:`!runpy` --- Locating and executing Python modules"
-msgstr ""
+msgstr ":mod:`!runpy` --- Python-Module finden und ausführen"
 
 #: ../../library/runpy.rst:7
 msgid "**Source code:** :source:`Lib/runpy.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/runpy.py`"
 
 #: ../../library/runpy.rst:11
 msgid ""
@@ -31,6 +34,10 @@ msgid ""
 "line switch that allows scripts to be located using the Python module "
 "namespace rather than the filesystem."
 msgstr ""
+"Das Modul :mod:`!runpy` dient dazu, Python-Module zu finden und auszuführen, "
+"ohne sie vorher zu importieren. Hauptsächlich implementiert es die "
+"Befehlszeilenoption :option:`-m`, mit der sich Skripte über den Python-"
+"Modulnamensraum statt über das Dateisystem finden lassen."
 
 #: ../../library/runpy.rst:16
 msgid ""
@@ -38,6 +45,9 @@ msgid ""
 "current process, and any side effects (such as cached imports of other "
 "modules) will remain in place after the functions have returned."
 msgstr ""
+"Beachte, dass dies *kein* Sandbox-Modul ist - aller Code wird im aktuellen "
+"Prozess ausgeführt, und alle Nebeneffekte (etwa zwischengespeicherte Importe "
+"anderer Module) bleiben bestehen, nachdem die Funktionen zurückgekehrt sind."
 
 #: ../../library/runpy.rst:20
 msgid ""
@@ -46,10 +56,15 @@ msgid ""
 "that limitation is not acceptable for a given use case, :mod:`importlib` is "
 "likely to be a more suitable choice than this module."
 msgstr ""
+"Außerdem ist nicht garantiert, dass vom ausgeführten Code definierte "
+"Funktionen und Klassen noch korrekt funktionieren, nachdem eine Funktion "
+"von :mod:`!runpy` zurückgekehrt ist. Ist diese Einschränkung für einen "
+"Anwendungsfall nicht akzeptabel, ist :mod:`importlib` wahrscheinlich die "
+"bessere Wahl als dieses Modul."
 
 #: ../../library/runpy.rst:25
 msgid "The :mod:`!runpy` module provides two functions:"
-msgstr ""
+msgstr "Das Modul :mod:`!runpy` bietet zwei Funktionen:"
 
 #: ../../library/runpy.rst:33
 msgid ""
@@ -58,6 +73,10 @@ msgid ""
 "import mechanism (refer to :pep:`302` for details) and then executed in a "
 "fresh module namespace."
 msgstr ""
+"Führt den Code des angegebenen Moduls aus und gibt das Dictionary der "
+"globalen Variablen des entstandenen Moduls zurück. Der Code des Moduls wird "
+"zunächst mit dem Standard-Importmechanismus gefunden (Details "
+"siehe :pep:`302`) und dann in einem neuen Modulnamensraum ausgeführt."
 
 #: ../../library/runpy.rst:38
 msgid ""
@@ -66,6 +85,11 @@ msgid ""
 "imported and the :mod:`__main__` submodule within that package is then "
 "executed and the resulting module globals dictionary returned."
 msgstr ""
+"Das Argument *mod_name* sollte ein absoluter Modulname sein. Bezieht sich "
+"der Modulname auf ein Paket statt auf ein normales Modul, wird dieses Paket "
+"importiert, dann das Untermodul :mod:`__main__` in diesem Paket ausgeführt "
+"und das Dictionary der globalen Variablen des entstandenen Moduls "
+"zurückgegeben."
 
 #: ../../library/runpy.rst:44
 msgid ""
@@ -75,6 +99,11 @@ msgid ""
 "defined in *init_globals*, those definitions are overridden "
 "by :func:`run_module`."
 msgstr ""
+"Mit dem optionalen Dictionary-Argument *init_globals* lässt sich das "
+"Dictionary der globalen Variablen des Moduls vor der Ausführung des Codes "
+"vorbelegen. *init_globals* wird nicht verändert. Sind in *init_globals* "
+"einige der unten genannten speziellen globalen Variablen definiert, werden "
+"diese Definitionen von :func:`run_module` überschrieben."
 
 #: ../../library/runpy.rst:50 ../../library/runpy.rst:128
 msgid ""
@@ -84,6 +113,11 @@ msgid ""
 "other variables may be set implicitly as an interpreter implementation "
 "detail.)"
 msgstr ""
+"Die speziellen globalen Variablen ``__name__``, ``__spec__``, ``__file__``, "
+"``__loader__`` und ``__package__`` werden im Dictionary der globalen "
+"Variablen gesetzt, bevor der Code des Moduls ausgeführt wird. (Beachte, dass "
+"dies eine Minimalmenge von Variablen ist - als Implementierungsdetail des "
+"Interpreters können weitere Variablen implizit gesetzt werden.)"
 
 #: ../../library/runpy.rst:56
 msgid ""
@@ -91,6 +125,9 @@ msgid ""
 "not :const:`None`, to ``mod_name + '.__main__'`` if the named module is a "
 "package and to the *mod_name* argument otherwise."
 msgstr ""
+"``__name__`` wird auf *run_name* gesetzt, wenn dieses optionale Argument "
+"nicht :const:`None` ist, auf ``mod_name + '.__main__'``, wenn das genannte "
+"Modul ein Paket ist, und sonst auf das Argument *mod_name*."
 
 #: ../../library/runpy.rst:60
 msgid ""
@@ -98,12 +135,17 @@ msgid ""
 "(that is, ``__spec__.name`` will always be *mod_name* or ``mod_name + "
 "'.__main__'``, never *run_name*)."
 msgstr ""
+"``__spec__`` wird passend für das *tatsächlich* importierte Modul gesetzt "
+"(``__spec__.name`` ist also immer *mod_name* oder ``mod_name + "
+"'.__main__'``, nie *run_name*)."
 
 #: ../../library/runpy.rst:64
 msgid ""
 "``__file__``, ``__loader__`` and ``__package__`` are :ref:`set as normal "
 "<import-mod-attrs>` based on the module spec."
 msgstr ""
+"``__file__``, ``__loader__`` und ``__package__`` werden anhand der "
+"Modulspezifikation :ref:`wie üblich gesetzt <import-mod-attrs>`."
 
 #: ../../library/runpy.rst:67
 msgid ""
@@ -113,6 +155,12 @@ msgid ""
 "module being executed. Both ``sys.argv[0]`` and ``sys.modules[__name__]`` "
 "are restored to their original values before the function returns."
 msgstr ""
+"Wird das Argument *alter_sys* angegeben und ergibt es :const:`True`, wird "
+"``sys.argv[0]`` mit dem Wert von ``__file__`` aktualisiert und "
+"``sys.modules[__name__]`` mit einem temporären Modulobjekt für das "
+"ausgeführte Modul. Sowohl ``sys.argv[0]`` als auch ``sys.modules[__name__]`` "
+"werden vor der Rückkehr der Funktion auf ihre ursprünglichen Werte "
+"zurückgesetzt."
 
 #: ../../library/runpy.rst:73
 msgid ""
@@ -121,21 +169,29 @@ msgid ""
 "arguments. It is recommended that the ``sys`` module be left alone when "
 "invoking this function from threaded code."
 msgstr ""
+"Beachte, dass diese Änderung an :mod:`sys` nicht threadsicher ist. Andere "
+"Threads sehen möglicherweise das teilweise initialisierte Modul sowie die "
+"geänderte Argumentliste. Beim Aufruf dieser Funktion aus Code mit Threads "
+"wird empfohlen, das Modul ``sys`` in Ruhe zu lassen."
 
 #: ../../library/runpy.rst:79
 msgid ""
 "The :option:`-m` option offering equivalent functionality from the command "
 "line."
 msgstr ""
+"Die Option :option:`-m`, die die gleiche Funktionalität auf der Befehlszeile "
+"bietet."
 
 #: ../../library/runpy.rst:82
 msgid ""
 "Added ability to execute packages by looking for a :mod:`__main__` submodule."
 msgstr ""
+"Möglichkeit hinzugefügt, Pakete auszuführen, indem nach einem "
+"Untermodul :mod:`__main__` gesucht wird."
 
 #: ../../library/runpy.rst:85
 msgid "Added ``__cached__`` global variable (see :pep:`3147`)."
-msgstr ""
+msgstr "Globale Variable ``__cached__`` hinzugefügt (siehe :pep:`3147`)."
 
 #: ../../library/runpy.rst:88
 msgid ""
@@ -144,16 +200,21 @@ msgid ""
 "well as ensuring the real module name is always accessible as "
 "``__spec__.name``."
 msgstr ""
+"Nutzt jetzt die durch :pep:`451` eingeführte Modulspezifikation. Dadurch "
+"wird ``__cached__`` für auf diese Weise ausgeführte Module korrekt gesetzt, "
+"und der echte Modulname ist immer als ``__spec__.name`` verfügbar."
 
 #: ../../library/runpy.rst:94
 msgid ""
 "The setting of ``__cached__``, ``__loader__``, and ``__package__`` are "
 "deprecated. See :class:`~importlib.machinery.ModuleSpec` for alternatives."
 msgstr ""
+"Das Setzen von ``__cached__``, ``__loader__`` und ``__package__`` ist "
+"veraltet. Alternativen siehe :class:`~importlib.machinery.ModuleSpec`."
 
 #: ../../library/runpy.rst:99 ../../library/runpy.rst:177
 msgid "The global variable ``__cached__`` is no longer set."
-msgstr ""
+msgstr "Die globale Variable ``__cached__`` wird nicht mehr gesetzt."
 
 #: ../../library/runpy.rst:107
 msgid ""
@@ -163,6 +224,12 @@ msgid ""
 "bytecode file or a valid :data:`sys.path` entry containing a :mod:`__main__` "
 "module (e.g. a zipfile containing a top-level :file:`__main__.py` file)."
 msgstr ""
+"Führt den Code am angegebenen Ort im Dateisystem aus und gibt das Dictionary "
+"der globalen Variablen des entstandenen Moduls zurück. Wie bei einem auf der "
+"CPython-Befehlszeile angegebenen Skriptnamen kann *file_path* auf eine "
+"Python-Quelldatei, eine kompilierte Bytecode-Datei oder einen gültigen "
+"Eintrag in :data:`sys.path` mit einem Modul :mod:`__main__` verweisen (z. B. "
+"eine Zip-Datei mit einer Datei :file:`__main__.py` auf oberster Ebene)."
 
 #: ../../library/runpy.rst:114
 msgid ""
@@ -174,6 +241,14 @@ msgid ""
 "existing ``__main__`` entry located elsewhere on ``sys.path`` if there is no "
 "such module at the specified location."
 msgstr ""
+"Bei einem einfachen Skript wird der angegebene Code einfach in einem neuen "
+"Modulnamensraum ausgeführt. Bei einem gültigen Eintrag in :data:`sys.path` "
+"(typischerweise eine Zip-Datei oder ein Verzeichnis) wird der Eintrag zuerst "
+"am Anfang von ``sys.path`` eingefügt. Dann sucht die Funktion mit dem "
+"aktualisierten Pfad nach einem Modul :mod:`__main__` und führt es aus. "
+"Beachte, dass es keinen besonderen Schutz davor gibt, einen anderswo in "
+"``sys.path`` vorhandenen ``__main__``-Eintrag aufzurufen, wenn es am "
+"angegebenen Ort kein solches Modul gibt."
 
 #: ../../library/runpy.rst:122
 msgid ""
@@ -183,12 +258,19 @@ msgid ""
 "defined in *init_globals*, those definitions are overridden "
 "by :func:`run_path`."
 msgstr ""
+"Mit dem optionalen Dictionary-Argument *init_globals* lässt sich das "
+"Dictionary der globalen Variablen des Moduls vor der Ausführung des Codes "
+"vorbelegen. *init_globals* wird nicht verändert. Sind in *init_globals* "
+"einige der unten genannten speziellen globalen Variablen definiert, werden "
+"diese Definitionen von :func:`run_path` überschrieben."
 
 #: ../../library/runpy.rst:134
 msgid ""
 "``__name__`` is set to *run_name* if this optional argument is "
 "not :const:`None` and to ``'<run_path>'`` otherwise."
 msgstr ""
+"``__name__`` wird auf *run_name* gesetzt, wenn dieses optionale Argument "
+"nicht :const:`None` ist, sonst auf ``'<run_path>'``."
 
 #: ../../library/runpy.rst:137
 msgid ""
@@ -197,6 +279,10 @@ msgid ""
 "``__spec__``, ``__loader__`` and ``__package__`` will all be set "
 "to :const:`None`."
 msgstr ""
+"Verweist *file_path* direkt auf eine Skriptdatei (als Quellcode oder als "
+"vorkompilierter Bytecode), wird ``__file__`` auf *file_path* gesetzt, und "
+"``__spec__``, ``__loader__`` und ``__package__`` werden alle "
+"auf :const:`None` gesetzt."
 
 #: ../../library/runpy.rst:142
 msgid ""
@@ -206,6 +292,11 @@ msgid ""
 "``__file__``, ``__loader__`` and ``__package__`` will be :ref:`set as normal "
 "<import-mod-attrs>` based on the module spec."
 msgstr ""
+"Verweist *file_path* auf einen gültigen Eintrag in :data:`sys.path`, wird "
+"``__spec__`` passend für das importierte Modul :mod:`__main__` gesetzt "
+"(``__spec__.name`` ist also immer ``__main__``). ``__file__``, "
+"``__loader__`` und ``__package__`` werden anhand der "
+"Modulspezifikation :ref:`wie üblich gesetzt <import-mod-attrs>`."
 
 #: ../../library/runpy.rst:148
 msgid ""
@@ -216,6 +307,12 @@ msgid ""
 "modifications to items in :mod:`sys` are reverted before the function "
 "returns."
 msgstr ""
+"Außerdem werden am Modul :mod:`sys` einige Änderungen vorgenommen. Erstens "
+"kann :data:`sys.path` wie oben beschrieben geändert werden. ``sys.argv[0]`` "
+"wird mit dem Wert von *file_path* aktualisiert und ``sys.modules[__name__]`` "
+"mit einem temporären Modulobjekt für das ausgeführte Modul. Alle Änderungen "
+"an Einträgen in :mod:`sys` werden vor der Rückkehr der Funktion rückgängig "
+"gemacht."
 
 #: ../../library/runpy.rst:155
 msgid ""
@@ -225,12 +322,20 @@ msgid ""
 "still apply, use of this function in threaded code should be either "
 "serialised with the import lock or delegated to a separate process."
 msgstr ""
+"Beachte, dass die Änderungen an :mod:`sys` bei dieser Funktion anders als "
+"bei :func:`run_module` nicht optional sind, weil sie für die Ausführung von "
+"Einträgen in :data:`sys.path` unerlässlich sind. Da die Einschränkungen bei "
+"der Threadsicherheit weiterhin gelten, sollte die Verwendung dieser Funktion "
+"in Code mit Threads entweder über die Importsperre serialisiert oder an "
+"einen separaten Prozess delegiert werden."
 
 #: ../../library/runpy.rst:162
 msgid ""
 ":ref:`using-on-interface-options` for equivalent functionality on the "
 "command line (``python path/to/script``)."
 msgstr ""
+":ref:`using-on-interface-options` für die gleiche Funktionalität auf der "
+"Befehlszeile (``python path/to/script``)."
 
 #: ../../library/runpy.rst:167
 msgid ""
@@ -239,40 +344,45 @@ msgid ""
 "``__main__`` is imported from a valid :data:`sys.path` entry rather than "
 "being executed directly."
 msgstr ""
+"Nutzt jetzt die durch :pep:`451` eingeführte Modulspezifikation. Dadurch "
+"wird ``__cached__`` korrekt gesetzt, wenn ``__main__`` aus einem gültigen "
+"Eintrag in :data:`sys.path` importiert und nicht direkt ausgeführt wird."
 
 #: ../../library/runpy.rst:173
 msgid ""
 "The setting of ``__cached__``, ``__loader__``, and ``__package__`` are "
 "deprecated."
 msgstr ""
+"Das Setzen von ``__cached__``, ``__loader__`` und ``__package__`` ist "
+"veraltet."
 
 #: ../../library/runpy.rst:182
 msgid ":pep:`338` -- Executing modules as scripts"
-msgstr ""
+msgstr ":pep:`338` -- Module als Skripte ausführen"
 
 #: ../../library/runpy.rst:183 ../../library/runpy.rst:186
 msgid "PEP written and implemented by Nick Coghlan."
-msgstr ""
+msgstr "PEP geschrieben und implementiert von Nick Coghlan."
 
 #: ../../library/runpy.rst:185
 msgid ":pep:`366` -- Main module explicit relative imports"
-msgstr ""
+msgstr ":pep:`366` -- Explizite relative Importe im Hauptmodul"
 
 #: ../../library/runpy.rst:188
 msgid ":pep:`451` -- A ModuleSpec Type for the Import System"
-msgstr ""
+msgstr ":pep:`451` -- Ein ModuleSpec-Typ für das Importsystem"
 
 #: ../../library/runpy.rst:189
 msgid "PEP written and implemented by Eric Snow"
-msgstr ""
+msgstr "PEP geschrieben und implementiert von Eric Snow"
 
 #: ../../library/runpy.rst:191
 msgid ":ref:`using-on-general` - CPython command line details"
-msgstr ""
+msgstr ":ref:`using-on-general` - Details zur CPython-Befehlszeile"
 
 #: ../../library/runpy.rst:193
 msgid "The :func:`importlib.import_module` function"
-msgstr ""
+msgstr "Die Funktion :func:`importlib.import_module`"
 
 #: ../../library/runpy.rst:30 ../../library/runpy.rst:104
 msgid "module"
@@ -280,4 +390,4 @@ msgstr "Modul"
 
 #: ../../library/runpy.rst:30 ../../library/runpy.rst:104
 msgid "__main__"
-msgstr ""
+msgstr "__main__"
