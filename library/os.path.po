@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:01+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,13 +21,15 @@ msgstr ""
 
 #: ../../library/os.path.rst:2
 msgid ":mod:`!os.path` --- Common pathname manipulations"
-msgstr ""
+msgstr ":mod:`!os.path` --- Gängige Bearbeitung von Pfadnamen"
 
 #: ../../library/os.path.rst:7
 msgid ""
 "**Source code:** :source:`Lib/genericpath.py`, :source:`Lib/posixpath.py` "
 "(for POSIX) and :source:`Lib/ntpath.py` (for Windows)."
 msgstr ""
+"**Quellcode:** :source:`Lib/genericpath.py`, :source:`Lib/posixpath.py` (für "
+"POSIX) und :source:`Lib/ntpath.py` (für Windows)."
 
 #: ../../library/os.path.rst:14
 msgid ""
@@ -33,6 +38,11 @@ msgid ""
 "module. The path parameters can be passed as strings, or bytes, or any "
 "object implementing the :class:`os.PathLike` protocol."
 msgstr ""
+"Dieses Modul implementiert einige nützliche Funktionen für Pfadnamen. Zum "
+"Lesen oder Schreiben von Dateien siehe :func:`open`, für den Zugriff auf das "
+"Dateisystem das Modul :mod:`os`. Die Pfadparameter können als Strings, als "
+"Bytes oder als beliebiges Objekt übergeben werden, das das "
+"Protokoll :class:`os.PathLike` implementiert."
 
 #: ../../library/os.path.rst:19
 msgid ""
@@ -41,10 +51,14 @@ msgid ""
 "explicitly when an application desires shell-like path expansion.  (See also "
 "the :mod:`glob` module.)"
 msgstr ""
+"Anders als eine Unix-Shell führt Python keine *automatische* Pfaderweiterung "
+"durch. Funktionen wie :func:`expanduser` und :func:`expandvars` können "
+"explizit aufgerufen werden, wenn eine Anwendung eine Pfaderweiterung wie in "
+"der Shell wünscht. (Siehe auch das Modul :mod:`glob`.)"
 
 #: ../../library/os.path.rst:26
 msgid "The :mod:`pathlib` module offers high-level path objects."
-msgstr ""
+msgstr "Das Modul :mod:`pathlib` bietet Pfadobjekte auf hoher Ebene."
 
 #: ../../library/os.path.rst:31
 msgid ""
@@ -52,6 +66,9 @@ msgid ""
 "their parameters.  The result is an object of the same type, if a path or "
 "file name is returned."
 msgstr ""
+"Alle diese Funktionen akzeptieren als Parameter entweder nur Bytes oder nur "
+"String-Objekte. Wird ein Pfad oder Dateiname zurückgegeben, ist das Ergebnis "
+"ein Objekt desselben Typs."
 
 #: ../../library/os.path.rst:37
 msgid ""
@@ -63,14 +80,21 @@ msgid ""
 "want to manipulate a path that is *always* in one of the different formats.  "
 "They all have the same interface:"
 msgstr ""
+"Da verschiedene Betriebssysteme unterschiedliche Konventionen für Pfadnamen "
+"haben, gibt es in der Standardbibliothek mehrere Versionen dieses Moduls. "
+"Das Modul :mod:`!os.path` ist immer das Pfadmodul, das zum Betriebssystem "
+"passt, auf dem Python läuft, und eignet sich daher für lokale Pfade. Du "
+"kannst aber auch die einzelnen Module importieren und verwenden, wenn du "
+"einen Pfad bearbeiten willst, der *immer* in einem der verschiedenen Formate "
+"vorliegt. Sie haben alle dieselbe Schnittstelle:"
 
 #: ../../library/os.path.rst:45
 msgid ":mod:`!posixpath` for UNIX-style paths"
-msgstr ""
+msgstr ":mod:`!posixpath` für Pfade im UNIX-Stil"
 
 #: ../../library/os.path.rst:46
 msgid ":mod:`!ntpath` for Windows paths"
-msgstr ""
+msgstr ":mod:`!ntpath` für Windows-Pfade"
 
 #: ../../library/os.path.rst:51
 msgid ""
@@ -78,6 +102,10 @@ msgid ""
 "and :func:`ismount` now return ``False`` instead of raising an exception for "
 "paths that contain characters or bytes unrepresentable at the OS level."
 msgstr ""
+":func:`exists`, :func:`lexists`, :func:`isdir`, :func:`isfile`, :func:`islink` "
+"und :func:`ismount` geben jetzt ``False`` zurück, statt bei Pfaden mit auf "
+"Betriebssystemebene nicht darstellbaren Zeichen oder Bytes eine Ausnahme "
+"auszulösen."
 
 #: ../../library/os.path.rst:59
 msgid ""
@@ -85,6 +113,9 @@ msgid ""
 "platforms, this is equivalent to calling ``normpath(join(os.getcwd(), "
 "path))``."
 msgstr ""
+"Gibt eine normalisierte, absolut gemachte Version des Pfadnamens *path* "
+"zurück. Auf den meisten Plattformen entspricht das dem Aufruf "
+"``normpath(join(os.getcwd(), path))``."
 
 #: ../../library/os.path.rst:62
 msgid ""
@@ -94,6 +125,12 @@ msgid ""
 "drive, and the drive letter is capitalized. Trailing dots and spaces are "
 "stripped. For example::"
 msgstr ""
+"Unter Windows wird der Pfad vom Betriebssystem normalisiert, daher kann das "
+"Ergebnis von ``normpath(join(os.getcwd(), path))`` abweichen. Ein "
+"laufwerksrelativer Pfad wird relativ zum aktuellen Verzeichnis des "
+"angegebenen Laufwerks aufgelöst, und der Laufwerksbuchstabe wird groß "
+"geschrieben. Abschließende Punkte und Leerzeichen werden entfernt. Zum "
+"Beispiel::"
 
 #: ../../library/os.path.rst:69
 msgid ""
@@ -102,10 +139,14 @@ msgid ""
 ">>> os.path.abspath('c:/temp/spam. . .')\n"
 "'c:\\\\temp\\\\spam'"
 msgstr ""
+">>> os.path.abspath('c:spam')\n"
+"'C:\\\\Temp\\\\spam'\n"
+">>> os.path.abspath('c:/temp/spam. . .')\n"
+"'c:\\\\temp\\\\spam'"
 
 #: ../../library/os.path.rst:74
 msgid ":func:`os.path.join` and :func:`os.path.normpath`."
-msgstr ""
+msgstr ":func:`os.path.join` und :func:`os.path.normpath`."
 
 #: ../../library/os.path.rst:76 ../../library/os.path.rst:89
 #: ../../library/os.path.rst:132 ../../library/os.path.rst:149
@@ -121,7 +162,7 @@ msgstr ""
 #: ../../library/os.path.rst:575 ../../library/os.path.rst:600
 #: ../../library/os.path.rst:664
 msgid "Accepts a :term:`path-like object`."
-msgstr ""
+msgstr "Akzeptiert ein :term:`pfadähnliches Objekt <path-like object>`."
 
 #: ../../library/os.path.rst:82
 msgid ""
@@ -131,6 +172,12 @@ msgid ""
 "program; where :program:`basename` for ``'/foo/bar/'`` returns ``'bar'``, "
 "the :func:`basename` function returns an empty string (``''``)."
 msgstr ""
+"Gibt den Basisnamen des Pfadnamens *path* zurück. Das ist das zweite Element "
+"des Paars, das die Funktion :func:`split` für *path* zurückgibt. Beachte, "
+"dass sich das Ergebnis dieser Funktion vom Unix-Programm :program:`basename` "
+"unterscheidet: Wo :program:`basename` für ``'/foo/bar/'`` ``'bar'`` "
+"zurückgibt, gibt die Funktion :func:`basename` einen leeren String (``''``) "
+"zurück."
 
 #: ../../library/os.path.rst:95
 msgid ""
@@ -139,14 +186,20 @@ msgid ""
 "relative pathnames, if *paths* are on different drives, or if *paths* is "
 "empty.  Unlike :func:`commonprefix`, this returns a valid path."
 msgstr ""
+"Gibt den längsten gemeinsamen Teilpfad aller Pfadnamen im Iterable *paths* "
+"zurück. Löst :exc:`ValueError` aus, wenn *paths* sowohl absolute als auch "
+"relative Pfadnamen enthält, auf verschiedenen Laufwerken liegt oder leer "
+"ist. Anders als :func:`commonprefix` gibt diese Funktion einen gültigen Pfad "
+"zurück."
 
 #: ../../library/os.path.rst:103
 msgid "Accepts a sequence of :term:`path-like objects <path-like object>`."
 msgstr ""
+"Akzeptiert eine Sequenz :term:`pfadähnlicher Objekte <path-like object>`."
 
 #: ../../library/os.path.rst:106
 msgid "Any iterable can now be passed, rather than just sequences."
-msgstr ""
+msgstr "Jetzt kann jedes Iterable übergeben werden, nicht nur Sequenzen."
 
 #: ../../library/os.path.rst:112
 msgid ""
@@ -154,6 +207,9 @@ msgid ""
 "prefix of all strings in *list*.  If *list* is empty, return the empty "
 "string (``''``)."
 msgstr ""
+"Gibt das längste String-Präfix (zeichenweise ermittelt) zurück, das ein "
+"Präfix aller Strings in *list* ist. Ist *list* leer, wird der leere String "
+"(``''``) zurückgegeben."
 
 #: ../../library/os.path.rst:118
 msgid ""
@@ -162,6 +218,10 @@ msgid ""
 "in this function is not secure. Use :func:`commonpath` for finding a common "
 "path prefix."
 msgstr ""
+"Diese Funktion kann ungültige Pfade zurückgeben, weil sie zeichenweise "
+"arbeitet. Brauchst du ein **gemeinsames Pfadpräfix**, ist der in dieser "
+"Funktion implementierte Algorithmus nicht sicher. "
+"Verwende :func:`commonpath`, um ein gemeinsames Pfadpräfix zu ermitteln."
 
 #: ../../library/os.path.rst:126
 msgid ""
@@ -171,6 +231,11 @@ msgid ""
 ">>> os.path.commonpath(['/usr/lib', '/usr/local/lib'])\n"
 "'/usr'"
 msgstr ""
+">>> os.path.commonprefix(['/usr/lib', '/usr/local/lib'])\n"
+"'/usr/l'\n"
+"\n"
+">>> os.path.commonpath(['/usr/lib', '/usr/local/lib'])\n"
+"'/usr'"
 
 #: ../../library/os.path.rst:135
 msgid ""
@@ -181,12 +246,20 @@ msgid ""
 "it is easy to accidentally introduce path traversal vulnerabilities into "
 "Python programs by using this function."
 msgstr ""
+"Zugunsten von :func:`os.path.commonpath` für Pfadpräfixe veraltet. Die "
+"Funktion :func:`os.path.commonprefix` wird als veraltet markiert, weil ihr "
+"Name und ihr Modul irreführend sind. Obwohl sie in einem Modul zur "
+"Pfadbearbeitung steht, ist sie für Pfadpräfixe nicht sicher. Mit ihr lassen "
+"sich also leicht versehentlich Path-Traversal-Schwachstellen in Python-"
+"Programme einbauen."
 
 #: ../../library/os.path.rst:146
 msgid ""
 "Return the directory name of pathname *path*.  This is the first element of "
 "the pair returned by passing *path* to the function :func:`split`."
 msgstr ""
+"Gibt den Verzeichnisnamen des Pfadnamens *path* zurück. Das ist das erste "
+"Element des Paars, das die Funktion :func:`split` für *path* zurückgibt."
 
 #: ../../library/os.path.rst:155
 msgid ""
@@ -196,12 +269,19 @@ msgid ""
 "to execute :func:`os.stat` on the requested file, even if the *path* "
 "physically exists."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* auf einen existierenden Pfad oder einen "
+"offenen Dateideskriptor verweist. Gibt bei defekten symbolischen Links "
+"``False`` zurück. Auf manchen Plattformen kann diese Funktion ``False`` "
+"zurückgeben, wenn keine Berechtigung besteht, :func:`os.stat` auf der "
+"angeforderten Datei auszuführen, selbst wenn *path* physisch existiert."
 
 #: ../../library/os.path.rst:161
 msgid ""
 "*path* can now be an integer: ``True`` is returned if it is an  open file "
 "descriptor, ``False`` otherwise."
 msgstr ""
+"*path* kann jetzt ein Integer sein: Es wird ``True`` zurückgegeben, wenn er "
+"ein offener Dateideskriptor ist, sonst ``False``."
 
 #: ../../library/os.path.rst:171
 msgid ""
@@ -209,12 +289,18 @@ msgid ""
 "symbolic links.   Equivalent to :func:`exists` on platforms "
 "lacking :func:`os.lstat`."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* auf einen existierenden Pfad verweist, "
+"einschließlich defekter symbolischer Links. Entspricht auf Plattformen "
+"ohne :func:`os.lstat` der Funktion :func:`exists`."
 
 #: ../../library/os.path.rst:183
 msgid ""
 "On Unix and Windows, return the argument with an initial component of ``~`` "
 "or ``~user`` replaced by that *user*'s home directory."
 msgstr ""
+"Gibt unter Unix und Windows das Argument zurück, bei dem eine "
+"Anfangskomponente ``~`` oder ``~user`` durch das Home-Verzeichnis dieses "
+"*user* ersetzt ist."
 
 #: ../../library/os.path.rst:188
 msgid ""
@@ -224,6 +310,11 @@ msgid ""
 "module :mod:`pwd`. An initial ``~user`` is looked up directly in the "
 "password directory."
 msgstr ""
+"Unter Unix wird ein anfängliches ``~`` durch die "
+"Umgebungsvariable :envvar:`HOME` ersetzt, wenn sie gesetzt ist. Andernfalls "
+"wird das Home-Verzeichnis des aktuellen Benutzers über das integrierte "
+"Modul :mod:`pwd` in der Passwortdatenbank nachgeschlagen. Ein anfängliches "
+"``~user`` wird direkt in der Passwortdatenbank nachgeschlagen."
 
 #: ../../library/os.path.rst:193
 msgid ""
@@ -233,16 +324,23 @@ msgid ""
 "of the current user's home directory matches :envvar:`USERNAME`, and "
 "replacing it if so."
 msgstr ""
+"Unter Windows wird :envvar:`USERPROFILE` verwendet, wenn es gesetzt ist, "
+"sonst eine Kombination aus :envvar:`HOMEPATH` und :envvar:`HOMEDRIVE`. Ein "
+"anfängliches ``~user`` wird behandelt, indem geprüft wird, ob die letzte "
+"Verzeichniskomponente des Home-Verzeichnisses des aktuellen Benutzers "
+"zu :envvar:`USERNAME` passt, und sie wird in diesem Fall ersetzt."
 
 #: ../../library/os.path.rst:198
 msgid ""
 "If the expansion fails or if the path does not begin with a tilde, the path "
 "is returned unchanged."
 msgstr ""
+"Schlägt die Erweiterung fehl oder beginnt der Pfad nicht mit einer Tilde, "
+"wird der Pfad unverändert zurückgegeben."
 
 #: ../../library/os.path.rst:204
 msgid "No longer uses :envvar:`HOME` on Windows."
-msgstr ""
+msgstr "Verwendet unter Windows nicht mehr :envvar:`HOME`."
 
 #: ../../library/os.path.rst:213
 msgid ""
@@ -251,12 +349,18 @@ msgid ""
 "variable *name*.  Malformed variable names and references to non-existing "
 "variables are left unchanged."
 msgstr ""
+"Gibt das Argument mit erweiterten Umgebungsvariablen zurück. Teilstrings der "
+"Form ``$name`` oder ``${name}`` werden durch den Wert der Umgebungsvariable "
+"*name* ersetzt. Fehlerhafte Variablennamen und Verweise auf nicht "
+"existierende Variablen bleiben unverändert."
 
 #: ../../library/os.path.rst:218
 msgid ""
 "On Windows, ``%name%`` expansions are supported in addition to ``$name`` and "
 "``${name}``."
 msgstr ""
+"Unter Windows werden zusätzlich zu ``$name`` und ``${name}`` auch "
+"Erweiterungen ``%name%`` unterstützt."
 
 #: ../../library/os.path.rst:227
 msgid ""
@@ -265,6 +369,10 @@ msgid ""
 "the  :mod:`time` module).  Raise :exc:`OSError` if the file does not exist "
 "or is inaccessible."
 msgstr ""
+"Gibt die Zeit des letzten Zugriffs auf *path* zurück. Der Rückgabewert ist "
+"eine Gleitkommazahl mit der Anzahl der Sekunden seit der Epoche (siehe das "
+"Modul :mod:`time`). Löst :exc:`OSError` aus, wenn die Datei nicht existiert "
+"oder nicht zugänglich ist."
 
 #: ../../library/os.path.rst:234
 msgid ""
@@ -273,6 +381,10 @@ msgid ""
 "the  :mod:`time` module). Raise :exc:`OSError` if the file does not exist or "
 "is inaccessible."
 msgstr ""
+"Gibt die Zeit der letzten Änderung von *path* zurück. Der Rückgabewert ist "
+"eine Gleitkommazahl mit der Anzahl der Sekunden seit der Epoche (siehe das "
+"Modul :mod:`time`). Löst :exc:`OSError` aus, wenn die Datei nicht existiert "
+"oder nicht zugänglich ist."
 
 #: ../../library/os.path.rst:244
 msgid ""
@@ -282,12 +394,20 @@ msgid ""
 "since the epoch (see the  :mod:`time` module).  Raise :exc:`OSError` if the "
 "file does not exist or is inaccessible."
 msgstr ""
+"Gibt die ctime des Systems zurück. Das ist auf manchen Systemen (etwa Unix) "
+"die Zeit der letzten Änderung der Metadaten und auf anderen (etwa Windows) "
+"die Erstellungszeit von *path*. Der Rückgabewert ist eine Zahl mit der "
+"Anzahl der Sekunden seit der Epoche (siehe das Modul :mod:`time`). "
+"Löst :exc:`OSError` aus, wenn die Datei nicht existiert oder nicht "
+"zugänglich ist."
 
 #: ../../library/os.path.rst:256
 msgid ""
 "Return the size, in bytes, of *path*.  Raise :exc:`OSError` if the file does "
 "not exist or is inaccessible."
 msgstr ""
+"Gibt die Größe von *path* in Bytes zurück. Löst :exc:`OSError` aus, wenn die "
+"Datei nicht existiert oder nicht zugänglich ist."
 
 #: ../../library/os.path.rst:265
 msgid ""
@@ -295,16 +415,22 @@ msgid ""
 "begins with a slash, on Windows that it begins with two (back)slashes, or a "
 "drive letter, colon, and (back)slash together."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* ein absoluter Pfadname ist. Unter Unix "
+"heißt das, dass er mit einem Schrägstrich beginnt, unter Windows, dass er "
+"mit zwei (Rück-)Schrägstrichen beginnt oder mit Laufwerksbuchstabe, "
+"Doppelpunkt und (Rück-)Schrägstrich."
 
 #: ../../library/os.path.rst:269
 msgid ":func:`abspath`"
-msgstr ""
+msgstr ":func:`abspath`"
 
 #: ../../library/os.path.rst:274
 msgid ""
 "On Windows, returns ``False`` if the given path starts with exactly one "
 "(back)slash."
 msgstr ""
+"Gibt unter Windows ``False`` zurück, wenn der angegebene Pfad mit genau "
+"einem (Rück-)Schrägstrich beginnt."
 
 #: ../../library/os.path.rst:281
 msgid ""
@@ -312,6 +438,9 @@ msgid ""
 "follows symbolic links, so both :func:`islink` and :func:`isfile` can be "
 "true for the same path."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* eine :func:`existierende <exists>` "
+"reguläre Datei ist. Symbolischen Links wird gefolgt, daher "
+"können :func:`islink` und :func:`isfile` für denselben Pfad beide wahr sein."
 
 #: ../../library/os.path.rst:291
 msgid ""
@@ -319,6 +448,9 @@ msgid ""
 "follows symbolic links, so both :func:`islink` and :func:`isdir` can be true "
 "for the same path."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* ein :func:`existierendes <exists>` "
+"Verzeichnis ist. Symbolischen Links wird gefolgt, daher "
+"können :func:`islink` und :func:`isdir` für denselben Pfad beide wahr sein."
 
 #: ../../library/os.path.rst:301
 msgid ""
@@ -326,6 +458,9 @@ msgid ""
 "entry that is a junction.  Always return ``False`` if junctions are not "
 "supported on the current platform."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* auf einen :func:`existierenden <lexists>` "
+"Verzeichniseintrag verweist, der eine Junction ist. Gibt immer ``False`` "
+"zurück, wenn Junctions auf der aktuellen Plattform nicht unterstützt werden."
 
 #: ../../library/os.path.rst:310
 msgid ""
@@ -333,6 +468,9 @@ msgid ""
 "entry that is a symbolic link.  Always ``False`` if symbolic links are not "
 "supported by the Python runtime."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* auf einen :func:`existierenden <exists>` "
+"Verzeichniseintrag verweist, der ein symbolischer Link ist. Immer ``False``, "
+"wenn die Python-Laufzeit keine symbolischen Links unterstützt."
 
 #: ../../library/os.path.rst:320
 msgid ""
@@ -348,10 +486,24 @@ msgid ""
 "other path ``GetVolumePathName`` is called to see if it is different from "
 "the input path."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfadname *path* ein :dfn:`Einhängepunkt` ist: "
+"eine Stelle in einem Dateisystem, an der ein anderes Dateisystem eingehängt "
+"wurde. Unter POSIX prüft die Funktion, ob das Elternobjekt von "
+"*path*, :file:`{path}/..`, auf einem anderen Gerät liegt als *path* oder "
+"ob :file:`{path}/..` und *path* auf denselben I-Node desselben Geräts zeigen "
+"--- damit sollten Einhängepunkte bei allen Unix- und POSIX-Varianten erkannt "
+"werden. Bind-Mounts im selben Dateisystem lassen sich damit nicht "
+"zuverlässig erkennen. Unter Linux gibt sie für btrfs-Subvolumes immer "
+"``True`` zurück, auch wenn diese keine Einhängepunkte sind. Unter Windows "
+"sind die Wurzel eines Laufwerksbuchstabens und eine UNC-Freigabe immer "
+"Einhängepunkte, und für jeden anderen Pfad wird ``GetVolumePathName`` "
+"aufgerufen, um zu prüfen, ob er sich vom Eingabepfad unterscheidet."
 
 #: ../../library/os.path.rst:331
 msgid "Added support for detecting non-root mount points on Windows."
 msgstr ""
+"Unterstützung für die Erkennung von Einhängepunkten außerhalb der Wurzel "
+"unter Windows hinzugefügt."
 
 #: ../../library/os.path.rst:340
 msgid ""
@@ -361,6 +513,11 @@ msgid ""
 "temporary build directories, package caches, and other IO-intensive "
 "operations."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfadname *path* auf einem Windows Dev Drive "
+"liegt. Ein Dev Drive ist für Entwicklungsszenarien optimiert und bietet "
+"schnelleres Lesen und Schreiben von Dateien. Er wird für Quellcode, "
+"temporäre Build-Verzeichnisse, Paket-Caches und andere I/O-intensive "
+"Vorgänge empfohlen."
 
 #: ../../library/os.path.rst:346
 msgid ""
@@ -369,16 +526,25 @@ msgid ""
 "Dev Drives. See `the Windows documentation <https://learn.microsoft.com/"
 "windows/dev-drive/>`_ for information on enabling and creating Dev Drives."
 msgstr ""
+"Kann bei einem ungültigen Pfad einen Fehler auslösen, zum Beispiel bei einem "
+"ohne erkennbares Laufwerk, gibt aber auf Plattformen ohne Unterstützung für "
+"Dev Drives ``False`` zurück. Informationen zum Aktivieren und Erstellen von "
+"Dev Drives findest du in `der Windows-Dokumentation <https://"
+"learn.microsoft.com/windows/dev-drive/>`_."
 
 #: ../../library/os.path.rst:353
 msgid ""
 "The function is now available on all platforms, and will always return "
 "``False`` on those that have no support for Dev Drives"
 msgstr ""
+"Die Funktion ist jetzt auf allen Plattformen verfügbar und gibt auf "
+"Plattformen ohne Unterstützung für Dev Drives immer ``False`` zurück"
 
 #: ../../library/os.path.rst:359
 msgid "Return ``True`` if *path* is a reserved pathname on the current system."
 msgstr ""
+"Gibt ``True`` zurück, wenn *path* auf dem aktuellen System ein reservierter "
+"Pfadname ist."
 
 #: ../../library/os.path.rst:361
 msgid ""
@@ -388,6 +554,11 @@ msgid ""
 "as well as DOS device names such as \"NUL\", \"CON\", \"CONIN$\", \"CONOUT$"
 "\", \"AUX\", \"PRN\", \"COM1\", and \"LPT1\"."
 msgstr ""
+"Unter Windows gehören zu den reservierten Dateinamen solche, die mit einem "
+"Leerzeichen oder Punkt enden, solche mit Doppelpunkten (also Dateistreams "
+"wie „name:stream“), Platzhalterzeichen (also ``'*?\"<>'``), Pipe- oder ASCII-"
+"Steuerzeichen sowie DOS-Gerätenamen wie „NUL“, „CON“, „CONIN$“, „CONOUT$“, "
+"„AUX“, „PRN“, „COM1“ und „LPT1“."
 
 #: ../../library/os.path.rst:369
 msgid ""
@@ -396,10 +567,15 @@ msgid ""
 "be updated in future Python releases as changes to the rules become broadly "
 "available."
 msgstr ""
+"Diese Funktion bildet die Regeln für reservierte Pfade auf den meisten "
+"Windows-Systemen näherungsweise nach. Diese Regeln ändern sich mit der Zeit "
+"in verschiedenen Windows-Versionen. Diese Funktion kann in künftigen Python-"
+"Versionen angepasst werden, sobald Änderungen an den Regeln allgemein "
+"verfügbar sind."
 
 #: ../../library/os.path.rst:374
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/os.path.rst:381
 msgid ""
@@ -409,6 +585,11 @@ msgid ""
 "the result will only end in a separator if the last part is either empty or "
 "ends in a separator."
 msgstr ""
+"Verbindet ein oder mehrere Pfadsegmente auf intelligente Weise. Der "
+"Rückgabewert ist die Verkettung von *path* und allen Elementen von "
+"*\\*paths*, wobei auf jeden nicht leeren Teil außer dem letzten genau ein "
+"Verzeichnistrenner folgt. Das Ergebnis endet also nur dann mit einem "
+"Trenner, wenn der letzte Teil leer ist oder mit einem Trenner endet."
 
 #: ../../library/os.path.rst:387
 msgid ""
@@ -416,6 +597,10 @@ msgid ""
 "a root), then all previous segments are ignored and joining continues from "
 "the absolute path segment. On Linux, for example::"
 msgstr ""
+"Ist ein Segment ein absoluter Pfad (was unter Windows sowohl ein Laufwerk "
+"als auch eine Wurzel erfordert), werden alle vorherigen Segmente ignoriert, "
+"und das Verbinden wird ab dem absoluten Pfadsegment fortgesetzt. Unter Linux "
+"zum Beispiel::"
 
 #: ../../library/os.path.rst:391
 msgid ""
@@ -424,6 +609,10 @@ msgid ""
 ">>> os.path.join('/home/foo', '/home/bar')\n"
 "'/home/bar'"
 msgstr ""
+">>> os.path.join('/home/foo', 'bar')\n"
+"'/home/foo/bar'\n"
+">>> os.path.join('/home/foo', '/home/bar')\n"
+"'/home/bar'"
 
 #: ../../library/os.path.rst:396
 msgid ""
@@ -432,6 +621,10 @@ msgid ""
 "absolute path, all previous segments are ignored and the drive is reset. For "
 "example::"
 msgstr ""
+"Unter Windows wird das Laufwerk nicht zurückgesetzt, wenn ein Pfadsegment "
+"mit Wurzel (z. B. ``r'\\foo'``) auftritt. Liegt ein Segment auf einem "
+"anderen Laufwerk oder ist es ein absoluter Pfad, werden alle vorherigen "
+"Segmente ignoriert, und das Laufwerk wird zurückgesetzt. Zum Beispiel::"
 
 #: ../../library/os.path.rst:401
 msgid ""
@@ -440,6 +633,10 @@ msgid ""
 ">>> os.path.join('c:\\\\foo', 'd:\\\\bar')\n"
 "'d:\\\\bar'"
 msgstr ""
+">>> os.path.join('c:\\\\', 'foo')\n"
+"'c:\\\\foo'\n"
+">>> os.path.join('c:\\\\foo', 'd:\\\\bar')\n"
+"'d:\\\\bar'"
 
 #: ../../library/os.path.rst:406
 msgid ""
@@ -447,10 +644,16 @@ msgid ""
 "``os.path.join(\"c:\", \"foo\")`` represents a path relative to the current "
 "directory on drive :file:`C:` (:file:`c:foo`), not :file:`c:\\\\foo`."
 msgstr ""
+"Beachte: Da es für jedes Laufwerk ein aktuelles Verzeichnis gibt, steht "
+"``os.path.join(\"c:\", \"foo\")`` für einen Pfad relativ zum aktuellen "
+"Verzeichnis auf Laufwerk :file:`C:` (:file:`c:foo`), nicht für :file:`c:\\"
+"\\foo`."
 
 #: ../../library/os.path.rst:410
 msgid "Accepts a :term:`path-like object` for *path* and *paths*."
 msgstr ""
+"Akzeptiert ein :term:`pfadähnliches Objekt <path-like object>` für *path* "
+"und *paths*."
 
 #: ../../library/os.path.rst:416
 msgid ""
@@ -458,6 +661,10 @@ msgid ""
 "pathname to lowercase, and also convert forward slashes to backward slashes. "
 "On other operating systems, return the path unchanged."
 msgstr ""
+"Normalisiert die Groß- und Kleinschreibung eines Pfadnamens. Unter Windows "
+"werden alle Zeichen des Pfadnamens in Kleinbuchstaben und Schrägstriche in "
+"Rückwärtsschrägstriche umgewandelt. Auf anderen Betriebssystemen wird der "
+"Pfad unverändert zurückgegeben."
 
 #: ../../library/os.path.rst:426
 msgid ""
@@ -467,6 +674,12 @@ msgid ""
 "that contains symbolic links.  On Windows, it converts forward slashes to "
 "backward slashes. To normalize case, use :func:`normcase`."
 msgstr ""
+"Normalisiert einen Pfadnamen, indem überflüssige Trenner und Verweise auf "
+"übergeordnete Ebenen zusammengefasst werden, sodass ``A//B``, ``A/B/``, "
+"``A/./B`` und ``A/foo/../B`` alle zu ``A/B`` werden. Diese String-"
+"Bearbeitung kann die Bedeutung eines Pfads mit symbolischen Links ändern. "
+"Unter Windows werden Schrägstriche in Rückwärtsschrägstriche umgewandelt. "
+"Zum Normalisieren der Groß- und Kleinschreibung verwende :func:`normcase`."
 
 #: ../../library/os.path.rst:433
 msgid ""
@@ -477,6 +690,12 @@ msgid ""
 "interpreted in an implementation-defined manner, although more than two "
 "leading characters shall be treated as a single character."
 msgstr ""
+"Beginnt auf POSIX-Systemen ein Pfadname mit genau zwei Schrägstrichen, kann "
+"gemäß `IEEE Std 1003.1 2013 Edition; 4.13 Pathname Resolution <https://"
+"pubs.opengroup.org/onlinepubs/9699919799/basedefs/"
+"V1_chap04.html#tag_04_13>`_ die erste Komponente nach den führenden Zeichen "
+"implementierungsabhängig interpretiert werden, mehr als zwei führende "
+"Zeichen sind dagegen wie ein einzelnes Zeichen zu behandeln."
 
 #: ../../library/os.path.rst:446
 msgid ""
@@ -488,6 +707,13 @@ msgid ""
 "which can differ from the case of *path*, in particular the drive letter is "
 "capitalized."
 msgstr ""
+"Gibt den kanonischen Pfad des angegebenen Dateinamens zurück, wobei alle im "
+"Pfad gefundenen symbolischen Links aufgelöst werden (sofern das "
+"Betriebssystem sie unterstützt). Unter Windows löst diese Funktion auch "
+"Namen im MS-DOS-Stil (auch 8.3 genannt) wie ``C:\\\\PROGRA~1`` zu ``C:\\"
+"\\Program Files`` auf. Der zurückgegebene Pfad verwendet die vom "
+"Betriebssystem gemeldete Groß- und Kleinschreibung, die von der von *path* "
+"abweichen kann. Insbesondere wird der Laufwerksbuchstabe groß geschrieben."
 
 #: ../../library/os.path.rst:454
 msgid ""
@@ -495,6 +721,10 @@ msgid ""
 "exist, is a symlink loop, or whose evaluation raises :exc:`OSError`. All "
 "such components are appended unchanged to the existing part of the path."
 msgstr ""
+"Standardmäßig wird der Pfad bis zur ersten Komponente ausgewertet, die nicht "
+"existiert, eine Symlink-Schleife ist oder deren Auswertung :exc:`OSError` "
+"auslöst. Alle solchen Komponenten werden unverändert an den existierenden "
+"Teil des Pfads angehängt."
 
 #: ../../library/os.path.rst:458
 msgid ""
@@ -503,10 +733,14 @@ msgid ""
 "path may be missing or inaccessible, may still contain links or loops, and "
 "may traverse non-directories."
 msgstr ""
+"Zu den so behandelten Fehlern gehören etwa „access denied“, „not a "
+"directory“ oder „bad argument to internal function“. Der entstehende Pfad "
+"kann daher fehlen oder unzugänglich sein, weiterhin Links oder Schleifen "
+"enthalten und Nicht-Verzeichnisse durchlaufen."
 
 #: ../../library/os.path.rst:463
 msgid "This behavior can be modified by keyword arguments:"
-msgstr ""
+msgstr "Dieses Verhalten lässt sich über Schlüsselwortargumente ändern:"
 
 #: ../../library/os.path.rst:465
 msgid ""
@@ -516,6 +750,12 @@ msgid ""
 "inaccessible. If *strict* is :data:`ALL_BUT_LAST`, the last component of the "
 "path is allowed to be missing, but all other errors are raised."
 msgstr ""
+"Ist *strict* ``True``, wird der erste beim Auswerten des Pfads aufgetretene "
+"Fehler erneut ausgelöst. Insbesondere wird :exc:`FileNotFoundError` "
+"ausgelöst, wenn *path* nicht existiert, oder ein anderer :exc:`OSError`, "
+"wenn er anderweitig nicht zugänglich ist. Ist *strict* :data:`ALL_BUT_LAST`, "
+"darf die letzte Komponente des Pfads fehlen, alle anderen Fehler werden aber "
+"ausgelöst."
 
 #: ../../library/os.path.rst:472
 msgid ""
@@ -524,6 +764,10 @@ msgid ""
 "the returned path will not contain any symbolic links, but the named file "
 "and some of its parent directories may be missing."
 msgstr ""
+"Ist *strict* :py:data:`os.path.ALLOW_MISSING`, werden andere Fehler "
+"als :exc:`FileNotFoundError` erneut ausgelöst (wie bei ``strict=True``). Der "
+"zurückgegebene Pfad enthält also keine symbolischen Links, die genannte "
+"Datei und einige ihrer übergeordneten Verzeichnisse können aber fehlen."
 
 #: ../../library/os.path.rst:478
 msgid ""
@@ -531,30 +775,37 @@ msgid ""
 "canonical, which differs slightly between Windows and UNIX with respect to "
 "how links and subsequent path components interact."
 msgstr ""
+"Diese Funktion bildet das Verfahren des Betriebssystems nach, einen Pfad "
+"kanonisch zu machen. Es unterscheidet sich zwischen Windows und UNIX leicht "
+"darin, wie Links und nachfolgende Pfadkomponenten zusammenwirken."
 
 #: ../../library/os.path.rst:482
 msgid ""
 "Operating system APIs make paths canonical as needed, so it's not normally "
 "necessary to call this function."
 msgstr ""
+"APIs des Betriebssystems machen Pfade bei Bedarf kanonisch, daher ist es "
+"normalerweise nicht nötig, diese Funktion aufzurufen."
 
 #: ../../library/os.path.rst:488
 msgid "Symbolic links and junctions are now resolved on Windows."
-msgstr ""
+msgstr "Symbolische Links und Junctions werden jetzt unter Windows aufgelöst."
 
 #: ../../library/os.path.rst:491
 msgid "The *strict* parameter was added."
-msgstr ""
+msgstr "Parameter *strict* hinzugefügt."
 
 #: ../../library/os.path.rst:494
 msgid ""
 "The :data:`ALL_BUT_LAST` and :data:`ALLOW_MISSING` values for the *strict* "
 "parameter was added."
 msgstr ""
+"Die Werte :data:`ALL_BUT_LAST` und :data:`ALLOW_MISSING` für den Parameter "
+"*strict* wurden hinzugefügt."
 
 #: ../../library/os.path.rst:500 ../../library/os.path.rst:506
 msgid "Special value used for the *strict* argument in :func:`realpath`."
-msgstr ""
+msgstr "Spezieller Wert für das Argument *strict* von :func:`realpath`."
 
 #: ../../library/os.path.rst:513
 msgid ""
@@ -564,10 +815,16 @@ msgid ""
 "*start*.  On Windows, :exc:`ValueError` is raised when *path* and *start* "
 "are on different drives."
 msgstr ""
+"Gibt einen relativen Dateipfad zu *path* zurück, entweder vom aktuellen "
+"Verzeichnis oder von einem optionalen Verzeichnis *start* aus. Das ist eine "
+"reine Pfadberechnung: Auf das Dateisystem wird nicht zugegriffen, um "
+"Existenz oder Art von *path* oder *start* zu prüfen. Unter Windows "
+"wird :exc:`ValueError` ausgelöst, wenn *path* und *start* auf verschiedenen "
+"Laufwerken liegen."
 
 #: ../../library/os.path.rst:519
 msgid "*start* defaults to :data:`os.curdir`."
-msgstr ""
+msgstr "*start* ist standardmäßig :data:`os.curdir`."
 
 #: ../../library/os.path.rst:527
 msgid ""
@@ -575,21 +832,29 @@ msgid ""
 "directory. This is determined by the device number and i-node number and "
 "raises an exception if an :func:`os.stat` call on either pathname fails."
 msgstr ""
+"Gibt ``True`` zurück, wenn beide Pfadnamen-Argumente auf dieselbe Datei oder "
+"dasselbe Verzeichnis verweisen. Das wird anhand der Gerätenummer und der I-"
+"Node-Nummer bestimmt. Schlägt ein Aufruf von :func:`os.stat` für einen der "
+"Pfadnamen fehl, wird eine Ausnahme ausgelöst."
 
 #: ../../library/os.path.rst:531 ../../library/os.path.rst:545
 #: ../../library/os.path.rst:559
 msgid "Added Windows support."
-msgstr ""
+msgstr "Unterstützung für Windows hinzugefügt."
 
 #: ../../library/os.path.rst:534
 msgid "Windows now uses the same implementation as all other platforms."
 msgstr ""
+"Windows verwendet jetzt dieselbe Implementierung wie alle anderen "
+"Plattformen."
 
 #: ../../library/os.path.rst:543
 msgid ""
 "Return ``True`` if the file descriptors *fp1* and *fp2* refer to the same "
 "file."
 msgstr ""
+"Gibt ``True`` zurück, wenn die Dateideskriptoren *fp1* und *fp2* auf "
+"dieselbe Datei verweisen."
 
 #: ../../library/os.path.rst:554
 msgid ""
@@ -599,6 +864,11 @@ msgid ""
 "implements the underlying comparison used by :func:`samefile` "
 "and :func:`sameopenfile`."
 msgstr ""
+"Gibt ``True`` zurück, wenn die stat-Tupel *stat1* und *stat2* auf dieselbe "
+"Datei verweisen. Diese Strukturen können "
+"von :func:`os.fstat`, :func:`os.lstat` oder :func:`os.stat` zurückgegeben "
+"worden sein. Diese Funktion implementiert den zugrunde liegenden Vergleich, "
+"den :func:`samefile` und :func:`sameopenfile` verwenden."
 
 #: ../../library/os.path.rst:565
 msgid ""
@@ -612,6 +882,16 @@ msgid ""
 "*path* (but the strings may differ).  Also see the "
 "functions :func:`join`, :func:`dirname` and :func:`basename`."
 msgstr ""
+"Teilt den Pfadnamen *path* in ein Paar ``(head, tail)`` auf, wobei *tail* "
+"die letzte Komponente des Pfadnamens ist und *head* alles davor. Der Teil "
+"*tail* enthält nie einen Schrägstrich. Endet *path* mit einem Schrägstrich, "
+"ist *tail* leer. Enthält *path* keinen Schrägstrich, ist *head* leer. Ist "
+"*path* leer, sind *head* und *tail* beide leer. Abschließende Schrägstriche "
+"werden aus *head* entfernt, sofern es nicht die Wurzel ist (nur ein oder "
+"mehrere Schrägstriche). In allen Fällen gibt ``join(head, tail)`` einen Pfad "
+"zum selben Ort wie *path* zurück (die Strings können sich aber "
+"unterscheiden). Siehe auch die Funktionen :func:`join`, :func:`dirname` "
+"und :func:`basename`."
 
 #: ../../library/os.path.rst:581
 msgid ""
@@ -620,34 +900,48 @@ msgid ""
 "specifications, *drive* will always be the empty string.  In all cases, "
 "``drive + tail`` will be the same as *path*."
 msgstr ""
+"Teilt den Pfadnamen *path* in ein Paar ``(drive, tail)`` auf, wobei *drive* "
+"entweder ein Einhängepunkt oder der leere String ist. Auf Systemen ohne "
+"Laufwerksangaben ist *drive* immer der leere String. In allen Fällen ist "
+"``drive + tail`` gleich *path*."
 
 #: ../../library/os.path.rst:586
 msgid ""
 "On Windows, splits a pathname into drive/UNC sharepoint and relative path."
 msgstr ""
+"Teilt unter Windows einen Pfadnamen in Laufwerk bzw. UNC-Freigabe und "
+"relativen Pfad auf."
 
 #: ../../library/os.path.rst:588
 msgid ""
 "If the path contains a drive letter, drive will contain everything up to and "
 "including the colon::"
 msgstr ""
+"Enthält der Pfad einen Laufwerksbuchstaben, enthält drive alles bis "
+"einschließlich des Doppelpunkts::"
 
 #: ../../library/os.path.rst:591
 msgid ""
 ">>> splitdrive(\"c:/dir\")\n"
 "(\"c:\", \"/dir\")"
 msgstr ""
+">>> splitdrive(\"c:/dir\")\n"
+"(\"c:\", \"/dir\")"
 
 #: ../../library/os.path.rst:594
 msgid ""
 "If the path contains a UNC path, drive will contain the host name and share::"
 msgstr ""
+"Enthält der Pfad einen UNC-Pfad, enthält drive den Hostnamen und die "
+"Freigabe::"
 
 #: ../../library/os.path.rst:597
 msgid ""
 ">>> splitdrive(\"//host/computer/dir\")\n"
 "(\"//host/computer\", \"/dir\")"
 msgstr ""
+">>> splitdrive(\"//host/computer/dir\")\n"
+"(\"//host/computer\", \"/dir\")"
 
 #: ../../library/os.path.rst:606
 msgid ""
@@ -657,6 +951,11 @@ msgid ""
 "may be the empty string. In all cases, ``drive + root + tail`` will be the "
 "same as *path*."
 msgstr ""
+"Teilt den Pfadnamen *path* in ein Tupel aus drei Elementen ``(drive, root, "
+"tail)`` auf, wobei *drive* ein Gerätename oder Einhängepunkt ist, *root* ein "
+"String aus Trennern nach dem Laufwerk und *tail* alles nach der Wurzel. "
+"Jedes dieser Elemente kann der leere String sein. In allen Fällen ist "
+"``drive + root + tail`` gleich *path*."
 
 #: ../../library/os.path.rst:612
 msgid ""
@@ -666,6 +965,11 @@ msgid ""
 "Pathname Resolution <https://pubs.opengroup.org/onlinepubs/9699919799/"
 "basedefs/V1_chap04.html#tag_04_13>`_.) For example::"
 msgstr ""
+"Auf POSIX-Systemen ist *drive* immer leer. *root* kann leer sein (wenn "
+"*path* relativ ist), ein einzelner Schrägstrich (wenn *path* absolut ist) "
+"oder zwei Schrägstriche (implementierungsabhängig gemäß `IEEE Std "
+"1003.1-2017; 4.13 Pathname Resolution <https://pubs.opengroup.org/onlinepubs/"
+"9699919799/basedefs/V1_chap04.html#tag_04_13>`_). Zum Beispiel::"
 
 #: ../../library/os.path.rst:618
 msgid ""
@@ -676,6 +980,12 @@ msgid ""
 ">>> splitroot('///home/sam')\n"
 "('', '/', '//home/sam')"
 msgstr ""
+">>> splitroot('/home/sam')\n"
+"('', '/', 'home/sam')\n"
+">>> splitroot('//home/sam')\n"
+"('', '//', 'home/sam')\n"
+">>> splitroot('///home/sam')\n"
+"('', '/', '//home/sam')"
 
 #: ../../library/os.path.rst:625
 msgid ""
@@ -683,6 +993,9 @@ msgid ""
 "device name. The *root* may be empty, a forward slash, or a backward slash. "
 "For example::"
 msgstr ""
+"Unter Windows kann *drive* leer sein, ein Laufwerksbuchstabe, eine UNC-"
+"Freigabe oder ein Gerätename. *root* kann leer sein, ein Schrägstrich oder "
+"ein Rückwärtsschrägstrich. Zum Beispiel::"
 
 #: ../../library/os.path.rst:629
 msgid ""
@@ -691,6 +1004,10 @@ msgid ""
 ">>> splitroot('//Server/Share/Users/Sam')\n"
 "('//Server/Share', '/', 'Users/Sam')"
 msgstr ""
+">>> splitroot('C:/Users/Sam')\n"
+"('C:', '/', 'Users/Sam')\n"
+">>> splitroot('//Server/Share/Users/Sam')\n"
+"('//Server/Share', '/', 'Users/Sam')"
 
 #: ../../library/os.path.rst:639
 msgid ""
@@ -698,22 +1015,30 @@ msgid ""
 "ext == path``, and the extension, *ext*, is empty or begins with a period "
 "and contains at most one period."
 msgstr ""
+"Teilt den Pfadnamen *path* in ein Paar ``(root, ext)`` auf, sodass ``root + "
+"ext == path`` gilt und die Erweiterung *ext* leer ist oder mit einem Punkt "
+"beginnt und höchstens einen Punkt enthält."
 
 #: ../../library/os.path.rst:643
 msgid "If the path contains no extension, *ext* will be ``''``::"
-msgstr ""
+msgstr "Enthält der Pfad keine Erweiterung, ist *ext* ``''``::"
 
 #: ../../library/os.path.rst:645
 msgid ""
 ">>> splitext('bar')\n"
 "('bar', '')"
 msgstr ""
+">>> splitext('bar')\n"
+"('bar', '')"
 
 #: ../../library/os.path.rst:648
 msgid ""
 "If the path contains an extension, then *ext* will be set to this extension, "
 "including the leading period. Note that previous periods will be ignored::"
 msgstr ""
+"Enthält der Pfad eine Erweiterung, wird *ext* auf diese Erweiterung "
+"einschließlich des führenden Punkts gesetzt. Beachte, dass vorherige Punkte "
+"ignoriert werden::"
 
 #: ../../library/os.path.rst:651
 msgid ""
@@ -722,12 +1047,16 @@ msgid ""
 ">>> splitext('/foo/bar.exe')\n"
 "('/foo/bar', '.exe')"
 msgstr ""
+">>> splitext('foo.bar.exe')\n"
+"('foo.bar', '.exe')\n"
+">>> splitext('/foo/bar.exe')\n"
+"('/foo/bar', '.exe')"
 
 #: ../../library/os.path.rst:656
 msgid ""
 "Leading periods of the last component of the path are considered to be part "
 "of the root::"
-msgstr ""
+msgstr "Führende Punkte der letzten Pfadkomponente gelten als Teil von root::"
 
 #: ../../library/os.path.rst:659
 msgid ""
@@ -736,12 +1065,18 @@ msgid ""
 ">>> splitext('/foo/....jpg')\n"
 "('/foo/....jpg', '')"
 msgstr ""
+">>> splitext('.cshrc')\n"
+"('.cshrc', '')\n"
+">>> splitext('/foo/....jpg')\n"
+"('/foo/....jpg', '')"
 
 #: ../../library/os.path.rst:670
 msgid ""
 "``True`` if arbitrary Unicode strings can be used as file names (within "
 "limitations imposed by the file system)."
 msgstr ""
+"``True``, wenn beliebige Unicode-Strings als Dateinamen verwendet werden "
+"können (innerhalb der vom Dateisystem gesetzten Grenzen)."
 
 #: ../../library/os.path.rst:10
 msgid "path"
@@ -757,7 +1092,7 @@ msgstr "~ (Tilde)"
 
 #: ../../library/os.path.rst:179
 msgid "home directory expansion"
-msgstr ""
+msgstr "Erweiterung des Home-Verzeichnisses"
 
 #: ../../library/os.path.rst:186
 msgid "module"
@@ -765,7 +1100,7 @@ msgstr "Modul"
 
 #: ../../library/os.path.rst:186
 msgid "pwd"
-msgstr ""
+msgstr "pwd"
 
 #: ../../library/os.path.rst:207
 msgid "$ (dollar)"
@@ -773,7 +1108,7 @@ msgstr "$ (Dollar)"
 
 #: ../../library/os.path.rst:207
 msgid "environment variables expansion"
-msgstr ""
+msgstr "Erweiterung von Umgebungsvariablen"
 
 #: ../../library/os.path.rst:207
 msgid "% (percent)"
@@ -781,4 +1116,4 @@ msgstr "% (Prozent)"
 
 #: ../../library/os.path.rst:207
 msgid "environment variables expansion (Windows)"
-msgstr ""
+msgstr "Erweiterung von Umgebungsvariablen (Windows)"
