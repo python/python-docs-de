@@ -1,20 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:07+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,15 +22,15 @@ msgstr ""
 
 #: ../../library/email.contentmanager.rst:2
 msgid ":mod:`!email.contentmanager`: Managing MIME Content"
-msgstr ""
+msgstr ":mod:`!email.contentmanager`: MIME-Inhalte verwalten"
 
 #: ../../library/email.contentmanager.rst:7
 msgid "**Source code:** :source:`Lib/email/contentmanager.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/email/contentmanager.py`"
 
 #: ../../library/email.contentmanager.rst:11
 msgid "[1]_"
-msgstr ""
+msgstr "[1]_"
 
 #: ../../library/email.contentmanager.rst:16
 msgid ""
@@ -39,6 +38,10 @@ msgid ""
 "to register converters between MIME content and other representations, as "
 "well as the ``get_content`` and ``set_content`` dispatch methods."
 msgstr ""
+"Basisklasse für Content-Manager. Bietet die Standardmechanismen der "
+"Registry, um Konverter zwischen MIME-Inhalten und anderen Darstellungen zu "
+"registrieren, sowie die Dispatch-Methoden ``get_content`` und "
+"``set_content``."
 
 #: ../../library/email.contentmanager.rst:23
 msgid ""
@@ -47,30 +50,39 @@ msgid ""
 "the call.  The expectation is that the handler will extract the payload from "
 "*msg* and return an object that encodes information about the extracted data."
 msgstr ""
+"Sucht eine Handler-Funktion anhand des ``mimetype`` von *msg* (siehe "
+"nächsten Absatz), ruft sie mit allen durchgereichten Argumenten auf und gibt "
+"das Ergebnis des Aufrufs zurück. Es wird erwartet, dass der Handler die "
+"Nutzlast aus *msg* extrahiert und ein Objekt zurückgibt, das Informationen "
+"über die extrahierten Daten kodiert."
 
 #: ../../library/email.contentmanager.rst:29
 msgid ""
 "To find the handler, look for the following keys in the registry, stopping "
 "with the first one found:"
 msgstr ""
+"Um den Handler zu finden, wird in der Registry nach folgenden Schlüsseln "
+"gesucht, wobei beim ersten gefundenen aufgehört wird:"
 
 #: ../../library/email.contentmanager.rst:32
 msgid "the string representing the full MIME type (``maintype/subtype``)"
-msgstr ""
+msgstr "der String mit dem vollständigen MIME-Typ (``maintype/subtype``)"
 
 #: ../../library/email.contentmanager.rst:33
 msgid "the string representing the ``maintype``"
-msgstr ""
+msgstr "der String mit dem ``maintype``"
 
 #: ../../library/email.contentmanager.rst:34
 msgid "the empty string"
-msgstr ""
+msgstr "der leere String"
 
 #: ../../library/email.contentmanager.rst:36
 msgid ""
 "If none of these keys produce a handler, raise a :exc:`KeyError` for the "
 "full MIME type."
 msgstr ""
+"Liefert keiner dieser Schlüssel einen Handler, wird ein :exc:`KeyError` für "
+"den vollständigen MIME-Typ ausgelöst."
 
 #: ../../library/email.contentmanager.rst:42
 msgid ""
@@ -82,6 +94,14 @@ msgid ""
 "making other changes to *msg* as well, such as adding various MIME headers "
 "to encode information needed to interpret the stored data."
 msgstr ""
+"Ist der ``maintype`` ``multipart``, wird ein :exc:`TypeError` ausgelöst. "
+"Andernfalls wird anhand des Typs von *obj* eine Handler-Funktion gesucht "
+"(siehe nächsten Absatz), :meth:`~email.message.EmailMessage.clear_content` "
+"auf *msg* aufgerufen und die Handler-Funktion mit allen durchgereichten "
+"Argumenten aufgerufen. Es wird erwartet, dass der Handler *obj* umwandelt "
+"und in *msg* speichert und dabei möglicherweise weitere Änderungen an *msg* "
+"vornimmt, etwa verschiedene MIME-Header hinzufügt, um Informationen zu "
+"kodieren, die zur Interpretation der gespeicherten Daten nötig sind."
 
 #: ../../library/email.contentmanager.rst:51
 msgid ""
@@ -89,24 +109,30 @@ msgid ""
 "look for the following keys in the registry, stopping with the first one "
 "found:"
 msgstr ""
+"Um den Handler zu finden, wird der Typ von *obj* ermittelt (``typ = "
+"type(obj)``) und in der Registry nach folgenden Schlüsseln gesucht, wobei "
+"beim ersten gefundenen aufgehört wird:"
 
 #: ../../library/email.contentmanager.rst:55
 msgid "the type itself (``typ``)"
-msgstr ""
+msgstr "der Typ selbst (``typ``)"
 
 #: ../../library/email.contentmanager.rst:56
 msgid ""
 "the type's fully qualified name (``typ.__module__ + '.' + "
 "typ.__qualname__``)."
 msgstr ""
+"der vollqualifizierte Name des Typs (``typ.__module__ + '.' + "
+"typ.__qualname__``)."
 
 #: ../../library/email.contentmanager.rst:58
 msgid "the type's :attr:`qualname <type.__qualname__>` (``typ.__qualname__``)"
 msgstr ""
+"der :attr:`qualname <type.__qualname__>` des Typs (``typ.__qualname__``)"
 
 #: ../../library/email.contentmanager.rst:59
 msgid "the type's :attr:`name <type.__name__>` (``typ.__name__``)."
-msgstr ""
+msgstr "der :attr:`name <type.__name__>` des Typs (``typ.__name__``)."
 
 #: ../../library/email.contentmanager.rst:61
 msgid ""
@@ -116,18 +142,28 @@ msgid ""
 "there is no handler for ``None``, raise a :exc:`KeyError` for the fully "
 "qualified name of the type."
 msgstr ""
+"Passt keiner der obigen Schlüssel, werden alle obigen Prüfungen für jeden "
+"der Typen in der :term:`MRO` (:attr:`typ.__mro__ <type.__mro__>`) "
+"wiederholt. Liefert schließlich kein anderer Schlüssel einen Handler, wird "
+"nach einem Handler für den Schlüssel ``None`` gesucht. Gibt es keinen "
+"Handler für ``None``, wird ein :exc:`KeyError` für den vollqualifizierten "
+"Namen des Typs ausgelöst."
 
 #: ../../library/email.contentmanager.rst:68
 msgid ""
 "Also add a :mailheader:`MIME-Version` header if one is not present (see "
 "also :class:`.MIMEPart`)."
 msgstr ""
+"Fügt außerdem einen Header :mailheader:`MIME-Version` hinzu, falls keiner "
+"vorhanden ist (siehe auch :class:`.MIMEPart`)."
 
 #: ../../library/email.contentmanager.rst:74
 msgid ""
 "Record the function *handler* as the handler for *key*.  For the possible "
 "values of *key*, see :meth:`get_content`."
 msgstr ""
+"Registriert die Funktion *handler* als Handler für *key*. Mögliche Werte für "
+"*key* siehe :meth:`get_content`."
 
 #: ../../library/email.contentmanager.rst:80
 msgid ""
@@ -135,10 +171,13 @@ msgid ""
 "*typekey* is passed to :meth:`set_content`.  For the possible values of "
 "*typekey*, see :meth:`set_content`."
 msgstr ""
+"Registriert *handler* als die Funktion, die aufgerufen wird, wenn ein Objekt "
+"eines zu *typekey* passenden Typs an :meth:`set_content` übergeben wird. "
+"Mögliche Werte für *typekey* siehe :meth:`set_content`."
 
 #: ../../library/email.contentmanager.rst:86
 msgid "Content Manager Instances"
-msgstr ""
+msgstr "Content-Manager-Instanzen"
 
 #: ../../library/email.contentmanager.rst:88
 msgid ""
@@ -148,6 +187,11 @@ msgid ""
 "the :attr:`~email.policy.EmailPolicy.content_manager` provided "
 "by :attr:`~email.policy.EmailPolicy` and its derivatives."
 msgstr ""
+"Derzeit bietet das Paket email nur einen konkreten Content-"
+"Manager, :data:`raw_data_manager`, künftig können aber weitere "
+"hinzukommen. :data:`raw_data_manager` ist "
+"der :attr:`~email.policy.EmailPolicy.content_manager`, "
+"den :attr:`~email.policy.EmailPolicy` und ihre Ableitungen bereitstellen."
 
 #: ../../library/email.contentmanager.rst:97
 msgid ""
@@ -161,6 +205,15 @@ msgid ""
 "and it enables the use of the various ``add_`` methods, thereby simplifying "
 "the creation of multipart messages."
 msgstr ""
+"Dieser Content-Manager bietet nur eine minimale Schnittstelle über die "
+"von :class:`~email.message.Message` selbst hinaus: Er verarbeitet nur Text, "
+"rohe Bytes und :class:`~email.message.Message`-Objekte. Trotzdem bietet er "
+"gegenüber der Basis-API deutliche Vorteile: ``get_content`` gibt bei einem "
+"Textteil einen String zurück, ohne dass die Anwendung ihn manuell dekodieren "
+"muss, ``set_content`` bietet umfangreiche Optionen, um die einem Teil "
+"hinzugefügten Header und das Content-Transfer-Encoding zu steuern, und er "
+"ermöglicht die verschiedenen ``add_``-Methoden, was das Erzeugen "
+"mehrteiliger Nachrichten vereinfacht."
 
 #: ../../library/email.contentmanager.rst:109
 msgid ""
@@ -171,27 +224,40 @@ msgid ""
 "part and *errors* is specified, use it as the error handler when decoding "
 "the payload to a string.  The default error handler is ``replace``."
 msgstr ""
+"Gibt die Nutzlast des Teils zurück, entweder als String (bei ``text``-"
+"Teilen), als :class:`~email.message.EmailMessage`-Objekt (bei ``message/"
+"rfc822``-Teilen) oder als ``bytes``-Objekt (bei allen anderen nicht "
+"mehrteiligen Typen). Löst einen :exc:`KeyError` aus, wenn es für einen "
+"``multipart`` aufgerufen wird. Ist der Teil ein ``text``-Teil und wird "
+"*errors* angegeben, wird es beim Dekodieren der Nutzlast in einen String als "
+"Fehler-Handler verwendet. Der Standard-Fehler-Handler ist ``replace``."
 
 #: ../../library/email.contentmanager.rst:128
 msgid "Add headers and payload to *msg*:"
-msgstr ""
+msgstr "Fügt *msg* Header und Nutzlast hinzu:"
 
 #: ../../library/email.contentmanager.rst:130
 msgid ""
 "Add a :mailheader:`Content-Type` header with a ``maintype/subtype`` value."
 msgstr ""
+"Fügt einen Header :mailheader:`Content-Type` mit einem Wert ``maintype/"
+"subtype`` hinzu."
 
 #: ../../library/email.contentmanager.rst:133
 msgid ""
 "For ``str``, set the MIME ``maintype`` to ``text``, and set the subtype to "
 "*subtype* if it is specified, or ``plain`` if it is not."
 msgstr ""
+"Bei ``str`` wird der MIME-``maintype`` auf ``text`` gesetzt und der Untertyp "
+"auf *subtype*, wenn angegeben, sonst auf ``plain``."
 
 #: ../../library/email.contentmanager.rst:135
 msgid ""
 "For ``bytes``, use the specified *maintype* and *subtype*, or raise "
 "a :exc:`TypeError` if they are not specified."
 msgstr ""
+"Bei ``bytes`` werden die angegebenen *maintype* und *subtype* verwendet. "
+"Sind sie nicht angegeben, wird ein :exc:`TypeError` ausgelöst."
 
 #: ../../library/email.contentmanager.rst:137
 msgid ""
@@ -200,6 +266,11 @@ msgid ""
 "``rfc822`` if it is not.  If *subtype* is ``partial``, raise an error "
 "(``bytes`` objects must be used to construct ``message/partial`` parts)."
 msgstr ""
+"Bei :class:`~email.message.EmailMessage`-Objekten wird der Haupttyp auf "
+"``message`` gesetzt und der Untertyp auf *subtype*, wenn angegeben, sonst "
+"auf ``rfc822``. Ist *subtype* ``partial``, wird ein Fehler ausgelöst (zum "
+"Aufbau von ``message/partial``-Teilen müssen ``bytes``-Objekte verwendet "
+"werden)."
 
 #: ../../library/email.contentmanager.rst:143
 msgid ""
@@ -208,6 +279,10 @@ msgid ""
 "``utf-8``.  If the specified *charset* is a known alias for a standard MIME "
 "charset name, use the standard charset instead."
 msgstr ""
+"Wird *charset* angegeben (nur bei ``str`` gültig), wird der String mit dem "
+"angegebenen Zeichensatz in Bytes kodiert. Standard ist ``utf-8``. Ist der "
+"angegebene *charset* ein bekannter Alias für einen Standard-MIME-"
+"Zeichensatznamen, wird stattdessen der Standardzeichensatz verwendet."
 
 #: ../../library/email.contentmanager.rst:148
 msgid ""
@@ -218,6 +293,12 @@ msgid ""
 "specified encoding (for example, specifying a *cte* of ``7bit`` for an input "
 "that contains non-ASCII values), raise a :exc:`ValueError`."
 msgstr ""
+"Ist *cte* gesetzt, wird die Nutzlast mit dem angegebenen Content-Transfer-"
+"Encoding kodiert und der Header :mailheader:`Content-Transfer-Encoding` auf "
+"diesen Wert gesetzt. Mögliche Werte für *cte* sind ``quoted-printable``, "
+"``base64``, ``7bit``, ``8bit`` und ``binary``. Lässt sich die Eingabe nicht "
+"in der angegebenen Kodierung kodieren (zum Beispiel bei *cte* ``7bit`` für "
+"eine Eingabe mit Nicht-ASCII-Werten), wird ein :exc:`ValueError` ausgelöst."
 
 #: ../../library/email.contentmanager.rst:156
 msgid ""
@@ -227,12 +308,19 @@ msgid ""
 "terminated by the current policy's :data:`~email.policy.Policy.linesep` "
 "property (even if the original string did not end with one)."
 msgstr ""
+"Ist *cte* bei ``str``-Objekten nicht gesetzt, wird die kompakteste Kodierung "
+"heuristisch ermittelt. Vor dem Kodieren werden mit :meth:`str.splitlines` "
+"alle Zeilengrenzen normalisiert, sodass jede Zeile der Nutzlast mit der "
+"Property :data:`~email.policy.Policy.linesep` der aktuellen Policy endet "
+"(auch wenn der ursprüngliche String nicht damit endete)."
 
 #: ../../library/email.contentmanager.rst:162
 msgid ""
 "For ``bytes`` objects, *cte* is taken to be base64 if not set, and the "
 "aforementioned newline translation is not performed."
 msgstr ""
+"Ist *cte* bei ``bytes``-Objekten nicht gesetzt, wird base64 angenommen, und "
+"die oben genannte Umwandlung der Zeilenumbrüche findet nicht statt."
 
 #: ../../library/email.contentmanager.rst:164
 msgid ""
@@ -242,6 +330,12 @@ msgid ""
 "body``.  For ``message/rfc822``, use ``8bit`` if *cte* is not specified.  "
 "For all other values of *subtype*, use ``7bit``."
 msgstr ""
+"Bei :class:`~email.message.EmailMessage` wird gemäß :rfc:`2046` ein Fehler "
+"ausgelöst, wenn für *subtype* ``rfc822`` ein *cte* ``quoted-printable`` oder "
+"``base64`` angefordert wird oder für *subtype* ``external-body`` ein anderes "
+"*cte* als ``7bit``. Bei ``message/rfc822`` wird ``8bit`` verwendet, wenn "
+"*cte* nicht angegeben ist. Bei allen anderen Werten von *subtype* wird "
+"``7bit`` verwendet."
 
 #: ../../library/email.contentmanager.rst:171
 msgid ""
@@ -249,6 +343,9 @@ msgid ""
 "``EmailMessage`` object as modified by ``set_content`` is correct, "
 "but :class:`~email.generator.BytesGenerator` does not serialize it correctly."
 msgstr ""
+"Ein *cte* ``binary`` funktioniert noch nicht richtig. Das von "
+"``set_content`` veränderte ``EmailMessage``-Objekt ist korrekt, "
+"aber :class:`~email.generator.BytesGenerator` serialisiert es nicht korrekt."
 
 #: ../../library/email.contentmanager.rst:176
 msgid ""
@@ -258,18 +355,27 @@ msgid ""
 "*filename* is also not specified, do not add the header.  The only valid "
 "values for *disposition* are ``attachment`` and ``inline``."
 msgstr ""
+"Ist *disposition* gesetzt, wird es als Wert des Headers :mailheader:`Content-"
+"Disposition` verwendet. Ist es nicht angegeben, aber *filename*, wird der "
+"Header mit dem Wert ``attachment`` hinzugefügt. Sind weder *disposition* "
+"noch *filename* angegeben, wird der Header nicht hinzugefügt. Die einzigen "
+"gültigen Werte für *disposition* sind ``attachment`` und ``inline``."
 
 #: ../../library/email.contentmanager.rst:183
 msgid ""
 "If *filename* is specified, use it as the value of the ``filename`` "
 "parameter of the :mailheader:`Content-Disposition` header."
 msgstr ""
+"Wird *filename* angegeben, wird es als Wert des Parameters ``filename`` des "
+"Headers :mailheader:`Content-Disposition` verwendet."
 
 #: ../../library/email.contentmanager.rst:186
 msgid ""
 "If *cid* is specified, add a :mailheader:`Content-ID` header with *cid* as "
 "its value."
 msgstr ""
+"Wird *cid* angegeben, wird ein Header :mailheader:`Content-ID` mit *cid* als "
+"Wert hinzugefügt."
 
 #: ../../library/email.contentmanager.rst:189
 msgid ""
@@ -277,6 +383,9 @@ msgid ""
 "``(key, value)`` pairs to set additional parameters on "
 "the :mailheader:`Content-Type` header."
 msgstr ""
+"Wird *params* angegeben, wird über seine Methode ``items`` iteriert, und die "
+"entstehenden Paare ``(key, value)`` werden verwendet, um zusätzliche "
+"Parameter im Header :mailheader:`Content-Type` zu setzen."
 
 #: ../../library/email.contentmanager.rst:193
 msgid ""
@@ -284,6 +393,10 @@ msgid ""
 "headervalue`` or a list of ``header`` objects (distinguished from strings by "
 "having a ``name`` attribute), add the headers to *msg*."
 msgstr ""
+"Ist *headers* angegeben und eine Liste von Strings der Form ``headername: "
+"headervalue`` oder eine Liste von ``header``-Objekten (die sich von Strings "
+"durch ein Attribut ``name`` unterscheiden), werden die Header *msg* "
+"hinzugefügt."
 
 #: ../../library/email.contentmanager.rst:200
 msgid "Footnotes"
@@ -293,3 +406,5 @@ msgstr "Fußnoten"
 msgid ""
 "Originally added in 3.4 as a :term:`provisional module <provisional package>`"
 msgstr ""
+"Ursprünglich in 3.4 als :term:`vorläufiges Modul <provisional package>` "
+"hinzugefügt"
