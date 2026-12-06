@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:05+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/py_compile.rst:2
 msgid ":mod:`!py_compile` --- Compile Python source files"
-msgstr ""
+msgstr ":mod:`!py_compile` --- Python-Quelldateien kompilieren"
 
 #: ../../library/py_compile.rst:7
 msgid "**Source code:** :source:`Lib/py_compile.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/py_compile.py`"
 
 #: ../../library/py_compile.rst:13
 msgid ""
@@ -30,6 +33,9 @@ msgid ""
 "file from a source file, and another function used when the module source "
 "file is invoked as a script."
 msgstr ""
+"Das Modul :mod:`!py_compile` bietet eine Funktion, um aus einer Quelldatei "
+"eine Bytecode-Datei zu erzeugen, und eine weitere Funktion, die verwendet "
+"wird, wenn die Quelldatei des Moduls als Skript aufgerufen wird."
 
 #: ../../library/py_compile.rst:17
 msgid ""
@@ -37,11 +43,17 @@ msgid ""
 "for shared use, especially if some of the users may not have permission to "
 "write the byte-code cache files in the directory containing the source code."
 msgstr ""
+"Auch wenn sie nicht oft gebraucht wird, kann diese Funktion beim "
+"Installieren von Modulen zur gemeinsamen Nutzung nützlich sein, vor allem "
+"wenn manche Benutzer keine Berechtigung haben, die Bytecode-Cachedateien in "
+"das Verzeichnis mit dem Quellcode zu schreiben."
 
 #: ../../library/py_compile.rst:24
 msgid ""
 "Exception raised when an error occurs while attempting to compile the file."
 msgstr ""
+"Ausnahme, die ausgelöst wird, wenn beim Kompilieren der Datei ein Fehler "
+"auftritt."
 
 #: ../../library/py_compile.rst:29
 msgid ""
@@ -58,6 +70,19 @@ msgid ""
 "raised.  This function returns the path to byte-compiled file, i.e. whatever "
 "*cfile* value was used."
 msgstr ""
+"Kompiliert eine Quelldatei zu Bytecode und schreibt die Bytecode-Cachedatei. "
+"Der Quellcode wird aus der Datei namens *file* geladen. Der Bytecode wird "
+"nach *cfile* geschrieben, standardmäßig der Pfad "
+"gemäß :pep:`3147`/:pep:`488` mit der Endung ``.pyc``. Ist *file* zum "
+"Beispiel ``/foo/bar/baz.py``, ist *cfile* für Python 3.2 standardmäßig ``/"
+"foo/bar/__pycache__/baz.cpython-32.pyc``. Wird *dfile* angegeben, wird es "
+"statt *file* als Name der Quelldatei verwendet, aus der Quellzeilen zur "
+"Anzeige in Tracebacks von Ausnahmen geholt werden. Ist *doraise* wahr, wird "
+"ein :exc:`PyCompileError` ausgelöst, wenn beim Kompilieren von *file* ein "
+"Fehler auftritt. Ist *doraise* falsch (Standard), wird eine Fehlermeldung "
+"nach ``sys.stderr`` geschrieben, aber keine Ausnahme ausgelöst. Diese "
+"Funktion gibt den Pfad zur kompilierten Bytecode-Datei zurück, also den "
+"verwendeten Wert von *cfile*."
 
 #: ../../library/py_compile.rst:43
 msgid ""
@@ -68,6 +93,13 @@ msgid ""
 "a :exc:`PyCompileError` is raised instead. However if *quiet* is 2, no "
 "message is written, and *doraise* has no effect."
 msgstr ""
+"Die Argumente *doraise* und *quiet* bestimmen, wie Fehler beim Kompilieren "
+"der Datei behandelt werden. Ist *quiet* 0 oder 1 und *doraise* falsch, gilt "
+"das Standardverhalten: Eine Fehlermeldung wird nach ``sys.stderr`` "
+"geschrieben, und die Funktion gibt ``None`` statt eines Pfads zurück. Ist "
+"*doraise* wahr, wird stattdessen ein :exc:`PyCompileError` ausgelöst. Ist "
+"*quiet* aber 2, wird keine Meldung geschrieben, und *doraise* hat keine "
+"Wirkung."
 
 #: ../../library/py_compile.rst:50
 msgid ""
@@ -78,6 +110,13 @@ msgid ""
 "a side-effect of import using file renaming to place the final byte-compiled "
 "file into place to prevent concurrent file writing issues."
 msgstr ""
+"Ist der Pfad, zu dem *cfile* wird (explizit angegeben oder berechnet), ein "
+"Symlink oder keine reguläre Datei, wird :exc:`FileExistsError` ausgelöst. "
+"Das dient als Warnung, dass der Import diese Pfade in reguläre Dateien "
+"verwandeln würde, wenn er kompilierte Bytecode-Dateien dorthin schreiben "
+"darf. Das ist ein Nebeneffekt davon, dass der Import Dateien umbenennt, um "
+"die fertige Bytecode-Datei an ihren Platz zu bringen und so Probleme durch "
+"gleichzeitiges Schreiben zu vermeiden."
 
 #: ../../library/py_compile.rst:57
 msgid ""
@@ -85,6 +124,9 @@ msgid ""
 "in :func:`compile` function.  The default of ``-1`` selects the optimization "
 "level of the current interpreter."
 msgstr ""
+"*optimize* steuert die Optimierungsstufe und wird an die integrierte "
+"Funktion :func:`compile` übergeben. Der Standardwert ``-1`` wählt die "
+"Optimierungsstufe des aktuellen Interpreters."
 
 #: ../../library/py_compile.rst:61
 msgid ""
@@ -94,6 +136,12 @@ msgid ""
 "the :envvar:`SOURCE_DATE_EPOCH` environment variable is set, otherwise the "
 "default is :attr:`PycInvalidationMode.TIMESTAMP`."
 msgstr ""
+"*invalidation_mode* sollte ein Mitglied der "
+"Aufzählung :class:`PycInvalidationMode` sein und steuert, wie der erzeugte "
+"Bytecode-Cache zur Laufzeit ungültig gemacht wird. Standard "
+"ist :attr:`PycInvalidationMode.CHECKED_HASH`, wenn die "
+"Umgebungsvariable :envvar:`SOURCE_DATE_EPOCH` gesetzt ist, "
+"sonst :attr:`PycInvalidationMode.TIMESTAMP`."
 
 #: ../../library/py_compile.rst:67
 msgid ""
@@ -101,6 +149,9 @@ msgid ""
 "default was *file* + ``'c'`` (``'o'`` if optimization was enabled). Also "
 "added the *optimize* parameter."
 msgstr ""
+"Der Standardwert von *cfile* ist jetzt konform zu :PEP:`3147`. Früher war "
+"der Standard *file* + ``'c'`` (``'o'``, wenn die Optimierung aktiviert war). "
+"Außerdem wurde der Parameter *optimize* hinzugefügt."
 
 #: ../../library/py_compile.rst:72
 msgid ""
@@ -110,6 +161,12 @@ msgid ""
 "that :exc:`FileExistsError` is raised if *cfile* is a symlink or non-regular "
 "file."
 msgstr ""
+"Der Code verwendet jetzt :mod:`importlib` zum Schreiben der Bytecode-"
+"Cachedatei. Die Semantik beim Erzeugen und Schreiben von Dateien entspricht "
+"jetzt also der von :mod:`importlib`, z. B. Berechtigungen, Schreiben-und-"
+"Verschieben usw. Außerdem wurde der Hinweis ergänzt, "
+"dass :exc:`FileExistsError` ausgelöst wird, wenn *cfile* ein Symlink oder "
+"keine reguläre Datei ist."
 
 #: ../../library/py_compile.rst:79
 msgid ""
@@ -118,6 +175,10 @@ msgid ""
 "*invalidation_mode* will be forced "
 "to :attr:`PycInvalidationMode.CHECKED_HASH`."
 msgstr ""
+"Der Parameter *invalidation_mode* wurde wie in :pep:`552` beschrieben "
+"hinzugefügt. Ist die Umgebungsvariable :envvar:`SOURCE_DATE_EPOCH` gesetzt, "
+"wird *invalidation_mode* auf :attr:`PycInvalidationMode.CHECKED_HASH` "
+"erzwungen."
 
 #: ../../library/py_compile.rst:85
 msgid ""
@@ -125,10 +186,13 @@ msgid ""
 "value of the *invalidation_mode* argument, and determines its default value "
 "instead."
 msgstr ""
+"Die Umgebungsvariable :envvar:`SOURCE_DATE_EPOCH` überschreibt nicht mehr "
+"den Wert des Arguments *invalidation_mode*, sondern bestimmt stattdessen "
+"seinen Standardwert."
 
 #: ../../library/py_compile.rst:90
 msgid "The *quiet* parameter was added."
-msgstr ""
+msgstr "Parameter *quiet* hinzugefügt."
 
 #: ../../library/py_compile.rst:96
 msgid ""
@@ -138,6 +202,11 @@ msgid ""
 "invalidation` for more information on how Python invalidates ``.pyc`` files "
 "at runtime."
 msgstr ""
+"Eine Aufzählung möglicher Methoden, mit denen der Interpreter feststellen "
+"kann, ob eine Bytecode-Datei zum Stand einer Quelldatei passt. Die ``.pyc``-"
+"Datei gibt den gewünschten Invalidierungsmodus in ihrem Header an. Mehr "
+"dazu, wie Python ``.pyc``-Dateien zur Laufzeit ungültig macht, "
+"unter :ref:`pyc-invalidation`."
 
 #: ../../library/py_compile.rst:106
 msgid ""
@@ -145,6 +214,9 @@ msgid ""
 "Python will compare against the metadata of the source file at runtime to "
 "determine if the ``.pyc`` file needs to be regenerated."
 msgstr ""
+"Die ``.pyc``-Datei enthält Zeitstempel und Größe der Quelldatei, die Python "
+"zur Laufzeit mit den Metadaten der Quelldatei vergleicht, um festzustellen, "
+"ob die ``.pyc``-Datei neu erzeugt werden muss."
 
 #: ../../library/py_compile.rst:112
 msgid ""
@@ -152,6 +224,9 @@ msgid ""
 "will compare against the source at runtime to determine if the ``.pyc`` file "
 "needs to be regenerated."
 msgstr ""
+"Die ``.pyc``-Datei enthält einen Hash des Inhalts der Quelldatei, den Python "
+"zur Laufzeit mit dem Quellcode vergleicht, um festzustellen, ob die ``.pyc``-"
+"Datei neu erzeugt werden muss."
 
 #: ../../library/py_compile.rst:118
 msgid ""
@@ -159,16 +234,21 @@ msgid ""
 "file content. However, Python will at runtime assume the ``.pyc`` file is up "
 "to date and not validate the ``.pyc`` against the source file at all."
 msgstr ""
+"Wie bei :attr:`CHECKED_HASH` enthält die ``.pyc``-Datei einen Hash des "
+"Inhalts der Quelldatei. Python nimmt zur Laufzeit aber an, dass die ``.pyc``-"
+"Datei aktuell ist, und prüft sie überhaupt nicht gegen die Quelldatei."
 
 #: ../../library/py_compile.rst:122
 msgid ""
 "This option is useful when the ``.pycs`` are kept up to date by some system "
 "external to Python like a build system."
 msgstr ""
+"Diese Option ist nützlich, wenn die ``.pycs`` von einem System außerhalb von "
+"Python aktuell gehalten werden, etwa einem Build-System."
 
 #: ../../library/py_compile.rst:128
 msgid "Command-Line Interface"
-msgstr ""
+msgstr "Befehlszeilenschnittstelle"
 
 #: ../../library/py_compile.rst:130
 msgid ""
@@ -178,32 +258,42 @@ msgid ""
 "locate source files; it only compiles files named explicitly. The exit "
 "status is nonzero if one of the files could not be compiled."
 msgstr ""
+"Dieses Modul lässt sich als Skript aufrufen, um mehrere Quelldateien zu "
+"kompilieren. Die in *filenames* genannten Dateien werden kompiliert, und der "
+"entstandene Bytecode wird wie üblich zwischengespeichert. Dieses Programm "
+"durchsucht keine Verzeichnisstruktur nach Quelldateien, sondern kompiliert "
+"nur ausdrücklich genannte Dateien. Der Exit-Status ist ungleich null, wenn "
+"eine der Dateien nicht kompiliert werden konnte."
 
 #: ../../library/py_compile.rst:142
 msgid ""
 "Positional arguments are files to compile.  If ``-`` is the only parameter, "
 "the list of files is taken from standard input."
 msgstr ""
+"Positionsargumente sind die zu kompilierenden Dateien. Ist ``-`` der einzige "
+"Parameter, wird die Liste der Dateien von der Standardeingabe gelesen."
 
 #: ../../library/py_compile.rst:147
 msgid "Suppress errors output."
-msgstr ""
+msgstr "Fehlerausgaben unterdrücken."
 
 #: ../../library/py_compile.rst:149
 msgid "Added support for ``-``."
-msgstr ""
+msgstr "Unterstützung für ``-`` hinzugefügt."
 
 #: ../../library/py_compile.rst:152
 msgid "Added support for :option:`-q`."
-msgstr ""
+msgstr "Unterstützung für :option:`-q` hinzugefügt."
 
 #: ../../library/py_compile.rst:158
 msgid "Module :mod:`compileall`"
-msgstr ""
+msgstr "Modul :mod:`compileall`"
 
 #: ../../library/py_compile.rst:159
 msgid "Utilities to compile all Python source files in a directory tree."
 msgstr ""
+"Hilfsmittel, um alle Python-Quelldateien in einem Verzeichnisbaum zu "
+"kompilieren."
 
 #: ../../library/py_compile.rst:9
 msgid "file"
@@ -211,4 +301,4 @@ msgstr "file"
 
 #: ../../library/py_compile.rst:9
 msgid "byte-code"
-msgstr ""
+msgstr "Bytecode"
