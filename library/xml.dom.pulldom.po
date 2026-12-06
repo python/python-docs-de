@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:02+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:05+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,10 +22,11 @@ msgstr ""
 #: ../../library/xml.dom.pulldom.rst:2
 msgid ":mod:`!xml.dom.pulldom` --- Support for building partial DOM trees"
 msgstr ""
+":mod:`!xml.dom.pulldom` --- Unterstützung für den Aufbau partieller DOM-Bäume"
 
 #: ../../library/xml.dom.pulldom.rst:7
 msgid "**Source code:** :source:`Lib/xml/dom/pulldom.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/xml/dom/pulldom.py`"
 
 #: ../../library/xml.dom.pulldom.rst:16
 msgid ""
@@ -35,12 +39,22 @@ msgid ""
 "over those events until either processing is finished or an error condition "
 "occurs."
 msgstr ""
+"Das Modul :mod:`!xml.dom.pulldom` bietet einen „Pull-Parser“, der bei Bedarf "
+"auch DOM-zugängliche Fragmente des Dokuments erzeugen kann. Das Grundkonzept "
+"besteht darin, „Ereignisse“ aus einem Strom eingehenden XMLs zu ziehen und "
+"zu verarbeiten. Anders als bei SAX, das ebenfalls ein ereignisgesteuertes "
+"Verarbeitungsmodell mit Callbacks verwendet, ist der Benutzer eines Pull-"
+"Parsers selbst dafür zuständig, Ereignisse explizit aus dem Strom zu ziehen "
+"und über sie zu iterieren, bis die Verarbeitung abgeschlossen ist oder ein "
+"Fehler auftritt."
 
 #: ../../library/xml.dom.pulldom.rst:27
 msgid ""
 "If you need to parse untrusted or unauthenticated data, see :ref:`xml-"
 "security`."
 msgstr ""
+"Musst du nicht vertrauenswürdige oder nicht authentifizierte Daten parsen, "
+"siehe :ref:`xml-security`."
 
 #: ../../library/xml.dom.pulldom.rst:32
 msgid ""
@@ -48,6 +62,9 @@ msgid ""
 "increase security by default. To enable processing of external entities, "
 "pass a custom parser instance in::"
 msgstr ""
+"Der SAX-Parser verarbeitet allgemeine externe Entities standardmäßig nicht "
+"mehr, um die Sicherheit zu erhöhen. Um die Verarbeitung externer Entities zu "
+"aktivieren, übergib eine eigene Parser-Instanz::"
 
 #: ../../library/xml.dom.pulldom.rst:36
 msgid ""
@@ -59,6 +76,13 @@ msgid ""
 "parser.setFeature(feature_external_ges, True)\n"
 "parse(filename, parser=parser)"
 msgstr ""
+"from xml.dom.pulldom import parse\n"
+"from xml.sax import make_parser\n"
+"from xml.sax.handler import feature_external_ges\n"
+"\n"
+"parser = make_parser()\n"
+"parser.setFeature(feature_external_ges, True)\n"
+"parse(filename, parser=parser)"
 
 #: ../../library/xml.dom.pulldom.rst:45
 msgid "Example::"
@@ -75,6 +99,14 @@ msgid ""
 "            doc.expandNode(node)\n"
 "            print(node.toxml())"
 msgstr ""
+"from xml.dom import pulldom\n"
+"\n"
+"doc = pulldom.parse('sales_items.xml')\n"
+"for event, node in doc:\n"
+"    if event == pulldom.START_ELEMENT and node.tagName == 'item':\n"
+"        if int(node.getAttribute('price')) > 50:\n"
+"            doc.expandNode(node)\n"
+"            print(node.toxml())"
 
 #: ../../library/xml.dom.pulldom.rst:56
 msgid ""
@@ -83,38 +115,48 @@ msgid ""
 "are created by the DOM implementation given to :class:`PullDOM`, which "
 "is :mod:`xml.dom.minidom` by default."
 msgstr ""
+"``event`` ist eine der folgenden Konstanten, und ``node`` ist der Knoten, "
+"den das Ereignis betrifft. Die Knoten implementieren die Schnittstellen "
+"von :mod:`xml.dom`. Sie werden von der an :class:`PullDOM` übergebenen DOM-"
+"Implementierung erzeugt, standardmäßig :mod:`xml.dom.minidom`."
 
 #: ../../library/xml.dom.pulldom.rst:66
 msgid ""
 "The start and the end of the document. *node* is "
 "the :class:`~xml.dom.Document`."
 msgstr ""
+"Beginn und Ende des Dokuments. *node* ist das :class:`~xml.dom.Document`."
 
 #: ../../library/xml.dom.pulldom.rst:73
 msgid ""
 "The start tag and the end tag of an element. *node* is "
 "the :class:`~xml.dom.Element`."
 msgstr ""
+"Start- und End-Tag eines Elements. *node* ist das :class:`~xml.dom.Element`."
 
 #: ../../library/xml.dom.pulldom.rst:79
 msgid "Character data. *node* is the :class:`~xml.dom.Text` node."
-msgstr ""
+msgstr "Zeichendaten. *node* ist der :class:`~xml.dom.Text`-Knoten."
 
 #: ../../library/xml.dom.pulldom.rst:85
 msgid ""
 "White space in element content, as declared in the DTD. *node* is "
 "the :class:`~xml.dom.Text` node."
 msgstr ""
+"Leerraum im Elementinhalt, wie in der DTD deklariert. *node* ist "
+"der :class:`~xml.dom.Text`-Knoten."
 
 #: ../../library/xml.dom.pulldom.rst:91
 msgid "A comment. *node* is the :class:`~xml.dom.Comment` node."
-msgstr ""
+msgstr "Ein Kommentar. *node* ist der :class:`~xml.dom.Comment`-Knoten."
 
 #: ../../library/xml.dom.pulldom.rst:97
 msgid ""
 "A processing instruction. *node* is "
 "the :class:`~xml.dom.ProcessingInstruction` node."
 msgstr ""
+"Eine Verarbeitungsanweisung. *node* ist "
+"der :class:`~xml.dom.ProcessingInstruction`-Knoten."
 
 #: ../../library/xml.dom.pulldom.rst:100
 msgid ""
@@ -128,6 +170,14 @@ msgid ""
 "the :func:`DOMEventStream.expandNode` method and switch to DOM-related "
 "processing."
 msgstr ""
+"Da das Dokument als „flacher“ Ereignisstrom behandelt wird, wird der „Baum“ "
+"des Dokuments implizit durchlaufen, und die gewünschten Elemente werden "
+"unabhängig von ihrer Tiefe im Baum gefunden. Man muss sich also nicht um "
+"hierarchische Fragen wie die rekursive Suche in den Knoten des Dokuments "
+"kümmern. Ist der Kontext von Elementen aber wichtig, müsste man entweder "
+"einen kontextbezogenen Zustand führen (sich also merken, wo man sich gerade "
+"im Dokument befindet) oder die Methode :func:`DOMEventStream.expandNode` "
+"verwenden und zur DOM-basierten Verarbeitung wechseln."
 
 #: ../../library/xml.dom.pulldom.rst:112
 msgid ""
@@ -137,12 +187,20 @@ msgid ""
 "*documentFactory*, if given, is a DOM implementation used to create the "
 "document; by default the implementation of :mod:`xml.dom.minidom` is used."
 msgstr ""
+"Unterklasse von :class:`xml.sax.handler.ContentHandler`, die SAX-Ereignisse "
+"in Ereignisse des Pull-Parsers umwandelt. Die Knoten werden erzeugt, aber "
+"nicht in den Baum eingefügt, sofern nicht :meth:`~DOMEventStream.expandNode` "
+"aufgerufen wird. Falls angegeben, ist *documentFactory* eine DOM-"
+"Implementierung, mit der das Dokument erzeugt wird. Standardmäßig wird die "
+"Implementierung von :mod:`xml.dom.minidom` verwendet."
 
 #: ../../library/xml.dom.pulldom.rst:123
 msgid ""
 "Subclass of :class:`PullDOM` which also adds every created node to the tree, "
 "so that the complete document is built."
 msgstr ""
+"Unterklasse von :class:`PullDOM`, die außerdem jeden erzeugten Knoten in den "
+"Baum einfügt, sodass das vollständige Dokument aufgebaut wird."
 
 #: ../../library/xml.dom.pulldom.rst:129
 msgid ""
@@ -153,12 +211,20 @@ msgid ""
 "other parser configuration (like setting an entity resolver) must have been "
 "done in advance."
 msgstr ""
+"Gibt einen :class:`DOMEventStream` aus der angegebenen Eingabe zurück. "
+"*stream_or_string* kann ein Dateiname oder ein dateiähnliches Objekt sein. "
+"Falls angegeben, muss *parser* ein :class:`~xml.sax.xmlreader.XMLReader`-"
+"Objekt sein. Diese Funktion ändert den Document-Handler des Parsers und "
+"aktiviert die Unterstützung für Namensräume. Andere Konfiguration des "
+"Parsers (etwa das Setzen eines Entity-Resolvers) muss vorher erfolgt sein."
 
 #: ../../library/xml.dom.pulldom.rst:136
 msgid ""
 "If you have XML in a string, you can use the :func:`parseString` function "
 "instead:"
 msgstr ""
+"Liegt dein XML als String vor, kannst du stattdessen die "
+"Funktion :func:`parseString` verwenden:"
 
 #: ../../library/xml.dom.pulldom.rst:140
 msgid ""
@@ -166,20 +232,25 @@ msgid ""
 "be a :class:`str` instance; to parse bytes, pass a binary file object "
 "to :func:`parse`."
 msgstr ""
+"Gibt einen :class:`DOMEventStream` zurück, der den *string* darstellt. "
+"*string* muss eine :class:`str`-Instanz sein. Um Bytes zu parsen, übergib "
+"ein binäres Dateiobjekt an :func:`parse`."
 
 #: ../../library/xml.dom.pulldom.rst:146
 msgid "Default value for the *bufsize* parameter to :func:`parse`."
-msgstr ""
+msgstr "Standardwert für den Parameter *bufsize* von :func:`parse`."
 
 #: ../../library/xml.dom.pulldom.rst:148
 msgid ""
 "The value of this variable can be changed before calling :func:`parse` and "
 "the new value will take effect."
 msgstr ""
+"Der Wert dieser Variable kann vor dem Aufruf von :func:`parse` geändert "
+"werden, und der neue Wert wird wirksam."
 
 #: ../../library/xml.dom.pulldom.rst:154
 msgid "DOMEventStream Objects"
-msgstr ""
+msgstr "DOMEventStream-Objekte"
 
 #: ../../library/xml.dom.pulldom.rst:158
 msgid ""
@@ -187,10 +258,15 @@ msgid ""
 "the :class:`~xml.sax.xmlreader.XMLReader` *parser*. The data is read by "
 "*bufsize* bytes, or characters for a text stream, at a time."
 msgstr ""
+"Erzeugt die Ereignisse für die Daten, die "
+"der :class:`~xml.sax.xmlreader.XMLReader` *parser* aus dem Dateiobjekt "
+"*stream* liest. Die Daten werden jeweils in Blöcken von *bufsize* Bytes "
+"gelesen, bei einem Textstrom in Zeichen."
 
 #: ../../library/xml.dom.pulldom.rst:163
 msgid "Support for :meth:`~object.__getitem__` method has been removed."
 msgstr ""
+"Die Unterstützung für die Methode :meth:`~object.__getitem__` wurde entfernt."
 
 #: ../../library/xml.dom.pulldom.rst:168
 msgid ""
@@ -199,10 +275,14 @@ msgid ""
 "node does not contain information about its children, "
 "unless :meth:`expandNode` is called."
 msgstr ""
+"Gibt das nächste Tupel ``(event, node)`` zurück oder ``None`` am Ende des "
+"Dokuments. Die Ereignisse und zugehörigen Knoten siehe oben. Der aktuelle "
+"Knoten enthält keine Informationen über seine Kinder, sofern "
+"nicht :meth:`expandNode` aufgerufen wird."
 
 #: ../../library/xml.dom.pulldom.rst:176
 msgid "Expands all children of *node* into *node*. Example::"
-msgstr ""
+msgstr "Erweitert alle Kinder von *node* in *node*. Beispiel::"
 
 #: ../../library/xml.dom.pulldom.rst:178
 msgid ""
@@ -220,15 +300,32 @@ msgid ""
 "text <div>and more</div></p>'\n"
 "        print(node.toxml())"
 msgstr ""
+"from xml.dom import pulldom\n"
+"\n"
+"xml = '<html><title>Foo</title> <p>Some text <div>and more</div></p> </"
+"html>'\n"
+"doc = pulldom.parseString(xml)\n"
+"for event, node in doc:\n"
+"    if event == pulldom.START_ELEMENT and node.tagName == 'p':\n"
+"        # Following statement only prints '<p/>'\n"
+"        print(node.toxml())\n"
+"        doc.expandNode(node)\n"
+"        # Following statement prints node with all its children '<p>Some "
+"text <div>and more</div></p>'\n"
+"        print(node.toxml())"
 
 #: ../../library/xml.dom.pulldom.rst:192
 msgid ""
 "Discard the events which are not read yet and prepare the object for parsing "
 "a new document."
 msgstr ""
+"Verwirft die noch nicht gelesenen Ereignisse und bereitet das Objekt auf das "
+"Parsen eines neuen Dokuments vor."
 
 #: ../../library/xml.dom.pulldom.rst:198
 msgid ""
 "Release the parser and the document. The stream is not closed, and the "
 "object can no longer be used."
 msgstr ""
+"Gibt den Parser und das Dokument frei. Der Stream wird nicht geschlossen, "
+"und das Objekt kann nicht mehr verwendet werden."
