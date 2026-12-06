@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:14+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../../library/gettext.rst:2
 msgid ":mod:`!gettext` --- Multilingual internationalization services"
-msgstr ""
+msgstr ":mod:`!gettext` --- Mehrsprachige Internationalisierungsdienste"
 
 #: ../../library/gettext.rst:7
 msgid "**Source code:** :source:`Lib/gettext.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/gettext.py`"
 
 #: ../../library/gettext.rst:11
 msgid ""
@@ -38,15 +38,26 @@ msgid ""
 "messages in one natural language, and provide a catalog of translated "
 "messages for running under different natural languages."
 msgstr ""
+"Das Modul :mod:`!gettext` bietet Dienste zur Internationalisierung (I18N) "
+"und Lokalisierung (L10N) für deine Python-Module und -Anwendungen. Es "
+"unterstützt sowohl die API für Nachrichtenkataloge von "
+"GNU :program:`gettext` als auch eine klassenbasierte API auf höherer Ebene, "
+"die für Python-Dateien besser geeignet sein kann. Mit der unten "
+"beschriebenen Schnittstelle kannst du die Meldungen deines Moduls und deiner "
+"Anwendung in einer natürlichen Sprache schreiben und einen Katalog "
+"übersetzter Meldungen für die Ausführung in anderen natürlichen Sprachen "
+"bereitstellen."
 
 #: ../../library/gettext.rst:19
 msgid ""
 "Some hints on localizing your Python modules and applications are also given."
 msgstr ""
+"Außerdem gibt es einige Hinweise zur Lokalisierung deiner Python-Module und "
+"-Anwendungen."
 
 #: ../../library/gettext.rst:23
 msgid "GNU :program:`gettext` API"
-msgstr ""
+msgstr "API von GNU :program:`gettext`"
 
 #: ../../library/gettext.rst:25
 msgid ""
@@ -58,6 +69,13 @@ msgid ""
 "module, or if your application needs to switch languages on the fly, you "
 "probably want to use the class-based API instead."
 msgstr ""
+"Das Modul :mod:`!gettext` definiert die folgende API, die der API von "
+"GNU :program:`gettext` sehr ähnlich ist. Verwendest du diese API, wirkt sich "
+"das global auf die Übersetzung deiner gesamten Anwendung aus. Oft ist das "
+"gewünscht, wenn deine Anwendung einsprachig ist und die Sprache vom Locale "
+"des Benutzers abhängt. Lokalisierst du ein Python-Modul oder muss deine "
+"Anwendung die Sprache im laufenden Betrieb wechseln, solltest du "
+"wahrscheinlich stattdessen die klassenbasierte API verwenden."
 
 #: ../../library/gettext.rst:36
 msgid ""
@@ -69,12 +87,20 @@ msgid ""
 "variables :envvar:`LANGUAGE`, :envvar:`LC_ALL`, :envvar:`LC_MESSAGES`, "
 "and :envvar:`LANG` respectively."
 msgstr ""
+"Bindet die *domain* an das Locale-Verzeichnis *localedir*. Genauer gesagt "
+"sucht :mod:`!gettext` die binären :file:`.mo`-Dateien für die angegebene "
+"Domäne über den Pfad (unter Unix) :file:`{localedir}/{language}/LC_MESSAGES/"
+"{domain}.mo`, wobei *language* der Reihe nach in den "
+"Umgebungsvariablen :envvar:`LANGUAGE`, :envvar:`LC_ALL`, :envvar:`LC_MESSAGES` "
+"und :envvar:`LANG` gesucht wird."
 
 #: ../../library/gettext.rst:42
 msgid ""
 "If *localedir* is omitted or ``None``, then the current binding for *domain* "
 "is returned. [#]_"
 msgstr ""
+"Wird *localedir* weggelassen oder ist ``None``, wird die aktuelle Bindung "
+"für *domain* zurückgegeben. [#]_"
 
 #: ../../library/gettext.rst:48
 msgid ""
@@ -82,6 +108,9 @@ msgid ""
 "the current global domain is returned, otherwise the global domain is set to "
 "*domain*, which is returned."
 msgstr ""
+"Ändert oder ermittelt die aktuelle globale Domäne. Ist *domain* ``None``, "
+"wird die aktuelle globale Domäne zurückgegeben, sonst wird die globale "
+"Domäne auf *domain* gesetzt und diese zurückgegeben."
 
 #: ../../library/gettext.rst:56
 msgid ""
@@ -89,11 +118,16 @@ msgid ""
 "domain, language, and locale directory.  This function is usually aliased "
 "as :func:`!_` in the local namespace (see examples below)."
 msgstr ""
+"Gibt die lokalisierte Übersetzung von *message* zurück, basierend auf der "
+"aktuellen globalen Domäne, der Sprache und dem Locale-Verzeichnis. Diese "
+"Funktion erhält im lokalen Namensraum üblicherweise den Alias :func:`!_` "
+"(siehe die Beispiele unten)."
 
 #: ../../library/gettext.rst:63
 msgid ""
 "Like :func:`.gettext`, but look the message up in the specified *domain*."
 msgstr ""
+"Wie :func:`.gettext`, sucht die Meldung aber in der angegebenen *domain*."
 
 #: ../../library/gettext.rst:68
 msgid ""
@@ -102,6 +136,11 @@ msgid ""
 "languages have more than two plural forms). If no translation is found, "
 "return *singular* if *n* is 1; return *plural* otherwise."
 msgstr ""
+"Wie :func:`.gettext`, berücksichtigt aber Pluralformen. Wird eine "
+"Übersetzung gefunden, wird die Pluralformel auf *n* angewendet und die "
+"resultierende Meldung zurückgegeben (manche Sprachen haben mehr als zwei "
+"Pluralformen). Wird keine Übersetzung gefunden, wird *singular* "
+"zurückgegeben, wenn *n* gleich 1 ist, sonst *plural*."
 
 #: ../../library/gettext.rst:73
 msgid ""
@@ -112,11 +151,18 @@ msgid ""
 "precise syntax to be used in :file:`.po` files and the formulas for a "
 "variety of languages."
 msgstr ""
+"Die Pluralformel stammt aus dem Header des Katalogs. Sie ist ein C- oder "
+"Python-Ausdruck mit einer freien Variablen *n*. Der Ausdruck ergibt den "
+"Index der Pluralform im Katalog. Die genaue Syntax in :file:`.po`-Dateien "
+"und die Formeln für verschiedene Sprachen findest du in `der Dokumentation "
+"von GNU gettext <https://www.gnu.org/software/gettext/manual/"
+"gettext.html>`__."
 
 #: ../../library/gettext.rst:83
 msgid ""
 "Like :func:`ngettext`, but look the message up in the specified *domain*."
 msgstr ""
+"Wie :func:`ngettext`, sucht die Meldung aber in der angegebenen *domain*."
 
 #: ../../library/gettext.rst:91
 msgid ""
@@ -124,16 +170,23 @@ msgid ""
 "is, :func:`~gettext.gettext`, :func:`dgettext`, :func:`ngettext`, :func:`dngettext`), "
 "but the translation is restricted to the given message *context*."
 msgstr ""
+"Ähnlich wie die entsprechenden Funktionen ohne das ``p`` im Präfix "
+"(also :func:`~gettext.gettext`, :func:`dgettext`, :func:`ngettext`, :func:`dngettext`), "
+"die Übersetzung ist aber auf den angegebenen Nachrichtenkontext *context* "
+"beschränkt."
 
 #: ../../library/gettext.rst:99
 msgid ""
 "Note that GNU :program:`gettext` also defines a :func:`!dcgettext` method, "
 "but this was deemed not useful and so it is currently unimplemented."
 msgstr ""
+"Beachte, dass GNU :program:`gettext` auch eine Methode :func:`!dcgettext` "
+"definiert. Diese wurde aber als nicht nützlich eingestuft und ist daher "
+"derzeit nicht implementiert."
 
 #: ../../library/gettext.rst:102
 msgid "Here's an example of typical usage for this API::"
-msgstr ""
+msgstr "Hier ein Beispiel für die typische Verwendung dieser API::"
 
 #: ../../library/gettext.rst:104
 msgid ""
@@ -144,10 +197,16 @@ msgid ""
 "# ...\n"
 "print(_('This is a translatable string.'))"
 msgstr ""
+"import gettext\n"
+"gettext.bindtextdomain('myapplication', '/path/to/my/language/directory')\n"
+"gettext.textdomain('myapplication')\n"
+"_ = gettext.gettext\n"
+"# ...\n"
+"print(_('This is a translatable string.'))"
 
 #: ../../library/gettext.rst:113
 msgid "Class-based API"
-msgstr ""
+msgstr "Klassenbasierte API"
 
 #: ../../library/gettext.rst:115
 msgid ""
@@ -159,6 +218,13 @@ msgid ""
 "strings. Instances of this class can also install themselves in the built-in "
 "namespace as the function :func:`!_`."
 msgstr ""
+"Die klassenbasierte API des Moduls :mod:`!gettext` bietet dir mehr "
+"Flexibilität und Komfort als die API von GNU :program:`gettext`. Sie ist der "
+"empfohlene Weg, deine Python-Anwendungen und -Module zu lokalisieren. :mod:`!"
+"gettext` definiert eine Klasse :class:`GNUTranslations`, die das Parsen von "
+"Dateien im GNU-Format :file:`.mo` implementiert und Methoden zur Rückgabe "
+"von Strings hat. Instanzen dieser Klasse können sich auch selbst als "
+"Funktion :func:`!_` im integrierten Namensraum installieren."
 
 #: ../../library/gettext.rst:125
 msgid ""
@@ -167,6 +233,11 @@ msgid ""
 "*localedir* is as in :func:`bindtextdomain`. Optional *languages* is a list "
 "of strings, where each string is a language code."
 msgstr ""
+"Diese Funktion implementiert den Standard-Suchalgorithmus für :file:`.mo`-"
+"Dateien. Sie nimmt eine *domain*, genau wie :func:`textdomain`. Das "
+"optionale *localedir* entspricht dem in :func:`bindtextdomain`. Das "
+"optionale *languages* ist eine Liste von Strings, von denen jeder ein "
+"Sprachcode ist."
 
 #: ../../library/gettext.rst:130
 msgid ""
@@ -179,16 +250,28 @@ msgid ""
 "separated list of languages, which will be split on the colon to produce the "
 "expected list of language code strings."
 msgstr ""
+"Wird *localedir* nicht angegeben, wird das Standard-Locale-Verzeichnis des "
+"Systems verwendet. [#]_ Wird *languages* nicht angegeben, werden folgende "
+"Umgebungsvariablen "
+"durchsucht: :envvar:`LANGUAGE`, :envvar:`LC_ALL`, :envvar:`LC_MESSAGES` "
+"und :envvar:`LANG`. Die erste, die einen nicht leeren Wert liefert, wird für "
+"die Variable *languages* verwendet. Die Umgebungsvariablen sollten eine "
+"durch Doppelpunkte getrennte Liste von Sprachen enthalten, die an den "
+"Doppelpunkten aufgeteilt wird, um die erwartete Liste von Sprachcode-Strings "
+"zu erzeugen."
 
 #: ../../library/gettext.rst:138
 msgid ""
 ":func:`find` then expands and normalizes the languages, and then iterates "
 "through them, searching for an existing file built of these components:"
 msgstr ""
+":func:`find` erweitert und normalisiert dann die Sprachen und iteriert über "
+"sie, auf der Suche nach einer existierenden Datei, die aus diesen "
+"Bestandteilen gebildet wird:"
 
 #: ../../library/gettext.rst:141
 msgid ":file:`{localedir}/{language}/LC_MESSAGES/{domain}.mo`"
-msgstr ""
+msgstr ":file:`{localedir}/{language}/LC_MESSAGES/{domain}.mo`"
 
 #: ../../library/gettext.rst:143
 msgid ""
@@ -197,6 +280,11 @@ msgid ""
 "list of all file names, in the order in which they appear in the languages "
 "list or the environment variables."
 msgstr ""
+"Der erste solche Dateiname, der existiert, wird von :func:`find` "
+"zurückgegeben. Wird keine solche Datei gefunden, wird ``None`` "
+"zurückgegeben. Wird *all* angegeben, wird eine Liste aller Dateinamen "
+"zurückgegeben, in der Reihenfolge, in der sie in der Sprachliste oder den "
+"Umgebungsvariablen erscheinen."
 
 #: ../../library/gettext.rst:151
 msgid ""
@@ -207,6 +295,13 @@ msgid ""
 "provided, otherwise :class:`GNUTranslations`.  The class's constructor must "
 "take a single :term:`file object` argument."
 msgstr ""
+"Gibt eine ``*Translations``-Instanz auf Basis von *domain*, *localedir* und "
+"*languages* zurück, die zuerst an :func:`find` übergeben werden, um eine "
+"Liste der zugehörigen :file:`.mo`-Dateipfade zu erhalten. Instanzen mit "
+"identischen :file:`.mo`-Dateinamen werden zwischengespeichert. Die "
+"tatsächlich instanziierte Klasse ist *class_*, falls angegeben, "
+"sonst :class:`GNUTranslations`. Der Konstruktor der Klasse muss ein "
+"einzelnes :term:`Dateiobjekt <file object>` als Argument nehmen."
 
 #: ../../library/gettext.rst:158
 msgid ""
@@ -215,6 +310,10 @@ msgid ""
 "translation object from the cache; the actual instance data is still shared "
 "with the cache."
 msgstr ""
+"Werden mehrere Dateien gefunden, dienen spätere Dateien als Fallbacks für "
+"frühere. Damit der Fallback gesetzt werden kann, wird jedes "
+"Übersetzungsobjekt mit :func:`copy.copy` aus dem Cache geklont. Die "
+"eigentlichen Instanzdaten werden weiterhin mit dem Cache geteilt."
 
 #: ../../library/gettext.rst:163
 msgid ""
@@ -222,6 +321,9 @@ msgid ""
 "*fallback* is false (which is the default), and returns "
 "a :class:`NullTranslations` instance if *fallback* is true."
 msgstr ""
+"Wird keine :file:`.mo`-Datei gefunden, löst diese Funktion :exc:`OSError` "
+"aus, wenn *fallback* falsch ist (Standard), und gibt "
+"eine :class:`NullTranslations`-Instanz zurück, wenn *fallback* wahr ist."
 
 #: ../../library/gettext.rst:167
 msgid ":exc:`IOError` used to be raised, it is now an alias of :exc:`OSError`."
@@ -231,7 +333,7 @@ msgstr ""
 
 #: ../../library/gettext.rst:170
 msgid "*codeset* parameter is removed."
-msgstr ""
+msgstr "Der Parameter *codeset* wurde entfernt."
 
 #: ../../library/gettext.rst:175
 msgid ""
@@ -239,12 +341,17 @@ msgid ""
 "on *domain* and *localedir* which are passed to the "
 "function :func:`translation`."
 msgstr ""
+"Installiert die Funktion :func:`!_` im integrierten Namensraum von Python, "
+"basierend auf *domain* und *localedir*, die an die "
+"Funktion :func:`translation` übergeben werden."
 
 #: ../../library/gettext.rst:178
 msgid ""
 "For the *names* parameter, please see the description of the translation "
 "object's :meth:`~NullTranslations.install` method."
 msgstr ""
+"Zum Parameter *names* siehe die Beschreibung der "
+"Methode :meth:`~NullTranslations.install` des Übersetzungsobjekts."
 
 #: ../../library/gettext.rst:181
 msgid ""
@@ -252,10 +359,13 @@ msgid ""
 "candidates for translation, by wrapping them in a call to the :func:`!_` "
 "function, like this::"
 msgstr ""
+"Wie unten zu sehen, markierst du die Strings in deiner Anwendung, die "
+"übersetzt werden sollen, üblicherweise, indem du sie in einen Aufruf der "
+"Funktion :func:`!_` einschließt, etwa so::"
 
 #: ../../library/gettext.rst:185
 msgid "print(_('This string will be translated.'))"
-msgstr ""
+msgstr "print(_('This string will be translated.'))"
 
 #: ../../library/gettext.rst:187
 msgid ""
@@ -263,14 +373,17 @@ msgid ""
 "Python's builtins namespace, so it is easily accessible in all modules of "
 "your application."
 msgstr ""
+"Der Einfachheit halber soll die Funktion :func:`!_` im integrierten "
+"Namensraum von Python installiert werden, damit sie in allen Modulen deiner "
+"Anwendung leicht zugänglich ist."
 
 #: ../../library/gettext.rst:191
 msgid "*names* is now a keyword-only parameter."
-msgstr ""
+msgstr "*names* ist jetzt ein Nur-Schlüsselwort-Parameter."
 
 #: ../../library/gettext.rst:195
 msgid "The :class:`NullTranslations` class"
-msgstr ""
+msgstr "Die Klasse :class:`NullTranslations`"
 
 #: ../../library/gettext.rst:197
 msgid ""
@@ -280,6 +393,12 @@ msgid ""
 "the basic interface you can use to write your own specialized translation "
 "classes.  Here are the methods of :class:`!NullTranslations`:"
 msgstr ""
+"Übersetzungsklassen implementieren die eigentliche Übersetzung der "
+"Meldungsstrings der ursprünglichen Quelldatei in übersetzte Meldungsstrings. "
+"Die Basisklasse aller Übersetzungsklassen ist :class:`NullTranslations`. Sie "
+"stellt die grundlegende Schnittstelle bereit, mit der du eigene "
+"spezialisierte Übersetzungsklassen schreiben kannst. Hier die Methoden "
+"von :class:`!NullTranslations`:"
 
 #: ../../library/gettext.rst:206
 msgid ""
@@ -289,6 +408,11 @@ msgid ""
 "through :meth:`add_fallback`.  It then calls ``self._parse(fp)`` if *fp* is "
 "not ``None``."
 msgstr ""
+"Nimmt ein optionales :term:`Dateiobjekt <file object>` *fp*, das von der "
+"Basisklasse ignoriert wird. Initialisiert die „geschützten“ Instanzvariablen "
+"*_info* und *_charset*, die von abgeleiteten Klassen gesetzt werden, sowie "
+"*_fallback*, das über :meth:`add_fallback` gesetzt wird. Anschließend wird "
+"``self._parse(fp)`` aufgerufen, wenn *fp* nicht ``None`` ist."
 
 #: ../../library/gettext.rst:214
 msgid ""
@@ -297,6 +421,11 @@ msgid ""
 "unsupported message catalog file format, you should override this method to "
 "parse your format."
 msgstr ""
+"In der Basisklasse wirkungslos. Diese Methode nimmt das Dateiobjekt *fp*, "
+"liest die Daten aus der Datei und initialisiert damit ihren "
+"Nachrichtenkatalog. Hast du ein nicht unterstütztes Dateiformat für "
+"Nachrichtenkataloge, solltest du diese Methode überschreiben, um dein Format "
+"zu parsen."
 
 #: ../../library/gettext.rst:222
 msgid ""
@@ -304,12 +433,18 @@ msgid ""
 "translation object should consult the fallback if it cannot provide a "
 "translation for a given message."
 msgstr ""
+"Fügt *fallback* als Fallback-Objekt für das aktuelle Übersetzungsobjekt "
+"hinzu. Ein Übersetzungsobjekt sollte den Fallback befragen, wenn es für eine "
+"Meldung keine Übersetzung liefern kann."
 
 #: ../../library/gettext.rst:229
 msgid ""
 "If a fallback has been set, forward :meth:`!gettext` to the fallback. "
 "Otherwise, return *message*.  Overridden in derived classes."
 msgstr ""
+"Ist ein Fallback gesetzt, wird :meth:`!gettext` an den Fallback "
+"weitergeleitet. Andernfalls wird *message* zurückgegeben. In abgeleiteten "
+"Klassen überschrieben."
 
 #: ../../library/gettext.rst:235
 msgid ""
@@ -317,34 +452,47 @@ msgid ""
 "Otherwise, return *singular* if *n* is 1; return *plural* otherwise. "
 "Overridden in derived classes."
 msgstr ""
+"Ist ein Fallback gesetzt, wird :meth:`!ngettext` an den Fallback "
+"weitergeleitet. Andernfalls wird *singular* zurückgegeben, wenn *n* gleich 1 "
+"ist, sonst *plural*. In abgeleiteten Klassen überschrieben."
 
 #: ../../library/gettext.rst:242
 msgid ""
 "If a fallback has been set, forward :meth:`pgettext` to the fallback. "
 "Otherwise, return the translated message.  Overridden in derived classes."
 msgstr ""
+"Ist ein Fallback gesetzt, wird :meth:`pgettext` an den Fallback "
+"weitergeleitet. Andernfalls wird die übersetzte Meldung zurückgegeben. In "
+"abgeleiteten Klassen überschrieben."
 
 #: ../../library/gettext.rst:250
 msgid ""
 "If a fallback has been set, forward :meth:`npgettext` to the fallback. "
 "Otherwise, return the translated message.  Overridden in derived classes."
 msgstr ""
+"Ist ein Fallback gesetzt, wird :meth:`npgettext` an den Fallback "
+"weitergeleitet. Andernfalls wird die übersetzte Meldung zurückgegeben. In "
+"abgeleiteten Klassen überschrieben."
 
 #: ../../library/gettext.rst:258
 msgid ""
 "Return a dictionary containing the metadata found in the message catalog "
 "file."
 msgstr ""
+"Gibt ein Dictionary mit den Metadaten aus der Datei des Nachrichtenkatalogs "
+"zurück."
 
 #: ../../library/gettext.rst:264
 msgid "Return the encoding of the message catalog file."
-msgstr ""
+msgstr "Gibt die Kodierung der Datei des Nachrichtenkatalogs zurück."
 
 #: ../../library/gettext.rst:269
 msgid ""
 "This method installs :meth:`.gettext` into the built-in namespace, binding "
 "it to ``_``."
 msgstr ""
+"Diese Methode installiert :meth:`.gettext` im integrierten Namensraum und "
+"bindet sie an ``_``."
 
 #: ../../library/gettext.rst:272
 msgid ""
@@ -353,6 +501,10 @@ msgid ""
 "to :func:`!_`.  Supported names are ``'gettext'``, ``'ngettext'``, "
 "``'pgettext'``, and ``'npgettext'``."
 msgstr ""
+"Wird der Parameter *names* angegeben, muss er eine Sequenz mit den Namen der "
+"Funktionen sein, die du zusätzlich zu :func:`!_` im integrierten Namensraum "
+"installieren willst. Unterstützte Namen sind ``'gettext'``, ``'ngettext'``, "
+"``'pgettext'`` und ``'npgettext'``."
 
 #: ../../library/gettext.rst:277
 msgid ""
@@ -362,6 +514,12 @@ msgid ""
 "localized modules should never install :func:`!_`. Instead, they should use "
 "this code to make :func:`!_` available to their module::"
 msgstr ""
+"Beachte, dass das nur eine Möglichkeit ist, wenn auch die bequemste, die "
+"Funktion :func:`!_` in deiner Anwendung verfügbar zu machen. Da sie sich "
+"global auf die gesamte Anwendung und insbesondere auf den integrierten "
+"Namensraum auswirkt, sollten lokalisierte Module :func:`!_` nie "
+"installieren. Stattdessen sollten sie diesen Code verwenden, um :func:`!_` "
+"in ihrem Modul verfügbar zu machen::"
 
 #: ../../library/gettext.rst:283
 msgid ""
@@ -369,20 +527,25 @@ msgid ""
 "t = gettext.translation('mymodule', ...)\n"
 "_ = t.gettext"
 msgstr ""
+"import gettext\n"
+"t = gettext.translation('mymodule', ...)\n"
+"_ = t.gettext"
 
 #: ../../library/gettext.rst:287
 msgid ""
 "This puts :func:`!_` only in the module's global namespace and so only "
 "affects calls within this module."
 msgstr ""
+"Dadurch landet :func:`!_` nur im globalen Namensraum des Moduls und wirkt "
+"sich daher nur auf Aufrufe innerhalb dieses Moduls aus."
 
 #: ../../library/gettext.rst:290
 msgid "Added ``'pgettext'`` and ``'npgettext'``."
-msgstr ""
+msgstr "``'pgettext'`` und ``'npgettext'`` hinzugefügt."
 
 #: ../../library/gettext.rst:295
 msgid "The :class:`GNUTranslations` class"
-msgstr ""
+msgstr "Die Klasse :class:`GNUTranslations`"
 
 #: ../../library/gettext.rst:297
 msgid ""
@@ -391,6 +554,11 @@ msgid ""
 "overrides :meth:`!_parse` to enable reading GNU :program:`gettext` "
 "format :file:`.mo` files in both big-endian and little-endian format."
 msgstr ""
+"Das Modul :mod:`!gettext` bietet eine zusätzliche, "
+"von :class:`NullTranslations` abgeleitete Klasse: :class:`GNUTranslations`. "
+"Diese Klasse überschreibt :meth:`!_parse`, um :file:`.mo`-Dateien im Format "
+"von GNU :program:`gettext` sowohl in Big-Endian- als auch in Little-Endian-"
+"Darstellung lesen zu können."
 
 #: ../../library/gettext.rst:302
 msgid ""
@@ -404,18 +572,34 @@ msgid ""
 "then all message ids and message strings read from the catalog are converted "
 "to Unicode using this encoding, else ASCII is assumed."
 msgstr ""
+":class:`GNUTranslations` parst optionale Metadaten aus dem "
+"Übersetzungskatalog. Bei GNU :program:`gettext` ist es Konvention, Metadaten "
+"als Übersetzung des leeren Strings aufzunehmen. Diese Metadaten liegen als "
+"Paare ``key: value`` im Stil von :rfc:`822`\\ vor und sollten den Schlüssel "
+"``Project-Id-Version`` enthalten. Wird der Schlüssel ``Content-Type`` "
+"gefunden, wird die Eigenschaft ``charset`` verwendet, um die „geschützte“ "
+"Instanzvariable :attr:`!_charset` zu initialisieren, die standardmäßig "
+"``None`` ist, wenn er nicht gefunden wird. Ist die Zeichensatzkodierung "
+"angegeben, werden alle aus dem Katalog gelesenen Message-IDs und "
+"Meldungsstrings mit dieser Kodierung in Unicode umgewandelt, sonst wird "
+"ASCII angenommen."
 
 #: ../../library/gettext.rst:312
 msgid ""
 "Since message ids are read as Unicode strings too, all ``*gettext()`` "
 "methods will assume message ids as Unicode strings, not byte strings."
 msgstr ""
+"Da auch Message-IDs als Unicode-Strings gelesen werden, erwarten alle "
+"``*gettext()``-Methoden Message-IDs als Unicode-Strings, nicht als Byte-"
+"Strings."
 
 #: ../../library/gettext.rst:315
 msgid ""
 "The entire set of key/value pairs are placed into a dictionary and set as "
 "the \"protected\" :attr:`!_info` instance variable."
 msgstr ""
+"Die gesamte Menge der Schlüssel-Wert-Paare wird in ein Dictionary gelegt und "
+"als „geschützte“ Instanzvariable :attr:`!_info` gesetzt."
 
 #: ../../library/gettext.rst:318
 msgid ""
@@ -423,11 +607,17 @@ msgid ""
 "is unexpected, or if other problems occur while reading the file, "
 "instantiating a :class:`GNUTranslations` class can raise :exc:`OSError`."
 msgstr ""
+"Ist die magische Zahl der :file:`.mo`-Datei ungültig, die "
+"Hauptversionsnummer unerwartet oder treten beim Lesen der Datei andere "
+"Probleme auf, kann das Instanziieren einer "
+"Klasse :class:`GNUTranslations` :exc:`OSError` auslösen."
 
 #: ../../library/gettext.rst:324
 msgid ""
 "The following methods are overridden from the base class implementation:"
 msgstr ""
+"Folgende Methoden werden gegenüber der Implementierung der Basisklasse "
+"überschrieben:"
 
 #: ../../library/gettext.rst:328
 msgid ""
@@ -437,6 +627,11 @@ msgid ""
 "fallback's :meth:`~NullTranslations.gettext` method.  Otherwise, the "
 "*message* id is returned."
 msgstr ""
+"Sucht die Message-ID *message* im Katalog und gibt den entsprechenden "
+"Meldungsstring als Unicode-String zurück. Gibt es im Katalog keinen Eintrag "
+"für die Message-ID *message* und ist ein Fallback gesetzt, wird die Suche an "
+"die Methode :meth:`~NullTranslations.gettext` des Fallbacks weitergeleitet. "
+"Andernfalls wird die Message-ID *message* zurückgegeben."
 
 #: ../../library/gettext.rst:337
 msgid ""
@@ -444,6 +639,10 @@ msgid ""
 "id for purposes of lookup in the catalog, while *n* is used to determine "
 "which plural form to use.  The returned message string is a Unicode string."
 msgstr ""
+"Führt eine Suche nach Pluralformen einer Message-ID durch. *singular* dient "
+"als Message-ID für die Suche im Katalog, während *n* bestimmt, welche "
+"Pluralform verwendet wird. Der zurückgegebene Meldungsstring ist ein Unicode-"
+"String."
 
 #: ../../library/gettext.rst:341
 msgid ""
@@ -452,10 +651,15 @@ msgid ""
 "fallback's :meth:`~NullTranslations.ngettext` method.  Otherwise, when *n* "
 "is 1 *singular* is returned, and *plural* is returned in all other cases."
 msgstr ""
+"Wird die Message-ID nicht im Katalog gefunden und ist ein Fallback "
+"angegeben, wird die Anfrage an die "
+"Methode :meth:`~NullTranslations.ngettext` des Fallbacks weitergeleitet. "
+"Andernfalls wird bei *n* gleich 1 *singular* zurückgegeben und in allen "
+"anderen Fällen *plural*."
 
 #: ../../library/gettext.rst:346
 msgid "Here is an example::"
-msgstr ""
+msgstr "Hier ein Beispiel::"
 
 #: ../../library/gettext.rst:348
 msgid ""
@@ -466,6 +670,12 @@ msgid ""
 "    'There are %(num)d files in this directory',\n"
 "    n) % {'num': n}"
 msgstr ""
+"n = len(os.listdir('.'))\n"
+"cat = GNUTranslations(somefile)\n"
+"message = cat.ngettext(\n"
+"    'There is %(num)d file in this directory',\n"
+"    'There are %(num)d files in this directory',\n"
+"    n) % {'num': n}"
 
 #: ../../library/gettext.rst:358
 msgid ""
@@ -475,6 +685,12 @@ msgid ""
 "the look up is forwarded to the fallback's :meth:`pgettext` method.  "
 "Otherwise, the *message* id is returned."
 msgstr ""
+"Sucht *context* und die Message-ID *message* im Katalog und gibt den "
+"entsprechenden Meldungsstring als Unicode-String zurück. Gibt es im Katalog "
+"keinen Eintrag für die Message-ID *message* und *context* und ist ein "
+"Fallback gesetzt, wird die Suche an die Methode :meth:`pgettext` des "
+"Fallbacks weitergeleitet. Andernfalls wird die Message-ID *message* "
+"zurückgegeben."
 
 #: ../../library/gettext.rst:369
 msgid ""
@@ -482,6 +698,9 @@ msgid ""
 "id for purposes of lookup in the catalog, while *n* is used to determine "
 "which plural form to use."
 msgstr ""
+"Führt eine Suche nach Pluralformen einer Message-ID durch. *singular* dient "
+"als Message-ID für die Suche im Katalog, während *n* bestimmt, welche "
+"Pluralform verwendet wird."
 
 #: ../../library/gettext.rst:373
 msgid ""
@@ -490,10 +709,14 @@ msgid ""
 "method.  Otherwise, when *n* is 1 *singular* is returned, and *plural* is "
 "returned in all other cases."
 msgstr ""
+"Wird die Message-ID für *context* nicht im Katalog gefunden und ist ein "
+"Fallback angegeben, wird die Anfrage an die Methode :meth:`npgettext` des "
+"Fallbacks weitergeleitet. Andernfalls wird bei *n* gleich 1 *singular* "
+"zurückgegeben und in allen anderen Fällen *plural*."
 
 #: ../../library/gettext.rst:382
 msgid "Solaris message catalog support"
-msgstr ""
+msgstr "Unterstützung für Solaris-Nachrichtenkataloge"
 
 #: ../../library/gettext.rst:384
 msgid ""
@@ -501,16 +724,22 @@ msgid ""
 "but since no documentation can be found on this format, it is not supported "
 "at this time."
 msgstr ""
+"Das Betriebssystem Solaris definiert ein eigenes binäres :file:`.mo`-"
+"Dateiformat. Da zu diesem Format keine Dokumentation zu finden ist, wird es "
+"derzeit nicht unterstützt."
 
 #: ../../library/gettext.rst:390
 msgid "The Catalog constructor"
-msgstr ""
+msgstr "Der Konstruktor Catalog"
 
 #: ../../library/gettext.rst:394
 msgid ""
 "GNOME uses a version of the :mod:`!gettext` module by James Henstridge, but "
 "this version has a slightly different API.  Its documented usage was::"
 msgstr ""
+"GNOME verwendet eine Version des Moduls :mod:`!gettext` von James "
+"Henstridge, diese hat aber eine etwas andere API. Die dokumentierte "
+"Verwendung war::"
 
 #: ../../library/gettext.rst:397
 msgid ""
@@ -519,12 +748,18 @@ msgid ""
 "_ = cat.gettext\n"
 "print(_('hello world'))"
 msgstr ""
+"import gettext\n"
+"cat = gettext.Catalog(domain, localedir)\n"
+"_ = cat.gettext\n"
+"print(_('hello world'))"
 
 #: ../../library/gettext.rst:402
 msgid ""
 "For compatibility with this older module, the function :func:`!Catalog` is "
 "an alias for the :func:`translation` function described above."
 msgstr ""
+"Zur Kompatibilität mit diesem älteren Modul ist die Funktion :func:`!"
+"Catalog` ein Alias für die oben beschriebene Funktion :func:`translation`."
 
 #: ../../library/gettext.rst:405
 msgid ""
@@ -532,10 +767,13 @@ msgid ""
 "supported access through a mapping API, but this appears to be unused and so "
 "is not currently supported."
 msgstr ""
+"Ein Unterschied zwischen diesem Modul und dem von Henstridge: Seine "
+"Katalogobjekte unterstützten den Zugriff über eine Zuordnungs-API, die aber "
+"anscheinend ungenutzt ist und daher derzeit nicht unterstützt wird."
 
 #: ../../library/gettext.rst:412
 msgid "Internationalizing your programs and modules"
-msgstr ""
+msgstr "Internationalisieren deiner Programme und Module"
 
 #: ../../library/gettext.rst:414
 msgid ""
@@ -545,26 +783,37 @@ msgid ""
 "and cultural habits. In order to provide multilingual messages for your "
 "Python programs, you need to take the following steps:"
 msgstr ""
+"Internationalisierung (I18N) bezeichnet den Vorgang, durch den ein Programm "
+"mehrere Sprachen beherrscht. Lokalisierung (L10N) bezeichnet die Anpassung "
+"deines bereits internationalisierten Programms an die lokale Sprache und "
+"kulturelle Gepflogenheiten. Um mehrsprachige Meldungen für deine Python-"
+"Programme bereitzustellen, sind folgende Schritte nötig:"
 
 #: ../../library/gettext.rst:420
 msgid ""
 "prepare your program or module by specially marking translatable strings"
 msgstr ""
+"dein Programm oder Modul vorbereiten, indem du übersetzbare Strings "
+"besonders markierst"
 
 #: ../../library/gettext.rst:422
 msgid ""
 "run a suite of tools over your marked files to generate raw messages catalogs"
 msgstr ""
+"eine Reihe von Werkzeugen über die markierten Dateien laufen lassen, um rohe "
+"Nachrichtenkataloge zu erzeugen"
 
 #: ../../library/gettext.rst:424
 msgid "create language-specific translations of the message catalogs"
-msgstr ""
+msgstr "sprachspezifische Übersetzungen der Nachrichtenkataloge erstellen"
 
 #: ../../library/gettext.rst:426
 msgid ""
 "use the :mod:`!gettext` module so that message strings are properly "
 "translated"
 msgstr ""
+"das Modul :mod:`!gettext` verwenden, damit Meldungsstrings korrekt übersetzt "
+"werden"
 
 #: ../../library/gettext.rst:428
 msgid ""
@@ -573,6 +822,10 @@ msgid ""
 "wrapping it in ``_('...')`` --- that is, a call to the function :func:`_ "
 "<gettext.gettext>`.  For example::"
 msgstr ""
+"Um deinen Code für I18N vorzubereiten, musst du dir alle Strings in deinen "
+"Dateien ansehen. Jeder String, der übersetzt werden muss, sollte markiert "
+"werden, indem man ihn in ``_('...')`` einschließt --- also in einen Aufruf "
+"der Funktion :func:`_ <gettext.gettext>`. Zum Beispiel::"
 
 #: ../../library/gettext.rst:433
 msgid ""
@@ -581,6 +834,10 @@ msgid ""
 "with open(filename, 'w') as fp:\n"
 "    fp.write(message)"
 msgstr ""
+"filename = 'mylog.txt'\n"
+"message = _('writing a log message')\n"
+"with open(filename, 'w') as fp:\n"
+"    fp.write(message)"
 
 #: ../../library/gettext.rst:438
 msgid ""
@@ -588,6 +845,9 @@ msgid ""
 "candidate for translation, while the strings ``'mylog.txt'`` and ``'w'`` are "
 "not."
 msgstr ""
+"In diesem Beispiel ist der String ``'writing a log message'`` als Kandidat "
+"für die Übersetzung markiert, die Strings ``'mylog.txt'`` und ``'w'`` "
+"dagegen nicht."
 
 #: ../../library/gettext.rst:441
 msgid ""
@@ -601,6 +861,16 @@ msgid ""
 "available as part of his `po-utils package <https://github.com/pinard/po-"
 "utils>`__."
 msgstr ""
+"Es gibt einige Werkzeuge, um die zur Übersetzung gedachten Strings zu "
+"extrahieren. Das ursprüngliche GNU :program:`gettext` unterstützte nur C- "
+"oder C++-Quellcode, seine erweiterte Version :program:`xgettext` durchsucht "
+"aber Code in einer Reihe von Sprachen, darunter Python, nach als übersetzbar "
+"markierten Strings. `Babel <https://babel.pocoo.org/>`__ ist eine Python-"
+"Bibliothek zur Internationalisierung, die ein Skript :file:`pybabel` zum "
+"Extrahieren und Kompilieren von Nachrichtenkatalogen enthält. François "
+"Pinards Programm :program:`xpot` erledigt eine ähnliche Aufgabe und ist als "
+"Teil seines `Pakets po-utils <https://github.com/pinard/po-utils>`__ "
+"verfügbar."
 
 #: ../../library/gettext.rst:451
 msgid ""
@@ -615,6 +885,17 @@ msgid ""
 "may not need the GNU :program:`gettext` package to internationalize your "
 "Python applications.)"
 msgstr ""
+"(Python enthält auch reine Python-Versionen dieser Programme "
+"namens :program:`pygettext.py` und :program:`msgfmt.py`. Manche Python-"
+"Distributionen installieren sie für dich. :program:`pygettext.py` "
+"ähnelt :program:`xgettext`, versteht aber nur Python-Quellcode und kann "
+"keine anderen Programmiersprachen wie C oder C++ "
+"verarbeiten. :program:`pygettext.py` unterstützt eine "
+"Befehlszeilenschnittstelle ähnlich wie :program:`xgettext`. Details zur "
+"Verwendung erhältst du mit ``pygettext.py --help``. :program:`msgfmt.py` ist "
+"binärkompatibel mit GNU :program:`msgfmt`. Mit diesen beiden Programmen "
+"brauchst du das Paket GNU :program:`gettext` womöglich nicht, um deine "
+"Python-Anwendungen zu internationalisieren.)"
 
 #: ../../library/gettext.rst:463
 msgid ""
@@ -623,6 +904,11 @@ msgid ""
 "human-readable files that contain every marked string in the source code, "
 "along with a placeholder for the translated versions of these strings."
 msgstr ""
+":program:`xgettext`, :program:`pygettext` und ähnliche Werkzeuge "
+"erzeugen :file:`.po`-Dateien, die Nachrichtenkataloge sind. Das sind "
+"strukturierte, für Menschen lesbare Dateien, die jeden markierten String im "
+"Quellcode enthalten, zusammen mit einem Platzhalter für die übersetzten "
+"Versionen dieser Strings."
 
 #: ../../library/gettext.rst:469
 msgid ""
@@ -634,6 +920,13 @@ msgid ""
 "program.  The :file:`.mo` files are used by the :mod:`!gettext` module for "
 "the actual translation processing at run-time."
 msgstr ""
+"Kopien dieser :file:`.po`-Dateien werden dann an die einzelnen "
+"Übersetzerinnen und Übersetzer übergeben, die Übersetzungen für jede "
+"unterstützte natürliche Sprache schreiben. Sie schicken die fertigen "
+"sprachspezifischen Versionen als Datei :file:`<language-name>.po` zurück, "
+"die mit dem Programm :program:`msgfmt` in eine maschinenlesbare binäre "
+"Katalogdatei :file:`.mo` kompiliert wird. Die :file:`.mo`-Dateien werden vom "
+"Modul :mod:`!gettext` zur Laufzeit für die eigentliche Übersetzung verwendet."
 
 #: ../../library/gettext.rst:478
 msgid ""
@@ -641,10 +934,13 @@ msgid ""
 "are internationalizing a single module or your entire application. The next "
 "two sections will discuss each case."
 msgstr ""
+"Wie du das Modul :mod:`!gettext` in deinem Code verwendest, hängt davon ab, "
+"ob du ein einzelnes Modul oder deine gesamte Anwendung internationalisierst. "
+"Die nächsten beiden Abschnitte behandeln beide Fälle."
 
 #: ../../library/gettext.rst:484
 msgid "Localizing your module"
-msgstr ""
+msgstr "Lokalisieren deines Moduls"
 
 #: ../../library/gettext.rst:486
 msgid ""
@@ -652,6 +948,9 @@ msgid ""
 "changes, e.g. to the built-in namespace. You should not use the "
 "GNU :program:`gettext` API but instead the class-based API."
 msgstr ""
+"Lokalisierst du dein Modul, musst du darauf achten, keine globalen "
+"Änderungen vorzunehmen, z. B. am integrierten Namensraum. Verwende nicht die "
+"API von GNU :program:`gettext`, sondern die klassenbasierte API."
 
 #: ../../library/gettext.rst:490
 msgid ""
@@ -660,6 +959,10 @@ msgid ""
 "in GNU :program:`gettext` format.  Here's what you would put at the top of "
 "your module::"
 msgstr ""
+"Angenommen, dein Modul heißt „spam“ und die verschiedenen :file:`.mo`-"
+"Übersetzungsdateien für natürliche Sprachen liegen im Format von "
+"GNU :program:`gettext` in :file:`/usr/share/locale`. Dann schreibst du an "
+"den Anfang deines Moduls::"
 
 #: ../../library/gettext.rst:495
 msgid ""
@@ -667,10 +970,13 @@ msgid ""
 "t = gettext.translation('spam', '/usr/share/locale')\n"
 "_ = t.gettext"
 msgstr ""
+"import gettext\n"
+"t = gettext.translation('spam', '/usr/share/locale')\n"
+"_ = t.gettext"
 
 #: ../../library/gettext.rst:501
 msgid "Localizing your application"
-msgstr ""
+msgstr "Lokalisieren deiner Anwendung"
 
 #: ../../library/gettext.rst:503
 msgid ""
@@ -679,34 +985,47 @@ msgid ""
 "file of your application.  This will let all your application-specific files "
 "just use ``_('...')`` without having to explicitly install it in each file."
 msgstr ""
+"Lokalisierst du deine Anwendung, kannst du die Funktion :func:`!_` global im "
+"integrierten Namensraum installieren, üblicherweise in der Hauptstartdatei "
+"deiner Anwendung. Dann können alle anwendungsspezifischen Dateien einfach "
+"``_('...')`` verwenden, ohne die Funktion in jeder Datei explizit "
+"installieren zu müssen."
 
 #: ../../library/gettext.rst:508
 msgid ""
 "In the simple case then, you need only add the following bit of code to the "
 "main driver file of your application::"
 msgstr ""
+"Im einfachen Fall musst du dann nur folgenden Code in die Hauptstartdatei "
+"deiner Anwendung einfügen::"
 
 #: ../../library/gettext.rst:511
 msgid ""
 "import gettext\n"
 "gettext.install('myapplication')"
 msgstr ""
+"import gettext\n"
+"gettext.install('myapplication')"
 
 #: ../../library/gettext.rst:514
 msgid ""
 "If you need to set the locale directory, you can pass it into "
 "the :func:`install` function::"
 msgstr ""
+"Musst du das Locale-Verzeichnis festlegen, kannst du es an die "
+"Funktion :func:`install` übergeben::"
 
 #: ../../library/gettext.rst:517
 msgid ""
 "import gettext\n"
 "gettext.install('myapplication', '/usr/share/locale')"
 msgstr ""
+"import gettext\n"
+"gettext.install('myapplication', '/usr/share/locale')"
 
 #: ../../library/gettext.rst:522
 msgid "Changing languages on the fly"
-msgstr ""
+msgstr "Sprachen im laufenden Betrieb wechseln"
 
 #: ../../library/gettext.rst:524
 msgid ""
@@ -714,6 +1033,9 @@ msgid ""
 "want to create multiple translation instances and then switch between them "
 "explicitly, like so::"
 msgstr ""
+"Muss dein Programm viele Sprachen gleichzeitig unterstützen, kannst du "
+"mehrere Übersetzungsinstanzen erzeugen und dann explizit zwischen ihnen "
+"wechseln, etwa so::"
 
 #: ../../library/gettext.rst:528
 msgid ""
@@ -732,10 +1054,24 @@ msgid ""
 "# ... more time goes by, user selects language 3\n"
 "lang3.install()"
 msgstr ""
+"import gettext\n"
+"\n"
+"lang1 = gettext.translation('myapplication', languages=['en'])\n"
+"lang2 = gettext.translation('myapplication', languages=['fr'])\n"
+"lang3 = gettext.translation('myapplication', languages=['de'])\n"
+"\n"
+"# start by using language1\n"
+"lang1.install()\n"
+"\n"
+"# ... time goes by, user selects language 2\n"
+"lang2.install()\n"
+"\n"
+"# ... more time goes by, user selects language 3\n"
+"lang3.install()"
 
 #: ../../library/gettext.rst:545
 msgid "Deferred translations"
-msgstr ""
+msgstr "Verzögerte Übersetzungen"
 
 #: ../../library/gettext.rst:547
 msgid ""
@@ -743,6 +1079,10 @@ msgid ""
 "Occasionally however, you need to mark strings for translation, but defer "
 "actual translation until later.  A classic example is::"
 msgstr ""
+"In den meisten Situationen werden Strings dort übersetzt, wo sie im Code "
+"stehen. Gelegentlich musst du Strings aber zur Übersetzung markieren, die "
+"eigentliche Übersetzung jedoch auf später verschieben. Ein klassisches "
+"Beispiel ist::"
 
 #: ../../library/gettext.rst:551
 msgid ""
@@ -755,6 +1095,14 @@ msgid ""
 "for a in animals:\n"
 "    print(a)"
 msgstr ""
+"animals = ['mollusk',\n"
+"           'albatross',\n"
+"           'rat',\n"
+"           'penguin',\n"
+"           'python', ]\n"
+"# ...\n"
+"for a in animals:\n"
+"    print(a)"
 
 #: ../../library/gettext.rst:560
 msgid ""
@@ -762,10 +1110,12 @@ msgid ""
 "translatable, but you don't actually want to translate them until they are "
 "printed."
 msgstr ""
+"Hier willst du die Strings in der Liste ``animals`` als übersetzbar "
+"markieren, sie aber erst übersetzen, wenn sie ausgegeben werden."
 
 #: ../../library/gettext.rst:564
 msgid "Here is one way you can handle this situation::"
-msgstr ""
+msgstr "Eine Möglichkeit, damit umzugehen::"
 
 #: ../../library/gettext.rst:566
 msgid ""
@@ -783,6 +1133,19 @@ msgid ""
 "for a in animals:\n"
 "    print(_(a))"
 msgstr ""
+"def _(message): return message\n"
+"\n"
+"animals = [_('mollusk'),\n"
+"           _('albatross'),\n"
+"           _('rat'),\n"
+"           _('penguin'),\n"
+"           _('python'), ]\n"
+"\n"
+"del _\n"
+"\n"
+"# ...\n"
+"for a in animals:\n"
+"    print(_(a))"
 
 #: ../../library/gettext.rst:580
 msgid ""
@@ -792,6 +1155,11 @@ msgid ""
 "command). Take care, though if you have a previous definition of :func:`!_` "
 "in the local namespace."
 msgstr ""
+"Das funktioniert, weil die Dummy-Definition von :func:`!_` den String "
+"einfach unverändert zurückgibt. Und diese Dummy-Definition überschreibt "
+"vorübergehend jede Definition von :func:`!_` im integrierten Namensraum (bis "
+"zum Befehl :keyword:`del`). Vorsicht aber, wenn es im lokalen Namensraum "
+"bereits eine Definition von :func:`!_` gibt."
 
 #: ../../library/gettext.rst:586
 msgid ""
@@ -799,10 +1167,13 @@ msgid ""
 "translatable to the :program:`gettext` program, because the parameter is not "
 "a string literal."
 msgstr ""
+"Beachte, dass das Programm :program:`gettext` bei der zweiten Verwendung "
+"von :func:`!_` „a“ nicht als übersetzbar erkennt, weil der Parameter kein "
+"String-Literal ist."
 
 #: ../../library/gettext.rst:590
 msgid "Another way to handle this is with the following example::"
-msgstr ""
+msgstr "Eine andere Möglichkeit zeigt folgendes Beispiel::"
 
 #: ../../library/gettext.rst:592
 msgid ""
@@ -818,6 +1189,17 @@ msgid ""
 "for a in animals:\n"
 "    print(_(a))"
 msgstr ""
+"def N_(message): return message\n"
+"\n"
+"animals = [N_('mollusk'),\n"
+"           N_('albatross'),\n"
+"           N_('rat'),\n"
+"           N_('penguin'),\n"
+"           N_('python'), ]\n"
+"\n"
+"# ...\n"
+"for a in animals:\n"
+"    print(_(a))"
 
 #: ../../library/gettext.rst:604
 msgid ""
@@ -830,10 +1212,19 @@ msgid ""
 "totally arbitrary; it could have just as easily been :func:`!"
 "MarkThisStringForTranslation`."
 msgstr ""
+"In diesem Fall markierst du übersetzbare Strings mit der Funktion :func:`!"
+"N_`, die mit keiner Definition von :func:`!_` in Konflikt gerät. Du musst "
+"deinem Programm zum Extrahieren der Meldungen aber beibringen, nach "
+"mit :func:`!N_` markierten übersetzbaren Strings zu "
+"suchen. :program:`xgettext`, :program:`pygettext`, ``pybabel extract`` "
+"und :program:`xpot` unterstützen das alle über den "
+"Befehlszeilenschalter :option:`!-k`. Die Wahl von :func:`!N_` ist hier "
+"völlig willkürlich. Es hätte genauso gut :func:`!"
+"MarkThisStringForTranslation` sein können."
 
 #: ../../library/gettext.rst:615
 msgid "Acknowledgements"
-msgstr ""
+msgstr "Danksagungen"
 
 #: ../../library/gettext.rst:617
 msgid ""
@@ -841,38 +1232,41 @@ msgid ""
 "previous implementations, and valuable experience to the creation of this "
 "module:"
 msgstr ""
+"Folgende Personen haben Code, Feedback, Designvorschläge, frühere "
+"Implementierungen und wertvolle Erfahrung zur Entstehung dieses Moduls "
+"beigetragen:"
 
 #: ../../library/gettext.rst:620
 msgid "Peter Funk"
-msgstr ""
+msgstr "Peter Funk"
 
 #: ../../library/gettext.rst:622
 msgid "James Henstridge"
-msgstr ""
+msgstr "James Henstridge"
 
 #: ../../library/gettext.rst:624
 msgid "Juan David Ibáñez Palomar"
-msgstr ""
+msgstr "Juan David Ibáñez Palomar"
 
 #: ../../library/gettext.rst:626
 msgid "Marc-André Lemburg"
-msgstr ""
+msgstr "Marc-André Lemburg"
 
 #: ../../library/gettext.rst:628
 msgid "Martin von Löwis"
-msgstr ""
+msgstr "Martin von Löwis"
 
 #: ../../library/gettext.rst:630
 msgid "François Pinard"
-msgstr ""
+msgstr "François Pinard"
 
 #: ../../library/gettext.rst:632
 msgid "Barry Warsaw"
-msgstr ""
+msgstr "Barry Warsaw"
 
 #: ../../library/gettext.rst:634
 msgid "Gustavo Niemeyer"
-msgstr ""
+msgstr "Gustavo Niemeyer"
 
 #: ../../library/gettext.rst:637
 msgid "Footnotes"
@@ -888,10 +1282,18 @@ msgid ""
 "call :func:`bindtextdomain` with an explicit absolute path at the start of "
 "your application."
 msgstr ""
+"Das Standard-Locale-Verzeichnis ist systemabhängig. Unter Red Hat Linux ist "
+"es zum Beispiel :file:`/usr/share/locale`, unter Solaris aber :file:`/usr/"
+"lib/locale`. Das Modul :mod:`!gettext` versucht nicht, diese "
+"systemabhängigen Standards zu unterstützen. Sein Standard ist "
+"stattdessen :file:`{sys.base_prefix}/share/locale` "
+"(siehe :data:`sys.base_prefix`). Deshalb ist es immer am besten, zu Beginn "
+"deiner Anwendung :func:`bindtextdomain` mit einem expliziten absoluten Pfad "
+"aufzurufen."
 
 #: ../../library/gettext.rst:646
 msgid "See the footnote for :func:`bindtextdomain` above."
-msgstr ""
+msgstr "Siehe die Fußnote zu :func:`bindtextdomain` oben."
 
 #: ../../library/gettext.rst:53
 msgid "_ (underscore)"
@@ -899,8 +1301,8 @@ msgstr "_ (Unterstrich)"
 
 #: ../../library/gettext.rst:53
 msgid "gettext"
-msgstr ""
+msgstr "gettext"
 
 #: ../../library/gettext.rst:392
 msgid "GNOME"
-msgstr ""
+msgstr "GNOME"
