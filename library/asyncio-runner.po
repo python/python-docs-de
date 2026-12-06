@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-05 21:06+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,46 +21,58 @@ msgstr ""
 
 #: ../../library/asyncio-runner.rst:6
 msgid "Runners"
-msgstr ""
+msgstr "Runner"
 
 #: ../../library/asyncio-runner.rst:8
 msgid "**Source code:** :source:`Lib/asyncio/runners.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/asyncio/runners.py`"
 
 #: ../../library/asyncio-runner.rst:11
 msgid ""
 "This section outlines high-level asyncio primitives to run asyncio code."
 msgstr ""
+"Dieser Abschnitt beschreibt High-Level-Primitive von asyncio, mit denen "
+"asyncio-Code ausgeführt wird."
 
 #: ../../library/asyncio-runner.rst:13
 msgid ""
 "They are built on top of an :ref:`event loop <asyncio-event-loop>` with the "
 "aim to simplify async code usage for common wide-spread scenarios."
 msgstr ""
+"Sie bauen auf einer :ref:`Ereignisschleife <asyncio-event-loop>` auf und "
+"sollen die Verwendung von asynchronem Code in häufigen, weit verbreiteten "
+"Szenarien vereinfachen."
 
 #: ../../library/asyncio-runner.rst:23
 msgid "Running an asyncio Program"
-msgstr ""
+msgstr "Ein asyncio-Programm ausführen"
 
 #: ../../library/asyncio-runner.rst:27
 msgid "Execute *coro* in an asyncio event loop and return the result."
 msgstr ""
+"Führt *coro* in einer asyncio-Ereignisschleife aus und gibt das Ergebnis "
+"zurück."
 
 #: ../../library/asyncio-runner.rst:29 ../../library/asyncio-runner.rst:121
 msgid "The argument can be any awaitable object."
-msgstr ""
+msgstr "Das Argument kann ein beliebiges Awaitable-Objekt sein."
 
 #: ../../library/asyncio-runner.rst:31
 msgid ""
 "This function runs the awaitable, taking care of managing the asyncio event "
 "loop, *finalizing asynchronous generators*, and closing the executor."
 msgstr ""
+"Diese Funktion führt das Awaitable aus und kümmert sich dabei um die "
+"Verwaltung der asyncio-Ereignisschleife, das *Finalisieren asynchroner "
+"Generatoren* und das Schließen des Executors."
 
 #: ../../library/asyncio-runner.rst:35 ../../library/asyncio-runner.rst:131
 msgid ""
 "This function cannot be called when another asyncio event loop is running in "
 "the same thread."
 msgstr ""
+"Diese Funktion kann nicht aufgerufen werden, wenn im selben Thread eine "
+"andere asyncio-Ereignisschleife läuft."
 
 #: ../../library/asyncio-runner.rst:38 ../../library/asyncio-runner.rst:97
 msgid ""
@@ -65,6 +80,9 @@ msgid ""
 "disables debug mode explicitly. ``None`` is used to respect the "
 "global :ref:`asyncio-debug-mode` settings."
 msgstr ""
+"Ist *debug* ``True``, läuft die Ereignisschleife im Debug-Modus. ``False`` "
+"deaktiviert den Debug-Modus ausdrücklich. ``None`` bedeutet, dass die "
+"globalen Einstellungen für den :ref:`asyncio-debug-mode` gelten."
 
 #: ../../library/asyncio-runner.rst:42
 msgid ""
@@ -76,6 +94,13 @@ msgid ""
 "Passing :class:`asyncio.EventLoop` allows running asyncio without the policy "
 "system."
 msgstr ""
+"Ist *loop_factory* nicht ``None``, wird damit eine neue Ereignisschleife "
+"erzeugt, sonst wird :func:`asyncio.new_event_loop` verwendet. Die Schleife "
+"wird am Ende geschlossen. Diese Funktion sollte als Haupteinstiegspunkt für "
+"asyncio-Programme verwendet und idealerweise nur einmal aufgerufen werden. "
+"Es wird empfohlen, die Ereignisschleife über *loop_factory* statt über "
+"Policys zu konfigurieren. Die Übergabe von :class:`asyncio.EventLoop` "
+"erlaubt es, asyncio ohne das Policy-System auszuführen."
 
 #: ../../library/asyncio-runner.rst:50
 msgid ""
@@ -83,6 +108,9 @@ msgid ""
 "executor hasn't finished within that duration, a warning is emitted and the "
 "executor is closed."
 msgstr ""
+"Der Executor hat zum Herunterfahren ein Timeout von 5 Minuten. Ist der "
+"Executor bis dahin nicht fertig, wird eine Warnung ausgegeben, und der "
+"Executor wird geschlossen."
 
 #: ../../library/asyncio-runner.rst:54
 msgid "Example::"
@@ -96,23 +124,30 @@ msgid ""
 "\n"
 "asyncio.run(main())"
 msgstr ""
+"async def main():\n"
+"    await asyncio.sleep(1)\n"
+"    print('hello')\n"
+"\n"
+"asyncio.run(main())"
 
 #: ../../library/asyncio-runner.rst:64
 msgid "Updated to use :meth:`loop.shutdown_default_executor`."
-msgstr ""
+msgstr "Verwendet jetzt :meth:`loop.shutdown_default_executor`."
 
 #: ../../library/asyncio-runner.rst:69
 msgid ""
 "*debug* is ``None`` by default to respect the global debug mode settings."
 msgstr ""
+"*debug* ist standardmäßig ``None``, sodass die globalen Einstellungen für "
+"den Debug-Modus gelten."
 
 #: ../../library/asyncio-runner.rst:73
 msgid "Added *loop_factory* parameter."
-msgstr ""
+msgstr "Parameter *loop_factory* hinzugefügt."
 
 #: ../../library/asyncio-runner.rst:77 ../../library/asyncio-runner.rst:136
 msgid "*coro* can be any awaitable object."
-msgstr ""
+msgstr "*coro* kann ein beliebiges Awaitable-Objekt sein."
 
 #: ../../library/asyncio-runner.rst:81
 msgid ""
@@ -120,22 +155,30 @@ msgid ""
 "Python 3.16; from there on, an explicit *loop_factory* is needed to "
 "configure the event loop."
 msgstr ""
+"Das Policy-System von :mod:`!asyncio` ist veraltet und wird in Python 3.16 "
+"entfernt. Ab dann ist eine explizite *loop_factory* nötig, um die "
+"Ereignisschleife zu konfigurieren."
 
 #: ../../library/asyncio-runner.rst:87
 msgid "Runner context manager"
-msgstr ""
+msgstr "Runner als Kontextmanager"
 
 #: ../../library/asyncio-runner.rst:91
 msgid ""
 "A context manager that simplifies *multiple* async function calls in the "
 "same context."
 msgstr ""
+"Ein Kontextmanager, der *mehrere* Aufrufe asynchroner Funktionen im selben "
+"Kontext vereinfacht."
 
 #: ../../library/asyncio-runner.rst:94
 msgid ""
 "Sometimes several top-level async functions should be called in the "
 "same :ref:`event loop <asyncio-event-loop>` and :class:`contextvars.Context`."
 msgstr ""
+"Manchmal sollen mehrere asynchrone Funktionen der obersten Ebene in "
+"derselben :ref:`Ereignisschleife <asyncio-event-loop>` und "
+"demselben :class:`contextvars.Context` aufgerufen werden."
 
 #: ../../library/asyncio-runner.rst:101
 msgid ""
@@ -144,12 +187,19 @@ msgid ""
 "one. By default :func:`asyncio.new_event_loop` is used and set as current "
 "event loop with :func:`asyncio.set_event_loop` if *loop_factory* is ``None``."
 msgstr ""
+"Mit *loop_factory* lässt sich die Erzeugung der Schleife überschreiben. "
+"*loop_factory* ist dafür verantwortlich, die erzeugte Schleife als aktuelle "
+"Schleife zu setzen. Ist *loop_factory* ``None``, wird "
+"standardmäßig :func:`asyncio.new_event_loop` verwendet und "
+"mit :func:`asyncio.set_event_loop` als aktuelle Ereignisschleife gesetzt."
 
 #: ../../library/asyncio-runner.rst:106
 msgid ""
 "Basically, :func:`asyncio.run` example can be rewritten with the runner "
 "usage::"
 msgstr ""
+"Das Beispiel zu :func:`asyncio.run` lässt sich im Grunde so mit dem Runner "
+"umschreiben::"
 
 #: ../../library/asyncio-runner.rst:108
 msgid ""
@@ -160,14 +210,20 @@ msgid ""
 "with asyncio.Runner() as runner:\n"
 "    runner.run(main())"
 msgstr ""
+"async def main():\n"
+"    await asyncio.sleep(1)\n"
+"    print('hello')\n"
+"\n"
+"with asyncio.Runner() as runner:\n"
+"    runner.run(main())"
 
 #: ../../library/asyncio-runner.rst:119
 msgid "Execute *coro* in the embedded event loop."
-msgstr ""
+msgstr "Führt *coro* in der eingebetteten Ereignisschleife aus."
 
 #: ../../library/asyncio-runner.rst:123
 msgid "If the argument is a coroutine, it is wrapped in a Task."
-msgstr ""
+msgstr "Ist das Argument eine Koroutine, wird es in eine Task eingepackt."
 
 #: ../../library/asyncio-runner.rst:125
 msgid ""
@@ -175,40 +231,52 @@ msgid ""
 "custom :class:`contextvars.Context` for the code to run in. The runner's "
 "default context is used if context is ``None``."
 msgstr ""
+"Mit dem optionalen Nur-Schlüsselwort-Argument *context* lässt sich ein "
+"eigener :class:`contextvars.Context` angeben, in dem der Code ausgeführt "
+"wird. Ist context ``None``, wird der Standardkontext des Runners verwendet."
 
 #: ../../library/asyncio-runner.rst:129
 msgid "Returns the awaitable's result or raises an exception."
-msgstr ""
+msgstr "Gibt das Ergebnis des Awaitables zurück oder löst eine Ausnahme aus."
 
 #: ../../library/asyncio-runner.rst:140
 msgid "Close the runner."
-msgstr ""
+msgstr "Schließt den Runner."
 
 #: ../../library/asyncio-runner.rst:142
 msgid ""
 "Finalize asynchronous generators, shutdown default executor, close the event "
 "loop and release embedded :class:`contextvars.Context`."
 msgstr ""
+"Finalisiert asynchrone Generatoren, fährt den Standard-Executor herunter, "
+"schließt die Ereignisschleife und gibt den "
+"eingebetteten :class:`contextvars.Context` frei."
 
 #: ../../library/asyncio-runner.rst:147
 msgid "Return the event loop associated with the runner instance."
 msgstr ""
+"Gibt die Ereignisschleife zurück, die der Runner-Instanz zugeordnet ist."
 
 #: ../../library/asyncio-runner.rst:151
 msgid ""
 ":class:`Runner` uses the lazy initialization strategy, its constructor "
 "doesn't initialize underlying low-level structures."
 msgstr ""
+":class:`Runner` verwendet die Strategie der verzögerten Initialisierung. "
+"Sein Konstruktor initialisiert die zugrunde liegenden Low-Level-Strukturen "
+"nicht."
 
 #: ../../library/asyncio-runner.rst:154
 msgid ""
 "Embedded *loop* and *context* are created at the :keyword:`with` body "
 "entering or the first call of :meth:`run` or :meth:`get_loop`."
 msgstr ""
+"Eingebettete *loop* und *context* werden beim Betreten des :keyword:`with`-"
+"Rumpfs oder beim ersten Aufruf von :meth:`run` oder :meth:`get_loop` erzeugt."
 
 #: ../../library/asyncio-runner.rst:159
 msgid "Handling Keyboard Interruption"
-msgstr ""
+msgstr "Behandlung von Tastaturunterbrechungen"
 
 #: ../../library/asyncio-runner.rst:163
 msgid ""
@@ -217,12 +285,18 @@ msgid ""
 "default. However this doesn't work with :mod:`asyncio` because it can "
 "interrupt asyncio internals and can hang the program from exiting."
 msgstr ""
+"Wird :const:`signal.SIGINT` durch :kbd:`Ctrl-C` ausgelöst, wird "
+"standardmäßig im Haupt-Thread die Ausnahme :exc:`KeyboardInterrupt` "
+"ausgelöst. Das funktioniert aber nicht mit :mod:`asyncio`, weil es Interna "
+"von asyncio unterbrechen und das Programm am Beenden hindern kann."
 
 #: ../../library/asyncio-runner.rst:168
 msgid ""
 "To mitigate this issue, :mod:`asyncio` handles :const:`signal.SIGINT` as "
 "follows:"
 msgstr ""
+"Um dieses Problem zu entschärfen, "
+"behandelt :mod:`asyncio` :const:`signal.SIGINT` so:"
 
 #: ../../library/asyncio-runner.rst:170
 msgid ""
@@ -230,12 +304,17 @@ msgid ""
 "before any user code is executed and removes it when exiting from the "
 "function."
 msgstr ""
+":meth:`asyncio.Runner.run` installiert einen eigenen Handler "
+"für :const:`signal.SIGINT`, bevor Benutzercode ausgeführt wird, und entfernt "
+"ihn beim Verlassen der Funktion."
 
 #: ../../library/asyncio-runner.rst:172
 msgid ""
 "The :class:`~asyncio.Runner` creates the main task for the passed coroutine "
 "for its execution."
 msgstr ""
+"Der :class:`~asyncio.Runner` erzeugt für die übergebene Koroutine die Haupt-"
+"Task, in der sie ausgeführt wird."
 
 #: ../../library/asyncio-runner.rst:174
 msgid ""
@@ -246,6 +325,13 @@ msgid ""
 "used for resource cleanup.  After the main task is "
 "cancelled, :meth:`asyncio.Runner.run` raises :exc:`KeyboardInterrupt`."
 msgstr ""
+"Wird :const:`signal.SIGINT` durch :kbd:`Ctrl-C` ausgelöst, bricht der eigene "
+"Signal-Handler die Haupt-Task durch Aufruf von :meth:`asyncio.Task.cancel` "
+"ab, was in der Haupt-Task :exc:`asyncio.CancelledError` auslöst. Dadurch "
+"wird der Python-Stack abgewickelt, und ``try/except``- und ``try/finally``-"
+"Blöcke können zum Aufräumen von Ressourcen verwendet werden. Nachdem die "
+"Haupt-Task abgebrochen wurde, "
+"löst :meth:`asyncio.Runner.run` :exc:`KeyboardInterrupt` aus."
 
 #: ../../library/asyncio-runner.rst:180
 msgid ""
@@ -254,3 +340,7 @@ msgid ""
 "following :kbd:`Ctrl-C` immediately raises the :exc:`KeyboardInterrupt` "
 "without cancelling the main task."
 msgstr ""
+"Ein Benutzer könnte eine enge Schleife schreiben, die sich nicht "
+"durch :meth:`asyncio.Task.cancel` unterbrechen lässt. Dann löst das zweite, "
+"darauffolgende :kbd:`Ctrl-C` sofort :exc:`KeyboardInterrupt` aus, ohne die "
+"Haupt-Task abzubrechen."
