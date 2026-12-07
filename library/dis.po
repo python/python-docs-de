@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 03:06+0000\n"
+"POT-Creation-Date: 2026-12-07 03:06+0000\n"
 "PO-Revision-Date: 2025-09-16 00:01+0000\n"
 "Last-Translator: python-doc bot, 2025\n"
 "Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
@@ -1004,8 +1004,8 @@ msgstr "Implementiert ``STACK[-1] = -STACK[-1]``."
 msgid "Implements ``STACK[-1] = not STACK[-1]``."
 msgstr "Implementiert ``STACK[-1] = not STACK[-1]``."
 
-#: ../../library/dis.rst:689 ../../library/dis.rst:1397
-#: ../../library/dis.rst:1413
+#: ../../library/dis.rst:689 ../../library/dis.rst:1415
+#: ../../library/dis.rst:1431
 msgid "This instruction now requires an exact :class:`bool` operand."
 msgstr ""
 "Diese Instruktion verlangt jetzt einen genauen :class:`bool`-Operanden."
@@ -1501,7 +1501,7 @@ msgstr ""
 "wird ein :class:`tuple` mit den entsprechenden Werten abgelegt. Andernfalls "
 "wird ``None`` abgelegt."
 
-#: ../../library/dis.rst:1036 ../../library/dis.rst:1793
+#: ../../library/dis.rst:1036 ../../library/dis.rst:1811
 msgid ""
 "Previously, this instruction also pushed a boolean value indicating success "
 "(``True``) or failure (``False``)."
@@ -1978,12 +1978,13 @@ msgstr ""
 "Führt den Vergleich ``in`` aus oder ``not in``, wenn ``invert`` gleich 1 ist."
 
 #: ../../library/dis.rst:1352
+#, fuzzy
 msgid ""
-"Imports the module ``co_names[namei]``.  ``STACK[-1]`` and ``STACK[-2]`` are "
-"popped and provide the *fromlist* and *level* arguments "
-"of :func:`__import__`. The module object is pushed onto the stack.  The "
-"current namespace is not affected: for a proper import statement, a "
-"subsequent :opcode:`STORE_FAST` instruction modifies the namespace."
+"Imports the module ``co_names[namei >> 2]``. ``STACK[-1]`` and ``STACK[-2]`` "
+"supply the *fromlist* and *level* arguments of the import. The instruction "
+"removes both values from the stack. The result is a module object or "
+"a :class:`lazy import proxy <types.LazyImportType>`. The instruction pushes "
+"the result onto the stack."
 msgstr ""
 "Importiert das Modul ``co_names[namei]``. ``STACK[-1]`` und ``STACK[-2]`` "
 "werden entfernt und liefern die Argumente *fromlist* und *level* "
@@ -1992,7 +1993,24 @@ msgstr ""
 "Anweisung ändert eine nachfolgende :opcode:`STORE_FAST`-Instruktion den "
 "Namensraum."
 
-#: ../../library/dis.rst:1360
+#: ../../library/dis.rst:1359
+msgid ""
+"The instruction does not change the current namespace. For ``import spam``, "
+"a subsequent store instruction binds the result."
+msgstr ""
+
+#: ../../library/dis.rst:1362
+msgid ""
+"The two lowest bits of *namei* control :ref:`lazy imports <lazy-imports>`. "
+"Bit ``0`` marks an explicit lazy import. Bit ``1`` forces an eager import. "
+"If both bits are zero, the runtime lazy import controls apply."
+msgstr ""
+
+#: ../../library/dis.rst:1366
+msgid "The two lowest bits encode lazy import flags."
+msgstr ""
+
+#: ../../library/dis.rst:1372
 msgid ""
 "Loads the attribute ``co_names[namei]`` from the module found in "
 "``STACK[-1]``. The resulting object is pushed onto the stack, to be "
@@ -2002,20 +2020,30 @@ msgstr ""
 "resultierende Objekt wird auf den Stack gelegt, um anschließend von "
 "einer :opcode:`STORE_FAST`-Instruktion gespeichert zu werden."
 
-#: ../../library/dis.rst:1367
+#: ../../library/dis.rst:1376
+msgid ""
+"For a :class:`lazy import proxy <types.LazyImportType>`, the result can be "
+"another proxy that represents the requested attribute."
+msgstr ""
+
+#: ../../library/dis.rst:1379
+msgid "Added support for lazy import proxies."
+msgstr ""
+
+#: ../../library/dis.rst:1385
 msgid "Increments bytecode counter by *delta*."
 msgstr "Erhöht den Bytecode-Zähler um *delta*."
 
-#: ../../library/dis.rst:1372
+#: ../../library/dis.rst:1390
 msgid "Decrements bytecode counter by *delta*. Checks for interrupts."
 msgstr "Verringert den Bytecode-Zähler um *delta*. Prüft auf Unterbrechungen."
 
-#: ../../library/dis.rst:1379
+#: ../../library/dis.rst:1397
 msgid "Decrements bytecode counter by *delta*. Does not check for interrupts."
 msgstr ""
 "Verringert den Bytecode-Zähler um *delta*. Prüft nicht auf Unterbrechungen."
 
-#: ../../library/dis.rst:1386
+#: ../../library/dis.rst:1404
 msgid ""
 "If ``STACK[-1]`` is true, increments the bytecode counter by *delta*. "
 "``STACK[-1]`` is popped."
@@ -2023,7 +2051,7 @@ msgstr ""
 "Ist ``STACK[-1]`` wahr, wird der Bytecode-Zähler um *delta* erhöht. "
 "``STACK[-1]`` wird entfernt."
 
-#: ../../library/dis.rst:1389 ../../library/dis.rst:1405
+#: ../../library/dis.rst:1407 ../../library/dis.rst:1423
 msgid ""
 "The oparg is now a relative delta rather than an absolute target. This "
 "opcode is a pseudo-instruction, replaced in final bytecode by the directed "
@@ -2033,12 +2061,12 @@ msgstr ""
 "Opcode ist eine Pseudo-Instruktion, die im endgültigen Bytecode durch die "
 "gerichteten Versionen (vorwärts/rückwärts) ersetzt wird."
 
-#: ../../library/dis.rst:1394 ../../library/dis.rst:1410
-#: ../../library/dis.rst:1423 ../../library/dis.rst:1434
+#: ../../library/dis.rst:1412 ../../library/dis.rst:1428
+#: ../../library/dis.rst:1441 ../../library/dis.rst:1452
 msgid "This is no longer a pseudo-instruction."
 msgstr "Dies ist keine Pseudo-Instruktion mehr."
 
-#: ../../library/dis.rst:1402
+#: ../../library/dis.rst:1420
 msgid ""
 "If ``STACK[-1]`` is false, increments the bytecode counter by *delta*. "
 "``STACK[-1]`` is popped."
@@ -2046,7 +2074,7 @@ msgstr ""
 "Ist ``STACK[-1]`` falsch, wird der Bytecode-Zähler um *delta* erhöht. "
 "``STACK[-1]`` wird entfernt."
 
-#: ../../library/dis.rst:1418
+#: ../../library/dis.rst:1436
 msgid ""
 "If ``STACK[-1]`` is not ``None``, increments the bytecode counter by "
 "*delta*. ``STACK[-1]`` is popped."
@@ -2054,7 +2082,7 @@ msgstr ""
 "Ist ``STACK[-1]`` nicht ``None``, wird der Bytecode-Zähler um *delta* "
 "erhöht. ``STACK[-1]`` wird entfernt."
 
-#: ../../library/dis.rst:1429
+#: ../../library/dis.rst:1447
 msgid ""
 "If ``STACK[-1]`` is ``None``, increments the bytecode counter by *delta*. "
 "``STACK[-1]`` is popped."
@@ -2062,7 +2090,7 @@ msgstr ""
 "Ist ``STACK[-1]`` ``None``, wird der Bytecode-Zähler um *delta* erhöht. "
 "``STACK[-1]`` wird entfernt."
 
-#: ../../library/dis.rst:1439
+#: ../../library/dis.rst:1457
 msgid ""
 "``STACK[-2]`` is an :term:`iterator` (or a virtual iterator, "
 "see :opcode:`GET_ITER`) and ``STACK[-1]`` is the value pushed with it "
@@ -2080,11 +2108,11 @@ msgstr ""
 "bleibt). Zeigt der Iterator an, dass er :term:`erschöpft <exhausted>` ist, "
 "wird der Bytecode-Zähler um *delta* erhöht."
 
-#: ../../library/dis.rst:1447
+#: ../../library/dis.rst:1465
 msgid "Up until 3.11 the iterator was popped when it was exhausted."
 msgstr "Bis 3.11 wurde der Iterator entfernt, wenn er erschöpft war."
 
-#: ../../library/dis.rst:1450
+#: ../../library/dis.rst:1468
 msgid ""
 "The iterator is now followed on the stack by the value pushed with it "
 "by :opcode:`GET_ITER`."
@@ -2092,7 +2120,7 @@ msgstr ""
 "Auf den Iterator folgt auf dem Stack jetzt der mit ihm "
 "von :opcode:`GET_ITER` abgelegte Wert."
 
-#: ../../library/dis.rst:1456
+#: ../../library/dis.rst:1474
 msgid ""
 "Loads the global named ``co_names[namei>>1]`` onto the stack. If the low bit "
 "of ``namei`` is set, a ``NULL`` is pushed onto the stack after the global "
@@ -2102,24 +2130,24 @@ msgstr ""
 "das niedrigste Bit von ``namei`` gesetzt, wird nach der globalen Variable "
 "ein ``NULL`` auf den Stack gelegt."
 
-#: ../../library/dis.rst:1460
+#: ../../library/dis.rst:1478
 msgid "The low bit of ``namei`` indicates whether a ``NULL`` is pushed."
 msgstr ""
 "Das niedrigste Bit von ``namei`` gibt an, ob ein ``NULL`` abgelegt wird."
 
-#: ../../library/dis.rst:1463
+#: ../../library/dis.rst:1481
 msgid ""
 "The ``NULL`` is pushed after the global variable, rather than before it."
 msgstr "Das ``NULL`` wird nach der globalen Variable abgelegt und nicht davor."
 
-#: ../../library/dis.rst:1468
+#: ../../library/dis.rst:1486
 msgid ""
 "Pushes a reference to the local ``co_varnames[var_num]`` onto the stack."
 msgstr ""
 "Legt eine Referenz auf die lokale Variable ``co_varnames[var_num]`` auf den "
 "Stack."
 
-#: ../../library/dis.rst:1470
+#: ../../library/dis.rst:1488
 msgid ""
 "This opcode is now only used in situations where the local variable is "
 "guaranteed to be initialized. It cannot raise :exc:`UnboundLocalError`."
@@ -2128,7 +2156,7 @@ msgstr ""
 "garantiert ist, dass die lokale Variable initialisiert ist. Er "
 "kann :exc:`UnboundLocalError` nicht auslösen."
 
-#: ../../library/dis.rst:1476
+#: ../../library/dis.rst:1494
 msgid ""
 "Pushes a borrowed reference to the local ``co_varnames[var_num]`` onto the "
 "stack."
@@ -2136,7 +2164,7 @@ msgstr ""
 "Legt eine geliehene Referenz auf die lokale Variable "
 "``co_varnames[var_num]`` auf den Stack."
 
-#: ../../library/dis.rst:1483
+#: ../../library/dis.rst:1501
 msgid ""
 "Pushes references to ``co_varnames[var_nums >> 4]`` and "
 "``co_varnames[var_nums & 15]`` onto the stack."
@@ -2144,7 +2172,7 @@ msgstr ""
 "Legt Referenzen auf ``co_varnames[var_nums >> 4]`` und "
 "``co_varnames[var_nums & 15]`` auf den Stack."
 
-#: ../../library/dis.rst:1491
+#: ../../library/dis.rst:1509
 msgid ""
 "Pushes borrowed references to ``co_varnames[var_nums >> 4]`` and "
 "``co_varnames[var_nums & 15]`` onto the stack."
@@ -2152,7 +2180,7 @@ msgstr ""
 "Legt geliehene Referenzen auf ``co_varnames[var_nums >> 4]`` und "
 "``co_varnames[var_nums & 15]`` auf den Stack."
 
-#: ../../library/dis.rst:1498
+#: ../../library/dis.rst:1516
 msgid ""
 "Pushes a reference to the local ``co_varnames[var_num]`` onto the stack, "
 "raising an :exc:`UnboundLocalError` if the local variable has not been "
@@ -2162,7 +2190,7 @@ msgstr ""
 "Stack und löst eine :exc:`UnboundLocalError` aus, wenn die lokale Variable "
 "nicht initialisiert wurde."
 
-#: ../../library/dis.rst:1506
+#: ../../library/dis.rst:1524
 msgid ""
 "Pushes a reference to the local ``co_varnames[var_num]`` onto the stack (or "
 "pushes ``NULL`` onto the stack if the local variable has not been "
@@ -2172,12 +2200,12 @@ msgstr ""
 "Stack (oder legt ``NULL`` auf den Stack, wenn die lokale Variable nicht "
 "initialisiert wurde) und setzt ``co_varnames[var_num]`` auf ``NULL``."
 
-#: ../../library/dis.rst:1514
+#: ../../library/dis.rst:1532
 msgid "Stores ``STACK.pop()`` into the local ``co_varnames[var_num]``."
 msgstr ""
 "Speichert ``STACK.pop()`` in der lokalen Variable ``co_varnames[var_num]``."
 
-#: ../../library/dis.rst:1518
+#: ../../library/dis.rst:1536
 msgid ""
 "Stores ``STACK[-1]`` into ``co_varnames[var_nums >> 4]`` and ``STACK[-2]`` "
 "into ``co_varnames[var_nums & 15]``."
@@ -2185,7 +2213,7 @@ msgstr ""
 "Speichert ``STACK[-1]`` in ``co_varnames[var_nums >> 4]`` und ``STACK[-2]`` "
 "in ``co_varnames[var_nums & 15]``."
 
-#: ../../library/dis.rst:1525
+#: ../../library/dis.rst:1543
 msgid ""
 "Stores ``STACK.pop()`` into the local ``co_varnames[var_nums >> 4]`` and "
 "pushes a reference to the local ``co_varnames[var_nums & 15]`` onto the "
@@ -2195,11 +2223,11 @@ msgstr ""
 "4]`` und legt eine Referenz auf die lokale Variable ``co_varnames[var_nums & "
 "15]`` auf den Stack."
 
-#: ../../library/dis.rst:1533
+#: ../../library/dis.rst:1551
 msgid "Deletes local ``co_varnames[var_num]``."
 msgstr "Löscht die lokale Variable ``co_varnames[var_num]``."
 
-#: ../../library/dis.rst:1538
+#: ../../library/dis.rst:1556
 msgid ""
 "Creates a new cell in slot ``i``.  If that slot is nonempty then that value "
 "is stored into the new cell."
@@ -2207,7 +2235,7 @@ msgstr ""
 "Erzeugt eine neue Zelle in Slot ``i``. Ist dieser Slot nicht leer, wird "
 "dieser Wert in der neuen Zelle gespeichert."
 
-#: ../../library/dis.rst:1546
+#: ../../library/dis.rst:1564
 msgid ""
 "Loads the cell contained in slot ``i`` of the \"fast locals\" storage. "
 "Pushes a reference to the object the cell contains on the stack."
@@ -2216,15 +2244,15 @@ msgstr ""
 "enthaltene Zelle. Legt eine Referenz auf das Objekt, das die Zelle enthält, "
 "auf den Stack."
 
-#: ../../library/dis.rst:1549 ../../library/dis.rst:1571
-#: ../../library/dis.rst:1582
+#: ../../library/dis.rst:1567 ../../library/dis.rst:1589
+#: ../../library/dis.rst:1600
 msgid ""
 "``i`` is no longer offset by the length of :attr:`~codeobject.co_varnames`."
 msgstr ""
 "``i`` wird nicht mehr um die Länge von :attr:`~codeobject.co_varnames` "
 "verschoben."
 
-#: ../../library/dis.rst:1555
+#: ../../library/dis.rst:1573
 msgid ""
 "Pops a mapping off the stack and looks up the name associated with slot "
 "``i`` of the \"fast locals\" storage in this mapping. If the name is not "
@@ -2243,7 +2271,7 @@ msgstr ""
 "Geltungsbereichen <annotation-scopes>` innerhalb von Klassenrümpfen "
 "verwendet."
 
-#: ../../library/dis.rst:1568
+#: ../../library/dis.rst:1586
 msgid ""
 "Stores ``STACK.pop()`` into the cell contained in slot ``i`` of the \"fast "
 "locals\" storage."
@@ -2251,7 +2279,7 @@ msgstr ""
 "Speichert ``STACK.pop()`` in der Zelle, die in Slot ``i`` des Speichers der "
 "„schnellen lokalen Variablen“ enthalten ist."
 
-#: ../../library/dis.rst:1577
+#: ../../library/dis.rst:1595
 msgid ""
 "Empties the cell contained in slot ``i`` of the \"fast locals\" storage. "
 "Used by the :keyword:`del` statement."
@@ -2259,7 +2287,7 @@ msgstr ""
 "Leert die Zelle, die in Slot ``i`` des Speichers der „schnellen lokalen "
 "Variablen“ enthalten ist. Wird von der :keyword:`del`-Anweisung verwendet."
 
-#: ../../library/dis.rst:1588
+#: ../../library/dis.rst:1606
 msgid ""
 "Copies the ``n`` :term:`free (closure) variables <closure variable>` from "
 "the closure into the frame. Removes the need for special code on the "
@@ -2269,7 +2297,7 @@ msgstr ""
 "der Closure in den Frame. Macht besonderen Code auf Seiten des Aufrufers "
 "beim Aufruf von Closures überflüssig."
 
-#: ../../library/dis.rst:1597
+#: ../../library/dis.rst:1615
 msgid ""
 "Raises an exception using one of the 3 forms of the ``raise`` statement, "
 "depending on the value of *argc*:"
@@ -2277,17 +2305,17 @@ msgstr ""
 "Löst je nach Wert von *argc* mit einer der 3 Formen der ``raise``-Anweisung "
 "eine Ausnahme aus:"
 
-#: ../../library/dis.rst:1600
+#: ../../library/dis.rst:1618
 msgid "0: ``raise`` (re-raise previous exception)"
 msgstr "0: ``raise`` (vorherige Ausnahme erneut auslösen)"
 
-#: ../../library/dis.rst:1601
+#: ../../library/dis.rst:1619
 msgid ""
 "1: ``raise STACK[-1]`` (raise exception instance or type at ``STACK[-1]``)"
 msgstr ""
 "1: ``raise STACK[-1]`` (Ausnahmeinstanz oder -typ in ``STACK[-1]`` auslösen)"
 
-#: ../../library/dis.rst:1602
+#: ../../library/dis.rst:1620
 msgid ""
 "2: ``raise STACK[-2] from STACK[-1]`` (raise exception instance or type at "
 "``STACK[-2]`` with ``__cause__`` set to ``STACK[-1]``)"
@@ -2295,7 +2323,7 @@ msgstr ""
 "2: ``raise STACK[-2] from STACK[-1]`` (Ausnahmeinstanz oder -typ in "
 "``STACK[-2]`` auslösen, wobei ``__cause__`` auf ``STACK[-1]`` gesetzt wird)"
 
-#: ../../library/dis.rst:1608
+#: ../../library/dis.rst:1626
 msgid ""
 "Calls a callable object with the number of arguments specified by ``argc``. "
 "On the stack are (in ascending order):"
@@ -2303,23 +2331,23 @@ msgstr ""
 "Ruft ein aufrufbares Objekt mit der durch ``argc`` angegebenen Anzahl von "
 "Argumenten auf. Auf dem Stack liegen (in aufsteigender Reihenfolge):"
 
-#: ../../library/dis.rst:1611 ../../library/dis.rst:1635
+#: ../../library/dis.rst:1629 ../../library/dis.rst:1653
 msgid "The callable"
 msgstr "Das Callable"
 
-#: ../../library/dis.rst:1612 ../../library/dis.rst:1636
+#: ../../library/dis.rst:1630 ../../library/dis.rst:1654
 msgid "``self`` or ``NULL``"
 msgstr "``self`` oder ``NULL``"
 
-#: ../../library/dis.rst:1613 ../../library/dis.rst:1637
+#: ../../library/dis.rst:1631 ../../library/dis.rst:1655
 msgid "The remaining positional arguments"
 msgstr "Die übrigen Positionsargumente"
 
-#: ../../library/dis.rst:1615
+#: ../../library/dis.rst:1633
 msgid "``argc`` is the total of the positional arguments, excluding ``self``."
 msgstr "``argc`` ist die Gesamtzahl der Positionsargumente ohne ``self``."
 
-#: ../../library/dis.rst:1617
+#: ../../library/dis.rst:1635
 msgid ""
 "``CALL`` pops all arguments and the callable object off the stack, calls the "
 "callable object with those arguments, and pushes the return value returned "
@@ -2329,18 +2357,18 @@ msgstr ""
 "das aufrufbare Objekt mit diesen Argumenten auf und legt den vom aufrufbaren "
 "Objekt zurückgegebenen Rückgabewert ab."
 
-#: ../../library/dis.rst:1623
+#: ../../library/dis.rst:1641
 msgid "The callable now always appears at the same position on the stack."
 msgstr ""
 "Das Callable erscheint jetzt immer an derselben Position auf dem Stack."
 
-#: ../../library/dis.rst:1626
+#: ../../library/dis.rst:1644
 msgid "Calls with keyword arguments are now handled by :opcode:`CALL_KW`."
 msgstr ""
 "Aufrufe mit Schlüsselwortargumenten werden jetzt von :opcode:`CALL_KW` "
 "behandelt."
 
-#: ../../library/dis.rst:1632
+#: ../../library/dis.rst:1650
 msgid ""
 "Calls a callable object with the number of arguments specified by ``argc``, "
 "including one or more named arguments. On the stack are (in ascending order):"
@@ -2349,15 +2377,15 @@ msgstr ""
 "Argumenten auf, einschließlich eines oder mehrerer benannter Argumente. Auf "
 "dem Stack liegen (in aufsteigender Reihenfolge):"
 
-#: ../../library/dis.rst:1638
+#: ../../library/dis.rst:1656
 msgid "The named arguments"
 msgstr "Die benannten Argumente"
 
-#: ../../library/dis.rst:1639
+#: ../../library/dis.rst:1657
 msgid "A :class:`tuple` of keyword argument names"
 msgstr "Ein :class:`tuple` mit den Namen der Schlüsselwortargumente"
 
-#: ../../library/dis.rst:1641
+#: ../../library/dis.rst:1659
 msgid ""
 "``argc`` is the total of the positional and named arguments, excluding "
 "``self``. The length of the tuple of keyword argument names is the number of "
@@ -2367,7 +2395,7 @@ msgstr ""
 "``self``. Die Länge des Tupels der Namen der Schlüsselwortargumente ist die "
 "Anzahl der benannten Argumente."
 
-#: ../../library/dis.rst:1644
+#: ../../library/dis.rst:1662
 msgid ""
 "``CALL_KW`` pops all arguments, the keyword names, and the callable object "
 "off the stack, calls the callable object with those arguments, and pushes "
@@ -2378,7 +2406,7 @@ msgstr ""
 "Argumenten auf und legt den vom aufrufbaren Objekt zurückgegebenen "
 "Rückgabewert ab."
 
-#: ../../library/dis.rst:1653
+#: ../../library/dis.rst:1671
 msgid ""
 "Calls a callable object with variable set of positional and keyword "
 "arguments.  If the lowest bit of *flags* is set, the top of the stack "
@@ -2399,7 +2427,7 @@ msgstr ""
 "Stack, ruft das aufrufbare Objekt mit diesen Argumenten auf und legt den vom "
 "aufrufbaren Objekt zurückgegebenen Rückgabewert ab."
 
-#: ../../library/dis.rst:1668
+#: ../../library/dis.rst:1686
 msgid ""
 "Pushes a ``NULL`` to the stack. Used in the call sequence to match the "
 "``NULL`` pushed by :opcode:`LOAD_ATTR` for non-method calls."
@@ -2408,7 +2436,7 @@ msgstr ""
 "``NULL`` zu entsprechen, das :opcode:`LOAD_ATTR` bei Nicht-Methodenaufrufen "
 "ablegt."
 
-#: ../../library/dis.rst:1677
+#: ../../library/dis.rst:1695
 msgid ""
 "Pushes a new function object on the stack built from the code object at "
 "``STACK[-1]``."
@@ -2416,17 +2444,17 @@ msgstr ""
 "Legt ein neues Funktionsobjekt auf den Stack, das aus dem Code-Objekt in "
 "``STACK[-1]`` gebaut wird."
 
-#: ../../library/dis.rst:1679
+#: ../../library/dis.rst:1697
 msgid "Flag value ``0x04`` is a tuple of strings instead of dictionary"
 msgstr ""
 "Der Flag-Wert ``0x04`` ist ein Tupel von Zeichenketten statt eines "
 "Dictionarys"
 
-#: ../../library/dis.rst:1682
+#: ../../library/dis.rst:1700
 msgid "Qualified name at ``STACK[-1]`` was removed."
 msgstr "Der qualifizierte Name in ``STACK[-1]`` wurde entfernt."
 
-#: ../../library/dis.rst:1685
+#: ../../library/dis.rst:1703
 msgid ""
 "Extra function attributes on the stack, signaled by oparg flags, were "
 "removed. They now use :opcode:`SET_FUNCTION_ATTRIBUTE`."
@@ -2435,7 +2463,7 @@ msgstr ""
 "signalisiert wurden, wurden entfernt. Sie verwenden "
 "jetzt :opcode:`SET_FUNCTION_ATTRIBUTE`."
 
-#: ../../library/dis.rst:1692
+#: ../../library/dis.rst:1710
 msgid ""
 "Sets an attribute on a function object. Expects the function at "
 "``STACK[-1]`` and the attribute value to set at ``STACK[-2]``; consumes both "
@@ -2447,7 +2475,7 @@ msgstr ""
 "beide und lässt die Funktion in ``STACK[-1]``. Das Flag bestimmt, welches "
 "Attribut gesetzt wird:"
 
-#: ../../library/dis.rst:1696
+#: ../../library/dis.rst:1714
 msgid ""
 "``0x01`` a tuple of default values for positional-only and positional-or-"
 "keyword parameters in positional order"
@@ -2455,36 +2483,36 @@ msgstr ""
 "``0x01`` ein Tupel von Standardwerten für nur positionelle und positionelle-"
 "oder-Schlüsselwort-Parameter in positioneller Reihenfolge"
 
-#: ../../library/dis.rst:1698
+#: ../../library/dis.rst:1716
 msgid "``0x02`` a dictionary of keyword-only parameters' default values"
 msgstr ""
 "``0x02`` ein Dictionary der Standardwerte der nur als Schlüsselwort "
 "verwendbaren Parameter"
 
-#: ../../library/dis.rst:1699
+#: ../../library/dis.rst:1717
 msgid "``0x04`` a tuple of strings containing parameters' annotations"
 msgstr ""
 "``0x04`` ein Tupel von Zeichenketten mit den Annotationen der Parameter"
 
-#: ../../library/dis.rst:1700
+#: ../../library/dis.rst:1718
 msgid "``0x08`` a tuple containing cells for free variables, making a closure"
 msgstr ""
 "``0x08`` ein Tupel mit Zellen für freie Variablen, das eine Closure bildet"
 
-#: ../../library/dis.rst:1701
+#: ../../library/dis.rst:1719
 msgid "``0x10`` the :term:`annotate function` for the function object"
 msgstr ""
 "``0x10`` die :term:`Annotate-Funktion <annotate function>` für das "
 "Funktionsobjekt"
 
-#: ../../library/dis.rst:1705
+#: ../../library/dis.rst:1723
 msgid ""
 "Added ``0x10`` to indicate the annotate function for the function object."
 msgstr ""
 "``0x10`` wurde hinzugefügt, um die Annotate-Funktion für das Funktionsobjekt "
 "anzugeben."
 
-#: ../../library/dis.rst:1713
+#: ../../library/dis.rst:1731
 msgid ""
 "Pushes a slice object on the stack.  *argc* must be 2 or 3.  If it is 2, "
 "implements::"
@@ -2492,7 +2520,7 @@ msgstr ""
 "Legt ein Slice-Objekt auf den Stack. *argc* muss 2 oder 3 sein. Ist es 2, "
 "wird implementiert::"
 
-#: ../../library/dis.rst:1715
+#: ../../library/dis.rst:1733
 msgid ""
 "end = STACK.pop()\n"
 "start = STACK.pop()\n"
@@ -2502,11 +2530,11 @@ msgstr ""
 "start = STACK.pop()\n"
 "STACK.append(slice(start, end))"
 
-#: ../../library/dis.rst:1719
+#: ../../library/dis.rst:1737
 msgid "if it is 3, implements::"
 msgstr "wenn es 3 ist, wird implementiert::"
 
-#: ../../library/dis.rst:1721
+#: ../../library/dis.rst:1739
 msgid ""
 "step = STACK.pop()\n"
 "end = STACK.pop()\n"
@@ -2518,11 +2546,11 @@ msgstr ""
 "start = STACK.pop()\n"
 "STACK.append(slice(start, end, step))"
 
-#: ../../library/dis.rst:1726
+#: ../../library/dis.rst:1744
 msgid "See the :func:`slice` built-in function for more information."
 msgstr "Weitere Informationen siehe die integrierte Funktion :func:`slice`."
 
-#: ../../library/dis.rst:1731
+#: ../../library/dis.rst:1749
 msgid ""
 "Prefixes any opcode which has an argument too big to fit into the default "
 "one byte. *ext* holds an additional byte which act as higher bits in the "
@@ -2535,11 +2563,11 @@ msgstr ""
 "vorangestellte ``EXTENDED_ARG`` erlaubt, die ein Argument von zwei bis vier "
 "Bytes bilden."
 
-#: ../../library/dis.rst:1739
+#: ../../library/dis.rst:1757
 msgid "Convert value to a string, depending on ``oparg``::"
 msgstr "Wandelt je nach ``oparg`` einen Wert in eine Zeichenkette um::"
 
-#: ../../library/dis.rst:1741
+#: ../../library/dis.rst:1759
 msgid ""
 "value = STACK.pop()\n"
 "result = func(value)\n"
@@ -2549,30 +2577,30 @@ msgstr ""
 "result = func(value)\n"
 "STACK.append(result)"
 
-#: ../../library/dis.rst:1745
+#: ../../library/dis.rst:1763
 msgid "``oparg == 1``: call :func:`str` on *value*"
 msgstr "``oparg == 1``: ruft :func:`str` auf *value* auf"
 
-#: ../../library/dis.rst:1746
+#: ../../library/dis.rst:1764
 msgid "``oparg == 2``: call :func:`repr` on *value*"
 msgstr "``oparg == 2``: ruft :func:`repr` auf *value* auf"
 
-#: ../../library/dis.rst:1747
+#: ../../library/dis.rst:1765
 msgid "``oparg == 3``: call :func:`ascii` on *value*"
 msgstr "``oparg == 3``: ruft :func:`ascii` auf *value* auf"
 
-#: ../../library/dis.rst:1749 ../../library/dis.rst:1762
-#: ../../library/dis.rst:1775
+#: ../../library/dis.rst:1767 ../../library/dis.rst:1780
+#: ../../library/dis.rst:1793
 msgid "Used for implementing formatted string literals (f-strings)."
 msgstr ""
 "Wird zur Implementierung von formatierten Zeichenkettenliteralen (f-Strings) "
 "verwendet."
 
-#: ../../library/dis.rst:1756
+#: ../../library/dis.rst:1774
 msgid "Formats the value on top of stack::"
 msgstr "Formatiert den Wert an der Spitze des Stacks::"
 
-#: ../../library/dis.rst:1758
+#: ../../library/dis.rst:1776
 msgid ""
 "value = STACK.pop()\n"
 "result = value.__format__(\"\")\n"
@@ -2582,11 +2610,11 @@ msgstr ""
 "result = value.__format__(\"\")\n"
 "STACK.append(result)"
 
-#: ../../library/dis.rst:1768
+#: ../../library/dis.rst:1786
 msgid "Formats the given value with the given format spec::"
 msgstr "Formatiert den angegebenen Wert mit der angegebenen Formatangabe::"
 
-#: ../../library/dis.rst:1770
+#: ../../library/dis.rst:1788
 msgid ""
 "spec = STACK.pop()\n"
 "value = STACK.pop()\n"
@@ -2598,7 +2626,7 @@ msgstr ""
 "result = value.__format__(spec)\n"
 "STACK.append(result)"
 
-#: ../../library/dis.rst:1782
+#: ../../library/dis.rst:1800
 msgid ""
 "``STACK[-1]`` is a tuple of keyword attribute names, ``STACK[-2]`` is the "
 "class being matched against, and ``STACK[-3]`` is the match subject.  "
@@ -2608,7 +2636,7 @@ msgstr ""
 "ist die Klasse, gegen die abgeglichen wird, und ``STACK[-3]`` ist das Match-"
 "Subjekt. *count* ist die Anzahl der positionellen Teilmuster."
 
-#: ../../library/dis.rst:1786
+#: ../../library/dis.rst:1804
 msgid ""
 "Pop ``STACK[-1]``, ``STACK[-2]``, and ``STACK[-3]``. If ``STACK[-3]`` is an "
 "instance of ``STACK[-2]`` and has the positional and keyword attributes "
@@ -2620,13 +2648,13 @@ msgstr ""
 "verlangten positionellen und Schlüsselwort-Attribute, wird ein Tupel der "
 "extrahierten Attribute abgelegt. Andernfalls wird ``None`` abgelegt."
 
-#: ../../library/dis.rst:1800
+#: ../../library/dis.rst:1818
 msgid "A no-op. Performs internal tracing, debugging and optimization checks."
 msgstr ""
 "Eine Nulloperation. Führt interne Prüfungen für Tracing, Debugging und "
 "Optimierung durch."
 
-#: ../../library/dis.rst:1802
+#: ../../library/dis.rst:1820
 msgid ""
 "The ``context`` operand consists of two parts. The lowest two bits indicate "
 "where the ``RESUME`` occurs:"
@@ -2634,7 +2662,7 @@ msgstr ""
 "Der Operand ``context`` besteht aus zwei Teilen. Die untersten zwei Bits "
 "zeigen an, wo das ``RESUME`` auftritt:"
 
-#: ../../library/dis.rst:1805
+#: ../../library/dis.rst:1823
 msgid ""
 "``0`` The start of a function, which is neither a generator, coroutine nor "
 "an async generator"
@@ -2642,19 +2670,19 @@ msgstr ""
 "``0`` Der Beginn einer Funktion, die weder ein Generator noch eine Coroutine "
 "noch ein asynchroner Generator ist"
 
-#: ../../library/dis.rst:1807
+#: ../../library/dis.rst:1825
 msgid "``1`` After a ``yield`` expression"
 msgstr "``1`` Nach einem ``yield``-Ausdruck"
 
-#: ../../library/dis.rst:1808
+#: ../../library/dis.rst:1826
 msgid "``2`` After a ``yield from`` expression"
 msgstr "``2`` Nach einem ``yield from``-Ausdruck"
 
-#: ../../library/dis.rst:1809
+#: ../../library/dis.rst:1827
 msgid "``3`` After an ``await`` expression"
 msgstr "``3`` Nach einem ``await``-Ausdruck"
 
-#: ../../library/dis.rst:1811
+#: ../../library/dis.rst:1829
 msgid ""
 "The next bit is ``1`` if the RESUME is at except-depth ``1``, and ``0`` "
 "otherwise."
@@ -2662,13 +2690,13 @@ msgstr ""
 "Das nächste Bit ist ``1``, wenn das RESUME bei Ausnahmetiefe ``1`` liegt, "
 "andernfalls ``0``."
 
-#: ../../library/dis.rst:1816
+#: ../../library/dis.rst:1834
 msgid "The oparg value changed to include information about except-depth"
 msgstr ""
 "Der Wert von oparg wurde geändert, um Informationen zur Ausnahmetiefe "
 "aufzunehmen"
 
-#: ../../library/dis.rst:1822
+#: ../../library/dis.rst:1840
 msgid ""
 "Create a generator, coroutine, or async generator from the current frame. "
 "Used as first opcode of in code object for the above mentioned callables. "
@@ -2679,7 +2707,7 @@ msgstr ""
 "Aufrufbaren verwendet. Leert den aktuellen Frame und gibt den neu erzeugten "
 "Generator zurück."
 
-#: ../../library/dis.rst:1831
+#: ../../library/dis.rst:1849
 msgid ""
 "Equivalent to ``STACK[-1] = STACK[-3].send(STACK[-1])``. Used in ``yield "
 "from`` and ``await`` statements.  ``STACK[-2]`` is the value pushed with the "
@@ -2691,7 +2719,7 @@ msgstr ""
 "Empfänger von :opcode:`GET_ITER` abgelegte Wert. Ist der Empfänger ein "
 "virtueller Iterator, wird er wie von :opcode:`FOR_ITER` weitergeschaltet."
 
-#: ../../library/dis.rst:1836
+#: ../../library/dis.rst:1854
 msgid ""
 "If the call raises :exc:`StopIteration`, pop the top value from the stack, "
 "push the exception's ``value`` attribute, and increment the bytecode counter "
@@ -2701,7 +2729,7 @@ msgstr ""
 "entfernt, das Attribut ``value`` der Ausnahme abgelegt und der Bytecode-"
 "Zähler um *delta* erhöht."
 
-#: ../../library/dis.rst:1842
+#: ../../library/dis.rst:1860
 msgid ""
 "The receiver is now at ``STACK[-3]``, followed by the value pushed with it "
 "by :opcode:`GET_ITER`."
@@ -2709,7 +2737,7 @@ msgstr ""
 "Der Empfänger liegt jetzt in ``STACK[-3]``, gefolgt von dem mit ihm "
 "von :opcode:`GET_ITER` abgelegten Wert."
 
-#: ../../library/dis.rst:1849
+#: ../../library/dis.rst:1867
 msgid ""
 "This is not really an opcode.  It identifies the dividing line between "
 "opcodes in the range [0,255] which don't use their argument and those that "
@@ -2719,7 +2747,7 @@ msgstr ""
 "Opcodes im Bereich [0,255], die ihr Argument nicht verwenden, und solchen, "
 "die es verwenden (``< HAVE_ARGUMENT`` beziehungsweise ``>= HAVE_ARGUMENT``)."
 
-#: ../../library/dis.rst:1853
+#: ../../library/dis.rst:1871
 msgid ""
 "If your application uses pseudo instructions or specialized instructions, "
 "use the :data:`hasarg` collection instead."
@@ -2727,7 +2755,7 @@ msgstr ""
 "Verwendet deine Anwendung Pseudo-Instruktionen oder spezialisierte "
 "Instruktionen, verwende stattdessen die Sammlung :data:`hasarg`."
 
-#: ../../library/dis.rst:1856
+#: ../../library/dis.rst:1874
 msgid ""
 "Now every instruction has an argument, but opcodes ``< HAVE_ARGUMENT`` "
 "ignore it. Before, only opcodes ``>= HAVE_ARGUMENT`` had an argument."
@@ -2735,7 +2763,7 @@ msgstr ""
 "Jetzt hat jede Instruktion ein Argument, aber Opcodes ``< HAVE_ARGUMENT`` "
 "ignorieren es. Zuvor hatten nur Opcodes ``>= HAVE_ARGUMENT`` ein Argument."
 
-#: ../../library/dis.rst:1860
+#: ../../library/dis.rst:1878
 msgid ""
 "Pseudo instructions were added to the :mod:`!dis` module, and for them it is "
 "not true that comparison with ``HAVE_ARGUMENT`` indicates whether they use "
@@ -2745,11 +2773,11 @@ msgstr ""
 "gilt nicht, dass der Vergleich mit ``HAVE_ARGUMENT`` anzeigt, ob sie ihr "
 "Argument verwenden."
 
-#: ../../library/dis.rst:1865
+#: ../../library/dis.rst:1883
 msgid "Use :data:`hasarg` instead."
 msgstr "Verwende stattdessen :data:`hasarg`."
 
-#: ../../library/dis.rst:1870
+#: ../../library/dis.rst:1888
 msgid ""
 "Calls an intrinsic function with one argument. Passes ``STACK[-1]`` as the "
 "argument and sets ``STACK[-1]`` to the result. Used to implement "
@@ -2760,112 +2788,112 @@ msgstr ""
 "verwendet, um Funktionalität zu implementieren, die nicht leistungskritisch "
 "ist."
 
-#: ../../library/dis.rst:1874 ../../library/dis.rst:1928
+#: ../../library/dis.rst:1892 ../../library/dis.rst:1946
 msgid "The operand determines which intrinsic function is called:"
 msgstr "Der Operand bestimmt, welche intrinsische Funktion aufgerufen wird:"
 
-#: ../../library/dis.rst:1877 ../../library/dis.rst:1931
+#: ../../library/dis.rst:1895 ../../library/dis.rst:1949
 msgid "Operand"
 msgstr "Operand"
 
-#: ../../library/dis.rst:1877 ../../library/dis.rst:1931
+#: ../../library/dis.rst:1895 ../../library/dis.rst:1949
 msgid "Description"
 msgstr "Beschreibung"
 
-#: ../../library/dis.rst:1879
+#: ../../library/dis.rst:1897
 msgid "``INTRINSIC_1_INVALID``"
 msgstr "``INTRINSIC_1_INVALID``"
 
-#: ../../library/dis.rst:1879 ../../library/dis.rst:1933
+#: ../../library/dis.rst:1897 ../../library/dis.rst:1951
 msgid "Not valid"
 msgstr "Ungültig"
 
-#: ../../library/dis.rst:1881
+#: ../../library/dis.rst:1899
 msgid "``INTRINSIC_PRINT``"
 msgstr "``INTRINSIC_PRINT``"
 
-#: ../../library/dis.rst:1881
+#: ../../library/dis.rst:1899
 msgid "Prints the argument to standard out. Used in the REPL."
 msgstr ""
 "Gibt das Argument auf der Standardausgabe aus. Wird in der REPL verwendet."
 
-#: ../../library/dis.rst:1884
+#: ../../library/dis.rst:1902
 msgid "``INTRINSIC_IMPORT_STAR``"
 msgstr "``INTRINSIC_IMPORT_STAR``"
 
-#: ../../library/dis.rst:1884
+#: ../../library/dis.rst:1902
 msgid "Performs ``import *`` for the named module."
 msgstr "Führt ``import *`` für das benannte Modul aus."
 
-#: ../../library/dis.rst:1887
+#: ../../library/dis.rst:1905
 msgid "``INTRINSIC_STOPITERATION_ERROR``"
 msgstr "``INTRINSIC_STOPITERATION_ERROR``"
 
-#: ../../library/dis.rst:1887
+#: ../../library/dis.rst:1905
 msgid "Extracts the return value from a ``StopIteration`` exception."
 msgstr "Extrahiert den Rückgabewert aus einer ``StopIteration``-Ausnahme."
 
-#: ../../library/dis.rst:1890
+#: ../../library/dis.rst:1908
 msgid "``INTRINSIC_ASYNC_GEN_WRAP``"
 msgstr "``INTRINSIC_ASYNC_GEN_WRAP``"
 
-#: ../../library/dis.rst:1890
+#: ../../library/dis.rst:1908
 msgid "Wraps an async generator value"
 msgstr "Umhüllt einen Wert eines asynchronen Generators"
 
-#: ../../library/dis.rst:1892
+#: ../../library/dis.rst:1910
 msgid "``INTRINSIC_UNARY_POSITIVE``"
 msgstr "``INTRINSIC_UNARY_POSITIVE``"
 
-#: ../../library/dis.rst:1892
+#: ../../library/dis.rst:1910
 msgid "Performs the unary ``+`` operation"
 msgstr "Führt die unäre Operation ``+`` aus"
 
-#: ../../library/dis.rst:1895
+#: ../../library/dis.rst:1913
 msgid "``INTRINSIC_LIST_TO_TUPLE``"
 msgstr "``INTRINSIC_LIST_TO_TUPLE``"
 
-#: ../../library/dis.rst:1895
+#: ../../library/dis.rst:1913
 msgid "Converts a list to a tuple"
 msgstr "Wandelt eine Liste in ein Tupel um"
 
-#: ../../library/dis.rst:1897
+#: ../../library/dis.rst:1915
 msgid "``INTRINSIC_TYPEVAR``"
 msgstr "``INTRINSIC_TYPEVAR``"
 
-#: ../../library/dis.rst:1897
+#: ../../library/dis.rst:1915
 msgid "Creates a :class:`typing.TypeVar`"
 msgstr "Erzeugt ein :class:`typing.TypeVar`"
 
-#: ../../library/dis.rst:1899
+#: ../../library/dis.rst:1917
 msgid "``INTRINSIC_PARAMSPEC``"
 msgstr "``INTRINSIC_PARAMSPEC``"
 
-#: ../../library/dis.rst:1899
+#: ../../library/dis.rst:1917
 msgid "Creates a :class:`typing.ParamSpec`"
 msgstr "Erzeugt ein :class:`typing.ParamSpec`"
 
-#: ../../library/dis.rst:1902
+#: ../../library/dis.rst:1920
 msgid "``INTRINSIC_TYPEVARTUPLE``"
 msgstr "``INTRINSIC_TYPEVARTUPLE``"
 
-#: ../../library/dis.rst:1902
+#: ../../library/dis.rst:1920
 msgid "Creates a :class:`typing.TypeVarTuple`"
 msgstr "Erzeugt ein :class:`typing.TypeVarTuple`"
 
-#: ../../library/dis.rst:1905
+#: ../../library/dis.rst:1923
 msgid "``INTRINSIC_SUBSCRIPT_GENERIC``"
 msgstr "``INTRINSIC_SUBSCRIPT_GENERIC``"
 
-#: ../../library/dis.rst:1905
+#: ../../library/dis.rst:1923
 msgid "Returns :class:`typing.Generic` subscripted with the argument"
 msgstr "Gibt :class:`typing.Generic` mit dem Argument als Index zurück"
 
-#: ../../library/dis.rst:1908
+#: ../../library/dis.rst:1926
 msgid "``INTRINSIC_TYPEALIAS``"
 msgstr "``INTRINSIC_TYPEALIAS``"
 
-#: ../../library/dis.rst:1908
+#: ../../library/dis.rst:1926
 msgid ""
 "Creates a :class:`typing.TypeAliasType`; used in the :keyword:`type` "
 "statement. The argument is a tuple of the type alias's name, type "
@@ -2875,7 +2903,7 @@ msgstr ""
 "Anweisung verwendet wird. Das Argument ist ein Tupel aus dem Namen, den "
 "Typparametern und dem Wert des Typalias."
 
-#: ../../library/dis.rst:1920
+#: ../../library/dis.rst:1938
 msgid ""
 "Calls an intrinsic function with two arguments. Used to implement "
 "functionality that is not performance critical::"
@@ -2883,7 +2911,7 @@ msgstr ""
 "Ruft eine intrinsische Funktion mit zwei Argumenten auf. Wird verwendet, um "
 "Funktionalität zu implementieren, die nicht leistungskritisch ist::"
 
-#: ../../library/dis.rst:1923
+#: ../../library/dis.rst:1941
 msgid ""
 "arg2 = STACK.pop()\n"
 "arg1 = STACK.pop()\n"
@@ -2895,45 +2923,45 @@ msgstr ""
 "result = intrinsic2(arg1, arg2)\n"
 "STACK.append(result)"
 
-#: ../../library/dis.rst:1933
+#: ../../library/dis.rst:1951
 msgid "``INTRINSIC_2_INVALID``"
 msgstr "``INTRINSIC_2_INVALID``"
 
-#: ../../library/dis.rst:1935
+#: ../../library/dis.rst:1953
 msgid "``INTRINSIC_PREP_RERAISE_STAR``"
 msgstr "``INTRINSIC_PREP_RERAISE_STAR``"
 
-#: ../../library/dis.rst:1935
+#: ../../library/dis.rst:1953
 msgid "Calculates the :exc:`ExceptionGroup` to raise from a ``try-except*``."
 msgstr ""
 "Berechnet die :exc:`ExceptionGroup`, die aus einem ``try-except*`` ausgelöst "
 "werden soll."
 
-#: ../../library/dis.rst:1939
+#: ../../library/dis.rst:1957
 msgid "``INTRINSIC_TYPEVAR_WITH_BOUND``"
 msgstr "``INTRINSIC_TYPEVAR_WITH_BOUND``"
 
-#: ../../library/dis.rst:1939
+#: ../../library/dis.rst:1957
 msgid "Creates a :class:`typing.TypeVar` with a bound."
 msgstr "Erzeugt ein :class:`typing.TypeVar` mit einer Schranke."
 
-#: ../../library/dis.rst:1942
+#: ../../library/dis.rst:1960
 msgid "``INTRINSIC_TYPEVAR_WITH_CONSTRAINTS``"
 msgstr "``INTRINSIC_TYPEVAR_WITH_CONSTRAINTS``"
 
-#: ../../library/dis.rst:1942
+#: ../../library/dis.rst:1960
 msgid "Creates a :class:`typing.TypeVar` with constraints."
 msgstr "Erzeugt ein :class:`typing.TypeVar` mit Einschränkungen."
 
-#: ../../library/dis.rst:1946
+#: ../../library/dis.rst:1964
 msgid "``INTRINSIC_SET_FUNCTION_TYPE_PARAMS``"
 msgstr "``INTRINSIC_SET_FUNCTION_TYPE_PARAMS``"
 
-#: ../../library/dis.rst:1946
+#: ../../library/dis.rst:1964
 msgid "Sets the ``__type_params__`` attribute of a function."
 msgstr "Setzt das Attribut ``__type_params__`` einer Funktion."
 
-#: ../../library/dis.rst:1955
+#: ../../library/dis.rst:1973
 msgid ""
 "Performs special method lookup on ``STACK[-1]``. If "
 "``type(STACK[-1]).__xxx__`` is a method, leave ``type(STACK[-1]).__xxx__; "
@@ -2945,11 +2973,11 @@ msgstr ""
 "STACK[-1]`` auf dem Stack. Ist ``type(STACK[-1]).__xxx__`` keine Methode, "
 "bleibt ``STACK[-1].__xxx__; NULL`` auf dem Stack."
 
-#: ../../library/dis.rst:1964
+#: ../../library/dis.rst:1982
 msgid "**Pseudo-instructions**"
 msgstr "**Pseudo-Instruktionen**"
 
-#: ../../library/dis.rst:1966
+#: ../../library/dis.rst:1984
 msgid ""
 "These opcodes do not appear in Python bytecode. They are used by the "
 "compiler but are replaced by real opcodes or removed before bytecode is "
@@ -2959,7 +2987,7 @@ msgstr ""
 "verwendet, aber durch echte Opcodes ersetzt oder entfernt, bevor Bytecode "
 "erzeugt wird."
 
-#: ../../library/dis.rst:1971
+#: ../../library/dis.rst:1989
 msgid ""
 "Set up an exception handler for the following code block. If an exception "
 "occurs, the value stack level is restored to its current state and control "
@@ -2970,7 +2998,7 @@ msgstr ""
 "zurückgesetzt, und die Kontrolle wird an den Ausnahmebehandler bei "
 "``target`` übergeben."
 
-#: ../../library/dis.rst:1978
+#: ../../library/dis.rst:1996
 msgid ""
 "Like ``SETUP_FINALLY``, but in case of an exception also pushes the last "
 "instruction (``lasti``) to the stack so that ``RERAISE`` can restore it. If "
@@ -2985,7 +3013,7 @@ msgstr ""
 "zurückgesetzt, und die Kontrolle wird an den Ausnahmebehandler bei "
 "``target`` übergeben."
 
-#: ../../library/dis.rst:1987
+#: ../../library/dis.rst:2005
 msgid ""
 "Like ``SETUP_CLEANUP``, but in case of an exception one more item is popped "
 "from the stack before control is transferred to the exception handler at "
@@ -2995,7 +3023,7 @@ msgstr ""
 "Stack entfernt, bevor die Kontrolle an den Ausnahmebehandler bei ``target`` "
 "übergeben wird."
 
-#: ../../library/dis.rst:1991
+#: ../../library/dis.rst:2009
 msgid ""
 "This variant is used in :keyword:`with` and :keyword:`async with` "
 "constructs, which push the return value of the context "
@@ -3006,7 +3034,7 @@ msgstr ""
 "Konstrukten verwendet, die den Rückgabewert von :meth:`~object.__enter__` "
 "oder :meth:`~object.__aenter__` des Kontextmanagers auf den Stack legen."
 
-#: ../../library/dis.rst:1998
+#: ../../library/dis.rst:2016
 msgid ""
 "Marks the end of the code block associated with the last ``SETUP_FINALLY``, "
 "``SETUP_CLEANUP`` or ``SETUP_WITH``."
@@ -3014,7 +3042,7 @@ msgstr ""
 "Markiert das Ende des Codeblocks, der zum letzten ``SETUP_FINALLY``, "
 "``SETUP_CLEANUP`` oder ``SETUP_WITH`` gehört."
 
-#: ../../library/dis.rst:2005
+#: ../../library/dis.rst:2023
 msgid ""
 "Undirected relative jump instructions which are replaced by their directed "
 "(forward/backward) counterparts by the assembler."
@@ -3022,7 +3050,7 @@ msgstr ""
 "Ungerichtete relative Sprunginstruktionen, die der Assembler durch ihre "
 "gerichteten (vorwärts/rückwärts) Gegenstücke ersetzt."
 
-#: ../../library/dis.rst:2011
+#: ../../library/dis.rst:2029
 msgid ""
 "Conditional jumps which do not impact the stack. Replaced by the sequence "
 "``COPY 1``, ``TO_BOOL``, ``POP_JUMP_IF_TRUE/FALSE``."
@@ -3030,7 +3058,7 @@ msgstr ""
 "Bedingte Sprünge, die den Stack nicht beeinflussen. Ersetzt durch die "
 "Sequenz ``COPY 1``, ``TO_BOOL``, ``POP_JUMP_IF_TRUE/FALSE``."
 
-#: ../../library/dis.rst:2016
+#: ../../library/dis.rst:2034
 msgid ""
 "Pushes a reference to the cell contained in slot ``i`` of the \"fast "
 "locals\" storage."
@@ -3038,21 +3066,21 @@ msgstr ""
 "Legt eine Referenz auf die Zelle, die in Slot ``i`` des Speichers der "
 "„schnellen lokalen Variablen“ enthalten ist, auf den Stack."
 
-#: ../../library/dis.rst:2019
+#: ../../library/dis.rst:2037
 msgid ""
 "Note that ``LOAD_CLOSURE`` is replaced with ``LOAD_FAST`` in the assembler."
 msgstr ""
 "Beachte, dass ``LOAD_CLOSURE`` im Assembler durch ``LOAD_FAST`` ersetzt wird."
 
-#: ../../library/dis.rst:2021
+#: ../../library/dis.rst:2039
 msgid "This opcode is now a pseudo-instruction."
 msgstr "Dieser Opcode ist jetzt eine Pseudo-Instruktion."
 
-#: ../../library/dis.rst:2028
+#: ../../library/dis.rst:2046
 msgid "Opcode collections"
 msgstr "Opcode-Sammlungen"
 
-#: ../../library/dis.rst:2030
+#: ../../library/dis.rst:2048
 msgid ""
 "These collections are provided for automatic introspection of bytecode "
 "instructions:"
@@ -3060,7 +3088,7 @@ msgstr ""
 "Diese Sammlungen dienen der automatischen Introspektion von Bytecode-"
 "Instruktionen:"
 
-#: ../../library/dis.rst:2033
+#: ../../library/dis.rst:2051
 msgid ""
 "The collections now contain pseudo instructions and instrumented "
 "instructions as well. These are opcodes with values ``>= MIN_PSEUDO_OPCODE`` "
@@ -3070,27 +3098,27 @@ msgstr ""
 "Instruktionen. Das sind Opcodes mit Werten ``>= MIN_PSEUDO_OPCODE`` und ``>= "
 "MIN_INSTRUMENTED_OPCODE``."
 
-#: ../../library/dis.rst:2040
+#: ../../library/dis.rst:2058
 msgid "Sequence of operation names, indexable using the bytecode."
 msgstr "Sequenz von Operationsnamen, indizierbar über den Bytecode."
 
-#: ../../library/dis.rst:2045
+#: ../../library/dis.rst:2063
 msgid "Dictionary mapping operation names to bytecodes."
 msgstr "Dictionary, das Operationsnamen auf Bytecodes abbildet."
 
-#: ../../library/dis.rst:2050
+#: ../../library/dis.rst:2068
 msgid "Sequence of all compare operation names."
 msgstr "Sequenz aller Namen von Vergleichsoperationen."
 
-#: ../../library/dis.rst:2055
+#: ../../library/dis.rst:2073
 msgid "Sequence of bytecodes that use their argument."
 msgstr "Sequenz von Bytecodes, die ihr Argument verwenden."
 
-#: ../../library/dis.rst:2062
+#: ../../library/dis.rst:2080
 msgid "Sequence of bytecodes that access a constant."
 msgstr "Sequenz von Bytecodes, die auf eine Konstante zugreifen."
 
-#: ../../library/dis.rst:2067
+#: ../../library/dis.rst:2085
 msgid ""
 "Sequence of bytecodes that access a :term:`free (closure) variable <closure "
 "variable>`. 'free' in this context refers to names in the current scope that "
@@ -3105,47 +3133,47 @@ msgstr ""
 "Geltungsbereich aus verwiesen wird. Sie schließt Verweise auf globale oder "
 "integrierte Geltungsbereiche *nicht* ein."
 
-#: ../../library/dis.rst:2075
+#: ../../library/dis.rst:2093
 msgid "Sequence of bytecodes that access an attribute by name."
 msgstr "Sequenz von Bytecodes, die über den Namen auf ein Attribut zugreifen."
 
-#: ../../library/dis.rst:2080
+#: ../../library/dis.rst:2098
 msgid "Sequence of bytecodes that have a jump target. All jumps are relative."
 msgstr ""
 "Sequenz von Bytecodes, die ein Sprungziel haben. Alle Sprünge sind relativ."
 
-#: ../../library/dis.rst:2087
+#: ../../library/dis.rst:2105
 msgid "Sequence of bytecodes that access a local variable."
 msgstr "Sequenz von Bytecodes, die auf eine lokale Variable zugreifen."
 
-#: ../../library/dis.rst:2092
+#: ../../library/dis.rst:2110
 msgid "Sequence of bytecodes of Boolean operations."
 msgstr "Sequenz von Bytecodes boolescher Operationen."
 
-#: ../../library/dis.rst:2096
+#: ../../library/dis.rst:2114
 msgid "Sequence of bytecodes that set an exception handler."
 msgstr "Sequenz von Bytecodes, die einen Ausnahmebehandler setzen."
 
-#: ../../library/dis.rst:2103
+#: ../../library/dis.rst:2121
 msgid "Sequence of bytecodes that have a relative jump target."
 msgstr "Sequenz von Bytecodes, die ein relatives Sprungziel haben."
 
-#: ../../library/dis.rst:2105
+#: ../../library/dis.rst:2123
 msgid "All jumps are now relative. Use :data:`hasjump`."
 msgstr "Alle Sprünge sind jetzt relativ. Verwende :data:`hasjump`."
 
-#: ../../library/dis.rst:2111
+#: ../../library/dis.rst:2129
 msgid "Sequence of bytecodes that have an absolute jump target."
 msgstr "Sequenz von Bytecodes, die ein absolutes Sprungziel haben."
 
-#: ../../library/dis.rst:2113
+#: ../../library/dis.rst:2131
 msgid "All jumps are now relative. This list is empty."
 msgstr "Alle Sprünge sind jetzt relativ. Diese Liste ist leer."
 
-#: ../../library/dis.rst:1711
+#: ../../library/dis.rst:1729
 msgid "built-in function"
 msgstr "integrierte Funktion"
 
-#: ../../library/dis.rst:1711
+#: ../../library/dis.rst:1729
 msgid "slice"
 msgstr "Scheibe"

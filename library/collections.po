@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-14 20:17+0000\n"
+"POT-Creation-Date: 2026-12-07 03:06+0000\n"
 "PO-Revision-Date: 2025-09-16 00:01+0000\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
@@ -1506,7 +1506,7 @@ msgstr ""
 "verwendet. Es wird mit dem ersten Argument des Konstruktors initialisiert, "
 "falls vorhanden, andernfalls mit ``None``."
 
-#: ../../library/collections.rst:782 ../../library/collections.rst:1211
+#: ../../library/collections.rst:782 ../../library/collections.rst:1213
 msgid ""
 "Added merge (``|``) and update (``|=``) operators, specified in :pep:`584`."
 msgstr ""
@@ -1770,14 +1770,15 @@ msgstr ""
 "zuzuweisen::"
 
 #: ../../library/collections.rst:940
+#, fuzzy
 msgid ""
 "EmployeeRecord = namedtuple('EmployeeRecord', 'name, age, title, department, "
 "paygrade')\n"
 "\n"
 "import csv\n"
-"for emp in map(EmployeeRecord._make, csv.reader(open(\"employees.csv\", "
-"\"rb\"))):\n"
-"    print(emp.name, emp.title)\n"
+"with open(\"employees.csv\", newline=\"\") as f:\n"
+"    for emp in map(EmployeeRecord._make, csv.reader(f)):\n"
+"        print(emp.name, emp.title)\n"
 "\n"
 "import sqlite3\n"
 "conn = sqlite3.connect('/companydata')\n"
@@ -1785,7 +1786,8 @@ msgid ""
 "cursor.execute('SELECT name, age, title, department, paygrade FROM "
 "employees')\n"
 "for emp in map(EmployeeRecord._make, cursor.fetchall()):\n"
-"    print(emp.name, emp.title)"
+"    print(emp.name, emp.title)\n"
+"conn.close()"
 msgstr ""
 "EmployeeRecord = namedtuple('EmployeeRecord', 'name, age, title, department, "
 "paygrade')\n"
@@ -1803,7 +1805,7 @@ msgstr ""
 "for emp in map(EmployeeRecord._make, cursor.fetchall()):\n"
 "    print(emp.name, emp.title)"
 
-#: ../../library/collections.rst:953
+#: ../../library/collections.rst:955
 msgid ""
 "In addition to the methods inherited from tuples, named tuples support three "
 "additional methods and two attributes.  To prevent conflicts with field "
@@ -1814,14 +1816,14 @@ msgstr ""
 "vermeiden, beginnen die Namen der Methoden und Attribute mit einem "
 "Unterstrich."
 
-#: ../../library/collections.rst:959
+#: ../../library/collections.rst:961
 msgid ""
 "Class method that makes a new instance from an existing sequence or iterable."
 msgstr ""
 "Klassenmethode, die aus einer bestehenden Sequenz oder einem iterierbaren "
 "Objekt eine neue Instanz erzeugt."
 
-#: ../../library/collections.rst:961
+#: ../../library/collections.rst:963
 msgid ""
 ">>> t = [11, 22]\n"
 ">>> Point._make(t)\n"
@@ -1831,7 +1833,7 @@ msgstr ""
 ">>> Point._make(t)\n"
 "Point(x=11, y=22)"
 
-#: ../../library/collections.rst:969
+#: ../../library/collections.rst:971
 msgid ""
 "Return a new :class:`dict` which maps field names to their corresponding "
 "values:"
@@ -1839,7 +1841,7 @@ msgstr ""
 "Gibt ein neues :class:`dict` zurück, das Feldnamen auf ihre entsprechenden "
 "Werte abbildet:"
 
-#: ../../library/collections.rst:972
+#: ../../library/collections.rst:974
 msgid ""
 ">>> p = Point(x=11, y=22)\n"
 ">>> p._asdict()\n"
@@ -1849,12 +1851,12 @@ msgstr ""
 ">>> p._asdict()\n"
 "{'x': 11, 'y': 22}"
 
-#: ../../library/collections.rst:978
+#: ../../library/collections.rst:980
 msgid "Returns an :class:`OrderedDict` instead of a regular :class:`dict`."
 msgstr ""
 "Gibt ein :class:`OrderedDict` statt eines normalen :class:`dict` zurück."
 
-#: ../../library/collections.rst:981
+#: ../../library/collections.rst:983
 msgid ""
 "Returns a regular :class:`dict` instead of an :class:`OrderedDict`. As of "
 "Python 3.7, regular dicts are guaranteed to be ordered.  If the extra "
@@ -1867,7 +1869,7 @@ msgstr ""
 "sich, das Ergebnis in den gewünschten Typ umzuwandeln: "
 "``OrderedDict(nt._asdict())``."
 
-#: ../../library/collections.rst:990
+#: ../../library/collections.rst:992
 msgid ""
 "Return a new instance of the named tuple replacing specified fields with new "
 "values::"
@@ -1875,7 +1877,7 @@ msgstr ""
 "Gibt eine neue Instanz des benannten Tupels zurück, in der die angegebenen "
 "Felder durch neue Werte ersetzt sind::"
 
-#: ../../library/collections.rst:993
+#: ../../library/collections.rst:995
 msgid ""
 ">>> p = Point(x=11, y=22)\n"
 ">>> p._replace(x=33)\n"
@@ -1893,14 +1895,14 @@ msgstr ""
 "...     inventory[partnum] = record._replace(price=newprices[partnum], "
 "timestamp=time.now())"
 
-#: ../../library/collections.rst:1000
+#: ../../library/collections.rst:1002
 msgid ""
 "Named tuples are also supported by generic function :func:`copy.replace`."
 msgstr ""
 "Benannte Tupel werden auch von der generischen Funktion :func:`copy.replace` "
 "unterstützt."
 
-#: ../../library/collections.rst:1002
+#: ../../library/collections.rst:1004
 msgid ""
 "Raise :exc:`TypeError` instead of :exc:`ValueError` for invalid keyword "
 "arguments."
@@ -1908,7 +1910,7 @@ msgstr ""
 "Bei ungültigen Schlüsselwortargumenten wird :exc:`TypeError` "
 "statt :exc:`ValueError` ausgelöst."
 
-#: ../../library/collections.rst:1008
+#: ../../library/collections.rst:1010
 msgid ""
 "Tuple of strings listing the field names.  Useful for introspection and for "
 "creating new named tuple types from existing named tuples."
@@ -1917,7 +1919,7 @@ msgstr ""
 "und um aus bestehenden benannten Tupeln neue Typen benannter Tupel zu "
 "erzeugen."
 
-#: ../../library/collections.rst:1011
+#: ../../library/collections.rst:1013
 msgid ""
 ">>> p._fields            # view the field names\n"
 "('x', 'y')\n"
@@ -1935,11 +1937,11 @@ msgstr ""
 ">>> Pixel(11, 22, 128, 255, 0)\n"
 "Pixel(x=11, y=22, red=128, green=255, blue=0)"
 
-#: ../../library/collections.rst:1023
+#: ../../library/collections.rst:1025
 msgid "Dictionary mapping field names to default values."
 msgstr "Dictionary, das Feldnamen auf Standardwerte abbildet."
 
-#: ../../library/collections.rst:1025
+#: ../../library/collections.rst:1027
 msgid ""
 ">>> Account = namedtuple('Account', ['type', 'balance'], defaults=[0])\n"
 ">>> Account._field_defaults\n"
@@ -1953,7 +1955,7 @@ msgstr ""
 ">>> Account('premium')\n"
 "Account(type='premium', balance=0)"
 
-#: ../../library/collections.rst:1033
+#: ../../library/collections.rst:1035
 msgid ""
 "To retrieve a field whose name is stored in a string, use "
 "the :func:`getattr` function:"
@@ -1961,7 +1963,7 @@ msgstr ""
 "Um ein Feld abzurufen, dessen Name in einem String gespeichert ist, verwende "
 "die Funktion :func:`getattr`:"
 
-#: ../../library/collections.rst:1039
+#: ../../library/collections.rst:1041
 msgid ""
 "To convert a dictionary to a named tuple, use the double-star-operator (as "
 "described in :ref:`tut-unpacking-arguments`):"
@@ -1969,7 +1971,7 @@ msgstr ""
 "Um ein Dictionary in ein benanntes Tupel umzuwandeln, verwende den "
 "Doppelstern-Operator (wie in :ref:`tut-unpacking-arguments` beschrieben):"
 
-#: ../../library/collections.rst:1046
+#: ../../library/collections.rst:1048
 msgid ""
 "Since a named tuple is a regular Python class, it is easy to add or change "
 "functionality with a subclass.  Here is how to add a calculated field and a "
@@ -1979,7 +1981,7 @@ msgstr ""
 "Funktionalität mit einer Unterklasse leicht hinzufügen oder ändern. So fügst "
 "du ein berechnetes Feld und ein Druckformat mit fester Breite hinzu:"
 
-#: ../../library/collections.rst:1050
+#: ../../library/collections.rst:1052
 msgid ""
 ">>> class Point(namedtuple('Point', ['x', 'y'])):\n"
 "...     __slots__ = ()\n"
@@ -2009,7 +2011,7 @@ msgstr ""
 "Point: x= 3.000  y= 4.000  hypot= 5.000\n"
 "Point: x=14.000  y= 0.714  hypot=14.018"
 
-#: ../../library/collections.rst:1065
+#: ../../library/collections.rst:1067
 msgid ""
 "The subclass shown above sets ``__slots__`` to an empty tuple.  This helps "
 "keep memory requirements low by preventing the creation of instance "
@@ -2019,7 +2021,7 @@ msgstr ""
 "hilft, den Speicherbedarf gering zu halten, indem die Erzeugung von Instanz-"
 "Dictionaries verhindert wird."
 
-#: ../../library/collections.rst:1068
+#: ../../library/collections.rst:1070
 msgid ""
 "Subclassing is not useful for adding new, stored fields.  Instead, simply "
 "create a new named tuple type from the :attr:`~somenamedtuple._fields` "
@@ -2029,7 +2031,7 @@ msgstr ""
 "Erzeuge stattdessen einfach einen neuen Typ eines benannten Tupels aus dem "
 "Attribut :attr:`~somenamedtuple._fields`:"
 
-#: ../../library/collections.rst:1073
+#: ../../library/collections.rst:1075
 msgid ""
 "Docstrings can be customized by making direct assignments to the ``__doc__`` "
 "fields:"
@@ -2037,11 +2039,11 @@ msgstr ""
 "Docstrings lassen sich anpassen, indem man den Feldern ``__doc__`` direkt "
 "Werte zuweist:"
 
-#: ../../library/collections.rst:1082
+#: ../../library/collections.rst:1084
 msgid "Property docstrings became writeable."
 msgstr "Docstrings von Properties wurden beschreibbar."
 
-#: ../../library/collections.rst:1087
+#: ../../library/collections.rst:1089
 msgid ""
 "See :class:`typing.NamedTuple` for a way to add type hints for named "
 "tuples.  It also provides an elegant notation using the :keyword:`class` "
@@ -2051,7 +2053,7 @@ msgstr ""
 "benannte Tupel hinzuzufügen. Es bietet außerdem eine elegante Notation mit "
 "dem Schlüsselwort :keyword:`class`::"
 
-#: ../../library/collections.rst:1091
+#: ../../library/collections.rst:1093
 msgid ""
 "class Component(NamedTuple):\n"
 "    part_number: int\n"
@@ -2063,7 +2065,7 @@ msgstr ""
 "    weight: float\n"
 "    description: Optional[str] = None"
 
-#: ../../library/collections.rst:1096
+#: ../../library/collections.rst:1098
 msgid ""
 "See :meth:`types.SimpleNamespace` for a mutable namespace based on an "
 "underlying dictionary instead of a tuple."
@@ -2071,7 +2073,7 @@ msgstr ""
 "Siehe :meth:`types.SimpleNamespace` für einen veränderlichen Namensraum, der "
 "auf einem zugrunde liegenden Dictionary statt auf einem Tupel basiert."
 
-#: ../../library/collections.rst:1099
+#: ../../library/collections.rst:1101
 msgid ""
 "The :mod:`dataclasses` module provides a decorator and functions for "
 "automatically adding generated special methods to user-defined classes."
@@ -2080,11 +2082,11 @@ msgstr ""
 "die benutzerdefinierten Klassen automatisch generierte spezielle Methoden "
 "hinzufügen."
 
-#: ../../library/collections.rst:1104
+#: ../../library/collections.rst:1106
 msgid ":class:`OrderedDict` objects"
 msgstr ":class:`OrderedDict`-Objekte"
 
-#: ../../library/collections.rst:1106
+#: ../../library/collections.rst:1108
 msgid ""
 "Ordered dictionaries are just like regular dictionaries but have some extra "
 "capabilities relating to ordering operations.  They have become less "
@@ -2097,11 +2099,11 @@ msgstr ""
 "hat, sich die Einfügereihenfolge zu merken (dieses neue Verhalten ist seit "
 "Python 3.7 garantiert)."
 
-#: ../../library/collections.rst:1112
+#: ../../library/collections.rst:1114
 msgid "Some differences from :class:`dict` still remain:"
 msgstr "Einige Unterschiede zu :class:`dict` bleiben bestehen:"
 
-#: ../../library/collections.rst:1114
+#: ../../library/collections.rst:1116
 msgid ""
 "The regular :class:`dict` was designed to be very good at mapping "
 "operations.  Tracking insertion order was secondary."
@@ -2110,7 +2112,7 @@ msgstr ""
 "Operationen sehr gut ist. Die Verfolgung der Einfügereihenfolge war "
 "zweitrangig."
 
-#: ../../library/collections.rst:1117
+#: ../../library/collections.rst:1119
 msgid ""
 "The :class:`OrderedDict` was designed to be good at reordering operations. "
 "Space efficiency, iteration speed, and the performance of update operations "
@@ -2120,7 +2122,7 @@ msgstr ""
 "Umordnungsoperationen gut ist. Speichereffizienz, Iterationsgeschwindigkeit "
 "und die Leistung von Aktualisierungsoperationen waren zweitrangig."
 
-#: ../../library/collections.rst:1121
+#: ../../library/collections.rst:1123
 msgid ""
 "The :class:`OrderedDict` algorithm can handle frequent reordering operations "
 "better than :class:`dict`.  As shown in the recipes below, this makes it "
@@ -2131,14 +2133,14 @@ msgstr ""
 "unten zeigen, eignet er sich dadurch für die Implementierung verschiedener "
 "Arten von LRU-Caches."
 
-#: ../../library/collections.rst:1125
+#: ../../library/collections.rst:1127
 msgid ""
 "The equality operation for :class:`OrderedDict` checks for matching order."
 msgstr ""
 "Die Gleichheitsoperation für :class:`OrderedDict` prüft, ob die Reihenfolge "
 "übereinstimmt."
 
-#: ../../library/collections.rst:1127
+#: ../../library/collections.rst:1129
 msgid ""
 "A regular :class:`dict` can emulate the order sensitive equality test with "
 "``p == q and all(k1 == k2 for k1, k2 in zip(p, q))``."
@@ -2146,7 +2148,7 @@ msgstr ""
 "Ein normales :class:`dict` kann den reihenfolgeabhängigen Gleichheitstest "
 "mit ``p == q and all(k1 == k2 for k1, k2 in zip(p, q))`` nachbilden."
 
-#: ../../library/collections.rst:1130
+#: ../../library/collections.rst:1132
 msgid ""
 "The :meth:`~OrderedDict.popitem` method of :class:`OrderedDict` has a "
 "different signature.  It accepts an optional argument to specify which item "
@@ -2156,7 +2158,7 @@ msgstr ""
 "andere Signatur. Sie akzeptiert ein optionales Argument, mit dem angegeben "
 "wird, welches Element entfernt wird."
 
-#: ../../library/collections.rst:1133
+#: ../../library/collections.rst:1135
 msgid ""
 "A regular :class:`dict` can emulate OrderedDict's ``od.popitem(last=True)`` "
 "with ``d.popitem()`` which is guaranteed to pop the rightmost (last) item."
@@ -2165,7 +2167,7 @@ msgstr ""
 "mit ``d.popitem()`` nachbilden, das garantiert das am weitesten rechts "
 "stehende (letzte) Element entfernt."
 
-#: ../../library/collections.rst:1136
+#: ../../library/collections.rst:1138
 msgid ""
 "A regular :class:`dict` can emulate OrderedDict's ``od.popitem(last=False)`` "
 "with ``(k := next(iter(d)), d.pop(k))`` which will return and remove the "
@@ -2175,7 +2177,7 @@ msgstr ""
 "mit ``(k := next(iter(d)), d.pop(k))`` nachbilden, das das am weitesten "
 "links stehende (erste) Element zurückgibt und entfernt, falls es existiert."
 
-#: ../../library/collections.rst:1140
+#: ../../library/collections.rst:1142
 msgid ""
 ":class:`OrderedDict` has a :meth:`~OrderedDict.move_to_end` method to "
 "efficiently reposition an element to an endpoint."
@@ -2183,7 +2185,7 @@ msgstr ""
 ":class:`OrderedDict` hat eine Methode :meth:`~OrderedDict.move_to_end`, um "
 "ein Element effizient an ein Ende zu verschieben."
 
-#: ../../library/collections.rst:1143
+#: ../../library/collections.rst:1145
 msgid ""
 "A regular :class:`dict` can emulate OrderedDict's ``od.move_to_end(k, "
 "last=True)`` with ``d[k] = d.pop(k)`` which will move the key and its "
@@ -2194,7 +2196,7 @@ msgstr ""
 "zugehörigen Wert an die am weitesten rechts stehende (letzte) Position "
 "verschiebt."
 
-#: ../../library/collections.rst:1147
+#: ../../library/collections.rst:1149
 msgid ""
 "A regular :class:`dict` does not have an efficient equivalent for "
 "OrderedDict's ``od.move_to_end(k, last=False)`` which moves the key and its "
@@ -2204,14 +2206,14 @@ msgstr ""
 "seinen zugehörigen Wert an die am weitesten links stehende (erste) Position "
 "verschiebt, hat ein normales :class:`dict` kein effizientes Gegenstück."
 
-#: ../../library/collections.rst:1151
+#: ../../library/collections.rst:1153
 msgid ""
 "Until Python 3.8, :class:`dict` lacked a :meth:`~object.__reversed__` method."
 msgstr ""
 "Bis Python 3.8 hatte :class:`dict` keine "
 "Methode :meth:`~object.__reversed__`."
 
-#: ../../library/collections.rst:1158
+#: ../../library/collections.rst:1160
 msgid ""
 "Return an instance of a :class:`dict` subclass that has methods specialized "
 "for rearranging dictionary order."
@@ -2219,7 +2221,7 @@ msgstr ""
 "Gibt eine Instanz einer Unterklasse von :class:`dict` zurück, die Methoden "
 "zum Umordnen der Dictionary-Reihenfolge hat."
 
-#: ../../library/collections.rst:1165
+#: ../../library/collections.rst:1167
 msgid ""
 "The :meth:`popitem` method for ordered dictionaries returns and removes a "
 "(key, value) pair.  The pairs are returned in :abbr:`LIFO (last-in, first-"
@@ -2231,7 +2233,7 @@ msgstr ""
 "(last-in, first-out)` zurückgegeben, wenn *last* wahr ist, andernfalls in "
 "der Reihenfolge :abbr:`FIFO (first-in, first-out)`."
 
-#: ../../library/collections.rst:1172
+#: ../../library/collections.rst:1174
 msgid ""
 "Move an existing *key* to either end of an ordered dictionary.  The item is "
 "moved to the right end if *last* is true (the default) or to the beginning "
@@ -2242,7 +2244,7 @@ msgstr ""
 "*last* wahr ist (Standard), oder an den Anfang, wenn *last* falsch ist. "
 "Löst :exc:`KeyError` aus, wenn *key* nicht existiert:"
 
-#: ../../library/collections.rst:1177
+#: ../../library/collections.rst:1179
 msgid ""
 ">>> d = OrderedDict.fromkeys('abcde')\n"
 ">>> d.move_to_end('b')\n"
@@ -2260,7 +2262,7 @@ msgstr ""
 ">>> ''.join(d)\n"
 "'bacde'"
 
-#: ../../library/collections.rst:1189
+#: ../../library/collections.rst:1191
 msgid ""
 "In addition to the usual mapping methods, ordered dictionaries also support "
 "reverse iteration using :func:`reversed`."
@@ -2268,7 +2270,7 @@ msgstr ""
 "Zusätzlich zu den üblichen Mapping-Methoden unterstützen geordnete "
 "Dictionaries auch die umgekehrte Iteration mit :func:`reversed`."
 
-#: ../../library/collections.rst:1194
+#: ../../library/collections.rst:1196
 msgid ""
 "Equality tests between :class:`OrderedDict` objects are order-sensitive and "
 "are roughly equivalent to ``list(od1.items())==list(od2.items())``."
@@ -2277,7 +2279,7 @@ msgstr ""
 "reihenfolgeabhängig und entsprechen in etwa "
 "``list(od1.items())==list(od2.items())``."
 
-#: ../../library/collections.rst:1197
+#: ../../library/collections.rst:1199
 msgid ""
 "Equality tests between :class:`OrderedDict` objects and "
 "other :class:`~collections.abc.Mapping` objects are order-insensitive like "
@@ -2289,7 +2291,7 @@ msgstr ""
 "Dictionaries reihenfolgeunabhängig. Dadurch können :class:`OrderedDict`-"
 "Objekte überall eingesetzt werden, wo ein normales Dictionary verwendet wird."
 
-#: ../../library/collections.rst:1202
+#: ../../library/collections.rst:1204
 msgid ""
 "The items, keys, and values :term:`views <dictionary view>` "
 "of :class:`OrderedDict` now support reverse iteration using :func:`reversed`."
@@ -2298,7 +2300,7 @@ msgstr ""
 "Schlüssel und Werte unterstützen nun die umgekehrte Iteration "
 "mit :func:`reversed`."
 
-#: ../../library/collections.rst:1206
+#: ../../library/collections.rst:1208
 msgid ""
 "With the acceptance of :pep:`468`, order is retained for keyword arguments "
 "passed to the :class:`OrderedDict` constructor and its :meth:`~dict.update` "
@@ -2309,11 +2311,11 @@ msgstr ""
 "von :class:`OrderedDict` und seiner Methode :meth:`~dict.update` übergeben "
 "werden."
 
-#: ../../library/collections.rst:1216
+#: ../../library/collections.rst:1218
 msgid ":class:`OrderedDict` Examples and Recipes"
 msgstr ":class:`OrderedDict`-Beispiele und -Rezepte"
 
-#: ../../library/collections.rst:1218
+#: ../../library/collections.rst:1220
 msgid ""
 "It is straightforward to create an ordered dictionary variant that remembers "
 "the order the keys were *last* inserted. If a new entry overwrites an "
@@ -2325,7 +2327,7 @@ msgstr ""
 "wurden. Überschreibt ein neuer Eintrag einen vorhandenen, wird die "
 "ursprüngliche Einfügeposition geändert und ans Ende verschoben::"
 
-#: ../../library/collections.rst:1223
+#: ../../library/collections.rst:1225
 msgid ""
 "class LastUpdatedOrderedDict(OrderedDict):\n"
 "    'Store items in the order that the keys were last updated.'\n"
@@ -2341,7 +2343,7 @@ msgstr ""
 "        super().__setitem__(key, value)\n"
 "        self.move_to_end(key)"
 
-#: ../../library/collections.rst:1230
+#: ../../library/collections.rst:1232
 msgid ""
 "An :class:`OrderedDict` would also be useful for implementing variants "
 "of :deco:`functools.lru_cache`:"
@@ -2349,7 +2351,7 @@ msgstr ""
 "Ein :class:`OrderedDict` wäre auch nützlich, um Varianten "
 "von :deco:`functools.lru_cache` zu implementieren:"
 
-#: ../../library/collections.rst:1233
+#: ../../library/collections.rst:1235
 msgid ""
 "from collections import OrderedDict\n"
 "from time import monotonic\n"
@@ -2399,7 +2401,7 @@ msgstr ""
 "            self.cache.popitem(last=False)\n"
 "        return result"
 
-#: ../../library/collections.rst:1260
+#: ../../library/collections.rst:1262
 msgid ""
 "class MultiHitLRUCache:\n"
 "    \"\"\" LRU cache that defers caching a result until\n"
@@ -2471,11 +2473,11 @@ msgstr ""
 "                self.cache.popitem(last=False)\n"
 "        return result"
 
-#: ../../library/collections.rst:1329
+#: ../../library/collections.rst:1331
 msgid ":class:`UserDict` objects"
 msgstr ":class:`UserDict`-Objekte"
 
-#: ../../library/collections.rst:1331
+#: ../../library/collections.rst:1333
 msgid ""
 "The class, :class:`UserDict` acts as a wrapper around dictionary objects. "
 "The need for this class has been partially supplanted by the ability to "
@@ -2488,7 +2490,7 @@ msgstr ""
 "handhaben sein, weil das zugrunde liegende Dictionary als Attribut "
 "zugänglich ist."
 
-#: ../../library/collections.rst:1341
+#: ../../library/collections.rst:1343
 msgid ""
 "Class that simulates a dictionary.  The instance's contents are kept in a "
 "regular dictionary, which is accessible via the :attr:`data` attribute "
@@ -2501,7 +2503,7 @@ msgstr ""
 "dienen sie wie bei einem normalen Dictionary zur Initialisierung "
 "von :attr:`data`."
 
-#: ../../library/collections.rst:1346
+#: ../../library/collections.rst:1348
 msgid ""
 "In addition to supporting the methods and operations of mappings, :class:`!"
 "UserDict` instances provide the following attribute:"
@@ -2509,19 +2511,19 @@ msgstr ""
 "Zusätzlich zur Unterstützung der Methoden und Operationen von Mappings "
 "bieten :class:`!UserDict`-Instanzen das folgende Attribut:"
 
-#: ../../library/collections.rst:1351
+#: ../../library/collections.rst:1353
 msgid ""
 "A real dictionary used to store the contents of the :class:`UserDict` class."
 msgstr ""
 "Ein echtes Dictionary, in dem der Inhalt der Klasse :class:`UserDict` "
 "gespeichert wird."
 
-#: ../../library/collections.rst:1354
+#: ../../library/collections.rst:1356
 msgid ":class:`!UserDict` instances also override the following method:"
 msgstr ""
 ":class:`!UserDict`-Instanzen überschreiben außerdem die folgende Methode:"
 
-#: ../../library/collections.rst:1358
+#: ../../library/collections.rst:1360
 msgid ""
 "Remove and return a ``(key, value)`` pair from the wrapped dictionary. Pairs "
 "are returned in the same order as ``data.popitem()``. (For the "
@@ -2534,11 +2536,11 @@ msgstr ""
 "Reihenfolge :abbr:`LIFO (last-in, first-out)`.) Ist das Dictionary leer, "
 "wird ein :exc:`KeyError` ausgelöst."
 
-#: ../../library/collections.rst:1364
+#: ../../library/collections.rst:1366
 msgid ":class:`UserList` objects"
 msgstr ":class:`UserList`-Objekte"
 
-#: ../../library/collections.rst:1366
+#: ../../library/collections.rst:1368
 msgid ""
 "This class acts as a wrapper around list objects.  It is a useful base class "
 "for your own list-like classes which can inherit from them and override "
@@ -2550,7 +2552,7 @@ msgstr ""
 "bestehende Methoden überschreiben oder neue hinzufügen können. Auf diese "
 "Weise lassen sich Listen neue Verhaltensweisen hinzufügen."
 
-#: ../../library/collections.rst:1371
+#: ../../library/collections.rst:1373
 msgid ""
 "The need for this class has been partially supplanted by the ability to "
 "subclass directly from :class:`list`; however, this class can be easier to "
@@ -2560,7 +2562,7 @@ msgstr ""
 "von :class:`list` ableiten kann. Diese Klasse kann jedoch einfacher zu "
 "handhaben sein, weil die zugrunde liegende Liste als Attribut zugänglich ist."
 
-#: ../../library/collections.rst:1377
+#: ../../library/collections.rst:1379
 msgid ""
 "Class that simulates a list.  The instance's contents are kept in a regular "
 "list, which is accessible via the :attr:`data` attribute "
@@ -2575,7 +2577,7 @@ msgstr ""
 "``[]``. *list* kann jedes iterierbare Objekt sein, zum Beispiel eine echte "
 "Python-Liste oder ein :class:`UserList`-Objekt."
 
-#: ../../library/collections.rst:1383
+#: ../../library/collections.rst:1385
 msgid ""
 "In addition to supporting the methods and operations of mutable "
 "sequences, :class:`UserList` instances provide the following attribute:"
@@ -2583,7 +2585,7 @@ msgstr ""
 "Zusätzlich zur Unterstützung der Methoden und Operationen veränderlicher "
 "Sequenzen bieten :class:`UserList`-Instanzen das folgende Attribut:"
 
-#: ../../library/collections.rst:1388
+#: ../../library/collections.rst:1390
 msgid ""
 "A real :class:`list` object used to store the contents of "
 "the :class:`UserList` class."
@@ -2591,7 +2593,7 @@ msgstr ""
 "Ein echtes :class:`list`-Objekt, in dem der Inhalt der "
 "Klasse :class:`UserList` gespeichert wird."
 
-#: ../../library/collections.rst:1391
+#: ../../library/collections.rst:1393
 msgid ""
 "**Subclassing requirements:** Subclasses of :class:`UserList` are expected "
 "to offer a constructor which can be called with either no arguments or one "
@@ -2608,7 +2610,7 @@ msgstr ""
 "Konstruktor mit einem einzigen Parameter aufgerufen werden kann, der ein als "
 "Datenquelle dienendes Sequenzobjekt ist."
 
-#: ../../library/collections.rst:1398
+#: ../../library/collections.rst:1400
 msgid ""
 "If a derived class does not wish to comply with this requirement, all of the "
 "special methods supported by this class will need to be overridden; please "
@@ -2620,11 +2622,11 @@ msgstr ""
 "Informationen darüber, welche Methoden in diesem Fall bereitgestellt werden "
 "müssen, findest du im Quellcode."
 
-#: ../../library/collections.rst:1404
+#: ../../library/collections.rst:1406
 msgid ":class:`UserString` objects"
 msgstr ":class:`UserString`-Objekte"
 
-#: ../../library/collections.rst:1406
+#: ../../library/collections.rst:1408
 msgid ""
 "The class, :class:`UserString` acts as a wrapper around string objects. The "
 "need for this class has been partially supplanted by the ability to subclass "
@@ -2637,7 +2639,7 @@ msgstr ""
 "handhaben sein, weil der zugrunde liegende String als Attribut zugänglich "
 "ist."
 
-#: ../../library/collections.rst:1414
+#: ../../library/collections.rst:1416
 msgid ""
 "Class that simulates a string object.  The instance's content is kept in a "
 "regular string object, which is accessible via the :attr:`data` attribute "
@@ -2652,7 +2654,7 @@ msgstr ""
 "Objekt sein, das sich mit der eingebauten Funktion :func:`str` in einen "
 "String umwandeln lässt."
 
-#: ../../library/collections.rst:1421
+#: ../../library/collections.rst:1423
 msgid ""
 "In addition to supporting the methods and operations of "
 "strings, :class:`UserString` instances provide the following attribute:"
@@ -2660,7 +2662,7 @@ msgstr ""
 "Zusätzlich zur Unterstützung der Methoden und Operationen von Strings "
 "bieten :class:`UserString`-Instanzen das folgende Attribut:"
 
-#: ../../library/collections.rst:1426
+#: ../../library/collections.rst:1428
 msgid ""
 "A real :class:`str` object used to store the contents of "
 "the :class:`UserString` class."
@@ -2668,7 +2670,7 @@ msgstr ""
 "Ein echtes :class:`str`-Objekt, in dem der Inhalt der "
 "Klasse :class:`UserString` gespeichert wird."
 
-#: ../../library/collections.rst:1429
+#: ../../library/collections.rst:1431
 msgid ""
 "New methods ``__getnewargs__``, ``__rmod__``, ``casefold``, ``format_map``, "
 "``isprintable``, and ``maketrans``."
