@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 18:36+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../../library/socket.rst:2
 msgid ":mod:`!socket` --- Low-level networking interface"
-msgstr ""
+msgstr ":mod:`!socket` --- Netzwerkschnittstelle auf niedriger Ebene"
 
 #: ../../library/socket.rst:7
 msgid "**Source code:** :source:`Lib/socket.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/socket.py`"
 
 #: ../../library/socket.rst:11
 msgid ""
@@ -34,12 +34,17 @@ msgid ""
 "on all modern Unix systems, Windows, MacOS, and probably additional "
 "platforms."
 msgstr ""
+"Dieses Modul bietet Zugriff auf die BSD-*Socket*-Schnittstelle. Es ist auf "
+"allen modernen Unix-Systemen, Windows, MacOS und wahrscheinlich weiteren "
+"Plattformen verfügbar."
 
 #: ../../library/socket.rst:16
 msgid ""
 "Some behavior may be platform dependent, since calls are made to the "
 "operating system socket APIs."
 msgstr ""
+"Manches Verhalten kann plattformabhängig sein, da Aufrufe an die Socket-APIs "
+"des Betriebssystems erfolgen."
 
 #: ../../library/socket.rst:198 ../../library/socket.rst:208
 #: ../../library/socket.rst:236 ../../library/socket.rst:243
@@ -74,13 +79,15 @@ msgstr ""
 #: ../../library/socket.rst:2139 ../../library/socket.rst:2151
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/socket.rst:24
 msgid ""
@@ -92,32 +99,42 @@ msgid ""
 "and :meth:`write` operations on Python files, buffer allocation on receive "
 "operations is automatic, and buffer length is implicit on send operations."
 msgstr ""
+"Die Python-Schnittstelle ist eine direkte Übertragung der Unix-Systemaufrufe "
+"und der Bibliotheksschnittstelle für Sockets in den objektorientierten Stil "
+"von Python: Die Funktion :func:`~socket.socket` gibt ein :dfn:`Socket-"
+"Objekt` zurück, dessen Methoden die verschiedenen Socket-Systemaufrufe "
+"implementieren. Die Parametertypen sind etwas höher angesiedelt als in der C-"
+"Schnittstelle: Wie bei den Operationen :meth:`read` und :meth:`write` auf "
+"Python-Dateien erfolgt die Pufferzuweisung bei Empfangsoperationen "
+"automatisch, und die Pufferlänge ist bei Sendeoperationen implizit."
 
 #: ../../library/socket.rst:35
 msgid "Module :mod:`socketserver`"
-msgstr ""
+msgstr "Modul :mod:`socketserver`"
 
 #: ../../library/socket.rst:36
 msgid "Classes that simplify writing network servers."
-msgstr ""
+msgstr "Klassen, die das Schreiben von Netzwerkservern vereinfachen."
 
 #: ../../library/socket.rst:38
 msgid "Module :mod:`ssl`"
-msgstr ""
+msgstr "Modul :mod:`ssl`"
 
 #: ../../library/socket.rst:39
 msgid "A TLS/SSL wrapper for socket objects."
-msgstr ""
+msgstr "Ein TLS/SSL-Wrapper für Socket-Objekte."
 
 #: ../../library/socket.rst:45
 msgid "Socket families"
-msgstr ""
+msgstr "Socket-Familien"
 
 #: ../../library/socket.rst:47
 msgid ""
 "Depending on the system and the build options, various socket families are "
 "supported by this module."
 msgstr ""
+"Je nach System und Build-Optionen unterstützt dieses Modul verschiedene "
+"Socket-Familien."
 
 #: ../../library/socket.rst:50
 msgid ""
@@ -125,6 +142,9 @@ msgid ""
 "selected based on the address family specified when the socket object was "
 "created.  Socket addresses are represented as follows:"
 msgstr ""
+"Das von einem bestimmten Socket-Objekt verlangte Adressformat wird "
+"automatisch anhand der Adressfamilie gewählt, die beim Erzeugen des Socket-"
+"Objekts angegeben wurde. Socket-Adressen werden wie folgt dargestellt:"
 
 #: ../../library/socket.rst:54
 msgid ""
@@ -137,16 +157,30 @@ msgid ""
 "deal with both types of address.  A string or bytes-like object can be used "
 "for either type of address when passing it as an argument."
 msgstr ""
+"Die Adresse eines :const:`AF_UNIX`-Sockets, der an einen Dateisystemknoten "
+"gebunden ist, wird als String dargestellt, wobei die Dateisystemkodierung "
+"und die Fehlerbehandlung ``'surrogateescape'`` verwendet werden "
+"(siehe :pep:`383`). Eine Adresse im abstrakten Namensraum von Linux wird "
+"als :term:`bytes-ähnliches Objekt <bytes-like object>` mit einem führenden "
+"Nullbyte zurückgegeben. Sockets in diesem Namensraum können mit normalen "
+"Dateisystem-Sockets kommunizieren, daher müssen Programme für Linux "
+"eventuell mit beiden Adressarten umgehen. Ein String oder ein bytes-"
+"ähnliches Objekt kann für beide Adressarten verwendet werden, wenn er bzw. "
+"es als Argument übergeben wird."
 
 #: ../../library/socket.rst:64
 msgid ""
 "Previously, :const:`AF_UNIX` socket paths were assumed to use UTF-8 encoding."
 msgstr ""
+"Bisher wurde angenommen, dass Socket-Pfade von :const:`AF_UNIX` die "
+"Kodierung UTF-8 verwenden."
 
 #: ../../library/socket.rst:68 ../../library/socket.rst:1260
 #: ../../library/socket.rst:1302 ../../library/socket.rst:2123
 msgid "Writable :term:`bytes-like object` is now accepted."
 msgstr ""
+"Ein beschreibbares :term:`bytes-ähnliches Objekt <bytes-like object>` wird "
+"jetzt akzeptiert."
 
 #: ../../library/socket.rst:73
 msgid ""
@@ -155,6 +189,10 @@ msgid ""
 "notation like ``'daring.cwi.nl'`` or an IPv4 address like "
 "``'100.50.200.5'``, and *port* is an integer."
 msgstr ""
+"Für die Adressfamilie :const:`AF_INET` wird ein Paar ``(host, port)`` "
+"verwendet, wobei *host* ein String ist, der entweder einen Hostnamen in "
+"Internet-Domain-Notation wie ``'daring.cwi.nl'`` oder eine IPv4-Adresse wie "
+"``'100.50.200.5'`` darstellt, und *port* eine Ganzzahl ist."
 
 #: ../../library/socket.rst:78
 msgid ""
@@ -165,6 +203,12 @@ msgid ""
 "IPv6, therefore, you may want to avoid these if you intend to support IPv6 "
 "with your Python programs."
 msgstr ""
+"Für IPv4-Adressen werden statt einer Host-Adresse zwei Sonderformen "
+"akzeptiert: ``''`` steht für :const:`INADDR_ANY`, womit an alle "
+"Schnittstellen gebunden wird, und der String ``'<broadcast>'`` steht "
+"für :const:`INADDR_BROADCAST`. Dieses Verhalten ist nicht mit IPv6 "
+"kompatibel. Willst du IPv6 in deinen Python-Programmen unterstützen, "
+"solltest du diese Formen daher vermeiden."
 
 #: ../../library/socket.rst:85
 msgid ""
@@ -176,6 +220,13 @@ msgid ""
 "omission of *scope_id* can cause problems in manipulating scoped IPv6 "
 "addresses."
 msgstr ""
+"Für die Adressfamilie :const:`AF_INET6` wird ein Viertupel ``(host, port, "
+"flowinfo, scope_id)`` verwendet, wobei *flowinfo* und *scope_id* den Membern "
+"``sin6_flowinfo`` und ``sin6_scope_id`` von :const:`struct sockaddr_in6` in "
+"C entsprechen. Bei Methoden des Moduls :mod:`!socket` können *flowinfo* und "
+"*scope_id* aus Gründen der Abwärtskompatibilität weggelassen werden. Beachte "
+"aber, dass das Weglassen von *scope_id* Probleme beim Umgang mit IPv6-"
+"Adressen mit Geltungsbereich verursachen kann."
 
 #: ../../library/socket.rst:92
 msgid ""
@@ -183,10 +234,15 @@ msgid ""
 "contain ``%scope_id`` (or ``zone id``) part. This information is superfluous "
 "and may be safely omitted (recommended)."
 msgstr ""
+"Bei Multicast-Adressen (bei denen *scope_id* eine Bedeutung hat) darf "
+"*address* keinen Teil ``%scope_id`` (oder ``zone id``) enthalten. Diese "
+"Information ist überflüssig und kann gefahrlos weggelassen werden "
+"(empfohlen)."
 
 #: ../../library/socket.rst:97
 msgid ":const:`AF_NETLINK` sockets are represented as pairs ``(pid, groups)``."
 msgstr ""
+":const:`AF_NETLINK`-Sockets werden als Paare ``(pid, groups)`` dargestellt."
 
 #: ../../library/socket.rst:99
 msgid ""
@@ -196,36 +252,53 @@ msgid ""
 "and the fields depend on the address type. The general tuple form is "
 "``(addr_type, v1, v2, v3 [, scope])``, where:"
 msgstr ""
+"Unterstützung für TIPC gibt es nur unter Linux, über die "
+"Adressfamilie :const:`AF_TIPC`. TIPC ist ein offenes, nicht IP-basiertes "
+"Netzwerkprotokoll für den Einsatz in geclusterten Computerumgebungen. "
+"Adressen werden durch ein Tupel dargestellt, dessen Felder vom Adresstyp "
+"abhängen. Die allgemeine Tupelform ist ``(addr_type, v1, v2, v3 [, "
+"scope])``, wobei gilt:"
 
 #: ../../library/socket.rst:105
 msgid ""
 "*addr_type* is one of :const:`TIPC_ADDR_NAMESEQ`, :const:`TIPC_ADDR_NAME`, "
 "or :const:`TIPC_ADDR_ID`."
 msgstr ""
+"*addr_type* ist eines "
+"von :const:`TIPC_ADDR_NAMESEQ`, :const:`TIPC_ADDR_NAME` "
+"oder :const:`TIPC_ADDR_ID`."
 
 #: ../../library/socket.rst:107
 msgid ""
 "*scope* is one of :const:`TIPC_ZONE_SCOPE`, :const:`TIPC_CLUSTER_SCOPE`, "
 "and :const:`TIPC_NODE_SCOPE`."
 msgstr ""
+"*scope* ist eines von :const:`TIPC_ZONE_SCOPE`, :const:`TIPC_CLUSTER_SCOPE` "
+"und :const:`TIPC_NODE_SCOPE`."
 
 #: ../../library/socket.rst:109
 msgid ""
 "If *addr_type* is :const:`TIPC_ADDR_NAME`, then *v1* is the server type, "
 "*v2* is the port identifier, and *v3* should be 0."
 msgstr ""
+"Ist *addr_type* gleich :const:`TIPC_ADDR_NAME`, dann ist *v1* der Servertyp, "
+"*v2* die Port-Kennung, und *v3* sollte 0 sein."
 
 #: ../../library/socket.rst:112
 msgid ""
 "If *addr_type* is :const:`TIPC_ADDR_NAMESEQ`, then *v1* is the server type, "
 "*v2* is the lower port number, and *v3* is the upper port number."
 msgstr ""
+"Ist *addr_type* gleich :const:`TIPC_ADDR_NAMESEQ`, dann ist *v1* der "
+"Servertyp, *v2* die untere Portnummer und *v3* die obere Portnummer."
 
 #: ../../library/socket.rst:115
 msgid ""
 "If *addr_type* is :const:`TIPC_ADDR_ID`, then *v1* is the node, *v2* is the "
 "reference, and *v3* should be set to 0."
 msgstr ""
+"Ist *addr_type* gleich :const:`TIPC_ADDR_ID`, dann ist *v1* der Knoten, *v2* "
+"die Referenz, und *v3* sollte auf 0 gesetzt werden."
 
 #: ../../library/socket.rst:118
 msgid ""
@@ -234,6 +307,11 @@ msgid ""
 "``'can0'``. The network interface name ``''`` can be used to receive packets "
 "from all network interfaces of this family."
 msgstr ""
+"Für die Adressfamilie :const:`AF_CAN` wird ein Tupel ``(interface, )`` "
+"verwendet, wobei *interface* ein String ist, der einen "
+"Netzwerkschnittstellennamen wie ``'can0'`` darstellt. Mit dem "
+"Netzwerkschnittstellennamen ``''`` lassen sich Pakete von allen "
+"Netzwerkschnittstellen dieser Familie empfangen."
 
 #: ../../library/socket.rst:123
 msgid ""
@@ -241,6 +319,9 @@ msgid ""
 "tx_addr)`` where both additional parameters are unsigned long integer that "
 "represent a CAN identifier (standard or extended)."
 msgstr ""
+"Das Protokoll :const:`CAN_ISOTP` verlangt ein Tupel ``(interface, rx_addr, "
+"tx_addr)``, wobei beide zusätzlichen Parameter vorzeichenlose Long-"
+"Ganzzahlen sind, die eine CAN-Kennung (Standard oder erweitert) darstellen."
 
 #: ../../library/socket.rst:126
 msgid ""
@@ -249,6 +330,10 @@ msgid ""
 "the ECU name, a 32-bit unsigned integer representing the Parameter Group "
 "Number (PGN), and an 8-bit integer representing the address."
 msgstr ""
+"Das Protokoll :const:`CAN_J1939` verlangt ein Tupel ``(interface, name, pgn, "
+"addr)``, wobei die zusätzlichen Parameter eine vorzeichenlose 64-Bit-"
+"Ganzzahl für den ECU-Namen, eine vorzeichenlose 32-Bit-Ganzzahl für die "
+"Parameter Group Number (PGN) und eine 8-Bit-Ganzzahl für die Adresse sind."
 
 #: ../../library/socket.rst:131
 msgid ""
@@ -258,31 +343,42 @@ msgid ""
 "and unit number of the kernel control are known or if a registered ID is "
 "used."
 msgstr ""
+"Für das Protokoll :const:`SYSPROTO_CONTROL` der Familie :const:`PF_SYSTEM` "
+"wird ein String oder ein Tupel ``(id, unit)`` verwendet. Der String ist der "
+"Name einer Kernel-Steuerung mit dynamisch zugewiesener ID. Das Tupel kann "
+"verwendet werden, wenn ID und Unit-Nummer der Kernel-Steuerung bekannt sind "
+"oder wenn eine registrierte ID verwendet wird."
 
 #: ../../library/socket.rst:139
 msgid ""
 ":const:`AF_BLUETOOTH` supports the following protocols and address formats:"
 msgstr ""
+":const:`AF_BLUETOOTH` unterstützt die folgenden Protokolle und Adressformate:"
 
 #: ../../library/socket.rst:142
 msgid ""
 ":const:`BTPROTO_L2CAP` accepts a tuple ``(bdaddr, psm[, cid[, "
 "bdaddr_type]])`` where:"
 msgstr ""
+":const:`BTPROTO_L2CAP` akzeptiert ein Tupel ``(bdaddr, psm[, cid[, "
+"bdaddr_type]])``, wobei gilt:"
 
 #: ../../library/socket.rst:145
 msgid "``bdaddr`` is a string specifying the Bluetooth address."
-msgstr ""
+msgstr "``bdaddr`` ist ein String, der die Bluetooth-Adresse angibt."
 
 #: ../../library/socket.rst:146
 msgid "``psm`` is an integer specifying the Protocol/Service Multiplexer."
 msgstr ""
+"``psm`` ist eine Ganzzahl, die den Protocol/Service Multiplexer angibt."
 
 #: ../../library/socket.rst:147
 msgid ""
 "``cid`` is an optional integer specifying the Channel Identifier. If not "
 "given, defaults to zero."
 msgstr ""
+"``cid`` ist eine optionale Ganzzahl, die die Kanalkennung angibt. Wird sie "
+"nicht angegeben, ist der Standard null."
 
 #: ../../library/socket.rst:149
 msgid ""
@@ -290,20 +386,27 @@ msgid ""
 "of :const:`BDADDR_BREDR` "
 "(default), :const:`BDADDR_LE_PUBLIC`, :const:`BDADDR_LE_RANDOM`."
 msgstr ""
+"``bdaddr_type`` ist eine optionale Ganzzahl, die den Adresstyp angibt: eines "
+"von :const:`BDADDR_BREDR` "
+"(Standard), :const:`BDADDR_LE_PUBLIC`, :const:`BDADDR_LE_RANDOM`."
 
 #: ../../library/socket.rst:153
 msgid "Added ``cid`` and ``bdaddr_type`` fields."
-msgstr ""
+msgstr "Felder ``cid`` und ``bdaddr_type`` hinzugefügt."
 
 #: ../../library/socket.rst:156
 msgid ""
 ":const:`BTPROTO_RFCOMM` accepts ``(bdaddr, channel)`` where ``bdaddr`` is "
 "the Bluetooth address as a string and ``channel`` is an integer."
 msgstr ""
+":const:`BTPROTO_RFCOMM` akzeptiert ``(bdaddr, channel)``, wobei ``bdaddr`` "
+"die Bluetooth-Adresse als String und ``channel`` eine Ganzzahl ist."
 
 #: ../../library/socket.rst:159
 msgid ":const:`BTPROTO_HCI` accepts a format that depends on your OS."
 msgstr ""
+":const:`BTPROTO_HCI` akzeptiert ein Format, das von deinem Betriebssystem "
+"abhängt."
 
 #: ../../library/socket.rst:161
 msgid ""
@@ -312,25 +415,33 @@ msgid ""
 "device, and ``channel`` is an optional integer specifying the HCI channel "
 "(:const:`HCI_CHANNEL_RAW` by default)."
 msgstr ""
+"Unter Linux akzeptiert es eine Ganzzahl ``device_id`` oder ein Tupel "
+"``(device_id, [channel])``, wobei ``device_id`` die Nummer des Bluetooth-"
+"Geräts angibt und ``channel`` eine optionale Ganzzahl ist, die den HCI-Kanal "
+"angibt (standardmäßig :const:`HCI_CHANNEL_RAW`)."
 
 #: ../../library/socket.rst:166
 msgid ""
 "On FreeBSD, NetBSD and DragonFly BSD it accepts ``bdaddr`` where ``bdaddr`` "
 "is the Bluetooth address as a string."
 msgstr ""
+"Unter FreeBSD, NetBSD und DragonFly BSD akzeptiert es ``bdaddr``, wobei "
+"``bdaddr`` die Bluetooth-Adresse als String ist."
 
 #: ../../library/socket.rst:169
 msgid "NetBSD and DragonFlyBSD support added."
-msgstr ""
+msgstr "Unterstützung für NetBSD und DragonFlyBSD hinzugefügt."
 
 #: ../../library/socket.rst:172 ../../library/socket.rst:183
 msgid "FreeBSD support added."
-msgstr ""
+msgstr "Unterstützung für FreeBSD hinzugefügt."
 
 #: ../../library/socket.rst:175
 msgid ""
 "Added ``channel`` field. ``device_id`` not packed in a tuple is now accepted."
 msgstr ""
+"Feld ``channel`` hinzugefügt. ``device_id`` wird jetzt auch ohne Tupel "
+"akzeptiert."
 
 #: ../../library/socket.rst:179
 msgid ""
@@ -338,6 +449,9 @@ msgid ""
 "address as a string or a :class:`bytes` object. (ex. ``'12:23:34:45:56:67'`` "
 "or ``b'12:23:34:45:56:67'``)"
 msgstr ""
+":const:`BTPROTO_SCO` akzeptiert ``bdaddr``, wobei ``bdaddr`` die Bluetooth-"
+"Adresse als String oder als :class:`bytes`-Objekt ist. (z. B. "
+"``'12:23:34:45:56:67'`` oder ``b'12:23:34:45:56:67'``)"
 
 #: ../../library/socket.rst:186
 msgid ""
@@ -345,26 +459,34 @@ msgid ""
 "cryptography. An algorithm socket is configured with a tuple of two to four "
 "elements ``(type, name [, feat [, mask]])``, where:"
 msgstr ""
+":const:`AF_ALG` ist eine nur unter Linux verfügbare socketbasierte "
+"Schnittstelle zur Kernel-Kryptographie. Ein Algorithmus-Socket wird mit "
+"einem Tupel aus zwei bis vier Elementen ``(type, name [, feat [, mask]])`` "
+"konfiguriert, wobei gilt:"
 
 #: ../../library/socket.rst:190
 msgid ""
 "*type* is the algorithm type as string, e.g. ``aead``, ``hash``, "
 "``skcipher`` or ``rng``."
 msgstr ""
+"*type* ist der Algorithmustyp als String, z. B. ``aead``, ``hash``, "
+"``skcipher`` oder ``rng``."
 
 #: ../../library/socket.rst:193
 msgid ""
 "*name* is the algorithm name and operation mode as string, e.g. ``sha256``, "
 "``hmac(sha256)``, ``cbc(aes)`` or ``drbg_nopr_ctr_aes256``."
 msgstr ""
+"*name* ist der Algorithmusname und Betriebsmodus als String, z. B. "
+"``sha256``, ``hmac(sha256)``, ``cbc(aes)`` oder ``drbg_nopr_ctr_aes256``."
 
 #: ../../library/socket.rst:196
 msgid "*feat* and *mask* are unsigned 32bit integers."
-msgstr ""
+msgstr "*feat* und *mask* sind vorzeichenlose 32-Bit-Ganzzahlen."
 
 #: ../../library/socket.rst:200
 msgid "Some algorithm types require more recent Kernels."
-msgstr ""
+msgstr "Manche Algorithmustypen erfordern neuere Kernel."
 
 #: ../../library/socket.rst:204
 msgid ""
@@ -372,10 +494,13 @@ msgid ""
 "hosts. The sockets are represented as a ``(CID, port)`` tuple where the "
 "context ID or CID and port are integers."
 msgstr ""
+":const:`AF_VSOCK` ermöglicht die Kommunikation zwischen virtuellen Maschinen "
+"und ihren Hosts. Die Sockets werden als Tupel ``(CID, port)`` dargestellt, "
+"wobei die Kontext-ID (CID) und der Port Ganzzahlen sind."
 
 #: ../../library/socket.rst:210
 msgid "See :manpage:`vsock(7)`"
-msgstr ""
+msgstr "Siehe :manpage:`vsock(7)`"
 
 #: ../../library/socket.rst:214
 msgid ""
@@ -383,10 +508,13 @@ msgid ""
 "addresses are represented by the tuple ``(ifname, proto[, pkttype[, hatype[, "
 "addr]]])`` where:"
 msgstr ""
+":const:`AF_PACKET` ist eine Schnittstelle auf niedriger Ebene direkt zu "
+"Netzwerkgeräten. Die Adressen werden durch das Tupel ``(ifname, proto[, "
+"pkttype[, hatype[, addr]]])`` dargestellt, wobei gilt:"
 
 #: ../../library/socket.rst:218
 msgid "*ifname* - String specifying the device name."
-msgstr ""
+msgstr "*ifname* - String, der den Gerätenamen angibt."
 
 #: ../../library/socket.rst:219
 msgid ""
@@ -394,45 +522,56 @@ msgid ""
 "all protocols, one of the :ref:`ETHERTYPE_* constants <socket-ethernet-"
 "types>` or any other Ethernet protocol number."
 msgstr ""
+"*proto* - Die Ethernet-Protokollnummer. Kann :data:`ETH_P_ALL` sein, um alle "
+"Protokolle mitzuschneiden, eine der :ref:`ETHERTYPE_*-Konstanten <socket-"
+"ethernet-types>` oder eine beliebige andere Ethernet-Protokollnummer."
 
 #: ../../library/socket.rst:223
 msgid "*pkttype* - Optional integer specifying the packet type:"
-msgstr ""
+msgstr "*pkttype* - Optionale Ganzzahl, die den Pakettyp angibt:"
 
 #: ../../library/socket.rst:225
 msgid "``PACKET_HOST`` (the default) - Packet addressed to the local host."
-msgstr ""
+msgstr "``PACKET_HOST`` (Standard) - Paket an den lokalen Host adressiert."
 
 #: ../../library/socket.rst:226
 msgid "``PACKET_BROADCAST`` - Physical-layer broadcast packet."
-msgstr ""
+msgstr "``PACKET_BROADCAST`` - Broadcast-Paket der physikalischen Schicht."
 
 #: ../../library/socket.rst:227
 msgid ""
 "``PACKET_MULTICAST`` - Packet sent to a physical-layer multicast address."
 msgstr ""
+"``PACKET_MULTICAST`` - Paket an eine Multicast-Adresse der physikalischen "
+"Schicht gesendet."
 
 #: ../../library/socket.rst:228
 msgid ""
 "``PACKET_OTHERHOST`` - Packet to some other host that has been caught by a "
 "device driver in promiscuous mode."
 msgstr ""
+"``PACKET_OTHERHOST`` - Paket an einen anderen Host, das von einem "
+"Gerätetreiber im Promiscuous-Modus abgefangen wurde."
 
 #: ../../library/socket.rst:230
 msgid ""
 "``PACKET_OUTGOING`` - Packet originating from the local host that is looped "
 "back to a packet socket."
 msgstr ""
+"``PACKET_OUTGOING`` - Paket vom lokalen Host, das an einen Paket-Socket "
+"zurückgeschleift wird."
 
 #: ../../library/socket.rst:232
 msgid "*hatype* - Optional integer specifying the ARP hardware address type."
-msgstr ""
+msgstr "*hatype* - Optionale Ganzzahl, die den ARP-Hardware-Adresstyp angibt."
 
 #: ../../library/socket.rst:233
 msgid ""
 "*addr* - Optional bytes-like object specifying the hardware physical "
 "address, whose interpretation depends on the device."
 msgstr ""
+"*addr* - Optionales bytes-ähnliches Objekt, das die physikalische Hardware-"
+"Adresse angibt. Seine Interpretation hängt vom Gerät ab."
 
 #: ../../library/socket.rst:238
 msgid ""
@@ -441,6 +580,10 @@ msgid ""
 "family is represented as a ``(node, port)`` tuple where the *node* and "
 "*port* are non-negative integers."
 msgstr ""
+":const:`AF_QIPCRTR` ist eine nur unter Linux verfügbare socketbasierte "
+"Schnittstelle zur Kommunikation mit Diensten, die auf Koprozessoren von "
+"Qualcomm-Plattformen laufen. Die Adressfamilie wird als Tupel ``(node, "
+"port)`` dargestellt, wobei *node* und *port* nicht negative Ganzzahlen sind."
 
 #: ../../library/socket.rst:247
 msgid ""
@@ -452,6 +595,14 @@ msgid ""
 "UDPLITE_RECV_CSCOV, length)`` will filter out packets which cover too little "
 "of their data. In both cases ``length`` should be in ``range(8, 2**16, 8)``."
 msgstr ""
+":const:`IPPROTO_UDPLITE` ist eine Variante von UDP, bei der du angeben "
+"kannst, welcher Teil eines Pakets von der Prüfsumme abgedeckt wird. Sie fügt "
+"zwei Socket-Optionen hinzu, die du ändern kannst. "
+"``self.setsockopt(IPPROTO_UDPLITE, UDPLITE_SEND_CSCOV, length)`` ändert, "
+"welcher Teil ausgehender Pakete von der Prüfsumme abgedeckt wird, und "
+"``self.setsockopt(IPPROTO_UDPLITE, UDPLITE_RECV_CSCOV, length)`` filtert "
+"Pakete heraus, die zu wenig ihrer Daten abdecken. In beiden Fällen sollte "
+"``length`` in ``range(8, 2**16, 8)`` liegen."
 
 #: ../../library/socket.rst:256
 msgid ""
@@ -459,6 +610,9 @@ msgid ""
 "IPPROTO_UDPLITE)`` for IPv4 or ``socket(AF_INET6, SOCK_DGRAM, "
 "IPPROTO_UDPLITE)`` for IPv6."
 msgstr ""
+"Ein solcher Socket sollte für IPv4 mit ``socket(AF_INET, SOCK_DGRAM, "
+"IPPROTO_UDPLITE)`` oder für IPv6 mit ``socket(AF_INET6, SOCK_DGRAM, "
+"IPPROTO_UDPLITE)`` erzeugt werden."
 
 #: ../../library/socket.rst:264
 msgid ""
@@ -467,6 +621,10 @@ msgid ""
 "represented as a ``(vm_id, service_id)`` tuple where the ``vm_id`` and "
 "``service_id`` are UUID strings."
 msgstr ""
+":const:`AF_HYPERV` ist eine nur unter Windows verfügbare socketbasierte "
+"Schnittstelle zur Kommunikation mit Hyper-V-Hosts und -Gästen. Die "
+"Adressfamilie wird als Tupel ``(vm_id, service_id)`` dargestellt, wobei "
+"``vm_id`` und ``service_id`` UUID-Strings sind."
 
 #: ../../library/socket.rst:269
 msgid ""
@@ -474,30 +632,37 @@ msgid ""
 "values if the target is not a specific virtual machine. Known VMID constants "
 "defined on ``socket`` are:"
 msgstr ""
+"``vm_id`` ist die Kennung der virtuellen Maschine oder eine Menge bekannter "
+"VMID-Werte, wenn das Ziel keine bestimmte virtuelle Maschine ist. In "
+"``socket`` definierte bekannte VMID-Konstanten sind:"
 
 #: ../../library/socket.rst:273
 msgid "``HV_GUID_ZERO``"
-msgstr ""
+msgstr "``HV_GUID_ZERO``"
 
 #: ../../library/socket.rst:274
 msgid "``HV_GUID_BROADCAST``"
-msgstr ""
+msgstr "``HV_GUID_BROADCAST``"
 
 #: ../../library/socket.rst:275
 msgid ""
 "``HV_GUID_WILDCARD`` - Used to bind on itself and accept connections from "
 "all partitions."
 msgstr ""
+"``HV_GUID_WILDCARD`` - Wird verwendet, um an sich selbst zu binden und "
+"Verbindungen von allen Partitionen anzunehmen."
 
 #: ../../library/socket.rst:277
 msgid ""
 "``HV_GUID_CHILDREN`` - Used to bind on itself and accept connection from "
 "child partitions."
 msgstr ""
+"``HV_GUID_CHILDREN`` - Wird verwendet, um an sich selbst zu binden und "
+"Verbindungen von untergeordneten Partitionen anzunehmen."
 
 #: ../../library/socket.rst:279
 msgid "``HV_GUID_LOOPBACK`` - Used as a target to itself."
-msgstr ""
+msgstr "``HV_GUID_LOOPBACK`` - Wird als Ziel auf sich selbst verwendet."
 
 #: ../../library/socket.rst:280
 msgid ""
@@ -505,10 +670,13 @@ msgid ""
 "partition. When used as an address target it will connect to the parent "
 "partition."
 msgstr ""
+"``HV_GUID_PARENT`` - Beim Binden werden Verbindungen von der übergeordneten "
+"Partition angenommen. Als Adressziel wird eine Verbindung zur übergeordneten "
+"Partition hergestellt."
 
 #: ../../library/socket.rst:283
 msgid "The ``service_id`` is the service identifier of the registered service."
-msgstr ""
+msgstr "``service_id`` ist die Dienstkennung des registrierten Dienstes."
 
 #: ../../library/socket.rst:287
 msgid ""
@@ -519,6 +687,13 @@ msgid ""
 "results from DNS resolution and/or the host configuration.  For "
 "deterministic behavior use a numeric address in *host* portion."
 msgstr ""
+"Verwendest du im *host*-Teil einer IPv4/v6-Socket-Adresse einen Hostnamen, "
+"kann das Programm nicht deterministisches Verhalten zeigen, da Python die "
+"erste von der DNS-Auflösung zurückgegebene Adresse verwendet. Die Socket-"
+"Adresse wird je nach Ergebnis der DNS-Auflösung und/oder der Host-"
+"Konfiguration unterschiedlich in eine tatsächliche IPv4/v6-Adresse "
+"aufgelöst. Für deterministisches Verhalten verwende im *host*-Teil eine "
+"numerische Adresse."
 
 #: ../../library/socket.rst:294
 msgid ""
@@ -526,6 +701,10 @@ msgid ""
 "types and out-of-memory conditions can be raised. Errors related to socket "
 "or address semantics raise :exc:`OSError` or one of its subclasses."
 msgstr ""
+"Alle Fehler lösen Ausnahmen aus. Die normalen Ausnahmen für ungültige "
+"Argumenttypen und Speichermangel können ausgelöst werden. Fehler im "
+"Zusammenhang mit der Semantik von Sockets oder Adressen lösen :exc:`OSError` "
+"oder eine ihrer Unterklassen aus."
 
 #: ../../library/socket.rst:299
 msgid ""
@@ -533,14 +712,17 @@ msgid ""
 "generalization of this based on timeouts is supported "
 "through :meth:`~socket.settimeout`."
 msgstr ""
+"Der nicht blockierende Modus wird über :meth:`~socket.setblocking` "
+"unterstützt. Eine darauf aufbauende Verallgemeinerung mit Timeouts wird "
+"über :meth:`~socket.settimeout` unterstützt."
 
 #: ../../library/socket.rst:305
 msgid "Module contents"
-msgstr ""
+msgstr "Modulinhalt"
 
 #: ../../library/socket.rst:307
 msgid "The module :mod:`!socket` exports the following elements."
-msgstr ""
+msgstr "Das Modul :mod:`!socket` exportiert die folgenden Elemente."
 
 #: ../../library/socket.rst:311
 msgid "Exceptions"
@@ -548,11 +730,12 @@ msgstr "Ausnahmen"
 
 #: ../../library/socket.rst:315
 msgid "A deprecated alias of :exc:`OSError`."
-msgstr ""
+msgstr "Ein veralteter Alias für :exc:`OSError`."
 
 #: ../../library/socket.rst:317
 msgid "Following :pep:`3151`, this class was made an alias of :exc:`OSError`."
 msgstr ""
+"Gemäß :pep:`3151` wurde diese Klasse zu einem Alias für :exc:`OSError`."
 
 #: ../../library/socket.rst:323
 msgid ""
@@ -564,11 +747,18 @@ msgid ""
 "represents the description of *h_errno*, as returned by "
 "the :c:func:`hstrerror` C function."
 msgstr ""
+"Diese Unterklasse von :exc:`OSError` wird bei adressbezogenen Fehlern "
+"ausgelöst, also bei Funktionen, die in der POSIX-C-API *h_errno* verwenden, "
+"darunter :func:`gethostbyname_ex` und :func:`gethostbyaddr`. Der zugehörige "
+"Wert ist ein Paar ``(h_errno, string)``, das einen von einem "
+"Bibliotheksaufruf zurückgegebenen Fehler darstellt. *h_errno* ist ein "
+"numerischer Wert, während *string* die Beschreibung von *h_errno* darstellt, "
+"wie sie die C-Funktion :c:func:`hstrerror` zurückgibt."
 
 #: ../../library/socket.rst:331 ../../library/socket.rst:344
 #: ../../library/socket.rst:357
 msgid "This class was made a subclass of :exc:`OSError`."
-msgstr ""
+msgstr "Diese Klasse wurde zu einer Unterklasse von :exc:`OSError`."
 
 #: ../../library/socket.rst:336
 msgid ""
@@ -579,10 +769,17 @@ msgid ""
 "by the :c:func:`gai_strerror` C function.  The numeric *error* value will "
 "match one of the :const:`!EAI_\\*` constants defined in this module."
 msgstr ""
+"Diese Unterklasse von :exc:`OSError` wird von :func:`getaddrinfo` "
+"und :func:`getnameinfo` bei adressbezogenen Fehlern ausgelöst. Der "
+"zugehörige Wert ist ein Paar ``(error, string)``, das einen von einem "
+"Bibliotheksaufruf zurückgegebenen Fehler darstellt. *string* stellt die "
+"Beschreibung von *error* dar, wie sie die C-Funktion :c:func:`gai_strerror` "
+"zurückgibt. Der numerische Wert *error* entspricht einer der in diesem Modul "
+"definierten Konstanten :const:`!EAI_\\*`."
 
 #: ../../library/socket.rst:349
 msgid "A deprecated alias of :exc:`TimeoutError`."
-msgstr ""
+msgstr "Ein veralteter Alias für :exc:`TimeoutError`."
 
 #: ../../library/socket.rst:351
 msgid ""
@@ -592,20 +789,27 @@ msgid ""
 "through :func:`~socket.setdefaulttimeout`).  The accompanying value is a "
 "string whose value is currently always \"timed out\"."
 msgstr ""
+"Diese Unterklasse von :exc:`OSError` wird ausgelöst, wenn bei einem Socket "
+"ein Timeout auftritt, für den Timeouts durch einen vorherigen Aufruf "
+"von :meth:`~socket.settimeout` (oder implizit "
+"über :func:`~socket.setdefaulttimeout`) aktiviert wurden. Der zugehörige "
+"Wert ist ein String, dessen Wert derzeit immer \"timed out\" ist."
 
 #: ../../library/socket.rst:360
 msgid "This class was made an alias of :exc:`TimeoutError`."
-msgstr ""
+msgstr "Diese Klasse wurde zu einem Alias für :exc:`TimeoutError`."
 
 #: ../../library/socket.rst:365
 msgid "Constants"
-msgstr ""
+msgstr "Konstanten"
 
 #: ../../library/socket.rst:367
 msgid ""
 "The AF_* and SOCK_* constants are now :class:`AddressFamily` "
 "and :class:`SocketKind` :class:`.IntEnum` collections."
 msgstr ""
+"Die Konstanten AF_* und SOCK_* sind jetzt :class:`.IntEnum`-"
+"Sammlungen :class:`AddressFamily` und :class:`SocketKind`."
 
 #: ../../library/socket.rst:376
 msgid ""
@@ -614,6 +818,10 @@ msgid ""
 "is not defined then this protocol is unsupported.  More constants may be "
 "available depending on the system."
 msgstr ""
+"Diese Konstanten stellen die Adress- (und Protokoll-)Familien dar, die als "
+"erstes Argument von :func:`~socket.socket` verwendet werden. Ist die "
+"Konstante :const:`AF_UNIX` nicht definiert, wird dieses Protokoll nicht "
+"unterstützt. Je nach System können weitere Konstanten verfügbar sein."
 
 #: ../../library/socket.rst:383
 msgid ""
@@ -621,6 +829,9 @@ msgid ""
 "addresses for any address family (either IPv4, IPv6, or any other) that can "
 "be used."
 msgstr ""
+":const:`AF_UNSPEC` bedeutet, dass :func:`getaddrinfo` Socket-Adressen für "
+"jede verwendbare Adressfamilie (IPv4, IPv6 oder eine andere) zurückgeben "
+"soll."
 
 #: ../../library/socket.rst:393
 msgid ""
@@ -629,6 +840,10 @@ msgid ""
 "system. (Only :const:`SOCK_STREAM` and :const:`SOCK_DGRAM` appear to be "
 "generally useful.)"
 msgstr ""
+"Diese Konstanten stellen die Socket-Typen dar, die als zweites Argument "
+"von :func:`~socket.socket` verwendet werden. Je nach System können weitere "
+"Konstanten verfügbar sein. (Nur :const:`SOCK_STREAM` und :const:`SOCK_DGRAM` "
+"scheinen allgemein nützlich zu sein.)"
 
 #: ../../library/socket.rst:401
 msgid ""
@@ -636,12 +851,17 @@ msgid ""
 "allow you to set some flags atomically (thus avoiding possible race "
 "conditions and the need for separate calls)."
 msgstr ""
+"Diese beiden Konstanten können, sofern definiert, mit den Socket-Typen "
+"kombiniert werden und ermöglichen es, einige Flags atomar zu setzen (wodurch "
+"mögliche Race Conditions und separate Aufrufe vermieden werden)."
 
 #: ../../library/socket.rst:407
 msgid ""
 "`Secure File Descriptor Handling <https://udrepper.livejournal.com/"
 "20407.html>`_ for a more thorough explanation."
 msgstr ""
+"`Secure File Descriptor Handling <https://udrepper.livejournal.com/"
+"20407.html>`_ für eine ausführlichere Erklärung."
 
 #: ../../library/socket.rst:431
 msgid ""
@@ -652,40 +872,58 @@ msgid ""
 "only those symbols that are defined in the Unix header files are defined; "
 "for a few symbols, default values are provided."
 msgstr ""
+"Viele Konstanten dieser Formen, die in der Unix-Dokumentation zu Sockets und/"
+"oder zum IP-Protokoll dokumentiert sind, sind auch im Modul socket "
+"definiert. Sie werden im Allgemeinen in Argumenten der "
+"Methoden :meth:`~socket.setsockopt` und :meth:`~socket.getsockopt` von "
+"Socket-Objekten verwendet. Meist sind nur die Symbole definiert, die in den "
+"Unix-Header-Dateien definiert sind. Für einige Symbole werden Standardwerte "
+"bereitgestellt."
 
 #: ../../library/socket.rst:438
 msgid ""
 "``SO_DOMAIN``, ``SO_PROTOCOL``, ``SO_PEERSEC``, ``SO_PASSSEC``, "
 "``TCP_USER_TIMEOUT``, ``TCP_CONGESTION`` were added."
 msgstr ""
+"``SO_DOMAIN``, ``SO_PROTOCOL``, ``SO_PEERSEC``, ``SO_PASSSEC``, "
+"``TCP_USER_TIMEOUT``, ``TCP_CONGESTION`` wurden hinzugefügt."
 
 #: ../../library/socket.rst:442
 msgid ""
 "Added support for ``TCP_FASTOPEN``, ``TCP_KEEPCNT`` on Windows platforms "
 "when available."
 msgstr ""
+"Unterstützung für ``TCP_FASTOPEN``, ``TCP_KEEPCNT`` auf Windows-Plattformen "
+"hinzugefügt, sofern verfügbar."
 
 #: ../../library/socket.rst:446
 msgid "``TCP_NOTSENT_LOWAT`` was added."
-msgstr ""
+msgstr "``TCP_NOTSENT_LOWAT`` wurde hinzugefügt."
 
 #: ../../library/socket.rst:449
 msgid ""
 "Added support for ``TCP_KEEPIDLE``, ``TCP_KEEPINTVL`` on Windows platforms "
 "when available."
 msgstr ""
+"Unterstützung für ``TCP_KEEPIDLE``, ``TCP_KEEPINTVL`` auf Windows-"
+"Plattformen hinzugefügt, sofern verfügbar."
 
 #: ../../library/socket.rst:452
 msgid ""
 "``IP_RECVTOS`` was added.  Added ``TCP_KEEPALIVE``. On MacOS this constant "
 "can be used in the same  way that ``TCP_KEEPIDLE`` is used on Linux."
 msgstr ""
+"``IP_RECVTOS`` wurde hinzugefügt. ``TCP_KEEPALIVE`` hinzugefügt. Unter MacOS "
+"kann diese Konstante genauso verwendet werden wie ``TCP_KEEPIDLE`` unter "
+"Linux."
 
 #: ../../library/socket.rst:457
 msgid ""
 "Added ``TCP_CONNECTION_INFO``. On MacOS this constant can be used in the "
 "same way that ``TCP_INFO`` is used on Linux and BSD."
 msgstr ""
+"``TCP_CONNECTION_INFO`` hinzugefügt. Unter MacOS kann diese Konstante "
+"genauso verwendet werden wie ``TCP_INFO`` unter Linux und BSD."
 
 #: ../../library/socket.rst:461
 msgid ""
@@ -702,6 +940,18 @@ msgid ""
 "``IP_BLOCK_SOURCE``, ``IP_ADD_SOURCE_MEMBERSHIP``, "
 "``IP_DROP_SOURCE_MEMBERSHIP``."
 msgstr ""
+"``SO_RTABLE`` und ``SO_USER_COOKIE`` hinzugefügt. Unter OpenBSD bzw. FreeBSD "
+"können diese Konstanten genauso verwendet werden wie ``SO_MARK`` unter "
+"Linux. Außerdem wurden fehlende TCP-Socket-Optionen von Linux hinzugefügt: "
+"``TCP_MD5SIG``, ``TCP_THIN_LINEAR_TIMEOUTS``, ``TCP_THIN_DUPACK``, "
+"``TCP_REPAIR``, ``TCP_REPAIR_QUEUE``, ``TCP_QUEUE_SEQ``, "
+"``TCP_REPAIR_OPTIONS``, ``TCP_TIMESTAMP``, ``TCP_CC_INFO``, "
+"``TCP_SAVE_SYN``, ``TCP_SAVED_SYN``, ``TCP_REPAIR_WINDOW``, "
+"``TCP_FASTOPEN_CONNECT``, ``TCP_ULP``, ``TCP_MD5SIG_EXT``, "
+"``TCP_FASTOPEN_KEY``, ``TCP_FASTOPEN_NO_COOKIE``, ``TCP_ZEROCOPY_RECEIVE``, "
+"``TCP_INQ``, ``TCP_TX_DELAY``. ``IP_PKTINFO``, ``IP_UNBLOCK_SOURCE``, "
+"``IP_BLOCK_SOURCE``, ``IP_ADD_SOURCE_MEMBERSHIP``, "
+"``IP_DROP_SOURCE_MEMBERSHIP`` hinzugefügt."
 
 #: ../../library/socket.rst:475
 msgid ""
@@ -709,22 +959,31 @@ msgid ""
 "way that ``SO_BINDTODEVICE`` is used, but with the index of a network "
 "interface instead of its name."
 msgstr ""
+"``SO_BINDTOIFINDEX`` hinzugefügt. Unter Linux kann diese Konstante genauso "
+"verwendet werden wie ``SO_BINDTODEVICE``, aber mit dem Index einer "
+"Netzwerkschnittstelle statt ihres Namens."
 
 #: ../../library/socket.rst:480
 msgid ""
 "Added missing ``IP_FREEBIND``, ``IP_RECVERR``, ``IPV6_RECVERR``, "
 "``IP_RECVTTL``, and ``IP_RECVORIGDSTADDR`` on Linux."
 msgstr ""
+"Fehlende ``IP_FREEBIND``, ``IP_RECVERR``, ``IPV6_RECVERR``, ``IP_RECVTTL`` "
+"und ``IP_RECVORIGDSTADDR`` unter Linux hinzugefügt."
 
 #: ../../library/socket.rst:484
 msgid "Added support for ``TCP_QUICKACK`` on Windows platforms when available."
 msgstr ""
+"Unterstützung für ``TCP_QUICKACK`` auf Windows-Plattformen hinzugefügt, "
+"sofern verfügbar."
 
 #: ../../library/socket.rst:487
 msgid ""
 "``IPV6_HDRINCL`` was added. Added support for ``SO_PASSRIGHTS`` on Linux "
 "platforms when available."
 msgstr ""
+"``IPV6_HDRINCL`` wurde hinzugefügt. Unterstützung für ``SO_PASSRIGHTS`` auf "
+"Linux-Plattformen hinzugefügt, sofern verfügbar."
 
 #: ../../library/socket.rst:497 ../../library/socket.rst:581
 #: ../../library/socket.rst:605
@@ -732,14 +991,16 @@ msgid ""
 "Many constants of these forms, documented in the Linux documentation, are "
 "also defined in the socket module."
 msgstr ""
+"Viele Konstanten dieser Formen, die in der Linux-Dokumentation dokumentiert "
+"sind, sind auch im Modul socket definiert."
 
 #: ../../library/socket.rst:504
 msgid "NetBSD support was added."
-msgstr ""
+msgstr "Unterstützung für NetBSD wurde hinzugefügt."
 
 #: ../../library/socket.rst:507
 msgid "Restored missing ``CAN_RAW_ERR_FILTER`` on Linux."
-msgstr ""
+msgstr "Fehlendes ``CAN_RAW_ERR_FILTER`` unter Linux wiederhergestellt."
 
 #: ../../library/socket.rst:513
 msgid ""
@@ -747,11 +1008,15 @@ msgid ""
 "protocol. Broadcast manager constants, documented in the Linux "
 "documentation, are also defined in the socket module."
 msgstr ""
+"CAN_BCM in der CAN-Protokollfamilie ist das Broadcast-Manager-Protokoll "
+"(BCM). Broadcast-Manager-Konstanten, die in der Linux-Dokumentation "
+"dokumentiert sind, sind auch im Modul socket definiert."
 
 #: ../../library/socket.rst:520
 msgid ""
 "The :data:`CAN_BCM_CAN_FD_FRAME` flag is only available on Linux >= 4.8."
 msgstr ""
+"Das Flag :data:`CAN_BCM_CAN_FD_FRAME` ist nur unter Linux >= 4.8 verfügbar."
 
 #: ../../library/socket.rst:526
 msgid ""
@@ -759,34 +1024,46 @@ msgid ""
 "This allows your application to send both CAN and CAN FD frames; however, "
 "you must accept both CAN and CAN FD frames when reading from the socket."
 msgstr ""
+"Aktiviert die Unterstützung für CAN FD in einem CAN_RAW-Socket. "
+"Standardmäßig ist sie deaktiviert. Damit kann deine Anwendung sowohl CAN- "
+"als auch CAN-FD-Frames senden. Beim Lesen vom Socket musst du dann aber auch "
+"beide Arten von Frames akzeptieren."
 
 #: ../../library/socket.rst:530 ../../library/socket.rst:541
 msgid "This constant is documented in the Linux documentation."
-msgstr ""
+msgstr "Diese Konstante ist in der Linux-Dokumentation dokumentiert."
 
 #: ../../library/socket.rst:538
 msgid ""
 "Joins the applied CAN filters such that only CAN frames that match all given "
 "CAN filters are passed to user space."
 msgstr ""
+"Verknüpft die angewendeten CAN-Filter so, dass nur CAN-Frames an den User "
+"Space weitergegeben werden, die zu allen angegebenen CAN-Filtern passen."
 
 #: ../../library/socket.rst:549
 msgid ""
 "CAN_ISOTP, in the CAN protocol family, is the ISO-TP (ISO 15765-2) protocol. "
 "ISO-TP constants, documented in the Linux documentation."
 msgstr ""
+"CAN_ISOTP in der CAN-Protokollfamilie ist das Protokoll ISO-TP (ISO "
+"15765-2). ISO-TP-Konstanten, dokumentiert in der Linux-Dokumentation."
 
 #: ../../library/socket.rst:558
 msgid ""
 "CAN_J1939, in the CAN protocol family, is the SAE J1939 protocol. J1939 "
 "constants, documented in the Linux documentation."
 msgstr ""
+"CAN_J1939 in der CAN-Protokollfamilie ist das Protokoll SAE J1939. J1939-"
+"Konstanten, dokumentiert in der Linux-Dokumentation."
 
 #: ../../library/socket.rst:569
 msgid ""
 "These two constants, documented in the FreeBSD divert(4) manual page, are "
 "also defined in the socket module."
 msgstr ""
+"Diese beiden Konstanten, dokumentiert in der FreeBSD-Handbuchseite "
+"divert(4), sind auch im Modul socket definiert."
 
 #: ../../library/socket.rst:589
 msgid ""
@@ -794,44 +1071,54 @@ msgid ""
 "*proto* for the :const:`AF_PACKET` family in order to capture every packet, "
 "regardless of protocol."
 msgstr ""
+":data:`!ETH_P_ALL` kann im Konstruktor von :class:`~socket.socket` als "
+"*proto* für die Familie :const:`AF_PACKET` verwendet werden, um unabhängig "
+"vom Protokoll jedes Paket mitzuschneiden."
 
 #: ../../library/socket.rst:593
 msgid "For more information, see the :manpage:`packet(7)` manpage."
 msgstr ""
+"Weitere Informationen findest du in der Handbuchseite :manpage:`packet(7)`."
 
 #: ../../library/socket.rst:618
 msgid ""
 "Constants for Windows' WSAIoctl(). The constants are used as arguments to "
 "the :meth:`~socket.socket.ioctl` method of socket objects."
 msgstr ""
+"Konstanten für WSAIoctl() unter Windows. Die Konstanten werden als Argumente "
+"der Methode :meth:`~socket.socket.ioctl` von Socket-Objekten verwendet."
 
 #: ../../library/socket.rst:621 ../../library/socket.rst:1738
 msgid "``SIO_LOOPBACK_FAST_PATH`` was added."
-msgstr ""
+msgstr "``SIO_LOOPBACK_FAST_PATH`` wurde hinzugefügt."
 
 #: ../../library/socket.rst:627
 msgid ""
 "TIPC related constants, matching the ones exported by the C socket API. See "
 "the TIPC documentation for more information."
 msgstr ""
+"TIPC-bezogene Konstanten, die denen der C-Socket-API entsprechen. Weitere "
+"Informationen findest du in der TIPC-Dokumentation."
 
 #: ../../library/socket.rst:634
 msgid "Constants for Linux Kernel cryptography."
-msgstr ""
+msgstr "Konstanten für die Linux-Kernel-Kryptographie."
 
 #: ../../library/socket.rst:646
 msgid "Constants for Linux host/guest communication."
-msgstr ""
+msgstr "Konstanten für die Linux-Kommunikation zwischen Host und Gast."
 
 #: ../../library/socket.rst:660
 msgid ""
 "This constant contains a boolean value which indicates if IPv6 is supported "
 "on this platform."
 msgstr ""
+"Diese Konstante enthält einen booleschen Wert, der angibt, ob IPv6 auf "
+"dieser Plattform unterstützt wird."
 
 #: ../../library/socket.rst:669
 msgid "Integer constants for use with Bluetooth addresses."
-msgstr ""
+msgstr "Ganzzahlkonstanten zur Verwendung mit Bluetooth-Adressen."
 
 #: ../../library/socket.rst:674
 msgid ""
@@ -839,30 +1126,43 @@ msgid ""
 "meanings. For example, :const:`BDADDR_ANY` can be used to indicate any "
 "address when specifying the binding socket with :const:`BTPROTO_RFCOMM`."
 msgstr ""
+"Das sind String-Konstanten mit Bluetooth-Adressen besonderer Bedeutung. Zum "
+"Beispiel kann :const:`BDADDR_ANY` verwendet werden, um beim Angeben des "
+"bindenden Sockets mit :const:`BTPROTO_RFCOMM` eine beliebige Adresse "
+"anzugeben."
 
 #: ../../library/socket.rst:683
 msgid ""
 "These constants describe the Bluetooth address type when binding or "
 "connecting a :const:`BTPROTO_L2CAP` socket."
 msgstr ""
+"Diese Konstanten beschreiben den Bluetooth-Adresstyp beim Binden oder "
+"Verbinden eines :const:`BTPROTO_L2CAP`-Sockets."
 
 #: ../../library/socket.rst:696
 msgid ""
 "Used in the level argument to the :meth:`~socket.setsockopt` "
 "and :meth:`~socket.getsockopt` methods of Bluetooth socket objects."
 msgstr ""
+"Wird im Argument level der Methoden :meth:`~socket.setsockopt` "
+"und :meth:`~socket.getsockopt` von Bluetooth-Socket-Objekten verwendet."
 
 #: ../../library/socket.rst:699
 msgid ""
 ":const:`SOL_BLUETOOTH` is only available on Linux. Other constants are "
 "available if the corresponding protocol is supported."
 msgstr ""
+":const:`SOL_BLUETOOTH` ist nur unter Linux verfügbar. Andere Konstanten sind "
+"verfügbar, wenn das entsprechende Protokoll unterstützt wird."
 
 #: ../../library/socket.rst:711
 msgid ""
 "Used in the option name and value argument to the :meth:`~socket.setsockopt` "
 "and :meth:`~socket.getsockopt` methods of Bluetooth socket objects."
 msgstr ""
+"Wird in den Argumenten für Optionsname und -wert der "
+"Methoden :meth:`~socket.setsockopt` und :meth:`~socket.getsockopt` von "
+"Bluetooth-Socket-Objekten verwendet."
 
 #: ../../library/socket.rst:714
 msgid ""
@@ -870,12 +1170,18 @@ msgid ""
 "SO_BTH_*` are only available on Windows. Other constants may be available on "
 "Linux and various BSD platforms."
 msgstr ""
+":const:`!BT_*` und :const:`L2CAP_LM` sind nur unter Linux "
+"verfügbar. :const:`!SO_BTH_*` sind nur unter Windows verfügbar. Andere "
+"Konstanten können unter Linux und verschiedenen BSD-Plattformen verfügbar "
+"sein."
 
 #: ../../library/socket.rst:726
 msgid ""
 "Option names for use with :const:`BTPROTO_HCI`. Availability and format of "
 "the option values depend on platform."
 msgstr ""
+"Optionsnamen zur Verwendung mit :const:`BTPROTO_HCI`. Verfügbarkeit und "
+"Format der Optionswerte hängen von der Plattform ab."
 
 #: ../../library/socket.rst:729
 msgid ""
@@ -883,23 +1189,31 @@ msgid ""
 "and DragonFly BSD. Added :const:`!HCI_DATA_DIR` on FreeBSD, NetBSD and "
 "DragonFly BSD."
 msgstr ""
+":const:`!SO_HCI_EVT_FILTER` und :const:`!SO_HCI_PKT_FILTER` unter NetBSD und "
+"DragonFly BSD hinzugefügt. :const:`!HCI_DATA_DIR` unter FreeBSD, NetBSD und "
+"DragonFly BSD hinzugefügt."
 
 #: ../../library/socket.rst:736
 msgid ""
 "The ``device_id`` value used to create an HCI socket that isn't specific to "
 "a single Bluetooth adapter."
 msgstr ""
+"Der Wert ``device_id``, mit dem ein HCI-Socket erzeugt wird, der nicht an "
+"einen einzelnen Bluetooth-Adapter gebunden ist."
 
 #: ../../library/socket.rst:749
 msgid ""
 "Possible values for ``channel`` field in the :const:`BTPROTO_HCI` address."
 msgstr ""
+"Mögliche Werte für das Feld ``channel`` in der :const:`BTPROTO_HCI`-Adresse."
 
 #: ../../library/socket.rst:757
 msgid ""
 "Constant for Qualcomm's IPC router protocol, used to communicate with "
 "service providing remote processors."
 msgstr ""
+"Konstante für das IPC-Router-Protokoll von Qualcomm, das zur Kommunikation "
+"mit dienstanbietenden entfernten Prozessoren verwendet wird."
 
 #: ../../library/socket.rst:766
 msgid ""
@@ -909,33 +1223,48 @@ msgid ""
 "sends for each read, SCM_CREDS2 must be then used for the latter for the "
 "message type."
 msgstr ""
+"LOCAL_CREDS und LOCAL_CREDS_PERSISTENT können mit SOCK_DGRAM- und "
+"SOCK_STREAM-Sockets verwendet werden und entsprechen SO_PASSCRED unter Linux/"
+"DragonFlyBSD. Dabei sendet LOCAL_CREDS die Anmeldedaten beim ersten Lesen, "
+"LOCAL_CREDS_PERSISTENT bei jedem Lesen. Für Letzteres muss dann SCM_CREDS2 "
+"als Nachrichtentyp verwendet werden."
 
 #: ../../library/socket.rst:779
 msgid ""
 "Constant to optimize CPU locality, to be used in conjunction "
 "with :data:`SO_REUSEPORT`."
 msgstr ""
+"Konstante zur Optimierung der CPU-Lokalität, zu verwenden zusammen "
+"mit :data:`SO_REUSEPORT`."
 
 #: ../../library/socket.rst:788
 msgid ""
 "Constant to enable duplicate address and port bindings with load balancing."
 msgstr ""
+"Konstante, um doppelte Adress- und Portbindungen mit Lastverteilung zu "
+"ermöglichen."
 
 #: ../../library/socket.rst:807
 msgid "Constants for Windows Hyper-V sockets for host/guest communications."
 msgstr ""
+"Konstanten für Windows-Hyper-V-Sockets für die Kommunikation zwischen Host "
+"und Gast."
 
 #: ../../library/socket.rst:820
 msgid ""
 "`IEEE 802.3 protocol number <https://www.iana.org/assignments/ieee-802-"
 "numbers/ieee-802-numbers.txt>`_. constants."
 msgstr ""
+"Konstanten für `IEEE-802.3-Protokollnummern <https://www.iana.org/"
+"assignments/ieee-802-numbers/ieee-802-numbers.txt>`_."
 
 #: ../../library/socket.rst:832
 msgid ""
 "These constants are used by the :meth:`~socket.socket.shutdown` method of "
 "socket objects."
 msgstr ""
+"Diese Konstanten werden von der Methode :meth:`~socket.socket.shutdown` von "
+"Socket-Objekten verwendet."
 
 #: ../../library/socket.rst:837
 msgid "Functions"
@@ -943,18 +1272,23 @@ msgstr "Funktionen"
 
 #: ../../library/socket.rst:840
 msgid "Creating sockets"
-msgstr ""
+msgstr "Sockets erzeugen"
 
 #: ../../library/socket.rst:842
 msgid ""
 "The following functions all create :ref:`socket objects <socket-objects>`."
 msgstr ""
+"Die folgenden Funktionen erzeugen alle :ref:`Socket-Objekte <socket-"
+"objects>`."
 
 #: ../../library/socket.rst:845
 msgid ""
 "The :class:`socket <socket.socket>` class constructor creates a new socket "
 "directly; see :ref:`socket-objects` for its parameters and full description."
 msgstr ""
+"Der Konstruktor der Klasse :class:`socket <socket.socket>` erzeugt direkt "
+"einen neuen Socket. Seine Parameter und eine vollständige Beschreibung "
+"findest du unter :ref:`socket-objects`."
 
 #: ../../library/socket.rst:850
 msgid ""
@@ -964,24 +1298,32 @@ msgid ""
 "is :const:`AF_UNIX` if defined on the platform; otherwise, the default "
 "is :const:`AF_INET`."
 msgstr ""
+"Erzeugt ein Paar verbundener Socket-Objekte mit der angegebenen "
+"Adressfamilie, dem Socket-Typ und der Protokollnummer. Adressfamilie, Socket-"
+"Typ und Protokollnummer sind wie bei der Funktion :func:`~socket.socket`. "
+"Die Standardfamilie ist :const:`AF_UNIX`, sofern auf der Plattform "
+"definiert, sonst :const:`AF_INET`."
 
 #: ../../library/socket.rst:855
 msgid "The newly created sockets are :ref:`non-inheritable <fd_inheritance>`."
 msgstr ""
+"Die neu erzeugten Sockets sind :ref:`nicht vererbbar <fd_inheritance>`."
 
 #: ../../library/socket.rst:857
 msgid ""
 "The returned socket objects now support the whole socket API, rather than a "
 "subset."
 msgstr ""
+"Die zurückgegebenen Socket-Objekte unterstützen jetzt die gesamte Socket-API "
+"statt nur einer Teilmenge."
 
 #: ../../library/socket.rst:861
 msgid "The returned sockets are now non-inheritable."
-msgstr ""
+msgstr "Die zurückgegebenen Sockets sind jetzt nicht vererbbar."
 
 #: ../../library/socket.rst:864
 msgid "Windows support added."
-msgstr ""
+msgstr "Unterstützung für Windows hinzugefügt."
 
 #: ../../library/socket.rst:870
 msgid ""
@@ -993,6 +1335,14 @@ msgid ""
 "succeeds.  This makes it easy to write clients that are compatible to both "
 "IPv4 and IPv6."
 msgstr ""
+"Verbindet sich mit einem TCP-Dienst, der an der Internet-Adresse *address* "
+"(einem 2-Tupel ``(host, port)``) lauscht, und gibt das Socket-Objekt zurück. "
+"Das ist eine Funktion auf höherer Ebene als :meth:`socket.connect`: Ist "
+"*host* ein nicht numerischer Hostname, versucht sie, ihn sowohl "
+"für :data:`AF_INET` als auch für :data:`AF_INET6` aufzulösen, und versucht "
+"dann nacheinander, sich mit allen möglichen Adressen zu verbinden, bis eine "
+"Verbindung gelingt. So lassen sich leicht Clients schreiben, die sowohl mit "
+"IPv4 als auch mit IPv6 kompatibel sind."
 
 #: ../../library/socket.rst:878
 msgid ""
@@ -1000,6 +1350,10 @@ msgid ""
 "instance before attempting to connect.  If no *timeout* is supplied, the "
 "global default timeout setting returned by :func:`getdefaulttimeout` is used."
 msgstr ""
+"Mit dem optionalen Parameter *timeout* wird vor dem Verbindungsversuch der "
+"Timeout der Socket-Instanz gesetzt. Wird kein *timeout* angegeben, wird die "
+"globale Standard-Timeout-Einstellung verwendet, "
+"die :func:`getdefaulttimeout` zurückgibt."
 
 #: ../../library/socket.rst:883
 msgid ""
@@ -1007,6 +1361,10 @@ msgid ""
 "socket to bind to as its source address before connecting.  If host or port "
 "are '' or 0 respectively the OS default behavior will be used."
 msgstr ""
+"Wird *source_address* angegeben, muss es ein 2-Tupel ``(host, port)`` sein, "
+"an das der Socket vor dem Verbinden als Quelladresse gebunden wird. Sind "
+"host bzw. port '' bzw. 0, wird das Standardverhalten des Betriebssystems "
+"verwendet."
 
 #: ../../library/socket.rst:887
 msgid ""
@@ -1015,20 +1373,26 @@ msgid ""
 "``True``, it is an :exc:`ExceptionGroup` containing the errors of all "
 "attempts."
 msgstr ""
+"Kann keine Verbindung hergestellt werden, wird eine Ausnahme ausgelöst. "
+"Standardmäßig ist es die Ausnahme der letzten Adresse in der Liste. Ist "
+"*all_errors* ``True``, ist es eine :exc:`ExceptionGroup` mit den Fehlern "
+"aller Versuche."
 
 #: ../../library/socket.rst:892
 msgid "*source_address* was added."
-msgstr ""
+msgstr "*source_address* wurde hinzugefügt."
 
 #: ../../library/socket.rst:895
 msgid "*all_errors* was added."
-msgstr ""
+msgstr "*all_errors* wurde hinzugefügt."
 
 #: ../../library/socket.rst:901
 msgid ""
 "Convenience function which creates a TCP socket bound to *address* (a 2-"
 "tuple ``(host, port)``) and returns the socket object."
 msgstr ""
+"Hilfsfunktion, die einen an *address* (ein 2-Tupel ``(host, port)``) "
+"gebundenen TCP-Socket erzeugt und das Socket-Objekt zurückgibt."
 
 #: ../../library/socket.rst:904
 msgid ""
@@ -1037,6 +1401,11 @@ msgid ""
 "reasonable value is chosen. *reuse_port* dictates whether to set "
 "the :data:`SO_REUSEPORT` socket option."
 msgstr ""
+"*family* sollte entweder :data:`AF_INET` oder :data:`AF_INET6` sein. "
+"*backlog* ist die an :meth:`socket.listen` übergebene Warteschlangengröße. "
+"Wird sie nicht angegeben, wird ein vernünftiger Standardwert gewählt. "
+"*reuse_port* legt fest, ob die Socket-Option :data:`SO_REUSEPORT` gesetzt "
+"wird."
 
 #: ../../library/socket.rst:909
 msgid ""
@@ -1050,6 +1419,16 @@ msgid ""
 "functionality on platforms that enable it by default (e.g. Linux). This "
 "parameter can be used in conjunction with :func:`has_dualstack_ipv6`:"
 msgstr ""
+"Ist *dualstack_ipv6* wahr, *family* gleich :data:`AF_INET6` und unterstützt "
+"die Plattform das, kann der Socket sowohl IPv4- als auch IPv6-Verbindungen "
+"annehmen, andernfalls wird :exc:`ValueError` ausgelöst. Die meisten POSIX-"
+"Plattformen und Windows sollten diese Funktionalität unterstützen. Ist sie "
+"aktiviert, ist die von :meth:`socket.getpeername` bei einer IPv4-Verbindung "
+"zurückgegebene Adresse eine IPv6-Adresse in Form einer IPv4-gemappten IPv6-"
+"Adresse. Ist *dualstack_ipv6* falsch, wird diese Funktionalität auf "
+"Plattformen, die sie standardmäßig aktivieren (z. B. Linux), ausdrücklich "
+"deaktiviert. Dieser Parameter kann zusammen mit :func:`has_dualstack_ipv6` "
+"verwendet werden:"
 
 #: ../../library/socket.rst:922
 msgid ""
@@ -1062,6 +1441,14 @@ msgid ""
 "else:\n"
 "    s = socket.create_server(addr)"
 msgstr ""
+"import socket\n"
+"\n"
+"addr = (\"\", 8080)  # all interfaces, port 8080\n"
+"if socket.has_dualstack_ipv6():\n"
+"    s = socket.create_server(addr, family=socket.AF_INET6, "
+"dualstack_ipv6=True)\n"
+"else:\n"
+"    s = socket.create_server(addr)"
 
 #: ../../library/socket.rst:931
 msgid ""
@@ -1069,12 +1456,17 @@ msgid ""
 "immediately reuse previous sockets which were bound on the same *address* "
 "and remained in TIME_WAIT state."
 msgstr ""
+"Auf POSIX-Plattformen wird die Socket-Option :data:`SO_REUSEADDR` gesetzt, "
+"um frühere Sockets, die an dieselbe *address* gebunden waren und im Zustand "
+"TIME_WAIT verblieben sind, sofort wiederverwenden zu können."
 
 #: ../../library/socket.rst:939
 msgid ""
 "Return ``True`` if the platform supports creating a TCP socket which can "
 "handle both IPv4 and IPv6 connections."
 msgstr ""
+"Gibt ``True`` zurück, wenn die Plattform das Erzeugen eines TCP-Sockets "
+"unterstützt, der sowohl IPv4- als auch IPv6-Verbindungen verarbeiten kann."
 
 #: ../../library/socket.rst:946
 msgid ""
@@ -1088,29 +1480,45 @@ msgid ""
 "standard input or output (such as a server started by the Unix inet "
 "daemon).  The socket is assumed to be in blocking mode."
 msgstr ""
+"Dupliziert den Dateideskriptor *fd* (eine Ganzzahl, wie sie die "
+"Methode :meth:`~io.IOBase.fileno` eines Dateiobjekts zurückgibt) und erzeugt "
+"aus dem Ergebnis ein Socket-Objekt. Adressfamilie, Socket-Typ und "
+"Protokollnummer sind wie bei der Funktion :func:`~socket.socket`. Der "
+"Dateideskriptor sollte auf einen Socket verweisen, das wird aber nicht "
+"geprüft --- spätere Operationen auf dem Objekt können fehlschlagen, wenn der "
+"Dateideskriptor ungültig ist. Diese Funktion wird selten benötigt, kann aber "
+"verwendet werden, um Socket-Optionen eines Sockets abzufragen oder zu "
+"setzen, der einem Programm als Standardeingabe oder -ausgabe übergeben wurde "
+"(etwa einem vom Unix-inet-Daemon gestarteten Server). Es wird angenommen, "
+"dass sich der Socket im blockierenden Modus befindet."
 
 #: ../../library/socket.rst:955 ../../library/socket.rst:1502
 #: ../../library/socket.rst:1557 ../../library/socket.rst:1651
 msgid "The newly created socket is :ref:`non-inheritable <fd_inheritance>`."
-msgstr ""
+msgstr "Der neu erzeugte Socket ist :ref:`nicht vererbbar <fd_inheritance>`."
 
 #: ../../library/socket.rst:957 ../../library/socket.rst:1513
 msgid "The returned socket is now non-inheritable."
-msgstr ""
+msgstr "Der zurückgegebene Socket ist jetzt nicht vererbbar."
 
 #: ../../library/socket.rst:963
 msgid ""
 "Instantiate a socket from data obtained from the :meth:`socket.share` "
 "method.  The socket is assumed to be in blocking mode."
 msgstr ""
+"Instanziiert einen Socket aus Daten, die von der "
+"Methode :meth:`socket.share` stammen. Es wird angenommen, dass sich der "
+"Socket im blockierenden Modus befindet."
 
 #: ../../library/socket.rst:972
 msgid "Other functions"
-msgstr ""
+msgstr "Weitere Funktionen"
 
 #: ../../library/socket.rst:974
 msgid "The :mod:`!socket` module also offers various network-related services:"
 msgstr ""
+"Das Modul :mod:`!socket` bietet außerdem verschiedene netzwerkbezogene "
+"Dienste:"
 
 #: ../../library/socket.rst:979
 msgid ""
@@ -1118,11 +1526,16 @@ msgid ""
 "sockets. On some platforms (most notably Windows) :func:`os.close` does not "
 "work for socket file descriptors."
 msgstr ""
+"Schließt einen Socket-Dateideskriptor. Das ist wie :func:`os.close`, aber "
+"für Sockets. Auf manchen Plattformen (vor allem Windows) "
+"funktioniert :func:`os.close` nicht für Socket-Dateideskriptoren."
 
 #: ../../library/socket.rst:987
 msgid ""
 "This function wraps the C function ``getaddrinfo`` of the underlying system."
 msgstr ""
+"Diese Funktion umhüllt die C-Funktion ``getaddrinfo`` des zugrunde liegenden "
+"Systems."
 
 #: ../../library/socket.rst:989
 msgid ""
@@ -1133,6 +1546,13 @@ msgid ""
 "numeric port number or ``None``.  By passing ``None`` as the value of *host* "
 "and *port*, you can pass ``NULL`` to the underlying C API."
 msgstr ""
+"Übersetzt das Argument *host*/*port* in eine Folge von 5-Tupeln, die alle "
+"nötigen Argumente zum Erzeugen eines mit diesem Dienst verbundenen Sockets "
+"enthalten. *host* ist ein Domainname, eine String-Darstellung einer IPv4/v6-"
+"Adresse oder ``None``. *port* ist ein String-Dienstname wie ``'http'``, eine "
+"numerische Portnummer oder ``None``. Übergibst du ``None`` als Wert von "
+"*host* und *port*, kannst du ``NULL`` an die zugrunde liegende C-API "
+"übergeben."
 
 #: ../../library/socket.rst:996
 msgid ""
@@ -1141,6 +1561,10 @@ msgid ""
 "their default values (:data:`AF_UNSPEC`, 0, and 0, respectively) to not "
 "limit the results. See the note below for details."
 msgstr ""
+"Die Argumente *family*, *type* und *proto* können optional angegeben werden, "
+"um Optionen bereitzustellen und die Liste der zurückgegebenen Adressen "
+"einzuschränken. Übergib ihre Standardwerte (:data:`AF_UNSPEC`, 0 bzw. 0), um "
+"die Ergebnisse nicht einzuschränken. Einzelheiten siehe den Hinweis unten."
 
 #: ../../library/socket.rst:1001
 msgid ""
@@ -1149,14 +1573,19 @@ msgid ""
 "example, :const:`AI_NUMERICHOST` will disable domain name resolution and "
 "will raise an error if *host* is a domain name."
 msgstr ""
+"Das Argument *flags* kann eine oder mehrere der ``AI_*``-Konstanten sein und "
+"beeinflusst, wie Ergebnisse berechnet und zurückgegeben werden. Zum Beispiel "
+"deaktiviert :const:`AI_NUMERICHOST` die Auflösung von Domainnamen und löst "
+"einen Fehler aus, wenn *host* ein Domainname ist."
 
 #: ../../library/socket.rst:1006
 msgid "The function returns a list of 5-tuples with the following structure:"
 msgstr ""
+"Die Funktion gibt eine Liste von 5-Tupeln mit folgender Struktur zurück:"
 
 #: ../../library/socket.rst:1008
 msgid "``(family, type, proto, canonname, sockaddr)``"
-msgstr ""
+msgstr "``(family, type, proto, canonname, sockaddr)``"
 
 #: ../../library/socket.rst:1010
 msgid ""
@@ -1168,26 +1597,38 @@ msgid ""
 "format depends on the returned *family* and flags Python was compiled with, "
 "and is meant to be passed to the :meth:`socket.connect` method."
 msgstr ""
+"In diesen Tupeln sind *family*, *type* und *proto* Ganzzahlen und dafür "
+"gedacht, an die Funktion :func:`~socket.socket` übergeben zu werden. "
+"*canonname* ist ein String mit dem kanonischen Namen von *host*, "
+"wenn :const:`AI_CANONNAME` im Argument *flags* enthalten ist, sonst ist "
+"*canonname* leer. *sockaddr* ist ein Tupel, das eine Socket-Adresse "
+"beschreibt. Sein Format hängt von der zurückgegebenen *family* und den Flags "
+"ab, mit denen Python kompiliert wurde, und es ist dafür gedacht, an die "
+"Methode :meth:`socket.connect` übergeben zu werden."
 
 #: ../../library/socket.rst:1018
 msgid "*sockaddr* can be one of the following:"
-msgstr ""
+msgstr "*sockaddr* kann eines der folgenden sein:"
 
 #: ../../library/socket.rst:1020
 msgid "a ``(address, port)`` 2-tuple for :const:`AF_INET`"
-msgstr ""
+msgstr "ein 2-Tupel ``(address, port)`` für :const:`AF_INET`"
 
 #: ../../library/socket.rst:1021
 msgid ""
 "a ``(address, port, flowinfo, scope_id)`` 4-tuple for :const:`AF_INET6` if "
 "Python was compiled with ``--enable-ipv6`` (the default)"
 msgstr ""
+"ein 4-Tupel ``(address, port, flowinfo, scope_id)`` für :const:`AF_INET6`, "
+"wenn Python mit ``--enable-ipv6`` (Standard) kompiliert wurde"
 
 #: ../../library/socket.rst:1023
 msgid ""
 "a 2-tuple containing raw data for :const:`AF_INET6` if Python was compiled "
 "with ``--disable-ipv6``"
 msgstr ""
+"ein 2-Tupel mit Rohdaten für :const:`AF_INET6`, wenn Python mit ``--disable-"
+"ipv6`` kompiliert wurde"
 
 #: ../../library/socket.rst:1028
 msgid ""
@@ -1197,12 +1638,19 @@ msgid ""
 "*proto* (e.g. :data:`IPPROTO_TCP` or :data:`IPPROTO_UDP`) that your "
 "application can handle."
 msgstr ""
+"Willst du die Ergebnisse von :func:`!getaddrinfo` zum Erzeugen eines Sockets "
+"verwenden (statt z. B. *canonname* abzufragen), solltest du die Ergebnisse "
+"auf einen *type* (z. B. :data:`SOCK_STREAM` oder :data:`SOCK_DGRAM`) und/"
+"oder ein *proto* (z. B. :data:`IPPROTO_TCP` oder :data:`IPPROTO_UDP`) "
+"einschränken, den bzw. das deine Anwendung verarbeiten kann."
 
 #: ../../library/socket.rst:1034
 msgid ""
 "The behavior with default values of *family*, *type*, *proto* and *flags* is "
 "system-specific."
 msgstr ""
+"Das Verhalten mit den Standardwerten von *family*, *type*, *proto* und "
+"*flags* ist systemabhängig."
 
 #: ../../library/socket.rst:1037
 msgid ""
@@ -1213,6 +1661,13 @@ msgid ""
 "and/or *proto* can help eliminate unsuccessful or unusable connection "
 "attempts."
 msgstr ""
+"Viele Systeme (zum Beispiel die meisten Linux-Konfigurationen) geben eine "
+"sortierte Liste aller passenden Adressen zurück. Diese Adressen sollten im "
+"Allgemeinen der Reihe nach probiert werden, bis eine Verbindung gelingt "
+"(eventuell auch parallel, zum Beispiel mit einem `Happy Eyeballs`_-"
+"Algorithmus). In diesen Fällen kann das Einschränken von *type* und/oder "
+"*proto* helfen, erfolglose oder unbrauchbare Verbindungsversuche zu "
+"vermeiden."
 
 #: ../../library/socket.rst:1044
 msgid ""
@@ -1220,12 +1675,18 @@ msgid ""
 "was reported on Solaris and AIX configurations.) On these systems, limiting "
 "the *type* and/or *proto* helps ensure that this address is usable."
 msgstr ""
+"Manche Systeme geben jedoch nur eine einzige Adresse zurück. (Das wurde zum "
+"Beispiel für Solaris- und AIX-Konfigurationen berichtet.) Auf diesen "
+"Systemen hilft das Einschränken von *type* und/oder *proto* sicherzustellen, "
+"dass diese Adresse verwendbar ist."
 
 #: ../../library/socket.rst:1049
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.getaddrinfo`` with "
 "arguments ``host``, ``port``, ``family``, ``type``, ``protocol``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.getaddrinfo`` mit den "
+"Argumenten ``host``, ``port``, ``family``, ``type``, ``protocol`` aus."
 
 #: ../../library/socket.rst:1051
 msgid ""
@@ -1233,6 +1694,9 @@ msgid ""
 "connection to ``example.org`` on port 80 (results may differ on your system "
 "if IPv6 isn't enabled)::"
 msgstr ""
+"Das folgende Beispiel ruft Adressinformationen für eine hypothetische TCP-"
+"Verbindung zu ``example.org`` auf Port 80 ab (die Ergebnisse können auf "
+"deinem System abweichen, wenn IPv6 nicht aktiviert ist)::"
 
 #: ../../library/socket.rst:1055
 msgid ""
@@ -1242,20 +1706,28 @@ msgid ""
 " (socket.AF_INET, socket.SOCK_STREAM,\n"
 " 6, '', ('93.184.216.34', 80))]"
 msgstr ""
+">>> socket.getaddrinfo(\"example.org\", 80, proto=socket.IPPROTO_TCP)\n"
+"[(socket.AF_INET6, socket.SOCK_STREAM,\n"
+" 6, '', ('2606:2800:220:1:248:1893:25c8:1946', 80, 0, 0)),\n"
+" (socket.AF_INET, socket.SOCK_STREAM,\n"
+" 6, '', ('93.184.216.34', 80))]"
 
 #: ../../library/socket.rst:1061
 msgid "parameters can now be passed using keyword arguments."
-msgstr ""
+msgstr "Parameter können jetzt als Schlüsselwortargumente übergeben werden."
 
 #: ../../library/socket.rst:1064
 msgid ""
 "for IPv6 multicast addresses, string representing an address will not "
 "contain ``%scope_id`` part."
 msgstr ""
+"Bei IPv6-Multicast-Adressen enthält ein String, der eine Adresse darstellt, "
+"keinen Teil ``%scope_id``."
 
 #: ../../library/socket.rst:1068
 msgid "Null characters are now rejected in the *host* and *port* parameters."
 msgstr ""
+"Nullzeichen werden in den Parametern *host* und *port* jetzt abgelehnt."
 
 #: ../../library/socket.rst:1075
 msgid ""
@@ -1267,6 +1739,14 @@ msgid ""
 "was provided, it is returned unchanged.  If *name* was empty or equal to "
 "``'0.0.0.0'``, the hostname from :func:`gethostname` is returned."
 msgstr ""
+"Gibt einen vollqualifizierten Domainnamen für *name* zurück. Wird *name* "
+"weggelassen oder ist er leer, wird er als lokaler Host interpretiert. Um den "
+"vollqualifizierten Namen zu finden, wird der von :func:`gethostbyaddr` "
+"zurückgegebene Hostname geprüft, gefolgt von Aliassen für den Host, falls "
+"vorhanden. Der erste Name, der einen Punkt enthält, wird ausgewählt. Ist "
+"kein vollqualifizierter Domainname verfügbar und wurde *name* angegeben, "
+"wird er unverändert zurückgegeben. War *name* leer oder gleich "
+"``'0.0.0.0'``, wird der Hostname von :func:`gethostname` zurückgegeben."
 
 #: ../../library/socket.rst:1086
 msgid ""
@@ -1277,12 +1757,20 @@ msgid ""
 "resolution, and :func:`getaddrinfo` should be used instead for IPv4/v6 dual "
 "stack support."
 msgstr ""
+"Übersetzt einen Hostnamen in das IPv4-Adressformat. Die IPv4-Adresse wird "
+"als String wie ``'100.50.200.5'`` zurückgegeben. Ist der Hostname selbst "
+"eine IPv4-Adresse, wird er unverändert zurückgegeben. Eine vollständigere "
+"Schnittstelle findest du bei :func:`gethostbyname_ex`. :func:`gethostbyname` "
+"unterstützt keine IPv6-Namensauflösung. Für Dual-Stack-Unterstützung von "
+"IPv4/v6 sollte stattdessen :func:`getaddrinfo` verwendet werden."
 
 #: ../../library/socket.rst:1092 ../../library/socket.rst:1108
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.gethostbyname`` with "
 "argument ``hostname``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.gethostbyname`` mit dem "
+"Argument ``hostname`` aus."
 
 #: ../../library/socket.rst:1099
 msgid ""
@@ -1295,24 +1783,39 @@ msgid ""
 "resolution, and :func:`getaddrinfo` should be used instead for IPv4/v6 dual "
 "stack support."
 msgstr ""
+"Übersetzt einen Hostnamen in das IPv4-Adressformat, erweiterte "
+"Schnittstelle. Gibt ein 3-Tupel ``(hostname, aliaslist, ipaddrlist)`` "
+"zurück, wobei *hostname* der primäre Hostname des Hosts ist, *aliaslist* "
+"eine (möglicherweise leere) Liste alternativer Hostnamen für dieselbe "
+"Adresse und *ipaddrlist* eine Liste von IPv4-Adressen für dieselbe "
+"Schnittstelle auf demselben Host (oft, aber nicht immer eine einzige "
+"Adresse). :func:`gethostbyname_ex` unterstützt keine IPv6-Namensauflösung. "
+"Für Dual-Stack-Unterstützung von IPv4/v6 sollte "
+"stattdessen :func:`getaddrinfo` verwendet werden."
 
 #: ../../library/socket.rst:1115
 msgid ""
 "Return a string containing the hostname of the machine where  the Python "
 "interpreter is currently executing."
 msgstr ""
+"Gibt einen String mit dem Hostnamen der Maschine zurück, auf der der Python-"
+"Interpreter gerade läuft."
 
 #: ../../library/socket.rst:1118
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.gethostname`` with no "
 "arguments."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.gethostname`` ohne "
+"Argumente aus."
 
 #: ../../library/socket.rst:1120
 msgid ""
 "Note: :func:`gethostname` doesn't always return the fully qualified domain "
 "name; use :func:`getfqdn` for that."
 msgstr ""
+"Hinweis: :func:`gethostname` gibt nicht immer den vollqualifizierten "
+"Domainnamen zurück. Verwende dafür :func:`getfqdn`."
 
 #: ../../library/socket.rst:1128
 msgid ""
@@ -1324,12 +1827,22 @@ msgid ""
 "qualified domain name, use the "
 "function :func:`getfqdn`. :func:`gethostbyaddr` supports both IPv4 and IPv6."
 msgstr ""
+"Gibt ein 3-Tupel ``(hostname, aliaslist, ipaddrlist)`` zurück, wobei "
+"*hostname* der primäre Hostname ist, der auf die angegebene *ip_address* "
+"antwortet, *aliaslist* eine (möglicherweise leere) Liste alternativer "
+"Hostnamen für dieselbe Adresse und *ipaddrlist* eine Liste von IPv4/v6-"
+"Adressen für dieselbe Schnittstelle auf demselben Host (höchstwahrscheinlich "
+"nur eine einzige Adresse). Um den vollqualifizierten Domainnamen zu finden, "
+"verwende die Funktion :func:`getfqdn`. :func:`gethostbyaddr` unterstützt "
+"sowohl IPv4 als auch IPv6."
 
 #: ../../library/socket.rst:1136
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.gethostbyaddr`` with "
 "argument ``ip_address``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.gethostbyaddr`` mit dem "
+"Argument ``ip_address`` aus."
 
 #: ../../library/socket.rst:1143
 msgid ""
@@ -1338,23 +1851,34 @@ msgid ""
 "qualified domain name or numeric address representation in *host*.  "
 "Similarly, *port* can contain a string port name or a numeric port number."
 msgstr ""
+"Übersetzt eine Socket-Adresse *sockaddr* in ein 2-Tupel ``(host, port)``. Je "
+"nach Einstellung von *flags* kann das Ergebnis in *host* einen "
+"vollqualifizierten Domainnamen oder eine numerische Adressdarstellung "
+"enthalten. Ebenso kann *port* einen String-Portnamen oder eine numerische "
+"Portnummer enthalten."
 
 #: ../../library/socket.rst:1148
 msgid ""
 "For IPv6 addresses, ``%scope_id`` is appended to the host part if *sockaddr* "
 "contains meaningful *scope_id*. Usually this happens for multicast addresses."
 msgstr ""
+"Bei IPv6-Adressen wird ``%scope_id`` an den Host-Teil angehängt, wenn "
+"*sockaddr* eine aussagekräftige *scope_id* enthält. Das ist meist bei "
+"Multicast-Adressen der Fall."
 
 #: ../../library/socket.rst:1151
 msgid ""
 "For more information about *flags* you can consult :manpage:`getnameinfo(3)`."
 msgstr ""
+"Weitere Informationen zu *flags* findest du in :manpage:`getnameinfo(3)`."
 
 #: ../../library/socket.rst:1153
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.getnameinfo`` with "
 "argument ``sockaddr``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.getnameinfo`` mit dem "
+"Argument ``sockaddr`` aus."
 
 #: ../../library/socket.rst:1160
 msgid ""
@@ -1365,6 +1889,12 @@ msgid ""
 "modes, the correct protocol is chosen automatically if the protocol is "
 "omitted or zero."
 msgstr ""
+"Übersetzt einen Internet-Protokollnamen (zum Beispiel ``'icmp'``) in eine "
+"Konstante, die sich als (optionales) drittes Argument an die "
+"Funktion :func:`~socket.socket` übergeben lässt. Das wird meist nur für "
+"Sockets benötigt, die im „Raw“-Modus (:const:`SOCK_RAW`) geöffnet werden. "
+"Bei den normalen Socket-Modi wird das richtige Protokoll automatisch "
+"gewählt, wenn das Protokoll weggelassen wird oder null ist."
 
 #: ../../library/socket.rst:1171
 msgid ""
@@ -1372,12 +1902,17 @@ msgid ""
 "that service.  The optional protocol name, if given, should be ``'tcp'`` or "
 "``'udp'``, otherwise any protocol will match."
 msgstr ""
+"Übersetzt einen Internet-Dienstnamen und einen Protokollnamen in eine "
+"Portnummer für diesen Dienst. Der optionale Protokollname sollte, sofern "
+"angegeben, ``'tcp'`` oder ``'udp'`` sein, andernfalls passt jedes Protokoll."
 
 #: ../../library/socket.rst:1175
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.getservbyname`` with "
 "arguments ``servicename``, ``protocolname``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.getservbyname`` mit den "
+"Argumenten ``servicename``, ``protocolname`` aus."
 
 #: ../../library/socket.rst:1182
 msgid ""
@@ -1385,12 +1920,17 @@ msgid ""
 "that service.  The optional protocol name, if given, should be ``'tcp'`` or "
 "``'udp'``, otherwise any protocol will match."
 msgstr ""
+"Übersetzt eine Internet-Portnummer und einen Protokollnamen in einen "
+"Dienstnamen für diesen Dienst. Der optionale Protokollname sollte, sofern "
+"angegeben, ``'tcp'`` oder ``'udp'`` sein, andernfalls passt jedes Protokoll."
 
 #: ../../library/socket.rst:1186
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.getservbyport`` with "
 "arguments ``port``, ``protocolname``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.getservbyport`` mit den "
+"Argumenten ``port``, ``protocolname`` aus."
 
 #: ../../library/socket.rst:1193
 msgid ""
@@ -1398,6 +1938,10 @@ msgid ""
 "machines where the host byte order is the same as network byte order, this "
 "is a no-op; otherwise, it performs a 4-byte swap operation."
 msgstr ""
+"Wandelt positive 32-Bit-Ganzzahlen von Netzwerk-Byte-Reihenfolge in Host-"
+"Byte-Reihenfolge um. Auf Maschinen, bei denen die Host-Byte-Reihenfolge der "
+"Netzwerk-Byte-Reihenfolge entspricht, ist das eine Nulloperation, "
+"andernfalls wird eine 4-Byte-Vertauschung durchgeführt."
 
 #: ../../library/socket.rst:1200
 msgid ""
@@ -1405,11 +1949,17 @@ msgid ""
 "machines where the host byte order is the same as network byte order, this "
 "is a no-op; otherwise, it performs a 2-byte swap operation."
 msgstr ""
+"Wandelt positive 16-Bit-Ganzzahlen von Netzwerk-Byte-Reihenfolge in Host-"
+"Byte-Reihenfolge um. Auf Maschinen, bei denen die Host-Byte-Reihenfolge der "
+"Netzwerk-Byte-Reihenfolge entspricht, ist das eine Nulloperation, "
+"andernfalls wird eine 2-Byte-Vertauschung durchgeführt."
 
 #: ../../library/socket.rst:1204 ../../library/socket.rst:1222
 msgid ""
 "Raises :exc:`OverflowError` if *x* does not fit in a 16-bit unsigned integer."
 msgstr ""
+"Löst :exc:`OverflowError` aus, wenn *x* nicht in eine vorzeichenlose 16-Bit-"
+"Ganzzahl passt."
 
 #: ../../library/socket.rst:1211
 msgid ""
@@ -1417,6 +1967,10 @@ msgid ""
 "machines where the host byte order is the same as network byte order, this "
 "is a no-op; otherwise, it performs a 4-byte swap operation."
 msgstr ""
+"Wandelt positive 32-Bit-Ganzzahlen von Host-Byte-Reihenfolge in Netzwerk-"
+"Byte-Reihenfolge um. Auf Maschinen, bei denen die Host-Byte-Reihenfolge der "
+"Netzwerk-Byte-Reihenfolge entspricht, ist das eine Nulloperation, "
+"andernfalls wird eine 4-Byte-Vertauschung durchgeführt."
 
 #: ../../library/socket.rst:1218
 msgid ""
@@ -1424,6 +1978,10 @@ msgid ""
 "machines where the host byte order is the same as network byte order, this "
 "is a no-op; otherwise, it performs a 2-byte swap operation."
 msgstr ""
+"Wandelt positive 16-Bit-Ganzzahlen von Host-Byte-Reihenfolge in Netzwerk-"
+"Byte-Reihenfolge um. Auf Maschinen, bei denen die Host-Byte-Reihenfolge der "
+"Netzwerk-Byte-Reihenfolge entspricht, ist das eine Nulloperation, "
+"andernfalls wird eine 2-Byte-Vertauschung durchgeführt."
 
 #: ../../library/socket.rst:1229
 msgid ""
@@ -1433,12 +1991,20 @@ msgid ""
 "uses the standard C library and needs objects of type :c:struct:`in_addr`, "
 "which is the C type for the 32-bit packed binary this function returns."
 msgstr ""
+"Wandelt eine IPv4-Adresse vom Punkt-Quad-Stringformat (zum Beispiel "
+"'123.45.67.89') in das gepackte 32-Bit-Binärformat um, als bytes-Objekt mit "
+"vier Zeichen Länge. Das ist nützlich bei der Kommunikation mit einem "
+"Programm, das die Standard-C-Bibliothek verwendet und Objekte vom "
+"Typ :c:struct:`in_addr` benötigt. Das ist der C-Typ für die gepackten 32-Bit-"
+"Binärdaten, die diese Funktion zurückgibt."
 
 #: ../../library/socket.rst:1235
 msgid ""
 ":func:`inet_aton` also accepts strings with less than three dots; see the "
 "Unix manual page :manpage:`inet(3)` for details."
 msgstr ""
+":func:`inet_aton` akzeptiert auch Strings mit weniger als drei Punkten. "
+"Einzelheiten findest du in der Unix-Handbuchseite :manpage:`inet(3)`."
 
 #: ../../library/socket.rst:1238
 msgid ""
@@ -1446,12 +2012,17 @@ msgid ""
 "invalid, :exc:`OSError` will be raised. Note that exactly what is valid "
 "depends on the underlying C implementation of :c:func:`inet_aton`."
 msgstr ""
+"Ist der an diese Funktion übergebene IPv4-Adressstring ungültig, "
+"wird :exc:`OSError` ausgelöst. Was genau gültig ist, hängt von der zugrunde "
+"liegenden C-Implementierung von :c:func:`inet_aton` ab."
 
 #: ../../library/socket.rst:1242
 msgid ""
 ":func:`inet_aton` does not support IPv6, and :func:`inet_pton` should be "
 "used instead for IPv4/v6 dual stack support."
 msgstr ""
+":func:`inet_aton` unterstützt kein IPv6. Für Dual-Stack-Unterstützung von "
+"IPv4/v6 sollte stattdessen :func:`inet_pton` verwendet werden."
 
 #: ../../library/socket.rst:1248
 msgid ""
@@ -1462,6 +2033,13 @@ msgid ""
 "is the C type for the 32-bit packed binary data this function takes as an "
 "argument."
 msgstr ""
+"Wandelt eine gepackte 32-Bit-IPv4-Adresse (ein :term:`bytes-ähnliches Objekt "
+"<bytes-like object>` mit vier Bytes Länge) in ihre Standard-"
+"Stringdarstellung im Punkt-Quad-Format um (zum Beispiel '123.45.67.89'). Das "
+"ist nützlich bei der Kommunikation mit einem Programm, das die Standard-C-"
+"Bibliothek verwendet und Objekte vom Typ :c:struct:`in_addr` benötigt. Das "
+"ist der C-Typ für die gepackten 32-Bit-Binärdaten, die diese Funktion als "
+"Argument entgegennimmt."
 
 #: ../../library/socket.rst:1255
 msgid ""
@@ -1470,6 +2048,10 @@ msgid ""
 "IPv6, and :func:`inet_ntop` should be used instead for IPv4/v6 dual stack "
 "support."
 msgstr ""
+"Ist die an diese Funktion übergebene Bytefolge nicht genau 4 Bytes lang, "
+"wird :exc:`OSError` ausgelöst. :func:`inet_ntoa` unterstützt kein IPv6. Für "
+"Dual-Stack-Unterstützung von IPv4/v6 sollte stattdessen :func:`inet_ntop` "
+"verwendet werden."
 
 #: ../../library/socket.rst:1266
 msgid ""
@@ -1478,6 +2060,10 @@ msgid ""
 "protocol calls for an object of type :c:struct:`in_addr` (similar "
 "to :func:`inet_aton`) or :c:struct:`in6_addr`."
 msgstr ""
+"Wandelt eine IP-Adresse von ihrem familienspezifischen Stringformat in ein "
+"gepacktes Binärformat um. :func:`inet_pton` ist nützlich, wenn eine "
+"Bibliothek oder ein Netzwerkprotokoll ein Objekt vom Typ :c:struct:`in_addr` "
+"(ähnlich wie :func:`inet_aton`) oder :c:struct:`in6_addr` verlangt."
 
 #: ../../library/socket.rst:1271
 msgid ""
@@ -1487,10 +2073,15 @@ msgid ""
 "depends on both the value of *address_family* and the underlying "
 "implementation of :c:func:`inet_pton`."
 msgstr ""
+"Unterstützte Werte für *address_family* sind derzeit :const:`AF_INET` "
+"und :const:`AF_INET6`. Ist der IP-Adressstring *ip_string* ungültig, "
+"wird :exc:`OSError` ausgelöst. Was genau gültig ist, hängt sowohl vom Wert "
+"von *address_family* als auch von der zugrunde liegenden Implementierung "
+"von :c:func:`inet_pton` ab."
 
 #: ../../library/socket.rst:1279 ../../library/socket.rst:1299
 msgid "Windows support added"
-msgstr ""
+msgstr "Unterstützung für Windows hinzugefügt"
 
 #: ../../library/socket.rst:1285
 msgid ""
@@ -1500,6 +2091,13 @@ msgid ""
 "library or network protocol returns an object of type :c:struct:`in_addr` "
 "(similar to :func:`inet_ntoa`) or :c:struct:`in6_addr`."
 msgstr ""
+"Wandelt eine gepackte IP-Adresse (ein :term:`bytes-ähnliches Objekt <bytes-"
+"like object>` mit einer gewissen Anzahl von Bytes) in ihre "
+"familienspezifische Standard-Stringdarstellung um (zum Beispiel "
+"``'7.10.0.5'`` oder ``'5aef:2b::8'``). :func:`inet_ntop` ist nützlich, wenn "
+"eine Bibliothek oder ein Netzwerkprotokoll ein Objekt vom "
+"Typ :c:struct:`in_addr` (ähnlich wie :func:`inet_ntoa`) "
+"oder :c:struct:`in6_addr` zurückgibt."
 
 #: ../../library/socket.rst:1292
 msgid ""
@@ -1509,6 +2107,10 @@ msgid ""
 "raised. :exc:`OSError` is raised for errors from the call "
 "to :func:`inet_ntop`."
 msgstr ""
+"Unterstützte Werte für *address_family* sind derzeit :const:`AF_INET` "
+"und :const:`AF_INET6`. Hat das bytes-Objekt *packed_ip* nicht die richtige "
+"Länge für die angegebene Adressfamilie, wird :exc:`ValueError` ausgelöst. "
+"Bei Fehlern im Aufruf von :func:`inet_ntop` wird :exc:`OSError` ausgelöst."
 
 #: ../../library/socket.rst:1314
 msgid ""
@@ -1520,11 +2122,20 @@ msgid ""
 "item will be the last in the buffer.  Raises :exc:`OverflowError` if "
 "*length* is outside the permissible range of values."
 msgstr ""
+"Gibt die Gesamtlänge eines Elements mit Zusatzdaten (ohne abschließendes "
+"Padding) zurück, dessen zugehörige Daten die angegebene Länge *length* "
+"haben. Dieser Wert kann oft als Puffergröße für :meth:`~socket.recvmsg` "
+"verwendet werden, um ein einzelnes Element mit Zusatzdaten zu "
+"empfangen. :rfc:`3542` verlangt aber von portablen "
+"Anwendungen, :func:`CMSG_SPACE` zu verwenden und damit Platz für Padding "
+"vorzusehen, auch wenn das Element das letzte im Puffer ist. "
+"Löst :exc:`OverflowError` aus, wenn *length* außerhalb des zulässigen "
+"Wertebereichs liegt."
 
 #: ../../library/socket.rst:1325 ../../library/socket.rst:1877
 #: ../../library/socket.rst:1921 ../../library/socket.rst:2029
 msgid "Most Unix platforms."
-msgstr ""
+msgstr "Die meisten Unix-Plattformen."
 
 #: ../../library/socket.rst:1332
 msgid ""
@@ -1535,6 +2146,13 @@ msgid ""
 "Raises :exc:`OverflowError` if *length* is outside the permissible range of "
 "values."
 msgstr ""
+"Gibt die Puffergröße zurück, die :meth:`~socket.recvmsg` benötigt, um ein "
+"Element mit Zusatzdaten zu empfangen, dessen zugehörige Daten die angegebene "
+"Länge *length* haben, einschließlich abschließenden Paddings. Der zum "
+"Empfang mehrerer Elemente benötigte Pufferplatz ist die Summe "
+"der :func:`CMSG_SPACE`-Werte für die Längen ihrer zugehörigen Daten. "
+"Löst :exc:`OverflowError` aus, wenn *length* außerhalb des zulässigen "
+"Wertebereichs liegt."
 
 #: ../../library/socket.rst:1340
 msgid ""
@@ -1543,10 +2161,15 @@ msgid ""
 "function may not precisely limit the amount of ancillary data that can be "
 "received, since additional data may be able to fit into the padding area."
 msgstr ""
+"Beachte, dass manche Systeme Zusatzdaten unterstützen, ohne diese Funktion "
+"bereitzustellen. Beachte auch, dass das Setzen der Puffergröße anhand der "
+"Ergebnisse dieser Funktion die Menge der empfangbaren Zusatzdaten "
+"möglicherweise nicht genau begrenzt, da zusätzliche Daten eventuell in den "
+"Padding-Bereich passen."
 
 #: ../../library/socket.rst:1348
 msgid "most Unix platforms."
-msgstr ""
+msgstr "die meisten Unix-Plattformen."
 
 #: ../../library/socket.rst:1355
 msgid ""
@@ -1554,6 +2177,9 @@ msgid ""
 "value of ``None`` indicates that new socket objects have no timeout. When "
 "the socket module is first imported, the default is ``None``."
 msgstr ""
+"Gibt den Standard-Timeout in Sekunden (Float) für neue Socket-Objekte "
+"zurück. Der Wert ``None`` bedeutet, dass neue Socket-Objekte keinen Timeout "
+"haben. Beim ersten Import des Moduls socket ist der Standard ``None``."
 
 #: ../../library/socket.rst:1362
 msgid ""
@@ -1562,77 +2188,98 @@ msgid ""
 "See :meth:`~socket.settimeout` for possible values and their respective "
 "meanings."
 msgstr ""
+"Setzt den Standard-Timeout in Sekunden (reelle Zahl) für neue Socket-"
+"Objekte. Beim ersten Import des Moduls socket ist der Standard ``None``. "
+"Mögliche Werte und ihre Bedeutung findest du bei :meth:`~socket.settimeout`."
 
 #: ../../library/socket.rst:1367 ../../library/socket.rst:2104
 msgid "Accepts any real number, not only integer or float."
-msgstr ""
+msgstr "Akzeptiert jede reelle Zahl, nicht nur Ganzzahlen oder Floats."
 
 #: ../../library/socket.rst:1373
 msgid ""
 "Set the machine's hostname to *name*.  This will raise an :exc:`OSError` if "
 "you don't have enough rights."
 msgstr ""
+"Setzt den Hostnamen der Maschine auf *name*. Löst :exc:`OSError` aus, wenn "
+"du nicht genügend Rechte hast."
 
 #: ../../library/socket.rst:1376
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.sethostname`` with "
 "argument ``name``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.sethostname`` mit dem "
+"Argument ``name`` aus."
 
 #: ../../library/socket.rst:1385
 msgid ""
 "Return a list of network interface information (index int, name string) "
 "tuples. :exc:`OSError` if the system call fails."
 msgstr ""
+"Gibt eine Liste von Tupeln mit Informationen zu Netzwerkschnittstellen "
+"(Index als int, Name als String) zurück. :exc:`OSError`, wenn der "
+"Systemaufruf fehlschlägt."
 
 #: ../../library/socket.rst:1393 ../../library/socket.rst:1420
 #: ../../library/socket.rst:1437
 msgid "Windows support was added."
-msgstr ""
+msgstr "Unterstützung für Windows wurde hinzugefügt."
 
 #: ../../library/socket.rst:1398
 msgid ""
 "On Windows network interfaces have different names in different contexts "
 "(all names are examples):"
 msgstr ""
+"Unter Windows haben Netzwerkschnittstellen in verschiedenen Kontexten "
+"unterschiedliche Namen (alle Namen sind Beispiele):"
 
 #: ../../library/socket.rst:1401
 msgid "UUID: ``{FB605B73-AAC2-49A6-9A2F-25416AEA0573}``"
-msgstr ""
+msgstr "UUID: ``{FB605B73-AAC2-49A6-9A2F-25416AEA0573}``"
 
 #: ../../library/socket.rst:1402
 msgid "name: ``ethernet_32770``"
-msgstr ""
+msgstr "Name: ``ethernet_32770``"
 
 #: ../../library/socket.rst:1403
 msgid "friendly name: ``vEthernet (nat)``"
-msgstr ""
+msgstr "Anzeigename: ``vEthernet (nat)``"
 
 #: ../../library/socket.rst:1404
 msgid "description: ``Hyper-V Virtual Ethernet Adapter``"
-msgstr ""
+msgstr "Beschreibung: ``Hyper-V Virtual Ethernet Adapter``"
 
 #: ../../library/socket.rst:1406
 msgid ""
 "This function returns names of the second form from the list, "
 "``ethernet_32770`` in this example case."
 msgstr ""
+"Diese Funktion gibt Namen der zweiten Form aus der Liste zurück, in diesem "
+"Beispiel ``ethernet_32770``."
 
 #: ../../library/socket.rst:1412
 msgid ""
 "Return a network interface index number corresponding to an interface "
 "name. :exc:`OSError` if no interface with the given name exists."
 msgstr ""
+"Gibt die Indexnummer der Netzwerkschnittstelle zum angegebenen "
+"Schnittstellennamen zurück. :exc:`OSError`, wenn keine Schnittstelle mit dem "
+"angegebenen Namen existiert."
 
 #: ../../library/socket.rst:1424 ../../library/socket.rst:1441
 msgid "\"Interface name\" is a name as documented in :func:`if_nameindex`."
 msgstr ""
+"„Schnittstellenname“ ist ein Name wie bei :func:`if_nameindex` dokumentiert."
 
 #: ../../library/socket.rst:1429
 msgid ""
 "Return a network interface name corresponding to an interface index "
 "number. :exc:`OSError` if no interface with the given index exists."
 msgstr ""
+"Gibt den Namen der Netzwerkschnittstelle zur angegebenen "
+"Schnittstellenindexnummer zurück. :exc:`OSError`, wenn keine Schnittstelle "
+"mit dem angegebenen Index existiert."
 
 #: ../../library/socket.rst:1446
 msgid ""
@@ -1640,12 +2287,17 @@ msgid ""
 "*sock*. The *fds* parameter is a sequence of file descriptors. "
 "Consult :meth:`~socket.sendmsg` for the documentation of these parameters."
 msgstr ""
+"Sendet die Liste der Dateideskriptoren *fds* über einen :const:`AF_UNIX`-"
+"Socket *sock*. Der Parameter *fds* ist eine Folge von Dateideskriptoren. Die "
+"Dokumentation dieser Parameter findest du bei :meth:`~socket.sendmsg`."
 
 #: ../../library/socket.rst:1452
 msgid ""
 "Unix platforms supporting :meth:`~socket.sendmsg` and :const:`SCM_RIGHTS` "
 "mechanism."
 msgstr ""
+"Unix-Plattformen, die :meth:`~socket.sendmsg` und den "
+"Mechanismus :const:`SCM_RIGHTS` unterstützen."
 
 #: ../../library/socket.rst:1460
 msgid ""
@@ -1653,20 +2305,26 @@ msgid ""
 "*sock*. Return ``(msg, list(fds), flags, addr)``. "
 "Consult :meth:`~socket.recvmsg` for the documentation of these parameters."
 msgstr ""
+"Empfängt bis zu *maxfds* Dateideskriptoren von einem :const:`AF_UNIX`-Socket "
+"*sock*. Gibt ``(msg, list(fds), flags, addr)`` zurück. Die Dokumentation "
+"dieser Parameter findest du bei :meth:`~socket.recvmsg`."
 
 #: ../../library/socket.rst:1466
 msgid ""
 "Unix platforms supporting :meth:`~socket.recvmsg` and :const:`SCM_RIGHTS` "
 "mechanism."
 msgstr ""
+"Unix-Plattformen, die :meth:`~socket.recvmsg` und den "
+"Mechanismus :const:`SCM_RIGHTS` unterstützen."
 
 #: ../../library/socket.rst:1473
 msgid "Any truncated integers at the end of the list of file descriptors."
 msgstr ""
+"Alle abgeschnittenen Ganzzahlen am Ende der Liste der Dateideskriptoren."
 
 #: ../../library/socket.rst:1479
 msgid "Socket Objects"
-msgstr ""
+msgstr "Socket-Objekte"
 
 #: ../../library/socket.rst:1483
 msgid ""
@@ -1680,6 +2338,15 @@ msgid ""
 "should be one of :const:`CAN_RAW`, :const:`CAN_BCM`, :const:`CAN_ISOTP` "
 "or :const:`CAN_J1939`."
 msgstr ""
+"Erzeugt einen neuen Socket mit der angegebenen Adressfamilie, dem Socket-Typ "
+"und der Protokollnummer. Die Adressfamilie sollte :const:`AF_INET` "
+"(Standard), :const:`AF_INET6`, :const:`AF_UNIX`, :const:`AF_CAN`, :const:`AF_PACKET` "
+"oder :const:`AF_RDS` sein. Der Socket-Typ sollte :const:`SOCK_STREAM` "
+"(Standard), :const:`SOCK_DGRAM`, :const:`SOCK_RAW` oder vielleicht eine der "
+"anderen ``SOCK_``-Konstanten sein. Die Protokollnummer ist meist null und "
+"kann weggelassen werden. Ist die Adressfamilie :const:`AF_CAN`, sollte das "
+"Protokoll eines von :const:`CAN_RAW`, :const:`CAN_BCM`, :const:`CAN_ISOTP` "
+"oder :const:`CAN_J1939` sein."
 
 #: ../../library/socket.rst:1493
 msgid ""
@@ -1692,24 +2359,36 @@ msgid ""
 "duplicate. This may help close a detached socket "
 "using :meth:`~socket.socket.close`."
 msgstr ""
+"Wird *fileno* angegeben, werden die Werte für *family*, *type* und *proto* "
+"automatisch aus dem angegebenen Dateideskriptor ermittelt. Die automatische "
+"Ermittlung lässt sich übersteuern, indem man die Funktion mit expliziten "
+"Argumenten *family*, *type* oder *proto* aufruft. Das betrifft nur, wie "
+"Python z. B. den Rückgabewert von :meth:`socket.getpeername` darstellt, "
+"nicht aber die eigentliche Betriebssystemressource. Anders als "
+"bei :func:`socket.fromfd` gibt *fileno* denselben Socket zurück und kein "
+"Duplikat. Das kann helfen, einen abgetrennten Socket "
+"mit :meth:`~socket.socket.close` zu schließen."
 
 #: ../../library/socket.rst:1504
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.__new__`` with arguments "
 "``self``, ``family``, ``type``, ``protocol``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.__new__`` mit den "
+"Argumenten ``self``, ``family``, ``type``, ``protocol`` aus."
 
 #: ../../library/socket.rst:1506
 msgid "The AF_CAN family was added. The AF_RDS family was added."
 msgstr ""
+"Die Familie AF_CAN wurde hinzugefügt. Die Familie AF_RDS wurde hinzugefügt."
 
 #: ../../library/socket.rst:1510
 msgid "The CAN_BCM protocol was added."
-msgstr ""
+msgstr "Das Protokoll CAN_BCM wurde hinzugefügt."
 
 #: ../../library/socket.rst:1516
 msgid "The CAN_ISOTP protocol was added."
-msgstr ""
+msgstr "Das Protokoll CAN_ISOTP wurde hinzugefügt."
 
 #: ../../library/socket.rst:1519
 msgid ""
@@ -1717,6 +2396,10 @@ msgid ""
 "to *type* they are cleared, and :attr:`socket.type` will not reflect them.  "
 "They are still passed to the underlying system ``socket()`` call.  Therefore,"
 msgstr ""
+"Werden die Bit-Flags :const:`SOCK_NONBLOCK` oder :const:`SOCK_CLOEXEC` auf "
+"*type* angewendet, werden sie gelöscht, und :attr:`socket.type` spiegelt sie "
+"nicht wider. Sie werden aber trotzdem an den zugrunde liegenden Systemaufruf "
+"``socket()`` übergeben. Daher erzeugt"
 
 #: ../../library/socket.rst:1527
 msgid ""
@@ -1724,20 +2407,26 @@ msgid ""
 "    socket.AF_INET,\n"
 "    socket.SOCK_STREAM | socket.SOCK_NONBLOCK)"
 msgstr ""
+"sock = socket.socket(\n"
+"    socket.AF_INET,\n"
+"    socket.SOCK_STREAM | socket.SOCK_NONBLOCK)"
 
 #: ../../library/socket.rst:1531
 msgid ""
 "will still create a non-blocking socket on OSes that support "
 "``SOCK_NONBLOCK``, but ``sock.type`` will be set to ``socket.SOCK_STREAM``."
 msgstr ""
+"auf Betriebssystemen, die ``SOCK_NONBLOCK`` unterstützen, trotzdem einen "
+"nicht blockierenden Socket, aber ``sock.type`` wird auf "
+"``socket.SOCK_STREAM`` gesetzt."
 
 #: ../../library/socket.rst:1535
 msgid "The CAN_J1939 protocol was added."
-msgstr ""
+msgstr "Das Protokoll CAN_J1939 wurde hinzugefügt."
 
 #: ../../library/socket.rst:1538
 msgid "The IPPROTO_MPTCP protocol was added."
-msgstr ""
+msgstr "Das Protokoll IPPROTO_MPTCP wurde hinzugefügt."
 
 #: ../../library/socket.rst:1541
 msgid ""
@@ -1745,12 +2434,17 @@ msgid ""
 "for :meth:`~socket.makefile`, these correspond to Unix system calls "
 "applicable to sockets."
 msgstr ""
+"Socket-Objekte haben die folgenden Methoden. Außer :meth:`~socket.makefile` "
+"entsprechen sie Unix-Systemaufrufen, die auf Sockets anwendbar sind."
 
 #: ../../library/socket.rst:1545
 msgid ""
 "Support for the :term:`context manager` protocol was added.  Exiting the "
 "context manager is equivalent to calling :meth:`~socket.socket.close`."
 msgstr ""
+"Unterstützung für das :term:`Kontextmanager <context manager>`-Protokoll "
+"wurde hinzugefügt. Das Verlassen des Kontextmanagers entspricht dem Aufruf "
+"von :meth:`~socket.socket.close`."
 
 #: ../../library/socket.rst:1552
 msgid ""
@@ -1760,10 +2454,15 @@ msgid ""
 "and *address* is the address bound to the socket on the other end of the "
 "connection."
 msgstr ""
+"Nimmt eine Verbindung an. Der Socket muss an eine Adresse gebunden sein und "
+"auf Verbindungen lauschen. Der Rückgabewert ist ein Paar ``(conn, "
+"address)``, wobei *conn* ein *neues* Socket-Objekt ist, mit dem über die "
+"Verbindung Daten gesendet und empfangen werden können, und *address* die "
+"Adresse, die am anderen Ende der Verbindung an den Socket gebunden ist."
 
 #: ../../library/socket.rst:1559 ../../library/socket.rst:1653
 msgid "The socket is now non-inheritable."
-msgstr ""
+msgstr "Der Socket ist jetzt nicht vererbbar."
 
 #: ../../library/socket.rst:1562 ../../library/socket.rst:1789
 #: ../../library/socket.rst:1804 ../../library/socket.rst:1881
@@ -1774,6 +2473,10 @@ msgid ""
 "exception, the method now retries the system call instead of raising "
 "an :exc:`InterruptedError` exception (see :pep:`475` for the rationale)."
 msgstr ""
+"Wird der Systemaufruf unterbrochen und löst der Signal-Handler keine "
+"Ausnahme aus, wiederholt die Methode jetzt den Systemaufruf, statt eine "
+"Ausnahme :exc:`InterruptedError` auszulösen (die Begründung findest du "
+"in :pep:`475`)."
 
 #: ../../library/socket.rst:1570
 msgid ""
@@ -1781,12 +2484,17 @@ msgid ""
 "format of *address* depends on the address family --- see :ref:`socket-"
 "addresses`."
 msgstr ""
+"Bindet den Socket an *address*. Der Socket darf noch nicht gebunden sein. "
+"Das Format von *address* hängt von der Adressfamilie ab --- "
+"siehe :ref:`socket-addresses`."
 
 #: ../../library/socket.rst:1573
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.bind`` with arguments "
 "``self``, ``address``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.bind`` mit den Argumenten "
+"``self``, ``address`` aus."
 
 #: ../../library/socket.rst:1580
 msgid ""
@@ -1796,6 +2504,11 @@ msgid ""
 "fail. The remote end will receive no more data (after queued data is "
 "flushed)."
 msgstr ""
+"Markiert den Socket als geschlossen. Die zugrunde liegende Systemressource "
+"(z. B. ein Dateideskriptor) wird ebenfalls geschlossen, wenn alle "
+"Dateiobjekte aus :meth:`makefile` geschlossen sind. Danach schlagen alle "
+"weiteren Operationen auf dem Socket-Objekt fehl. Die Gegenseite empfängt "
+"keine weiteren Daten (nachdem Daten in der Warteschlange geleert wurden)."
 
 #: ../../library/socket.rst:1586
 msgid ""
@@ -1803,12 +2516,17 @@ msgid ""
 "recommended to :meth:`close` them explicitly, or to use a :keyword:`with` "
 "statement around them."
 msgstr ""
+"Sockets werden automatisch geschlossen, wenn sie von der Garbage Collection "
+"erfasst werden. Es wird aber empfohlen, sie explizit mit :meth:`close` zu "
+"schließen oder eine :keyword:`with`-Anweisung um sie herum zu verwenden."
 
 #: ../../library/socket.rst:1590
 msgid ""
 ":exc:`OSError` is now raised if an error occurs when the "
 "underlying :c:func:`!close` call is made."
 msgstr ""
+"Tritt beim zugrunde liegenden Aufruf von :c:func:`!close` ein Fehler auf, "
+"wird jetzt :exc:`OSError` ausgelöst."
 
 #: ../../library/socket.rst:1596
 msgid ""
@@ -1816,12 +2534,18 @@ msgid ""
 "not necessarily close the connection immediately.  If you want to close the "
 "connection in a timely fashion, call :meth:`shutdown` before :meth:`close`."
 msgstr ""
+":meth:`close` gibt die mit einer Verbindung verbundene Ressource frei, "
+"schließt die Verbindung aber nicht unbedingt sofort. Willst du die "
+"Verbindung zeitnah schließen, rufe vor :meth:`close` die "
+"Methode :meth:`shutdown` auf."
 
 #: ../../library/socket.rst:1604
 msgid ""
 "Connect to a remote socket at *address*. The format of *address* depends on "
 "the address family --- see :ref:`socket-addresses`."
 msgstr ""
+"Verbindet sich mit einem entfernten Socket an *address*. Das Format von "
+"*address* hängt von der Adressfamilie ab --- siehe :ref:`socket-addresses`."
 
 #: ../../library/socket.rst:1607
 msgid ""
@@ -1832,12 +2556,21 @@ msgid ""
 "an :exc:`InterruptedError` exception if the connection is interrupted by a "
 "signal (or the exception raised by the signal handler)."
 msgstr ""
+"Wird die Verbindung durch ein Signal unterbrochen, wartet die Methode, bis "
+"die Verbindung hergestellt ist, oder löst bei einem "
+"Timeout :exc:`TimeoutError` aus, sofern der Signal-Handler keine Ausnahme "
+"auslöst und der Socket blockierend ist oder einen Timeout hat. Bei nicht "
+"blockierenden Sockets löst die Methode eine Ausnahme :exc:`InterruptedError` "
+"aus, wenn die Verbindung durch ein Signal unterbrochen wird (oder die vom "
+"Signal-Handler ausgelöste Ausnahme)."
 
 #: ../../library/socket.rst:1614 ../../library/socket.rst:1634
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.connect`` with arguments "
 "``self``, ``address``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.connect`` mit den "
+"Argumenten ``self``, ``address`` aus."
 
 #: ../../library/socket.rst:1616
 msgid ""
@@ -1846,6 +2579,11 @@ msgid ""
 "signal, the signal handler doesn't raise an exception and the socket is "
 "blocking or has a timeout (see the :pep:`475` for the rationale)."
 msgstr ""
+"Die Methode wartet jetzt, bis die Verbindung hergestellt ist, statt eine "
+"Ausnahme :exc:`InterruptedError` auszulösen, wenn die Verbindung durch ein "
+"Signal unterbrochen wird, der Signal-Handler keine Ausnahme auslöst und der "
+"Socket blockierend ist oder einen Timeout hat (die Begründung findest du "
+"in :pep:`475`)."
 
 #: ../../library/socket.rst:1627
 msgid ""
@@ -1856,6 +2594,12 @@ msgid ""
 "of the :c:data:`errno` variable.  This is useful to support, for example, "
 "asynchronous connects."
 msgstr ""
+"Wie ``connect(address)``, gibt aber bei Fehlern, die der C-Aufruf :c:func:`!"
+"connect` zurückgibt, einen Fehlerindikator zurück, statt eine Ausnahme "
+"auszulösen (andere Probleme, etwa „host not found“, können weiterhin "
+"Ausnahmen auslösen). Der Fehlerindikator ist ``0``, wenn die Operation "
+"erfolgreich war, andernfalls der Wert der Variablen :c:data:`errno`. Das ist "
+"zum Beispiel nützlich, um asynchrone Verbindungsaufbauten zu unterstützen."
 
 #: ../../library/socket.rst:1640
 msgid ""
@@ -1863,16 +2607,21 @@ msgid ""
 "underlying file descriptor.  The file descriptor is returned, and can be "
 "reused for other purposes."
 msgstr ""
+"Versetzt das Socket-Objekt in den geschlossenen Zustand, ohne den zugrunde "
+"liegenden Dateideskriptor tatsächlich zu schließen. Der Dateideskriptor wird "
+"zurückgegeben und kann für andere Zwecke wiederverwendet werden."
 
 #: ../../library/socket.rst:1649
 msgid "Duplicate the socket."
-msgstr ""
+msgstr "Dupliziert den Socket."
 
 #: ../../library/socket.rst:1661
 msgid ""
 "Return the socket's file descriptor (a small integer), or -1 on failure. "
 "This is useful with :func:`select.select`."
 msgstr ""
+"Gibt den Dateideskriptor des Sockets (eine kleine Ganzzahl) zurück oder -1 "
+"bei einem Fehler. Das ist nützlich mit :func:`select.select`."
 
 #: ../../library/socket.rst:1664
 msgid ""
@@ -1880,6 +2629,9 @@ msgid ""
 "a file descriptor can be used (such as :func:`os.fdopen`).  Unix does not "
 "have this limitation."
 msgstr ""
+"Unter Windows kann die von dieser Methode zurückgegebene kleine Ganzzahl "
+"nicht dort verwendet werden, wo ein Dateideskriptor verwendet werden kann "
+"(etwa bei :func:`os.fdopen`). Unix hat diese Einschränkung nicht."
 
 #: ../../library/socket.rst:1670
 msgid ""
@@ -1887,6 +2639,9 @@ msgid ""
 "descriptor or socket's handle: ``True`` if the socket can be inherited in "
 "child processes, ``False`` if it cannot."
 msgstr ""
+"Gibt das :ref:`Vererbbarkeits-Flag <fd_inheritance>` des Dateideskriptors "
+"oder Handles des Sockets zurück: ``True``, wenn der Socket in Kindprozessen "
+"vererbt werden kann, ``False``, wenn nicht."
 
 #: ../../library/socket.rst:1679
 msgid ""
@@ -1895,6 +2650,11 @@ msgid ""
 "format of the address returned depends on the address family --- "
 "see :ref:`socket-addresses`. On some systems this function is not supported."
 msgstr ""
+"Gibt die entfernte Adresse zurück, mit der der Socket verbunden ist. Das ist "
+"zum Beispiel nützlich, um die Portnummer eines entfernten IPv4/v6-Sockets "
+"herauszufinden. Das Format der zurückgegebenen Adresse hängt von der "
+"Adressfamilie ab --- siehe :ref:`socket-addresses`. Auf manchen Systemen "
+"wird diese Funktion nicht unterstützt."
 
 #: ../../library/socket.rst:1687
 msgid ""
@@ -1902,6 +2662,10 @@ msgid ""
 "of an IPv4/v6 socket, for instance. The format of the address returned "
 "depends on the address family --- see :ref:`socket-addresses`."
 msgstr ""
+"Gibt die eigene Adresse des Sockets zurück. Das ist zum Beispiel nützlich, "
+"um die Portnummer eines IPv4/v6-Sockets herauszufinden. Das Format der "
+"zurückgegebenen Adresse hängt von der Adressfamilie ab --- "
+"siehe :ref:`socket-addresses`."
 
 #: ../../library/socket.rst:1694
 msgid ""
@@ -1915,15 +2679,26 @@ msgid ""
 "(see the optional built-in module :mod:`struct` for a way to decode C "
 "structures encoded as byte strings)."
 msgstr ""
+"Gibt den Wert der angegebenen Socket-Option zurück (siehe die Unix-"
+"Handbuchseite :manpage:`getsockopt(2)`). Die benötigten symbolischen "
+"Konstanten (:ref:`SO_\\* usw. <socket-unix-constants>`) sind in diesem Modul "
+"definiert. Fehlt *buflen*, wird eine Ganzzahl-Option angenommen, und die "
+"Funktion gibt ihren Ganzzahlwert zurück. Ist *buflen* vorhanden, gibt es die "
+"maximale Länge des Puffers an, in dem die Option empfangen wird, und dieser "
+"Puffer wird als bytes-Objekt zurückgegeben. Es liegt am Aufrufer, den Inhalt "
+"des Puffers zu dekodieren (wie sich als Byte-Strings kodierte C-Strukturen "
+"dekodieren lassen, zeigt das optionale integrierte Modul :mod:`struct`)."
 
 #: ../../library/socket.rst:1708
 msgid ""
 "Return ``True`` if socket is in blocking mode, ``False`` if in non-blocking."
 msgstr ""
+"Gibt ``True`` zurück, wenn sich der Socket im blockierenden Modus befindet, "
+"``False``, wenn im nicht blockierenden."
 
 #: ../../library/socket.rst:1711
 msgid "This is equivalent to checking ``socket.gettimeout() != 0``."
-msgstr ""
+msgstr "Das entspricht der Prüfung ``socket.gettimeout() != 0``."
 
 #: ../../library/socket.rst:1718
 msgid ""
@@ -1931,6 +2706,9 @@ msgid ""
 "``None`` if no timeout is set.  This reflects the last call "
 "to :meth:`setblocking` or :meth:`settimeout`."
 msgstr ""
+"Gibt den mit Socket-Operationen verbundenen Timeout in Sekunden (Float) "
+"zurück oder ``None``, wenn kein Timeout gesetzt ist. Das spiegelt den "
+"letzten Aufruf von :meth:`setblocking` oder :meth:`settimeout` wider."
 
 #: ../../library/socket.rst:1725
 msgid ""
@@ -1939,18 +2717,27 @@ msgid ""
 "msdn.microsoft.com/en-us/library/ms741621%28VS.85%29.aspx>`_ for more "
 "information."
 msgstr ""
+"Die Methode :meth:`ioctl` ist eine eingeschränkte Schnittstelle zur "
+"Systemschnittstelle WSAIoctl. Weitere Informationen findest du in der `Win32-"
+"Dokumentation <https://msdn.microsoft.com/en-us/library/"
+"ms741621%28VS.85%29.aspx>`_."
 
 #: ../../library/socket.rst:1730
 msgid ""
 "On other platforms, the generic :func:`fcntl.fcntl` and :func:`fcntl.ioctl` "
 "functions may be used; they accept a socket object as their first argument."
 msgstr ""
+"Auf anderen Plattformen können die allgemeinen "
+"Funktionen :func:`fcntl.fcntl` und :func:`fcntl.ioctl` verwendet werden. Sie "
+"akzeptieren ein Socket-Objekt als erstes Argument."
 
 #: ../../library/socket.rst:1733
 msgid ""
 "Currently only the following control codes are supported: ``SIO_RCVALL``, "
 "``SIO_KEEPALIVE_VALS``, and ``SIO_LOOPBACK_FAST_PATH``."
 msgstr ""
+"Derzeit werden nur die folgenden Steuercodes unterstützt: ``SIO_RCVALL``, "
+"``SIO_KEEPALIVE_VALS`` und ``SIO_LOOPBACK_FAST_PATH``."
 
 #: ../../library/socket.rst:1744
 msgid ""
@@ -1959,10 +2746,15 @@ msgid ""
 "unaccepted connections that the system will allow before refusing new "
 "connections. If not specified, a default reasonable value is chosen."
 msgstr ""
+"Ermöglicht einem Server, Verbindungen anzunehmen. Wird *backlog* angegeben, "
+"muss es mindestens 0 sein (ist es kleiner, wird es auf 0 gesetzt). Es gibt "
+"die Anzahl nicht angenommener Verbindungen an, die das System zulässt, bevor "
+"neue Verbindungen abgelehnt werden. Wird es nicht angegeben, wird ein "
+"vernünftiger Standardwert gewählt."
 
 #: ../../library/socket.rst:1751
 msgid "The *backlog* parameter is now optional."
-msgstr ""
+msgstr "Der Parameter *backlog* ist jetzt optional."
 
 #: ../../library/socket.rst:1760
 msgid ""
@@ -1972,6 +2764,12 @@ msgid ""
 "except the only supported *mode* values are ``'r'`` (default), ``'w'``, "
 "``'b'``, or a combination of those."
 msgstr ""
+"Gibt ein mit dem Socket verbundenes :term:`Dateiobjekt <file object>` "
+"zurück. Der genaue zurückgegebene Typ hängt von den an :meth:`makefile` "
+"übergebenen Argumenten ab. Diese Argumente werden genauso interpretiert wie "
+"bei der integrierten Funktion :func:`open`, nur dass als *mode*-Werte nur "
+"``'r'`` (Standard), ``'w'``, ``'b'`` oder eine Kombination davon unterstützt "
+"werden."
 
 #: ../../library/socket.rst:1766
 msgid ""
@@ -1979,6 +2777,9 @@ msgid ""
 "object's internal buffer may end up in an inconsistent state if a timeout "
 "occurs."
 msgstr ""
+"Der Socket muss sich im blockierenden Modus befinden. Er kann einen Timeout "
+"haben, aber der interne Puffer des Dateiobjekts kann bei einem Timeout in "
+"einem inkonsistenten Zustand enden."
 
 #: ../../library/socket.rst:1770
 msgid ""
@@ -1986,6 +2787,10 @@ msgid ""
 "original socket unless all other file objects have been closed "
 "and :meth:`~socket.socket.close` has been called on the socket object."
 msgstr ""
+"Das Schließen des von :meth:`makefile` zurückgegebenen Dateiobjekts schließt "
+"den ursprünglichen Socket nicht, es sei denn, alle anderen Dateiobjekte "
+"wurden geschlossen und :meth:`~socket.socket.close` wurde auf dem Socket-"
+"Objekt aufgerufen."
 
 #: ../../library/socket.rst:1776
 msgid ""
@@ -1993,6 +2798,9 @@ msgid ""
 "where a file object with a file descriptor is expected, such as the stream "
 "arguments of :meth:`subprocess.Popen`."
 msgstr ""
+"Unter Windows kann das von :meth:`makefile` erzeugte dateiähnliche Objekt "
+"nicht dort verwendet werden, wo ein Dateiobjekt mit Dateideskriptor erwartet "
+"wird, etwa bei den Stream-Argumenten von :meth:`subprocess.Popen`."
 
 #: ../../library/socket.rst:1783
 msgid ""
@@ -2003,6 +2811,12 @@ msgid ""
 "page :manpage:`recv(2)` for the meaning of the optional argument *flags*; it "
 "defaults to zero."
 msgstr ""
+"Empfängt Daten vom Socket. Der Rückgabewert ist ein bytes-Objekt mit den "
+"empfangenen Daten. Die maximale Datenmenge, die auf einmal empfangen wird, "
+"gibt *bufsize* an. Ein zurückgegebenes leeres bytes-Objekt zeigt an, dass "
+"der Client die Verbindung getrennt hat. Die Bedeutung des optionalen "
+"Arguments *flags* findest du in der Unix-Handbuchseite :manpage:`recv(2)`. "
+"Standard ist null."
 
 #: ../../library/socket.rst:1797
 msgid ""
@@ -2013,6 +2827,12 @@ msgid ""
 "*flags*; it defaults to zero. The format of *address* depends on the address "
 "family --- see :ref:`socket-addresses`."
 msgstr ""
+"Empfängt Daten vom Socket. Der Rückgabewert ist ein Paar ``(bytes, "
+"address)``, wobei *bytes* ein bytes-Objekt mit den empfangenen Daten ist und "
+"*address* die Adresse des sendenden Sockets. Die Bedeutung des optionalen "
+"Arguments *flags* findest du in der Unix-Handbuchseite :manpage:`recv(2)`. "
+"Standard ist null. Das Format von *address* hängt von der Adressfamilie ab "
+"--- siehe :ref:`socket-addresses`."
 
 #: ../../library/socket.rst:1809
 msgid ""
@@ -2020,6 +2840,9 @@ msgid ""
 "``%scope_id`` part anymore. In order to get full IPv6 address "
 "use :func:`getnameinfo`."
 msgstr ""
+"Bei IPv6-Multicast-Adressen enthält das erste Element von *address* keinen "
+"Teil ``%scope_id`` mehr. Die vollständige IPv6-Adresse erhältst du "
+"mit :func:`getnameinfo`."
 
 #: ../../library/socket.rst:1816
 msgid ""
@@ -2031,6 +2854,14 @@ msgid ""
 "items which do not fit into the buffer might be truncated or discarded.  The "
 "*flags* argument defaults to 0 and has the same meaning as for :meth:`recv`."
 msgstr ""
+"Empfängt normale Daten (bis zu *bufsize* Bytes) und Zusatzdaten vom Socket. "
+"Das Argument *ancbufsize* legt die Größe des internen Puffers in Bytes fest, "
+"der zum Empfang der Zusatzdaten verwendet wird. Standard ist 0, d. h. es "
+"werden keine Zusatzdaten empfangen. Passende Puffergrößen für Zusatzdaten "
+"lassen sich mit :func:`CMSG_SPACE` oder :func:`CMSG_LEN` berechnen, und "
+"Elemente, die nicht in den Puffer passen, werden möglicherweise "
+"abgeschnitten oder verworfen. Das Argument *flags* ist standardmäßig 0 und "
+"hat dieselbe Bedeutung wie bei :meth:`recv`."
 
 #: ../../library/socket.rst:1826
 msgid ""
@@ -2046,6 +2877,18 @@ msgid ""
 "receiving socket is unconnected, *address* is the address of the sending "
 "socket, if available; otherwise, its value is unspecified."
 msgstr ""
+"Der Rückgabewert ist ein 4-Tupel: ``(data, ancdata, msg_flags, address)``. "
+"Das Element *data* ist ein :class:`bytes`-Objekt mit den empfangenen "
+"normalen Daten. Das Element *ancdata* ist eine Liste aus null oder mehr "
+"Tupeln ``(cmsg_level, cmsg_type, cmsg_data)``, die die empfangenen "
+"Zusatzdaten (Steuernachrichten) darstellen: *cmsg_level* und *cmsg_type* "
+"sind Ganzzahlen, die die Protokollebene bzw. den protokollspezifischen Typ "
+"angeben, und *cmsg_data* ist ein :class:`bytes`-Objekt mit den zugehörigen "
+"Daten. Das Element *msg_flags* ist das bitweise ODER verschiedener Flags, "
+"die Bedingungen für die empfangene Nachricht anzeigen. Einzelheiten findest "
+"du in deiner Systemdokumentation. Ist der empfangende Socket nicht "
+"verbunden, ist *address* die Adresse des sendenden Sockets, sofern "
+"verfügbar, andernfalls ist sein Wert nicht festgelegt."
 
 #: ../../library/socket.rst:1840
 msgid ""
@@ -2059,6 +2902,16 @@ msgid ""
 "exception after the system call returns, it will first attempt to close any "
 "file descriptors received via this mechanism."
 msgstr ""
+"Auf manchen Systemen lassen sich mit :meth:`sendmsg` und :meth:`recvmsg` "
+"Dateideskriptoren über einen :const:`AF_UNIX`-Socket zwischen Prozessen "
+"übertragen. Wird diese Möglichkeit genutzt (sie ist oft "
+"auf :const:`SOCK_STREAM`-Sockets beschränkt), gibt :meth:`recvmsg` in seinen "
+"Zusatzdaten Elemente der Form ``(socket.SOL_SOCKET, socket.SCM_RIGHTS, "
+"fds)`` zurück, wobei *fds* ein :class:`bytes`-Objekt ist, das die neuen "
+"Dateideskriptoren als binäres Array des nativen C-Typs :c:expr:`int` "
+"darstellt. Löst :meth:`recvmsg` nach der Rückkehr des Systemaufrufs eine "
+"Ausnahme aus, versucht es zuerst, alle über diesen Mechanismus empfangenen "
+"Dateideskriptoren zu schließen."
 
 #: ../../library/socket.rst:1851
 msgid ""
@@ -2069,6 +2922,12 @@ msgid ""
 "buffer provided it has not been truncated before the start of its associated "
 "data."
 msgstr ""
+"Manche Systeme geben die abgeschnittene Länge von Elementen mit Zusatzdaten, "
+"die nur teilweise empfangen wurden, nicht an. Scheint ein Element über das "
+"Ende des Puffers hinauszureichen, gibt :meth:`recvmsg` "
+"eine :exc:`RuntimeWarning` aus und gibt den Teil zurück, der innerhalb des "
+"Puffers liegt, sofern es nicht vor dem Beginn seiner zugehörigen Daten "
+"abgeschnitten wurde."
 
 #: ../../library/socket.rst:1858
 msgid ""
@@ -2078,6 +2937,11 @@ msgid ""
 "conditions such as unrelated control messages being received).  See "
 "also :meth:`sendmsg`. ::"
 msgstr ""
+"Auf Systemen, die den Mechanismus :const:`!SCM_RIGHTS` unterstützen, "
+"empfängt die folgende Funktion bis zu *maxfds* Dateideskriptoren und gibt "
+"die Nachrichtendaten und eine Liste mit den Deskriptoren zurück (wobei "
+"unerwartete Bedingungen wie der Empfang nicht zugehöriger Steuernachrichten "
+"ignoriert werden). Siehe auch :meth:`sendmsg`. ::"
 
 #: ../../library/socket.rst:1864
 msgid ""
@@ -2095,6 +2959,19 @@ msgid ""
 "fds.itemsize)])\n"
 "    return msg, list(fds)"
 msgstr ""
+"import socket, array\n"
+"\n"
+"def recv_fds(sock, msglen, maxfds):\n"
+"    fds = array.array(\"i\")   # Array of ints\n"
+"    msg, ancdata, flags, addr = sock.recvmsg(msglen, socket.CMSG_LEN(maxfds "
+"* fds.itemsize))\n"
+"    for cmsg_level, cmsg_type, cmsg_data in ancdata:\n"
+"        if cmsg_level == socket.SOL_SOCKET and cmsg_type == "
+"socket.SCM_RIGHTS:\n"
+"            # Append data, ignoring any truncated integers at the end.\n"
+"            fds.frombytes(cmsg_data[:len(cmsg_data) - (len(cmsg_data) % "
+"fds.itemsize)])\n"
+"    return msg, list(fds)"
 
 #: ../../library/socket.rst:1889
 msgid ""
@@ -2109,6 +2986,15 @@ msgid ""
 "*ancbufsize* and *flags* arguments have the same meaning as "
 "for :meth:`recvmsg`."
 msgstr ""
+"Empfängt normale Daten und Zusatzdaten vom Socket und verhält sich dabei "
+"wie :meth:`recvmsg`, verteilt die normalen Daten aber auf eine Reihe von "
+"Puffern, statt ein neues bytes-Objekt zurückzugeben. Das Argument *buffers* "
+"muss ein Iterable von Objekten sein, die beschreibbare Puffer exportieren "
+"(z. B. :class:`bytearray`-Objekte). Diese werden mit aufeinanderfolgenden "
+"Stücken der normalen Daten gefüllt, bis alles geschrieben ist oder keine "
+"Puffer mehr übrig sind. Das Betriebssystem kann die Anzahl verwendbarer "
+"Puffer begrenzen (:func:`~os.sysconf`-Wert ``SC_IOV_MAX``). Die Argumente "
+"*ancbufsize* und *flags* haben dieselbe Bedeutung wie bei :meth:`recvmsg`."
 
 #: ../../library/socket.rst:1900
 msgid ""
@@ -2117,6 +3003,10 @@ msgid ""
 "into the buffers, and *ancdata*, *msg_flags* and *address* are the same as "
 "for :meth:`recvmsg`."
 msgstr ""
+"Der Rückgabewert ist ein 4-Tupel: ``(nbytes, ancdata, msg_flags, address)``, "
+"wobei *nbytes* die Gesamtzahl der in die Puffer geschriebenen Bytes normaler "
+"Daten ist und *ancdata*, *msg_flags* und *address* dieselben sind wie "
+"bei :meth:`recvmsg`."
 
 #: ../../library/socket.rst:1905
 msgid "Example::"
@@ -2136,6 +3026,17 @@ msgid ""
 ">>> [b1, b2, b3]\n"
 "[bytearray(b'Mary'), bytearray(b'01 had a 9'), bytearray(b'little lamb---')]"
 msgstr ""
+">>> import socket\n"
+">>> s1, s2 = socket.socketpair()\n"
+">>> b1 = bytearray(b'----')\n"
+">>> b2 = bytearray(b'0123456789')\n"
+">>> b3 = bytearray(b'--------------')\n"
+">>> s1.send(b'Mary had a little lamb')\n"
+"22\n"
+">>> s2.recvmsg_into([b1, memoryview(b2)[2:9], b3])\n"
+"(22, [], 0, None)\n"
+">>> [b1, b2, b3]\n"
+"[bytearray(b'Mary'), bytearray(b'01 had a 9'), bytearray(b'little lamb---')]"
 
 #: ../../library/socket.rst:1928
 msgid ""
@@ -2147,6 +3048,13 @@ msgid ""
 "format of *address* depends on the address family --- see :ref:`socket-"
 "addresses`."
 msgstr ""
+"Empfängt Daten vom Socket und schreibt sie in *buffer*, statt einen neuen "
+"Byte-String zu erzeugen. Der Rückgabewert ist ein Paar ``(nbytes, "
+"address)``, wobei *nbytes* die Anzahl der empfangenen Bytes ist und "
+"*address* die Adresse des sendenden Sockets. Die Bedeutung des optionalen "
+"Arguments *flags* findest du in der Unix-Handbuchseite :manpage:`recv(2)`. "
+"Standard ist null. Das Format von *address* hängt von der Adressfamilie ab "
+"--- siehe :ref:`socket-addresses`."
 
 #: ../../library/socket.rst:1938
 msgid ""
@@ -2156,6 +3064,12 @@ msgid ""
 "bytes received.  See the Unix manual page :manpage:`recv(2)` for the meaning "
 "of the optional argument *flags*; it defaults to zero."
 msgstr ""
+"Empfängt bis zu *nbytes* Bytes vom Socket und speichert die Daten in einem "
+"Puffer, statt einen neuen Byte-String zu erzeugen. Wird *nbytes* nicht "
+"angegeben (oder ist es 0), wird bis zur verfügbaren Größe des angegebenen "
+"Puffers empfangen. Gibt die Anzahl der empfangenen Bytes zurück. Die "
+"Bedeutung des optionalen Arguments *flags* findest du in der Unix-"
+"Handbuchseite :manpage:`recv(2)`. Standard ist null."
 
 #: ../../library/socket.rst:1947
 msgid ""
@@ -2166,6 +3080,13 @@ msgid ""
 "application needs to attempt delivery of the remaining data. For further "
 "information on this topic, consult the :ref:`socket-howto`."
 msgstr ""
+"Sendet Daten an den Socket. Der Socket muss mit einem entfernten Socket "
+"verbunden sein. Das optionale Argument *flags* hat dieselbe Bedeutung wie "
+"bei :meth:`recv`. Gibt die Anzahl der gesendeten Bytes zurück. Anwendungen "
+"müssen selbst prüfen, ob alle Daten gesendet wurden. Wurde nur ein Teil der "
+"Daten übertragen, muss die Anwendung versuchen, die restlichen Daten "
+"zuzustellen. Weitere Informationen zu diesem Thema findest du "
+"im :ref:`socket-howto`."
 
 #: ../../library/socket.rst:1962
 msgid ""
@@ -2176,12 +3097,22 @@ msgid ""
 "success.  On error, an exception is raised, and there is no way to determine "
 "how much data, if any, was successfully sent."
 msgstr ""
+"Sendet Daten an den Socket. Der Socket muss mit einem entfernten Socket "
+"verbunden sein. Das optionale Argument *flags* hat dieselbe Bedeutung wie "
+"bei :meth:`recv`. Anders als :meth:`send` sendet diese Methode so lange "
+"Daten aus *bytes*, bis entweder alle Daten gesendet wurden oder ein Fehler "
+"auftritt. Bei Erfolg wird ``None`` zurückgegeben. Bei einem Fehler wird eine "
+"Ausnahme ausgelöst, und es lässt sich nicht feststellen, wie viele Daten "
+"(wenn überhaupt) erfolgreich gesendet wurden."
 
 #: ../../library/socket.rst:1969
 msgid ""
 "The socket timeout is no longer reset each time data is sent successfully. "
 "The socket timeout is now the maximum total duration to send all data."
 msgstr ""
+"Der Socket-Timeout wird nicht mehr jedes Mal zurückgesetzt, wenn Daten "
+"erfolgreich gesendet wurden. Der Socket-Timeout ist jetzt die maximale "
+"Gesamtdauer für das Senden aller Daten."
 
 #: ../../library/socket.rst:1982
 msgid ""
@@ -2191,12 +3122,19 @@ msgid ""
 "the number of bytes sent. The format of *address* depends on the address "
 "family --- see :ref:`socket-addresses`."
 msgstr ""
+"Sendet Daten an den Socket. Der Socket sollte nicht mit einem entfernten "
+"Socket verbunden sein, da der Ziel-Socket durch *address* angegeben wird. "
+"Das optionale Argument *flags* hat dieselbe Bedeutung wie bei :meth:`recv`. "
+"Gibt die Anzahl der gesendeten Bytes zurück. Das Format von *address* hängt "
+"von der Adressfamilie ab --- siehe :ref:`socket-addresses`."
 
 #: ../../library/socket.rst:1988
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.sendto`` with arguments "
 "``self``, ``address``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.sendto`` mit den "
+"Argumenten ``self``, ``address`` aus."
 
 #: ../../library/socket.rst:1998
 msgid ""
@@ -2217,6 +3155,23 @@ msgid ""
 "destination address for the message.  The return value is the number of "
 "bytes of non-ancillary data sent."
 msgstr ""
+"Sendet normale Daten und Zusatzdaten an den Socket, wobei die normalen Daten "
+"aus einer Reihe von Puffern gesammelt und zu einer einzigen Nachricht "
+"verkettet werden. Das Argument *buffers* gibt die normalen Daten als "
+"Iterable von :term:`bytes-ähnlichen Objekten <bytes-like object>` (z. "
+"B. :class:`bytes`-Objekten) an. Das Betriebssystem kann die Anzahl "
+"verwendbarer Puffer begrenzen (:func:`~os.sysconf`-Wert ``SC_IOV_MAX``). Das "
+"Argument *ancdata* gibt die Zusatzdaten (Steuernachrichten) als Iterable aus "
+"null oder mehr Tupeln ``(cmsg_level, cmsg_type, cmsg_data)`` an, wobei "
+"*cmsg_level* und *cmsg_type* Ganzzahlen sind, die die Protokollebene bzw. "
+"den protokollspezifischen Typ angeben, und *cmsg_data* ein bytes-ähnliches "
+"Objekt mit den zugehörigen Daten ist. Beachte, dass manche Systeme "
+"(insbesondere Systeme ohne :func:`CMSG_SPACE`) möglicherweise nur eine "
+"Steuernachricht pro Aufruf senden können. Das Argument *flags* ist "
+"standardmäßig 0 und hat dieselbe Bedeutung wie bei :meth:`send`. Wird "
+"*address* angegeben und ist nicht ``None``, legt es eine Zieladresse für die "
+"Nachricht fest. Der Rückgabewert ist die Anzahl der gesendeten Bytes "
+"normaler Daten."
 
 #: ../../library/socket.rst:2018
 msgid ""
@@ -2224,6 +3179,9 @@ msgid ""
 "an :const:`AF_UNIX` socket, on systems which support the :const:`!"
 "SCM_RIGHTS` mechanism.  See also :meth:`recvmsg`. ::"
 msgstr ""
+"Die folgende Funktion sendet auf Systemen, die den Mechanismus :const:`!"
+"SCM_RIGHTS` unterstützen, die Liste der Dateideskriptoren *fds* über "
+"einen :const:`AF_UNIX`-Socket. Siehe auch :meth:`recvmsg`. ::"
 
 #: ../../library/socket.rst:2022
 msgid ""
@@ -2233,12 +3191,19 @@ msgid ""
 "    return sock.sendmsg([msg], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, "
 "array.array(\"i\", fds))])"
 msgstr ""
+"import socket, array\n"
+"\n"
+"def send_fds(sock, msg, fds):\n"
+"    return sock.sendmsg([msg], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, "
+"array.array(\"i\", fds))])"
 
 #: ../../library/socket.rst:2031
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``socket.sendmsg`` with arguments "
 "``self``, ``address``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``socket.sendmsg`` mit den "
+"Argumenten ``self``, ``address`` aus."
 
 #: ../../library/socket.rst:2042
 msgid ""
@@ -2246,6 +3211,9 @@ msgid ""
 "Set mode, IV, AEAD associated data length and flags for :const:`AF_ALG` "
 "socket."
 msgstr ""
+"Spezialisierte Version von :meth:`~socket.sendmsg` für :const:`AF_ALG`-"
+"Sockets. Setzt Modus, IV, Länge der zugehörigen AEAD-Daten und Flags "
+"für :const:`AF_ALG`-Sockets."
 
 #: ../../library/socket.rst:2051
 msgid ""
@@ -2261,37 +3229,58 @@ msgid ""
 "number of bytes which were sent. The socket must be of :const:`SOCK_STREAM` "
 "type. Non-blocking sockets are not supported."
 msgstr ""
+"Sendet eine Datei bis zum Erreichen von EOF mit dem "
+"leistungsfähigen :mod:`os.sendfile` und gibt die Gesamtzahl der gesendeten "
+"Bytes zurück. *file* muss ein reguläres, im Binärmodus geöffnetes "
+"Dateiobjekt sein. Ist :mod:`os.sendfile` nicht verfügbar (z. B. unter "
+"Windows) oder ist *file* keine reguläre Datei, wird stattdessen :meth:`send` "
+"verwendet. *offset* gibt an, ab wo die Datei gelesen werden soll. Wird "
+"*count* angegeben, ist es die Gesamtzahl der zu übertragenden Bytes, statt "
+"die Datei bis EOF zu senden. Die Dateiposition wird bei der Rückkehr "
+"aktualisiert, auch im Fehlerfall. Dann lässt sich mit :meth:`file.tell() "
+"<io.IOBase.tell>` die Anzahl der gesendeten Bytes ermitteln. Der Socket muss "
+"vom Typ :const:`SOCK_STREAM` sein. Nicht blockierende Sockets werden nicht "
+"unterstützt."
 
 #: ../../library/socket.rst:2067
 msgid ""
 "Set the :ref:`inheritable flag <fd_inheritance>` of the socket's file "
 "descriptor or socket's handle."
 msgstr ""
+"Setzt das :ref:`Vererbbarkeits-Flag <fd_inheritance>` des Dateideskriptors "
+"oder Handles des Sockets."
 
 #: ../../library/socket.rst:2075
 msgid ""
 "Set blocking or non-blocking mode of the socket: if *flag* is false, the "
 "socket is set to non-blocking, else to blocking mode."
 msgstr ""
+"Setzt den blockierenden oder nicht blockierenden Modus des Sockets: Ist "
+"*flag* falsch, wird der Socket auf nicht blockierend gesetzt, sonst auf "
+"blockierend."
 
 #: ../../library/socket.rst:2078
 msgid ""
 "This method is a shorthand for certain :meth:`~socket.settimeout` calls:"
 msgstr ""
+"Diese Methode ist eine Kurzform für bestimmte Aufrufe "
+"von :meth:`~socket.settimeout`:"
 
 #: ../../library/socket.rst:2080
 msgid "``sock.setblocking(True)`` is equivalent to ``sock.settimeout(None)``"
-msgstr ""
+msgstr "``sock.setblocking(True)`` entspricht ``sock.settimeout(None)``"
 
 #: ../../library/socket.rst:2082
 msgid "``sock.setblocking(False)`` is equivalent to ``sock.settimeout(0.0)``"
-msgstr ""
+msgstr "``sock.setblocking(False)`` entspricht ``sock.settimeout(0.0)``"
 
 #: ../../library/socket.rst:2084
 msgid ""
 "The method no longer applies :const:`SOCK_NONBLOCK` flag "
 "on :attr:`socket.type`."
 msgstr ""
+"Die Methode wendet das Flag :const:`SOCK_NONBLOCK` nicht mehr "
+"auf :attr:`socket.type` an."
 
 #: ../../library/socket.rst:2091
 msgid ""
@@ -2302,18 +3291,29 @@ msgid ""
 "completed.  If zero is given, the socket is put in non-blocking mode. If "
 "``None`` is given, the socket is put in blocking mode."
 msgstr ""
+"Setzt einen Timeout für blockierende Socket-Operationen. Das Argument "
+"*value* kann eine nicht negative reelle Zahl in Sekunden oder ``None`` sein. "
+"Wird ein Wert ungleich null angegeben, lösen nachfolgende Socket-Operationen "
+"eine Ausnahme :exc:`timeout` aus, wenn die Timeout-Dauer *value* verstrichen "
+"ist, bevor die Operation abgeschlossen wurde. Wird null angegeben, wird der "
+"Socket in den nicht blockierenden Modus versetzt. Wird ``None`` angegeben, "
+"wird der Socket in den blockierenden Modus versetzt."
 
 #: ../../library/socket.rst:2098
 msgid ""
 "For further information, please consult the :ref:`notes on socket timeouts "
 "<socket-timeouts>`."
 msgstr ""
+"Weitere Informationen findest du in den :ref:`Hinweisen zu Socket-Timeouts "
+"<socket-timeouts>`."
 
 #: ../../library/socket.rst:2100
 msgid ""
 "The method no longer toggles :const:`SOCK_NONBLOCK` flag "
 "on :attr:`socket.type`."
 msgstr ""
+"Die Methode schaltet das Flag :const:`SOCK_NONBLOCK` auf :attr:`socket.type` "
+"nicht mehr um."
 
 #: ../../library/socket.rst:2113
 msgid ""
@@ -2328,10 +3328,21 @@ msgid ""
 "to calling :c:func:`!setsockopt` C function with ``optval=NULL`` and "
 "``optlen=optlen``."
 msgstr ""
+"Setzt den Wert der angegebenen Socket-Option (siehe die Unix-"
+"Handbuchseite :manpage:`setsockopt(2)`). Die benötigten symbolischen "
+"Konstanten sind in diesem Modul definiert (:ref:`!SO_\\* usw. <socket-unix-"
+"constants>`). Der Wert kann eine Ganzzahl, ``None`` oder ein :term:`bytes-"
+"ähnliches Objekt <bytes-like object>` sein, das einen Puffer darstellt. Im "
+"letzteren Fall muss der Aufrufer sicherstellen, dass der Byte-String die "
+"richtigen Bits enthält (wie sich C-Strukturen als Byte-Strings kodieren "
+"lassen, zeigt das optionale integrierte Modul :mod:`struct`). Ist *value* "
+"auf ``None`` gesetzt, ist das Argument *optlen* erforderlich. Das entspricht "
+"dem Aufruf der C-Funktion :c:func:`!setsockopt` mit ``optval=NULL`` und "
+"``optlen=optlen``."
 
 #: ../../library/socket.rst:2126
 msgid "setsockopt(level, optname, None, optlen: int) form added."
-msgstr ""
+msgstr "Form setsockopt(level, optname, None, optlen: int) hinzugefügt."
 
 #: ../../library/socket.rst:2134
 msgid ""
@@ -2340,6 +3351,11 @@ msgid ""
 "is :const:`SHUT_WR`, further sends are disallowed.  If *how* "
 "is :const:`SHUT_RDWR`, further sends and receives are disallowed."
 msgstr ""
+"Fährt eine oder beide Hälften der Verbindung herunter. Ist *how* "
+"gleich :const:`SHUT_RD`, sind weitere Empfangsvorgänge nicht erlaubt. Ist "
+"*how* gleich :const:`SHUT_WR`, sind weitere Sendevorgänge nicht erlaubt. Ist "
+"*how* gleich :const:`SHUT_RDWR`, sind weitere Sende- und Empfangsvorgänge "
+"nicht erlaubt."
 
 #: ../../library/socket.rst:2144
 msgid ""
@@ -2351,6 +3367,13 @@ msgid ""
 "close the socket since the operating system has already duplicated it for "
 "the target process."
 msgstr ""
+"Dupliziert einen Socket und bereitet ihn für die gemeinsame Nutzung mit "
+"einem Zielprozess vor. Der Zielprozess muss mit *process_id* angegeben "
+"werden. Das resultierende bytes-Objekt kann dann über eine Form der "
+"Interprozesskommunikation an den Zielprozess übergeben werden, und der "
+"Socket lässt sich dort mit :func:`fromshare` neu erzeugen. Nach dem Aufruf "
+"dieser Methode kann der Socket gefahrlos geschlossen werden, da das "
+"Betriebssystem ihn bereits für den Zielprozess dupliziert hat."
 
 #: ../../library/socket.rst:2156
 msgid ""
@@ -2358,24 +3381,30 @@ msgid ""
 "use :meth:`~socket.recv` and :meth:`~socket.send` without *flags* argument "
 "instead."
 msgstr ""
+"Beachte, dass es keine Methoden :meth:`!read` oder :meth:`!write` gibt. "
+"Verwende stattdessen :meth:`~socket.recv` und :meth:`~socket.send` ohne "
+"Argument *flags*."
 
 #: ../../library/socket.rst:2159
 msgid ""
 "Socket objects also have these (read-only) attributes that correspond to the "
 "values given to the :class:`~socket.socket` constructor."
 msgstr ""
+"Socket-Objekte haben außerdem diese (schreibgeschützten) Attribute, die den "
+"an den Konstruktor von :class:`~socket.socket` übergebenen Werten "
+"entsprechen."
 
 #: ../../library/socket.rst:2165
 msgid "The socket family."
-msgstr ""
+msgstr "Die Socket-Familie."
 
 #: ../../library/socket.rst:2170
 msgid "The socket type."
-msgstr ""
+msgstr "Der Socket-Typ."
 
 #: ../../library/socket.rst:2175
 msgid "The socket protocol."
-msgstr ""
+msgstr "Das Socket-Protokoll."
 
 #: ../../library/socket.rst:2180
 msgid ""
@@ -2384,10 +3413,14 @@ msgid ""
 "is true, but ``SocketType`` is not the same as ``type(socket(...))``, which "
 "is :class:`~socket.socket` itself."
 msgstr ""
+"Die Basisklasse des Typs :class:`~socket.socket`, erneut exportiert "
+"aus :mod:`!_socket`. Eine Instanzprüfung wie ``isinstance(socket(...), "
+"SocketType)`` ist wahr, aber ``SocketType`` ist nicht dasselbe wie "
+"``type(socket(...))``, was :class:`~socket.socket` selbst ist."
 
 #: ../../library/socket.rst:2189
 msgid "Notes on socket timeouts"
-msgstr ""
+msgstr "Hinweise zu Socket-Timeouts"
 
 #: ../../library/socket.rst:2191
 msgid ""
@@ -2395,12 +3428,18 @@ msgid ""
 "timeout.  Sockets are by default always created in blocking mode, but this "
 "can be changed by calling :func:`setdefaulttimeout`."
 msgstr ""
+"Ein Socket-Objekt kann sich in einem von drei Modi befinden: blockierend, "
+"nicht blockierend oder mit Timeout. Sockets werden standardmäßig immer im "
+"blockierenden Modus erzeugt, das lässt sich aber durch Aufruf "
+"von :func:`setdefaulttimeout` ändern."
 
 #: ../../library/socket.rst:2195
 msgid ""
 "In *blocking mode*, operations block until complete or the system returns an "
 "error (such as connection timed out)."
 msgstr ""
+"Im *blockierenden Modus* blockieren Operationen, bis sie abgeschlossen sind "
+"oder das System einen Fehler zurückgibt (etwa einen Verbindungs-Timeout)."
 
 #: ../../library/socket.rst:2198
 msgid ""
@@ -2409,6 +3448,10 @@ msgid ""
 "the :mod:`select` module can be used to know when and whether a socket is "
 "available for reading or writing."
 msgstr ""
+"Im *nicht blockierenden Modus* schlagen Operationen fehl (mit einem leider "
+"systemabhängigen Fehler), wenn sie nicht sofort abgeschlossen werden können: "
+"Mit Funktionen aus dem Modul :mod:`select` lässt sich feststellen, wann und "
+"ob ein Socket zum Lesen oder Schreiben bereit ist."
 
 #: ../../library/socket.rst:2203
 msgid ""
@@ -2416,6 +3459,10 @@ msgid ""
 "timeout specified for the socket (they raise a :exc:`timeout` exception) or "
 "if the system returns an error."
 msgstr ""
+"Im *Timeout-Modus* schlagen Operationen fehl, wenn sie nicht innerhalb des "
+"für den Socket festgelegten Timeouts abgeschlossen werden können (sie lösen "
+"eine Ausnahme :exc:`timeout` aus) oder wenn das System einen Fehler "
+"zurückgibt."
 
 #: ../../library/socket.rst:2208
 msgid ""
@@ -2425,10 +3472,16 @@ msgid ""
 "endpoint. This implementation detail can have visible consequences if e.g. "
 "you decide to use the :meth:`~socket.fileno` of a socket."
 msgstr ""
+"Auf Betriebssystemebene werden Sockets im *Timeout-Modus* intern in den "
+"nicht blockierenden Modus versetzt. Außerdem teilen sich Dateideskriptoren "
+"und Socket-Objekte, die auf denselben Netzwerkendpunkt verweisen, den "
+"blockierenden und den Timeout-Modus. Dieses Implementierungsdetail kann "
+"sichtbare Folgen haben, wenn du z. B. :meth:`~socket.fileno` eines Sockets "
+"verwendest."
 
 #: ../../library/socket.rst:2215
 msgid "Timeouts and the ``connect`` method"
-msgstr ""
+msgstr "Timeouts und die Methode ``connect``"
 
 #: ../../library/socket.rst:2217
 msgid ""
@@ -2439,10 +3492,16 @@ msgid ""
 "return a connection timeout error of its own regardless of any Python socket "
 "timeout setting."
 msgstr ""
+"Auch die Operation :meth:`~socket.connect` unterliegt der Timeout-"
+"Einstellung, und im Allgemeinen wird empfohlen, :meth:`~socket.settimeout` "
+"vor :meth:`~socket.connect` aufzurufen oder einen Timeout-Parameter "
+"an :meth:`create_connection` zu übergeben. Der Netzwerk-Stack des Systems "
+"kann aber unabhängig von einer Python-Socket-Timeout-Einstellung auch selbst "
+"einen Verbindungs-Timeout-Fehler zurückgeben."
 
 #: ../../library/socket.rst:2225
 msgid "Timeouts and the ``accept`` method"
-msgstr ""
+msgstr "Timeouts und die Methode ``accept``"
 
 #: ../../library/socket.rst:2227
 msgid ""
@@ -2450,12 +3509,19 @@ msgid ""
 "the :meth:`~socket.accept` method inherit that timeout.  Otherwise, the "
 "behaviour depends on settings of the listening socket:"
 msgstr ""
+"Ist :func:`getdefaulttimeout` nicht :const:`None`, erben die von der "
+"Methode :meth:`~socket.accept` zurückgegebenen Sockets diesen Timeout. "
+"Andernfalls hängt das Verhalten von den Einstellungen des lauschenden "
+"Sockets ab:"
 
 #: ../../library/socket.rst:2231
 msgid ""
 "if the listening socket is in *blocking mode* or in *timeout mode*, the "
 "socket returned by :meth:`~socket.accept` is in *blocking mode*;"
 msgstr ""
+"Ist der lauschende Socket im *blockierenden Modus* oder im *Timeout-Modus*, "
+"ist der von :meth:`~socket.accept` zurückgegebene Socket im *blockierenden "
+"Modus*."
 
 #: ../../library/socket.rst:2234
 msgid ""
@@ -2464,10 +3530,15 @@ msgid ""
 "operating system-dependent.  If you want to ensure cross-platform behaviour, "
 "it is recommended you manually override this setting."
 msgstr ""
+"Ist der lauschende Socket im *nicht blockierenden Modus*, hängt es vom "
+"Betriebssystem ab, ob der von :meth:`~socket.accept` zurückgegebene Socket "
+"im blockierenden oder nicht blockierenden Modus ist. Willst du "
+"plattformübergreifend einheitliches Verhalten sicherstellen, solltest du "
+"diese Einstellung manuell überschreiben."
 
 #: ../../library/socket.rst:2243
 msgid "Example"
-msgstr ""
+msgstr "Beispiel"
 
 #: ../../library/socket.rst:2245
 msgid ""
@@ -2482,10 +3553,20 @@ msgid ""
 "socket it is listening on but on the new socket returned "
 "by :meth:`~socket.accept`."
 msgstr ""
+"Hier sind vier minimale Beispielprogramme mit dem TCP/IP-Protokoll: ein "
+"Server, der alle empfangenen Daten zurücksendet (und nur einen Client "
+"bedient), und ein Client, der ihn nutzt. Beachte, dass ein Server die "
+"Abfolge :func:`~socket.socket`, :meth:`~socket.bind`, :meth:`~socket.listen`, :meth:`~socket.accept` "
+"durchlaufen muss (eventuell mit wiederholtem :meth:`~socket.accept`, um mehr "
+"als einen Client zu bedienen), während ein Client nur die "
+"Abfolge :func:`~socket.socket`, :meth:`~socket.connect` braucht. Beachte "
+"auch, dass der Server :meth:`~socket.sendall`/:meth:`~socket.recv` nicht auf "
+"dem Socket aufruft, auf dem er lauscht, sondern auf dem neuen Socket, "
+"den :meth:`~socket.accept` zurückgibt."
 
 #: ../../library/socket.rst:2255
 msgid "The first two examples support IPv4 only. ::"
-msgstr ""
+msgstr "Die ersten beiden Beispiele unterstützen nur IPv4. ::"
 
 #: ../../library/socket.rst:2257
 msgid ""
@@ -2505,6 +3586,21 @@ msgid ""
 "            if not data: break\n"
 "            conn.sendall(data)"
 msgstr ""
+"# Echo server program\n"
+"import socket\n"
+"\n"
+"HOST = ''                 # Symbolic name meaning all available interfaces\n"
+"PORT = 50007              # Arbitrary non-privileged port\n"
+"with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n"
+"    s.bind((HOST, PORT))\n"
+"    s.listen(1)\n"
+"    conn, addr = s.accept()\n"
+"    with conn:\n"
+"        print('Connected by', addr)\n"
+"        while True:\n"
+"            data = conn.recv(1024)\n"
+"            if not data: break\n"
+"            conn.sendall(data)"
 
 #: ../../library/socket.rst:2275
 msgid ""
@@ -2519,6 +3615,16 @@ msgid ""
 "    data = s.recv(1024)\n"
 "print('Received', repr(data))"
 msgstr ""
+"# Echo client program\n"
+"import socket\n"
+"\n"
+"HOST = 'daring.cwi.nl'    # The remote host\n"
+"PORT = 50007              # The same port as used by the server\n"
+"with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n"
+"    s.connect((HOST, PORT))\n"
+"    s.sendall(b'Hello, world')\n"
+"    data = s.recv(1024)\n"
+"print('Received', repr(data))"
 
 #: ../../library/socket.rst:2286
 msgid ""
@@ -2529,6 +3635,13 @@ msgid ""
 "will try to connect to all the addresses returned as a result of the name "
 "resolution, and sends traffic to the first one connected successfully. ::"
 msgstr ""
+"Die nächsten beiden Beispiele sind identisch mit den beiden obigen, "
+"unterstützen aber sowohl IPv4 als auch IPv6. Die Serverseite lauscht auf der "
+"ersten verfügbaren Adressfamilie (eigentlich sollte sie auf beiden "
+"lauschen). Auf den meisten IPv6-fähigen Systemen hat IPv6 Vorrang, und der "
+"Server nimmt eventuell keinen IPv4-Verkehr an. Die Clientseite versucht, "
+"sich mit allen Adressen zu verbinden, die die Namensauflösung liefert, und "
+"sendet Daten an die erste, mit der die Verbindung gelingt. ::"
 
 #: ../../library/socket.rst:2293
 msgid ""
@@ -2566,6 +3679,39 @@ msgid ""
 "        if not data: break\n"
 "        conn.send(data)"
 msgstr ""
+"# Echo server program\n"
+"import socket\n"
+"import sys\n"
+"\n"
+"HOST = None               # Symbolic name meaning all available interfaces\n"
+"PORT = 50007              # Arbitrary non-privileged port\n"
+"s = None\n"
+"for res in socket.getaddrinfo(HOST, PORT, socket.AF_UNSPEC,\n"
+"                              socket.SOCK_STREAM, 0, socket.AI_PASSIVE):\n"
+"    af, socktype, proto, canonname, sa = res\n"
+"    try:\n"
+"        s = socket.socket(af, socktype, proto)\n"
+"    except OSError as msg:\n"
+"        s = None\n"
+"        continue\n"
+"    try:\n"
+"        s.bind(sa)\n"
+"        s.listen(1)\n"
+"    except OSError as msg:\n"
+"        s.close()\n"
+"        s = None\n"
+"        continue\n"
+"    break\n"
+"if s is None:\n"
+"    print('could not open socket')\n"
+"    sys.exit(1)\n"
+"conn, addr = s.accept()\n"
+"with conn:\n"
+"    print('Connected by', addr)\n"
+"    while True:\n"
+"        data = conn.recv(1024)\n"
+"        if not data: break\n"
+"        conn.send(data)"
 
 #: ../../library/socket.rst:2329
 msgid ""
@@ -2599,6 +3745,35 @@ msgid ""
 "    data = s.recv(1024)\n"
 "print('Received', repr(data))"
 msgstr ""
+"# Echo client program\n"
+"import socket\n"
+"import sys\n"
+"\n"
+"HOST = 'daring.cwi.nl'    # The remote host\n"
+"PORT = 50007              # The same port as used by the server\n"
+"s = None\n"
+"for res in socket.getaddrinfo(HOST, PORT, socket.AF_UNSPEC, "
+"socket.SOCK_STREAM):\n"
+"    af, socktype, proto, canonname, sa = res\n"
+"    try:\n"
+"        s = socket.socket(af, socktype, proto)\n"
+"    except OSError as msg:\n"
+"        s = None\n"
+"        continue\n"
+"    try:\n"
+"        s.connect(sa)\n"
+"    except OSError as msg:\n"
+"        s.close()\n"
+"        s = None\n"
+"        continue\n"
+"    break\n"
+"if s is None:\n"
+"    print('could not open socket')\n"
+"    sys.exit(1)\n"
+"with s:\n"
+"    s.sendall(b'Hello, world')\n"
+"    data = s.recv(1024)\n"
+"print('Received', repr(data))"
 
 #: ../../library/socket.rst:2358
 msgid ""
@@ -2606,6 +3781,9 @@ msgid ""
 "sockets on Windows. The example requires administrator privileges to modify "
 "the interface::"
 msgstr ""
+"Das nächste Beispiel zeigt, wie man unter Windows mit Raw-Sockets einen sehr "
+"einfachen Netzwerk-Sniffer schreibt. Das Beispiel erfordert "
+"Administratorrechte, um die Schnittstelle zu ändern::"
 
 #: ../../library/socket.rst:2362
 msgid ""
@@ -2630,6 +3808,26 @@ msgid ""
 "# disabled promiscuous mode\n"
 "s.ioctl(socket.SIO_RCVALL, socket.RCVALL_OFF)"
 msgstr ""
+"import socket\n"
+"\n"
+"# the public network interface\n"
+"HOST = socket.gethostbyname(socket.gethostname())\n"
+"\n"
+"# create a raw socket and bind it to the public interface\n"
+"s = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_IP)\n"
+"s.bind((HOST, 0))\n"
+"\n"
+"# Include IP headers\n"
+"s.setsockopt(socket.IPPROTO_IP, socket.IP_HDRINCL, 1)\n"
+"\n"
+"# receive all packets\n"
+"s.ioctl(socket.SIO_RCVALL, socket.RCVALL_ON)\n"
+"\n"
+"# receive a packet\n"
+"print(s.recvfrom(65565))\n"
+"\n"
+"# disabled promiscuous mode\n"
+"s.ioctl(socket.SIO_RCVALL, socket.RCVALL_OFF)"
 
 #: ../../library/socket.rst:2383
 msgid ""
@@ -2637,10 +3835,13 @@ msgid ""
 "CAN network using the raw socket protocol. To use CAN with the broadcast "
 "manager protocol instead, open a socket with::"
 msgstr ""
+"Das nächste Beispiel zeigt, wie man über die Socket-Schnittstelle mit dem "
+"Raw-Socket-Protokoll mit einem CAN-Netzwerk kommuniziert. Um CAN stattdessen "
+"mit dem Broadcast-Manager-Protokoll zu verwenden, öffne einen Socket mit::"
 
 #: ../../library/socket.rst:2387
 msgid "socket.socket(socket.AF_CAN, socket.SOCK_DGRAM, socket.CAN_BCM)"
-msgstr ""
+msgstr "socket.socket(socket.AF_CAN, socket.SOCK_DGRAM, socket.CAN_BCM)"
 
 #: ../../library/socket.rst:2389
 msgid ""
@@ -2648,10 +3849,14 @@ msgid ""
 "socket, you can use the :meth:`socket.send` and :meth:`socket.recv` "
 "operations (and their counterparts) on the socket object as usual."
 msgstr ""
+"Nach dem Binden (:const:`CAN_RAW`) oder Verbinden (:const:`CAN_BCM`) des "
+"Sockets kannst du die Operationen :meth:`socket.send` "
+"und :meth:`socket.recv` (und ihre Gegenstücke) wie gewohnt auf dem Socket-"
+"Objekt verwenden."
 
 #: ../../library/socket.rst:2393
 msgid "This last example might require special privileges::"
-msgstr ""
+msgstr "Dieses letzte Beispiel erfordert eventuell besondere Rechte::"
 
 #: ../../library/socket.rst:2395
 msgid ""
@@ -2694,28 +3899,73 @@ msgid ""
 "    except OSError:\n"
 "        print('Error sending CAN frame')"
 msgstr ""
+"import socket\n"
+"import struct\n"
+"\n"
+"\n"
+"# CAN frame packing/unpacking (see 'struct can_frame' in <linux/can.h>)\n"
+"\n"
+"can_frame_fmt = \"=IB3x8s\"\n"
+"can_frame_size = struct.calcsize(can_frame_fmt)\n"
+"\n"
+"def build_can_frame(can_id, data):\n"
+"    can_dlc = len(data)\n"
+"    data = data.ljust(8, b'\\x00')\n"
+"    return struct.pack(can_frame_fmt, can_id, can_dlc, data)\n"
+"\n"
+"def dissect_can_frame(frame):\n"
+"    can_id, can_dlc, data = struct.unpack(can_frame_fmt, frame)\n"
+"    return (can_id, can_dlc, data[:can_dlc])\n"
+"\n"
+"\n"
+"# create a raw socket and bind it to the 'vcan0' interface\n"
+"s = socket.socket(socket.AF_CAN, socket.SOCK_RAW, socket.CAN_RAW)\n"
+"s.bind(('vcan0',))\n"
+"\n"
+"while True:\n"
+"    cf, addr = s.recvfrom(can_frame_size)\n"
+"\n"
+"    print('Received: can_id=%x, can_dlc=%x, data=%s' % "
+"dissect_can_frame(cf))\n"
+"\n"
+"    try:\n"
+"        s.send(cf)\n"
+"    except OSError:\n"
+"        print('Error sending CAN frame')\n"
+"\n"
+"    try:\n"
+"        s.send(build_can_frame(0x01, b'\\x01\\x02\\x03'))\n"
+"    except OSError:\n"
+"        print('Error sending CAN frame')"
 
 #: ../../library/socket.rst:2433
 msgid ""
 "Running an example several times with too small delay between executions, "
 "could lead to this error::"
 msgstr ""
+"Wird ein Beispiel mehrmals mit zu kurzer Pause zwischen den Ausführungen "
+"gestartet, kann dieser Fehler auftreten::"
 
 #: ../../library/socket.rst:2436
 msgid "OSError: [Errno 98] Address already in use"
-msgstr ""
+msgstr "OSError: [Errno 98] Address already in use"
 
 #: ../../library/socket.rst:2438
 msgid ""
 "This is because the previous execution has left the socket in a "
 "``TIME_WAIT`` state, and can't be immediately reused."
 msgstr ""
+"Das liegt daran, dass die vorherige Ausführung den Socket im Zustand "
+"``TIME_WAIT`` hinterlassen hat und er nicht sofort wiederverwendet werden "
+"kann."
 
 #: ../../library/socket.rst:2441
 msgid ""
 "There is a :mod:`!socket` flag to set, in order to prevent "
 "this, :const:`socket.SO_REUSEADDR`::"
 msgstr ""
+"Um das zu verhindern, gibt es ein :mod:`!socket`-Flag, das gesetzt werden "
+"kann, :const:`socket.SO_REUSEADDR`::"
 
 #: ../../library/socket.rst:2444
 msgid ""
@@ -2723,29 +3973,41 @@ msgid ""
 "s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\n"
 "s.bind((HOST, PORT))"
 msgstr ""
+"s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n"
+"s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\n"
+"s.bind((HOST, PORT))"
 
 #: ../../library/socket.rst:2448
 msgid ""
 "the :data:`SO_REUSEADDR` flag tells the kernel to reuse a local socket in "
 "``TIME_WAIT`` state, without waiting for its natural timeout to expire."
 msgstr ""
+"Das Flag :data:`SO_REUSEADDR` weist den Kernel an, einen lokalen Socket im "
+"Zustand ``TIME_WAIT`` wiederzuverwenden, ohne auf den Ablauf seines "
+"natürlichen Timeouts zu warten."
 
 #: ../../library/socket.rst:2454
 msgid ""
 "For an introduction to socket programming (in C), see the following papers:"
 msgstr ""
+"Eine Einführung in die Socket-Programmierung (in C) findest du in den "
+"folgenden Aufsätzen:"
 
 #: ../../library/socket.rst:2456
 msgid ""
 "*An Introductory 4.3BSD Interprocess Communication Tutorial*, by Stuart "
 "Sechrest"
 msgstr ""
+"*An Introductory 4.3BSD Interprocess Communication Tutorial*, von Stuart "
+"Sechrest"
 
 #: ../../library/socket.rst:2458
 msgid ""
 "*An Advanced 4.3BSD Interprocess Communication Tutorial*, by Samuel J.  "
 "Leffler et al,"
 msgstr ""
+"*An Advanced 4.3BSD Interprocess Communication Tutorial*, von Samuel J. "
+"Leffler u. a.,"
 
 #: ../../library/socket.rst:2461
 msgid ""
@@ -2757,6 +4019,13 @@ msgid ""
 "readers may want to refer to :rfc:`3493` titled Basic Socket Interface "
 "Extensions for IPv6."
 msgstr ""
+"beide im UNIX Programmer's Manual, Supplementary Documents 1 (Abschnitte "
+"PS1:7 und PS1:8). Auch das plattformspezifische Referenzmaterial zu den "
+"verschiedenen socketbezogenen Systemaufrufen ist eine wertvolle "
+"Informationsquelle zu den Details der Socket-Semantik. Für Unix siehe die "
+"Handbuchseiten, für Windows die Spezifikation von WinSock (oder Winsock 2). "
+"Für IPv6-fähige APIs empfiehlt sich :rfc:`3493` mit dem Titel Basic Socket "
+"Interface Extensions for IPv6."
 
 #: ../../library/socket.rst:22
 msgid "object"
@@ -2764,7 +4033,7 @@ msgstr "Objekt"
 
 #: ../../library/socket.rst:22
 msgid "socket"
-msgstr ""
+msgstr "socket"
 
 #: ../../library/socket.rst:1758
 msgid "I/O control"
@@ -2780,4 +4049,4 @@ msgstr "Modul"
 
 #: ../../library/socket.rst:2111
 msgid "struct"
-msgstr ""
+msgstr "struct"
