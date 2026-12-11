@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-16 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 18:26+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,15 +22,15 @@ msgstr ""
 
 #: ../../library/io.rst:2
 msgid ":mod:`!io` --- Core tools for working with streams"
-msgstr ""
+msgstr ":mod:`!io` --- Zentrale Werkzeuge für die Arbeit mit Streams"
 
 #: ../../library/io.rst:7
 msgid "**Source code:** :source:`Lib/io.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/io.py`"
 
 #: ../../library/io.rst:14
 msgid "Overview"
-msgstr ""
+msgstr "Überblick"
 
 #: ../../library/io.rst:19
 msgid ""
@@ -41,6 +41,13 @@ msgid ""
 "any of these categories is called a :term:`file object`.  Other common terms "
 "are *stream* and *file-like object*."
 msgstr ""
+"Das Modul :mod:`!io` stellt die wichtigsten Mittel von Python für den Umgang "
+"mit verschiedenen Arten von I/O bereit. Es gibt drei Hauptarten von I/O: "
+"*Text-I/O*, *binäre I/O* und *rohe I/O*. Das sind allgemeine Kategorien, und "
+"für jede lassen sich verschiedene zugrunde liegende Speicher verwenden. Ein "
+"konkretes Objekt, das zu einer dieser Kategorien gehört, "
+"heißt :term:`Dateiobjekt <file object>`. Andere gebräuchliche Begriffe sind "
+"*Stream* und *dateiähnliches Objekt*."
 
 #: ../../library/io.rst:26
 msgid ""
@@ -50,6 +57,11 @@ msgid ""
 "location), or only sequential access (for example in the case of a socket or "
 "pipe)."
 msgstr ""
+"Unabhängig von seiner Kategorie hat jedes konkrete Stream-Objekt außerdem "
+"verschiedene Fähigkeiten: Es kann nur lesbar, nur schreibbar oder lesbar und "
+"schreibbar sein. Es kann beliebigen wahlfreien Zugriff erlauben (vorwärts "
+"oder rückwärts an jede Position springen) oder nur sequenziellen Zugriff "
+"(zum Beispiel bei einem Socket oder einer Pipe)."
 
 #: ../../library/io.rst:32
 msgid ""
@@ -58,16 +70,23 @@ msgid ""
 "binary stream will raise a :exc:`TypeError`.  So will giving "
 "a :class:`bytes` object to the :meth:`!write` method of a text stream."
 msgstr ""
+"Alle Streams achten genau auf den Typ der Daten, die du ihnen übergibst. Zum "
+"Beispiel löst die Übergabe eines :class:`str`-Objekts an die Methode :meth:`!"
+"write` eines binären Streams einen :exc:`TypeError` aus. Ebenso die Übergabe "
+"eines :class:`bytes`-Objekts an die Methode :meth:`!write` eines Text-"
+"Streams."
 
 #: ../../library/io.rst:37
 msgid ""
 "Operations that used to raise :exc:`IOError` now raise :exc:`OSError`, "
 "since :exc:`IOError` is now an alias of :exc:`OSError`."
 msgstr ""
+"Operationen, die früher :exc:`IOError` auslösten, lösen jetzt :exc:`OSError` "
+"aus, da :exc:`IOError` jetzt ein Alias für :exc:`OSError` ist."
 
 #: ../../library/io.rst:44 ../../library/io.rst:882 ../../library/io.rst:1232
 msgid "Text I/O"
-msgstr ""
+msgstr "Text-I/O"
 
 #: ../../library/io.rst:46
 msgid ""
@@ -76,25 +95,31 @@ msgid ""
 "a file), encoding and decoding of data is made transparently as well as "
 "optional translation of platform-specific newline characters."
 msgstr ""
+"Text-I/O erwartet und erzeugt :class:`str`-Objekte. Das bedeutet: Besteht "
+"der zugrunde liegende Speicher von Haus aus aus Bytes (etwa bei einer "
+"Datei), werden Kodierung und Dekodierung der Daten sowie die optionale "
+"Umwandlung plattformspezifischer Zeilenumbruchzeichen transparent erledigt."
 
 #: ../../library/io.rst:51
 msgid ""
 "The easiest way to create a text stream is with :meth:`open`, optionally "
 "specifying an encoding::"
 msgstr ""
+"Am einfachsten erzeugt man einen Text-Stream mit :meth:`open`, optional mit "
+"Angabe einer Kodierung::"
 
 #: ../../library/io.rst:54
 msgid "f = open(\"myfile.txt\", \"r\", encoding=\"utf-8\")"
-msgstr ""
+msgstr "f = open(\"myfile.txt\", \"r\", encoding=\"utf-8\")"
 
 #: ../../library/io.rst:56
 msgid ""
 "In-memory text streams are also available as :class:`StringIO` objects::"
-msgstr ""
+msgstr "Text-Streams im Speicher gibt es auch als :class:`StringIO`-Objekte::"
 
 #: ../../library/io.rst:58
 msgid "f = io.StringIO(\"some initial text data\")"
-msgstr ""
+msgstr "f = io.StringIO(\"some initial text data\")"
 
 #: ../../library/io.rst:62
 msgid ""
@@ -102,16 +127,21 @@ msgid ""
 "text I/O objects might raise a :exc:`BlockingIOError` if the stream cannot "
 "perform the operation immediately."
 msgstr ""
+"Bei der Arbeit mit einem nicht blockierenden Stream ist zu beachten, dass "
+"Leseoperationen auf Text-I/O-Objekten einen :exc:`BlockingIOError` auslösen "
+"können, wenn der Stream die Operation nicht sofort ausführen kann."
 
 #: ../../library/io.rst:66
 msgid ""
 "The text stream API is described in detail in the documentation "
 "of :class:`TextIOBase`."
 msgstr ""
+"Die API der Text-Streams ist ausführlich in der Dokumentation "
+"von :class:`TextIOBase` beschrieben."
 
 #: ../../library/io.rst:72 ../../library/io.rst:1220
 msgid "Binary I/O"
-msgstr ""
+msgstr "Binäre I/O"
 
 #: ../../library/io.rst:74
 msgid ""
@@ -121,41 +151,53 @@ msgid ""
 "be used for all kinds of non-text data, and also when manual control over "
 "the handling of text data is desired."
 msgstr ""
+"Binäre I/O (auch *gepufferte I/O* genannt) erwartet :term:`bytes-ähnliche "
+"Objekte <bytes-like object>` und erzeugt :class:`bytes`-Objekte. Es findet "
+"keine Kodierung, Dekodierung oder Umwandlung von Zeilenumbrüchen statt. "
+"Diese Kategorie von Streams lässt sich für alle Arten von Nicht-Text-Daten "
+"verwenden und auch, wenn die Behandlung von Textdaten von Hand gesteuert "
+"werden soll."
 
 #: ../../library/io.rst:80
 msgid ""
 "The easiest way to create a binary stream is with :meth:`open` with ``'b'`` "
 "in the mode string::"
 msgstr ""
+"Am einfachsten erzeugt man einen binären Stream mit :meth:`open` und ``'b'`` "
+"im Modus-String::"
 
 #: ../../library/io.rst:83
 msgid "f = open(\"myfile.jpg\", \"rb\")"
-msgstr ""
+msgstr "f = open(\"myfile.jpg\", \"rb\")"
 
 #: ../../library/io.rst:85
 msgid ""
 "In-memory binary streams are also available as :class:`BytesIO` objects::"
-msgstr ""
+msgstr "Binäre Streams im Speicher gibt es auch als :class:`BytesIO`-Objekte::"
 
 #: ../../library/io.rst:87
 msgid "f = io.BytesIO(b\"some initial binary data: \\x00\\x01\")"
-msgstr ""
+msgstr "f = io.BytesIO(b\"some initial binary data: \\x00\\x01\")"
 
 #: ../../library/io.rst:89
 msgid ""
 "The binary stream API is described in detail in the docs "
 "of :class:`BufferedIOBase`."
 msgstr ""
+"Die API der binären Streams ist ausführlich in der Dokumentation "
+"von :class:`BufferedIOBase` beschrieben."
 
 #: ../../library/io.rst:92
 msgid ""
 "Other library modules may provide additional ways to create text or binary "
 "streams.  See :meth:`socket.socket.makefile` for example."
 msgstr ""
+"Andere Bibliotheksmodule können weitere Möglichkeiten bieten, Text- oder "
+"Binär-Streams zu erzeugen. Siehe zum Beispiel :meth:`socket.socket.makefile`."
 
 #: ../../library/io.rst:97
 msgid "Raw I/O"
-msgstr ""
+msgstr "Rohe I/O"
 
 #: ../../library/io.rst:99
 msgid ""
@@ -164,15 +206,22 @@ msgid ""
 "manipulate a raw stream from user code.  Nevertheless, you can create a raw "
 "stream by opening a file in binary mode with buffering disabled::"
 msgstr ""
+"Rohe I/O (auch *ungepufferte I/O* genannt) dient im Allgemeinen als Baustein "
+"auf niedriger Ebene für Binär- und Text-Streams. Es ist selten sinnvoll, "
+"einen rohen Stream direkt aus Benutzercode zu bearbeiten. Trotzdem kannst du "
+"einen rohen Stream erzeugen, indem du eine Datei im Binärmodus mit "
+"abgeschalteter Pufferung öffnest::"
 
 #: ../../library/io.rst:104
 msgid "f = open(\"myfile.jpg\", \"rb\", buffering=0)"
-msgstr ""
+msgstr "f = open(\"myfile.jpg\", \"rb\", buffering=0)"
 
 #: ../../library/io.rst:106
 msgid ""
 "The raw stream API is described in detail in the docs of :class:`RawIOBase`."
 msgstr ""
+"Die API der rohen Streams ist ausführlich in der Dokumentation "
+"von :class:`RawIOBase` beschrieben."
 
 #: ../../library/io.rst:109
 msgid ""
@@ -183,10 +232,17 @@ msgid ""
 "write). High-level I/O objects like :ref:`binary-io` and :ref:`text-io` "
 "implement retry behavior."
 msgstr ""
+"Rohe I/O ist eine Schnittstelle auf niedriger Ebene, deren Methoden im "
+"Allgemeinen ihre Rückgabewerte prüfen lassen und explizit wiederholt werden "
+"müssen, damit eine Operation vollständig abgeschlossen wird. Zum Beispiel "
+"gibt :meth:`~RawIOBase.write` die Anzahl der geschriebenen Bytes zurück, die "
+"kleiner als die Anzahl der übergebenen Bytes sein kann (teilweises "
+"Schreiben). I/O-Objekte auf hoher Ebene wie :ref:`binary-io` und :ref:`text-"
+"io` implementieren das Wiederholen."
 
 #: ../../library/io.rst:119
 msgid "Text encoding"
-msgstr ""
+msgstr "Text-Kodierung"
 
 #: ../../library/io.rst:121
 msgid ""
@@ -194,31 +250,36 @@ msgid ""
 "If :ref:`Python UTF-8 Mode <utf8-mode>` is disabled, the default encoding is "
 "locale-specific (:func:`locale.getencoding`)."
 msgstr ""
+"Die Standardkodierung von :class:`TextIOWrapper` und :func:`open` ist UTF-8. "
+"Ist der :ref:`UTF-8-Modus von Python <utf8-mode>` deaktiviert, ist die "
+"Standardkodierung locale-spezifisch (:func:`locale.getencoding`)."
 
 #: ../../library/io.rst:127
 msgid ":ref:`utf8-mode`"
-msgstr ""
+msgstr ":ref:`utf8-mode`"
 
 #: ../../library/io.rst:128
 msgid ""
 "Python UTF-8 Mode ignores the locale encoding and forces the use of UTF-8."
 msgstr ""
+"Der UTF-8-Modus von Python ignoriert die Locale-Kodierung und erzwingt die "
+"Verwendung von UTF-8."
 
 #: ../../library/io.rst:131
 msgid ":pep:`686`"
-msgstr ""
+msgstr ":pep:`686`"
 
 #: ../../library/io.rst:132
 msgid "Python 3.15 made :ref:`utf8-mode` the default."
-msgstr ""
+msgstr "Mit Python 3.15 wurde :ref:`utf8-mode` zum Standard."
 
 #: ../../library/io.rst:137
 msgid "Opt-in EncodingWarning"
-msgstr ""
+msgstr "EncodingWarning auf Wunsch"
 
 #: ../../library/io.rst:139
 msgid "See :pep:`597` for more details."
-msgstr ""
+msgstr "Weitere Einzelheiten siehe :pep:`597`."
 
 #: ../../library/io.rst:142
 msgid ""
@@ -227,6 +288,11 @@ msgid ""
 "the :envvar:`PYTHONWARNDEFAULTENCODING` environment variable, which will "
 "emit an :exc:`EncodingWarning` when the default encoding is used."
 msgstr ""
+"Um herauszufinden, wo die Standardkodierung verwendet wird, kannst du die "
+"Befehlszeilenoption :option:`-X warn_default_encoding <-X>` aktivieren oder "
+"die Umgebungsvariable :envvar:`PYTHONWARNDEFAULTENCODING` setzen. Dann wird "
+"eine :exc:`EncodingWarning` ausgegeben, wenn die Standardkodierung verwendet "
+"wird."
 
 #: ../../library/io.rst:147
 msgid ""
@@ -237,10 +303,16 @@ msgid ""
 "please consider using UTF-8 by default (i.e. ``encoding=\"utf-8\"``) for new "
 "APIs."
 msgstr ""
+"Stellst du eine API bereit, die :func:`open` oder :class:`TextIOWrapper` "
+"verwendet und ``encoding=None`` als Parameter übergibt, kannst "
+"du :func:`text_encoding` verwenden, damit Aufrufer der API "
+"eine :exc:`EncodingWarning` erhalten, wenn sie kein ``encoding`` übergeben. "
+"Erwäge bei neuen APIs aber bitte, standardmäßig UTF-8 zu verwenden (also "
+"``encoding=\"utf-8\"``)."
 
 #: ../../library/io.rst:156
 msgid "High-level module interface"
-msgstr ""
+msgstr "Modulschnittstelle auf hoher Ebene"
 
 #: ../../library/io.rst:160
 msgid ""
@@ -248,10 +320,13 @@ msgid ""
 "classes.  :func:`open` uses the file's blksize (as obtained "
 "by :func:`os.stat`) if possible."
 msgstr ""
+"Ein int mit der Standardpuffergröße, die die gepufferten I/O-Klassen des "
+"Moduls verwenden. :func:`open` verwendet nach Möglichkeit die blksize der "
+"Datei (wie sie :func:`os.stat` liefert)."
 
 #: ../../library/io.rst:167
 msgid "This is an alias for the builtin :func:`open` function."
-msgstr ""
+msgstr "Das ist ein Alias für die integrierte Funktion :func:`open`."
 
 #: ../../library/io.rst:169 ../../library/io.rst:171
 msgid ""
@@ -259,16 +334,23 @@ msgid ""
 "arguments *path*, *mode* and *flags*. The *mode* and *flags* arguments may "
 "have been modified or inferred from the original call."
 msgstr ""
+"Diese Funktion löst ein :ref:`Audit-Ereignis <auditing>` ``open`` mit den "
+"Argumenten *path*, *mode* und *flags* aus. Die Argumente *mode* und *flags* "
+"können gegenüber dem ursprünglichen Aufruf verändert oder daraus abgeleitet "
+"worden sein."
 
 #: ../../library/io.rst:178
 msgid ""
 "Opens the provided file with mode ``'rb'``. This function should be used "
 "when the intent is to treat the contents as executable code."
 msgstr ""
+"Öffnet die angegebene Datei im Modus ``'rb'``. Diese Funktion sollte "
+"verwendet werden, wenn der Inhalt als ausführbarer Code behandelt werden "
+"soll."
 
 #: ../../library/io.rst:181
 msgid "*path* should be a :class:`str` and an absolute path."
-msgstr ""
+msgstr "*path* sollte ein :class:`str` und ein absoluter Pfad sein."
 
 #: ../../library/io.rst:183
 msgid ""
@@ -278,12 +360,20 @@ msgid ""
 "behave the same as ``open(path, 'rb')``. Overriding the behavior is intended "
 "for additional validation or preprocessing of the file."
 msgstr ""
+"Das Verhalten dieser Funktion kann durch einen vorherigen Aufruf "
+"von :c:func:`PyFile_SetOpenCodeHook` überschrieben werden. Ist *path* aber "
+"ein :class:`str` und ein absoluter Pfad, sollte sich ``open_code(path)`` "
+"immer wie ``open(path, 'rb')`` verhalten. Das Überschreiben des Verhaltens "
+"ist für zusätzliche Validierung oder Vorverarbeitung der Datei gedacht."
 
 #: ../../library/io.rst:194
 msgid ""
 "This is a helper function for callables that use :func:`open` "
 "or :class:`TextIOWrapper` and have an ``encoding=None`` parameter."
 msgstr ""
+"Das ist eine Hilfsfunktion für aufrufbare Objekte, die :func:`open` "
+"oder :class:`TextIOWrapper` verwenden und einen Parameter ``encoding=None`` "
+"haben."
 
 #: ../../library/io.rst:197
 msgid ""
@@ -291,6 +381,9 @@ msgid ""
 "returns ``\"locale\"`` or ``\"utf-8\"`` depending on :ref:`UTF-8 Mode <utf8-"
 "mode>`."
 msgstr ""
+"Diese Funktion gibt *encoding* zurück, wenn es nicht ``None`` ist. "
+"Andernfalls gibt sie je nach :ref:`UTF-8-Modus <utf8-mode>` ``\"locale\"`` "
+"oder ``\"utf-8\"`` zurück."
 
 #: ../../library/io.rst:201
 msgid ""
@@ -299,6 +392,10 @@ msgid ""
 "*encoding* is ``None``. *stacklevel* specifies where the warning is emitted. "
 "For example::"
 msgstr ""
+"Diese Funktion gibt eine :class:`EncodingWarning` aus, "
+"wenn :data:`sys.flags.warn_default_encoding <sys.flags>` wahr und *encoding* "
+"``None`` ist. *stacklevel* gibt an, wo die Warnung ausgegeben wird. Zum "
+"Beispiel::"
 
 #: ../../library/io.rst:206
 msgid ""
@@ -307,48 +404,63 @@ msgid ""
 "    with open(path, encoding=encoding) as f:\n"
 "        return f.read()"
 msgstr ""
+"def read_text(path, encoding=None):\n"
+"    encoding = io.text_encoding(encoding)  # stacklevel=2\n"
+"    with open(path, encoding=encoding) as f:\n"
+"        return f.read()"
 
 #: ../../library/io.rst:211
 msgid ""
 "In this example, an :class:`EncodingWarning` is emitted for the caller of "
 "``read_text()``."
 msgstr ""
+"In diesem Beispiel wird für den Aufrufer von ``read_text()`` "
+"eine :class:`EncodingWarning` ausgegeben."
 
 #: ../../library/io.rst:214
 msgid "See :ref:`io-text-encoding` for more information."
-msgstr ""
+msgstr "Weitere Informationen siehe :ref:`io-text-encoding`."
 
 #: ../../library/io.rst:218
 msgid ""
 ":func:`text_encoding` returns \"utf-8\" when UTF-8 mode is enabled and "
 "*encoding* is ``None``."
 msgstr ""
+":func:`text_encoding` gibt \"utf-8\" zurück, wenn der UTF-8-Modus aktiviert "
+"und *encoding* ``None`` ist."
 
 #: ../../library/io.rst:225
 msgid ""
 "This is a compatibility alias for the builtin :exc:`BlockingIOError` "
 "exception."
 msgstr ""
+"Das ist ein Kompatibilitäts-Alias für die integrierte "
+"Ausnahme :exc:`BlockingIOError`."
 
 #: ../../library/io.rst:231
 msgid ""
 "An exception inheriting :exc:`OSError` and :exc:`ValueError` that is raised "
 "when an unsupported operation is called on a stream."
 msgstr ""
+"Eine von :exc:`OSError` und :exc:`ValueError` erbende Ausnahme, die "
+"ausgelöst wird, wenn auf einem Stream eine nicht unterstützte Operation "
+"aufgerufen wird."
 
 #: ../../library/io.rst:237
 msgid ":mod:`sys`"
-msgstr ""
+msgstr ":mod:`sys`"
 
 #: ../../library/io.rst:238
 msgid ""
 "contains the standard IO streams: :data:`sys.stdin`, :data:`sys.stdout`, "
 "and :data:`sys.stderr`."
 msgstr ""
+"enthält die Standard-I/O-Streams: :data:`sys.stdin`, :data:`sys.stdout` "
+"und :data:`sys.stderr`."
 
 #: ../../library/io.rst:243
 msgid "Class hierarchy"
-msgstr ""
+msgstr "Klassenhierarchie"
 
 #: ../../library/io.rst:245
 msgid ""
@@ -357,6 +469,10 @@ msgid ""
 "used to specify the various categories of streams, then concrete classes "
 "providing the standard stream implementations."
 msgstr ""
+"Die Implementierung der I/O-Streams ist als Klassenhierarchie organisiert. "
+"Zuerst kommen :term:`abstrakte Basisklassen <abstract base class>` (ABCs), "
+"die die verschiedenen Kategorien von Streams festlegen, dann konkrete "
+"Klassen, die die Standard-Implementierungen der Streams bereitstellen."
 
 #: ../../library/io.rst:252
 msgid ""
@@ -365,6 +481,10 @@ msgid ""
 "example, :class:`BufferedIOBase` provides unoptimized implementations "
 "of :meth:`!readinto` and :meth:`!readline`."
 msgstr ""
+"Die abstrakten Basisklassen stellen außerdem Standardimplementierungen "
+"einiger Methoden bereit, um die Implementierung konkreter Stream-Klassen zu "
+"erleichtern. Zum Beispiel stellt :class:`BufferedIOBase` nicht optimierte "
+"Implementierungen von :meth:`!readinto` und :meth:`!readline` bereit."
 
 #: ../../library/io.rst:257
 msgid ""
@@ -374,6 +494,12 @@ msgid ""
 "allowed to raise :exc:`UnsupportedOperation` if they do not support a given "
 "operation."
 msgstr ""
+"An der Spitze der I/O-Hierarchie steht die abstrakte "
+"Basisklasse :class:`IOBase`. Sie definiert die grundlegende Schnittstelle "
+"eines Streams. Beachte aber, dass es keine Trennung zwischen Lesen und "
+"Schreiben von Streams gibt. Implementierungen "
+"dürfen :exc:`UnsupportedOperation` auslösen, wenn sie eine bestimmte "
+"Operation nicht unterstützen."
 
 #: ../../library/io.rst:262
 msgid ""
@@ -382,6 +508,10 @@ msgid ""
 "subclasses :class:`RawIOBase` to provide an interface to files in the "
 "machine's file system."
 msgstr ""
+"Die ABC :class:`RawIOBase` erweitert :class:`IOBase`. Sie befasst sich mit "
+"dem Lesen und Schreiben von Bytes in einen Stream. :class:`FileIO` ist eine "
+"Unterklasse von :class:`RawIOBase` und stellt eine Schnittstelle zu Dateien "
+"im Dateisystem des Rechners bereit."
 
 #: ../../library/io.rst:266
 msgid ""
@@ -394,6 +524,15 @@ msgid ""
 "seekable streams. Another :class:`BufferedIOBase` "
 "subclass, :class:`BytesIO`, is a stream of in-memory bytes."
 msgstr ""
+"Die ABC :class:`BufferedIOBase` erweitert :class:`IOBase`. Sie befasst sich "
+"mit der Pufferung eines rohen Binär-Streams (:class:`RawIOBase`). Ihre "
+"Unterklassen :class:`BufferedWriter`, :class:`BufferedReader` "
+"und :class:`BufferedRWPair` puffern rohe Binär-Streams, die schreibbar, "
+"lesbar bzw. sowohl lesbar als auch schreibbar sind. :class:`BufferedRandom` "
+"stellt eine gepufferte Schnittstelle zu Streams mit wahlfreiem Zugriff "
+"bereit. Eine weitere Unterklasse "
+"von :class:`BufferedIOBase`, :class:`BytesIO`, ist ein Stream von Bytes im "
+"Speicher."
 
 #: ../../library/io.rst:274
 msgid ""
@@ -403,42 +542,52 @@ msgid ""
 "buffered text interface to a buffered raw stream (:class:`BufferedIOBase`).  "
 "Finally, :class:`StringIO` is an in-memory stream for text."
 msgstr ""
+"Die ABC :class:`TextIOBase` erweitert :class:`IOBase`. Sie befasst sich mit "
+"Streams, deren Bytes Text darstellen, und erledigt die Kodierung und "
+"Dekodierung von und zu Strings. :class:`TextIOWrapper`, "
+"das :class:`TextIOBase` erweitert, ist eine gepufferte Textschnittstelle zu "
+"einem gepufferten rohen Stream (:class:`BufferedIOBase`). Schließlich "
+"ist :class:`StringIO` ein Stream für Text im Speicher."
 
 #: ../../library/io.rst:280
 msgid ""
 "Argument names are not part of the specification, and only the arguments "
 "of :func:`open` are intended to be used as keyword arguments."
 msgstr ""
+"Argumentnamen gehören nicht zur Spezifikation, und nur die Argumente "
+"von :func:`open` sind zur Verwendung als Schlüsselwortargumente gedacht."
 
 #: ../../library/io.rst:283
 msgid ""
 "The following table summarizes the ABCs provided by the :mod:`!io` module:"
 msgstr ""
+"Die folgende Tabelle fasst die vom Modul :mod:`!io` bereitgestellten ABCs "
+"zusammen:"
 
 #: ../../library/io.rst:288
 msgid "ABC"
-msgstr ""
+msgstr "ABC"
 
 #: ../../library/io.rst:288
 msgid "Inherits"
-msgstr ""
+msgstr "Erbt von"
 
 #: ../../library/io.rst:288
 msgid "Stub Methods"
-msgstr ""
+msgstr "Stub-Methoden"
 
 #: ../../library/io.rst:288
 msgid "Mixin Methods and Properties"
-msgstr ""
+msgstr "Mixin-Methoden und Properties"
 
 #: ../../library/io.rst:290 ../../library/io.rst:295 ../../library/io.rst:297
 #: ../../library/io.rst:299
 msgid ":class:`IOBase`"
-msgstr ""
+msgstr ":class:`IOBase`"
 
 #: ../../library/io.rst:290
 msgid "``fileno``, ``seek``, and ``truncate``"
-msgstr ""
+msgstr "``fileno``, ``seek`` und ``truncate``"
 
 #: ../../library/io.rst:290
 msgid ""
@@ -446,51 +595,56 @@ msgid ""
 "``__iter__``, ``__next__``, ``readable``, ``readline``, ``readlines``, "
 "``seekable``, ``tell``, ``writable``, and ``writelines``"
 msgstr ""
+"``close``, ``closed``, ``__enter__``, ``__exit__``, ``flush``, ``isatty``, "
+"``__iter__``, ``__next__``, ``readable``, ``readline``, ``readlines``, "
+"``seekable``, ``tell``, ``writable`` und ``writelines``"
 
 #: ../../library/io.rst:295
 msgid ":class:`RawIOBase`"
-msgstr ""
+msgstr ":class:`RawIOBase`"
 
 #: ../../library/io.rst:295
 msgid "``readinto`` and ``write``"
-msgstr ""
+msgstr "``readinto`` und ``write``"
 
 #: ../../library/io.rst:295
 msgid "Inherited :class:`IOBase` methods, ``read``, and ``readall``"
-msgstr ""
+msgstr "Geerbte Methoden von :class:`IOBase`, ``read`` und ``readall``"
 
 #: ../../library/io.rst:297
 msgid ":class:`BufferedIOBase`"
-msgstr ""
+msgstr ":class:`BufferedIOBase`"
 
 #: ../../library/io.rst:297
 msgid "``detach``, ``read``, ``read1``, and ``write``"
-msgstr ""
+msgstr "``detach``, ``read``, ``read1`` und ``write``"
 
 #: ../../library/io.rst:297
 msgid "Inherited :class:`IOBase` methods, ``readinto``, and ``readinto1``"
-msgstr ""
+msgstr "Geerbte Methoden von :class:`IOBase`, ``readinto`` und ``readinto1``"
 
 #: ../../library/io.rst:299
 msgid ":class:`TextIOBase`"
-msgstr ""
+msgstr ":class:`TextIOBase`"
 
 #: ../../library/io.rst:299
 msgid "``detach``, ``read``, ``readline``, and ``write``"
-msgstr ""
+msgstr "``detach``, ``read``, ``readline`` und ``write``"
 
 #: ../../library/io.rst:299
 msgid ""
 "Inherited :class:`IOBase` methods, ``encoding``, ``errors``, and ``newlines``"
 msgstr ""
+"Geerbte Methoden von :class:`IOBase`, ``encoding``, ``errors`` und "
+"``newlines``"
 
 #: ../../library/io.rst:306
 msgid "I/O base classes"
-msgstr ""
+msgstr "I/O-Basisklassen"
 
 #: ../../library/io.rst:310
 msgid "The abstract base class for all I/O classes."
-msgstr ""
+msgstr "Die abstrakte Basisklasse aller I/O-Klassen."
 
 #: ../../library/io.rst:312
 msgid ""
@@ -498,6 +652,10 @@ msgid ""
 "derived classes can override selectively; the default implementations "
 "represent a file that cannot be read, written or seeked."
 msgstr ""
+"Diese Klasse stellt leere abstrakte Implementierungen vieler Methoden "
+"bereit, die abgeleitete Klassen gezielt überschreiben können. Die "
+"Standardimplementierungen stellen eine Datei dar, die weder gelesen noch "
+"beschrieben noch positioniert werden kann."
 
 #: ../../library/io.rst:317
 msgid ""
@@ -507,6 +665,11 @@ msgid ""
 "raise a :exc:`ValueError` (or :exc:`UnsupportedOperation`) when operations "
 "they do not support are called."
 msgstr ""
+"Auch wenn :class:`IOBase` :meth:`!read` und :meth:`!write` nicht deklariert, "
+"weil ihre Signaturen variieren, sollten Implementierungen und Clients diese "
+"Methoden als Teil der Schnittstelle betrachten. Außerdem dürfen "
+"Implementierungen einen :exc:`ValueError` (oder :exc:`UnsupportedOperation`) "
+"auslösen, wenn Operationen aufgerufen werden, die sie nicht unterstützen."
 
 #: ../../library/io.rst:323
 msgid ""
@@ -515,12 +678,19 @@ msgid ""
 "accepted as method arguments too.  Text I/O classes work with :class:`str` "
 "data."
 msgstr ""
+"Der grundlegende Typ für Binärdaten, die aus einer Datei gelesen oder in sie "
+"geschrieben werden, ist :class:`bytes`. Andere :term:`bytes-ähnliche Objekte "
+"<bytes-like object>` werden als Methodenargumente ebenfalls akzeptiert. Text-"
+"I/O-Klassen arbeiten mit :class:`str`-Daten."
 
 #: ../../library/io.rst:327
 msgid ""
 "Note that calling any method (even inquiries) on a closed stream is "
 "undefined.  Implementations may raise :exc:`ValueError` in this case."
 msgstr ""
+"Beachte, dass der Aufruf einer Methode (selbst einer Abfrage) auf einem "
+"geschlossenen Stream undefiniert ist. Implementierungen dürfen in diesem "
+"Fall :exc:`ValueError` auslösen."
 
 #: ../../library/io.rst:330
 msgid ""
@@ -530,6 +700,11 @@ msgid ""
 "stream is a binary stream (yielding bytes), or a text stream (yielding "
 "character strings).  See :meth:`~IOBase.readline` below."
 msgstr ""
+":class:`IOBase` (und seine Unterklassen) unterstützt das Iterator-Protokoll, "
+"ein :class:`IOBase`-Objekt lässt sich also durchlaufen und liefert dabei die "
+"Zeilen eines Streams. Zeilen werden etwas unterschiedlich definiert, je "
+"nachdem, ob der Stream ein Binär-Stream (liefert Bytes) oder ein Text-Stream "
+"(liefert Zeichenstrings) ist. Siehe :meth:`~IOBase.readline` unten."
 
 #: ../../library/io.rst:336
 msgid ""
@@ -538,16 +713,22 @@ msgid ""
 "the :keyword:`!with` statement's suite is finished---even if an exception "
 "occurs::"
 msgstr ""
+":class:`IOBase` ist auch ein Kontextmanager und unterstützt daher die "
+"Anweisung :keyword:`with`. In diesem Beispiel wird *file* geschlossen, "
+"nachdem der Block der Anweisung :keyword:`!with` abgeschlossen ist --- "
+"selbst wenn eine Ausnahme auftritt::"
 
 #: ../../library/io.rst:340
 msgid ""
 "with open('spam.txt', 'w') as file:\n"
 "    file.write('Spam and eggs!')"
 msgstr ""
+"with open('spam.txt', 'w') as file:\n"
+"    file.write('Spam and eggs!')"
 
 #: ../../library/io.rst:343
 msgid ":class:`IOBase` provides these data attributes and methods:"
-msgstr ""
+msgstr ":class:`IOBase` stellt diese Datenattribute und Methoden bereit:"
 
 #: ../../library/io.rst:347
 msgid ""
@@ -555,16 +736,21 @@ msgid ""
 "already closed. Once the file is closed, any operation on the file (e.g. "
 "reading or writing) will raise a :exc:`ValueError`."
 msgstr ""
+"Leert und schließt diesen Stream. Ist die Datei bereits geschlossen, hat "
+"diese Methode keine Wirkung. Ist die Datei geschlossen, löst jede Operation "
+"darauf (z. B. Lesen oder Schreiben) einen :exc:`ValueError` aus."
 
 #: ../../library/io.rst:351
 msgid ""
 "As a convenience, it is allowed to call this method more than once; only the "
 "first call, however, will have an effect."
 msgstr ""
+"Zur Bequemlichkeit darf diese Methode mehr als einmal aufgerufen werden. Nur "
+"der erste Aufruf hat aber eine Wirkung."
 
 #: ../../library/io.rst:356
 msgid "``True`` if the stream is closed."
-msgstr ""
+msgstr "``True``, wenn der Stream geschlossen ist."
 
 #: ../../library/io.rst:360
 msgid ""
@@ -572,30 +758,41 @@ msgid ""
 "exists.  An :exc:`OSError` is raised if the IO object does not use a file "
 "descriptor."
 msgstr ""
+"Gibt den zugrunde liegenden Dateideskriptor (eine Ganzzahl) des Streams "
+"zurück, falls es einen gibt. Verwendet das I/O-Objekt keinen "
+"Dateideskriptor, wird ein :exc:`OSError` ausgelöst."
 
 #: ../../library/io.rst:366
 msgid ""
 "Flush the write buffers of the stream if applicable.  This does nothing for "
 "read-only and non-blocking streams."
 msgstr ""
+"Leert gegebenenfalls die Schreibpuffer des Streams. Bei nur lesbaren und "
+"nicht blockierenden Streams tut das nichts."
 
 #: ../../library/io.rst:371
 msgid ""
 "Return ``True`` if the stream is interactive (i.e., connected to a terminal/"
 "tty device)."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Stream interaktiv ist (also mit einem "
+"Terminal/tty-Gerät verbunden)."
 
 #: ../../library/io.rst:376
 msgid ""
 "Return ``True`` if the stream can be read from. If ``False``, :meth:`!read` "
 "will raise :exc:`OSError`."
 msgstr ""
+"Gibt ``True`` zurück, wenn aus dem Stream gelesen werden kann. Bei ``False`` "
+"löst :meth:`!read` einen :exc:`OSError` aus."
 
 #: ../../library/io.rst:381
 msgid ""
 "Read and return one line from the stream.  If *size* is specified, at most "
 "*size* bytes will be read."
 msgstr ""
+"Liest eine Zeile aus dem Stream und gibt sie zurück. Wird *size* angegeben, "
+"werden höchstens *size* Bytes gelesen."
 
 #: ../../library/io.rst:384
 msgid ""
@@ -603,6 +800,9 @@ msgid ""
 "the *newline* argument to :func:`open` can be used to select the line "
 "terminator(s) recognized."
 msgstr ""
+"Der Zeilenabschluss ist bei Binärdateien immer ``b'\\n'``. Bei Textdateien "
+"lässt sich mit dem Argument *newline* von :func:`open` festlegen, welche "
+"Zeilenabschlüsse erkannt werden."
 
 #: ../../library/io.rst:390
 msgid ""
@@ -610,17 +810,25 @@ msgid ""
 "control the number of lines read: no more lines will be read if the total "
 "size (in bytes/characters) of all lines so far exceeds *hint*."
 msgstr ""
+"Liest eine Liste von Zeilen aus dem Stream und gibt sie zurück. Mit *hint* "
+"lässt sich die Anzahl der gelesenen Zeilen steuern: Es werden keine weiteren "
+"Zeilen gelesen, wenn die Gesamtgröße (in Bytes/Zeichen) aller bisherigen "
+"Zeilen *hint* überschreitet."
 
 #: ../../library/io.rst:394
 msgid ""
 "*hint* values of ``0`` or less, as well as ``None``, are treated as no hint."
 msgstr ""
+"Werte von *hint* bis einschließlich ``0`` sowie ``None`` gelten als kein "
+"Hinweis."
 
 #: ../../library/io.rst:397
 msgid ""
 "Note that it's already possible to iterate on file objects using ``for line "
 "in file: ...`` without calling :meth:`!file.readlines`."
 msgstr ""
+"Beachte, dass sich Dateiobjekte bereits mit ``for line in file: ...`` "
+"durchlaufen lassen, ohne :meth:`!file.readlines` aufzurufen."
 
 #: ../../library/io.rst:402
 msgid ""
@@ -628,28 +836,37 @@ msgid ""
 "to the position indicated by *whence*, and return the new absolute position. "
 "Values for *whence* are:"
 msgstr ""
+"Ändert die Stream-Position auf den angegebenen Byte-Offset *offset*, "
+"interpretiert relativ zu der durch *whence* angegebenen Position, und gibt "
+"die neue absolute Position zurück. Werte für *whence* sind:"
 
 #: ../../library/io.rst:407
 msgid ""
 ":data:`os.SEEK_SET` or ``0`` -- start of the stream (the default); *offset* "
 "should be zero or positive"
 msgstr ""
+":data:`os.SEEK_SET` oder ``0`` -- Anfang des Streams (Standard). *offset* "
+"sollte null oder positiv sein"
 
 #: ../../library/io.rst:409
 msgid ""
 ":data:`os.SEEK_CUR` or ``1`` -- current stream position; *offset* may be "
 "negative"
 msgstr ""
+":data:`os.SEEK_CUR` oder ``1`` -- aktuelle Stream-Position. *offset* darf "
+"negativ sein"
 
 #: ../../library/io.rst:411
 msgid ""
 ":data:`os.SEEK_END` or ``2`` -- end of the stream; *offset* is usually "
 "negative"
 msgstr ""
+":data:`os.SEEK_END` oder ``2`` -- Ende des Streams. *offset* ist "
+"normalerweise negativ"
 
 #: ../../library/io.rst:414 ../../library/io.rst:958
 msgid "The :data:`!SEEK_*` constants."
-msgstr ""
+msgstr "Die Konstanten :data:`!SEEK_*`."
 
 #: ../../library/io.rst:417
 msgid ""
@@ -657,6 +874,10 @@ msgid ""
 "like :const:`os.SEEK_HOLE` or :const:`os.SEEK_DATA`. The valid values for a "
 "file could depend on it being open in text or binary mode."
 msgstr ""
+"Manche Betriebssysteme können weitere Werte unterstützen, "
+"etwa :const:`os.SEEK_HOLE` oder :const:`os.SEEK_DATA`. Welche Werte für eine "
+"Datei gültig sind, kann davon abhängen, ob sie im Text- oder Binärmodus "
+"geöffnet ist."
 
 #: ../../library/io.rst:424
 msgid ""
@@ -664,10 +885,13 @@ msgid ""
 "``False``, :meth:`seek`, :meth:`tell` and :meth:`truncate` will "
 "raise :exc:`OSError`."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Stream wahlfreien Zugriff unterstützt. Bei "
+"``False`` lösen :meth:`seek`, :meth:`tell` und :meth:`truncate` "
+"einen :exc:`OSError` aus."
 
 #: ../../library/io.rst:429
 msgid "Return the current stream position."
-msgstr ""
+msgstr "Gibt die aktuelle Stream-Position zurück."
 
 #: ../../library/io.rst:433
 msgid ""
@@ -677,22 +901,34 @@ msgid ""
 "the contents of the new file area depend on the platform (on most systems, "
 "additional bytes are zero-filled).  The new file size is returned."
 msgstr ""
+"Ändert die Größe des Streams auf die angegebene Größe *size* in Bytes (oder "
+"die aktuelle Position, wenn *size* nicht angegeben ist). Die aktuelle Stream-"
+"Position ändert sich nicht. Diese Größenänderung kann die aktuelle "
+"Dateigröße vergrößern oder verkleinern. Bei einer Vergrößerung hängt der "
+"Inhalt des neuen Dateibereichs von der Plattform ab (auf den meisten "
+"Systemen werden zusätzliche Bytes mit Nullen gefüllt). Die neue Dateigröße "
+"wird zurückgegeben."
 
 #: ../../library/io.rst:440
 msgid "Windows will now zero-fill files when extending."
-msgstr ""
+msgstr "Windows füllt Dateien bei der Vergrößerung jetzt mit Nullen."
 
 #: ../../library/io.rst:445
 msgid ""
 "Return ``True`` if the stream supports writing.  If ``False``, :meth:`!"
 "write` and :meth:`truncate` will raise :exc:`OSError`."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Stream das Schreiben unterstützt. Bei "
+"``False`` lösen :meth:`!write` und :meth:`truncate` einen :exc:`OSError` aus."
 
 #: ../../library/io.rst:450
 msgid ""
 "Write a list of lines to the stream.  Line separators are not added, so it "
 "is usual for each of the lines provided to have a line separator at the end."
 msgstr ""
+"Schreibt eine Liste von Zeilen in den Stream. Zeilentrenner werden nicht "
+"hinzugefügt, daher hat üblicherweise jede übergebene Zeile am Ende einen "
+"Zeilentrenner."
 
 #: ../../library/io.rst:456
 msgid ""
@@ -700,10 +936,13 @@ msgid ""
 "implementation of this method that calls the "
 "instance's :meth:`~IOBase.close` method."
 msgstr ""
+"Bereitet die Zerstörung des Objekts vor. :class:`IOBase` stellt eine "
+"Standardimplementierung dieser Methode bereit, die die "
+"Methode :meth:`~IOBase.close` der Instanz aufruft."
 
 #: ../../library/io.rst:463
 msgid "Base class for raw binary streams.  It inherits from :class:`IOBase`."
-msgstr ""
+msgstr "Basisklasse für rohe Binär-Streams. Sie erbt von :class:`IOBase`."
 
 #: ../../library/io.rst:465
 msgid ""
@@ -712,18 +951,28 @@ msgid ""
 "(this functionality is done at a higher-level in buffered binary streams and "
 "text streams, described later in this page)."
 msgstr ""
+"Rohe Binär-Streams bieten typischerweise Zugriff auf niedriger Ebene auf ein "
+"zugrunde liegendes Gerät oder eine API des Betriebssystems und versuchen "
+"nicht, diese in Primitive auf hoher Ebene zu kapseln (das geschieht auf "
+"höherer Ebene in gepufferten Binär-Streams und Text-Streams, die weiter "
+"unten auf dieser Seite beschrieben sind)."
 
 #: ../../library/io.rst:470
 msgid ""
 ":class:`RawIOBase` provides these methods in addition to those "
 "from :class:`IOBase`:"
 msgstr ""
+":class:`RawIOBase` stellt zusätzlich zu denen von :class:`IOBase` diese "
+"Methoden bereit:"
 
 #: ../../library/io.rst:475
 msgid ""
 "Read up to *size* bytes from the object and return them.  As a convenience, "
 "if *size* is unspecified or -1, all bytes until EOF are returned."
 msgstr ""
+"Liest bis zu *size* Bytes aus dem Objekt und gibt sie zurück. Zur "
+"Bequemlichkeit werden alle Bytes bis EOF zurückgegeben, wenn *size* nicht "
+"angegeben oder -1 ist."
 
 #: ../../library/io.rst:478
 msgid ""
@@ -732,6 +981,11 @@ msgid ""
 "rationale). This means fewer than *size* bytes may be returned if the "
 "operating system call returns fewer than *size* bytes."
 msgstr ""
+"Versucht, nur einen einzigen Systemaufruf zu machen, wiederholt ihn aber, "
+"wenn er unterbrochen wird und der Signal-Handler keine Ausnahme auslöst (zur "
+"Begründung siehe :pep:`475`). Daher können weniger als *size* Bytes "
+"zurückgegeben werden, wenn der Betriebssystemaufruf weniger als *size* Bytes "
+"zurückgibt."
 
 #: ../../library/io.rst:483
 msgid ""
@@ -739,17 +993,24 @@ msgid ""
 "If the object is in non-blocking mode and no bytes are available, ``None`` "
 "is returned."
 msgstr ""
+"Werden 0 Bytes zurückgegeben und war *size* nicht 0, zeigt das das Dateiende "
+"an. Ist das Objekt im nicht blockierenden Modus und sind keine Bytes "
+"verfügbar, wird ``None`` zurückgegeben."
 
 #: ../../library/io.rst:487
 msgid ""
 "The default implementation defers to :meth:`readall` and :meth:`readinto`."
 msgstr ""
+"Die Standardimplementierung delegiert an :meth:`readall` "
+"und :meth:`readinto`."
 
 #: ../../library/io.rst:492
 msgid ""
 "Read and return all the bytes from the stream until EOF, using multiple "
 "calls to the stream if necessary."
 msgstr ""
+"Liest alle Bytes aus dem Stream bis EOF und gibt sie zurück, wobei bei "
+"Bedarf mehrere Aufrufe an den Stream erfolgen."
 
 #: ../../library/io.rst:495
 msgid ""
@@ -757,6 +1018,10 @@ msgid ""
 "non-blocking mode and the underlying :meth:`read` returns ``None`` "
 "indicating no bytes are available, ``None`` is returned."
 msgstr ""
+"Werden ``0`` Bytes zurückgegeben, zeigt das das Dateiende an. Ist das Objekt "
+"im nicht blockierenden Modus und gibt das zugrunde liegende :meth:`read` "
+"``None`` zurück, weil keine Bytes verfügbar sind, wird ``None`` "
+"zurückgegeben."
 
 #: ../../library/io.rst:501
 msgid ""
@@ -764,6 +1029,9 @@ msgid ""
 "return the number of bytes read.  For example, *b* might be "
 "a :class:`bytearray`."
 msgstr ""
+"Liest Bytes in ein vorab zugeteiltes, schreibbares :term:`bytes-ähnliches "
+"Objekt <bytes-like object>` *b* und gibt die Anzahl der gelesenen Bytes "
+"zurück. *b* könnte zum Beispiel ein :class:`bytearray` sein."
 
 #: ../../library/io.rst:505
 msgid ""
@@ -771,6 +1039,9 @@ msgid ""
 "file. If the object is in non-blocking mode and no bytes are available, "
 "``None`` is returned."
 msgstr ""
+"Wird ``0`` zurückgegeben und ist ``len(b)`` nicht ``0``, zeigt das das "
+"Dateiende an. Ist das Objekt im nicht blockierenden Modus und sind keine "
+"Bytes verfügbar, wird ``None`` zurückgegeben."
 
 #: ../../library/io.rst:511
 msgid ""
@@ -782,6 +1053,15 @@ msgid ""
 "to it.  The caller may release or mutate *b* after this method returns, so "
 "the implementation should only access *b* during the method call."
 msgstr ""
+"Schreibt das übergebene :term:`bytes-ähnliche Objekt <bytes-like object>` "
+"*b* in den zugrunde liegenden rohen Stream und gibt die Anzahl der "
+"geschriebenen Bytes zurück. Diese kann je nach Eigenheiten des zugrunde "
+"liegenden rohen Streams, insbesondere im nicht blockierenden Modus, kleiner "
+"als die Länge von *b* in Bytes sein. ``None`` wird zurückgegeben, wenn der "
+"rohe Stream nicht blockieren soll und kein einziges Byte sofort geschrieben "
+"werden konnte. Der Aufrufer darf *b* nach der Rückkehr dieser Methode "
+"freigeben oder verändern, daher sollte die Implementierung nur während des "
+"Methodenaufrufs auf *b* zugreifen."
 
 #: ../../library/io.rst:523
 msgid ""
@@ -791,10 +1071,16 @@ msgid ""
 "calls until all unwritten bytes are written. High-level I/O objects "
 "like :ref:`binary-io` and :ref:`text-io` implement retry behavior."
 msgstr ""
+"Diese Funktion stellt nicht sicher, dass alle Bytes geschrieben werden oder "
+"eine Ausnahme ausgelöst wird. Aufrufer können dieses Verhalten "
+"implementieren, indem sie den Rückgabewert prüfen und, wenn er kleiner als "
+"die Länge von *b* ist, in einer Schleife weitere Schreibaufrufe machen, bis "
+"alle ungeschriebenen Bytes geschrieben sind. I/O-Objekte auf hoher Ebene "
+"wie :ref:`binary-io` und :ref:`text-io` implementieren das Wiederholen."
 
 #: ../../library/io.rst:531
 msgid "Raw file I/O"
-msgstr ""
+msgstr "Rohe Datei-I/O"
 
 #: ../../library/io.rst:535
 msgid ""
@@ -805,10 +1091,17 @@ msgid ""
 "more bytes may be present in the underlying file. To get \"write all\" and "
 "\"read at least\" behavior, use :ref:`binary-io`."
 msgstr ""
+"Ein roher Binär-Stream, der eine Datei auf Betriebssystemebene mit Bytes-"
+"Daten darstellt. Er erbt von :class:`RawIOBase` und setzt dessen Entwurf für "
+"Zugriff auf niedriger Ebene um. Das bedeutet, dass :meth:`~RawIOBase.write` "
+"nicht garantiert, dass alle Bytes geschrieben werden, "
+"und :meth:`~RawIOBase.read` weniger Bytes als angefordert lesen kann, selbst "
+"wenn in der zugrunde liegenden Datei mehr Bytes vorhanden sind. Für das "
+"Verhalten „alles schreiben“ und „mindestens lesen“ verwende :ref:`binary-io`."
 
 #: ../../library/io.rst:542
 msgid "The *name* can be one of two things:"
-msgstr ""
+msgstr "*name* kann eines von zwei Dingen sein:"
 
 #: ../../library/io.rst:544
 msgid ""
@@ -816,6 +1109,9 @@ msgid ""
 "file which will be opened. In this case closefd must be ``True`` (the "
 "default) otherwise an error will be raised."
 msgstr ""
+"ein Zeichenstring oder :class:`bytes`-Objekt mit dem Pfad der zu öffnenden "
+"Datei. In diesem Fall muss closefd ``True`` (Standard) sein, sonst wird ein "
+"Fehler ausgelöst."
 
 #: ../../library/io.rst:547
 msgid ""
@@ -824,6 +1120,10 @@ msgid ""
 "FileIO object is closed this fd will be closed as well, unless *closefd* is "
 "set to ``False``."
 msgstr ""
+"eine Ganzzahl mit der Nummer eines vorhandenen Dateideskriptors auf "
+"Betriebssystemebene, auf den das resultierende :class:`FileIO`-Objekt "
+"Zugriff gewährt. Wird das FileIO-Objekt geschlossen, wird auch dieser fd "
+"geschlossen, sofern *closefd* nicht auf ``False`` gesetzt ist."
 
 #: ../../library/io.rst:552
 msgid ""
@@ -835,6 +1135,14 @@ msgid ""
 "implies writing, so this mode behaves in a similar way to ``'w'``. Add a "
 "``'+'`` to the mode to allow simultaneous reading and writing."
 msgstr ""
+"*mode* kann ``'r'``, ``'w'``, ``'x'`` oder ``'a'`` sein, für Lesen "
+"(Standard), Schreiben, exklusives Erstellen oder Anhängen. Existiert die "
+"Datei beim Öffnen zum Schreiben oder Anhängen nicht, wird sie angelegt. Beim "
+"Öffnen zum Schreiben wird sie gekürzt. Existiert sie beim Öffnen zum "
+"Erstellen bereits, wird :exc:`FileExistsError` ausgelöst. Das Öffnen einer "
+"Datei zum Erstellen schließt Schreiben ein, daher verhält sich dieser Modus "
+"ähnlich wie ``'w'``. Füge dem Modus ein ``'+'`` hinzu, um gleichzeitiges "
+"Lesen und Schreiben zu erlauben."
 
 #: ../../library/io.rst:560
 msgid ""
@@ -844,6 +1152,12 @@ msgid ""
 "descriptor (passing :mod:`os.open` as *opener* results in functionality "
 "similar to passing ``None``)."
 msgstr ""
+"Ein eigener Opener lässt sich verwenden, indem man ein aufrufbares Objekt "
+"als *opener* übergibt. Der zugrunde liegende Dateideskriptor des "
+"Dateiobjekts wird dann durch Aufruf von *opener* mit (*name*, *flags*) "
+"ermittelt. *opener* muss einen geöffneten Dateideskriptor zurückgeben (die "
+"Übergabe von :mod:`os.open` als *opener* ergibt eine ähnliche Funktionalität "
+"wie die Übergabe von ``None``)."
 
 #: ../../library/io.rst:566
 msgid "The newly created file is :ref:`non-inheritable <fd_inheritance>`."
@@ -854,6 +1168,8 @@ msgid ""
 "See the :func:`open` built-in function for examples on using the *opener* "
 "parameter."
 msgstr ""
+"Beispiele zur Verwendung des Parameters *opener* findest du bei der "
+"integrierten Funktion :func:`open`."
 
 #: ../../library/io.rst:572
 msgid ""
@@ -863,10 +1179,18 @@ msgid ""
 "and \"read at least\" behavior. High-level I/O objects :ref:`binary-io` "
 "and :ref:`text-io` implement retry behavior."
 msgstr ""
+":class:`FileIO` ist ein I/O-Objekt auf niedriger Ebene, und bei Membern "
+"wie :meth:`~RawIOBase.read` und :meth:`~RawIOBase.write` müssen die "
+"Rückgabewerte explizit in einer Wiederholungsschleife geprüft werden, um das "
+"Verhalten „alles schreiben“ und „mindestens lesen“ umzusetzen. Die I/O-"
+"Objekte auf hoher Ebene :ref:`binary-io` und :ref:`text-io` implementieren "
+"das Wiederholen."
 
 #: ../../library/io.rst:578
 msgid "The *opener* parameter was added. The ``'x'`` mode was added."
 msgstr ""
+"Der Parameter *opener* wurde hinzugefügt. Der Modus ``'x'`` wurde "
+"hinzugefügt."
 
 #: ../../library/io.rst:582
 msgid "The file is now non-inheritable."
@@ -877,32 +1201,40 @@ msgid ""
 ":class:`FileIO` provides these data attributes in addition to those "
 "from :class:`RawIOBase` and :class:`IOBase`:"
 msgstr ""
+":class:`FileIO` stellt zusätzlich zu denen von :class:`RawIOBase` "
+"und :class:`IOBase` diese Datenattribute bereit:"
 
 #: ../../library/io.rst:590
 msgid "The mode as given in the constructor."
-msgstr ""
+msgstr "Der im Konstruktor angegebene Modus."
 
 #: ../../library/io.rst:594
 msgid ""
 "The file name.  This is the file descriptor of the file when no name is "
 "given in the constructor."
 msgstr ""
+"Der Dateiname. Wird im Konstruktor kein Name angegeben, ist das der "
+"Dateideskriptor der Datei."
 
 #: ../../library/io.rst:599
 msgid "Buffered streams"
-msgstr ""
+msgstr "Gepufferte Streams"
 
 #: ../../library/io.rst:601
 msgid ""
 "Buffered I/O streams provide a higher-level interface to an I/O device than "
 "raw I/O does."
 msgstr ""
+"Gepufferte I/O-Streams bieten eine Schnittstelle auf höherer Ebene zu einem "
+"I/O-Gerät als rohe I/O."
 
 #: ../../library/io.rst:606
 msgid ""
 "Base class for binary streams that support some kind of buffering. It "
 "inherits from :class:`IOBase`."
 msgstr ""
+"Basisklasse für Binär-Streams, die irgendeine Art von Pufferung "
+"unterstützen. Sie erbt von :class:`IOBase`."
 
 #: ../../library/io.rst:609
 msgid ""
@@ -911,6 +1243,9 @@ msgid ""
 "(respectively) to read as much input as requested or to emit all provided "
 "data."
 msgstr ""
+"Der Hauptunterschied zu :class:`RawIOBase` ist, dass die "
+"Methoden :meth:`read`, :meth:`readinto` und :meth:`write` versuchen, so viel "
+"Eingabe wie angefordert zu lesen bzw. alle übergebenen Daten auszugeben."
 
 #: ../../library/io.rst:613
 msgid ""
@@ -919,12 +1254,19 @@ msgid ""
 "with :attr:`BlockingIOError.characters_written` and :meth:`read` will return "
 "data read so far or ``None`` if no data is available."
 msgstr ""
+"Ist der zugrunde liegende rohe Stream im nicht blockierenden Modus und würde "
+"das System blockieren, löst :meth:`write` außerdem :exc:`BlockingIOError` "
+"mit :attr:`BlockingIOError.characters_written` aus, und :meth:`read` gibt "
+"die bisher gelesenen Daten zurück oder ``None``, wenn keine Daten verfügbar "
+"sind."
 
 #: ../../library/io.rst:618
 msgid ""
 "Besides, the :meth:`read` method does not have a default implementation that "
 "defers to :meth:`readinto`."
 msgstr ""
+"Außerdem hat die Methode :meth:`read` keine Standardimplementierung, die "
+"an :meth:`readinto` delegiert."
 
 #: ../../library/io.rst:621
 msgid ""
@@ -932,12 +1274,17 @@ msgid ""
 "a :class:`RawIOBase` implementation, but wrap one, "
 "like :class:`BufferedWriter` and :class:`BufferedReader` do."
 msgstr ""
+"Eine typische Implementierung von :class:`BufferedIOBase` sollte nicht von "
+"einer Implementierung von :class:`RawIOBase` erben, sondern eine umhüllen, "
+"wie es :class:`BufferedWriter` und :class:`BufferedReader` tun."
 
 #: ../../library/io.rst:625
 msgid ""
 ":class:`BufferedIOBase` provides or overrides these data attributes and "
 "methods in addition to those from :class:`IOBase`:"
 msgstr ""
+":class:`BufferedIOBase` stellt zusätzlich zu denen von :class:`IOBase` diese "
+"Datenattribute und Methoden bereit oder überschreibt sie:"
 
 #: ../../library/io.rst:630
 msgid ""
@@ -945,27 +1292,36 @@ msgid ""
 "that :class:`BufferedIOBase` deals with.  This is not part of "
 "the :class:`BufferedIOBase` API and may not exist on some implementations."
 msgstr ""
+"Der zugrunde liegende rohe Stream (eine :class:`RawIOBase`-Instanz), mit "
+"dem :class:`BufferedIOBase` arbeitet. Er gehört nicht zur API "
+"von :class:`BufferedIOBase` und existiert in manchen Implementierungen "
+"womöglich nicht."
 
 #: ../../library/io.rst:636
 msgid "Separate the underlying raw stream from the buffer and return it."
 msgstr ""
+"Trennt den zugrunde liegenden rohen Stream vom Puffer und gibt ihn zurück."
 
 #: ../../library/io.rst:638
 msgid ""
 "After the raw stream has been detached, the buffer is in an unusable state."
-msgstr ""
+msgstr "Nachdem der rohe Stream abgetrennt wurde, ist der Puffer unbrauchbar."
 
 #: ../../library/io.rst:641
 msgid ""
 "Some buffers, like :class:`BytesIO`, do not have the concept of a single raw "
 "stream to return from this method.  They raise :exc:`UnsupportedOperation`."
 msgstr ""
+"Manche Puffer wie :class:`BytesIO` kennen keinen einzelnen rohen Stream, den "
+"diese Methode zurückgeben könnte. Sie lösen :exc:`UnsupportedOperation` aus."
 
 #: ../../library/io.rst:649
 msgid ""
 "Read and return up to *size* bytes. If the argument is omitted, ``None``, or "
 "negative read as much as possible."
 msgstr ""
+"Liest bis zu *size* Bytes und gibt sie zurück. Wird das Argument weggelassen "
+"oder ist es ``None`` oder negativ, wird so viel wie möglich gelesen."
 
 #: ../../library/io.rst:652
 msgid ""
@@ -975,6 +1331,12 @@ msgid ""
 "see :meth:`os.read` and :pep:`475` for more details. Less than size bytes "
 "being returned does not imply that EOF is imminent."
 msgstr ""
+"Es können weniger Bytes als angefordert zurückgegeben werden. Steht der "
+"Stream bereits am EOF, wird ein leeres :class:`bytes`-Objekt zurückgegeben. "
+"Es können mehrere Lesevorgänge erfolgen, und Aufrufe können bei bestimmten "
+"Fehlern wiederholt werden, Einzelheiten siehe :meth:`os.read` "
+"und :pep:`475`. Werden weniger als size Bytes zurückgegeben, bedeutet das "
+"nicht, dass EOF unmittelbar bevorsteht."
 
 #: ../../library/io.rst:658
 msgid ""
@@ -985,6 +1347,12 @@ msgid ""
 "For most streams this is to EOF, but for non-blocking streams more data may "
 "become available."
 msgstr ""
+"Beim Lesen von so viel wie möglich verwendet die Standardimplementierung "
+"``raw.readall``, sofern verfügbar (das :meth:`RawIOBase.readall` "
+"implementieren sollte). Andernfalls liest sie in einer Schleife, bis read "
+"``None``, ein leeres :class:`bytes` oder einen nicht wiederholbaren Fehler "
+"zurückgibt. Bei den meisten Streams ist das EOF, bei nicht blockierenden "
+"Streams können aber weitere Daten verfügbar werden."
 
 #: ../../library/io.rst:667 ../../library/io.rst:680
 msgid ""
@@ -992,6 +1360,10 @@ msgid ""
 "raise :exc:`BlockingIOError` or return ``None`` if no data is "
 "available. :mod:`!io` implementations return ``None``."
 msgstr ""
+"Ist der zugrunde liegende rohe Stream nicht blockierend, dürfen "
+"Implementierungen entweder :exc:`BlockingIOError` auslösen oder ``None`` "
+"zurückgeben, wenn keine Daten verfügbar sind. Die Implementierungen "
+"von :mod:`!io` geben ``None`` zurück."
 
 #: ../../library/io.rst:673
 msgid ""
@@ -1000,6 +1372,10 @@ msgid ""
 "If *size* is ``-1`` or not provided, the implementation will choose an "
 "arbitrary value for *size*."
 msgstr ""
+"Liest bis zu *size* Bytes und gibt sie zurück. Dabei "
+"wird :meth:`~RawIOBase.readinto` aufgerufen, das gemäß :pep:`475` "
+"bei :py:const:`~errno.EINTR` wiederholen kann. Ist *size* ``-1`` oder nicht "
+"angegeben, wählt die Implementierung einen beliebigen Wert für *size*."
 
 #: ../../library/io.rst:686
 msgid ""
@@ -1007,18 +1383,26 @@ msgid ""
 "return the number of bytes read. For example, *b* might be "
 "a :class:`bytearray`."
 msgstr ""
+"Liest Bytes in ein vorab zugeteiltes, schreibbares :term:`bytes-ähnliches "
+"Objekt <bytes-like object>` *b* und gibt die Anzahl der gelesenen Bytes "
+"zurück. *b* könnte zum Beispiel ein :class:`bytearray` sein."
 
 #: ../../library/io.rst:690
 msgid ""
 "Like :meth:`read`, multiple reads may be issued to the underlying raw "
 "stream, unless the latter is interactive."
 msgstr ""
+"Wie bei :meth:`read` können mehrere Lesevorgänge am zugrunde liegenden rohen "
+"Stream erfolgen, sofern dieser nicht interaktiv ist."
 
 #: ../../library/io.rst:693 ../../library/io.rst:703
 msgid ""
 "A :exc:`BlockingIOError` is raised if the underlying raw stream is in non "
 "blocking-mode, and has no data available at the moment."
 msgstr ""
+"Ein :exc:`BlockingIOError` wird ausgelöst, wenn der zugrunde liegende rohe "
+"Stream im nicht blockierenden Modus ist und momentan keine Daten verfügbar "
+"hat."
 
 #: ../../library/io.rst:698
 msgid ""
@@ -1027,6 +1411,10 @@ msgid ""
 "stream's :meth:`~RawIOBase.read` (or :meth:`~RawIOBase.readinto`) method. "
 "Return the number of bytes read."
 msgstr ""
+"Liest Bytes in ein vorab zugeteiltes, schreibbares :term:`bytes-ähnliches "
+"Objekt <bytes-like object>` *b*, mit höchstens einem Aufruf der "
+"Methode :meth:`~RawIOBase.read` (oder :meth:`~RawIOBase.readinto`) des "
+"zugrunde liegenden rohen Streams. Gibt die Anzahl der gelesenen Bytes zurück."
 
 #: ../../library/io.rst:710
 msgid ""
@@ -1036,6 +1424,12 @@ msgid ""
 "implementation, these bytes may be readily written to the underlying stream, "
 "or held in a buffer for performance and latency reasons."
 msgstr ""
+"Schreibt das übergebene :term:`bytes-ähnliche Objekt <bytes-like object>` "
+"*b* und gibt die Anzahl der geschriebenen Bytes zurück (immer gleich der "
+"Länge von *b* in Bytes, da bei einem fehlgeschlagenen Schreiben "
+"ein :exc:`OSError` ausgelöst wird). Je nach tatsächlicher Implementierung "
+"können diese Bytes sofort in den zugrunde liegenden Stream geschrieben oder "
+"aus Gründen der Leistung und Latenz in einem Puffer gehalten werden."
 
 #: ../../library/io.rst:717
 msgid ""
@@ -1043,12 +1437,18 @@ msgid ""
 "needed to be written to the raw stream but it couldn't accept all the data "
 "without blocking."
 msgstr ""
+"Im nicht blockierenden Modus wird ein :exc:`BlockingIOError` ausgelöst, wenn "
+"die Daten in den rohen Stream geschrieben werden mussten, dieser aber nicht "
+"alle Daten ohne Blockieren annehmen konnte."
 
 #: ../../library/io.rst:721
 msgid ""
 "The caller may release or mutate *b* after this method returns, so the "
 "implementation should only access *b* during the method call."
 msgstr ""
+"Der Aufrufer darf *b* nach der Rückkehr dieser Methode freigeben oder "
+"verändern, daher sollte die Implementierung nur während des Methodenaufrufs "
+"auf *b* zugreifen."
 
 #: ../../library/io.rst:727
 msgid ""
@@ -1056,24 +1456,33 @@ msgid ""
 "from :class:`BufferedIOBase`.  The buffer is discarded when "
 "the :meth:`~IOBase.close` method is called."
 msgstr ""
+"Ein Binär-Stream mit einem Bytes-Puffer im Speicher. Er erbt "
+"von :class:`BufferedIOBase`. Der Puffer wird verworfen, wenn die "
+"Methode :meth:`~IOBase.close` aufgerufen wird."
 
 #: ../../library/io.rst:731
 msgid ""
 "The optional argument *initial_bytes* is a :term:`bytes-like object` that "
 "contains initial data."
 msgstr ""
+"Das optionale Argument *initial_bytes* ist ein :term:`bytes-ähnliches Objekt "
+"<bytes-like object>`, das die Anfangsdaten enthält."
 
 #: ../../library/io.rst:734
 msgid ""
 "Methods may be used from multiple threads without external locking "
 "in :term:`free-threaded builds <free-threaded build>`."
 msgstr ""
+"In :term:`Free-Threaded-Builds <free-threaded build>` können Methoden ohne "
+"externes Locking aus mehreren Threads verwendet werden."
 
 #: ../../library/io.rst:737
 msgid ""
 ":class:`BytesIO` provides or overrides these methods in addition to those "
 "from :class:`BufferedIOBase` and :class:`IOBase`:"
 msgstr ""
+":class:`BytesIO` stellt zusätzlich zu denen von :class:`BufferedIOBase` "
+"und :class:`IOBase` diese Methoden bereit oder überschreibt sie:"
 
 #: ../../library/io.rst:742
 msgid ""
@@ -1081,6 +1490,9 @@ msgid ""
 "copying them.  Also, mutating the view will transparently update the "
 "contents of the buffer::"
 msgstr ""
+"Gibt eine lesbare und schreibbare Sicht auf den Inhalt des Puffers zurück, "
+"ohne ihn zu kopieren. Außerdem aktualisiert eine Änderung der Sicht den "
+"Inhalt des Puffers transparent::"
 
 #: ../../library/io.rst:746
 msgid ""
@@ -1090,29 +1502,37 @@ msgid ""
 ">>> b.getvalue()\n"
 "b'ab56ef'"
 msgstr ""
+">>> b = io.BytesIO(b\"abcdef\")\n"
+">>> view = b.getbuffer()\n"
+">>> view[2:4] = b\"56\"\n"
+">>> b.getvalue()\n"
+"b'ab56ef'"
 
 #: ../../library/io.rst:753
 msgid ""
 "As long as the view exists, the :class:`BytesIO` object cannot be resized or "
 "closed."
 msgstr ""
+"Solange die Sicht existiert, kann die Größe des :class:`BytesIO`-Objekts "
+"nicht geändert und das Objekt nicht geschlossen werden."
 
 #: ../../library/io.rst:760
 msgid "Return :class:`bytes` containing the entire contents of the buffer."
-msgstr ""
+msgstr "Gibt :class:`bytes` mit dem gesamten Inhalt des Puffers zurück."
 
 #: ../../library/io.rst:765
 msgid "In :class:`BytesIO`, this is the same as :meth:`~BufferedIOBase.read`."
-msgstr ""
+msgstr "In :class:`BytesIO` ist das dasselbe wie :meth:`~BufferedIOBase.read`."
 
 #: ../../library/io.rst:767 ../../library/io.rst:807
 msgid "The *size* argument is now optional."
-msgstr ""
+msgstr "Das Argument *size* ist jetzt optional."
 
 #: ../../library/io.rst:772
 msgid ""
 "In :class:`BytesIO`, this is the same as :meth:`~BufferedIOBase.readinto`."
 msgstr ""
+"In :class:`BytesIO` ist das dasselbe wie :meth:`~BufferedIOBase.readinto`."
 
 #: ../../library/io.rst:778
 msgid ""
@@ -1120,6 +1540,9 @@ msgid ""
 "seekable :class:`RawIOBase` raw binary stream.  It inherits "
 "from :class:`BufferedIOBase`."
 msgstr ""
+"Ein gepufferter Binär-Stream, der Zugriff auf höherer Ebene auf einen "
+"lesbaren rohen Binär-Stream :class:`RawIOBase` ohne wahlfreien Zugriff "
+"bietet. Er erbt von :class:`BufferedIOBase`."
 
 #: ../../library/io.rst:782
 msgid ""
@@ -1127,6 +1550,10 @@ msgid ""
 "from the underlying raw stream, and kept in an internal buffer. The buffered "
 "data can then be returned directly on subsequent reads."
 msgstr ""
+"Beim Lesen von Daten aus diesem Objekt kann eine größere Datenmenge beim "
+"zugrunde liegenden rohen Stream angefordert und in einem internen Puffer "
+"gehalten werden. Die gepufferten Daten können dann bei späteren "
+"Lesevorgängen direkt zurückgegeben werden."
 
 #: ../../library/io.rst:786
 msgid ""
@@ -1134,12 +1561,18 @@ msgid ""
 "*raw* stream and *buffer_size*.  If *buffer_size* is "
 "omitted, :data:`DEFAULT_BUFFER_SIZE` is used."
 msgstr ""
+"Der Konstruktor erzeugt einen :class:`BufferedReader` für den angegebenen "
+"lesbaren rohen Stream *raw* und *buffer_size*. Wird *buffer_size* "
+"weggelassen, wird :data:`DEFAULT_BUFFER_SIZE` verwendet."
 
 #: ../../library/io.rst:790
 msgid ""
 ":class:`BufferedReader` provides or overrides these methods in addition to "
 "those from :class:`BufferedIOBase` and :class:`IOBase`:"
 msgstr ""
+":class:`BufferedReader` stellt zusätzlich zu denen "
+"von :class:`BufferedIOBase` und :class:`IOBase` diese Methoden bereit oder "
+"überschreibt sie:"
 
 #: ../../library/io.rst:795
 msgid ""
@@ -1147,17 +1580,25 @@ msgid ""
 "bytes returned may be less or more than requested. If the underlying raw "
 "stream is non-blocking and the operation would block, returns empty bytes."
 msgstr ""
+"Gibt Bytes aus dem Stream zurück, ohne die Position weiterzubewegen. Die "
+"Anzahl der zurückgegebenen Bytes kann kleiner oder größer als angefordert "
+"sein. Ist der zugrunde liegende rohe Stream nicht blockierend und würde die "
+"Operation blockieren, werden leere Bytes zurückgegeben."
 
 #: ../../library/io.rst:801
 msgid ""
 "In :class:`BufferedReader` this is the same as :meth:`io.BufferedIOBase.read`"
 msgstr ""
+"In :class:`BufferedReader` ist das dasselbe "
+"wie :meth:`io.BufferedIOBase.read`"
 
 #: ../../library/io.rst:805
 msgid ""
 "In :class:`BufferedReader` this is the same "
 "as :meth:`io.BufferedIOBase.read1`"
 msgstr ""
+"In :class:`BufferedReader` ist das dasselbe "
+"wie :meth:`io.BufferedIOBase.read1`"
 
 #: ../../library/io.rst:812
 msgid ""
@@ -1165,6 +1606,9 @@ msgid ""
 "seekable :class:`RawIOBase` raw binary stream.  It inherits "
 "from :class:`BufferedIOBase`."
 msgstr ""
+"Ein gepufferter Binär-Stream, der Zugriff auf höherer Ebene auf einen "
+"schreibbaren rohen Binär-Stream :class:`RawIOBase` ohne wahlfreien Zugriff "
+"bietet. Er erbt von :class:`BufferedIOBase`."
 
 #: ../../library/io.rst:816
 msgid ""
@@ -1172,24 +1616,30 @@ msgid ""
 "buffer.  The buffer will be written out to the underlying :class:`RawIOBase` "
 "object under various conditions, including:"
 msgstr ""
+"Beim Schreiben in dieses Objekt werden die Daten normalerweise in einen "
+"internen Puffer gelegt. Der Puffer wird unter verschiedenen Bedingungen in "
+"das zugrunde liegende :class:`RawIOBase`-Objekt geschrieben, darunter:"
 
 #: ../../library/io.rst:820
 msgid "when the buffer gets too small for all pending data;"
-msgstr ""
+msgstr "wenn der Puffer für alle ausstehenden Daten zu klein wird,"
 
 #: ../../library/io.rst:821
 msgid "when :meth:`flush` is called;"
-msgstr ""
+msgstr "wenn :meth:`flush` aufgerufen wird,"
 
 #: ../../library/io.rst:822
 msgid ""
 "when a :meth:`~IOBase.seek` is requested (for :class:`BufferedRandom` "
 "objects);"
 msgstr ""
+"wenn ein :meth:`~IOBase.seek` angefordert wird (bei :class:`BufferedRandom`-"
+"Objekten),"
 
 #: ../../library/io.rst:823
 msgid "when the :class:`BufferedWriter` object is closed or destroyed."
 msgstr ""
+"wenn das :class:`BufferedWriter`-Objekt geschlossen oder zerstört wird."
 
 #: ../../library/io.rst:825
 msgid ""
@@ -1197,18 +1647,27 @@ msgid ""
 "*raw* stream.  If the *buffer_size* is not given, it defaults "
 "to :data:`DEFAULT_BUFFER_SIZE`."
 msgstr ""
+"Der Konstruktor erzeugt einen :class:`BufferedWriter` für den angegebenen "
+"schreibbaren rohen Stream *raw*. Wird *buffer_size* nicht angegeben, ist der "
+"Standard :data:`DEFAULT_BUFFER_SIZE`."
 
 #: ../../library/io.rst:829
 msgid ""
 ":class:`BufferedWriter` provides or overrides these methods in addition to "
 "those from :class:`BufferedIOBase` and :class:`IOBase`:"
 msgstr ""
+":class:`BufferedWriter` stellt zusätzlich zu denen "
+"von :class:`BufferedIOBase` und :class:`IOBase` diese Methoden bereit oder "
+"überschreibt sie:"
 
 #: ../../library/io.rst:834
 msgid ""
 "Force bytes held in the buffer into the raw stream.  "
 "A :exc:`BlockingIOError` should be raised if the raw stream blocks."
 msgstr ""
+"Erzwingt das Schreiben der im Puffer gehaltenen Bytes in den rohen Stream. "
+"Blockiert der rohe Stream, sollte ein :exc:`BlockingIOError` ausgelöst "
+"werden."
 
 #: ../../library/io.rst:839
 msgid ""
@@ -1217,6 +1676,11 @@ msgid ""
 "with :attr:`BlockingIOError.characters_written` set is raised if the buffer "
 "needs to be written out but the raw stream blocks."
 msgstr ""
+"Schreibt das :term:`bytes-ähnliche Objekt <bytes-like object>` *b* und gibt "
+"die Anzahl der geschriebenen Bytes zurück. Im nicht blockierenden Modus wird "
+"ein :exc:`BlockingIOError` mit "
+"gesetztem :attr:`BlockingIOError.characters_written` ausgelöst, wenn der "
+"Puffer geschrieben werden muss, der rohe Stream aber blockiert."
 
 #: ../../library/io.rst:847
 msgid ""
@@ -1224,6 +1688,9 @@ msgid ""
 "providing higher-level access to a seekable :class:`RawIOBase` raw binary "
 "stream."
 msgstr ""
+"Ein gepufferter Binär-Stream, der die Schnittstellen "
+"von :class:`BufferedIOBase` implementiert und Zugriff auf höherer Ebene auf "
+"einen rohen Binär-Stream :class:`RawIOBase` mit wahlfreiem Zugriff bietet."
 
 #: ../../library/io.rst:851
 msgid ""
@@ -1231,6 +1698,9 @@ msgid ""
 "in the first argument.  If the *buffer_size* is omitted it defaults "
 "to :data:`DEFAULT_BUFFER_SIZE`."
 msgstr ""
+"Der Konstruktor erzeugt einen Reader und einen Writer für einen rohen Stream "
+"mit wahlfreiem Zugriff, der als erstes Argument übergeben wird. Wird "
+"*buffer_size* weggelassen, ist der Standard :data:`DEFAULT_BUFFER_SIZE`."
 
 #: ../../library/io.rst:855
 msgid ""
@@ -1238,6 +1708,9 @@ msgid ""
 "or :class:`BufferedWriter` can do.  In addition, :meth:`~IOBase.seek` "
 "and :meth:`~IOBase.tell` are guaranteed to be implemented."
 msgstr ""
+":class:`BufferedRandom` kann alles, was :class:`BufferedReader` "
+"oder :class:`BufferedWriter` können. Zusätzlich sind :meth:`~IOBase.seek` "
+"und :meth:`~IOBase.tell` garantiert implementiert."
 
 #: ../../library/io.rst:862
 msgid ""
@@ -1245,6 +1718,9 @@ msgid ""
 "seekable :class:`RawIOBase` raw binary streams---one readable, the other "
 "writeable. It inherits from :class:`BufferedIOBase`."
 msgstr ""
+"Ein gepufferter Binär-Stream, der Zugriff auf höherer Ebene auf zwei rohe "
+"Binär-Streams :class:`RawIOBase` ohne wahlfreien Zugriff bietet --- einen "
+"lesbaren und einen schreibbaren. Er erbt von :class:`BufferedIOBase`."
 
 #: ../../library/io.rst:866
 msgid ""
@@ -1252,6 +1728,9 @@ msgid ""
 "writeable respectively.  If the *buffer_size* is omitted it defaults "
 "to :data:`DEFAULT_BUFFER_SIZE`."
 msgstr ""
+"*reader* und *writer* sind :class:`RawIOBase`-Objekte, die lesbar bzw. "
+"schreibbar sind. Wird *buffer_size* weggelassen, ist der "
+"Standard :data:`DEFAULT_BUFFER_SIZE`."
 
 #: ../../library/io.rst:870
 msgid ""
@@ -1259,6 +1738,9 @@ msgid ""
 "methods except for :meth:`~BufferedIOBase.detach`, which "
 "raises :exc:`UnsupportedOperation`."
 msgstr ""
+":class:`BufferedRWPair` implementiert alle Methoden "
+"von :class:`BufferedIOBase` außer :meth:`~BufferedIOBase.detach`, "
+"das :exc:`UnsupportedOperation` auslöst."
 
 #: ../../library/io.rst:876
 msgid ""
@@ -1266,28 +1748,38 @@ msgid ""
 "underlying raw streams.  You should not pass it the same object as reader "
 "and writer; use :class:`BufferedRandom` instead."
 msgstr ""
+":class:`BufferedRWPair` versucht nicht, die Zugriffe auf die zugrunde "
+"liegenden rohen Streams zu synchronisieren. Übergib ihm nicht dasselbe "
+"Objekt als Reader und Writer, verwende stattdessen :class:`BufferedRandom`."
 
 #: ../../library/io.rst:886
 msgid ""
 "Base class for text streams.  This class provides a character and line based "
 "interface to stream I/O.  It inherits from :class:`IOBase`."
 msgstr ""
+"Basisklasse für Text-Streams. Diese Klasse stellt eine zeichen- und "
+"zeilenbasierte Schnittstelle für Stream-I/O bereit. Sie erbt "
+"von :class:`IOBase`."
 
 #: ../../library/io.rst:889
 msgid ""
 ":class:`TextIOBase` provides or overrides these data attributes and methods "
 "in addition to those from :class:`IOBase`:"
 msgstr ""
+":class:`TextIOBase` stellt zusätzlich zu denen von :class:`IOBase` diese "
+"Datenattribute und Methoden bereit oder überschreibt sie:"
 
 #: ../../library/io.rst:894
 msgid ""
 "The name of the encoding used to decode the stream's bytes into strings, and "
 "to encode strings into bytes."
 msgstr ""
+"Der Name der Kodierung, mit der die Bytes des Streams in Strings dekodiert "
+"und Strings in Bytes kodiert werden."
 
 #: ../../library/io.rst:899
 msgid "The error setting of the decoder or encoder."
-msgstr ""
+msgstr "Die Fehlereinstellung des Decoders oder Encoders."
 
 #: ../../library/io.rst:903
 msgid ""
@@ -1295,6 +1787,9 @@ msgid ""
 "translated so far.  Depending on the implementation and the initial "
 "constructor flags, this may not be available."
 msgstr ""
+"Ein String, ein Tupel von Strings oder ``None``, das die bisher "
+"umgewandelten Zeilenumbrüche angibt. Je nach Implementierung und den "
+"anfänglichen Flags des Konstruktors ist das womöglich nicht verfügbar."
 
 #: ../../library/io.rst:909
 msgid ""
@@ -1303,18 +1798,26 @@ msgid ""
 "not part of the :class:`TextIOBase` API and may not exist in some "
 "implementations."
 msgstr ""
+"Der zugrunde liegende Binärpuffer (eine :class:`BufferedIOBase`- "
+"oder :class:`RawIOBase`-Instanz), mit dem :class:`TextIOBase` arbeitet. Er "
+"gehört nicht zur API von :class:`TextIOBase` und existiert in manchen "
+"Implementierungen womöglich nicht."
 
 #: ../../library/io.rst:916
 msgid ""
 "Separate the underlying binary buffer from the :class:`TextIOBase` and "
 "return it."
 msgstr ""
+"Trennt den zugrunde liegenden Binärpuffer von :class:`TextIOBase` und gibt "
+"ihn zurück."
 
 #: ../../library/io.rst:919
 msgid ""
 "After the underlying buffer has been detached, the :class:`TextIOBase` is in "
 "an unusable state."
 msgstr ""
+"Nachdem der zugrunde liegende Puffer abgetrennt wurde, "
+"ist :class:`TextIOBase` unbrauchbar."
 
 #: ../../library/io.rst:922
 msgid ""
@@ -1322,28 +1825,40 @@ msgid ""
 "have the concept of an underlying buffer and calling this method will "
 "raise :exc:`UnsupportedOperation`."
 msgstr ""
+"Manche Implementierungen von :class:`TextIOBase` wie :class:`StringIO` "
+"kennen keinen zugrunde liegenden Puffer, und ein Aufruf dieser Methode "
+"löst :exc:`UnsupportedOperation` aus."
 
 #: ../../library/io.rst:930
 msgid ""
 "Read and return at most *size* characters from the stream as a "
 "single :class:`str`.  If *size* is negative or ``None``, reads until EOF."
 msgstr ""
+"Liest höchstens *size* Zeichen aus dem Stream und gibt sie als "
+"einzelnen :class:`str` zurück. Ist *size* negativ oder ``None``, wird bis "
+"EOF gelesen."
 
 #: ../../library/io.rst:935
 msgid ""
 "Read until newline or EOF and return a single :class:`str`.  If the stream "
 "is already at EOF, an empty string is returned."
 msgstr ""
+"Liest bis zu einem Zeilenumbruch oder EOF und gibt einen "
+"einzelnen :class:`str` zurück. Steht der Stream bereits am EOF, wird ein "
+"leerer String zurückgegeben."
 
 #: ../../library/io.rst:938
 msgid "If *size* is specified, at most *size* characters will be read."
-msgstr ""
+msgstr "Wird *size* angegeben, werden höchstens *size* Zeichen gelesen."
 
 #: ../../library/io.rst:942
 msgid ""
 "Change the stream position to the given *offset*.  Behaviour depends on the "
 "*whence* parameter.  The default value for *whence* is :data:`!SEEK_SET`."
 msgstr ""
+"Ändert die Stream-Position auf den angegebenen *offset*. Das Verhalten hängt "
+"vom Parameter *whence* ab. Der Standardwert für *whence* ist :data:`!"
+"SEEK_SET`."
 
 #: ../../library/io.rst:946
 msgid ""
@@ -1351,34 +1866,48 @@ msgid ""
 "*offset* must either be a number returned by :meth:`TextIOBase.tell`, or "
 "zero.  Any other *offset* value produces undefined behaviour."
 msgstr ""
+":data:`!SEEK_SET` oder ``0``: vom Anfang des Streams aus positionieren "
+"(Standard). *offset* muss entweder eine von :meth:`TextIOBase.tell` "
+"zurückgegebene Zahl oder null sein. Jeder andere Wert von *offset* führt zu "
+"undefiniertem Verhalten."
 
 #: ../../library/io.rst:950
 msgid ""
 ":data:`!SEEK_CUR` or ``1``: \"seek\" to the current position; *offset* must "
 "be zero, which is a no-operation (all other values are unsupported)."
 msgstr ""
+":data:`!SEEK_CUR` oder ``1``: an die aktuelle Position „positionieren“. "
+"*offset* muss null sein, das ist eine Nulloperation (alle anderen Werte "
+"werden nicht unterstützt)."
 
 #: ../../library/io.rst:953
 msgid ""
 ":data:`!SEEK_END` or ``2``: seek to the end of the stream; *offset* must be "
 "zero (all other values are unsupported)."
 msgstr ""
+":data:`!SEEK_END` oder ``2``: an das Ende des Streams positionieren. "
+"*offset* muss null sein (alle anderen Werte werden nicht unterstützt)."
 
 #: ../../library/io.rst:956
 msgid "Return the new absolute position as an opaque number."
-msgstr ""
+msgstr "Gibt die neue absolute Position als undurchsichtige Zahl zurück."
 
 #: ../../library/io.rst:963
 msgid ""
 "Return the current stream position as an opaque number.  The number does not "
 "usually represent a number of bytes in the underlying binary storage."
 msgstr ""
+"Gibt die aktuelle Stream-Position als undurchsichtige Zahl zurück. Die Zahl "
+"stellt normalerweise keine Anzahl von Bytes im zugrunde liegenden "
+"Binärspeicher dar."
 
 #: ../../library/io.rst:969
 msgid ""
 "Write the string *s* to the stream and return the number of characters "
 "written."
 msgstr ""
+"Schreibt den String *s* in den Stream und gibt die Anzahl der geschriebenen "
+"Zeichen zurück."
 
 #: ../../library/io.rst:976
 msgid ""
@@ -1386,6 +1915,9 @@ msgid ""
 "a :class:`BufferedIOBase` buffered binary stream.  It inherits "
 "from :class:`TextIOBase`."
 msgstr ""
+"Ein gepufferter Text-Stream, der Zugriff auf höherer Ebene auf einen "
+"gepufferten Binär-Stream :class:`BufferedIOBase` bietet. Er erbt "
+"von :class:`TextIOBase`."
 
 #: ../../library/io.rst:980
 msgid ""
@@ -1395,6 +1927,11 @@ msgid ""
 "can be used to specify the current locale's encoding explicitly. "
 "See :ref:`io-text-encoding` for more information."
 msgstr ""
+"*encoding* gibt den Namen der Kodierung an, mit der der Stream dekodiert "
+"bzw. kodiert wird. Standard ist UTF-8. Ist der :ref:`UTF-8-Modus <utf8-"
+"mode>` deaktiviert, ist der Standard :func:`locale.getencoding`. Mit "
+"``encoding=\"locale\"`` lässt sich die Kodierung des aktuellen Locales "
+"explizit angeben. Weitere Informationen siehe :ref:`io-text-encoding`."
 
 #: ../../library/io.rst:986
 msgid ""
@@ -1410,12 +1947,26 @@ msgid ""
 "``\\N{...}`` escape sequences) can be used.  Any other error handling name "
 "that has been registered with :func:`codecs.register_error` is also valid."
 msgstr ""
+"*errors* ist ein optionaler String, der angibt, wie Kodierungs- und "
+"Dekodierungsfehler behandelt werden. Übergib ``'strict'``, um bei einem "
+"Kodierungsfehler eine Ausnahme :exc:`ValueError` auszulösen (der Standard "
+"``None`` hat dieselbe Wirkung), oder ``'ignore'``, um Fehler zu ignorieren. "
+"(Beachte, dass das Ignorieren von Kodierungsfehlern zu Datenverlust führen "
+"kann.) ``'replace'`` fügt an Stellen mit fehlerhaften Daten eine "
+"Ersatzmarkierung ein (etwa ``'?'``). ``'backslashreplace'`` ersetzt "
+"fehlerhafte Daten durch eine Escape-Sequenz mit Backslash. Beim Schreiben "
+"lassen sich ``'xmlcharrefreplace'`` (durch die passende XML-Zeichenreferenz "
+"ersetzen) oder ``'namereplace'`` (durch Escape-Sequenzen ``\\N{...}`` "
+"ersetzen) verwenden. Jeder andere Name einer Fehlerbehandlung, der "
+"mit :func:`codecs.register_error` registriert wurde, ist ebenfalls gültig."
 
 #: ../../library/io.rst:1002
 msgid ""
 "*newline* controls how line endings are handled.  It can be ``None``, "
 "``''``, ``'\\n'``, ``'\\r'``, and ``'\\r\\n'``.  It works as follows:"
 msgstr ""
+"*newline* steuert, wie Zeilenenden behandelt werden. Es kann ``None``, "
+"``''``, ``'\\n'``, ``'\\r'`` oder ``'\\r\\n'`` sein. Es funktioniert so:"
 
 #: ../../library/io.rst:1005
 msgid ""
@@ -1428,6 +1979,15 @@ msgid ""
 "lines are only terminated by the given string, and the line ending is "
 "returned to the caller untranslated."
 msgstr ""
+"Beim Lesen von Eingaben aus dem Stream wird bei *newline* ``None`` der Modus "
+"der :term:`universellen Zeilenumbrüche <universal newlines>` aktiviert. "
+"Zeilen in der Eingabe können mit ``'\\n'``, ``'\\r'`` oder ``'\\r\\n'`` "
+"enden, und diese werden in ``'\\n'`` umgewandelt, bevor sie an den Aufrufer "
+"zurückgegeben werden. Ist *newline* ``''``, ist der Modus der universellen "
+"Zeilenumbrüche aktiviert, die Zeilenenden werden aber unverändert an den "
+"Aufrufer zurückgegeben. Hat *newline* einen der anderen zulässigen Werte, "
+"werden Eingabezeilen nur durch den angegebenen String beendet, und das "
+"Zeilenende wird unverändert an den Aufrufer zurückgegeben."
 
 #: ../../library/io.rst:1014
 msgid ""
@@ -1449,6 +2009,8 @@ msgid ""
 "If *line_buffering* is ``True``, :meth:`~IOBase.flush` is implied when a "
 "call to write contains a newline character or a carriage return."
 msgstr ""
+"Ist *line_buffering* ``True``, wird :meth:`~IOBase.flush` impliziert, wenn "
+"ein Schreibaufruf ein Zeilenumbruch- oder Wagenrücklaufzeichen enthält."
 
 #: ../../library/io.rst:1023
 msgid ""
@@ -1457,10 +2019,14 @@ msgid ""
 "the :class:`TextIOWrapper` object is immediately handled to its underlying "
 "binary *buffer*."
 msgstr ""
+"Ist *write_through* ``True``, werden Aufrufe "
+"von :meth:`~BufferedIOBase.write` garantiert nicht gepuffert: Alle in "
+"das :class:`TextIOWrapper`-Objekt geschriebenen Daten werden sofort an den "
+"zugrunde liegenden Binärpuffer *buffer* weitergegeben."
 
 #: ../../library/io.rst:1027
 msgid "The *write_through* argument has been added."
-msgstr ""
+msgstr "Das Argument *write_through* wurde hinzugefügt."
 
 #: ../../library/io.rst:1030
 msgid ""
@@ -1469,43 +2035,61 @@ msgid ""
 "encoding using :func:`locale.setlocale`, use the current locale encoding "
 "instead of the user preferred encoding."
 msgstr ""
+"Das Standard-*encoding* ist jetzt ``locale.getpreferredencoding(False)`` "
+"statt ``locale.getpreferredencoding()``. Ändere die Locale-Kodierung nicht "
+"vorübergehend mit :func:`locale.setlocale`, sondern verwende die aktuelle "
+"Locale-Kodierung statt der vom Benutzer bevorzugten Kodierung."
 
 #: ../../library/io.rst:1036
 msgid ""
 "The *encoding* argument now supports the ``\"locale\"`` dummy encoding name."
 msgstr ""
+"Das Argument *encoding* unterstützt jetzt den Platzhalter-Kodierungsnamen "
+"``\"locale\"``."
 
 #: ../../library/io.rst:1041
 msgid ""
 "When the underlying raw stream is non-blocking, a :exc:`BlockingIOError` may "
 "be raised if a read operation cannot be completed immediately."
 msgstr ""
+"Ist der zugrunde liegende rohe Stream nicht blockierend, kann "
+"ein :exc:`BlockingIOError` ausgelöst werden, wenn eine Leseoperation nicht "
+"sofort abgeschlossen werden kann."
 
 #: ../../library/io.rst:1044
 msgid ""
 ":class:`TextIOWrapper` provides these data attributes and methods in "
 "addition to those from :class:`TextIOBase` and :class:`IOBase`:"
 msgstr ""
+":class:`TextIOWrapper` stellt zusätzlich zu denen von :class:`TextIOBase` "
+"und :class:`IOBase` diese Datenattribute und Methoden bereit:"
 
 #: ../../library/io.rst:1049
 msgid "Whether line buffering is enabled."
-msgstr ""
+msgstr "Ob die Zeilenpufferung aktiviert ist."
 
 #: ../../library/io.rst:1053
 msgid "Whether writes are passed immediately to the underlying binary buffer."
 msgstr ""
+"Ob Schreibvorgänge sofort an den zugrunde liegenden Binärpuffer "
+"weitergegeben werden."
 
 #: ../../library/io.rst:1061
 msgid ""
 "Reconfigure this text stream using new settings for *encoding*, *errors*, "
 "*newline*, *line_buffering* and *write_through*."
 msgstr ""
+"Konfiguriert diesen Text-Stream mit neuen Einstellungen für *encoding*, "
+"*errors*, *newline*, *line_buffering* und *write_through* neu."
 
 #: ../../library/io.rst:1064
 msgid ""
 "Parameters not specified keep current settings, except ``errors='strict'`` "
 "is used when *encoding* is specified but *errors* is not specified."
 msgstr ""
+"Nicht angegebene Parameter behalten ihre aktuellen Einstellungen, nur wird "
+"``errors='strict'`` verwendet, wenn *encoding* angegeben ist, *errors* aber "
+"nicht."
 
 #: ../../library/io.rst:1068
 msgid ""
@@ -1513,51 +2097,65 @@ msgid ""
 "already been read from the stream. On the other hand, changing encoding "
 "after write is possible."
 msgstr ""
+"Kodierung oder Zeilenumbruch lassen sich nicht ändern, wenn bereits Daten "
+"aus dem Stream gelesen wurden. Die Kodierung nach einem Schreibvorgang zu "
+"ändern, ist dagegen möglich."
 
 #: ../../library/io.rst:1072
 msgid ""
 "This method does an implicit stream flush before setting the new parameters."
 msgstr ""
+"Diese Methode leert den Stream implizit, bevor die neuen Parameter gesetzt "
+"werden."
 
 #: ../../library/io.rst:1077
 msgid "The method supports ``encoding=\"locale\"`` option."
-msgstr ""
+msgstr "Die Methode unterstützt die Option ``encoding=\"locale\"``."
 
 #: ../../library/io.rst:1082
 msgid ""
 "Set the stream position. Return the new stream position as an :class:`int`."
 msgstr ""
+"Setzt die Stream-Position. Gibt die neue Stream-Position als :class:`int` "
+"zurück."
 
 #: ../../library/io.rst:1085
 msgid ""
 "Four operations are supported, given by the following argument combinations:"
 msgstr ""
+"Vier Operationen werden unterstützt, gegeben durch folgende "
+"Argumentkombinationen:"
 
 #: ../../library/io.rst:1088
 msgid "``seek(0, SEEK_SET)``: Rewind to the start of the stream."
-msgstr ""
+msgstr "``seek(0, SEEK_SET)``: An den Anfang des Streams zurückspulen."
 
 #: ../../library/io.rst:1089
 msgid ""
 "``seek(cookie, SEEK_SET)``: Restore a previous position; *cookie* **must "
 "be** a number returned by :meth:`tell`."
 msgstr ""
+"``seek(cookie, SEEK_SET)``: Eine frühere Position wiederherstellen. *cookie* "
+"**muss** eine von :meth:`tell` zurückgegebene Zahl sein."
 
 #: ../../library/io.rst:1091
 msgid "``seek(0, SEEK_END)``: Fast-forward to the end of the stream."
-msgstr ""
+msgstr "``seek(0, SEEK_END)``: Vorspulen zum Ende des Streams."
 
 #: ../../library/io.rst:1092
 msgid "``seek(0, SEEK_CUR)``: Leave the current stream position unchanged."
 msgstr ""
+"``seek(0, SEEK_CUR)``: Die aktuelle Stream-Position unverändert lassen."
 
 #: ../../library/io.rst:1094
 msgid "Any other argument combinations are invalid, and may raise exceptions."
 msgstr ""
+"Alle anderen Argumentkombinationen sind ungültig und können Ausnahmen "
+"auslösen."
 
 #: ../../library/io.rst:1099
 msgid ":data:`os.SEEK_SET`, :data:`os.SEEK_CUR`, and :data:`os.SEEK_END`."
-msgstr ""
+msgstr ":data:`os.SEEK_SET`, :data:`os.SEEK_CUR` und :data:`os.SEEK_END`."
 
 #: ../../library/io.rst:1103
 msgid ""
@@ -1565,17 +2163,24 @@ msgid ""
 "tell` can be given as input to :meth:`seek`, to restore a previous stream "
 "position."
 msgstr ""
+"Gibt die Stream-Position als undurchsichtige Zahl zurück. Der Rückgabewert "
+"von :meth:`!tell` kann als Eingabe an :meth:`seek` übergeben werden, um eine "
+"frühere Stream-Position wiederherzustellen."
 
 #: ../../library/io.rst:1110
 msgid ""
 "A text stream using an in-memory text buffer.  It inherits "
 "from :class:`TextIOBase`."
 msgstr ""
+"Ein Text-Stream mit einem Textpuffer im Speicher. Er erbt "
+"von :class:`TextIOBase`."
 
 #: ../../library/io.rst:1113
 msgid ""
 "The text buffer is discarded when the :meth:`~IOBase.close` method is called."
 msgstr ""
+"Der Textpuffer wird verworfen, wenn die Methode :meth:`~IOBase.close` "
+"aufgerufen wird."
 
 #: ../../library/io.rst:1116
 msgid ""
@@ -1588,6 +2193,14 @@ msgid ""
 "ready for appending, use ``f.seek(0, io.SEEK_END)`` to reposition the stream "
 "at the end of the buffer."
 msgstr ""
+"Der Anfangswert des Puffers lässt sich über *initial_value* setzen. Ist die "
+"Umwandlung von Zeilenumbrüchen aktiviert, werden Zeilenumbrüche wie "
+"durch :meth:`~TextIOBase.write` kodiert. Der Stream steht am Anfang des "
+"Puffers, was das Öffnen einer vorhandenen Datei im Modus ``w+`` nachbildet: "
+"Er ist bereit für ein sofortiges Schreiben vom Anfang an oder für ein "
+"Schreiben, das den Anfangswert überschreiben würde. Um das Öffnen einer "
+"Datei im Modus ``a+`` zum Anhängen nachzubilden, setze den Stream mit "
+"``f.seek(0, io.SEEK_END)`` ans Ende des Puffers."
 
 #: ../../library/io.rst:1125
 msgid ""
@@ -1595,12 +2208,17 @@ msgid ""
 "that when writing output to the stream, if *newline* is ``None``, newlines "
 "are written as ``\\n`` on all platforms."
 msgstr ""
+"Das Argument *newline* funktioniert wie das von :class:`TextIOWrapper`, nur "
+"dass beim Schreiben in den Stream Zeilenumbrüche auf allen Plattformen als "
+"``\\n`` geschrieben werden, wenn *newline* ``None`` ist."
 
 #: ../../library/io.rst:1129
 msgid ""
 ":class:`StringIO` provides this method in addition to those "
 "from :class:`TextIOBase` and :class:`IOBase`:"
 msgstr ""
+":class:`StringIO` stellt zusätzlich zu denen von :class:`TextIOBase` "
+"und :class:`IOBase` diese Methode bereit:"
 
 #: ../../library/io.rst:1134
 msgid ""
@@ -1608,10 +2226,13 @@ msgid ""
 "are decoded as if by :meth:`~TextIOBase.read`, although the stream position "
 "is not changed."
 msgstr ""
+"Gibt einen :class:`str` mit dem gesamten Inhalt des Puffers zurück. "
+"Zeilenumbrüche werden wie durch :meth:`~TextIOBase.read` dekodiert, die "
+"Stream-Position ändert sich aber nicht."
 
 #: ../../library/io.rst:1138
 msgid "Example usage::"
-msgstr ""
+msgstr "Anwendungsbeispiel::"
 
 #: ../../library/io.rst:1140
 msgid ""
@@ -1629,16 +2250,32 @@ msgid ""
 "# .getvalue() will now raise an exception.\n"
 "output.close()"
 msgstr ""
+"import io\n"
+"\n"
+"output = io.StringIO()\n"
+"output.write('First line.\\n')\n"
+"print('Second line.', file=output)\n"
+"\n"
+"# Retrieve file contents -- this will be\n"
+"# 'First line.\\nSecond line.\\n'\n"
+"contents = output.getvalue()\n"
+"\n"
+"# Close object and discard memory buffer --\n"
+"# .getvalue() will now raise an exception.\n"
+"output.close()"
 
 #: ../../library/io.rst:1160
 msgid ""
 "A helper codec that decodes newlines for :term:`universal newlines` mode. It "
 "inherits from :class:`codecs.IncrementalDecoder`."
 msgstr ""
+"Ein Hilfs-Codec, der Zeilenumbrüche für den Modus der :term:`universellen "
+"Zeilenumbrüche <universal newlines>` dekodiert. Er erbt "
+"von :class:`codecs.IncrementalDecoder`."
 
 #: ../../library/io.rst:1165
 msgid "Static typing"
-msgstr ""
+msgstr "Statische Typisierung"
 
 #: ../../library/io.rst:1167
 msgid ""
@@ -1646,6 +2283,9 @@ msgid ""
 "arguments for simple stream reading or writing operations. They are "
 "decorated with :deco:`typing.runtime_checkable`."
 msgstr ""
+"Die folgenden Protokolle lassen sich verwenden, um Funktions- und "
+"Methodenargumente für einfache Lese- oder Schreiboperationen auf Streams zu "
+"annotieren. Sie sind mit :deco:`typing.runtime_checkable` dekoriert."
 
 #: ../../library/io.rst:1173
 msgid ""
@@ -1653,6 +2293,9 @@ msgid ""
 "usually be :class:`str` or :class:`bytes`, but can be any type that is read "
 "from the stream."
 msgstr ""
+"Generisches Protokoll zum Lesen aus einer Datei oder einem anderen Eingabe-"
+"Stream. ``T`` ist normalerweise :class:`str` oder :class:`bytes`, kann aber "
+"jeder Typ sein, der aus dem Stream gelesen wird."
 
 #: ../../library/io.rst:1182
 msgid ""
@@ -1660,6 +2303,9 @@ msgid ""
 "should be an integer, and at most *size* items (bytes/characters) will be "
 "read."
 msgstr ""
+"Liest Daten aus dem Eingabe-Stream und gibt sie zurück. Wird *size* "
+"angegeben, sollte es eine Ganzzahl sein, und es werden höchstens *size* "
+"Elemente (Bytes/Zeichen) gelesen."
 
 #: ../../library/io.rst:1186 ../../library/io.rst:1205
 msgid "For example::"
@@ -1671,6 +2317,9 @@ msgid ""
 "    data = reader.read(11)\n"
 "    assert isinstance(data, str)"
 msgstr ""
+"def read_it(reader: Reader[str]):\n"
+"    data = reader.read(11)\n"
+"    assert isinstance(data, str)"
 
 #: ../../library/io.rst:1194
 msgid ""
@@ -1678,34 +2327,45 @@ msgid ""
 "usually be :class:`str` or :class:`bytes`, but can be any type that can be "
 "written to the stream."
 msgstr ""
+"Generisches Protokoll zum Schreiben in eine Datei oder einen anderen Ausgabe-"
+"Stream. ``T`` ist normalerweise :class:`str` oder :class:`bytes`, kann aber "
+"jeder Typ sein, der in den Stream geschrieben werden kann."
 
 #: ../../library/io.rst:1202
 msgid ""
 "Write *data* to the output stream and return the number of items (bytes/"
 "characters) written."
 msgstr ""
+"Schreibt *data* in den Ausgabe-Stream und gibt die Anzahl der geschriebenen "
+"Elemente (Bytes/Zeichen) zurück."
 
 #: ../../library/io.rst:1207
 msgid ""
 "def write_binary(writer: Writer[bytes]):\n"
 "    writer.write(b\"Hello world!\\n\")"
 msgstr ""
+"def write_binary(writer: Writer[bytes]):\n"
+"    writer.write(b\"Hello world!\\n\")"
 
 #: ../../library/io.rst:1210
 msgid ""
 "See :ref:`typing-io` for other I/O related protocols and classes that can be "
 "used for static type checking."
 msgstr ""
+"Weitere I/O-bezogene Protokolle und Klassen, die sich für die statische "
+"Typprüfung verwenden lassen, findest du unter :ref:`typing-io`."
 
 #: ../../library/io.rst:1214
 msgid "Performance"
-msgstr ""
+msgstr "Leistung"
 
 #: ../../library/io.rst:1216
 msgid ""
 "This section discusses the performance of the provided concrete I/O "
 "implementations."
 msgstr ""
+"Dieser Abschnitt behandelt die Leistung der bereitgestellten konkreten I/O-"
+"Implementierungen."
 
 #: ../../library/io.rst:1222
 msgid ""
@@ -1719,6 +2379,16 @@ msgid ""
 "always preferable to use buffered I/O rather than unbuffered I/O for binary "
 "data."
 msgstr ""
+"Indem gepufferte I/O nur große Datenblöcke liest und schreibt, selbst wenn "
+"der Benutzer ein einzelnes Byte anfordert, verbirgt sie jede Ineffizienz "
+"beim Aufrufen und Ausführen der ungepufferten I/O-Routinen des "
+"Betriebssystems. Der Gewinn hängt vom Betriebssystem und der Art der "
+"ausgeführten I/O ab. Auf manchen modernen Betriebssystemen wie Linux kann "
+"ungepufferte Festplatten-I/O zum Beispiel genauso schnell sein wie "
+"gepufferte I/O. Unterm Strich bietet gepufferte I/O aber unabhängig von "
+"Plattform und zugrunde liegendem Gerät eine vorhersagbare Leistung. Daher "
+"ist es für Binärdaten fast immer vorzuziehen, gepufferte statt ungepufferter "
+"I/O zu verwenden."
 
 #: ../../library/io.rst:1234
 msgid ""
@@ -1729,16 +2399,24 @@ msgid ""
 "Also, :meth:`~TextIOBase.tell` and :meth:`~TextIOBase.seek` are both quite "
 "slow due to the reconstruction algorithm used."
 msgstr ""
+"Text-I/O über einen Binärspeicher (etwa eine Datei) ist deutlich langsamer "
+"als binäre I/O über denselben Speicher, weil dabei mit einem Zeichen-Codec "
+"zwischen Unicode- und Binärdaten umgewandelt werden muss. Das kann bei "
+"riesigen Mengen an Textdaten wie großen Logdateien spürbar werden. Außerdem "
+"sind :meth:`~TextIOBase.tell` und :meth:`~TextIOBase.seek` wegen des "
+"verwendeten Rekonstruktionsalgorithmus beide recht langsam."
 
 #: ../../library/io.rst:1241
 msgid ""
 ":class:`StringIO`, however, is a native in-memory unicode container and will "
 "exhibit similar speed to :class:`BytesIO`."
 msgstr ""
+":class:`StringIO` ist dagegen ein nativer Unicode-Container im Speicher und "
+"erreicht eine ähnliche Geschwindigkeit wie :class:`BytesIO`."
 
 #: ../../library/io.rst:1245
 msgid "Multi-threading"
-msgstr ""
+msgstr "Multithreading"
 
 #: ../../library/io.rst:1247
 msgid ""
@@ -1746,6 +2424,9 @@ msgid ""
 "system calls (such as :manpage:`read(2)` under Unix) they wrap are thread-"
 "safe too."
 msgstr ""
+":class:`FileIO`-Objekte sind in dem Maße threadsicher, in dem die von ihnen "
+"umhüllten Betriebssystemaufrufe (etwa :manpage:`read(2)` unter Unix) "
+"ebenfalls threadsicher sind."
 
 #: ../../library/io.rst:1250
 msgid ""
@@ -1754,14 +2435,18 @@ msgid ""
 "and :class:`BufferedRWPair`) protect their internal structures using a lock; "
 "it is therefore safe to call them from multiple threads at once."
 msgstr ""
+"Gepufferte Binärobjekte (Instanzen "
+"von :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` "
+"und :class:`BufferedRWPair`) schützen ihre internen Strukturen mit einem "
+"Lock. Es ist daher sicher, sie gleichzeitig aus mehreren Threads aufzurufen."
 
 #: ../../library/io.rst:1255
 msgid ":class:`TextIOWrapper` objects are not thread-safe."
-msgstr ""
+msgstr ":class:`TextIOWrapper`-Objekte sind nicht threadsicher."
 
 #: ../../library/io.rst:1258
 msgid "Reentrancy"
-msgstr ""
+msgstr "Wiedereintrittsfähigkeit (Reentrancy)"
 
 #: ../../library/io.rst:1260
 msgid ""
@@ -1773,6 +2458,14 @@ msgid ""
 "which it is already accessing, a :exc:`RuntimeError` is raised.  Note this "
 "doesn't prohibit a different thread from entering the buffered object."
 msgstr ""
+"Gepufferte Binärobjekte (Instanzen "
+"von :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` "
+"und :class:`BufferedRWPair`) sind nicht reentrant. Reentrante Aufrufe kommen "
+"in normalen Situationen zwar nicht vor, können aber durch I/O in "
+"einem :mod:`signal`-Handler entstehen. Versucht ein Thread, ein gepuffertes "
+"Objekt erneut zu betreten, auf das er gerade zugreift, wird "
+"ein :exc:`RuntimeError` ausgelöst. Beachte, dass das einen anderen Thread "
+"nicht daran hindert, das gepufferte Objekt zu betreten."
 
 #: ../../library/io.rst:1268
 msgid ""
@@ -1781,23 +2474,26 @@ msgid ""
 "standard streams and therefore affects the built-in :func:`print` function "
 "as well."
 msgstr ""
+"Das gilt implizit auch für Textdateien, da die Funktion :func:`open` ein "
+"gepuffertes Objekt in einen :class:`TextIOWrapper` hüllt. Das betrifft auch "
+"die Standard-Streams und damit ebenso die integrierte Funktion :func:`print`."
 
 #: ../../library/io.rst:16
 msgid "file object"
-msgstr "Datei Objekt"
+msgstr "Dateiobjekt"
 
 #: ../../library/io.rst:16
 msgid "io module"
-msgstr ""
+msgstr "Modul io"
 
 #: ../../library/io.rst:999 ../../library/io.rst:1155
 msgid "universal newlines"
-msgstr "Universal Neue Zeile"
+msgstr "universelle Zeilenumbrüche"
 
 #: ../../library/io.rst:999
 msgid "io.TextIOWrapper class"
-msgstr ""
+msgstr "Klasse io.TextIOWrapper"
 
 #: ../../library/io.rst:1155
 msgid "io.IncrementalNewlineDecoder class"
-msgstr ""
+msgstr "Klasse io.IncrementalNewlineDecoder"
