@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 18:16+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/tempfile.rst:2
 msgid ":mod:`!tempfile` --- Generate temporary files and directories"
-msgstr ""
+msgstr ":mod:`!tempfile` --- Temporäre Dateien und Verzeichnisse erzeugen"
 
 #: ../../library/tempfile.rst:7
 msgid "**Source code:** :source:`Lib/tempfile.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/tempfile.py`"
 
 #: ../../library/tempfile.rst:15
 msgid ""
@@ -34,6 +37,13 @@ msgid ""
 "manager>`. :func:`mkstemp` and :func:`mkdtemp` are lower-level functions "
 "which require manual cleanup."
 msgstr ""
+"Dieses Modul erzeugt temporäre Dateien und Verzeichnisse. Es funktioniert "
+"auf allen unterstützten "
+"Plattformen. :class:`TemporaryFile`, :class:`NamedTemporaryFile`, :class:`TemporaryDirectory` "
+"und :class:`SpooledTemporaryFile` sind Schnittstellen auf hoher Ebene, die "
+"automatisch aufräumen und sich als :term:`Kontextmanager <context manager>` "
+"verwenden lassen. :func:`mkstemp` und :func:`mkdtemp` sind Funktionen auf "
+"niedrigerer Ebene, bei denen von Hand aufgeräumt werden muss."
 
 #: ../../library/tempfile.rst:22
 msgid ""
@@ -45,22 +55,35 @@ msgid ""
 "order is somewhat odd; it is recommended to use keyword arguments for "
 "clarity."
 msgstr ""
+"Alle vom Benutzer aufrufbaren Funktionen und Konstruktoren nehmen "
+"zusätzliche Argumente, mit denen sich Ort und Name temporärer Dateien und "
+"Verzeichnisse direkt steuern lassen. Die von diesem Modul verwendeten "
+"Dateinamen enthalten eine Folge zufälliger Zeichen, damit sich diese Dateien "
+"sicher in gemeinsam genutzten temporären Verzeichnissen anlegen lassen. Aus "
+"Gründen der Abwärtskompatibilität ist die Reihenfolge der Argumente etwas "
+"eigenartig. Der Übersichtlichkeit halber empfiehlt es sich, "
+"Schlüsselwortargumente zu verwenden."
 
 #: ../../library/tempfile.rst:30
 msgid "The module defines the following user-callable items:"
-msgstr ""
+msgstr "Das Modul definiert folgende vom Benutzer aufrufbare Elemente:"
 
 #: ../../library/tempfile.rst:34
 msgid ""
 "Return a :term:`file-like object` that can be used as a temporary storage "
 "area. The file is created securely, using the same rules as :func:`mkstemp`."
 msgstr ""
+"Gibt ein :term:`dateiähnliches Objekt <file-like object>` zurück, das sich "
+"als temporärer Speicherbereich verwenden lässt. Die Datei wird sicher nach "
+"denselben Regeln wie bei :func:`mkstemp` angelegt."
 
 #: ../../library/tempfile.rst:37
 msgid ""
 "The object can be used as a context manager (see :ref:`tempfile-examples`). "
 "Exiting the context manager closes the file."
 msgstr ""
+"Das Objekt lässt sich als Kontextmanager verwenden (siehe :ref:`tempfile-"
+"examples`). Beim Verlassen des Kontextmanagers wird die Datei geschlossen."
 
 #: ../../library/tempfile.rst:41
 msgid ""
@@ -69,12 +92,20 @@ msgid ""
 "support this; your code should not rely on a temporary file created using "
 "this function having or not having a visible name in the file system."
 msgstr ""
+"Unter Unix wird der Verzeichniseintrag der Datei entweder gar nicht erst "
+"angelegt oder unmittelbar nach dem Anlegen der Datei entfernt. Andere "
+"Plattformen unterstützen das nicht. Dein Code sollte sich nicht darauf "
+"verlassen, dass eine mit dieser Funktion angelegte temporäre Datei einen "
+"sichtbaren Namen im Dateisystem hat oder nicht hat."
 
 #: ../../library/tempfile.rst:46
 msgid ""
 "The file will be removed from the file system when the object is closed "
 "(including an implicit close when the object is garbage collected)."
 msgstr ""
+"Die Datei wird aus dem Dateisystem entfernt, wenn das Objekt geschlossen "
+"wird (einschließlich eines impliziten Schließens, wenn das Objekt vom "
+"Garbage Collector eingesammelt wird)."
 
 #: ../../library/tempfile.rst:49
 msgid ""
@@ -84,12 +115,19 @@ msgid ""
 "stored.  *buffering*, *encoding*, *errors* and *newline* are interpreted as "
 "for :func:`open`."
 msgstr ""
+"Der Parameter *mode* ist standardmäßig ``'w+b'``, damit die angelegte Datei "
+"gelesen und geschrieben werden kann, ohne sie zu schließen. Der Binärmodus "
+"wird verwendet, damit sich die Datei unabhängig von den gespeicherten Daten "
+"auf allen Plattformen gleich verhält. *buffering*, *encoding*, *errors* und "
+"*newline* werden wie bei :func:`open` interpretiert."
 
 #: ../../library/tempfile.rst:55
 msgid ""
 "The *dir*, *prefix* and *suffix* parameters have the same meaning and "
 "defaults as with :func:`mkstemp`."
 msgstr ""
+"Die Parameter *dir*, *prefix* und *suffix* haben dieselbe Bedeutung und "
+"dieselben Standardwerte wie bei :func:`mkstemp`."
 
 #: ../../library/tempfile.rst:58
 msgid ""
@@ -97,18 +135,25 @@ msgid ""
 "platforms, it is a file-like object whose :attr:`!file` attribute is the "
 "underlying true file object."
 msgstr ""
+"Das zurückgegebene Objekt ist auf POSIX-Plattformen ein echtes Dateiobjekt. "
+"Auf anderen Plattformen ist es ein dateiähnliches Objekt, dessen "
+"Attribut :attr:`!file` das zugrunde liegende echte Dateiobjekt ist."
 
 #: ../../library/tempfile.rst:62
 msgid ""
 "The :py:const:`os.O_TMPFILE` flag is used if it is available and works "
 "(Linux-specific, requires Linux kernel 3.11 or later)."
 msgstr ""
+"Das Flag :py:const:`os.O_TMPFILE` wird verwendet, wenn es verfügbar ist und "
+"funktioniert (Linux-spezifisch, erfordert Linux-Kernel 3.11 oder neuer)."
 
 #: ../../library/tempfile.rst:65
 msgid ""
 "On platforms that are neither Posix nor Cygwin, TemporaryFile is an alias "
 "for NamedTemporaryFile."
 msgstr ""
+"Auf Plattformen, die weder POSIX noch Cygwin sind, ist TemporaryFile ein "
+"Alias für NamedTemporaryFile."
 
 #: ../../library/tempfile.rst:68 ../../library/tempfile.rst:142
 #: ../../library/tempfile.rst:280
@@ -116,27 +161,34 @@ msgid ""
 "Raises an :ref:`auditing event <auditing>` ``tempfile.mkstemp`` with "
 "argument ``fullpath``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``tempfile.mkstemp`` mit dem "
+"Argument ``fullpath`` aus."
 
 #: ../../library/tempfile.rst:72
 msgid "The :py:const:`os.O_TMPFILE` flag is now used if available."
 msgstr ""
+"Das Flag :py:const:`os.O_TMPFILE` wird jetzt verwendet, sofern verfügbar."
 
 #: ../../library/tempfile.rst:74 ../../library/tempfile.rst:144
 #: ../../library/tempfile.rst:174
 msgid "Added *errors* parameter."
-msgstr ""
+msgstr "Parameter *errors* hinzugefügt."
 
 #: ../../library/tempfile.rst:80
 msgid ""
 "This function operates exactly as :func:`TemporaryFile` does, except the "
 "following differences:"
 msgstr ""
+"Diese Funktion arbeitet genau wie :func:`TemporaryFile`, abgesehen von "
+"folgenden Unterschieden:"
 
 #: ../../library/tempfile.rst:83
 msgid ""
 "This function returns a file that is guaranteed to have a visible name in "
 "the file system."
 msgstr ""
+"Diese Funktion gibt eine Datei zurück, die garantiert einen sichtbaren Namen "
+"im Dateisystem hat."
 
 #: ../../library/tempfile.rst:85
 msgid ""
@@ -144,6 +196,9 @@ msgid ""
 "with *delete* and *delete_on_close* parameters that determine whether and "
 "how the named file should be automatically deleted."
 msgstr ""
+"Zur Verwaltung der benannten Datei erweitert sie die Parameter "
+"von :func:`TemporaryFile` um die Parameter *delete* und *delete_on_close*, "
+"die festlegen, ob und wie die benannte Datei automatisch gelöscht wird."
 
 #: ../../library/tempfile.rst:89
 msgid ""
@@ -155,6 +210,14 @@ msgid ""
 "the directory entry does not get unlinked immediately after the file "
 "creation."
 msgstr ""
+"Das zurückgegebene Objekt ist immer ein :term:`dateiähnliches Objekt <file-"
+"like object>`, dessen Attribut :attr:`!file` das zugrunde liegende echte "
+"Dateiobjekt ist. Dieses dateiähnliche Objekt lässt sich wie eine normale "
+"Datei in einer Anweisung :keyword:`with` verwenden. Der Name der temporären "
+"Datei lässt sich aus dem Attribut :attr:`!name` des zurückgegebenen "
+"dateiähnlichen Objekts abrufen. Unter Unix wird der Verzeichniseintrag "
+"anders als bei :func:`TemporaryFile` nicht unmittelbar nach dem Anlegen der "
+"Datei entfernt."
 
 #: ../../library/tempfile.rst:97
 msgid ""
@@ -165,6 +228,13 @@ msgid ""
 "not always guaranteed in this case (see :meth:`object.__del__`). If *delete* "
 "is false, the value of *delete_on_close* is ignored."
 msgstr ""
+"Ist *delete* wahr (Standard) und *delete_on_close* wahr (Standard), wird die "
+"Datei gelöscht, sobald sie geschlossen wird. Ist *delete* wahr und "
+"*delete_on_close* falsch, wird die Datei nur beim Verlassen des "
+"Kontextmanagers gelöscht oder sonst, wenn das :term:`dateiähnliche Objekt "
+"<file-like object>` finalisiert wird. Das Löschen ist in diesem Fall nicht "
+"immer garantiert (siehe :meth:`object.__del__`). Ist *delete* falsch, wird "
+"der Wert von *delete_on_close* ignoriert."
 
 #: ../../library/tempfile.rst:104
 msgid ""
@@ -175,38 +245,54 @@ msgid ""
 "false. The latter approach is recommended as it provides assistance in "
 "automatic cleaning of the temporary file upon the context manager exit."
 msgstr ""
+"Willst du die temporäre Datei also nach dem Schließen über ihren Namen "
+"erneut öffnen, sorge entweder dafür, dass die Datei beim Schließen nicht "
+"gelöscht wird (setze den Parameter *delete* auf falsch), oder setze, falls "
+"die temporäre Datei in einer Anweisung :keyword:`with` angelegt wird, den "
+"Parameter *delete_on_close* auf falsch. Der zweite Ansatz wird empfohlen, da "
+"er hilft, die temporäre Datei beim Verlassen des Kontextmanagers automatisch "
+"aufzuräumen."
 
 #: ../../library/tempfile.rst:113
 msgid ""
 "Reopening the temporary file by name is only safe when the file's directory "
 "is trusted. See :cwe:`377` for more information."
 msgstr ""
+"Das erneute Öffnen der temporären Datei über ihren Namen ist nur sicher, "
+"wenn dem Verzeichnis der Datei vertraut wird. Weitere Informationen "
+"siehe :cwe:`377`."
 
 #: ../../library/tempfile.rst:116
 msgid ""
 "Opening the temporary file again by its name while it is still open works as "
 "follows:"
 msgstr ""
+"Das erneute Öffnen der temporären Datei über ihren Namen, während sie noch "
+"geöffnet ist, funktioniert so:"
 
 #: ../../library/tempfile.rst:119
 msgid "On POSIX the file can always be opened again."
-msgstr ""
+msgstr "Unter POSIX kann die Datei immer erneut geöffnet werden."
 
 #: ../../library/tempfile.rst:120
 msgid ""
 "On Windows, make sure that at least one of the following conditions are "
 "fulfilled:"
 msgstr ""
+"Unter Windows stelle sicher, dass mindestens eine der folgenden Bedingungen "
+"erfüllt ist:"
 
 #: ../../library/tempfile.rst:123
 msgid "*delete* is false"
-msgstr ""
+msgstr "*delete* ist falsch"
 
 #: ../../library/tempfile.rst:124
 msgid ""
 "additional open shares delete access (e.g. by calling :func:`os.open` with "
 "the flag ``O_TEMPORARY``)"
 msgstr ""
+"das zusätzliche Öffnen teilt den Löschzugriff (z. B. durch Aufruf "
+"von :func:`os.open` mit dem Flag ``O_TEMPORARY``)"
 
 #: ../../library/tempfile.rst:126
 msgid ""
@@ -216,6 +302,12 @@ msgid ""
 "else the :func:`os.unlink` call on context manager exit will fail with "
 "a :exc:`PermissionError`."
 msgstr ""
+"*delete* ist wahr, aber *delete_on_close* ist falsch. Beachte, dass in "
+"diesem Fall zusätzliche Öffnungen, die den Löschzugriff nicht teilen (z. B. "
+"mit der integrierten Funktion :func:`open` erzeugte), vor dem Verlassen des "
+"Kontextmanagers geschlossen werden müssen, sonst schlägt der Aufruf "
+"von :func:`os.unlink` beim Verlassen des Kontextmanagers mit "
+"einem :exc:`PermissionError` fehl."
 
 #: ../../library/tempfile.rst:132
 msgid ""
@@ -226,16 +318,24 @@ msgid ""
 "requested by the open, which fails immediately if the requested access is "
 "not granted."
 msgstr ""
+"Ist unter Windows *delete_on_close* falsch und wird die Datei in einem "
+"Verzeichnis angelegt, für das der Benutzer keinen Löschzugriff hat, schlägt "
+"der Aufruf von :func:`os.unlink` beim Verlassen des Kontextmanagers mit "
+"einem :exc:`PermissionError` fehl. Ist *delete_on_close* wahr, kann das "
+"nicht passieren, weil der Löschzugriff beim Öffnen angefordert wird, das "
+"sofort fehlschlägt, wenn der angeforderte Zugriff nicht gewährt wird."
 
 #: ../../library/tempfile.rst:139
 msgid ""
 "On POSIX (only), a process that is terminated abruptly with SIGKILL cannot "
 "automatically delete any NamedTemporaryFiles it created."
 msgstr ""
+"(Nur) unter POSIX kann ein Prozess, der mit SIGKILL abrupt beendet wird, die "
+"von ihm angelegten NamedTemporaryFiles nicht automatisch löschen."
 
 #: ../../library/tempfile.rst:147
 msgid "Added *delete_on_close* parameter."
-msgstr ""
+msgstr "Parameter *delete_on_close* hinzugefügt."
 
 #: ../../library/tempfile.rst:153
 msgid ""
@@ -245,12 +345,20 @@ msgid ""
 "contents are written to disk and operation proceeds as "
 "with :func:`TemporaryFile`."
 msgstr ""
+"Diese Klasse arbeitet genau wie :func:`TemporaryFile`, nur dass die Daten im "
+"Speicher gepuffert werden, bis die Dateigröße *max_size* überschreitet oder "
+"die Methode :func:`~io.IOBase.fileno` der Datei aufgerufen wird. Dann wird "
+"der Inhalt auf die Festplatte geschrieben, und es geht wie "
+"bei :func:`TemporaryFile` weiter."
 
 #: ../../library/tempfile.rst:161
 msgid ""
 "The resulting file has one additional method, :meth:`!rollover`, which "
 "causes the file to roll over to an on-disk file regardless of its size."
 msgstr ""
+"Die resultierende Datei hat eine zusätzliche Methode :meth:`!rollover`, die "
+"die Datei unabhängig von ihrer Größe in eine Datei auf der Festplatte "
+"überführt."
 
 #: ../../library/tempfile.rst:164
 msgid ""
@@ -260,10 +368,16 @@ msgid ""
 "depending on whether :meth:`rollover` has been called.  This file-like "
 "object can be used in a :keyword:`with` statement, just like a normal file."
 msgstr ""
+"Das zurückgegebene Objekt ist ein dateiähnliches Objekt, dessen "
+"Attribut :attr:`!_file` entweder ein :class:`io.BytesIO`- "
+"oder :class:`io.TextIOWrapper`-Objekt ist (je nachdem, ob ein binärer oder "
+"ein Text-*mode* angegeben wurde) oder ein echtes Dateiobjekt, je nachdem, "
+"ob :meth:`rollover` aufgerufen wurde. Dieses dateiähnliche Objekt lässt sich "
+"wie eine normale Datei in einer Anweisung :keyword:`with` verwenden."
 
 #: ../../library/tempfile.rst:171
 msgid "the truncate method now accepts a *size* argument."
-msgstr ""
+msgstr "Die Methode truncate akzeptiert jetzt ein Argument *size*."
 
 #: ../../library/tempfile.rst:177
 msgid ""
@@ -271,6 +385,9 @@ msgid ""
 "abstract base classes (depending on whether binary or text *mode* was "
 "specified)."
 msgstr ""
+"Implementiert die abstrakten Basisklassen :class:`io.BufferedIOBase` "
+"und :class:`io.TextIOBase` vollständig (je nachdem, ob ein binärer oder ein "
+"Text-*mode* angegeben wurde)."
 
 #: ../../library/tempfile.rst:185
 msgid ""
@@ -280,6 +397,12 @@ msgid ""
 "destruction of the temporary directory object, the newly created temporary "
 "directory and all its contents are removed from the filesystem."
 msgstr ""
+"Diese Klasse legt sicher ein temporäres Verzeichnis nach denselben Regeln "
+"wie bei :func:`mkdtemp` an. Das resultierende Objekt lässt sich "
+"als :term:`Kontextmanager <context manager>` verwenden (siehe :ref:`tempfile-"
+"examples`). Am Ende des Kontexts oder beim Zerstören des Objekts für das "
+"temporäre Verzeichnis werden das neu angelegte temporäre Verzeichnis und "
+"sein gesamter Inhalt aus dem Dateisystem entfernt."
 
 #: ../../library/tempfile.rst:193
 msgid ""
@@ -288,6 +411,11 @@ msgid ""
 "manager`, the :attr:`!name` will be assigned to the target of the :keyword:`!"
 "as` clause in the :keyword:`with` statement, if there is one."
 msgstr ""
+"Der Verzeichnisname lässt sich aus dem Attribut :attr:`!name` des "
+"zurückgegebenen Objekts abrufen. Wird das zurückgegebene Objekt "
+"als :term:`Kontextmanager <context manager>` verwendet, wird :attr:`!name` "
+"dem Ziel der :keyword:`!as`-Klausel der Anweisung :keyword:`with` "
+"zugewiesen, falls es eines gibt."
 
 #: ../../library/tempfile.rst:200
 msgid ""
@@ -300,6 +428,15 @@ msgid ""
 "manager, when the object is garbage-collected or during interpreter "
 "shutdown)."
 msgstr ""
+"Das Verzeichnis lässt sich durch Aufruf der Methode :meth:`!cleanup` "
+"explizit aufräumen. Ist *ignore_cleanup_errors* wahr, werden nicht "
+"behandelte Ausnahmen beim expliziten oder impliziten Aufräumen (etwa "
+"ein :exc:`PermissionError` beim Entfernen geöffneter Dateien unter Windows) "
+"ignoriert, und die übrigen entfernbaren Elemente werden nach bestem Bemühen "
+"gelöscht. Andernfalls werden Fehler in dem Kontext ausgelöst, in dem das "
+"Aufräumen stattfindet (beim Aufruf von :meth:`!cleanup`, beim Verlassen des "
+"Kontextmanagers, wenn das Objekt vom Garbage Collector eingesammelt wird, "
+"oder beim Herunterfahren des Interpreters)."
 
 #: ../../library/tempfile.rst:209
 msgid ""
@@ -309,12 +446,20 @@ msgid ""
 "during debugging or when you need your cleanup behavior to be conditional "
 "based on other logic."
 msgstr ""
+"Mit dem Parameter *delete* lässt sich das Aufräumen des Verzeichnisbaums "
+"beim Verlassen des Kontexts abschalten. Es mag ungewöhnlich erscheinen, dass "
+"ein Kontextmanager die beim Verlassen des Kontexts ausgeführte Aktion "
+"abschaltet, das kann aber beim Debuggen nützlich sein oder wenn das "
+"Aufräumen von anderer Logik abhängen soll."
 
 #: ../../library/tempfile.rst:217
 msgid ""
 "Cleanup is not robust against the tree being modified while it is removed. "
 "Files outside of the tree may have their permissions and file flags reset."
 msgstr ""
+"Das Aufräumen ist nicht robust gegen Änderungen am Baum, während er entfernt "
+"wird. Bei Dateien außerhalb des Baums können Berechtigungen und Datei-Flags "
+"zurückgesetzt werden."
 
 #: ../../library/tempfile.rst:220
 msgid ""
@@ -322,20 +467,25 @@ msgid ""
 "manipulating symbolic links during cleanup may cause files outside of the "
 "tree to be removed."
 msgstr ""
+"Auf Systemen, auf denen :data:`shutil.rmtree.avoids_symlink_attacks` falsch "
+"ist, kann die Manipulation symbolischer Links während des Aufräumens dazu "
+"führen, dass Dateien außerhalb des Baums entfernt werden."
 
 #: ../../library/tempfile.rst:224 ../../library/tempfile.rst:306
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``tempfile.mkdtemp`` with "
 "argument ``fullpath``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``tempfile.mkdtemp`` mit dem "
+"Argument ``fullpath`` aus."
 
 #: ../../library/tempfile.rst:228
 msgid "Added *ignore_cleanup_errors* parameter."
-msgstr ""
+msgstr "Parameter *ignore_cleanup_errors* hinzugefügt."
 
 #: ../../library/tempfile.rst:231
 msgid "Added the *delete* parameter."
-msgstr ""
+msgstr "Parameter *delete* hinzugefügt."
 
 #: ../../library/tempfile.rst:237
 msgid ""
@@ -346,12 +496,20 @@ msgid ""
 "permission bits to indicate whether a file is executable, the file is "
 "executable by no one."
 msgstr ""
+"Legt eine temporäre Datei auf die sicherste mögliche Weise an. Beim Anlegen "
+"der Datei gibt es keine Race Conditions, sofern die Plattform das "
+"Flag :const:`os.O_EXCL` für :func:`os.open` korrekt implementiert. Die Datei "
+"kann nur von der Benutzer-ID, die sie angelegt hat, gelesen und beschrieben "
+"werden. Verwendet die Plattform Berechtigungsbits, um anzuzeigen, ob eine "
+"Datei ausführbar ist, ist die Datei für niemanden ausführbar."
 
 #: ../../library/tempfile.rst:244
 msgid ""
 "The file descriptor is :ref:`not inherited by child processes "
 "<fd_inheritance>`."
 msgstr ""
+"Der Dateideskriptor wird :ref:`nicht an Kindprozesse vererbt "
+"<fd_inheritance>`."
 
 #: ../../library/tempfile.rst:246
 msgid ""
@@ -359,6 +517,10 @@ msgid ""
 "closing the file descriptor (for example, using :func:`os.close`) and "
 "deleting the temporary file (for example, using :func:`os.remove`)."
 msgstr ""
+"Anders als bei :func:`TemporaryFile` ist der Benutzer von :func:`mkstemp` "
+"dafür verantwortlich, den Dateideskriptor zu schließen (zum Beispiel "
+"mit :func:`os.close`) und die temporäre Datei zu löschen (zum Beispiel "
+"mit :func:`os.remove`)."
 
 #: ../../library/tempfile.rst:250
 msgid ""
@@ -367,6 +529,9 @@ msgid ""
 "between the file name and the suffix; if you need one, put it at the "
 "beginning of *suffix*."
 msgstr ""
+"Ist *suffix* nicht ``None``, endet der Dateiname mit diesem Suffix, sonst "
+"gibt es kein Suffix. :func:`mkstemp` setzt keinen Punkt zwischen Dateiname "
+"und Suffix. Brauchst du einen, setze ihn an den Anfang von *suffix*."
 
 #: ../../library/tempfile.rst:255
 msgid ""
@@ -374,6 +539,9 @@ msgid ""
 "otherwise, a default prefix is used.  The default is the return value "
 "of :func:`gettempprefix` or :func:`gettempprefixb`, as appropriate."
 msgstr ""
+"Ist *prefix* nicht ``None``, beginnt der Dateiname mit diesem Präfix, sonst "
+"wird ein Standardpräfix verwendet. Der Standard ist der Rückgabewert "
+"von :func:`gettempprefix` bzw. :func:`gettempprefixb`."
 
 #: ../../library/tempfile.rst:259
 msgid ""
@@ -385,6 +553,13 @@ msgid ""
 "any nice properties, such as not requiring quoting when passed to external "
 "commands via ``os.popen()``."
 msgstr ""
+"Ist *dir* nicht ``None``, wird die Datei in diesem Verzeichnis angelegt, "
+"sonst wird ein Standardverzeichnis verwendet. Das Standardverzeichnis wird "
+"aus einer plattformabhängigen Liste gewählt, der Benutzer der Anwendung kann "
+"den Ort des Verzeichnisses aber über die Umgebungsvariablen *TMPDIR*, *TEMP* "
+"oder *TMP* steuern. Es gibt daher keine Garantie, dass der erzeugte "
+"Dateiname angenehme Eigenschaften hat, etwa dass er bei der Übergabe an "
+"externe Befehle über ``os.popen()`` nicht maskiert werden muss."
 
 #: ../../library/tempfile.rst:267
 msgid ""
@@ -393,12 +568,18 @@ msgid ""
 "str. If you want to force a bytes return value with otherwise default "
 "behavior, pass ``suffix=b''``."
 msgstr ""
+"Sind *suffix*, *prefix* oder *dir* nicht ``None``, müssen sie denselben Typ "
+"haben. Sind sie Bytes, ist der zurückgegebene Name Bytes statt str. Willst "
+"du bei ansonsten standardmäßigem Verhalten einen Bytes-Rückgabewert "
+"erzwingen, übergib ``suffix=b''``."
 
 #: ../../library/tempfile.rst:273
 msgid ""
 "If *text* is specified and true, the file is opened in text mode. Otherwise, "
 "(the default) the file is opened in binary mode."
 msgstr ""
+"Wird *text* angegeben und ist wahr, wird die Datei im Textmodus geöffnet. "
+"Andernfalls (Standard) wird die Datei im Binärmodus geöffnet."
 
 #: ../../library/tempfile.rst:276
 msgid ""
@@ -406,6 +587,10 @@ msgid ""
 "file (as would be returned by :func:`os.open`) and the absolute pathname of "
 "that file, in that order."
 msgstr ""
+":func:`mkstemp` gibt ein Tupel zurück, das ein Handle auf "
+"Betriebssystemebene für eine geöffnete Datei (wie es :func:`os.open` "
+"zurückgeben würde) und den absoluten Pfadnamen dieser Datei enthält, in "
+"dieser Reihenfolge."
 
 #: ../../library/tempfile.rst:282 ../../library/tempfile.rst:308
 msgid ""
@@ -414,10 +599,16 @@ msgid ""
 "and *prefix* now accept and default to ``None`` to cause an appropriate "
 "default value to be used."
 msgstr ""
+"*suffix*, *prefix* und *dir* können jetzt als Bytes übergeben werden, um "
+"einen Bytes-Rückgabewert zu erhalten. Vorher war nur str erlaubt. *suffix* "
+"und *prefix* akzeptieren jetzt ``None`` und haben diesen Standardwert, damit "
+"ein passender Standardwert verwendet wird."
 
 #: ../../library/tempfile.rst:288 ../../library/tempfile.rst:314
 msgid "The *dir* parameter now accepts a :term:`path-like object`."
 msgstr ""
+"Der Parameter *dir* akzeptiert jetzt ein :term:`pfadähnliches Objekt <path-"
+"like object>`."
 
 #: ../../library/tempfile.rst:294
 msgid ""
@@ -425,56 +616,71 @@ msgid ""
 "no race conditions in the directory's creation.  The directory is readable, "
 "writable, and searchable only by the creating user ID."
 msgstr ""
+"Legt ein temporäres Verzeichnis auf die sicherste mögliche Weise an. Beim "
+"Anlegen des Verzeichnisses gibt es keine Race Conditions. Das Verzeichnis "
+"kann nur von der Benutzer-ID, die es angelegt hat, gelesen, beschrieben und "
+"durchsucht werden."
 
 #: ../../library/tempfile.rst:298
 msgid ""
 "The user of :func:`mkdtemp` is responsible for deleting the temporary "
 "directory and its contents when done with it."
 msgstr ""
+"Der Benutzer von :func:`mkdtemp` ist dafür verantwortlich, das temporäre "
+"Verzeichnis und seinen Inhalt zu löschen, wenn er es nicht mehr braucht."
 
 #: ../../library/tempfile.rst:301
 msgid ""
 "The *prefix*, *suffix*, and *dir* arguments are the same as "
 "for :func:`mkstemp`."
 msgstr ""
+"Die Argumente *prefix*, *suffix* und *dir* sind dieselben wie "
+"bei :func:`mkstemp`."
 
 #: ../../library/tempfile.rst:304
 msgid ":func:`mkdtemp` returns the absolute pathname of the new directory."
 msgstr ""
+":func:`mkdtemp` gibt den absoluten Pfadnamen des neuen Verzeichnisses zurück."
 
 #: ../../library/tempfile.rst:317
 msgid ""
 ":func:`mkdtemp` now always returns an absolute path, even if *dir* is "
 "relative."
 msgstr ""
+":func:`mkdtemp` gibt jetzt immer einen absoluten Pfad zurück, auch wenn "
+"*dir* relativ ist."
 
 #: ../../library/tempfile.rst:323
 msgid ""
 "Return the name of the directory used for temporary files. This defines the "
 "default value for the *dir* argument to all functions in this module."
 msgstr ""
+"Gibt den Namen des Verzeichnisses für temporäre Dateien zurück. Er legt den "
+"Standardwert für das Argument *dir* aller Funktionen dieses Moduls fest."
 
 #: ../../library/tempfile.rst:327
 msgid ""
 "Python searches a standard list of directories to find one which the calling "
 "user can create files in.  The list is:"
 msgstr ""
+"Python durchsucht eine Standardliste von Verzeichnissen nach einem, in dem "
+"der aufrufende Benutzer Dateien anlegen kann. Die Liste ist:"
 
 #: ../../library/tempfile.rst:330
 msgid "The directory named by the :envvar:`TMPDIR` environment variable."
-msgstr ""
+msgstr "Das in der Umgebungsvariablen :envvar:`TMPDIR` genannte Verzeichnis."
 
 #: ../../library/tempfile.rst:332
 msgid "The directory named by the :envvar:`TEMP` environment variable."
-msgstr ""
+msgstr "Das in der Umgebungsvariablen :envvar:`TEMP` genannte Verzeichnis."
 
 #: ../../library/tempfile.rst:334
 msgid "The directory named by the :envvar:`TMP` environment variable."
-msgstr ""
+msgstr "Das in der Umgebungsvariablen :envvar:`TMP` genannte Verzeichnis."
 
 #: ../../library/tempfile.rst:336
 msgid "A platform-specific location:"
-msgstr ""
+msgstr "Ein plattformspezifischer Ort:"
 
 #: ../../library/tempfile.rst:338
 msgid ""
@@ -482,42 +688,53 @@ msgid ""
 "\\Temp`, :file:`%SYSTEMROOT%\\\\Temp`, :file:`C:\\\\TEMP`, :file:`C:\\"
 "\\TMP`, :file:`\\\\TEMP`, and :file:`\\\\TMP`, in that order."
 msgstr ""
+"Unter Windows die Verzeichnisse :file:`%USERPROFILE%\\\\AppData\\\\Local\\"
+"\\Temp`, :file:`%SYSTEMROOT%\\\\Temp`, :file:`C:\\\\TEMP`, :file:`C:\\"
+"\\TMP`, :file:`\\\\TEMP` und :file:`\\\\TMP`, in dieser Reihenfolge."
 
 #: ../../library/tempfile.rst:344
 msgid ""
 "On all other platforms, the directories :file:`/tmp`, :file:`/var/tmp`, "
 "and :file:`/usr/tmp`, in that order."
 msgstr ""
+"Auf allen anderen Plattformen die Verzeichnisse :file:`/tmp`, :file:`/var/"
+"tmp` und :file:`/usr/tmp`, in dieser Reihenfolge."
 
 #: ../../library/tempfile.rst:347
 msgid "As a last resort, the current working directory."
-msgstr ""
+msgstr "Als letzter Ausweg das aktuelle Arbeitsverzeichnis."
 
 #: ../../library/tempfile.rst:349
 msgid ""
 "The result of this search is cached, see the description of :data:`tempdir` "
 "below."
 msgstr ""
+"Das Ergebnis dieser Suche wird zwischengespeichert, siehe die Beschreibung "
+"von :data:`tempdir` unten."
 
 #: ../../library/tempfile.rst:354
 msgid ""
 "Always returns a str.  Previously it would return any :data:`tempdir` value "
 "regardless of type so long as it was not ``None``."
 msgstr ""
+"Gibt immer einen str zurück. Früher wurde jeder Wert von :data:`tempdir` "
+"unabhängig vom Typ zurückgegeben, solange er nicht ``None`` war."
 
 #: ../../library/tempfile.rst:359
 msgid "Same as :func:`gettempdir` but the return value is in bytes."
-msgstr ""
+msgstr "Wie :func:`gettempdir`, aber der Rückgabewert ist in Bytes."
 
 #: ../../library/tempfile.rst:365
 msgid ""
 "Return the filename prefix used to create temporary files.  This does not "
 "contain the directory component."
 msgstr ""
+"Gibt das Dateinamenpräfix zurück, mit dem temporäre Dateien angelegt werden. "
+"Es enthält nicht den Verzeichnisanteil."
 
 #: ../../library/tempfile.rst:370
 msgid "Same as :func:`gettempprefix` but the return value is in bytes."
-msgstr ""
+msgstr "Wie :func:`gettempprefix`, aber der Rückgabewert ist in Bytes."
 
 #: ../../library/tempfile.rst:374
 msgid ""
@@ -528,6 +745,13 @@ msgid ""
 "directory. This is the recommended approach that does not surprise other "
 "unsuspecting code by changing global API behavior."
 msgstr ""
+"Das Modul speichert in einer globalen Variablen den Namen des Verzeichnisses "
+"für temporäre Dateien, den :func:`gettempdir` zurückgibt. Sie kann direkt "
+"gesetzt werden, um den Auswahlprozess zu übergehen, davon wird aber "
+"abgeraten. Alle Funktionen dieses Moduls nehmen ein Argument *dir*, mit dem "
+"sich das Verzeichnis angeben lässt. Das ist der empfohlene Ansatz, der "
+"anderen, nichtsahnenden Code nicht durch eine Änderung des globalen API-"
+"Verhaltens überrascht."
 
 #: ../../library/tempfile.rst:383
 msgid ""
@@ -535,6 +759,10 @@ msgid ""
 "value for the *dir* argument to the functions defined in this module, "
 "including its type, bytes or str.  It cannot be a :term:`path-like object`."
 msgstr ""
+"Ist diese Variable auf einen anderen Wert als ``None`` gesetzt, legt sie den "
+"Standardwert für das Argument *dir* der in diesem Modul definierten "
+"Funktionen fest, einschließlich seines Typs, Bytes oder str. Sie kann "
+"kein :term:`pfadähnliches Objekt <path-like object>` sein."
 
 #: ../../library/tempfile.rst:388
 msgid ""
@@ -542,6 +770,9 @@ msgid ""
 "functions except :func:`gettempprefix` it is initialized following the "
 "algorithm described in :func:`gettempdir`."
 msgstr ""
+"Ist ``tempdir`` beim Aufruf einer der obigen Funktionen "
+"außer :func:`gettempprefix` ``None`` (Standard), wird sie nach dem "
+"bei :func:`gettempdir` beschriebenen Algorithmus initialisiert."
 
 #: ../../library/tempfile.rst:394
 msgid ""
@@ -552,6 +783,13 @@ msgid ""
 "write code expecting or depending on this. This awkward behavior is "
 "maintained for compatibility with the historical implementation."
 msgstr ""
+"Beachte, dass das Setzen von ``tempdir`` auf einen Bytes-Wert einen "
+"unschönen Nebeneffekt hat: Der global standardmäßige Rückgabetyp "
+"von :func:`mkstemp` und :func:`mkdtemp` wird zu Bytes, wenn keine expliziten "
+"Argumente ``prefix``, ``suffix`` oder ``dir`` vom Typ str übergeben werden. "
+"Schreibe bitte keinen Code, der das erwartet oder davon abhängt. Dieses "
+"ungeschickte Verhalten wird aus Kompatibilität mit der historischen "
+"Implementierung beibehalten."
 
 #: ../../library/tempfile.rst:405
 msgid "Examples"
@@ -561,6 +799,7 @@ msgstr "Beispiele"
 msgid ""
 "Here are some examples of typical usage of the :mod:`!tempfile` module::"
 msgstr ""
+"Hier einige Beispiele typischer Verwendung des Moduls :mod:`!tempfile`::"
 
 #: ../../library/tempfile.rst:409
 msgid ""
@@ -605,10 +844,50 @@ msgid ""
 ">>>\n"
 "# directory and contents have been removed"
 msgstr ""
+">>> import tempfile\n"
+"\n"
+"# create a temporary file and write some data to it\n"
+">>> fp = tempfile.TemporaryFile()\n"
+">>> fp.write(b'Hello world!')\n"
+"# read data from file\n"
+">>> fp.seek(0)\n"
+">>> fp.read()\n"
+"b'Hello world!'\n"
+"# close the file, it will be removed\n"
+">>> fp.close()\n"
+"\n"
+"# create a temporary file using a context manager\n"
+">>> with tempfile.TemporaryFile() as fp:\n"
+"...     fp.write(b'Hello world!')\n"
+"...     fp.seek(0)\n"
+"...     fp.read()\n"
+"b'Hello world!'\n"
+">>>\n"
+"# file is now closed and removed\n"
+"\n"
+"# create a temporary file using a context manager\n"
+"# close the file, use the name to open the file again\n"
+"# this is only safe if the directory cannot be modified by untrusted users\n"
+">>> with tempfile.NamedTemporaryFile(delete_on_close=False) as fp:\n"
+"...     fp.write(b'Hello world!')\n"
+"...     fp.close()\n"
+"... # the file is closed, but not removed\n"
+"... # open the file again by using its name\n"
+"...     with open(fp.name, mode='rb') as f:\n"
+"...         f.read()\n"
+"b'Hello world!'\n"
+">>>\n"
+"# file is now removed\n"
+"\n"
+"# create a temporary directory using the context manager\n"
+">>> with tempfile.TemporaryDirectory() as tmpdirname:\n"
+"...     print('created temporary directory', tmpdirname)\n"
+">>>\n"
+"# directory and contents have been removed"
 
 #: ../../library/tempfile.rst:453
 msgid "Deprecated functions and variables"
-msgstr ""
+msgstr "Veraltete Funktionen und Variablen"
 
 #: ../../library/tempfile.rst:455
 msgid ""
@@ -620,10 +899,18 @@ msgid ""
 "to combine the two steps and create the file immediately. This approach is "
 "used by :func:`mkstemp` and the other functions described above."
 msgstr ""
+"Früher legte man temporäre Dateien an, indem man zuerst mit der "
+"Funktion :func:`mktemp` einen Dateinamen erzeugte und dann eine Datei mit "
+"diesem Namen anlegte. Leider ist das nicht sicher, weil ein anderer Prozess "
+"zwischen dem Aufruf von :func:`mktemp` und dem anschließenden Versuch des "
+"ersten Prozesses, die Datei anzulegen, eine Datei mit diesem Namen anlegen "
+"kann. Die Lösung ist, beide Schritte zu kombinieren und die Datei sofort "
+"anzulegen. Diesen Ansatz verwenden :func:`mkstemp` und die anderen oben "
+"beschriebenen Funktionen."
 
 #: ../../library/tempfile.rst:466
 msgid "Use :func:`mkstemp` instead."
-msgstr ""
+msgstr "Verwende stattdessen :func:`mkstemp`."
 
 #: ../../library/tempfile.rst:469
 msgid ""
@@ -632,6 +919,10 @@ msgid ""
 "those of :func:`mkstemp`, except that bytes file names, ``suffix=None`` and "
 "``prefix=None`` are not supported."
 msgstr ""
+"Gibt einen absoluten Pfadnamen einer Datei zurück, die zum Zeitpunkt des "
+"Aufrufs nicht existierte. Die Argumente *prefix*, *suffix* und *dir* ähneln "
+"denen von :func:`mkstemp`, nur dass Dateinamen als Bytes, ``suffix=None`` "
+"und ``prefix=None`` nicht unterstützt werden."
 
 #: ../../library/tempfile.rst:476
 msgid ""
@@ -641,6 +932,11 @@ msgid ""
 "easily with :func:`NamedTemporaryFile`, passing it the ``delete=False`` "
 "parameter::"
 msgstr ""
+"Die Verwendung dieser Funktion kann eine Sicherheitslücke in dein Programm "
+"einbauen. Bis du dazu kommst, mit dem zurückgegebenen Dateinamen etwas "
+"anzufangen, kann dir jemand anderes zuvorgekommen sein. Die Verwendung "
+"von :func:`mktemp` lässt sich leicht durch :func:`NamedTemporaryFile` mit "
+"dem Parameter ``delete=False`` ersetzen::"
 
 #: ../../library/tempfile.rst:482
 msgid ""
@@ -654,14 +950,23 @@ msgid ""
 ">>> os.path.exists(f.name)\n"
 "False"
 msgstr ""
+">>> f = NamedTemporaryFile(delete=False)\n"
+">>> f.name\n"
+"'/tmp/tmptjujjt'\n"
+">>> f.write(b\"Hello World!\\n\")\n"
+"13\n"
+">>> f.close()\n"
+">>> os.unlink(f.name)\n"
+">>> os.path.exists(f.name)\n"
+"False"
 
 #: ../../library/tempfile.rst:9
 msgid "temporary"
-msgstr ""
+msgstr "temporär"
 
 #: ../../library/tempfile.rst:9
 msgid "file name"
-msgstr ""
+msgstr "Dateiname"
 
 #: ../../library/tempfile.rst:9
 msgid "file"
