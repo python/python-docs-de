@@ -46,6 +46,7 @@ jobs:
   output-pdf:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         version: [ '3.15', '3.14' ]
     needs: [ 'build-translation' ]
@@ -53,8 +54,15 @@ jobs:
       - uses: actions/download-artifact@master
         with:
           name: build-${{ matrix.version }}-latex
-      - run: sudo apt-get update
-      - run: sudo apt-get install -y latexmk texlive-xetex fonts-freefont-otf xindy
+      - name: Install LaTeX packages (with retries against flaky mirrors)
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -o Acquire::Retries=3 && \
+            sudo apt-get install -y -o Acquire::Retries=3 latexmk texlive-xetex fonts-freefont-otf xindy && break
+            echo "apt failed (attempt $i), retrying in 30s ..."
+            sleep 30
+            [ "$i" = 3 ] && exit 1
+          done
       - run: make
       - uses: actions/upload-artifact@master
         with:
