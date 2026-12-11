@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 18:20+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../../library/pdb.rst:4
 msgid ":mod:`!pdb` --- The Python Debugger"
-msgstr ""
+msgstr ":mod:`!pdb` --- Der Python-Debugger"
 
 #: ../../library/pdb.rst:9
 msgid "**Source code:** :source:`Lib/pdb.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/pdb.py`"
 
 #: ../../library/pdb.rst:15
 msgid ""
@@ -37,6 +37,12 @@ msgid ""
 "frame.  It also supports post-mortem debugging and can be called under "
 "program control."
 msgstr ""
+"Das Modul :mod:`!pdb` definiert einen interaktiven Quellcode-Debugger für "
+"Python-Programme. Er unterstützt das Setzen (bedingter) Haltepunkte und das "
+"schrittweise Ausführen auf Ebene der Quellzeilen, die Untersuchung von Stack-"
+"Frames, das Auflisten von Quellcode und das Auswerten beliebigen Python-"
+"Codes im Kontext eines beliebigen Stack-Frames. Außerdem unterstützt er Post-"
+"mortem-Debugging und lässt sich unter Programmsteuerung aufrufen."
 
 #: ../../library/pdb.rst:26
 msgid ""
@@ -45,42 +51,50 @@ msgid ""
 "reading the source.  The extension interface uses the modules :mod:`bdb` "
 "and :mod:`cmd`."
 msgstr ""
+"Der Debugger ist erweiterbar -- er ist eigentlich als Klasse :class:`Pdb` "
+"definiert. Das ist derzeit nicht dokumentiert, erschließt sich aber leicht "
+"beim Lesen des Quellcodes. Die Erweiterungsschnittstelle verwendet die "
+"Module :mod:`bdb` und :mod:`cmd`."
 
 #: ../../library/pdb.rst:32
 msgid "Module :mod:`faulthandler`"
-msgstr ""
+msgstr "Modul :mod:`faulthandler`"
 
 #: ../../library/pdb.rst:33
 msgid ""
 "Used to dump Python tracebacks explicitly, on a fault, after a timeout, or "
 "on a user signal."
 msgstr ""
+"Dient dazu, Python-Tracebacks explizit, bei einem Fehler, nach einem Timeout "
+"oder bei einem Benutzersignal auszugeben."
 
 #: ../../library/pdb.rst:36
 msgid "Module :mod:`traceback`"
-msgstr ""
+msgstr "Modul :mod:`traceback`"
 
 #: ../../library/pdb.rst:37
 msgid ""
 "Standard interface to extract, format and print stack traces of Python "
 "programs."
 msgstr ""
+"Standardschnittstelle, um Stack-Traces von Python-Programmen zu extrahieren, "
+"zu formatieren und auszugeben."
 
 #: ../../library/pdb.rst:39
 msgid "The typical usage to break into the debugger is to insert::"
-msgstr ""
+msgstr "Um in den Debugger einzusteigen, fügt man typischerweise::"
 
 #: ../../library/pdb.rst:41
 msgid "import pdb; pdb.set_trace()"
-msgstr ""
+msgstr "import pdb; pdb.set_trace()"
 
 #: ../../library/pdb.rst:43
 msgid "Or::"
-msgstr ""
+msgstr "Oder::"
 
 #: ../../library/pdb.rst:45
 msgid "breakpoint()"
-msgstr ""
+msgstr "breakpoint()"
 
 #: ../../library/pdb.rst:47
 msgid ""
@@ -88,12 +102,18 @@ msgid ""
 "program. You can then step through the code following this statement, and "
 "continue running without the debugger using the :pdbcmd:`continue` command."
 msgstr ""
+"an der Stelle ein, an der man in den Debugger einsteigen will, und führt "
+"dann das Programm aus. Anschließend kannst du den Code nach dieser Anweisung "
+"schrittweise durchgehen und ihn mit dem Befehl :pdbcmd:`continue` ohne "
+"Debugger weiterlaufen lassen."
 
 #: ../../library/pdb.rst:51
 msgid ""
 "The built-in :func:`breakpoint`, when called with defaults, can be used "
 "instead of ``import pdb; pdb.set_trace()``."
 msgstr ""
+"Die integrierte Funktion :func:`breakpoint` lässt sich, mit Standardwerten "
+"aufgerufen, statt ``import pdb; pdb.set_trace()`` verwenden."
 
 #: ../../library/pdb.rst:57
 msgid ""
@@ -103,12 +123,19 @@ msgid ""
 "val = 3\n"
 "print(f\"{val} * 2 is {double(val)}\")"
 msgstr ""
+"def double(x):\n"
+"   breakpoint()\n"
+"   return x * 2\n"
+"val = 3\n"
+"print(f\"{val} * 2 is {double(val)}\")"
 
 #: ../../library/pdb.rst:63
 msgid ""
 "The debugger's prompt is ``(Pdb)``, which is the indicator that you are in "
 "debug mode::"
 msgstr ""
+"Die Eingabeaufforderung des Debuggers ist ``(Pdb)``, woran du erkennst, dass "
+"du im Debug-Modus bist::"
 
 #: ../../library/pdb.rst:65
 msgid ""
@@ -119,6 +146,12 @@ msgid ""
 "(Pdb) continue\n"
 "3 * 2 is 6"
 msgstr ""
+"> ...(2)double()\n"
+"-> breakpoint()\n"
+"(Pdb) p x\n"
+"3\n"
+"(Pdb) continue\n"
+"3 * 2 is 6"
 
 #: ../../library/pdb.rst:72
 msgid ""
@@ -126,20 +159,25 @@ msgid ""
 "command arguments, e.g. the current global and local names are offered as "
 "arguments of the ``p`` command."
 msgstr ""
+"Über das Modul :mod:`readline` steht Tab-Vervollständigung für Befehle und "
+"Befehlsargumente zur Verfügung, z. B. werden die aktuellen globalen und "
+"lokalen Namen als Argumente des Befehls ``p`` angeboten."
 
 #: ../../library/pdb.rst:81
 msgid "Command-line interface"
-msgstr ""
+msgstr "Befehlszeilenschnittstelle"
 
 #: ../../library/pdb.rst:85
 msgid ""
 "You can also invoke :mod:`!pdb` from the command line to debug other "
 "scripts.  For example::"
 msgstr ""
+"Du kannst :mod:`!pdb` auch über die Befehlszeile aufrufen, um andere Skripte "
+"zu debuggen. Zum Beispiel::"
 
 #: ../../library/pdb.rst:88
 msgid "python -m pdb [-c command] (-m module | -p pid | pyfile) [args ...]"
-msgstr ""
+msgstr "python -m pdb [-c command] (-m module | -p pid | pyfile) [args ...]"
 
 #: ../../library/pdb.rst:90
 msgid ""
@@ -149,40 +187,51 @@ msgid ""
 "Automatic restarting preserves pdb's state (such as breakpoints) and in most "
 "cases is more useful than quitting the debugger upon program's exit."
 msgstr ""
+"Als Modul aufgerufen, wechselt pdb automatisch in das Post-mortem-Debugging, "
+"wenn das debuggte Programm abnormal endet. Nach dem Post-mortem-Debugging "
+"(oder nach normalem Programmende) startet pdb das Programm neu. Der "
+"automatische Neustart erhält den Zustand von pdb (etwa Haltepunkte) und ist "
+"meist nützlicher, als den Debugger beim Programmende zu beenden."
 
 #: ../../library/pdb.rst:98
 msgid ""
 "To execute commands as if given in a :file:`.pdbrc` file; see :ref:`debugger-"
 "commands`."
 msgstr ""
+"Führt Befehle aus, als stünden sie in einer Datei :file:`.pdbrc`, "
+"siehe :ref:`debugger-commands`."
 
 #: ../../library/pdb.rst:101
 msgid "Added the ``-c`` option."
-msgstr ""
+msgstr "Option ``-c`` hinzugefügt."
 
 #: ../../library/pdb.rst:106
 msgid ""
 "To execute modules similar to the way ``python -m`` does. As with a script, "
 "the debugger will pause execution just before the first line of the module."
 msgstr ""
+"Führt Module ähnlich wie ``python -m`` aus. Wie bei einem Skript hält der "
+"Debugger die Ausführung unmittelbar vor der ersten Zeile des Moduls an."
 
 #: ../../library/pdb.rst:109
 msgid "Added the ``-m`` option."
-msgstr ""
+msgstr "Option ``-m`` hinzugefügt."
 
 #: ../../library/pdb.rst:114
 msgid "Attach to the process with the specified PID."
-msgstr ""
+msgstr "Hängt sich an den Prozess mit der angegebenen PID an."
 
 #: ../../library/pdb.rst:119
 msgid ""
 "To attach to a running Python process for remote debugging, use the ``-p`` "
 "or ``--pid`` option with the target process's PID::"
 msgstr ""
+"Um dich für Remote-Debugging an einen laufenden Python-Prozess anzuhängen, "
+"verwende die Option ``-p`` oder ``--pid`` mit der PID des Zielprozesses::"
 
 #: ../../library/pdb.rst:122
 msgid "python -m pdb -p 1234"
-msgstr ""
+msgstr "python -m pdb -p 1234"
 
 #: ../../library/pdb.rst:126
 msgid ""
@@ -190,10 +239,15 @@ msgid ""
 "will only work once the next bytecode instruction is executed or when the "
 "process receives a signal."
 msgstr ""
+"Das Anhängen an einen Prozess, der in einem Systemaufruf blockiert ist oder "
+"auf I/O wartet, funktioniert erst, sobald die nächste Bytecode-Instruktion "
+"ausgeführt wird oder der Prozess ein Signal empfängt."
 
 #: ../../library/pdb.rst:130
 msgid "Typical usage to execute a statement under control of the debugger is::"
 msgstr ""
+"Um eine Anweisung unter Kontrolle des Debuggers auszuführen, geht man "
+"typischerweise so vor::"
 
 #: ../../library/pdb.rst:132
 msgid ""
@@ -206,10 +260,19 @@ msgid ""
 "0.5\n"
 ">>>"
 msgstr ""
+">>> import pdb\n"
+">>> def f(x):\n"
+"...     print(1 / x)\n"
+">>> pdb.run(\"f(2)\")\n"
+"> <string>(1)<module>()\n"
+"(Pdb) continue\n"
+"0.5\n"
+">>>"
 
 #: ../../library/pdb.rst:141
 msgid "The typical usage to inspect a crashed program is::"
 msgstr ""
+"Um ein abgestürztes Programm zu untersuchen, geht man typischerweise so vor::"
 
 #: ../../library/pdb.rst:143
 msgid ""
@@ -228,6 +291,20 @@ msgid ""
 "0\n"
 "(Pdb)"
 msgstr ""
+">>> import pdb\n"
+">>> def f(x):\n"
+"...     print(1 / x)\n"
+"...\n"
+">>> f(0)\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"  File \"<stdin>\", line 2, in f\n"
+"ZeroDivisionError: division by zero\n"
+">>> pdb.pm()\n"
+"> <stdin>(2)f()\n"
+"(Pdb) p x\n"
+"0\n"
+"(Pdb)"
 
 #: ../../library/pdb.rst:158
 msgid ""
@@ -235,12 +312,17 @@ msgid ""
 "``pdb`` will immediately affect the active scope, even when running inside "
 "an :term:`optimized scope`."
 msgstr ""
+"Durch die Umsetzung von :pep:`667` wirken sich über ``pdb`` vorgenommene "
+"Namenszuweisungen sofort auf den aktiven Geltungsbereich aus, auch bei "
+"Ausführung in einem :term:`optimierten Geltungsbereich <optimized scope>`."
 
 #: ../../library/pdb.rst:164
 msgid ""
 "The module defines the following functions; each enters the debugger in a "
 "slightly different way:"
 msgstr ""
+"Das Modul definiert folgende Funktionen. Jede steigt auf etwas andere Weise "
+"in den Debugger ein:"
 
 #: ../../library/pdb.rst:169
 msgid ""
@@ -253,6 +335,15 @@ msgid ""
 "module :mod:`__main__` is used.  (See the explanation of the built-"
 "in :func:`exec` or :func:`eval` functions.)"
 msgstr ""
+"Führt die Anweisung *statement* (als String oder Code-Objekt) unter "
+"Kontrolle des Debuggers aus. Die Eingabeaufforderung des Debuggers "
+"erscheint, bevor Code ausgeführt wird. Du kannst Haltepunkte setzen "
+"und :pdbcmd:`continue` eingeben oder die Anweisung mit :pdbcmd:`step` "
+"oder :pdbcmd:`next` schrittweise durchgehen (alle diese Befehle werden unten "
+"erklärt). Die optionalen Argumente *globals* und *locals* geben die Umgebung "
+"an, in der der Code ausgeführt wird. Standardmäßig wird das Dictionary des "
+"Moduls :mod:`__main__` verwendet. (Siehe die Erklärung der integrierten "
+"Funktionen :func:`exec` oder :func:`eval`.)"
 
 #: ../../library/pdb.rst:181
 msgid ""
@@ -260,6 +351,9 @@ msgid ""
 "debugger control.  When :func:`runeval` returns, it returns the value of the "
 "*expression*.  Otherwise this function is similar to :func:`run`."
 msgstr ""
+"Wertet den Ausdruck *expression* (als String oder Code-Objekt) unter "
+"Kontrolle des Debuggers aus. Wenn :func:`runeval` zurückkehrt, gibt es den "
+"Wert von *expression* zurück. Ansonsten ähnelt diese Funktion :func:`run`."
 
 #: ../../library/pdb.rst:188
 msgid ""
@@ -268,6 +362,10 @@ msgid ""
 "function call returned.  The debugger prompt appears as soon as the function "
 "is entered."
 msgstr ""
+"Ruft *function* (ein Funktions- oder Methodenobjekt, keinen String) mit den "
+"angegebenen Argumenten auf. Wenn :func:`runcall` zurückkehrt, gibt es "
+"zurück, was der Funktionsaufruf zurückgegeben hat. Die Eingabeaufforderung "
+"des Debuggers erscheint, sobald die Funktion betreten wird."
 
 #: ../../library/pdb.rst:196
 msgid ""
@@ -278,38 +376,54 @@ msgid ""
 "argument, if given, is a list of commands to execute when the debugger "
 "starts."
 msgstr ""
+"Steigt im aufrufenden Stack-Frame in den Debugger ein. Das ist nützlich, um "
+"an einer bestimmten Stelle eines Programms fest einen Haltepunkt einzubauen, "
+"auch wenn der Code sonst nicht debuggt wird (z. B. wenn eine Assertion "
+"fehlschlägt). Wird *header* angegeben, wird es unmittelbar vor Beginn des "
+"Debuggens auf der Konsole ausgegeben. Das Argument *commands* ist, falls "
+"angegeben, eine Liste von Befehlen, die beim Start des Debuggers ausgeführt "
+"werden."
 
 #: ../../library/pdb.rst:204
 msgid "The keyword-only argument *header*."
-msgstr ""
+msgstr "Das Nur-Schlüsselwort-Argument *header*."
 
 #: ../../library/pdb.rst:207
 msgid ""
 ":func:`set_trace` will enter the debugger immediately, rather than on the "
 "next line of code to be executed."
 msgstr ""
+":func:`set_trace` steigt sofort in den Debugger ein statt erst bei der "
+"nächsten auszuführenden Codezeile."
 
 #: ../../library/pdb.rst:211
 msgid "The *commands* argument."
-msgstr ""
+msgstr "Das Argument *commands*."
 
 #: ../../library/pdb.rst:217
 msgid ""
 "Asynchronous version of :func:`set_trace`. This function should be used "
 "inside a :term:`coroutine function` with :keyword:`await`. For instance:"
 msgstr ""
+"Asynchrone Version von :func:`set_trace`. Diese Funktion sollte in "
+"einer :term:`Koroutinenfunktion <coroutine function>` mit :keyword:`await` "
+"verwendet werden. Zum Beispiel:"
 
 #: ../../library/pdb.rst:220
 msgid ""
 "async def f():\n"
 "    await pdb.set_trace_async()"
 msgstr ""
+"async def f():\n"
+"    await pdb.set_trace_async()"
 
 #: ../../library/pdb.rst:225
 msgid ""
 ":keyword:`await` statements are supported if the debugger is invoked by this "
 "function."
 msgstr ""
+"Anweisungen mit :keyword:`await` werden unterstützt, wenn der Debugger über "
+"diese Funktion aufgerufen wird."
 
 #: ../../library/pdb.rst:231
 msgid ""
@@ -317,15 +431,21 @@ msgid ""
 "<traceback-objects>`. If no value is given, it uses the exception that is "
 "currently being handled, or raises ``ValueError`` if there isn’t one."
 msgstr ""
+"Startet Post-mortem-Debugging der angegebenen Ausnahme oder des "
+"angegebenen :ref:`Traceback-Objekts <traceback-objects>`. Wird kein Wert "
+"angegeben, wird die gerade behandelte Ausnahme verwendet oder ``ValueError`` "
+"ausgelöst, wenn es keine gibt."
 
 #: ../../library/pdb.rst:236
 msgid "Support for exception objects was added."
-msgstr ""
+msgstr "Unterstützung für Ausnahmeobjekte hinzugefügt."
 
 #: ../../library/pdb.rst:241
 msgid ""
 "Enter post-mortem debugging of the exception found in :data:`sys.last_exc`."
 msgstr ""
+"Startet Post-mortem-Debugging der in :data:`sys.last_exc` gefundenen "
+"Ausnahme."
 
 #: ../../library/pdb.rst:246
 msgid ""
@@ -334,16 +454,23 @@ msgid ""
 "default backend to use if none is specified when instantiating :class:`Pdb`. "
 "If no backend is specified, the default is ``'settrace'``."
 msgstr ""
+"Für pdb werden zwei Backends unterstützt: ``'settrace'`` und "
+"``'monitoring'``. Einzelheiten siehe :class:`bdb.Bdb`. Der Benutzer kann das "
+"Standard-Backend festlegen, das verwendet wird, wenn beim Instanziieren "
+"von :class:`Pdb` keines angegeben wird. Wird kein Backend angegeben, ist der "
+"Standard ``'settrace'``."
 
 #: ../../library/pdb.rst:253
 msgid ""
 ":func:`breakpoint` and :func:`set_trace` will not be affected by this "
 "function. They always use ``'monitoring'`` backend."
 msgstr ""
+":func:`breakpoint` und :func:`set_trace` sind von dieser Funktion nicht "
+"betroffen. Sie verwenden immer das Backend ``'monitoring'``."
 
 #: ../../library/pdb.rst:260
 msgid "Returns the default backend for pdb."
-msgstr ""
+msgstr "Gibt das Standard-Backend für pdb zurück."
 
 #: ../../library/pdb.rst:264
 msgid ""
@@ -351,16 +478,21 @@ msgid ""
 "the :class:`Pdb` class and calling the method of the same name.  If you want "
 "to access further features, you have to do this yourself:"
 msgstr ""
+"Die Funktionen ``run*`` und :func:`set_trace` sind Aliase für das "
+"Instanziieren der Klasse :class:`Pdb` und den Aufruf der gleichnamigen "
+"Methode. Willst du auf weitere Funktionen zugreifen, musst du das selbst tun:"
 
 #: ../../library/pdb.rst:271
 msgid ":class:`Pdb` is the debugger class."
-msgstr ""
+msgstr ":class:`Pdb` ist die Debugger-Klasse."
 
 #: ../../library/pdb.rst:273
 msgid ""
 "The *completekey*, *stdin* and *stdout* arguments are passed to the "
 "underlying :class:`cmd.Cmd` class; see the description there."
 msgstr ""
+"Die Argumente *completekey*, *stdin* und *stdout* werden an die zugrunde "
+"liegende Klasse :class:`cmd.Cmd` übergeben, siehe die Beschreibung dort."
 
 #: ../../library/pdb.rst:276
 msgid ""
@@ -368,6 +500,9 @@ msgid ""
 "patterns.  The debugger will not step into frames that originate in a module "
 "that matches one of these patterns. [1]_"
 msgstr ""
+"Das Argument *skip* muss, falls angegeben, ein Iterable von "
+"Modulnamensmustern im Glob-Stil sein. Der Debugger steigt nicht in Frames "
+"ein, die aus einem Modul stammen, das auf eines dieser Muster passt. [1]_"
 
 #: ../../library/pdb.rst:280
 msgid ""
@@ -377,12 +512,19 @@ msgid ""
 "again by pressing :kbd:`Ctrl-C`.  If you want Pdb not to touch the SIGINT "
 "handler, set *nosigint* to true."
 msgstr ""
+"Standardmäßig setzt Pdb einen Handler für das Signal SIGINT (das gesendet "
+"wird, wenn der Benutzer auf der Konsole :kbd:`Ctrl-C` drückt), wenn du einen "
+"Befehl :pdbcmd:`continue` gibst. So kannst du durch Drücken von :kbd:`Ctrl-"
+"C` wieder in den Debugger einsteigen. Soll Pdb den SIGINT-Handler nicht "
+"anfassen, setze *nosigint* auf wahr."
 
 #: ../../library/pdb.rst:285
 msgid ""
 "The *readrc* argument defaults to true and controls whether Pdb will "
 "load .pdbrc files from the filesystem."
 msgstr ""
+"Das Argument *readrc* ist standardmäßig wahr und steuert, ob Pdb .pdbrc-"
+"Dateien aus dem Dateisystem lädt."
 
 #: ../../library/pdb.rst:288
 msgid ""
@@ -392,6 +534,11 @@ msgid ""
 "or ``None`` (for backwards compatible behaviour, as before the *mode* "
 "argument was added)."
 msgstr ""
+"Das Argument *mode* gibt an, wie der Debugger aufgerufen wurde. Es "
+"beeinflusst die Arbeitsweise einiger Debugger-Befehle. Gültige Werte sind "
+"``'inline'`` (von der integrierten Funktion breakpoint() verwendet), "
+"``'cli'`` (beim Aufruf über die Befehlszeile verwendet) oder ``None`` (für "
+"abwärtskompatibles Verhalten wie vor Einführung des Arguments *mode*)."
 
 #: ../../library/pdb.rst:295
 msgid ""
@@ -400,6 +547,10 @@ msgid ""
 "See :func:`set_default_backend`. Otherwise the supported backends are "
 "``'settrace'`` and ``'monitoring'``."
 msgstr ""
+"Das Argument *backend* gibt das Backend an, das der Debugger verwendet. Wird "
+"``None`` übergeben, wird das Standard-Backend verwendet. "
+"Siehe :func:`set_default_backend`. Ansonsten werden die Backends "
+"``'settrace'`` und ``'monitoring'`` unterstützt."
 
 #: ../../library/pdb.rst:299
 msgid ""
@@ -407,45 +558,50 @@ msgid ""
 "the debugger, if color is supported. This will highlight source code "
 "displayed in pdb."
 msgstr ""
+"Das Argument *colorize* aktiviert, wenn es auf ``True`` gesetzt ist, farbige "
+"Ausgabe im Debugger, sofern Farbe unterstützt wird. Dabei wird in pdb "
+"angezeigter Quellcode hervorgehoben."
 
 #: ../../library/pdb.rst:302
 msgid "Example call to enable tracing with *skip*::"
-msgstr ""
+msgstr "Beispielaufruf, um das Tracing mit *skip* zu aktivieren::"
 
 #: ../../library/pdb.rst:304
 msgid "import pdb; pdb.Pdb(skip=['django.*']).set_trace()"
-msgstr ""
+msgstr "import pdb; pdb.Pdb(skip=['django.*']).set_trace()"
 
 #: ../../library/pdb.rst:306
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``pdb.Pdb`` with no arguments."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``pdb.Pdb`` ohne Argumente aus."
 
 #: ../../library/pdb.rst:308
 msgid "Added the *skip* parameter."
-msgstr ""
+msgstr "Parameter *skip* hinzugefügt."
 
 #: ../../library/pdb.rst:311
 msgid ""
 "Added the *nosigint* parameter. Previously, a SIGINT handler was never set "
 "by Pdb."
 msgstr ""
+"Parameter *nosigint* hinzugefügt. Früher setzte Pdb nie einen SIGINT-Handler."
 
 #: ../../library/pdb.rst:315
 msgid "The *readrc* argument."
-msgstr ""
+msgstr "Das Argument *readrc*."
 
 #: ../../library/pdb.rst:318
 msgid "Added the *mode* argument."
-msgstr ""
+msgstr "Argument *mode* hinzugefügt."
 
 #: ../../library/pdb.rst:321
 msgid "Added the *backend* argument."
-msgstr ""
+msgstr "Argument *backend* hinzugefügt."
 
 #: ../../library/pdb.rst:324
 msgid "Added the *colorize* argument."
-msgstr ""
+msgstr "Argument *colorize* hinzugefügt."
 
 #: ../../library/pdb.rst:327
 msgid ""
@@ -453,14 +609,17 @@ msgid ""
 "always stop the program at calling frame, ignoring the *skip* pattern (if "
 "any)."
 msgstr ""
+"Inline-Haltepunkte wie :func:`breakpoint` oder :func:`pdb.set_trace` halten "
+"das Programm immer im aufrufenden Frame an und ignorieren dabei ein "
+"eventuelles *skip*-Muster."
 
 #: ../../library/pdb.rst:336
 msgid "See the documentation for the functions explained above."
-msgstr ""
+msgstr "Siehe die Dokumentation der oben erklärten Funktionen."
 
 #: ../../library/pdb.rst:342
 msgid "Debugger commands"
-msgstr ""
+msgstr "Debugger-Befehle"
 
 #: ../../library/pdb.rst:344
 msgid ""
@@ -473,12 +632,24 @@ msgid ""
 "the square brackets must not be typed.  Alternatives in the command syntax "
 "are separated by a vertical bar (``|``)."
 msgstr ""
+"Die vom Debugger erkannten Befehle sind unten aufgeführt. Die meisten "
+"Befehle lassen sich wie angegeben auf einen oder zwei Buchstaben abkürzen. "
+"``h(elp)`` bedeutet z. B., dass sowohl ``h`` als auch ``help`` den "
+"Hilfebefehl aufruft (aber nicht ``he`` oder ``hel``, ebenso wenig ``H``, "
+"``Help`` oder ``HELP``). Argumente von Befehlen müssen durch Leerraum "
+"(Leerzeichen oder Tabulatoren) getrennt werden. Optionale Argumente stehen "
+"in der Befehlssyntax in eckigen Klammern (``[]``). Die eckigen Klammern "
+"selbst werden nicht eingegeben. Alternativen in der Befehlssyntax werden "
+"durch einen senkrechten Strich (``|``) getrennt."
 
 #: ../../library/pdb.rst:353
 msgid ""
 "Entering a blank line repeats the last command entered.  Exception: if the "
 "last command was a :pdbcmd:`list` command, the next 11 lines are listed."
 msgstr ""
+"Die Eingabe einer Leerzeile wiederholt den zuletzt eingegebenen Befehl. "
+"Ausnahme: War der letzte Befehl ein :pdbcmd:`list`, werden die nächsten 11 "
+"Zeilen aufgelistet."
 
 #: ../../library/pdb.rst:356
 msgid ""
@@ -490,12 +661,21 @@ msgid ""
 "in such a statement, the exception name is printed but the debugger's state "
 "is not changed."
 msgstr ""
+"Befehle, die der Debugger nicht erkennt, werden als Python-Anweisungen "
+"angesehen und im Kontext des debuggten Programms ausgeführt. Python-"
+"Anweisungen können auch mit einem Ausrufezeichen (``!``) eingeleitet werden. "
+"Das ist eine mächtige Möglichkeit, das debuggte Programm zu untersuchen. Man "
+"kann sogar eine Variable ändern oder eine Funktion aufrufen. Tritt in einer "
+"solchen Anweisung eine Ausnahme auf, wird der Name der Ausnahme ausgegeben, "
+"der Zustand des Debuggers ändert sich aber nicht."
 
 #: ../../library/pdb.rst:364
 msgid ""
 "Expressions/Statements whose prefix is a pdb command are now correctly "
 "identified and executed."
 msgstr ""
+"Ausdrücke/Anweisungen, deren Präfix ein pdb-Befehl ist, werden jetzt korrekt "
+"erkannt und ausgeführt."
 
 #: ../../library/pdb.rst:368
 msgid ""
@@ -503,6 +683,9 @@ msgid ""
 "parameters which allows one a certain level of adaptability to the context "
 "under examination."
 msgstr ""
+"Der Debugger unterstützt :ref:`Aliase <debugger-aliases>`. Aliase können "
+"Parameter haben, was eine gewisse Anpassung an den untersuchten Kontext "
+"erlaubt."
 
 #: ../../library/pdb.rst:372
 msgid ""
@@ -514,6 +697,14 @@ msgid ""
 "double semicolons is to use implicit string concatenation ``';'';'`` or ``\";"
 "\"\";\"``."
 msgstr ""
+"Mehrere Befehle können in einer einzigen Zeile eingegeben werden, getrennt "
+"durch ``;;``. (Ein einzelnes ``;`` wird nicht verwendet, da es das "
+"Trennzeichen für mehrere Befehle in einer Zeile ist, die an den Python-"
+"Parser übergeben wird.) Beim Trennen der Befehle wird keine Intelligenz "
+"angewendet: Die Eingabe wird am ersten Paar ``;;`` geteilt, selbst wenn es "
+"mitten in einem String in Anführungszeichen steht. Für Strings mit doppelten "
+"Semikolons lässt sich als Notlösung die implizite String-Verkettung "
+"``';'';'`` oder ``\";\"\";\"`` verwenden."
 
 #: ../../library/pdb.rst:379
 msgid ""
@@ -524,34 +715,43 @@ msgid ""
 "program resumes execution so it's less likely to interfere with your program "
 "compared to using normal variables like ``foo = 1``."
 msgstr ""
+"Um eine temporäre globale Variable zu setzen, verwende eine "
+"*Komfortvariable* (convenience variable). Eine *Komfortvariable* ist eine "
+"Variable, deren Name mit ``$`` beginnt. Zum Beispiel setzt ``$foo = 1`` eine "
+"globale Variable ``$foo``, die du in der Debugger-Sitzung verwenden kannst. "
+"Die *Komfortvariablen* werden gelöscht, wenn das Programm weiterläuft, daher "
+"kommen sie deinem Programm seltener in die Quere als normale Variablen wie "
+"``foo = 1``."
 
 #: ../../library/pdb.rst:386
 msgid "There are four preset *convenience variables*:"
-msgstr ""
+msgstr "Es gibt vier vorbelegte *Komfortvariablen*:"
 
 #: ../../library/pdb.rst:388
 msgid "``$_frame``: the current frame you are debugging"
-msgstr ""
+msgstr "``$_frame``: der aktuelle Frame, den du debuggst"
 
 #: ../../library/pdb.rst:389
 msgid "``$_retval``: the return value if the frame is returning"
-msgstr ""
+msgstr "``$_retval``: der Rückgabewert, wenn der Frame zurückkehrt"
 
 #: ../../library/pdb.rst:390
 msgid "``$_exception``: the exception if the frame is raising an exception"
-msgstr ""
+msgstr "``$_exception``: die Ausnahme, wenn der Frame eine Ausnahme auslöst"
 
 #: ../../library/pdb.rst:391
 msgid "``$_asynctask``: the asyncio task if pdb stops in an async function"
 msgstr ""
+"``$_asynctask``: der asyncio-Task, wenn pdb in einer asynchronen Funktion "
+"anhält"
 
 #: ../../library/pdb.rst:395
 msgid "Added the *convenience variable* feature."
-msgstr ""
+msgstr "Funktion der *Komfortvariablen* hinzugefügt."
 
 #: ../../library/pdb.rst:397
 msgid "Added the ``$_asynctask`` convenience variable."
-msgstr ""
+msgstr "Komfortvariable ``$_asynctask`` hinzugefügt."
 
 #: ../../library/pdb.rst:404
 msgid ""
@@ -562,6 +762,13 @@ msgid ""
 "useful for aliases.  If both files exist, the one in the home directory is "
 "read first and aliases defined there can be overridden by the local file."
 msgstr ""
+"Existiert eine Datei :file:`.pdbrc` im Home-Verzeichnis des Benutzers oder "
+"im aktuellen Verzeichnis, wird sie mit der Kodierung ``'utf-8'`` gelesen und "
+"ausgeführt, als wäre sie an der Eingabeaufforderung des Debuggers eingegeben "
+"worden, mit der Ausnahme, dass leere Zeilen und Zeilen, die mit ``#`` "
+"beginnen, ignoriert werden. Das ist besonders für Aliase nützlich. "
+"Existieren beide Dateien, wird zuerst die im Home-Verzeichnis gelesen, und "
+"dort definierte Aliase können von der lokalen Datei überschrieben werden."
 
 #: ../../library/pdb.rst:411
 msgid ""
@@ -569,12 +776,17 @@ msgid ""
 "as :pdbcmd:`continue` or :pdbcmd:`next`.  Previously, these commands had no "
 "effect."
 msgstr ""
+":file:`.pdbrc` kann jetzt Befehle enthalten, die das Debuggen fortsetzen, "
+"etwa :pdbcmd:`continue` oder :pdbcmd:`next`. Früher hatten diese Befehle "
+"keine Wirkung."
 
 #: ../../library/pdb.rst:416
 msgid ""
 ":file:`.pdbrc` is now read with ``'utf-8'`` encoding. Previously, it was "
 "read with the system locale encoding."
 msgstr ""
+":file:`.pdbrc` wird jetzt mit der Kodierung ``'utf-8'`` gelesen. Früher "
+"wurde sie mit der Kodierung des System-Locales gelesen."
 
 #: ../../library/pdb.rst:423
 msgid ""
@@ -584,6 +796,11 @@ msgid ""
 "argument must be an identifier, ``help exec`` must be entered to get help on "
 "the ``!`` command."
 msgstr ""
+"Ohne Argument wird die Liste der verfügbaren Befehle ausgegeben. Mit einem "
+"Befehl *command* als Argument wird die Hilfe zu diesem Befehl ausgegeben. "
+"``help pdb`` zeigt die vollständige Dokumentation an (den Docstring des "
+"Moduls :mod:`pdb`). Da das Argument *command* ein Bezeichner sein muss, gibt "
+"man ``help exec`` ein, um Hilfe zum Befehl ``!`` zu erhalten."
 
 #: ../../library/pdb.rst:431
 msgid ""
@@ -593,22 +810,31 @@ msgid ""
 "*count* frames.  An arrow (``>``) indicates the current frame, which "
 "determines the context of most commands."
 msgstr ""
+"Gibt einen Stack-Trace aus, mit dem neuesten Frame ganz unten. Ist *count* "
+"0, wird der aktuelle Frame-Eintrag ausgegeben. Ist *count* negativ, werden "
+"die ältesten -*count* Frames ausgegeben. Ist *count* positiv, werden die "
+"neuesten *count* Frames ausgegeben. Ein Pfeil (``>``) kennzeichnet den "
+"aktuellen Frame, der den Kontext der meisten Befehle bestimmt."
 
 #: ../../library/pdb.rst:437
 msgid "*count* argument is added."
-msgstr ""
+msgstr "Argument *count* hinzugefügt."
 
 #: ../../library/pdb.rst:442
 msgid ""
 "Move the current frame *count* (default one) levels down in the stack trace "
 "(to a newer frame)."
 msgstr ""
+"Bewegt den aktuellen Frame *count* (standardmäßig eine) Ebenen im Stack-"
+"Trace nach unten (zu einem neueren Frame)."
 
 #: ../../library/pdb.rst:447
 msgid ""
 "Move the current frame *count* (default one) levels up in the stack trace "
 "(to an older frame)."
 msgstr ""
+"Bewegt den aktuellen Frame *count* (standardmäßig eine) Ebenen im Stack-"
+"Trace nach oben (zu einem älteren Frame)."
 
 #: ../../library/pdb.rst:452
 msgid ""
@@ -618,6 +844,12 @@ msgid ""
 "file is searched on :data:`sys.path`.  Acceptable forms of *filename* are ``/"
 "abspath/to/file.py``, ``relpath/file.py``, ``module`` and ``package.module``."
 msgstr ""
+"Mit einem Argument *lineno* wird ein Haltepunkt in Zeile *lineno* der "
+"aktuellen Datei gesetzt. Der Zeilennummer kann ein *filename* mit "
+"Doppelpunkt vorangestellt werden, um einen Haltepunkt in einer anderen Datei "
+"anzugeben (möglicherweise einer, die noch nicht geladen wurde). Die Datei "
+"wird in :data:`sys.path` gesucht. Zulässige Formen von *filename* sind ``/"
+"abspath/to/file.py``, ``relpath/file.py``, ``module`` und ``package.module``."
 
 #: ../../library/pdb.rst:459
 msgid ""
@@ -625,12 +857,17 @@ msgid ""
 "within that function. *function* can be any expression that evaluates to a "
 "function in the current namespace."
 msgstr ""
+"Mit einem Argument *function* wird ein Haltepunkt bei der ersten "
+"ausführbaren Anweisung dieser Funktion gesetzt. *function* kann ein "
+"beliebiger Ausdruck sein, der im aktuellen Namensraum eine Funktion ergibt."
 
 #: ../../library/pdb.rst:463
 msgid ""
 "If a second argument is present, it is an expression which must evaluate to "
 "true before the breakpoint is honored."
 msgstr ""
+"Ist ein zweites Argument vorhanden, ist es einen Ausdruck, der wahr ergeben "
+"muss, bevor der Haltepunkt beachtet wird."
 
 #: ../../library/pdb.rst:466
 msgid ""
@@ -638,18 +875,25 @@ msgid ""
 "of times that breakpoint has been hit, the current ignore count, and the "
 "associated condition if any."
 msgstr ""
+"Ohne Argument werden alle Haltepunkte aufgelistet, jeweils mit der Anzahl, "
+"wie oft der Haltepunkt erreicht wurde, dem aktuellen Ignorierzähler und der "
+"zugehörigen Bedingung, falls vorhanden."
 
 #: ../../library/pdb.rst:470
 msgid ""
 "Each breakpoint is assigned a number to which all the other breakpoint "
 "commands refer."
 msgstr ""
+"Jedem Haltepunkt wird eine Nummer zugewiesen, auf die sich alle anderen "
+"Haltepunkt-Befehle beziehen."
 
 #: ../../library/pdb.rst:475
 msgid ""
 "Temporary breakpoint, which is removed automatically when it is first hit. "
 "The arguments are the same as for :pdbcmd:`break`."
 msgstr ""
+"Temporärer Haltepunkt, der automatisch entfernt wird, wenn er zum ersten Mal "
+"erreicht wird. Die Argumente sind dieselben wie bei :pdbcmd:`break`."
 
 #: ../../library/pdb.rst:480
 msgid ""
@@ -657,6 +901,10 @@ msgid ""
 "With a space separated list of breakpoint numbers, clear those breakpoints. "
 "Without argument, clear all breaks (but first ask confirmation)."
 msgstr ""
+"Mit einem Argument *filename:lineno* werden alle Haltepunkte in dieser Zeile "
+"gelöscht. Mit einer durch Leerzeichen getrennten Liste von Haltepunktnummern "
+"werden diese Haltepunkte gelöscht. Ohne Argument werden alle Haltepunkte "
+"gelöscht (nach vorheriger Bestätigung)."
 
 #: ../../library/pdb.rst:486
 msgid ""
@@ -665,10 +913,14 @@ msgid ""
 "execution, but unlike clearing a breakpoint, it remains in the list of "
 "breakpoints and can be (re-)enabled."
 msgstr ""
+"Deaktiviert die als durch Leerzeichen getrennte Liste von Haltepunktnummern "
+"angegebenen Haltepunkte. Ein deaktivierter Haltepunkt kann die Ausführung "
+"des Programms nicht anhalten, bleibt aber anders als ein gelöschter "
+"Haltepunkt in der Liste der Haltepunkte und kann (wieder) aktiviert werden."
 
 #: ../../library/pdb.rst:493
 msgid "Enable the breakpoints specified."
-msgstr ""
+msgstr "Aktiviert die angegebenen Haltepunkte."
 
 #: ../../library/pdb.rst:497
 msgid ""
@@ -678,6 +930,11 @@ msgid ""
 "the breakpoint is reached and the breakpoint is not disabled and any "
 "associated condition evaluates to true."
 msgstr ""
+"Setzt den Ignorierzähler für die angegebene Haltepunktnummer. Wird *count* "
+"weggelassen, wird der Ignorierzähler auf 0 gesetzt. Ein Haltepunkt wird "
+"aktiv, wenn der Ignorierzähler null ist. Ist er nicht null, wird *count* "
+"jedes Mal verringert, wenn der Haltepunkt erreicht wird, nicht deaktiviert "
+"ist und eine zugehörige Bedingung wahr ergibt."
 
 #: ../../library/pdb.rst:505
 msgid ""
@@ -685,6 +942,10 @@ msgid ""
 "to true before the breakpoint is honored.  If *condition* is absent, any "
 "existing condition is removed; i.e., the breakpoint is made unconditional."
 msgstr ""
+"Setzt eine neue Bedingung *condition* für den Haltepunkt, einen Ausdruck, "
+"der wahr ergeben muss, bevor der Haltepunkt beachtet wird. Fehlt "
+"*condition*, wird eine vorhandene Bedingung entfernt, der Haltepunkt wird "
+"also bedingungslos."
 
 #: ../../library/pdb.rst:511
 msgid ""
@@ -692,6 +953,9 @@ msgid ""
 "themselves appear on the following lines.  Type a line containing just "
 "``end`` to terminate the commands. An example::"
 msgstr ""
+"Gibt eine Liste von Befehlen für den Haltepunkt mit der Nummer *bpnumber* "
+"an. Die Befehle selbst stehen in den folgenden Zeilen. Gib eine Zeile ein, "
+"die nur ``end`` enthält, um die Befehle abzuschließen. Ein Beispiel::"
 
 #: ../../library/pdb.rst:515
 msgid ""
@@ -700,18 +964,26 @@ msgid ""
 "(com) end\n"
 "(Pdb)"
 msgstr ""
+"(Pdb) commands 1\n"
+"(com) p some_variable\n"
+"(com) end\n"
+"(Pdb)"
 
 #: ../../library/pdb.rst:520
 msgid ""
 "To remove all commands from a breakpoint, type ``commands`` and follow it "
 "immediately with ``end``; that is, give no commands."
 msgstr ""
+"Um alle Befehle von einem Haltepunkt zu entfernen, gib ``commands`` ein und "
+"direkt danach ``end``, gib also keine Befehle an."
 
 #: ../../library/pdb.rst:523
 msgid ""
 "With no *bpnumber* argument, ``commands`` refers to the most recently set "
 "breakpoint that still exists."
 msgstr ""
+"Ohne Argument *bpnumber* bezieht sich ``commands`` auf den zuletzt gesetzten "
+"Haltepunkt, der noch existiert."
 
 #: ../../library/pdb.rst:526
 msgid ""
@@ -719,6 +991,9 @@ msgid ""
 "the :pdbcmd:`continue` command, or :pdbcmd:`step`, or any other command that "
 "resumes execution."
 msgstr ""
+"Mit Haltepunkt-Befehlen kannst du dein Programm wieder starten. Verwende "
+"einfach den Befehl :pdbcmd:`continue`, :pdbcmd:`step` oder einen anderen "
+"Befehl, der die Ausführung fortsetzt."
 
 #: ../../library/pdb.rst:530
 msgid ""
@@ -730,6 +1005,13 @@ msgid ""
 "which could have its own command list, leading to ambiguities about which "
 "list to execute."
 msgstr ""
+"Die Angabe eines Befehls, der die Ausführung fortsetzt "
+"(derzeit :pdbcmd:`continue`, :pdbcmd:`step`, :pdbcmd:`next`, :pdbcmd:`return`, :pdbcmd:`until`, :pdbcmd:`jump`, :pdbcmd:`quit` "
+"und ihre Abkürzungen), beendet die Befehlsliste (als würde direkt auf diesen "
+"Befehl end folgen). Denn jedes Mal, wenn du die Ausführung fortsetzt (selbst "
+"mit einem einfachen next oder step), kannst du auf einen weiteren Haltepunkt "
+"treffen, der seine eigene Befehlsliste haben könnte, was zu Mehrdeutigkeiten "
+"führen würde, welche Liste ausgeführt werden soll."
 
 #: ../../library/pdb.rst:539
 msgid ""
@@ -737,18 +1019,26 @@ msgid ""
 "resumes execution, then the breakpoint message containing information about "
 "the frame is not displayed."
 msgstr ""
+"Enthält die Befehlsliste den Befehl ``silent`` oder einen Befehl, der die "
+"Ausführung fortsetzt, wird die Haltepunktmeldung mit Informationen über den "
+"Frame nicht angezeigt."
 
 #: ../../library/pdb.rst:543
 msgid ""
 "Frame information will not be displayed if a command that resumes execution "
 "is present in the command list."
 msgstr ""
+"Frame-Informationen werden nicht angezeigt, wenn die Befehlsliste einen "
+"Befehl enthält, der die Ausführung fortsetzt."
 
 #: ../../library/pdb.rst:549
 msgid ""
 "Execute the current line, stop at the first possible occasion (either in a "
 "function that is called or on the next line in the current function)."
 msgstr ""
+"Führt die aktuelle Zeile aus und hält bei der ersten Gelegenheit an "
+"(entweder in einer aufgerufenen Funktion oder in der nächsten Zeile der "
+"aktuellen Funktion)."
 
 #: ../../library/pdb.rst:554
 msgid ""
@@ -758,12 +1048,20 @@ msgid ""
 "executes called functions at (nearly) full speed, only stopping at the next "
 "line in the current function.)"
 msgstr ""
+"Setzt die Ausführung fort, bis die nächste Zeile der aktuellen Funktion "
+"erreicht ist oder die Funktion zurückkehrt. (Der Unterschied "
+"zwischen :pdbcmd:`next` und :pdbcmd:`step` ist, dass :pdbcmd:`step` "
+"innerhalb einer aufgerufenen Funktion anhält, während :pdbcmd:`next` "
+"aufgerufene Funktionen mit (fast) voller Geschwindigkeit ausführt und erst "
+"in der nächsten Zeile der aktuellen Funktion anhält.)"
 
 #: ../../library/pdb.rst:562
 msgid ""
 "Without argument, continue execution until the line with a number greater "
 "than the current one is reached."
 msgstr ""
+"Ohne Argument wird die Ausführung fortgesetzt, bis die Zeile mit einer "
+"höheren Nummer als die aktuelle erreicht ist."
 
 #: ../../library/pdb.rst:565
 msgid ""
@@ -771,18 +1069,22 @@ msgid ""
 "equal to *lineno* is reached.  In both cases, also stop when the current "
 "frame returns."
 msgstr ""
+"Mit *lineno* wird die Ausführung fortgesetzt, bis eine Zeile mit einer "
+"Nummer größer oder gleich *lineno* erreicht ist. In beiden Fällen wird auch "
+"angehalten, wenn der aktuelle Frame zurückkehrt."
 
 #: ../../library/pdb.rst:569
 msgid "Allow giving an explicit line number."
-msgstr ""
+msgstr "Ermöglicht die Angabe einer expliziten Zeilennummer."
 
 #: ../../library/pdb.rst:574
 msgid "Continue execution until the current function returns."
-msgstr ""
+msgstr "Setzt die Ausführung fort, bis die aktuelle Funktion zurückkehrt."
 
 #: ../../library/pdb.rst:578
 msgid "Continue execution, only stop when a breakpoint is encountered."
 msgstr ""
+"Setzt die Ausführung fort und hält nur an, wenn ein Haltepunkt erreicht wird."
 
 #: ../../library/pdb.rst:582
 msgid ""
@@ -790,6 +1092,9 @@ msgid ""
 "frame.  This lets you jump back and execute code again, or jump forward to "
 "skip code that you don't want to run."
 msgstr ""
+"Legt die nächste auszuführende Zeile fest. Nur im untersten Frame verfügbar. "
+"So kannst du zurückspringen und Code erneut ausführen oder vorwärtsspringen, "
+"um Code zu überspringen, der nicht laufen soll."
 
 #: ../../library/pdb.rst:586
 msgid ""
@@ -797,6 +1102,9 @@ msgid ""
 "possible to jump into the middle of a :keyword:`for` loop or out of "
 "a :keyword:`finally` clause."
 msgstr ""
+"Beachte, dass nicht alle Sprünge erlaubt sind -- es ist zum Beispiel nicht "
+"möglich, in die Mitte einer :keyword:`for`-Schleife oder aus "
+"einer :keyword:`finally`-Klausel heraus zu springen."
 
 #: ../../library/pdb.rst:592
 msgid ""
@@ -806,6 +1114,12 @@ msgid ""
 "lines around at that line.  With two arguments, list the given range; if the "
 "second argument is less than the first, it is interpreted as a count."
 msgstr ""
+"Listet Quellcode der aktuellen Datei auf. Ohne Argumente werden 11 Zeilen um "
+"die aktuelle Zeile aufgelistet oder die vorherige Auflistung fortgesetzt. "
+"Mit ``.`` als Argument werden 11 Zeilen um die aktuelle Zeile aufgelistet. "
+"Mit einem Argument werden 11 Zeilen um diese Zeile aufgelistet. Mit zwei "
+"Argumenten wird der angegebene Bereich aufgelistet. Ist das zweite Argument "
+"kleiner als das erste, wird es als Anzahl interpretiert."
 
 #: ../../library/pdb.rst:598
 msgid ""
@@ -814,55 +1128,70 @@ msgid ""
 "raised or propagated is indicated by ``>>``, if it differs from the current "
 "line."
 msgstr ""
+"Die aktuelle Zeile im aktuellen Frame ist mit ``->`` gekennzeichnet. Wird "
+"eine Ausnahme debuggt, ist die Zeile, in der die Ausnahme ursprünglich "
+"ausgelöst oder weitergegeben wurde, mit ``>>`` gekennzeichnet, sofern sie "
+"sich von der aktuellen Zeile unterscheidet."
 
 #: ../../library/pdb.rst:603
 msgid "Added the ``>>`` marker."
-msgstr ""
+msgstr "Markierung ``>>`` hinzugefügt."
 
 #: ../../library/pdb.rst:608
 msgid ""
 "List all source code for the current function or frame.  Interesting lines "
 "are marked as for :pdbcmd:`list`."
 msgstr ""
+"Listet den gesamten Quellcode der aktuellen Funktion bzw. des aktuellen "
+"Frames auf. Interessante Zeilen werden wie bei :pdbcmd:`list` markiert."
 
 #: ../../library/pdb.rst:615
 msgid "Print the arguments of the current function and their current values."
 msgstr ""
+"Gibt die Argumente der aktuellen Funktion und ihre aktuellen Werte aus."
 
 #: ../../library/pdb.rst:619
 msgid "Evaluate *expression* in the current context and print its value."
-msgstr ""
+msgstr "Wertet *expression* im aktuellen Kontext aus und gibt den Wert aus."
 
 #: ../../library/pdb.rst:623
 msgid ""
 "``print()`` can also be used, but is not a debugger command --- this "
 "executes the Python :func:`print` function."
 msgstr ""
+"``print()`` lässt sich auch verwenden, ist aber kein Debugger-Befehl --- "
+"damit wird die Python-Funktion :func:`print` ausgeführt."
 
 #: ../../library/pdb.rst:629
 msgid ""
 "Like the :pdbcmd:`p` command, except the value of *expression* is pretty-"
 "printed using the :mod:`pprint` module."
 msgstr ""
+"Wie der Befehl :pdbcmd:`p`, nur dass der Wert von *expression* mit dem "
+"Modul :mod:`pprint` schön formatiert ausgegeben wird."
 
 #: ../../library/pdb.rst:634
 msgid "Print the type of *expression*."
-msgstr ""
+msgstr "Gibt den Typ von *expression* aus."
 
 #: ../../library/pdb.rst:638
 msgid "Try to get source code of *expression* and display it."
-msgstr ""
+msgstr "Versucht, den Quellcode von *expression* zu holen, und zeigt ihn an."
 
 #: ../../library/pdb.rst:644
 msgid ""
 "Display the value of *expression* if it changed, each time execution stops "
 "in the current frame."
 msgstr ""
+"Zeigt den Wert von *expression* an, wenn er sich geändert hat, jedes Mal, "
+"wenn die Ausführung im aktuellen Frame anhält."
 
 #: ../../library/pdb.rst:647
 msgid ""
 "Without *expression*, list all display expressions for the current frame."
 msgstr ""
+"Ohne *expression* werden alle Anzeigeausdrücke des aktuellen Frames "
+"aufgelistet."
 
 #: ../../library/pdb.rst:651
 msgid ""
@@ -870,6 +1199,9 @@ msgid ""
 "evaluation of *expression*, so when the result is mutable, display may not "
 "be able to pick up the changes."
 msgstr ""
+"display wertet *expression* aus und vergleicht mit dem Ergebnis der "
+"vorherigen Auswertung von *expression*. Ist das Ergebnis veränderbar, kann "
+"display Änderungen daher womöglich nicht erkennen."
 
 #: ../../library/pdb.rst:655 ../../library/pdb.rst:820
 msgid "Example::"
@@ -883,12 +1215,20 @@ msgid ""
 "lst.append(1)\n"
 "print(lst)"
 msgstr ""
+"lst = []\n"
+"breakpoint()\n"
+"pass\n"
+"lst.append(1)\n"
+"print(lst)"
 
 #: ../../library/pdb.rst:663
 msgid ""
 "Display won't realize ``lst`` has been changed because the result of "
 "evaluation is modified in place by ``lst.append(1)`` before being compared::"
 msgstr ""
+"display bemerkt nicht, dass ``lst`` geändert wurde, weil das Ergebnis der "
+"Auswertung durch ``lst.append(1)`` an Ort und Stelle verändert wird, bevor "
+"verglichen wird::"
 
 #: ../../library/pdb.rst:666
 msgid ""
@@ -904,10 +1244,22 @@ msgid ""
 "-> print(lst)\n"
 "(Pdb)"
 msgstr ""
+"> example.py(3)<module>()\n"
+"-> pass\n"
+"(Pdb) display lst\n"
+"display lst: []\n"
+"(Pdb) n\n"
+"> example.py(4)<module>()\n"
+"-> lst.append(1)\n"
+"(Pdb) n\n"
+"> example.py(5)<module>()\n"
+"-> print(lst)\n"
+"(Pdb)"
 
 #: ../../library/pdb.rst:678
 msgid "You can do some tricks with copy mechanism to make it work::"
 msgstr ""
+"Mit einem Trick über den Kopiermechanismus lässt es sich zum Laufen bringen::"
 
 #: ../../library/pdb.rst:680
 msgid ""
@@ -924,12 +1276,26 @@ msgid ""
 "display lst[:]: [1]  [old: []]\n"
 "(Pdb)"
 msgstr ""
+"> example.py(3)<module>()\n"
+"-> pass\n"
+"(Pdb) display lst[:]\n"
+"display lst[:]: []\n"
+"(Pdb) n\n"
+"> example.py(4)<module>()\n"
+"-> lst.append(1)\n"
+"(Pdb) n\n"
+"> example.py(5)<module>()\n"
+"-> print(lst)\n"
+"display lst[:]: [1]  [old: []]\n"
+"(Pdb)"
 
 #: ../../library/pdb.rst:697
 msgid ""
 "Do not display *expression* anymore in the current frame.  Without "
 "*expression*, clear all display expressions for the current frame."
 msgstr ""
+"Zeigt *expression* im aktuellen Frame nicht mehr an. Ohne *expression* "
+"werden alle Anzeigeausdrücke des aktuellen Frames gelöscht."
 
 #: ../../library/pdb.rst:704
 msgid ""
@@ -938,6 +1304,10 @@ msgid ""
 "current scope. Use ``exit()`` or ``quit()`` to exit the interpreter and "
 "return to the debugger."
 msgstr ""
+"Startet einen interaktiven Interpreter (mit dem Modul :mod:`code`) in einem "
+"neuen globalen Namensraum, der aus dem lokalen und globalen Namensraum des "
+"aktuellen Geltungsbereichs initialisiert wird. Mit ``exit()`` oder "
+"``quit()`` verlässt du den Interpreter und kehrst zum Debugger zurück."
 
 #: ../../library/pdb.rst:711
 msgid ""
@@ -946,17 +1316,25 @@ msgid ""
 "modifications to any referenced mutable objects will be reflected in the "
 "original namespaces as usual."
 msgstr ""
+"Da ``interact`` einen neuen, eigenen Namensraum für die Codeausführung "
+"anlegt, wirken sich Zuweisungen an Variablen nicht auf die ursprünglichen "
+"Namensräume aus. Änderungen an referenzierten veränderbaren Objekten zeigen "
+"sich aber wie üblich in den ursprünglichen Namensräumen."
 
 #: ../../library/pdb.rst:718
 msgid ""
 "``exit()`` and ``quit()`` can be used to exit the :pdbcmd:`interact` command."
 msgstr ""
+"Mit ``exit()`` und ``quit()`` lässt sich der Befehl :pdbcmd:`interact` "
+"verlassen."
 
 #: ../../library/pdb.rst:722
 msgid ""
 ":pdbcmd:`interact` directs its output to the debugger's output channel "
 "rather than :data:`sys.stderr`."
 msgstr ""
+":pdbcmd:`interact` leitet seine Ausgabe an den Ausgabekanal des Debuggers "
+"statt an :data:`sys.stderr`."
 
 #: ../../library/pdb.rst:730
 msgid ""
@@ -966,6 +1344,11 @@ msgid ""
 "parameters. If *command* is omitted, the current alias for *name* is shown. "
 "If no arguments are given, all aliases are listed."
 msgstr ""
+"Legt einen Alias namens *name* an, der *command* ausführt. *command* darf "
+"*nicht* in Anführungszeichen stehen. Ersetzbare Parameter lassen sich mit "
+"``%1``, ``%2``, ... und ``%9`` angeben, während ``%*`` durch alle Parameter "
+"ersetzt wird. Wird *command* weggelassen, wird der aktuelle Alias für *name* "
+"angezeigt. Werden keine Argumente angegeben, werden alle Aliase aufgelistet."
 
 #: ../../library/pdb.rst:736
 msgid ""
@@ -975,12 +1358,20 @@ msgid ""
 "Aliasing is recursively applied to the first word of the command line; all "
 "other words in the line are left alone."
 msgstr ""
+"Aliase können verschachtelt sein und alles enthalten, was an der pdb-"
+"Eingabeaufforderung zulässig eingegeben werden kann. Beachte, dass interne "
+"pdb-Befehle durch Aliase überschrieben werden *können*. Ein solcher Befehl "
+"ist dann verborgen, bis der Alias entfernt wird. Aliase werden rekursiv auf "
+"das erste Wort der Befehlszeile angewendet, alle anderen Wörter der Zeile "
+"bleiben unverändert."
 
 #: ../../library/pdb.rst:742
 msgid ""
 "As an example, here are two useful aliases (especially when placed in "
 "the :file:`.pdbrc` file)::"
 msgstr ""
+"Als Beispiel hier zwei nützliche Aliase (besonders in der "
+"Datei :file:`.pdbrc`)::"
 
 #: ../../library/pdb.rst:745
 msgid ""
@@ -989,10 +1380,14 @@ msgid ""
 "# Print instance variables in self\n"
 "alias ps pi self"
 msgstr ""
+"# Print instance variables (usage \"pi classInst\")\n"
+"alias pi for k in %1.__dict__.keys(): print(f\"%1.{k} = {%1.__dict__[k]}\")\n"
+"# Print instance variables in self\n"
+"alias ps pi self"
 
 #: ../../library/pdb.rst:752
 msgid "Delete the specified alias *name*."
-msgstr ""
+msgstr "Löscht den angegebenen Alias *name*."
 
 #: ../../library/pdb.rst:756
 msgid ""
@@ -1000,24 +1395,33 @@ msgid ""
 "frame. The exclamation point can be omitted unless the first word of the "
 "statement resembles a debugger command, e.g.:"
 msgstr ""
+"Führt die (einzeilige) Anweisung *statement* im Kontext des aktuellen Stack-"
+"Frames aus. Das Ausrufezeichen kann weggelassen werden, sofern das erste "
+"Wort der Anweisung nicht einem Debugger-Befehl ähnelt, z. B.:"
 
 #: ../../library/pdb.rst:760
 msgid ""
 "(Pdb) ! n=42\n"
 "(Pdb)"
 msgstr ""
+"(Pdb) ! n=42\n"
+"(Pdb)"
 
 #: ../../library/pdb.rst:765
 msgid ""
 "To set a global variable, you can prefix the assignment command with "
 "a :keyword:`global` statement on the same line, e.g.:"
 msgstr ""
+"Um eine globale Variable zu setzen, kannst du der Zuweisung in derselben "
+"Zeile eine Anweisung :keyword:`global` voranstellen, z. B.:"
 
 #: ../../library/pdb.rst:768
 msgid ""
 "(Pdb) global list_options; list_options = ['-l']\n"
 "(Pdb)"
 msgstr ""
+"(Pdb) global list_options; list_options = ['-l']\n"
+"(Pdb)"
 
 #: ../../library/pdb.rst:776
 msgid ""
@@ -1026,18 +1430,27 @@ msgid ""
 "History, breakpoints, actions and debugger options are "
 "preserved. :pdbcmd:`restart` is an alias for :pdbcmd:`run`."
 msgstr ""
+"Startet das debuggte Python-Programm neu. Wird *args* angegeben, wird es "
+"mit :mod:`shlex` aufgeteilt, und das Ergebnis wird als "
+"neues :data:`sys.argv` verwendet. History, Haltepunkte, Aktionen und "
+"Debugger-Optionen bleiben erhalten. :pdbcmd:`restart` ist ein Alias "
+"für :pdbcmd:`run`."
 
 #: ../../library/pdb.rst:781
 msgid ""
 ":pdbcmd:`run` and :pdbcmd:`restart` commands are disabled when the debugger "
 "is invoked in ``'inline'`` mode."
 msgstr ""
+"Die Befehle :pdbcmd:`run` und :pdbcmd:`restart` sind deaktiviert, wenn der "
+"Debugger im Modus ``'inline'`` aufgerufen wird."
 
 #: ../../library/pdb.rst:787
 msgid ""
 "Quit from the debugger.  The program being executed is aborted. An end-of-"
 "file input is equivalent to :pdbcmd:`quit`."
 msgstr ""
+"Beendet den Debugger. Das ausgeführte Programm wird abgebrochen. Ein "
+"Dateiende in der Eingabe entspricht :pdbcmd:`quit`."
 
 #: ../../library/pdb.rst:790
 msgid ""
@@ -1045,6 +1458,9 @@ msgid ""
 "``'inline'`` mode. Either ``y``, ``Y``, ``<Enter>`` or ``EOF`` will confirm "
 "the quit."
 msgstr ""
+"Wird der Debugger im Modus ``'inline'`` aufgerufen, wird eine "
+"Bestätigungsabfrage angezeigt. ``y``, ``Y``, ``<Enter>`` oder ``EOF`` "
+"bestätigen das Beenden."
 
 #: ../../library/pdb.rst:794
 msgid ""
@@ -1053,20 +1469,27 @@ msgid ""
 "call :func:`sys.exit` immediately, instead of raising :exc:`bdb.BdbQuit` in "
 "the next trace event."
 msgstr ""
+"Wird der Debugger im Modus ``'inline'`` aufgerufen, wird eine "
+"Bestätigungsabfrage angezeigt. Nach der Bestätigung ruft der Debugger "
+"sofort :func:`sys.exit` auf, statt beim nächsten Trace-"
+"Ereignis :exc:`bdb.BdbQuit` auszulösen."
 
 #: ../../library/pdb.rst:802
 msgid ""
 "Enter a recursive debugger that steps through *code* (which is an arbitrary "
 "expression or statement to be executed in the current environment)."
 msgstr ""
+"Startet einen rekursiven Debugger, der *code* schrittweise durchgeht (einen "
+"beliebigen Ausdruck oder eine Anweisung, die in der aktuellen Umgebung "
+"ausgeführt werden soll)."
 
 #: ../../library/pdb.rst:808
 msgid "Print the return value for the last return of the current function."
-msgstr ""
+msgstr "Gibt den Rückgabewert der letzten Rückkehr der aktuellen Funktion aus."
 
 #: ../../library/pdb.rst:812
 msgid "List or jump between chained exceptions."
-msgstr ""
+msgstr "Verkettete Ausnahmen auflisten oder zwischen ihnen springen."
 
 #: ../../library/pdb.rst:814
 msgid ""
@@ -1075,6 +1498,11 @@ msgid ""
 "chained exceptions using ``exceptions`` command to list exceptions, and "
 "``exceptions <number>`` to switch to that exception."
 msgstr ""
+"Bei Verwendung von ``pdb.pm()`` oder ``pdb.post_mortem(...)`` mit einer "
+"verketteten Ausnahme statt eines Tracebacks kann der Benutzer zwischen den "
+"verketteten Ausnahmen wechseln: Mit dem Befehl ``exceptions`` werden die "
+"Ausnahmen aufgelistet, mit ``exceptions <number>`` wird zu dieser Ausnahme "
+"gewechselt."
 
 #: ../../library/pdb.rst:822
 msgid ""
@@ -1095,10 +1523,27 @@ msgid ""
 "\n"
 "out()"
 msgstr ""
+"def out():\n"
+"    try:\n"
+"        middle()\n"
+"    except Exception as e:\n"
+"        raise ValueError(\"reraise middle() error\") from e\n"
+"\n"
+"def middle():\n"
+"    try:\n"
+"        return inner(0)\n"
+"    except Exception as e:\n"
+"        raise ValueError(\"Middle fail\")\n"
+"\n"
+"def inner(x):\n"
+"    1 / x\n"
+"\n"
+"out()"
 
 #: ../../library/pdb.rst:839
 msgid "calling ``pdb.pm()`` will allow to move between exceptions::"
 msgstr ""
+"Ein Aufruf von ``pdb.pm()`` erlaubt dann den Wechsel zwischen den Ausnahmen::"
 
 #: ../../library/pdb.rst:841
 msgid ""
@@ -1118,6 +1563,21 @@ msgid ""
 "> example.py(10)middle()\n"
 "-> return inner(0)"
 msgstr ""
+"> example.py(5)out()\n"
+"-> raise ValueError(\"reraise middle() error\") from e\n"
+"\n"
+"(Pdb) exceptions\n"
+"  0 ZeroDivisionError('division by zero')\n"
+"  1 ValueError('Middle fail')\n"
+"> 2 ValueError('reraise middle() error')\n"
+"\n"
+"(Pdb) exceptions 0\n"
+"> example.py(16)inner()\n"
+"-> 1 / x\n"
+"\n"
+"(Pdb) up\n"
+"> example.py(10)middle()\n"
+"-> return inner(0)"
 
 #: ../../library/pdb.rst:860
 msgid "Footnotes"
@@ -1128,14 +1588,16 @@ msgid ""
 "Whether a frame is considered to originate in a certain module is determined "
 "by the ``__name__`` in the frame globals."
 msgstr ""
+"Ob ein Frame als aus einem bestimmten Modul stammend gilt, bestimmt "
+"``__name__`` in den globalen Variablen des Frames."
 
 #: ../../library/pdb.rst:11
 msgid "debugging"
-msgstr ""
+msgstr "Debuggen"
 
 #: ../../library/pdb.rst:21
 msgid "Pdb (class in pdb)"
-msgstr ""
+msgstr "Pdb (Klasse in pdb)"
 
 #: ../../library/pdb.rst:21
 msgid "module"
@@ -1143,15 +1605,15 @@ msgstr "Modul"
 
 #: ../../library/pdb.rst:21
 msgid "bdb"
-msgstr ""
+msgstr "bdb"
 
 #: ../../library/pdb.rst:21
 msgid "cmd"
-msgstr ""
+msgstr "cmd"
 
 #: ../../library/pdb.rst:400
 msgid ".pdbrc"
-msgstr ""
+msgstr ".pdbrc"
 
 #: ../../library/pdb.rst:400
 msgid "file"
@@ -1159,8 +1621,8 @@ msgstr "file"
 
 #: ../../library/pdb.rst:400
 msgid "debugger"
-msgstr ""
+msgstr "Debugger"
 
 #: ../../library/pdb.rst:400
 msgid "configuration"
-msgstr ""
+msgstr "Konfiguration"
