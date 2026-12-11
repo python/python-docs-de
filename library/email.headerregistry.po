@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 18:15+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,15 +22,15 @@ msgstr ""
 
 #: ../../library/email.headerregistry.rst:2
 msgid ":mod:`!email.headerregistry`: Custom Header Objects"
-msgstr ""
+msgstr ":mod:`!email.headerregistry`: Eigene Header-Objekte"
 
 #: ../../library/email.headerregistry.rst:7
 msgid "**Source code:** :source:`Lib/email/headerregistry.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/email/headerregistry.py`"
 
 #: ../../library/email.headerregistry.rst:11
 msgid "[1]_"
-msgstr ""
+msgstr "[1]_"
 
 #: ../../library/email.headerregistry.rst:13
 msgid ""
@@ -44,6 +44,15 @@ msgid ""
 "provides an extension mechanism for applications to add their own custom "
 "header types."
 msgstr ""
+"Header werden durch angepasste Unterklassen von :class:`str` dargestellt. "
+"Welche Klasse einen bestimmten Header darstellt, bestimmt "
+"die :attr:`~email.policy.EmailPolicy.header_factory` der beim Erzeugen der "
+"Header gültigen :mod:`~email.policy`. Dieser Abschnitt dokumentiert die "
+"spezielle ``header_factory``, die das E-Mail-Paket zur Behandlung von E-Mail-"
+"Nachrichten nach :RFC:`5322` implementiert. Sie stellt nicht nur angepasste "
+"Header-Objekte für verschiedene Header-Typen bereit, sondern auch einen "
+"Erweiterungsmechanismus, über den Anwendungen eigene Header-Typen hinzufügen "
+"können."
 
 #: ../../library/email.headerregistry.rst:22
 msgid ""
@@ -59,6 +68,16 @@ msgid ""
 "interfaces are provided for modifying the default behavior for use by more "
 "complex applications."
 msgstr ""
+"Bei Verwendung eines der von :data:`~email.policy.EmailPolicy` abgeleiteten "
+"Policy-Objekte werden alle Header von :class:`.HeaderRegistry` erzeugt und "
+"haben :class:`.BaseHeader` als letzte Basisklasse. Jede Header-Klasse hat "
+"eine zusätzliche Basisklasse, die vom Typ des Headers abhängt. Zum Beispiel "
+"haben viele Header die Klasse :class:`.UnstructuredHeader` als andere "
+"Basisklasse. Die spezialisierte zweite Klasse eines Headers wird anhand "
+"seines Namens über eine Nachschlagetabelle in der :class:`.HeaderRegistry` "
+"bestimmt. Für typische Anwendungsprogramme geschieht das alles transparent, "
+"für komplexere Anwendungen gibt es aber Schnittstellen, um das "
+"Standardverhalten zu ändern."
 
 #: ../../library/email.headerregistry.rst:33
 msgid ""
@@ -67,6 +86,10 @@ msgid ""
 "of :class:`.HeaderRegistry`, and finally the support classes used to "
 "represent the data parsed from structured headers."
 msgstr ""
+"Die folgenden Abschnitte dokumentieren zuerst die Header-Basisklassen und "
+"ihre Attribute, dann die API zum Ändern des Verhaltens "
+"von :class:`.HeaderRegistry` und schließlich die Hilfsklassen, die die aus "
+"strukturierten Headern geparsten Daten darstellen."
 
 #: ../../library/email.headerregistry.rst:41
 msgid ""
@@ -74,10 +97,14 @@ msgid ""
 "the :attr:`~email.policy.EmailPolicy.header_factory` call.  The string value "
 "of any header object is the *value* fully decoded to a string."
 msgstr ""
+"*name* und *value* werden aus dem Aufruf "
+"von :attr:`~email.policy.EmailPolicy.header_factory` an ``BaseHeader`` "
+"übergeben. Der String-Wert jedes Header-Objekts ist *value*, vollständig in "
+"einen String dekodiert."
 
 #: ../../library/email.headerregistry.rst:45
 msgid "This base class defines the following read-only properties:"
-msgstr ""
+msgstr "Diese Basisklasse definiert folgende schreibgeschützte Properties:"
 
 #: ../../library/email.headerregistry.rst:50
 msgid ""
@@ -86,6 +113,10 @@ msgid ""
 "the :attr:`~email.policy.EmailPolicy.header_factory` call for *name*; that "
 "is, case is preserved."
 msgstr ""
+"Der Name des Headers (der Teil des Feldes vor dem ':'). Das ist genau der "
+"Wert, der beim Aufruf von :attr:`~email.policy.EmailPolicy.header_factory` "
+"für *name* übergeben wurde, die Groß- und Kleinschreibung bleibt also "
+"erhalten."
 
 #: ../../library/email.headerregistry.rst:58
 msgid ""
@@ -94,6 +125,10 @@ msgid ""
 "complete about detecting compliance issues.  See the :mod:`~email.errors` "
 "module for a discussion of the types of defects that may be reported."
 msgstr ""
+"Ein Tupel von :exc:`~email.errors.HeaderDefect`-Instanzen, die beim Parsen "
+"gefundene Verstöße gegen die RFC melden. Das E-Mail-Paket versucht, Verstöße "
+"möglichst vollständig zu erkennen. Eine Erörterung der Arten von Defekten, "
+"die gemeldet werden können, findest du im Modul :mod:`~email.errors`."
 
 #: ../../library/email.headerregistry.rst:66
 msgid ""
@@ -102,6 +137,10 @@ msgid ""
 "attribute is ``None``; it is expected that specialized header classes will "
 "override this value as needed."
 msgstr ""
+"Die maximale Anzahl von Headern dieses Typs, die denselben ``name`` haben "
+"dürfen. Ein Wert von ``None`` bedeutet unbegrenzt. Der Wert dieses Attributs "
+"in ``BaseHeader`` ist ``None``. Es wird erwartet, dass spezialisierte Header-"
+"Klassen diesen Wert bei Bedarf überschreiben."
 
 #: ../../library/email.headerregistry.rst:71
 msgid ""
@@ -109,6 +148,9 @@ msgid ""
 "email library code and should not in general be called by application "
 "programs:"
 msgstr ""
+"``BaseHeader`` stellt außerdem die folgende Methode bereit, die vom Code der "
+"E-Mail-Bibliothek aufgerufen wird und im Allgemeinen nicht von "
+"Anwendungsprogrammen aufgerufen werden sollte:"
 
 #: ../../library/email.headerregistry.rst:77
 msgid ""
@@ -119,6 +161,13 @@ msgid ""
 "If :attr:`~email.policy.EmailPolicy.utf8` is ``False``, non-ASCII data will "
 "be :rfc:`2047` encoded."
 msgstr ""
+"Gibt einen String zurück, der die "
+"nötigen :attr:`~email.policy.Policy.linesep`-Zeichen enthält, um den Header "
+"gemäß *policy* korrekt umzubrechen. "
+"Ein :attr:`~email.policy.Policy.cte_type` von ``8bit`` wird wie ``7bit`` "
+"behandelt, da Header keine beliebigen Binärdaten enthalten dürfen. "
+"Ist :attr:`~email.policy.EmailPolicy.utf8` ``False``, werden Nicht-ASCII-"
+"Daten nach :rfc:`2047` kodiert."
 
 #: ../../library/email.headerregistry.rst:85
 msgid ""
@@ -128,10 +177,15 @@ msgid ""
 "specialized class provide a :func:`classmethod` named ``parse``.  This "
 "method is called as follows::"
 msgstr ""
+"``BaseHeader`` allein kann nicht verwendet werden, um ein Header-Objekt zu "
+"erzeugen. Es definiert ein Protokoll, an dem jeder spezialisierte Header "
+"mitwirkt, um das Header-Objekt zu erzeugen. Konkret verlangt ``BaseHeader``, "
+"dass die spezialisierte Klasse eine :func:`classmethod` namens ``parse`` "
+"bereitstellt. Diese Methode wird so aufgerufen::"
 
 #: ../../library/email.headerregistry.rst:91
 msgid "parse(string, kwds)"
-msgstr ""
+msgstr "parse(string, kwds)"
 
 #: ../../library/email.headerregistry.rst:93
 msgid ""
@@ -146,6 +200,17 @@ msgid ""
 "handle all valid Unicode characters as well so that it can parse un-encoded "
 "header values."
 msgstr ""
+"``kwds`` ist ein Dictionary mit einem vorinitialisierten Schlüssel, "
+"``defects``. ``defects`` ist eine leere Liste. Die Methode parse sollte "
+"gefundene Defekte an diese Liste anhängen. Bei der Rückkehr *muss* das "
+"Dictionary ``kwds`` Werte für mindestens die Schlüssel ``decoded``, "
+"``defects`` und ``parse_tree`` enthalten. ``decoded`` sollte der String-Wert "
+"des Headers sein (also der vollständig in einen String dekodierte Header-"
+"Wert). ``parse_tree`` wird auf den Parse-Baum gesetzt, der beim Parsen des "
+"Headers entsteht. Die Methode parse sollte davon ausgehen, dass *string* "
+"Teile mit Content-Transfer-Encoding enthalten kann, aber auch alle gültigen "
+"Unicode-Zeichen korrekt behandeln, damit sie nicht kodierte Header-Werte "
+"parsen kann."
 
 #: ../../library/email.headerregistry.rst:103
 msgid ""
@@ -154,6 +219,11 @@ msgid ""
 "method if it wishes to set additional attributes beyond those provided by "
 "``BaseHeader`` itself.  Such an ``init`` method should look like this::"
 msgstr ""
+"``__new__`` von ``BaseHeader`` erzeugt dann die Header-Instanz und ruft "
+"deren Methode ``init`` auf. Die spezialisierte Klasse muss nur dann eine "
+"Methode ``init`` bereitstellen, wenn sie zusätzliche Attribute über die von "
+"``BaseHeader`` selbst bereitgestellten hinaus setzen will. Eine solche "
+"Methode ``init`` sollte so aussehen::"
 
 #: ../../library/email.headerregistry.rst:108
 msgid ""
@@ -161,6 +231,9 @@ msgid ""
 "    self._myattr = kw.pop('myattr')\n"
 "    super().init(*args, **kw)"
 msgstr ""
+"def init(self, /, *args, **kw):\n"
+"    self._myattr = kw.pop('myattr')\n"
+"    super().init(*args, **kw)"
 
 #: ../../library/email.headerregistry.rst:112
 msgid ""
@@ -168,6 +241,10 @@ msgid ""
 "dictionary should be removed and handled, and the remaining contents of "
 "``kw`` (and ``args``) passed to the ``BaseHeader`` ``init`` method."
 msgstr ""
+"Das heißt, alles Zusätzliche, das die spezialisierte Klasse in das "
+"Dictionary ``kwds`` legt, sollte entfernt und behandelt werden, und der "
+"übrige Inhalt von ``kw`` (und ``args``) wird an die Methode ``init`` von "
+"``BaseHeader`` übergeben."
 
 #: ../../library/email.headerregistry.rst:119
 msgid ""
@@ -176,6 +253,10 @@ msgid ""
 "The classic example of an unstructured header is the :mailheader:`Subject` "
 "header."
 msgstr ""
+"Ein „unstrukturierter“ Header ist in :rfc:`5322` der Standardtyp von "
+"Headern. Jeder Header ohne festgelegte Syntax wird als unstrukturiert "
+"behandelt. Das klassische Beispiel für einen unstrukturierten Header ist der "
+"Header :mailheader:`Subject`."
 
 #: ../../library/email.headerregistry.rst:124
 msgid ""
@@ -189,10 +270,20 @@ msgid ""
 "words.  Defects are registered in such cases, as well as defects for issues "
 "such as invalid characters within the encoded words or the non-encoded text."
 msgstr ""
+"In :rfc:`5322` ist ein unstrukturierter Header eine Folge beliebigen Textes "
+"im ASCII-Zeichensatz. :rfc:`2047` hat jedoch einen mit :rfc:`5322` "
+"kompatiblen Mechanismus, um Nicht-ASCII-Text in einem Header-Wert als ASCII-"
+"Zeichen zu kodieren. Wird dem Konstruktor ein *value* mit kodierten Wörtern "
+"übergeben, wandelt der Parser von ``UnstructuredHeader`` solche kodierten "
+"Wörter gemäß den Regeln von :rfc:`2047` für unstrukturierten Text in einen "
+"String um. Der Parser versucht mit Heuristiken, bestimmte nicht konforme "
+"kodierte Wörter zu dekodieren. In solchen Fällen werden Defekte registriert, "
+"ebenso bei Problemen wie ungültigen Zeichen in den kodierten Wörtern oder im "
+"nicht kodierten Text."
 
 #: ../../library/email.headerregistry.rst:134
 msgid "This header type provides no additional attributes."
-msgstr ""
+msgstr "Dieser Header-Typ stellt keine zusätzlichen Attribute bereit."
 
 #: ../../library/email.headerregistry.rst:139
 msgid ""
@@ -201,11 +292,14 @@ msgid ""
 "recognizing a number of variant forms that are sometimes found \"in the "
 "wild\"."
 msgstr ""
+":rfc:`5322` legt ein sehr genaues Format für Datumsangaben in E-Mail-Headern "
+"fest. Der Parser von ``DateHeader`` erkennt dieses Datumsformat sowie eine "
+"Reihe von Varianten, die man manchmal „in freier Wildbahn“ antrifft."
 
 #: ../../library/email.headerregistry.rst:144
 #: ../../library/email.headerregistry.rst:186
 msgid "This header type provides the following additional attributes:"
-msgstr ""
+msgstr "Dieser Header-Typ stellt folgende zusätzliche Attribute bereit:"
 
 #: ../../library/email.headerregistry.rst:148
 msgid ""
@@ -219,16 +313,27 @@ msgid ""
 "``datetime`` that uses :class:`datetime.timezone` to record the timezone "
 "offset."
 msgstr ""
+"Lässt sich der Header-Wert als gültiges Datum in der einen oder anderen Form "
+"erkennen, enthält dieses Attribut eine :class:`~datetime.datetime`-Instanz, "
+"die dieses Datum darstellt. Ist die Zeitzone des eingegebenen Datums als "
+"``-0000`` angegeben (es ist also UTC, enthält aber keine Information über "
+"die Quellzeitzone), ist :attr:`.datetime` ein "
+"naives :class:`~datetime.datetime`. Wird ein bestimmter Zeitzonen-Offset "
+"gefunden (einschließlich ``+0000``), enthält :attr:`.datetime` ein bewusstes "
+"(aware) ``datetime``, das den Zeitzonen-Offset "
+"mit :class:`datetime.timezone` festhält."
 
 #: ../../library/email.headerregistry.rst:158
 msgid ""
 "The ``decoded`` value of the header is determined by formatting the "
 "``datetime`` according to the :rfc:`5322` rules; that is, it is set to::"
 msgstr ""
+"Der ``decoded``-Wert des Headers ergibt sich durch Formatieren des "
+"``datetime`` gemäß den Regeln von :rfc:`5322`, er wird also gesetzt auf::"
 
 #: ../../library/email.headerregistry.rst:161
 msgid "email.utils.format_datetime(self.datetime)"
-msgstr ""
+msgstr "email.utils.format_datetime(self.datetime)"
 
 #: ../../library/email.headerregistry.rst:163
 msgid ""
@@ -236,10 +341,13 @@ msgid ""
 "instance.  This means, for example, that the following code is valid and "
 "does what one would expect::"
 msgstr ""
+"Beim Erzeugen eines ``DateHeader`` kann *value* "
+"eine :class:`~datetime.datetime`-Instanz sein. Das bedeutet zum Beispiel, "
+"dass der folgende Code gültig ist und das Erwartete tut::"
 
 #: ../../library/email.headerregistry.rst:167
 msgid "msg['Date'] = datetime(2011, 7, 15, 21)"
-msgstr ""
+msgstr "msg['Date'] = datetime(2011, 7, 15, 21)"
 
 #: ../../library/email.headerregistry.rst:169
 msgid ""
@@ -248,22 +356,31 @@ msgid ""
 "more useful is to use the :func:`~email.utils.localtime` function from "
 "the :mod:`~email.utils` module::"
 msgstr ""
+"Da das ein naives ``datetime`` ist, wird es als UTC-Zeitstempel "
+"interpretiert, und der resultierende Wert hat die Zeitzone ``-0000``. Viel "
+"nützlicher ist es, die Funktion :func:`~email.utils.localtime` aus dem "
+"Modul :mod:`~email.utils` zu verwenden::"
 
 #: ../../library/email.headerregistry.rst:174
 msgid "msg['Date'] = utils.localtime()"
-msgstr ""
+msgstr "msg['Date'] = utils.localtime()"
 
 #: ../../library/email.headerregistry.rst:176
 msgid ""
 "This example sets the date header to the current time and date using the "
 "current timezone offset."
 msgstr ""
+"Dieses Beispiel setzt den Datums-Header auf die aktuelle Uhrzeit und das "
+"aktuelle Datum mit dem aktuellen Zeitzonen-Offset."
 
 #: ../../library/email.headerregistry.rst:182
 msgid ""
 "Address headers are one of the most complex structured header types. The "
 "``AddressHeader`` class provides a generic interface to any address header."
 msgstr ""
+"Adress-Header gehören zu den komplexesten strukturierten Header-Typen. Die "
+"Klasse ``AddressHeader`` bietet eine allgemeine Schnittstelle zu jedem "
+"Adress-Header."
 
 #: ../../library/email.headerregistry.rst:191
 msgid ""
@@ -272,6 +389,10 @@ msgid ""
 "in this list as single-address ``Groups`` whose :attr:`~.Group.display_name` "
 "is ``None``."
 msgstr ""
+"Ein Tupel von :class:`.Group`-Objekten, die die im Header-Wert gefundenen "
+"Adressen und Gruppen kodieren. Adressen, die nicht Teil einer Gruppe sind, "
+"werden in dieser Liste als ``Groups`` mit einer einzelnen Adresse "
+"dargestellt, deren :attr:`~.Group.display_name` ``None`` ist."
 
 #: ../../library/email.headerregistry.rst:199
 msgid ""
@@ -281,6 +402,11 @@ msgid ""
 "point where the group occurs in the value (that is, the list of addresses is "
 "\"flattened\" into a one dimensional list)."
 msgstr ""
+"Ein Tupel von :class:`.Address`-Objekten, die alle einzelnen Adressen aus "
+"dem Header-Wert kodieren. Enthält der Header-Wert Gruppen, werden die "
+"einzelnen Adressen der Gruppe an der Stelle in die Liste aufgenommen, an der "
+"die Gruppe im Wert vorkommt (die Liste der Adressen wird also zu einer "
+"eindimensionalen Liste „abgeflacht“)."
 
 #: ../../library/email.headerregistry.rst:205
 msgid ""
@@ -290,6 +416,11 @@ msgid ""
 "the :class:`str` value of the elements of the ``groups`` attribute with ``', "
 "'``."
 msgstr ""
+"Im ``decoded``-Wert des Headers sind alle kodierten Wörter in einen String "
+"dekodiert. Mit :class:`~encodings.idna` kodierte Domainnamen werden "
+"ebenfalls in einen String dekodiert. Der ``decoded``-Wert entsteht "
+"durch :ref:`Verbinden <meth-str-join>` der :class:`str`-Werte der Elemente "
+"des Attributs ``groups`` mit ``', '``."
 
 #: ../../library/email.headerregistry.rst:211
 msgid ""
@@ -299,11 +430,19 @@ msgid ""
 "allows an address list to be copied with groups intact by using the list "
 "obtained from the ``groups`` attribute of the source header."
 msgstr ""
+"Zum Setzen des Werts eines Adress-Headers kann eine Liste "
+"von :class:`.Address`- und :class:`.Group`-Objekten in beliebiger "
+"Kombination verwendet werden. ``Group``-Objekte, deren ``display_name`` "
+"``None`` ist, werden als einzelne Adressen interpretiert. So lässt sich eine "
+"Adressliste mit intakten Gruppen kopieren, indem man die Liste aus dem "
+"Attribut ``groups`` des Quell-Headers verwendet."
 
 #: ../../library/email.headerregistry.rst:220
 msgid ""
 "A subclass of :class:`.AddressHeader` that adds one additional attribute:"
 msgstr ""
+"Eine Unterklasse von :class:`.AddressHeader`, die ein zusätzliches Attribut "
+"hinzufügt:"
 
 #: ../../library/email.headerregistry.rst:226
 msgid ""
@@ -312,6 +451,10 @@ msgid ""
 "RFC under the default :mod:`~email.policy`), accessing this attribute will "
 "result in a :exc:`ValueError`."
 msgstr ""
+"Die einzelne Adresse, die der Header-Wert kodiert. Enthält der Header-Wert "
+"tatsächlich mehr als eine Adresse (was unter der "
+"Standard-:mod:`~email.policy` ein Verstoß gegen die RFC wäre), führt der "
+"Zugriff auf dieses Attribut zu einem :exc:`ValueError`."
 
 #: ../../library/email.headerregistry.rst:232
 msgid ""
@@ -319,6 +462,9 @@ msgid ""
 "``UniqueUnstructuredHeader``).  The only difference is that in the "
 "``Unique`` variant, :attr:`~.BaseHeader.max_count` is set to 1."
 msgstr ""
+"Viele der obigen Klassen haben auch eine ``Unique``-Variante (zum Beispiel "
+"``UniqueUnstructuredHeader``). Der einzige Unterschied ist, dass bei der "
+"``Unique``-Variante :attr:`~.BaseHeader.max_count` auf 1 gesetzt ist."
 
 #: ../../library/email.headerregistry.rst:239
 msgid ""
@@ -328,19 +474,24 @@ msgid ""
 "per :rfc:`2045`, then the header object will have non-``None`` values for "
 "the following attributes:"
 msgstr ""
+"Für den Header :mailheader:`MIME-Version` gibt es eigentlich nur einen "
+"gültigen Wert, nämlich ``1.0``. Um zukunftssicher zu sein, unterstützt diese "
+"Header-Klasse auch andere gültige Versionsnummern. Hat eine Versionsnummer "
+"einen gültigen Wert gemäß :rfc:`2045`, hat das Header-Objekt für folgende "
+"Attribute Werte ungleich ``None``:"
 
 #: ../../library/email.headerregistry.rst:247
 msgid ""
 "The version number as a string, with any whitespace and/or comments removed."
-msgstr ""
+msgstr "Die Versionsnummer als String, ohne Leerraum und/oder Kommentare."
 
 #: ../../library/email.headerregistry.rst:252
 msgid "The major version number as an integer"
-msgstr ""
+msgstr "Die Hauptversionsnummer als Ganzzahl"
 
 #: ../../library/email.headerregistry.rst:256
 msgid "The minor version number as an integer"
-msgstr ""
+msgstr "Die Nebenversionsnummer als Ganzzahl"
 
 #: ../../library/email.headerregistry.rst:261
 msgid ""
@@ -349,45 +500,60 @@ msgid ""
 "take a list of supplemental parameters, which have a common format. This "
 "class serves as a base for all the MIME headers that take parameters."
 msgstr ""
+"MIME-Header beginnen alle mit dem Präfix 'Content-'. Jeder Header hat einen "
+"bestimmten Wert, der bei der Klasse für diesen Header beschrieben ist. "
+"Manche können auch eine Liste zusätzlicher Parameter annehmen, die ein "
+"gemeinsames Format haben. Diese Klasse dient als Basis für alle MIME-Header, "
+"die Parameter annehmen."
 
 #: ../../library/email.headerregistry.rst:268
 msgid "A dictionary mapping parameter names to parameter values."
-msgstr ""
+msgstr "Ein Dictionary, das Parameternamen auf Parameterwerte abbildet."
 
 #: ../../library/email.headerregistry.rst:270
 msgid ""
 "It is now a :class:`frozendict` instead of a :class:`types.MappingProxyType`."
 msgstr ""
+"Es ist jetzt ein :class:`frozendict` statt "
+"eines :class:`types.MappingProxyType`."
 
 #: ../../library/email.headerregistry.rst:277
 msgid ""
 "A :class:`ParameterizedMIMEHeader` class that handles "
 "the :mailheader:`Content-Type` header."
 msgstr ""
+"Eine Klasse :class:`ParameterizedMIMEHeader`, die den "
+"Header :mailheader:`Content-Type` behandelt."
 
 #: ../../library/email.headerregistry.rst:282
 msgid "The content type string, in the form ``maintype/subtype``."
-msgstr ""
+msgstr "Der Content-Type-String in der Form ``maintype/subtype``."
 
 #: ../../library/email.headerregistry.rst:291
 msgid ""
 "A :class:`ParameterizedMIMEHeader` class that handles "
 "the :mailheader:`Content-Disposition` header."
 msgstr ""
+"Eine Klasse :class:`ParameterizedMIMEHeader`, die den "
+"Header :mailheader:`Content-Disposition` behandelt."
 
 #: ../../library/email.headerregistry.rst:296
 msgid "``inline`` and ``attachment`` are the only valid values in common use."
 msgstr ""
+"``inline`` und ``attachment`` sind die einzigen gültigen Werte, die "
+"gebräuchlich sind."
 
 #: ../../library/email.headerregistry.rst:301
 msgid "Handles the :mailheader:`Content-Transfer-Encoding` header."
-msgstr ""
+msgstr "Behandelt den Header :mailheader:`Content-Transfer-Encoding`."
 
 #: ../../library/email.headerregistry.rst:305
 msgid ""
 "Valid values are ``7bit``, ``8bit``, ``base64``, and ``quoted-printable``.  "
 "See :rfc:`2045` for more information."
 msgstr ""
+"Gültige Werte sind ``7bit``, ``8bit``, ``base64`` und ``quoted-printable``. "
+"Weitere Informationen findest du in :rfc:`2045`."
 
 #: ../../library/email.headerregistry.rst:314
 msgid ""
@@ -401,59 +567,68 @@ msgid ""
 "initialization.  *base_class* is always the last class in the generated "
 "class's :class:`~type.__bases__` list."
 msgstr ""
+"Das ist die Factory, die :class:`~email.policy.EmailPolicy` standardmäßig "
+"verwendet. ``HeaderRegistry`` baut die Klasse, mit der eine Header-Instanz "
+"erzeugt wird, dynamisch aus *base_class* und einer spezialisierten Klasse "
+"auf, die sie aus einer von ihr verwalteten Registry holt. Taucht ein Header-"
+"Name nicht in der Registry auf, wird die in *default_class* angegebene "
+"Klasse als spezialisierte Klasse verwendet. Ist *use_default_map* ``True`` "
+"(Standard), wird beim Initialisieren die Standardzuordnung von Header-Namen "
+"zu Klassen in die Registry kopiert. *base_class* ist immer die letzte Klasse "
+"in der Liste :class:`~type.__bases__` der erzeugten Klasse."
 
 #: ../../library/email.headerregistry.rst:324
 msgid "The default mappings are:"
-msgstr ""
+msgstr "Die Standardzuordnungen sind:"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "subject"
-msgstr ""
+msgstr "subject"
 
 #: ../../library/email.headerregistry.rst:326
 msgid "UniqueUnstructuredHeader"
-msgstr ""
+msgstr "UniqueUnstructuredHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "date"
-msgstr ""
+msgstr "date"
 
 #: ../../library/email.headerregistry.rst:327
 #: ../../library/email.headerregistry.rst:329
 msgid "UniqueDateHeader"
-msgstr ""
+msgstr "UniqueDateHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "resent-date"
-msgstr ""
+msgstr "resent-date"
 
 #: ../../library/email.headerregistry.rst:328
 msgid "DateHeader"
-msgstr ""
+msgstr "DateHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "orig-date"
-msgstr ""
+msgstr "orig-date"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "sender"
-msgstr ""
+msgstr "sender"
 
 #: ../../library/email.headerregistry.rst:330
 msgid "UniqueSingleAddressHeader"
-msgstr ""
+msgstr "UniqueSingleAddressHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "resent-sender"
-msgstr ""
+msgstr "resent-sender"
 
 #: ../../library/email.headerregistry.rst:331
 msgid "SingleAddressHeader"
-msgstr ""
+msgstr "SingleAddressHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "to"
-msgstr ""
+msgstr "to"
 
 #: ../../library/email.headerregistry.rst:332
 #: ../../library/email.headerregistry.rst:334
@@ -461,90 +636,90 @@ msgstr ""
 #: ../../library/email.headerregistry.rst:338
 #: ../../library/email.headerregistry.rst:340
 msgid "UniqueAddressHeader"
-msgstr ""
+msgstr "UniqueAddressHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "resent-to"
-msgstr ""
+msgstr "resent-to"
 
 #: ../../library/email.headerregistry.rst:333
 #: ../../library/email.headerregistry.rst:335
 #: ../../library/email.headerregistry.rst:337
 #: ../../library/email.headerregistry.rst:339
 msgid "AddressHeader"
-msgstr ""
+msgstr "AddressHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "cc"
-msgstr ""
+msgstr "cc"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "resent-cc"
-msgstr ""
+msgstr "resent-cc"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "bcc"
-msgstr ""
+msgstr "bcc"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "resent-bcc"
-msgstr ""
+msgstr "resent-bcc"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "from"
-msgstr "aus"
+msgstr "from"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "resent-from"
-msgstr ""
+msgstr "resent-from"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "reply-to"
-msgstr ""
+msgstr "reply-to"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "mime-version"
-msgstr ""
+msgstr "mime-version"
 
 #: ../../library/email.headerregistry.rst:341
 msgid "MIMEVersionHeader"
-msgstr ""
+msgstr "MIMEVersionHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "content-type"
-msgstr ""
+msgstr "content-type"
 
 #: ../../library/email.headerregistry.rst:342
 msgid "ContentTypeHeader"
-msgstr ""
+msgstr "ContentTypeHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "content-disposition"
-msgstr ""
+msgstr "content-disposition"
 
 #: ../../library/email.headerregistry.rst:343
 msgid "ContentDispositionHeader"
-msgstr ""
+msgstr "ContentDispositionHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "content-transfer-encoding"
-msgstr ""
+msgstr "content-transfer-encoding"
 
 #: ../../library/email.headerregistry.rst:344
 msgid "ContentTransferEncodingHeader"
-msgstr ""
+msgstr "ContentTransferEncodingHeader"
 
 #: ../../library/email.headerregistry.rst:0
 msgid "message-id"
-msgstr ""
+msgstr "message-id"
 
 #: ../../library/email.headerregistry.rst:345
 msgid "MessageIDHeader"
-msgstr ""
+msgstr "MessageIDHeader"
 
 #: ../../library/email.headerregistry.rst:347
 msgid "``HeaderRegistry`` has the following methods:"
-msgstr ""
+msgstr "``HeaderRegistry`` hat folgende Methoden:"
 
 #: ../../library/email.headerregistry.rst:352
 msgid ""
@@ -553,10 +728,15 @@ msgid ""
 "along with *base_class*, to create the class used to instantiate headers "
 "that match *name*."
 msgstr ""
+"*name* ist der Name des zuzuordnenden Headers. Er wird in der Registry in "
+"Kleinbuchstaben umgewandelt. *cls* ist die spezialisierte Klasse, aus der "
+"zusammen mit *base_class* die Klasse erzeugt wird, mit der Header "
+"instanziiert werden, die zu *name* passen."
 
 #: ../../library/email.headerregistry.rst:360
 msgid "Construct and return a class to handle creating a *name* header."
 msgstr ""
+"Baut eine Klasse zur Erzeugung eines Headers *name* auf und gibt sie zurück."
 
 #: ../../library/email.headerregistry.rst:365
 msgid ""
@@ -566,6 +746,11 @@ msgid ""
 "class's constructor, passing it the same argument list, and finally returns "
 "the class instance created thereby."
 msgstr ""
+"Holt den zu *name* gehörenden spezialisierten Header aus der Registry (wobei "
+"*default_class* verwendet wird, wenn *name* nicht in der Registry vorkommt) "
+"und kombiniert ihn mit *base_class* zu einer Klasse, ruft den Konstruktor "
+"der erzeugten Klasse mit derselben Argumentliste auf und gibt schließlich "
+"die so erzeugte Klasseninstanz zurück."
 
 #: ../../library/email.headerregistry.rst:372
 msgid ""
@@ -573,30 +758,38 @@ msgid ""
 "structured headers and can, in general, be used by an application program to "
 "construct structured values to assign to specific headers."
 msgstr ""
+"Die folgenden Klassen dienen dazu, aus strukturierten Headern geparste Daten "
+"darzustellen, und können im Allgemeinen von Anwendungsprogrammen verwendet "
+"werden, um strukturierte Werte zu erzeugen, die bestimmten Headern "
+"zugewiesen werden."
 
 #: ../../library/email.headerregistry.rst:379
 msgid ""
 "The class used to represent an email address.  The general form of an "
 "address is::"
 msgstr ""
+"Die Klasse, mit der eine E-Mail-Adresse dargestellt wird. Die allgemeine "
+"Form einer Adresse ist::"
 
 #: ../../library/email.headerregistry.rst:382
 msgid "[display_name] <username@domain>"
-msgstr ""
+msgstr "[display_name] <username@domain>"
 
 #: ../../library/email.headerregistry.rst:384
 msgid "or::"
-msgstr ""
+msgstr "oder::"
 
 #: ../../library/email.headerregistry.rst:386
 msgid "username@domain"
-msgstr ""
+msgstr "username@domain"
 
 #: ../../library/email.headerregistry.rst:388
 msgid ""
 "where each part must conform to specific syntax rules spelled out "
 "in :rfc:`5322`."
 msgstr ""
+"wobei jeder Teil bestimmten, in :rfc:`5322` festgelegten Syntaxregeln "
+"entsprechen muss."
 
 #: ../../library/email.headerregistry.rst:391
 msgid ""
@@ -607,6 +800,12 @@ msgid ""
 "will be property encoded when serialized.  However, per the RFCs, Unicode is "
 "*not* allowed in the username portion of the address."
 msgstr ""
+"Zur Bequemlichkeit kann statt *username* und *domain* auch *addr_spec* "
+"angegeben werden, dann werden *username* und *domain* aus *addr_spec* "
+"geparst. Ein *addr_spec* muss ein gemäß RFC korrekt maskierter String sein, "
+"andernfalls löst ``Address`` einen Fehler aus. Unicode-Zeichen sind erlaubt "
+"und werden beim Serialisieren korrekt kodiert. Gemäß den RFCs ist Unicode im "
+"Benutzernamen-Teil der Adresse aber *nicht* erlaubt."
 
 #: ../../library/email.headerregistry.rst:400
 msgid ""
@@ -614,20 +813,25 @@ msgid ""
 "If the address does not have a display name, this attribute will be an empty "
 "string."
 msgstr ""
+"Der Anzeigename der Adresse, falls vorhanden, ohne jede Maskierung. Hat die "
+"Adresse keinen Anzeigenamen, ist dieses Attribut ein leerer String."
 
 #: ../../library/email.headerregistry.rst:406
 msgid "The ``username`` portion of the address, with all quoting removed."
-msgstr ""
+msgstr "Der ``username``-Teil der Adresse, ohne jede Maskierung."
 
 #: ../../library/email.headerregistry.rst:410
 msgid "The ``domain`` portion of the address."
-msgstr ""
+msgstr "Der ``domain``-Teil der Adresse."
 
 #: ../../library/email.headerregistry.rst:414
 msgid ""
 "The ``username@domain`` portion of the address, correctly quoted for use as "
 "a bare address (the second form shown above).  This attribute is not mutable."
 msgstr ""
+"Der ``username@domain``-Teil der Adresse, korrekt maskiert zur Verwendung "
+"als reine Adresse (die oben gezeigte zweite Form). Dieses Attribut ist nicht "
+"veränderbar."
 
 #: ../../library/email.headerregistry.rst:420
 msgid ""
@@ -635,6 +839,9 @@ msgid ""
 "to :rfc:`5322` rules, but with no Content Transfer Encoding of any non-ASCII "
 "characters."
 msgstr ""
+"Der ``str``-Wert des Objekts ist die gemäß den Regeln von :rfc:`5322` "
+"maskierte Adresse, aber ohne Content Transfer Encoding von Nicht-ASCII-"
+"Zeichen."
 
 #: ../../library/email.headerregistry.rst:424
 msgid ""
@@ -642,16 +849,21 @@ msgid ""
 "``username`` and ``domain`` are both the empty string (or ``None``), then "
 "the string value of the ``Address`` is ``<>``."
 msgstr ""
+"Zur Unterstützung von SMTP (:rfc:`5321`) behandelt ``Address`` einen "
+"Sonderfall: Sind ``username`` und ``domain`` beide leere Strings (oder "
+"``None``), ist der String-Wert der ``Address`` ``<>``."
 
 #: ../../library/email.headerregistry.rst:431
 msgid ""
 "The class used to represent an address group.  The general form of an "
 "address group is::"
 msgstr ""
+"Die Klasse, mit der eine Adressgruppe dargestellt wird. Die allgemeine Form "
+"einer Adressgruppe ist::"
 
 #: ../../library/email.headerregistry.rst:434
 msgid "display_name: [address-list];"
-msgstr ""
+msgstr "display_name: [address-list];"
 
 #: ../../library/email.headerregistry.rst:436
 msgid ""
@@ -660,6 +872,11 @@ msgid ""
 "single addresses that are not part of a group by setting *display_name* to "
 "``None`` and providing a list of the single address as *addresses*."
 msgstr ""
+"Zur Bequemlichkeit bei der Verarbeitung von Adresslisten, die aus einer "
+"Mischung von Gruppen und Einzeladressen bestehen, kann ein ``Group`` auch "
+"Einzeladressen darstellen, die nicht Teil einer Gruppe sind. Dazu wird "
+"*display_name* auf ``None`` gesetzt und als *addresses* eine Liste mit der "
+"Einzeladresse übergeben."
 
 #: ../../library/email.headerregistry.rst:443
 msgid ""
@@ -667,12 +884,17 @@ msgid ""
 "one ``Address`` in ``addresses``, then the ``Group`` represents a single "
 "address that is not in a group."
 msgstr ""
+"Der ``display_name`` der Gruppe. Ist er ``None`` und gibt es in "
+"``addresses`` genau eine ``Address``, stellt die ``Group`` eine "
+"Einzeladresse dar, die in keiner Gruppe ist."
 
 #: ../../library/email.headerregistry.rst:449
 msgid ""
 "A possibly empty tuple of :class:`.Address` objects representing the "
 "addresses in the group."
 msgstr ""
+"Ein möglicherweise leeres Tupel von :class:`.Address`-Objekten, die die "
+"Adressen der Gruppe darstellen."
 
 #: ../../library/email.headerregistry.rst:454
 msgid ""
@@ -682,6 +904,10 @@ msgid ""
 "``addresses`` list, the ``str`` value will be the same as the ``str`` of "
 "that single ``Address``."
 msgstr ""
+"Der ``str``-Wert einer ``Group`` ist gemäß :rfc:`5322` formatiert, aber ohne "
+"Content Transfer Encoding von Nicht-ASCII-Zeichen. Ist ``display_name`` None "
+"und gibt es in der Liste ``addresses`` eine einzige ``Address``, ist der "
+"``str``-Wert derselbe wie der ``str`` dieser einzelnen ``Address``."
 
 #: ../../library/email.headerregistry.rst:462
 msgid "Footnotes"
@@ -691,3 +917,5 @@ msgstr "Fußnoten"
 msgid ""
 "Originally added in 3.3 as a :term:`provisional module <provisional package>`"
 msgstr ""
+"Ursprünglich in 3.3 als :term:`vorläufiges Modul <provisional package>` "
+"hinzugefügt"
