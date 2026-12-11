@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 18:11+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/poplib.rst:2
 msgid ":mod:`!poplib` --- POP3 protocol client"
-msgstr ""
+msgstr ":mod:`!poplib` --- POP3-Protokoll-Client"
 
 #: ../../library/poplib.rst:7
 msgid "**Source code:** :source:`Lib/poplib.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/poplib.py`"
 
 #: ../../library/poplib.rst:13
 msgid ""
@@ -33,6 +36,13 @@ msgid ""
 "introduced in :rfc:`2595` to enable encrypted communication on an already "
 "established connection."
 msgstr ""
+"Dieses Modul definiert eine Klasse :class:`POP3`, die eine Verbindung zu "
+"einem POP3-Server kapselt und das Protokoll gemäß :rfc:`1939` implementiert. "
+"Die Klasse :class:`POP3` unterstützt sowohl den minimalen als auch den "
+"optionalen Befehlssatz aus :rfc:`1939`. Außerdem unterstützt die "
+"Klasse :class:`POP3` den in :rfc:`2595` eingeführten Befehl ``STLS``, um auf "
+"einer bereits bestehenden Verbindung verschlüsselte Kommunikation zu "
+"aktivieren."
 
 #: ../../library/poplib.rst:19
 msgid ""
@@ -40,6 +50,9 @@ msgid ""
 "support for connecting to POP3 servers that use SSL as an underlying "
 "protocol layer."
 msgstr ""
+"Zusätzlich stellt dieses Modul eine Klasse :class:`POP3_SSL` bereit, die "
+"Verbindungen zu POP3-Servern unterstützt, die SSL als zugrunde liegende "
+"Protokollschicht verwenden."
 
 #: ../../library/poplib.rst:23
 msgid ""
@@ -49,20 +62,27 @@ msgid ""
 "the :class:`imaplib.IMAP4` class, as IMAP servers tend to be better "
 "implemented."
 msgstr ""
+"Beachte, dass POP3 zwar weit verbreitet, aber veraltet ist. Die Qualität der "
+"Implementierungen von POP3-Servern schwankt stark, und allzu viele sind "
+"recht schlecht. Unterstützt dein Mailserver IMAP, fährst du mit der "
+"Klasse :class:`imaplib.IMAP4` besser, da IMAP-Server meist besser "
+"implementiert sind."
 
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/poplib.rst:30
 msgid "The :mod:`!poplib` module provides two classes:"
-msgstr ""
+msgstr "Das Modul :mod:`!poplib` stellt zwei Klassen bereit:"
 
 #: ../../library/poplib.rst:35
 msgid ""
@@ -72,12 +92,19 @@ msgid ""
 "seconds for the connection attempt (if not specified, the global default "
 "timeout setting will be used)."
 msgstr ""
+"Diese Klasse implementiert das eigentliche POP3-Protokoll. Die Verbindung "
+"wird beim Initialisieren der Instanz hergestellt. Wird *port* weggelassen, "
+"wird der Standard-POP3-Port (110) verwendet. Der optionale Parameter "
+"*timeout* gibt einen Timeout in Sekunden für den Verbindungsversuch an "
+"(fehlt er, wird die globale Standardeinstellung für den Timeout verwendet)."
 
 #: ../../library/poplib.rst:41 ../../library/poplib.rst:63
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``poplib.connect`` with arguments "
 "``self``, ``host``, ``port``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``poplib.connect`` mit den "
+"Argumenten ``self``, ``host`` und ``port`` aus."
 
 #: ../../library/poplib.rst:43 ../../library/poplib.rst:45
 #: ../../library/poplib.rst:65 ../../library/poplib.rst:67
@@ -86,12 +113,17 @@ msgid ""
 "``poplib.putline`` with arguments ``self`` and ``line``, where ``line`` is "
 "the bytes about to be sent to the remote host."
 msgstr ""
+"Alle Befehle lösen ein :ref:`Audit-Ereignis <auditing>` ``poplib.putline`` "
+"mit den Argumenten ``self`` und ``line`` aus, wobei ``line`` die Bytes sind, "
+"die an den entfernten Host gesendet werden."
 
 #: ../../library/poplib.rst:49 ../../library/poplib.rst:79
 msgid ""
 "If the *timeout* parameter is set to be zero, it will raise "
 "a :class:`ValueError` to prevent the creation of a non-blocking socket."
 msgstr ""
+"Wird der Parameter *timeout* auf null gesetzt, wird ein :class:`ValueError` "
+"ausgelöst, um das Erzeugen eines nicht blockierenden Sockets zu verhindern."
 
 #: ../../library/poplib.rst:55
 msgid ""
@@ -103,10 +135,18 @@ msgid ""
 "single (potentially long-lived) structure.  Please read :ref:`ssl-security` "
 "for best practices."
 msgstr ""
+"Das ist eine Unterklasse von :class:`POP3`, die sich über einen SSL-"
+"verschlüsselten Socket mit dem Server verbindet. Wird *port* nicht "
+"angegeben, wird 995 verwendet, der Standardport für POP3 über SSL. *timeout* "
+"funktioniert wie beim Konstruktor von :class:`POP3`. *context* ist "
+"ein :class:`ssl.SSLContext`-Objekt, mit dem sich SSL-Konfigurationsoptionen, "
+"Zertifikate und private Schlüssel in einer einzigen (womöglich langlebigen) "
+"Struktur bündeln lassen. Bewährte Vorgehensweisen findest du unter :ref:`ssl-"
+"security`."
 
 #: ../../library/poplib.rst:71
 msgid "*context* parameter added."
-msgstr ""
+msgstr "Parameter *context* hinzugefügt."
 
 #: ../../library/poplib.rst:74
 msgid ""
@@ -114,14 +154,17 @@ msgid ""
 "with :attr:`ssl.SSLContext.check_hostname` and *Server Name Indication* "
 "(see :const:`ssl.HAS_SNI`)."
 msgstr ""
+"Die Klasse unterstützt jetzt die Prüfung des Hostnamens "
+"mit :attr:`ssl.SSLContext.check_hostname` und *Server Name Indication* "
+"(siehe :const:`ssl.HAS_SNI`)."
 
 #: ../../library/poplib.rst:83
 msgid "The deprecated *keyfile* and *certfile* parameters have been removed."
-msgstr ""
+msgstr "Die veralteten Parameter *keyfile* und *certfile* wurden entfernt."
 
 #: ../../library/poplib.rst:86
 msgid "One exception is defined as an attribute of the :mod:`!poplib` module:"
-msgstr ""
+msgstr "Als Attribut des Moduls :mod:`!poplib` ist eine Ausnahme definiert:"
 
 #: ../../library/poplib.rst:91
 msgid ""
@@ -129,20 +172,25 @@ msgid ""
 "module are not caught). The reason for the exception is passed to the "
 "constructor as a string."
 msgstr ""
+"Ausnahme, die bei allen Fehlern dieses Moduls ausgelöst wird (Fehler aus dem "
+"Modul :mod:`socket` werden nicht abgefangen). Der Grund für die Ausnahme "
+"wird dem Konstruktor als String übergeben."
 
 #: ../../library/poplib.rst:98
 msgid "Module :mod:`imaplib`"
-msgstr ""
+msgstr "Modul :mod:`imaplib`"
 
 #: ../../library/poplib.rst:99
 msgid "The standard Python IMAP module."
-msgstr ""
+msgstr "Das Standard-IMAP-Modul von Python."
 
 #: ../../library/poplib.rst:101
 msgid ""
 "`Frequently Asked Questions About Fetchmail <http://www.catb.org/~esr/"
 "fetchmail/fetchmail-FAQ.html>`_"
 msgstr ""
+"`Häufig gestellte Fragen zu Fetchmail <http://www.catb.org/~esr/fetchmail/"
+"fetchmail-FAQ.html>`_"
 
 #: ../../library/poplib.rst:102
 msgid ""
@@ -150,20 +198,25 @@ msgid ""
 "POP3 server variations and RFC noncompliance that may be useful if you need "
 "to write an application based on the POP protocol."
 msgstr ""
+"Die FAQ zum POP/IMAP-Client :program:`fetchmail` sammelt Informationen über "
+"Abweichungen von POP3-Servern und Verstöße gegen die RFCs, die nützlich sein "
+"können, wenn du eine Anwendung auf Basis des POP-Protokolls schreiben musst."
 
 #: ../../library/poplib.rst:110
 msgid "POP3 Objects"
-msgstr ""
+msgstr "POP3-Objekte"
 
 #: ../../library/poplib.rst:112
 msgid ""
 "All POP3 commands are represented by methods of the same name, in lowercase; "
 "most return the response text sent by the server."
 msgstr ""
+"Alle POP3-Befehle werden durch gleichnamige Methoden in Kleinbuchstaben "
+"dargestellt. Die meisten geben den vom Server gesendeten Antworttext zurück."
 
 #: ../../library/poplib.rst:115
 msgid "A :class:`POP3` instance has the following methods:"
-msgstr ""
+msgstr "Eine :class:`POP3`-Instanz hat folgende Methoden:"
 
 #: ../../library/poplib.rst:120
 msgid ""
@@ -174,54 +227,78 @@ msgid ""
 "debugging output, logging each line sent and received on the control "
 "connection."
 msgstr ""
+"Setzt die Debug-Stufe der Instanz. Sie steuert die Menge der ausgegebenen "
+"Debug-Informationen. Der Standard ``0`` erzeugt keine Debug-Ausgabe. Ein "
+"Wert von ``1`` erzeugt eine mäßige Menge an Debug-Ausgabe, im Allgemeinen "
+"eine Zeile pro Anfrage. Ein Wert von ``2`` oder höher erzeugt die maximale "
+"Menge an Debug-Ausgabe und protokolliert jede auf der Steuerverbindung "
+"gesendete und empfangene Zeile."
 
 #: ../../library/poplib.rst:129
 msgid "Returns the greeting string sent by the POP3 server."
-msgstr ""
+msgstr "Gibt den vom POP3-Server gesendeten Begrüßungs-String zurück."
 
 #: ../../library/poplib.rst:134
 msgid ""
 "Query the server's capabilities as specified in :rfc:`2449`. Returns a "
 "dictionary in the form ``{'name': ['param'...]}``."
 msgstr ""
+"Fragt die Fähigkeiten des Servers gemäß :rfc:`2449` ab. Gibt ein Dictionary "
+"der Form ``{'name': ['param'...]}`` zurück."
 
 #: ../../library/poplib.rst:142
 msgid ""
 "Send user command, response should indicate that a password is required."
 msgstr ""
+"Sendet den Befehl user, die Antwort sollte anzeigen, dass ein Passwort "
+"erforderlich ist."
 
 #: ../../library/poplib.rst:147
 msgid ""
 "Send password, response includes message count and mailbox size. Note: the "
 "mailbox on the server is locked until :meth:`~POP3.quit` is called."
 msgstr ""
+"Sendet das Passwort, die Antwort enthält die Anzahl der Nachrichten und die "
+"Größe des Postfachs. Hinweis: Das Postfach auf dem Server ist gesperrt, "
+"bis :meth:`~POP3.quit` aufgerufen wird."
 
 #: ../../library/poplib.rst:153
 msgid "Use the more secure APOP authentication to log into the POP3 server."
 msgstr ""
+"Verwendet die sicherere APOP-Authentifizierung zur Anmeldung beim POP3-"
+"Server."
 
 #: ../../library/poplib.rst:158
 msgid ""
 "Use RPOP authentication (similar to UNIX r-commands) to log into POP3 server."
 msgstr ""
+"Verwendet RPOP-Authentifizierung (ähnlich den UNIX-r-Befehlen) zur Anmeldung "
+"beim POP3-Server."
 
 #: ../../library/poplib.rst:163
 msgid ""
 "Get mailbox status.  The result is a tuple of 2 integers: ``(message count, "
 "mailbox size)``."
 msgstr ""
+"Fragt den Status des Postfachs ab. Das Ergebnis ist ein Tupel aus 2 "
+"Ganzzahlen: ``(message count, mailbox size)``."
 
 #: ../../library/poplib.rst:169
 msgid ""
 "Request message list, result is in the form ``(response, ['mesg_num "
 "octets', ...], octets)``. If *which* is set, it is the message to list."
 msgstr ""
+"Fordert die Nachrichtenliste an, das Ergebnis hat die Form ``(response, "
+"['mesg_num octets', ...], octets)``. Ist *which* gesetzt, ist es die "
+"aufzulistende Nachricht."
 
 #: ../../library/poplib.rst:175
 msgid ""
 "Retrieve whole message number *which*, and set its seen flag. Result is in "
 "form ``(response, ['line', ...], octets)``."
 msgstr ""
+"Ruft die gesamte Nachricht mit der Nummer *which* ab und setzt ihr Gelesen-"
+"Flag. Das Ergebnis hat die Form ``(response, ['line', ...], octets)``."
 
 #: ../../library/poplib.rst:181
 msgid ""
@@ -229,18 +306,23 @@ msgid ""
 "actually performed until QUIT (the major exception is Eudora QPOP, which "
 "deliberately violates the RFCs by doing pending deletes on any disconnect)."
 msgstr ""
+"Markiert die Nachricht mit der Nummer *which* zum Löschen. Auf den meisten "
+"Servern werden Löschungen erst bei QUIT tatsächlich ausgeführt (die große "
+"Ausnahme ist Eudora QPOP, das absichtlich gegen die RFCs verstößt und "
+"ausstehende Löschungen bei jedem Verbindungsabbruch ausführt)."
 
 #: ../../library/poplib.rst:188
 msgid "Remove any deletion marks for the mailbox."
-msgstr ""
+msgstr "Entfernt alle Löschmarkierungen des Postfachs."
 
 #: ../../library/poplib.rst:193
 msgid "Do nothing.  Might be used as a keep-alive."
-msgstr ""
+msgstr "Tut nichts. Lässt sich als Keep-alive verwenden."
 
 #: ../../library/poplib.rst:198
 msgid "Signoff:  commit changes, unlock mailbox, drop connection."
 msgstr ""
+"Abmelden: Änderungen übernehmen, Postfach entsperren, Verbindung trennen."
 
 #: ../../library/poplib.rst:203
 msgid ""
@@ -248,6 +330,9 @@ msgid ""
 "header of message number *which*. Result is in form ``(response, "
 "['line', ...], octets)``."
 msgstr ""
+"Ruft den Nachrichten-Header und *howmuch* Zeilen der Nachricht nach dem "
+"Header der Nachricht mit der Nummer *which* ab. Das Ergebnis hat die Form "
+"``(response, ['line', ...], octets)``."
 
 #: ../../library/poplib.rst:207
 msgid ""
@@ -256,6 +341,11 @@ msgid ""
 "and is frequently broken in off-brand servers. Test this method by hand "
 "against the POP3 servers you will use before trusting it."
 msgstr ""
+"Der von dieser Methode verwendete POP3-Befehl TOP setzt anders als der "
+"Befehl RETR das Gelesen-Flag der Nachricht nicht. Leider ist TOP in den RFCs "
+"schlecht spezifiziert und bei No-Name-Servern häufig fehlerhaft. Teste diese "
+"Methode von Hand mit den POP3-Servern, die du verwenden wirst, bevor du dich "
+"darauf verlässt."
 
 #: ../../library/poplib.rst:215
 msgid ""
@@ -263,18 +353,27 @@ msgid ""
 "contains the unique id for that message in the form ``'response mesgnum "
 "uid``, otherwise result is list ``(response, ['mesgnum uid', ...], octets)``."
 msgstr ""
+"Gibt die Liste der Nachrichten-Digests (eindeutige IDs) zurück. Wird *which* "
+"angegeben, enthält das Ergebnis die eindeutige ID dieser Nachricht in der "
+"Form ``'response mesgnum uid``, andernfalls ist das Ergebnis die Liste "
+"``(response, ['mesgnum uid', ...], octets)``."
 
 #: ../../library/poplib.rst:222
 msgid ""
 "Try to switch to UTF-8 mode. Returns the server response if successful, "
 "raises :class:`error_proto` if not. Specified in :RFC:`6856`."
 msgstr ""
+"Versucht, in den UTF-8-Modus zu wechseln. Gibt bei Erfolg die Antwort des "
+"Servers zurück, löst andernfalls :class:`error_proto` aus. Spezifiziert "
+"in :RFC:`6856`."
 
 #: ../../library/poplib.rst:230
 msgid ""
 "Start a TLS session on the active connection as specified in :rfc:`2595`. "
 "This is only allowed before user authentication"
 msgstr ""
+"Startet auf der aktiven Verbindung eine TLS-Sitzung gemäß :rfc:`2595`. Das "
+"ist nur vor der Benutzerauthentifizierung erlaubt"
 
 #: ../../library/poplib.rst:233
 msgid ""
@@ -283,6 +382,10 @@ msgid ""
 "single (potentially long-lived) structure.  Please read :ref:`ssl-security` "
 "for best practices."
 msgstr ""
+"Der Parameter *context* ist ein :class:`ssl.SSLContext`-Objekt, mit dem sich "
+"SSL-Konfigurationsoptionen, Zertifikate und private Schlüssel in einer "
+"einzigen (womöglich langlebigen) Struktur bündeln lassen. Bewährte "
+"Vorgehensweisen findest du unter :ref:`ssl-security`."
 
 #: ../../library/poplib.rst:238
 msgid ""
@@ -290,22 +393,29 @@ msgid ""
 "via :attr:`ssl.SSLContext.check_hostname` and *Server Name Indication* "
 "(see :const:`ssl.HAS_SNI`)."
 msgstr ""
+"Diese Methode unterstützt die Prüfung des Hostnamens "
+"über :attr:`ssl.SSLContext.check_hostname` und *Server Name Indication* "
+"(siehe :const:`ssl.HAS_SNI`)."
 
 #: ../../library/poplib.rst:245
 msgid ""
 "Instances of :class:`POP3_SSL` have no additional methods. The interface of "
 "this subclass is identical to its parent."
 msgstr ""
+"Instanzen von :class:`POP3_SSL` haben keine zusätzlichen Methoden. Die "
+"Schnittstelle dieser Unterklasse ist mit der ihrer Elternklasse identisch."
 
 #: ../../library/poplib.rst:252
 msgid "POP3 Example"
-msgstr ""
+msgstr "POP3-Beispiel"
 
 #: ../../library/poplib.rst:254
 msgid ""
 "Here is a minimal example (without error checking) that opens a mailbox and "
 "retrieves and prints all messages::"
 msgstr ""
+"Hier ein minimales Beispiel (ohne Fehlerprüfung), das ein Postfach öffnet "
+"und alle Nachrichten abruft und ausgibt::"
 
 #: ../../library/poplib.rst:257
 msgid ""
@@ -319,16 +429,27 @@ msgid ""
 "    for j in M.retr(i+1)[1]:\n"
 "        print(j)"
 msgstr ""
+"import getpass, poplib\n"
+"\n"
+"M = poplib.POP3('localhost')\n"
+"M.user(getpass.getuser())\n"
+"M.pass_(getpass.getpass())\n"
+"numMessages = len(M.list()[1])\n"
+"for i in range(numMessages):\n"
+"    for j in M.retr(i+1)[1]:\n"
+"        print(j)"
 
 #: ../../library/poplib.rst:267
 msgid ""
 "At the end of the module, there is a test section that contains a more "
 "extensive example of usage."
 msgstr ""
+"Am Ende des Moduls gibt es einen Testabschnitt mit einem ausführlicheren "
+"Anwendungsbeispiel."
 
 #: ../../library/poplib.rst:9
 msgid "POP3"
-msgstr ""
+msgstr "POP3"
 
 #: ../../library/poplib.rst:9
 msgid "protocol"
