@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-07 06:35+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1498,15 +1498,14 @@ msgid "Return the number of unicode objects that have been interned."
 msgstr "Gibt die Anzahl der Unicode-Objekte zurück, die internalisiert wurden."
 
 #: ../../library/sys.rst:839
-#, fuzzy
 msgid ""
 "Return the major component of the Android API level that Python was built "
 "against, as an integer. For runtime version information, "
 "see :func:`platform.android_ver`."
 msgstr ""
-"Gibt die Build-Zeit-API-Stufe von Android als ganze Zahl zurück. Sie stellt "
-"die Mindestversion von Android dar, auf der dieser Build von Python laufen "
-"kann. Informationen zur Laufzeitversion siehe :func:`platform.android_ver`."
+"Gibt die Hauptkomponente der Android-API-Stufe, gegen die Python gebaut "
+"wurde, als ganze Zahl zurück. Informationen zur Laufzeitversion siehe "
+":func:`platform.android_ver`."
 
 #: ../../library/sys.rst:850
 msgid ""
@@ -1632,17 +1631,18 @@ msgid ""
 "``\"normal\"``: Respect :keyword:`lazy` and :attr:`module.__lazy_modules__`. "
 "This is the default mode."
 msgstr ""
+"``\"normal\"``: Berücksichtigt :keyword:`lazy` und "
+":attr:`module.__lazy_modules__`. Das ist der Standardmodus."
 
 #: ../../library/sys.rst:929 ../../library/sys.rst:1811
-#, fuzzy
 msgid "``\"all\"``: Make all eligible module-scope imports potentially lazy."
 msgstr ""
-"``\"all\"``: Alle Importe der obersten Ebene sind möglicherweise verzögert"
+"``\"all\"``: Macht alle geeigneten Importe auf Modulebene potenziell "
+"verzögert."
 
 #: ../../library/sys.rst:931 ../../library/sys.rst:1515
-#, fuzzy
 msgid "See also :func:`set_lazy_imports` and :ref:`lazy-imports`."
-msgstr "Siehe auch :func:`set_lazy_imports` und :pep:`810`."
+msgstr "Siehe auch :func:`set_lazy_imports` und :ref:`lazy-imports`."
 
 #: ../../library/sys.rst:938
 msgid ""
@@ -3137,13 +3137,12 @@ msgstr ""
 "auch :func:`get_int_max_str_digits`."
 
 #: ../../library/sys.rst:1806
-#, fuzzy
 msgid ""
 "Set the lazy import mode for the current interpreter. The *mode* parameter "
 "must be one of these strings:"
 msgstr ""
-"Setzt den globalen Modus für verzögerte Importe. Der Parameter *mode* muss "
-"eine der folgenden Zeichenketten sein:"
+"Setzt den Modus für verzögerte Importe des aktuellen Interpreters. Der "
+"Parameter *mode* muss eine dieser Zeichenketten sein:"
 
 #: ../../library/sys.rst:1813
 msgid ""
@@ -3151,6 +3150,10 @@ msgid ""
 "mode. A mode change applies to subsequent import statements. It does not "
 "resolve lazy import proxies from earlier statements."
 msgstr ""
+"Die :ref:`Einschränkungen für verzögerte Importe <lazy-imports>` gelten auch "
+"im Modus ``\"all\"``. Eine Änderung des Modus wirkt sich auf nachfolgende "
+"Import-Anweisungen aus. Sie löst keine Proxys verzögerter Importe aus "
+"früheren Anweisungen auf."
 
 #: ../../library/sys.rst:1817
 msgid ""
@@ -3172,9 +3175,8 @@ msgstr ""
 "den :func:`set_lazy_imports_filter` bereitstellt."
 
 #: ../../library/sys.rst:1825
-#, fuzzy
 msgid "See also :func:`get_lazy_imports` and :ref:`lazy-imports`."
-msgstr "Siehe auch :func:`get_lazy_imports` und :pep:`810`."
+msgstr "Siehe auch :func:`get_lazy_imports` und :ref:`lazy-imports`."
 
 #: ../../library/sys.rst:1832
 msgid ""
@@ -3194,12 +3196,11 @@ msgstr ""
 "sollte die folgende Signatur haben::"
 
 #: ../../library/sys.rst:1839
-#, fuzzy
 msgid ""
 "def filter(importing_module: str | None, imported_module: str,\n"
 "           fromlist: tuple[str, ...] | None) -> bool"
 msgstr ""
-"def filter(importing_module: str, imported_module: str,\n"
+"def filter(importing_module: str | None, imported_module: str,\n"
 "           fromlist: tuple[str, ...] | None) -> bool"
 
 #: ../../library/sys.rst:1842
@@ -3207,11 +3208,12 @@ msgid "The function is called with three positional arguments:"
 msgstr "Die Funktion wird mit drei Positionsargumenten aufgerufen:"
 
 #: ../../library/sys.rst:1844
-#, fuzzy
 msgid ""
 "*importing_module* is the name of the module that executes the import, or "
 "``None`` if its globals do not contain ``__name__``"
-msgstr "*importing_module* ist der Name des Moduls, das den Import durchführt"
+msgstr ""
+"*importing_module* ist der Name des Moduls, das den Import ausführt, oder "
+"``None``, wenn dessen globale Variablen kein ``__name__`` enthalten"
 
 #: ../../library/sys.rst:1846
 msgid ""
@@ -3243,6 +3245,10 @@ msgid ""
 "If the filter raises an exception, the exception propagates from that "
 "statement. The filter cannot make an otherwise eager import lazy."
 msgstr ""
+"Der Filter läuft, wenn die Import-Anweisung ausgeführt wird, noch vor dem "
+"Erzeugen des Proxys. Löst der Filter eine Ausnahme aus, wird sie von dieser "
+"Anweisung weitergegeben. Der Filter kann einen ansonsten sofort ausgeführten "
+"Import nicht verzögert machen."
 
 #: ../../library/sys.rst:1859
 msgid ""
@@ -3253,9 +3259,8 @@ msgstr ""
 "feinkörnige Kontrolle über das Verhalten verzögerter Importe brauchen."
 
 #: ../../library/sys.rst:1862
-#, fuzzy
 msgid "See also :func:`get_lazy_imports_filter` and :ref:`lazy-imports`."
-msgstr "Siehe auch :func:`get_lazy_imports_filter` und :pep:`810`."
+msgstr "Siehe auch :func:`get_lazy_imports_filter` und :ref:`lazy-imports`."
 
 #: ../../library/sys.rst:1873
 msgid ""

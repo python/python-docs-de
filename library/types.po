@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2026-10-23 22:10+0200\n"
-"Last-Translator: python-doc bot, 2025\n"
+"PO-Revision-Date: 2026-12-07 06:35+0100\n"
+"Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -574,12 +574,18 @@ msgid ""
 "module or an imported attribute until resolution. You cannot create "
 "instances of this type directly."
 msgstr ""
+"Der Typ von :ref:`Proxys verzögerter Importe <lazy-imports>`. Ein Proxy "
+"steht bis zur Auflösung für ein Modul oder ein importiertes Attribut. "
+"Instanzen dieses Typs lassen sich nicht direkt erzeugen."
 
 #: ../../library/types.rst:352
 msgid ""
 "A direct read of an imported global name resolves its proxy. Access "
 "through :func:`globals` or :attr:`module.__dict__` returns the proxy itself::"
 msgstr ""
+"Ein direktes Lesen eines importierten globalen Namens löst seinen Proxy auf. "
+"Ein Zugriff über :func:`globals` oder :attr:`module.__dict__` liefert den "
+"Proxy selbst::"
 
 #: ../../library/types.rst:356
 msgid ""
@@ -590,10 +596,16 @@ msgid ""
 "json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
 "isinstance(globals()[\"json\"], types.LazyImportType)  # False"
 msgstr ""
+"import types\n"
+"lazy import json\n"
+"\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # True\n"
+"json.dumps({\"key\": \"value\"})  # Löst den Import auf.\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # False"
 
 #: ../../library/types.rst:365
 msgid ":ref:`lazy-imports`"
-msgstr ""
+msgstr ":ref:`lazy-imports`"
 
 #: ../../library/types.rst:369
 msgid ""
@@ -601,12 +613,17 @@ msgid ""
 "method can leave the proxy in its namespace. To replace the proxy "
 "explicitly, assign the result to the imported name::"
 msgstr ""
+"Löst den verzögerten Import auf und gibt das importierte Modul bzw. Attribut "
+"zurück. Diese Methode kann den Proxy in seinem Namensraum belassen. Um den "
+"Proxy explizit zu ersetzen, weise das Ergebnis dem importierten Namen zu::"
 
 #: ../../library/types.rst:373
 msgid ""
 "lazy import json\n"
 "json = globals()[\"json\"].resolve()"
 msgstr ""
+"lazy import json\n"
+"json = globals()[\"json\"].resolve()"
 
 #: ../../library/types.rst:376
 msgid ""
@@ -614,6 +631,10 @@ msgid ""
 "does not store :func:`!resolve`'s result, relying on the import mechanism to "
 "use :attr:`sys.modules` to reuse modules that have already been imported."
 msgstr ""
+"Jeder Aufruf von :func:`!resolve` führt einen neuen Import durch. Der Proxy "
+"selbst speichert das Ergebnis von :func:`!resolve` nicht, sondern verlässt "
+"sich darauf, dass der Importmechanismus über :attr:`sys.modules` bereits "
+"importierte Module wiederverwendet."
 
 #: ../../library/types.rst:383
 msgid ""
@@ -872,12 +893,12 @@ msgid "Added support for an optional positional argument."
 msgstr "Unterstützung für ein wahlfreies Positionsargument hinzugefügt."
 
 #: ../../library/types.rst:539
-#, fuzzy
 msgid "Route attribute access on a class to :meth:`~object.__getattr__`."
-msgstr "Leitet Attributzugriff auf einer Klasse an __getattr__ weiter."
+msgstr ""
+"Leitet den Attributzugriff auf einer Klasse an :meth:`~object.__getattr__` "
+"weiter."
 
 #: ../../library/types.rst:541
-#, fuzzy
 msgid ""
 "This is a descriptor, used to define attributes that act differently when "
 "accessed through an instance and through a class.  Instance access remains "
@@ -888,8 +909,9 @@ msgstr ""
 "Das ist ein Deskriptor, mit dem Attribute definiert werden, die sich beim "
 "Zugriff über eine Instanz anders verhalten als beim Zugriff über eine "
 "Klasse. Der Zugriff über eine Instanz bleibt normal, der Zugriff auf ein "
-"Attribut über eine Klasse wird aber an die Methode __getattr__ der Klasse "
-"weitergeleitet. Das geschieht, indem ein AttributeError ausgelöst wird."
+"Attribut über eine Klasse wird aber an die Methode ``__getattr__`` der "
+"Klasse weitergeleitet. Das geschieht, indem ein :exc:`AttributeError` "
+"ausgelöst wird."
 
 #: ../../library/types.rst:546
 msgid ""

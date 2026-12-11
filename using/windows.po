@@ -10,8 +10,8 @@ msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2026-11-01 16:00+0100\n"
-"Last-Translator: python-doc bot, 2025\n"
+"PO-Revision-Date: 2026-12-07 06:35+0100\n"
+"Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -366,7 +366,6 @@ msgstr ""
 "$> py -V:3-arm64 ..."
 
 #: ../../using/windows.rst:164
-#, fuzzy
 msgid ""
 "Runtimes from other distributors may require the *company* to be included as "
 "well. It should be separated from the tag by a slash (either ``/`` or "
@@ -382,7 +381,8 @@ msgstr ""
 "Werts verkürzt werden. Die Angabe der Company ist freiwillig, wenn sie "
 "``PythonCore`` lautet, und die Angabe des Tags ist freiwillig (nicht aber "
 "die des Schrägstrichs), wenn du die neueste Veröffentlichung einer "
-"bestimmten Company möchtest."
+"bestimmten Company möchtest. Weitere Details zum Abgleich von Tags findest "
+"du unter :ref:`pymanager-tag-matching`."
 
 #: ../../using/windows.rst:173
 msgid ""
@@ -2189,7 +2189,7 @@ msgstr ""
 
 #: ../../using/windows.rst:997
 msgid "Tags and tag matching"
-msgstr ""
+msgstr "Tags und Abgleich von Tags"
 
 #: ../../using/windows.rst:999
 msgid ""
@@ -2198,6 +2198,10 @@ msgid ""
 "is well-defined, which may result in some small differences from previous "
 "versions."
 msgstr ""
+"Früher war das Verhalten dem hier beschriebenen sehr ähnlich, hatte aber "
+"deutlich mehr Inkonsistenzen. Wir haben es vereinheitlicht und dafür "
+"gesorgt, dass es wohldefiniert ist, was zu kleinen Unterschieden gegenüber "
+"früheren Versionen führen kann."
 
 #: ../../using/windows.rst:1005
 msgid ""
@@ -2206,16 +2210,23 @@ msgid ""
 "and ordering rules specific to the install manager. These rules do not "
 "change PEP 514's specification."
 msgstr ""
+"Tags kennzeichnen Python-Runtimes, die vom Python-Installationsmanager "
+"installiert, geändert oder gestartet werden können. Sie basieren auf "
+":pep:`514`, mit eigenen Regeln des Installationsmanagers für Abgleich und "
+"Sortierung. Diese Regeln ändern die Spezifikation von PEP 514 nicht."
 
 #: ../../using/windows.rst:1010
 msgid ""
 "A tag has three components: Company, Tag, and Platform. Each part is case-"
 "insensitive, but the exact comparison semantics vary."
 msgstr ""
+"Ein Tag hat drei Bestandteile: Company, Tag und Platform. Bei keinem Teil "
+"wird Groß- und Kleinschreibung unterschieden, die genaue Vergleichssemantik "
+"ist aber jeweils verschieden."
 
 #: ../../using/windows.rst:1013
 msgid "[<Company>/]<Tag>[-<Platform>]"
-msgstr ""
+msgstr "[<Company>/]<Tag>[-<Platform>]"
 
 #: ../../using/windows.rst:1017
 msgid ""
@@ -2224,6 +2235,11 @@ msgid ""
 "separates it from the Tag. When omitting Company, also omit any slash. In "
 "general, Company is matched as a prefix."
 msgstr ""
+"Die Company ist optional und standardmäßig ``PythonCore``. Sie darf "
+"Schrägstriche enthalten, die übrigen Teile nicht, daher trennt der letzte "
+"Schrägstrich oder Backslash sie vom Tag. Lässt du die Company weg, lass auch "
+"jeden Schrägstrich weg. Im Allgemeinen wird die Company als Präfix "
+"abgeglichen."
 
 #: ../../using/windows.rst:1022
 msgid ""
@@ -2233,6 +2249,11 @@ msgid ""
 "configuration or system in a way that is different from the rest of the tag. "
 "It also does not parse or compare as a number."
 msgstr ""
+"Das optionale Platform-Suffix ist eines der bekannten Plattform-Suffixe, "
+"derzeit ``-32``, ``-64`` oder ``-arm64``. Grob gesagt verhält sich das "
+"Platform-Suffix wie ein Teil des Tags, es kann aber auf andere Weise als der "
+"Rest des Tags aus der aktuellen Konfiguration oder dem System abgeleitet "
+"werden. Außerdem wird es nicht als Zahl geparst oder verglichen."
 
 #: ../../using/windows.rst:1028
 msgid ""
@@ -2244,6 +2265,14 @@ msgid ""
 "its primary tag may be used for installation and uninstallation (but not "
 "launch - it will be unlaunchable without any ``run-for`` tags)."
 msgstr ""
+"Runtimes haben ein primäres Tag und bieten mehrere weitere Tags für die "
+"Installation (``install-for``) und den Start (``run-for``). Ob die "
+"Installations- oder die Start-Tags betrachtet werden, hängt vom Kontext ab, "
+"aber beide Mengen dienen dazu, passende Runtimes herauszufiltern, aus denen "
+"dann mit komplexerer Logik die beste Option ausgewählt wird. Hat eine "
+"Runtime keine eigenen Tags, kann ihr primäres Tag für Installation und "
+"Deinstallation verwendet werden (nicht aber für den Start: Ohne "
+"``run-for``-Tags lässt sie sich nicht starten)."
 
 #: ../../using/windows.rst:1036
 msgid ""
@@ -2252,6 +2281,10 @@ msgid ""
 "the ``--online``/``--source`` options (to show install matches or launch "
 "matches)."
 msgstr ""
+"Du kannst dieses Verhalten mit ``py list`` beobachten, mit und ohne die "
+"Option ``--one`` (um den „besten“ bzw. alle Kandidaten anzuzeigen) und mit "
+"und ohne die Optionen ``--online``/``--source`` (um Treffer für die "
+"Installation bzw. den Start anzuzeigen)."
 
 #: ../../using/windows.rst:1040
 msgid ""
@@ -2262,6 +2295,13 @@ msgid ""
 "number, but any other text is considered a separate suffix. Without a serial "
 "number, an ``a``, ``b`` or ``rc`` suffix is also treated as text."
 msgstr ""
+"Tags sind keine Versionsnummern, numerische Folgen werden aber als "
+"Versionsnummern behandelt. Bindestriche teilen das Tag in Segmente, wobei "
+"jedes Segment entweder Text oder eine Versionsnummer mit Textsuffix ist. Zum "
+"Versionsnummern-Teil gehören auch Nummern, die auf ``a``, ``b`` oder ``rc`` "
+"gefolgt von einer laufenden Nummer enden, jeder andere Text gilt aber als "
+"eigenes Suffix. Ohne laufende Nummer wird ein Suffix ``a``, ``b`` oder "
+"``rc`` ebenfalls als Text behandelt."
 
 #: ../../using/windows.rst:1047
 msgid ""
@@ -2270,6 +2310,11 @@ msgid ""
 "both ``3.0`` and ``3.0.0``. Text is compared case-insensitively, and must "
 "match, so ``2024b`` is not equivalent to ``2024.0`` because ``'b' != ''``."
 msgstr ""
+"Grob gesagt werden Zahlen als numerische Versionen verglichen, ``3.10`` ist "
+"also größer als ``3.1``, ``3.14`` ist größer als ``3.14a1``, und ``3`` ist "
+"gleich ``3.0`` und ``3.0.0``. Text wird ohne Unterscheidung von Groß- und "
+"Kleinschreibung verglichen und muss übereinstimmen, daher ist ``2024b`` "
+"nicht gleichwertig zu ``2024.0``, weil ``'b' != ''``."
 
 #: ../../using/windows.rst:1054
 msgid ""
@@ -2280,6 +2325,12 @@ msgid ""
 "Unfortunately, we are obliged to explain how our implementation handles "
 "constraints, and this is the place for that explanation."
 msgstr ""
+"Schließe aus der Ausführlichkeit der folgenden Absätze über Einschränkungen "
+"(Constraints) nicht auf deren Bedeutung. Einschränkungen sind ein "
+"notwendiges Übel, und uns wäre lieber, niemand würde sich auf sie statt auf "
+"konkrete Tags verlassen, die für Herausgeber und Endbenutzer viel leichter "
+"nachvollziehbar sind. Leider müssen wir erklären, wie unsere Implementierung "
+"mit Einschränkungen umgeht, und hier ist der Ort dafür."
 
 #: ../../using/windows.rst:1061
 msgid ""
@@ -2290,6 +2341,13 @@ msgid ""
 "failure, while a non-equal version either succeeds or fails based on the "
 "constraint. Remaining segments in the matching tag are ignored."
 msgstr ""
+"Einschränkungen können mehrere Tags auswählen. Ein passendes Tag beginnt mit "
+"denselben Segmenten wie das einschränkende Tag, wobei Textsegmente gleich "
+"sind und numerische Segmente je nach Einschränkung darüber, darunter oder "
+"gleich liegen. Das erste ungleiche Segment bestimmt das Ergebnis: Ungleicher "
+"Text führt zum Fehlschlag, eine ungleiche Version dagegen je nach "
+"Einschränkung zum Erfolg oder Fehlschlag. Die übrigen Segmente im passenden "
+"Tag werden ignoriert."
 
 #: ../../using/windows.rst:1068
 msgid ""
@@ -2301,28 +2359,37 @@ msgid ""
 "equal to ``3.14``, but if the install is offering tags ``['3', '3.14']`` "
 "then the later tag will result in the constraint matching."
 msgstr ""
+"Wird eine Einschränkung auf ein Versionssegment angewendet, das kürzer als "
+"die Einschränkung ist (z. B. hat ``3`` ein Feld und ist daher kürzer als "
+"``==3.14``), steht es stellvertretend für jede mögliche Version. Das führt "
+"zu vielen fehlgeschlagenen Prüfungen, die meist von einer spezifischeren "
+"übertrumpft werden. Zum Beispiel könnte ``3`` für ``3.99`` stehen und ist "
+"daher nicht gleich ``3.14``. Bietet die Installation aber die Tags ``['3', "
+"'3.14']`` an, sorgt das spätere Tag dafür, dass die Einschränkung passt."
 
 #: ../../using/windows.rst:1076
 msgid ""
 "Here are some example cases showing the different applications of "
 "constraints:"
 msgstr ""
+"Hier einige Beispiele, die die verschiedenen Anwendungen von Einschränkungen "
+"zeigen:"
 
 #: ../../using/windows.rst:1078
 msgid "``>=3.13`` matches ``3.13.4`` and ``3.14``"
-msgstr ""
+msgstr "``>=3.13`` passt auf ``3.13.4`` und ``3.14``"
 
 #: ../../using/windows.rst:1079
 msgid "``>3.13`` matches ``3.14``, but not ``3.13.4``"
-msgstr ""
+msgstr "``>3.13`` passt auf ``3.14``, nicht aber auf ``3.13.4``"
 
 #: ../../using/windows.rst:1080
 msgid "``>=3.13t`` matches ``3.14t``, while ``>=3.13`` does not"
-msgstr ""
+msgstr "``>=3.13t`` passt auf ``3.14t``, ``>=3.13`` dagegen nicht"
 
 #: ../../using/windows.rst:1081
 msgid "``>=3.13`` matches ``3.14-abc`` but not ``3.14abc``"
-msgstr ""
+msgstr "``>=3.13`` passt auf ``3.14-abc``, nicht aber auf ``3.14abc``"
 
 #: ../../using/windows.rst:1082
 msgid ""
@@ -2331,25 +2398,34 @@ msgid ""
 "``3.14def`` (text ``def`` is not in the constraint), ``3.13-abc-123`` "
 "(number is not higher) or ``3.13-abc`` (not enough segments)"
 msgstr ""
+"``>3.13-abc-123`` passt auf ``3.14`` (Zahl ist höher) und ``3.13-abc-124`` "
+"(Zahl ``124`` ist höher), nicht aber auf ``3.13-def-123`` (Text stimmt nicht "
+"überein), ``3.14def`` (Text ``def`` ist nicht in der Einschränkung), "
+"``3.13-abc-123`` (Zahl ist nicht höher) oder ``3.13-abc`` (zu wenige "
+"Segmente)"
 
 #: ../../using/windows.rst:1087
 msgid "``>=3.0`` matches ``3``, but ``>3.0`` does not"
-msgstr ""
+msgstr "``>=3.0`` passt auf ``3``, ``>3.0`` dagegen nicht"
 
 #: ../../using/windows.rst:1088
 msgid "``<4`` matches ``3``, but ``<3.12`` and ``<=3.12`` do not"
-msgstr ""
+msgstr "``<4`` passt auf ``3``, ``<3.12`` und ``<=3.12`` dagegen nicht"
 
 #: ../../using/windows.rst:1089
 msgid ""
 "``==3.0`` does not match ``3``, while ``==3.10`` still matches ``3.10.1``"
 msgstr ""
+"``==3.0`` passt nicht auf ``3``, während ``==3.10`` weiterhin auf ``3.10.1`` "
+"passt"
 
 #: ../../using/windows.rst:1090
 msgid ""
 "``!=3.13`` rejects ``3`` (because it could be ``3.13``), but ``!=3.13t`` "
 "accepts ``3`` (different suffix)"
 msgstr ""
+"``!=3.13`` lehnt ``3`` ab (weil es ``3.13`` sein könnte), ``!=3.13t`` "
+"akzeptiert ``3`` dagegen (anderes Suffix)"
 
 #: ../../using/windows.rst:1093
 msgid ""
@@ -2364,6 +2440,18 @@ msgid ""
 "hyphenated convention is chosen instead. End users get intuitive behavior "
 "because the publisher considered the impact of their choices."
 msgstr ""
+"Der Unterschied zwischen durch Bindestriche getrennten Segmenten und direkt "
+"aneinandergrenzendem Text und Zahlen ist subtil, sollte für die meisten "
+"Benutzer aber keine Rolle spielen. Herausgeber wählen die Tags für ihre "
+"Pakete und machen sie bekannt, sie sollten daher bewusst zwischen "
+"angrenzendem und getrenntem Text wählen. So verwenden zum Beispiel die "
+"offiziellen Veröffentlichungen von python\\.org ``3.14t`` für "
+"Free-Threaded-Builds, die nicht mit den ursprünglichen Builds verwechselt "
+"werden sollen, daher soll ``3.14t`` nicht auf ``3.14`` passen. ``3.14`` soll "
+"dagegen auf ``3.14-64`` passen dürfen (bekannte Plattform-Tags werden, wie "
+"erwähnt, als Text behandelt), daher wurde hier die Konvention mit "
+"Bindestrich gewählt. Endbenutzer erhalten ein intuitives Verhalten, weil der "
+"Herausgeber die Auswirkungen seiner Entscheidungen bedacht hat."
 
 #: ../../using/windows.rst:1104
 msgid ""
@@ -2371,6 +2459,10 @@ msgid ""
 "does not necessarily include every tag rejected by the ``<`` constraint. For "
 "example, ``3.14t`` satisfies neither ``>=3.14`` nor ``<3.14``."
 msgstr ""
+"Beachte, dass Einschränkungen nicht komplementär sind, die Einschränkung "
+"``>=`` umfasst also nicht zwangsläufig jedes Tag, das die Einschränkung "
+"``<`` ablehnt. Zum Beispiel erfüllt ``3.14t`` weder ``>=3.14`` noch "
+"``<3.14``."
 
 #: ../../using/windows.rst:1108
 msgid ""
@@ -2381,6 +2473,13 @@ msgid ""
 "generic requests. Exact matches of user requested tags are preferred over "
 "partial matches, so include the tags you expect your users to use."
 msgstr ""
+"Herausgeber sollten für jede Art, auf die Benutzer eine Runtime auswählen "
+"sollen, Tags bereitstellen, üblicherweise vom spezifischsten zum "
+"allgemeinsten. Eine Free-Threaded-Runtime könnte zum Beispiel ``3.14.4t``, "
+"``3.14t`` und ``3t`` anbieten. Nimm ein allgemeines Tag wie ``3.14`` nur "
+"auf, wenn diese Runtime für allgemeine Anfragen infrage kommen soll. Exakte "
+"Treffer der vom Benutzer angeforderten Tags werden Teiltreffern vorgezogen, "
+"nimm also die Tags auf, die deine Benutzer voraussichtlich verwenden."
 
 #: ../../using/windows.rst:1115
 msgid ""
@@ -2389,6 +2488,11 @@ msgid ""
 "operations reading an online feed assume that the feed is already ordered, "
 "and will select the first runtime that matches requested tags."
 msgstr ""
+"Das primäre Tag sollte sich gegenüber anderen Runtimes desselben "
+"Herausgebers sortieren lassen, sich aber bei Aktualisierungen an Ort und "
+"Stelle nicht ändern. Beachte außerdem, dass Operationen, die einen "
+"Online-Feed lesen, davon ausgehen, dass der Feed bereits sortiert ist, und "
+"die erste Runtime auswählen, die auf die angeforderten Tags passt."
 
 #: ../../using/windows.rst:1120
 msgid ""
@@ -2399,6 +2503,13 @@ msgid ""
 "interpreter is desired (such as launching through ``pyw.exe`` instead of "
 "``py.exe``)."
 msgstr ""
+"Nach dem Filtern werden die Runtimes nach ihrem primären Tag sortiert, und "
+"dann wird die beste ausgewählt. Was „am besten“ ist, hängt stark vom Kontext "
+"ab und kann von der Benutzerkonfiguration (etwa dem Standard-Tag), aktiven "
+"virtuellen Umgebungen, Vorabversions-Markierungen in der sortierbaren "
+"Version einer Runtime und davon beeinflusst werden, ob ein fensterloser "
+"Interpreter gewünscht ist (etwa beim Start über ``pyw.exe`` statt "
+"``py.exe``)."
 
 #: ../../using/windows.rst:1126
 msgid ""
@@ -2409,6 +2520,12 @@ msgid ""
 "and so a runtime that does not offer a tag containing ``dev`` will not be "
 "selected as a candidate."
 msgstr ""
+"Vor allem führt eine Anfrage mit dem Textfeld ``dev``, etwa ``3-dev``, dazu, "
+"dass Vorabversionen gleichberechtigt mit stabilen Versionen berücksichtigt "
+"werden. Normalerweise werden stabile Versionen bevorzugt, sofern das Filtern "
+"nicht alle brauchbaren Optionen ausschließt. Dieses Verhalten greift aber "
+"erst nach dem Filtern, eine Runtime ohne Tag mit ``dev`` wird also nicht als "
+"Kandidat ausgewählt."
 
 #: ../../using/windows.rst:1136 ../../using/windows.rst:1148
 msgid "Troubleshooting"
