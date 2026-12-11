@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2026-12-06 03:26+0100\n"
+"PO-Revision-Date: 2026-12-07 06:31+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
@@ -54,18 +54,18 @@ msgid ""
 ":gh:`162577`: Update ``zstd`` to v1.6.0 in Android, iOS, and Windows builds "
 "to address :cve:`2026-124851`."
 msgstr ""
+":gh:`162577`: Update ``zstd`` to v1.6.0 in Android, iOS, and Windows builds "
+"to address :cve:`2026-124851`."
 
 #: ../NEWS:13
-#, fuzzy
 msgid ""
 ":gh:`162493`: Update bundled `libexpat <https://libexpat.github.io/>`_ to "
 "version 2.11.0 for the fixes to :cve:`2026-124317`, :cve:`2026-128241`, "
 "and :cve:`2026-134703`."
 msgstr ""
-":gh:`161192`: Update bundled `libexpat <https://libexpat.github.io/>`_ to "
-"version 2.10.0 for the fixes "
-"to :cve:`2026-113351`, :cve:`2026-115506`, :cve:`2026-117610` "
-"and :cve:`2026-118370`."
+":gh:`162493`: Update bundled `libexpat <https://libexpat.github.io/>`_ to "
+"version 2.11.0 for the fixes to :cve:`2026-124317`, :cve:`2026-128241`, and "
+":cve:`2026-134703`."
 
 #: ../NEWS:17
 msgid ""
@@ -74,6 +74,10 @@ msgid ""
 "that contains the reserved separator character ``;`` to any attribute "
 "except :attr:`~http.cookies.Morsel.comment`."
 msgstr ""
+":cve:`2026-16052`, :gh:`161707`: :mod:`http.cookies` now raises "
+":exc:`~http.cookies.CookieError` on any attempt to set a value string that "
+"contains the reserved separator character ``;`` to any attribute except "
+":attr:`~http.cookies.Morsel.comment`."
 
 #: ../NEWS:22
 msgid ""
@@ -129,6 +133,9 @@ msgid ""
 "unexpected plaintext buffered after the STARTTLS response, preventing it "
 "from being processed as TLS-protected data."
 msgstr ""
+":cve:`2026-115559`, :gh:`160369`: :meth:`imaplib.IMAP4.starttls` now rejects "
+"unexpected plaintext buffered after the STARTTLS response, preventing it "
+"from being processed as TLS-protected data."
 
 #: ../NEWS:45
 msgid ""
@@ -192,6 +199,11 @@ msgid ""
 "lookup against the origin host could match passwords stored for an HTTPS URL "
 "and retry the cleartext request with ``Proxy-Authorization``."
 msgstr ""
+":gh:`158907`: :class:`~urllib.request.ProxyBasicAuthHandler` and "
+":class:`~urllib.request.ProxyDigestAuthHandler` no longer send credentials "
+"in response to ``407`` from a direct origin. A scheme-less lookup against "
+"the origin host could match passwords stored for an HTTPS URL and retry the "
+"cleartext request with ``Proxy-Authorization``."
 
 #: ../NEWS:74
 msgid ""
@@ -254,6 +266,9 @@ msgid ""
 "in a class pattern right after a positional pattern, as in ``case C(p, "
 "_=x):``."
 msgstr ""
+":gh:`163121`: Fix a :exc:`SyntaxError` when ``_`` is used as a keyword name "
+"in a class pattern right after a positional pattern, as in ``case C(p, "
+"_=x):``."
 
 #: ../NEWS:84
 msgid ""
@@ -262,16 +277,20 @@ msgid ""
 "negative integer, when :meth:`~object.__bool__` is defined but accessing it "
 "raises :exc:`AttributeError`."
 msgstr ""
+":gh:`162678`: Fix truth testing using the truth value of the "
+":meth:`~object.__len__` result without checking that it is a non-negative "
+"integer, when :meth:`~object.__bool__` is defined but accessing it raises "
+":exc:`AttributeError`."
 
 #: ../NEWS:89
-#, fuzzy
 msgid ""
 ":gh:`162711`: Fix a performance regression in the :term:`free-threaded "
 "build` where a thread ran slower while the main thread was executing the "
 "same function concurrently."
 msgstr ""
-":gh:`144446`: Fix data races in the free-threaded build when reading frame "
-"object attributes while another thread is executing the frame."
+":gh:`162711`: Fix a performance regression in the :term:`free-threaded "
+"build` where a thread ran slower while the main thread was executing the "
+"same function concurrently."
 
 #: ../NEWS:93
 msgid ""
@@ -281,6 +300,11 @@ msgid ""
 "another can now avoid stopping the world when the type slots are already up "
 "to date."
 msgstr ""
+":gh:`162752`: Fix a performance regression in the :term:`free-threaded "
+"build` when assigning a special method to a class, such as ``C.__getitem__ = "
+"f``, while other threads are running. Replacing a Python function with "
+"another can now avoid stopping the world when the type slots are already up "
+"to date."
 
 #: ../NEWS:99
 msgid ""
@@ -290,6 +314,12 @@ msgid ""
 "thread, and threads waiting to re-attach after a previous pause are asked to "
 "stop. Previously, such pauses could be delayed by about one millisecond."
 msgstr ""
+":gh:`162764`: Reduce the latency of stop-the-world pauses in the "
+":term:`free-threaded build`. Threads that detach (for example, to block on a "
+"lock or around a blocking call) while a pause is pending now notify the "
+"requesting thread, and threads waiting to re-attach after a previous pause "
+"are asked to stop. Previously, such pauses could be delayed by about one "
+"millisecond."
 
 #: ../NEWS:106
 msgid ""
@@ -297,15 +327,17 @@ msgid ""
 "failure when an object becomes immortal while queued for biased reference "
 "counting (BRC) merging."
 msgstr ""
+":gh:`152276`: For the :term:`free-threaded build`, avoid an assertion "
+"failure when an object becomes immortal while queued for biased reference "
+"counting (BRC) merging."
 
 #: ../NEWS:110
-#, fuzzy
 msgid ""
 ":gh:`161751`: Fix race in mimalloc abandoned segment visit in free-threaded "
 "GC. Patch by Donghee Na."
 msgstr ""
-":gh:`159111`: Update mimalloc version from 2.1.2 to 2.5.2. Patch by Donghee "
-"Na."
+":gh:`161751`: Fix race in mimalloc abandoned segment visit in free-threaded "
+"GC. Patch by Donghee Na."
 
 #: ../NEWS:113
 msgid ""
@@ -445,6 +477,11 @@ msgid ""
 "processed only from the eval breaker, instead of synchronously when the "
 "queue fills up."
 msgstr ""
+":gh:`160697`: Fix crashes and hangs in the :term:`free-threaded build` when "
+"a destructor ran in the middle of a :class:`dict` resize, a :class:`list` "
+"resize or a type cache update. The thread's queue of delayed frees is now "
+"processed only from the eval breaker, instead of synchronously when the "
+"queue fills up."
 
 #: ../NEWS:172
 msgid ""
@@ -477,13 +514,12 @@ msgstr ""
 "not at the front."
 
 #: ../NEWS:185
-#, fuzzy
 msgid ""
 ":gh:`159101`: Fix use-after-free when :meth:`~object.__del__` changes the "
 "base class. Patch by Sergey Miryanov."
 msgstr ""
-":gh:`104955`: Fix signature for the new :meth:`~object.__release_buffer__` "
-"slot. Patch by Jelle Zijlstra."
+":gh:`159101`: Fix use-after-free when :meth:`~object.__del__` changes the "
+"base class. Patch by Sergey Miryanov."
 
 #: ../NEWS:188
 msgid ""
@@ -545,6 +581,9 @@ msgid ""
 "Linux platforms (like Android), instead of relying on a fixed stack size "
 "limit."
 msgstr ""
+":gh:`159320`: Enable stack size limit detection on musl and other non-glibc "
+"Linux platforms (like Android), instead of relying on a fixed stack size "
+"limit."
 
 #: ../NEWS:216
 msgid ""
@@ -609,6 +648,10 @@ msgid ""
 "Previously it failed with :exc:`UnicodeEncodeError`, which made it "
 "impossible to build or run Python in a directory with such name."
 msgstr ""
+":gh:`155247`: Fix importing an extension module whose path contains "
+"characters unencodable in UTF-8, e.g. undecodable bytes of a file name. "
+"Previously it failed with :exc:`UnicodeEncodeError`, which made it "
+"impossible to build or run Python in a directory with such name."
 
 #: ../NEWS:244
 msgid ""
@@ -707,12 +750,17 @@ msgid ""
 "Windows) in :mod:`tkinter` when a thread which made calls to a Tcl "
 "interpreter in other thread, or which created a Tcl interpreter, exits."
 msgstr ""
+":gh:`162724`: Fix a leak of per-thread Tcl resources (an event handle on "
+"Windows) in :mod:`tkinter` when a thread which made calls to a Tcl "
+"interpreter in other thread, or which created a Tcl interpreter, exits."
 
 #: ../NEWS:269
 msgid ""
 ":gh:`162698`: Fix the asyncio call graph to show the task waiting for the "
 "next result from asyncio.as_completed(). Patch by Timofei Ivankov."
 msgstr ""
+":gh:`162698`: Fix the asyncio call graph to show the task waiting for the "
+"next result from asyncio.as_completed(). Patch by Timofei Ivankov."
 
 #: ../NEWS:272
 msgid ""
@@ -720,6 +768,9 @@ msgid ""
 "scope ID and avoid redundant string round-tripping in "
 "``_BaseV6._explode_shorthand_ip_string()``."
 msgstr ""
+":gh:`161384`: Fix :attr:`ipaddress.IPv6Network.exploded` for networks with a "
+"scope ID and avoid redundant string round-tripping in "
+"``_BaseV6._explode_shorthand_ip_string()``."
 
 #: ../NEWS:276
 msgid ""
@@ -727,6 +778,9 @@ msgid ""
 "with :exc:`RuntimeError` after a nested :meth:`!mainloop` exited, for "
 "example after :meth:`!SimpleDialog.go` returned."
 msgstr ""
+":gh:`162650`: Fix :mod:`tkinter` calls from other threads failing with "
+":exc:`RuntimeError` after a nested :meth:`!mainloop` exited, for example "
+"after :meth:`!SimpleDialog.go` returned."
 
 #: ../NEWS:280
 msgid ""
@@ -736,12 +790,19 @@ msgid ""
 "exception raised in a callback is no longer raised by the main loop in other "
 "thread."
 msgstr ""
+":gh:`162647`: Fix :mod:`tkinter` when Tcl interpreters run :meth:`!mainloop` "
+"in different threads.  :meth:`!quit` no longer stops the main loop of other "
+"interpreter, and stops the main loop even if it waits for events. An "
+"exception raised in a callback is no longer raised by the main loop in other "
+"thread."
 
 #: ../NEWS:286
 msgid ""
 ":gh:`162622`: Preserve literal braces in f-string and t-string format "
 "specifiers when using :func:`ast.unparse`."
 msgstr ""
+":gh:`162622`: Preserve literal braces in f-string and t-string format "
+"specifiers when using :func:`ast.unparse`."
 
 #: ../NEWS:289
 msgid ""
@@ -752,6 +813,12 @@ msgid ""
 "interpreters still exist, and its state no longer has data races in "
 "the :term:`free-threaded build`."
 msgstr ""
+":gh:`153020`: Fix a crash in :mod:`tkinter` at the interactive prompt if the "
+"first Tcl interpreter was created in a thread which has since exited.  The "
+"event hook which runs Tcl events while waiting for input is also no longer "
+"removed when an interpreter is deleted in other thread while other "
+"interpreters still exist, and its state no longer has data races in the "
+":term:`free-threaded build`."
 
 #: ../NEWS:296
 msgid ""
@@ -759,6 +826,9 @@ msgid ""
 "prompt no longer polls on Unix if Tcl is threaded.  It now waits for events "
 "or input, so the process does not wake up every few milliseconds while idle."
 msgstr ""
+":gh:`140488`: The :mod:`tkinter` event loop running at the interactive "
+"prompt no longer polls on Unix if Tcl is threaded.  It now waits for events "
+"or input, so the process does not wake up every few milliseconds while idle."
 
 #: ../NEWS:300
 msgid ""
@@ -767,15 +837,18 @@ msgid ""
 "loop is running, for example when the window is resized while a native "
 "dialog is shown."
 msgstr ""
+":gh:`84256`: Fix a crash in :mod:`tkinter` on Windows when a Tk event "
+"handler, such as a ``<Configure>`` binding, is called while another event "
+"loop is running, for example when the window is resized while a native "
+"dialog is shown."
 
 #: ../NEWS:305
-#, fuzzy
 msgid ""
 ":gh:`159865`: Fix :mod:`profiling.sampling` dropping exception-mode samples "
 "when a thread blocks inside an exception handler."
 msgstr ""
-":gh:`158522`: Fix :mod:`profiling.sampling` showing a single frame for a "
-"task whose coroutine recurses. Patch by Timofei Ivankov."
+":gh:`159865`: Fix :mod:`profiling.sampling` dropping exception-mode samples "
+"when a thread blocks inside an exception handler."
 
 #: ../NEWS:308
 msgid ""
@@ -784,6 +857,10 @@ msgid ""
 "*separators*, which produced invalid JSON. It now writes their characters, "
 "like the pure Python encoder."
 msgstr ""
+":gh:`162525`: Fix the C :mod:`json` encoder writing the "
+":meth:`~object.__str__` result of :class:`str` subclasses used as "
+"*separators*, which produced invalid JSON. It now writes their characters, "
+"like the pure Python encoder."
 
 #: ../NEWS:313
 msgid ""
@@ -791,18 +868,25 @@ msgid ""
 "groups share a ``User-agent:``, and when a group with many user agents is "
 "checked for a user agent that is not listed explicitly."
 msgstr ""
+":gh:`162282`: Fix quadratic-time cost in :mod:`urllib.robotparser` when many "
+"groups share a ``User-agent:``, and when a group with many user agents is "
+"checked for a user agent that is not listed explicitly."
 
 #: ../NEWS:317
 msgid ""
 ":gh:`162395`: Fix the asyncio call graph to show which task awaits the "
 "future returned by :func:`asyncio.shield`. Patch by Timofei Ivankov."
 msgstr ""
+":gh:`162395`: Fix the asyncio call graph to show which task awaits the "
+"future returned by :func:`asyncio.shield`. Patch by Timofei Ivankov."
 
 #: ../NEWS:320
 msgid ""
 ":gh:`162061`: Fix the asyncio call graph to show which task "
 "awaits :func:`asyncio.gather`. Patch by Timofei Ivankov."
 msgstr ""
+":gh:`162061`: Fix the asyncio call graph to show which task awaits "
+":func:`asyncio.gather`. Patch by Timofei Ivankov."
 
 #: ../NEWS:323
 msgid ""
@@ -810,24 +894,23 @@ msgid ""
 "when :meth:`~object.__init__` is called more than once: the previous reader "
 "and writer are now released."
 msgstr ""
+":gh:`162246`: Fix a reference leak in :class:`io.BufferedRWPair` when "
+":meth:`~object.__init__` is called more than once: the previous reader and "
+"writer are now released."
 
 #: ../NEWS:327
-#, fuzzy
 msgid ":gh:`154997`: Fix a crash in :meth:`io.BufferedIOBase.detach`."
-msgstr ""
-":gh:`111174`: Fix crash in :meth:`io.BytesIO.getbuffer` called repeatedly "
-"for empty BytesIO."
+msgstr ":gh:`154997`: Fix a crash in :meth:`io.BufferedIOBase.detach`."
 
 #: ../NEWS:329
-#, fuzzy
 msgid ""
 ":gh:`162306`: Fix :meth:`datetime.datetime.fromisoformat` to "
 "raise :exc:`ValueError` for a day of ``0`` combined with a ``24:00`` time, "
 "instead of returning the following date."
 msgstr ""
-":gh:`151770`: Fix :meth:`datetime.datetime.fromisoformat` "
-"raising :exc:`AssertionError` instead of :exc:`ValueError` for an out-of-"
-"range month combined with a ``24:00`` time."
+":gh:`162306`: Fix :meth:`datetime.datetime.fromisoformat` to raise "
+":exc:`ValueError` for a day of ``0`` combined with a ``24:00`` time, instead "
+"of returning the following date."
 
 #: ../NEWS:333
 msgid ""
@@ -836,12 +919,18 @@ msgid ""
 "waiting in :meth:`proc.stdin.wait_closed() "
 "<asyncio.StreamWriter.wait_closed>` was cancelled."
 msgstr ""
+":gh:`162217`: Fix :exc:`asyncio.InvalidStateError` being logged when the "
+"standard input of an :mod:`asyncio` subprocess is closed after a task "
+"waiting in :meth:`proc.stdin.wait_closed() "
+"<asyncio.StreamWriter.wait_closed>` was cancelled."
 
 #: ../NEWS:338
 msgid ""
 ":gh:`162246`: Fix :class:`io.BufferedRWPair` losing buffered writes on "
 "deallocation when the reader and writer share a raw stream."
 msgstr ""
+":gh:`162246`: Fix :class:`io.BufferedRWPair` losing buffered writes on "
+"deallocation when the reader and writer share a raw stream."
 
 #: ../NEWS:341
 msgid ""
@@ -849,6 +938,9 @@ msgid ""
 "in :meth:`urllib.robotparser.RobotFileParser.parse` when a single group "
 "contains many identical ``User-agent:`` lines."
 msgstr ""
+":gh:`162282`: Fix quadratic-time cost in "
+":meth:`urllib.robotparser.RobotFileParser.parse` when a single group "
+"contains many identical ``User-agent:`` lines."
 
 #: ../NEWS:345
 msgid ""
@@ -856,6 +948,9 @@ msgid ""
 "without the page cache. This removes a redundant retry on macOS that can "
 "read a replacement chunk after the target process reuses the same address."
 msgstr ""
+":gh:`149584`: Read stack chunks directly in :mod:`profiling.sampling`, "
+"without the page cache. This removes a redundant retry on macOS that can "
+"read a replacement chunk after the target process reuses the same address."
 
 #: ../NEWS:349
 msgid ""
@@ -863,6 +958,9 @@ msgid ""
 "arch`` options on macOS even when they appear at the very end of ``CFLAGS`` "
 "et al."
 msgstr ""
+":gh:`161805`: Fix :func:`sysconfig.get_config_vars` so that it adjusts "
+"``-arch`` options on macOS even when they appear at the very end of "
+"``CFLAGS`` et al."
 
 #: ../NEWS:353
 msgid ""
@@ -870,6 +968,9 @@ msgid ""
 "to clean up unreadable and inaccessible files no longer fails for temporary "
 "directories created using :class:`bytes` paths."
 msgstr ""
+":gh:`157579`: The error handler :class:`~tempfile.TemporaryDirectory` uses "
+"to clean up unreadable and inaccessible files no longer fails for temporary "
+"directories created using :class:`bytes` paths."
 
 #: ../NEWS:357
 msgid ""
@@ -878,6 +979,10 @@ msgid ""
 "This works around a kernel bug most likely seen on loaded hosts with many "
 "pipes in active use at once."
 msgstr ""
+":gh:`162016`: Fix :meth:`subprocess.Popen.communicate` hanging or blocking "
+"past its *timeout* while writing to the child's stdin on macOS and FreeBSD.  "
+"This works around a kernel bug most likely seen on loaded hosts with many "
+"pipes in active use at once."
 
 #: ../NEWS:362
 msgid ""
@@ -885,27 +990,29 @@ msgid ""
 "decoder for an invalid escape. It now points to the backslash, like the C "
 "decoder."
 msgstr ""
+":gh:`162028`: Fix the position reported by the pure Python :mod:`json` "
+"decoder for an invalid escape. It now points to the backslash, like the C "
+"decoder."
 
 #: ../NEWS:366
-#, fuzzy
 msgid ""
 ":gh:`161996`: Fix a crash "
 "in :meth:`concurrent.interpreters.Interpreter.exec` when the uncaught "
 "exception's ``__str__`` raises."
 msgstr ""
-":gh:`112729`: Fix crash when calling :func:`concurrent.interpreters.create` "
-"when the process is out of memory."
+":gh:`161996`: Fix a crash in "
+":meth:`concurrent.interpreters.Interpreter.exec` when the uncaught "
+"exception's ``__str__`` raises."
 
 #: ../NEWS:369
-#, fuzzy
 msgid ""
 ":gh:`161945`: :meth:`zipfile.ZipFile.open` now "
 "raises :exc:`~zipfile.BadZipFile` when a member's compression method differs "
 "between the central directory and the local file header."
 msgstr ""
-":issue:`39064`: :class:`zipfile.ZipFile` now "
-"raises :exc:`zipfile.BadZipFile` instead of ``ValueError`` when reading a "
-"corrupt zip file in which the central directory offset is negative."
+":gh:`161945`: :meth:`zipfile.ZipFile.open` now raises "
+":exc:`~zipfile.BadZipFile` when a member's compression method differs "
+"between the central directory and the local file header."
 
 #: ../NEWS:373
 msgid ""
@@ -923,6 +1030,9 @@ msgid ""
 "when a domain literal in a ``Message-ID``, ``References`` or ``In-Reply-To`` "
 "header starts with whitespace, such as ``<a@[ x]>``."
 msgstr ""
+":gh:`161966`: Fix :exc:`UnboundLocalError` in :mod:`email` header parsing "
+"when a domain literal in a ``Message-ID``, ``References`` or ``In-Reply-To`` "
+"header starts with whitespace, such as ``<a@[ x]>``."
 
 #: ../NEWS:381
 msgid ""
@@ -930,6 +1040,9 @@ msgid ""
 "assigned value in :mod:`ctypes` array slice assignment instead of replacing "
 "them with a :exc:`ValueError`."
 msgstr ""
+":gh:`161840`: Propagate exceptions raised while getting the length of the "
+"assigned value in :mod:`ctypes` array slice assignment instead of replacing "
+"them with a :exc:`ValueError`."
 
 #: ../NEWS:385
 msgid ""
@@ -942,6 +1055,14 @@ msgid ""
 "processing instruction containing ``?>`` in the data or using the reserved "
 "target ``xml``. The characters are still not checked."
 msgstr ""
+":gh:`156812`: Serializing a document type declaration, a comment or a "
+"processing instruction in :mod:`xml.dom.minidom` now checks the structural "
+"rules of XML. A system literal is now quoted with the quote which it does "
+"not contain, and :exc:`ValueError` is raised for an invalid public "
+"identifier, for a literal containing both quotes, for a public identifier "
+"without a system identifier, for a comment ending with ``-``, and for a "
+"processing instruction containing ``?>`` in the data or using the reserved "
+"target ``xml``. The characters are still not checked."
 
 #: ../NEWS:394
 msgid ""
@@ -969,16 +1090,19 @@ msgid ""
 "parameters that they format as strings, such as ``Ms`` of xterm. Non-zero "
 "integers for these parameters now raise :exc:`TypeError`."
 msgstr ""
+":gh:`161571`: Fix a crash in :func:`curses.tparm` for capabilities with "
+"parameters that they format as strings, such as ``Ms`` of xterm. Non-zero "
+"integers for these parameters now raise :exc:`TypeError`."
 
 #: ../NEWS:406
-#, fuzzy
 msgid ""
 ":gh:`161502`: Fix missing tasks in ``python -m asyncio pstree`` output when "
 "tasks are connected through an intermediate :class:`asyncio.Future`. Patch "
 "by Timofei Ivankov"
 msgstr ""
-":gh:`159168`: Fix :exc:`RecursionError` in ``python -m asyncio pstree`` on a "
-"deep chain of awaiting tasks. Patch by Timofei Ivankov."
+":gh:`161502`: Fix missing tasks in ``python -m asyncio pstree`` output when "
+"tasks are connected through an intermediate :class:`asyncio.Future`. Patch "
+"by Timofei Ivankov"
 
 #: ../NEWS:410
 msgid ""
@@ -986,6 +1110,9 @@ msgid ""
 "same item type and length when the array type is created concurrently from "
 "several threads."
 msgstr ""
+":gh:`160978`: Fix :mod:`ctypes` handing out distinct array types for the "
+"same item type and length when the array type is created concurrently from "
+"several threads."
 
 #: ../NEWS:414
 msgid ""
@@ -1126,6 +1253,8 @@ msgid ""
 ":gh:`161083`: Fix stale task nodes left by :func:`asyncio.gather` when "
 "argument validation fails. Patch by Timofei Ivankov"
 msgstr ""
+":gh:`161083`: Fix stale task nodes left by :func:`asyncio.gather` when "
+"argument validation fails. Patch by Timofei Ivankov"
 
 #: ../NEWS:470
 msgid ""
@@ -1154,6 +1283,8 @@ msgid ""
 ":gh:`160976`: Fix the Gecko reporter (``--gecko``) "
 "in :mod:`profiling.sampling` to record full source file paths."
 msgstr ""
+":gh:`160976`: Fix the Gecko reporter (``--gecko``) in "
+":mod:`profiling.sampling` to record full source file paths."
 
 #: ../NEWS:483
 msgid ""
@@ -1290,6 +1421,8 @@ msgid ""
 ":gh:`160735`: Fix Tachyon's Gecko export closing open markers too early when "
 "replaying a binary profile whose thread samples arrive out of time order."
 msgstr ""
+":gh:`160735`: Fix Tachyon's Gecko export closing open markers too early when "
+"replaying a binary profile whose thread samples arrive out of time order."
 
 #: ../NEWS:539
 msgid ""
@@ -1320,17 +1453,16 @@ msgstr ""
 "asyncio.proactor_events.sendto`."
 
 #: ../NEWS:550
-#, fuzzy
 msgid ""
 ":gh:`160601`: Fix a :exc:`UnicodeEncodeError` in :mod:`profiling.sampling` "
 "binary mode when a sampled filename or function name contains surrogate "
 "characters. These characters are now written as backslash escapes in the "
 "binary file."
 msgstr ""
-":gh:`156810`: Fix a :exc:`UnicodeEncodeError` crash in the sampling "
-"profiler's collapsed-stack export (``--collapsed``) when a sampled frame's "
-"function or file name contains non-ASCII or surrogate-escaped characters. "
-"The output file is now written as UTF-8."
+":gh:`160601`: Fix a :exc:`UnicodeEncodeError` in :mod:`profiling.sampling` "
+"binary mode when a sampled filename or function name contains surrogate "
+"characters. These characters are now written as backslash escapes in the "
+"binary file."
 
 #: ../NEWS:555
 msgid ""
@@ -1343,14 +1475,14 @@ msgstr ""
 "closed."
 
 #: ../NEWS:559
-#, fuzzy
 msgid ""
 ":gh:`160433`: Fix incorrect backup names around daylight saving time changes "
 "in :class:`logging.handlers.TimedRotatingFileHandler`, including delayed "
 "rollovers."
 msgstr ""
-":gh:`105623`: Fix performance degradation "
-"in :class:`logging.handlers.RotatingFileHandler`. Patch by Craig Robson."
+":gh:`160433`: Fix incorrect backup names around daylight saving time changes "
+"in :class:`logging.handlers.TimedRotatingFileHandler`, including delayed "
+"rollovers."
 
 #: ../NEWS:563
 msgid ""
@@ -1666,15 +1798,17 @@ msgid ""
 "lines, and dedents in the :ref:`interactive shell <tut-interactive>`. Patch "
 "by Bartosz Sławecki."
 msgstr ""
+":gh:`159973`: Fix soft keyword highlighting after blank lines, comment-only "
+"lines, and dedents in the :ref:`interactive shell <tut-interactive>`. Patch "
+"by Bartosz Sławecki."
 
 #: ../NEWS:696
-#, fuzzy
 msgid ""
 ":gh:`159645`: Fix :mod:`profiling.sampling` ``--async-aware`` profiles "
 "showing event loop frames under tasks. Patch by Timofei Ivankov."
 msgstr ""
-":gh:`158522`: Fix :mod:`profiling.sampling` showing a single frame for a "
-"task whose coroutine recurses. Patch by Timofei Ivankov."
+":gh:`159645`: Fix :mod:`profiling.sampling` ``--async-aware`` profiles "
+"showing event loop frames under tasks. Patch by Timofei Ivankov."
 
 #: ../NEWS:699
 msgid ""
@@ -1720,6 +1854,11 @@ msgid ""
 "``Content-Length: 5`` followed by a space) was treated as missing and the "
 "response body was read until the connection was closed."
 msgstr ""
+":gh:`150751`: :mod:`http.client` now ignores optional whitespace around the "
+"``Content-Length`` header value when validating it, as required by "
+":rfc:`9112`. Previously a value with trailing whitespace (for example "
+"``Content-Length: 5`` followed by a space) was treated as missing and the "
+"response body was read until the connection was closed."
 
 #: ../NEWS:719
 msgid ""
@@ -1727,17 +1866,19 @@ msgid ""
 "when the selected thread does not match the profiling mode with "
 "``only_active_thread=True``."
 msgstr ""
+":gh:`159130`: Fix :mod:`!_remote_debugging` returning a different thread "
+"when the selected thread does not match the profiling mode with "
+"``only_active_thread=True``."
 
 #: ../NEWS:723
-#, fuzzy
 msgid ""
 ":gh:`149584`: Improve the performance of the Tachyon profiler by avoiding "
 "unnecessary remote reads of the base frame sentinel. Patch by Maurycy "
 "Pawłowski-Wieroński."
 msgstr ""
-":gh:`151378`: Fix a bug in the binary collector in Tachyon that caused "
-"unbounded memory growth while profiling a thread that stayed asleep. Patch "
-"by Maurycy Pawłowski-Wieroński."
+":gh:`149584`: Improve the performance of the Tachyon profiler by avoiding "
+"unnecessary remote reads of the base frame sentinel. Patch by Maurycy "
+"Pawłowski-Wieroński."
 
 #: ../NEWS:727
 msgid ""
@@ -1752,6 +1893,10 @@ msgid ""
 "standard library modules. The heatmap now lists them under \"Site Packages\" "
 "and flamegraph labels no longer start with ``site-packages.``."
 msgstr ""
+":gh:`158986`: Fix :mod:`profiling.sampling` reporting modules in a "
+"``site-packages`` directory located inside the standard library directory as "
+"standard library modules. The heatmap now lists them under \"Site Packages\" "
+"and flamegraph labels no longer start with ``site-packages.``."
 
 #: ../NEWS:734
 msgid ""
@@ -1759,6 +1904,9 @@ msgid ""
 "terminal sequence when appending a character at the end of a line. INS "
 "remains used for true mid-line insertions, with regression coverage added."
 msgstr ""
+":gh:`158955`: Fixed PyREPL rendering on WSL by avoiding the unnecessary INS "
+"terminal sequence when appending a character at the end of a line. INS "
+"remains used for true mid-line insertions, with regression coverage added."
 
 #: ../NEWS:738
 msgid ""
@@ -1774,6 +1922,9 @@ msgid ""
 "queue of the thread after raising :exc:`OSError`, which made later I/O on "
 "other SSL sockets in the same thread fail with the same error."
 msgstr ""
+":gh:`158313`: Fix :mod:`ssl` leaving a system error on the OpenSSL error "
+"queue of the thread after raising :exc:`OSError`, which made later I/O on "
+"other SSL sockets in the same thread fail with the same error."
 
 #: ../NEWS:745
 msgid ""
@@ -1828,23 +1979,20 @@ msgstr ""
 "<asyncio.loop.run_until_complete>`."
 
 #: ../NEWS:766
-#, fuzzy
 msgid ""
 ":gh:`157605`: Fix :mod:`profiling.sampling` failing when a native thread has "
 "an empty Python stack."
 msgstr ""
-":gh:`158522`: Fix :mod:`profiling.sampling` showing a single frame for a "
-"task whose coroutine recurses. Patch by Timofei Ivankov."
+":gh:`157605`: Fix :mod:`profiling.sampling` failing when a native thread has "
+"an empty Python stack."
 
 #: ../NEWS:769
-#, fuzzy
 msgid ""
 ":gh:`154923`: Fix a crash when creating Tcl interpreters concurrently in "
 "different threads in the :term:`free-threaded build`."
 msgstr ""
-":gh:`154937`: Fix a data race on thread handle identifiers when "
-"``_thread._shutdown()`` runs concurrently with the startup of non-daemon "
-"threads in the :term:`free-threaded build`."
+":gh:`154923`: Fix a crash when creating Tcl interpreters concurrently in "
+"different threads in the :term:`free-threaded build`."
 
 #: ../NEWS:772
 msgid ""
@@ -1861,17 +2009,19 @@ msgid ""
 "with :exc:`OSError`. A failing scan now ends the listing instead of being "
 "retried."
 msgstr ""
+":gh:`155935`: Fix :meth:`!importlib.machinery.FileFinder.discover` looping "
+"forever when the underlying directory scan keeps failing with "
+":exc:`OSError`. A failing scan now ends the listing instead of being retried."
 
 #: ../NEWS:780
-#, fuzzy
 msgid ""
 ":gh:`155419`: Ensure that :func:`hashlib.file_digest` honors the current "
 "position of the file object when given an :class:`io.BytesIO` object. Patch "
 "by Bénédikt Tran."
 msgstr ""
-":gh:`155428`: Ensure that :func:`hmac.digest` and :meth:`hmac.HMAC.digest` "
-"output identical values when using a digest's block size smaller than 16. "
-"Patch by Bénédikt Tran."
+":gh:`155419`: Ensure that :func:`hashlib.file_digest` honors the current "
+"position of the file object when given an :class:`io.BytesIO` object. Patch "
+"by Bénédikt Tran."
 
 #: ../NEWS:784
 msgid ""
@@ -1894,6 +2044,8 @@ msgid ""
 ":gh:`155031`: Propagate to user any permission errors from subprocess attach "
 "commands in Tachyon"
 msgstr ""
+":gh:`155031`: Propagate to user any permission errors from subprocess attach "
+"commands in Tachyon"
 
 #: ../NEWS:794
 msgid ""
@@ -1902,6 +2054,10 @@ msgid ""
 "default ACL), consistent with the other files it creates, instead of a fixed "
 "mode copied from the packaged templates. Patch by tonghuaroot."
 msgstr ""
+":gh:`127172`: Creating a virtual environment with :mod:`venv` now writes the "
+"activation scripts using permissions derived from the process umask (and any "
+"default ACL), consistent with the other files it creates, instead of a fixed "
+"mode copied from the packaged templates. Patch by tonghuaroot."
 
 #: ../NEWS:799
 msgid ""
@@ -1909,16 +2065,19 @@ msgid ""
 "terminal that supports :const:`curses.A_ITALIC`, which left its result "
 "unusable as an attribute mask."
 msgstr ""
+":gh:`154874`: Fix :func:`curses.termattrs` returning a negative value on a "
+"terminal that supports :const:`curses.A_ITALIC`, which left its result "
+"unusable as an attribute mask."
 
 #: ../NEWS:803
-#, fuzzy
 msgid ""
 ":gh:`153840`: Escape special characters in ``profiling.sampling`` flamegraph "
 "function names to prevent markup injection in the generated HTML report. "
 "Patch by tonghuaroot."
 msgstr ""
-":gh:`153838`: Skip non-regular files in the ``profiling.sampling`` heatmap "
-"exporter instead of reading them unconditionally.  Patch by tonghuaroot."
+":gh:`153840`: Escape special characters in ``profiling.sampling`` flamegraph "
+"function names to prevent markup injection in the generated HTML report. "
+"Patch by tonghuaroot."
 
 #: ../NEWS:807
 msgid ""
@@ -1928,6 +2087,11 @@ msgid ""
 "or a ``0x``-prefixed or negative chunk size that :func:`int` would otherwise "
 "accept. This avoids framing a response differently from a strict peer."
 msgstr ""
+":gh:`150751`: :mod:`http.client` now validates the ``Content-Length`` header "
+"and the chunked ``chunk-size`` against the RFC 9112 grammar (``1*DIGIT`` and "
+"``1*HEXDIG``) before parsing them, rejecting values such as ``+5``, ``5_0`` "
+"or a ``0x``-prefixed or negative chunk size that :func:`int` would otherwise "
+"accept. This avoids framing a response differently from a strict peer."
 
 #: ../NEWS:814
 msgid ""
@@ -2004,6 +2168,10 @@ msgid ""
 "of the :mod:`!_testcapi` extension are not thread safe. Patch by Victor "
 "Stinner."
 msgstr ""
+":gh:`162144`: Skip ``@support.nomemtest`` tests when using a thread "
+"sanitizer (TSan). ``set_nomemory()`` and ``call_with_nomemory()`` functions "
+"of the :mod:`!_testcapi` extension are not thread safe. Patch by Victor "
+"Stinner."
 
 #: ../NEWS:833
 msgid ""
@@ -2011,15 +2179,17 @@ msgid ""
 "XCframework or package path with a space, or a build path with brackets or a "
 "backslash."
 msgstr ""
+":gh:`162034`: Fix the Apple testbed's extension module processing for an "
+"XCframework or package path with a space, or a build path with brackets or a "
+"backslash."
 
 #: ../NEWS:837
-#, fuzzy
 msgid ""
 ":gh:`162034`: The Apple testbed projects now build when the path of the "
 "project contains a space."
 msgstr ""
-":gh:`141442`: The iOS testbed now correctly handles test arguments that "
-"contain spaces."
+":gh:`162034`: The Apple testbed projects now build when the path of the "
+"project contains a space."
 
 #: ../NEWS:840
 msgid ""
@@ -2096,6 +2266,16 @@ msgid ""
 "``--label name=value`` matches a specific value, while ``--label name`` "
 "matches any value."
 msgstr ""
+":gh:`108828`: Add support of labels in tests. The "
+"``@test.support.mark('label')`` decorator adds a label to a test method or "
+"class. ``test.support.mark_module('label')`` adds a label to the whole "
+"module. Many :mod:`test.support` decorators like "
+":func:`~test.support.requires_resource`, :func:`~test.support.cpython_only` "
+"or :func:`~test.support.bigmemtest` add labels automatically.  A label can "
+"have a value (``True`` by default). Tests which have or have not the "
+"specified label can be filtered by options ``--label`` and ``--no-label``; "
+"``--label name=value`` matches a specific value, while ``--label name`` "
+"matches any value."
 
 #: ../NEWS:876 ../NEWS:1332 ../NEWS:2174 ../NEWS:2669 ../NEWS:2950 ../NEWS:3291
 #: ../NEWS:3859 ../NEWS:4225 ../NEWS:4544 ../NEWS:5331 ../NEWS:5993
@@ -2123,11 +2303,10 @@ msgid "Build"
 msgstr "Build"
 
 #: ../NEWS:878
-#, fuzzy
 msgid ""
 ":gh:`162936`: Update Android and iOS build scripts to use OpenSSL 3.5.10."
 msgstr ""
-":gh:`156369`: Update Android and iOS build scripts to use OpenSSL 3.5.8."
+":gh:`162936`: Update Android and iOS build scripts to use OpenSSL 3.5.10."
 
 #: ../NEWS:880
 msgid ""
@@ -2135,6 +2314,9 @@ msgid ""
 "install and clean scripts. Python has not created ``.pyo`` files since 3.5 "
 "(:pep:`488`)."
 msgstr ""
+":gh:`162531`: Remove obsolete references to ``.pyo`` files from the build, "
+"install and clean scripts. Python has not created ``.pyo`` files since 3.5 "
+"(:pep:`488`)."
 
 #: ../NEWS:884
 msgid ""
@@ -2144,6 +2326,11 @@ msgid ""
 "builds continue to use the build interpreter without importing target "
 "extension modules."
 msgstr ""
+":gh:`162308`: Use the newly built interpreter to check extension modules in "
+"native builds configured with :option:`--with-build-python`. This also "
+"applies when generating missing standard library module information. Cross "
+"builds continue to use the build interpreter without importing target "
+"extension modules."
 
 #: ../NEWS:890
 msgid ""
@@ -2151,6 +2338,9 @@ msgid ""
 "ARM64 Release builds due to a compiler bug in MSVC 14.50, 14.51, and 14.52. "
 "PGO builds are not affected."
 msgstr ""
+":gh:`153668`: Disable ``unicodectype.c`` optimization in regular Windows "
+"ARM64 Release builds due to a compiler bug in MSVC 14.50, 14.51, and 14.52. "
+"PGO builds are not affected."
 
 #: ../NEWS:894
 msgid ""
@@ -2158,6 +2348,9 @@ msgid ""
 "it directly after ``./configure --enable-optimizations`` installs the PGO-"
 "optimized interpreter rather than an unoptimized build."
 msgstr ""
+":gh:`162170`: ``make install`` now depends on the ``all`` target, so running "
+"it directly after ``./configure --enable-optimizations`` installs the "
+"PGO-optimized interpreter rather than an unoptimized build."
 
 #: ../NEWS:898
 msgid ""
@@ -2167,6 +2360,11 @@ msgid ""
 "builds on systems where the default GNU linker lacks the ``LLVMgold.so`` "
 "plugin, such as Debian 13."
 msgstr ""
+":gh:`161821`: When building with ``--with-lto`` and Clang, "
+":program:`configure` now checks that the linker can link LTO objects and "
+"falls back to ``lld`` (``-fuse-ld=lld``) if it cannot.  This fixes LTO "
+"builds on systems where the default GNU linker lacks the ``LLVMgold.so`` "
+"plugin, such as Debian 13."
 
 #: ../NEWS:904
 msgid ""
@@ -2176,6 +2374,11 @@ msgid ""
 "generator, which can be a different patch release under :option:`--with-"
 "build-python`."
 msgstr ""
+":gh:`136267`: ``build-details.json`` now takes ``language.version_info``, "
+"``implementation.version`` and ``implementation.hexversion`` from "
+":file:`Include/patchlevel.h` instead of the interpreter running the "
+"generator, which can be a different patch release under "
+":option:`--with-build-python`."
 
 #: ../NEWS:910
 msgid ""
@@ -2189,6 +2392,15 @@ msgid ""
 "``abi.stable_abi_suffix`` are now also present when libpython is only built "
 "as a static library."
 msgstr ""
+":gh:`136267`: ``build-details.json`` now describes the interpreter being "
+"built rather than the interpreter running "
+":program:`generate-build-details.py`: ``abi.flags``, "
+"``suffixes.extensions``, ``abi.stable_abi_suffix`` and "
+"``implementation.supports_isolated_interpreters`` are derived from the "
+"target's configuration, which fixes cross builds and builds that use "
+":option:`--with-build-python`. ``abi.extension_suffix`` and "
+"``abi.stable_abi_suffix`` are now also present when libpython is only built "
+"as a static library."
 
 #: ../NEWS:920
 msgid ""
@@ -2197,6 +2409,10 @@ msgid ""
 "_PYTHON_HOST_PLATFORM` is now only passed to the build interpreter when "
 "cross compiling."
 msgstr ""
+":gh:`140266`: Fix ``\"platform\": \"\"`` in ``build-details.json`` for "
+"native builds configured with :option:`--with-build-python`: "
+":envvar:`!_PYTHON_HOST_PLATFORM` is now only passed to the build interpreter "
+"when cross compiling."
 
 #: ../NEWS:925
 msgid ""
@@ -2262,9 +2478,8 @@ msgid "Windows"
 msgstr "Windows"
 
 #: ../NEWS:944
-#, fuzzy
 msgid ":gh:`162936`: Update Windows builds to use OpenSSL 3.5.10."
-msgstr ":gh:`156369`: Updated Windows builds to use OpenSSL 3.5.8."
+msgstr ":gh:`162936`: Update Windows builds to use OpenSSL 3.5.10."
 
 #: ../NEWS:946
 msgid ":gh:`161735`: Updated bundled version of ``zlib-ng`` to v2.2.5."
@@ -2285,12 +2500,16 @@ msgid ""
 ":gh:`159237`: Fix the ``_winapi.CreateProcess`` audit event passing garbage "
 "instead of the *command_line* argument to audit hooks."
 msgstr ""
+":gh:`159237`: Fix the ``_winapi.CreateProcess`` audit event passing garbage "
+"instead of the *command_line* argument to audit hooks."
 
 #: ../NEWS:956
 msgid ""
 ":gh:`158414`: Fix a hang when writing an incomplete UTF-8 sequence to the "
 "Windows console."
 msgstr ""
+":gh:`158414`: Fix a hang when writing an incomplete UTF-8 sequence to the "
+"Windows console."
 
 #: ../NEWS:959
 msgid ""
@@ -2344,9 +2563,8 @@ msgid "macOS"
 msgstr "macOS"
 
 #: ../NEWS:978
-#, fuzzy
 msgid ":gh:`162936`: Update macOS installer to use OpenSSL 3.5.10."
-msgstr ":gh:`156369`: Update macOS installer to use OpenSSL 3.5.8."
+msgstr ":gh:`162936`: Update macOS installer to use OpenSSL 3.5.10."
 
 #: ../NEWS:980
 msgid ""
@@ -2354,10 +2572,13 @@ msgid ""
 "load ``libc.dylib`` from the current working directory. Patch by Maurycy "
 "Pawłowski-Wieroński."
 msgstr ""
+":gh:`162362`: Fix a bug where importing :mod:`!ctypes.util` on macOS could "
+"load ``libc.dylib`` from the current working directory. Patch by Maurycy "
+"Pawłowski-Wieroński."
 
 #: ../NEWS:985
 msgid "iOS"
-msgstr ""
+msgstr "iOS"
 
 #: ../NEWS:987
 msgid ""
@@ -2366,6 +2587,10 @@ msgid ""
 "testbed has been modified to use this script, ensuring that sub-interpreters "
 "can find all installed third-party dependencies."
 msgstr ""
+":gh:`162115`: The iOS build utility script now contains better support for "
+"integrating third-party code into a project's site-packages folder. The "
+"testbed has been modified to use this script, ensuring that sub-interpreters "
+"can find all installed third-party dependencies."
 
 #: ../NEWS:993 ../NEWS:2235 ../NEWS:2704 ../NEWS:3901 ../NEWS:4245 ../NEWS:5405
 #: ../NEWS:6789 ../NEWS:10226 ../NEWS:11546 ../NEWS:13174 ../NEWS:16202
@@ -2411,12 +2636,12 @@ msgid "Tools/Demos"
 msgstr "Werkzeuge/Demos"
 
 #: ../NEWS:1002
-#, fuzzy
 msgid ""
 ":gh:`163039`: Add support for :class:`float` numbers to ``python-gdb.py``. "
 "Patch by Victor Stinner."
 msgstr ""
-":gh:`141510`: Add built-in :class:`frozendict` type. Patch by Victor Stinner."
+":gh:`163039`: Add support for :class:`float` numbers to ``python-gdb.py``. "
+"Patch by Victor Stinner."
 
 #: ../NEWS:1006 ../NEWS:1368 ../NEWS:2348 ../NEWS:2733 ../NEWS:2977
 #: ../NEWS:3322 ../NEWS:3944 ../NEWS:4250 ../NEWS:4585 ../NEWS:5417
@@ -2446,6 +2671,10 @@ msgid ""
 "collection, :c:func:`PyType_GetModuleByToken` "
 "and :c:func:`PyType_GetModuleByDef` can now still retrieve its module."
 msgstr ""
+":gh:`160840`: When a type's internal :term:`method resolution order` data is "
+"cleared as the type  is being torn down during garbage collection, "
+":c:func:`PyType_GetModuleByToken` and :c:func:`PyType_GetModuleByDef` can "
+"now still retrieve its module."
 
 #: ../NEWS:1013
 msgid ""
@@ -2454,6 +2683,10 @@ msgid ""
 "limited C API versions.  Previously, they were only implemented as function "
 "calls on the limited C API version 3.12 or newer. Patch by Victor Stinner:"
 msgstr ""
+":gh:`158401`: :c:func:`Py_INCREF`, :c:func:`Py_XINCREF`, :c:func:`Py_DECREF` "
+"and :c:func:`Py_XDECREF` are now implemented as function calls on all "
+"limited C API versions.  Previously, they were only implemented as function "
+"calls on the limited C API version 3.12 or newer. Patch by Victor Stinner:"
 
 #: ../NEWS:1019
 msgid ""
