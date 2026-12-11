@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 18:32+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../../library/doctest.rst:2
 msgid ":mod:`!doctest` --- Test interactive Python examples"
-msgstr ""
+msgstr ":mod:`!doctest` --- Interaktive Python-Beispiele testen"
 
 #: ../../library/doctest.rst:7
 msgid "**Source code:** :source:`Lib/doctest.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/doctest.py`"
 
 #: ../../library/doctest.rst:11
 msgid ""
@@ -34,18 +34,27 @@ msgid ""
 "interactive Python sessions, and then executes those sessions to verify that "
 "they work exactly as shown.  There are several common ways to use doctest:"
 msgstr ""
+"Das Modul :mod:`!doctest` sucht nach Textstücken, die wie interaktive Python-"
+"Sitzungen aussehen, und führt diese Sitzungen dann aus, um zu prüfen, dass "
+"sie genau wie gezeigt funktionieren. Es gibt mehrere gängige Arten, doctest "
+"zu verwenden:"
 
 #: ../../library/doctest.rst:15
 msgid ""
 "To check that a module's docstrings are up-to-date by verifying that all "
 "interactive examples still work as documented."
 msgstr ""
+"Um zu prüfen, ob die Docstrings eines Moduls aktuell sind, indem geprüft "
+"wird, dass alle interaktiven Beispiele noch wie dokumentiert funktionieren."
 
 #: ../../library/doctest.rst:18
 msgid ""
 "To perform regression testing by verifying that interactive examples from a "
 "test file or a test object work as expected."
 msgstr ""
+"Um Regressionstests durchzuführen, indem geprüft wird, dass interaktive "
+"Beispiele aus einer Testdatei oder einem Testobjekt wie erwartet "
+"funktionieren."
 
 #: ../../library/doctest.rst:21
 msgid ""
@@ -54,10 +63,14 @@ msgid ""
 "text are emphasized, this has the flavor of \"literate testing\" or "
 "\"executable documentation\"."
 msgstr ""
+"Um Tutorial-Dokumentation für ein Paket zu schreiben, reichlich illustriert "
+"mit Ein-/Ausgabebeispielen. Je nachdem, ob die Beispiele oder der "
+"erläuternde Text im Vordergrund stehen, hat das den Charakter von „Literate "
+"Testing“ oder „ausführbarer Dokumentation“."
 
 #: ../../library/doctest.rst:26
 msgid "Here's a complete but small example module::"
-msgstr ""
+msgstr "Hier ein vollständiges, aber kleines Beispielmodul::"
 
 #: ../../library/doctest.rst:28
 msgid ""
@@ -116,18 +129,76 @@ msgid ""
 "    import doctest\n"
 "    doctest.testmod()"
 msgstr ""
+"\"\"\"\n"
+"This is the \"example\" module.\n"
+"\n"
+"The example module supplies one function, factorial().  For example,\n"
+"\n"
+">>> factorial(5)\n"
+"120\n"
+"\"\"\"\n"
+"\n"
+"def factorial(n):\n"
+"    \"\"\"Return the factorial of n, an exact integer >= 0.\n"
+"\n"
+"    >>> [factorial(n) for n in range(6)]\n"
+"    [1, 1, 2, 6, 24, 120]\n"
+"    >>> factorial(30)\n"
+"    265252859812191058636308480000000\n"
+"    >>> factorial(-1)\n"
+"    Traceback (most recent call last):\n"
+"        ...\n"
+"    ValueError: n must be >= 0\n"
+"\n"
+"    Factorials of floats are OK, but the float must be an exact integer:\n"
+"    >>> factorial(30.1)\n"
+"    Traceback (most recent call last):\n"
+"        ...\n"
+"    ValueError: n must be exact integer\n"
+"    >>> factorial(30.0)\n"
+"    265252859812191058636308480000000\n"
+"\n"
+"    It must also not be ridiculously large:\n"
+"    >>> factorial(1e100)\n"
+"    Traceback (most recent call last):\n"
+"        ...\n"
+"    OverflowError: n too large\n"
+"    \"\"\"\n"
+"\n"
+"    import math\n"
+"    if not n >= 0:\n"
+"        raise ValueError(\"n must be >= 0\")\n"
+"    if math.floor(n) != n:\n"
+"        raise ValueError(\"n must be exact integer\")\n"
+"    if n+1 == n:  # catch a value like 1e300\n"
+"        raise OverflowError(\"n too large\")\n"
+"    result = 1\n"
+"    factor = 2\n"
+"    while factor <= n:\n"
+"        result *= factor\n"
+"        factor += 1\n"
+"    return result\n"
+"\n"
+"\n"
+"if __name__ == \"__main__\":\n"
+"    import doctest\n"
+"    doctest.testmod()"
 
 #: ../../library/doctest.rst:83
 msgid ""
 "If you run :file:`example.py` directly from the command line, :mod:`!"
 "doctest` works its magic:"
 msgstr ""
+"Führst du :file:`example.py` direkt über die Befehlszeile aus, wirkt :mod:`!"
+"doctest` seine Magie:"
 
 #: ../../library/doctest.rst:86
 msgid ""
 "$ python example.py\n"
 "$"
 msgstr ""
+"$ python example.py\n"
+"$"
 
 #: ../../library/doctest.rst:91
 msgid ""
@@ -135,6 +206,10 @@ msgid ""
 "Pass ``-v`` to the script, and :mod:`!doctest` prints a detailed log of what "
 "it's trying, and prints a summary at the end:"
 msgstr ""
+"Es gibt keine Ausgabe! Das ist normal und bedeutet, dass alle Beispiele "
+"funktioniert haben. Übergib dem Skript ``-v``, dann gibt :mod:`!doctest` ein "
+"ausführliches Protokoll dessen aus, was es ausprobiert, und am Ende eine "
+"Zusammenfassung:"
 
 #: ../../library/doctest.rst:95
 msgid ""
@@ -150,10 +225,21 @@ msgid ""
 "    [1, 1, 2, 6, 24, 120]\n"
 "ok"
 msgstr ""
+"$ python example.py -v\n"
+"Trying:\n"
+"    factorial(5)\n"
+"Expecting:\n"
+"    120\n"
+"ok\n"
+"Trying:\n"
+"    [factorial(n) for n in range(6)]\n"
+"Expecting:\n"
+"    [1, 1, 2, 6, 24, 120]\n"
+"ok"
 
 #: ../../library/doctest.rst:109
 msgid "And so on, eventually ending with:"
-msgstr ""
+msgstr "Und so weiter, bis es schließlich endet mit:"
 
 #: ../../library/doctest.rst:111
 msgid ""
@@ -172,6 +258,20 @@ msgid ""
 "Test passed.\n"
 "$"
 msgstr ""
+"Trying:\n"
+"    factorial(1e100)\n"
+"Expecting:\n"
+"    Traceback (most recent call last):\n"
+"        ...\n"
+"    OverflowError: n too large\n"
+"ok\n"
+"2 items passed all tests:\n"
+"   1 test in __main__\n"
+"   6 tests in __main__.factorial\n"
+"7 tests in 2 items.\n"
+"7 passed.\n"
+"Test passed.\n"
+"$"
 
 #: ../../library/doctest.rst:128
 msgid ""
@@ -181,22 +281,31 @@ msgid ""
 "libraries. Especially useful examples can be found in the standard test "
 "file :file:`Lib/test/test_doctest/test_doctest.py`."
 msgstr ""
+"Das ist alles, was du wissen musst, um :mod:`!doctest` produktiv zu nutzen! "
+"Leg los. Die folgenden Abschnitte liefern alle Einzelheiten. Beachte, dass "
+"es in der Standard-Testsuite und den Bibliotheken von Python viele Beispiele "
+"für Doctests gibt. Besonders nützliche Beispiele findest du in der Standard-"
+"Testdatei :file:`Lib/test/test_doctest/test_doctest.py`."
 
 #: ../../library/doctest.rst:134
 msgid ""
 "Output is colorized by default and can be :ref:`controlled using environment "
 "variables <using-on-controlling-color>`."
 msgstr ""
+"Die Ausgabe ist standardmäßig farbig und lässt sich :ref:`über "
+"Umgebungsvariablen steuern <using-on-controlling-color>`."
 
 #: ../../library/doctest.rst:142
 msgid "Simple Usage: Checking Examples in Docstrings"
-msgstr ""
+msgstr "Einfache Verwendung: Beispiele in Docstrings prüfen"
 
 #: ../../library/doctest.rst:144
 msgid ""
 "The simplest way to start using doctest (but not necessarily the way you'll "
 "continue to do it) is to end each module :mod:`!M` with::"
 msgstr ""
+"Am einfachsten fängt man mit doctest an (aber nicht unbedingt so, wie man es "
+"dauerhaft macht), indem man jedes Modul :mod:`!M` beendet mit::"
 
 #: ../../library/doctest.rst:147
 msgid ""
@@ -204,20 +313,25 @@ msgid ""
 "    import doctest\n"
 "    doctest.testmod()"
 msgstr ""
+"if __name__ == \"__main__\":\n"
+"    import doctest\n"
+"    doctest.testmod()"
 
 #: ../../library/doctest.rst:151
 msgid ":mod:`!doctest` then examines docstrings in module :mod:`!M`."
-msgstr ""
+msgstr ":mod:`!doctest` untersucht dann die Docstrings im Modul :mod:`!M`."
 
 #: ../../library/doctest.rst:153
 msgid ""
 "Running the module as a script causes the examples in the docstrings to get "
 "executed and verified::"
 msgstr ""
+"Wird das Modul als Skript ausgeführt, werden die Beispiele in den Docstrings "
+"ausgeführt und geprüft::"
 
 #: ../../library/doctest.rst:156
 msgid "python M.py"
-msgstr ""
+msgstr "python M.py"
 
 #: ../../library/doctest.rst:158
 msgid ""
@@ -226,20 +340,26 @@ msgid ""
 "and the final line of output is ``***Test Failed*** N failures.``, where *N* "
 "is the number of examples that failed."
 msgstr ""
+"Das zeigt nichts an, sofern kein Beispiel fehlschlägt. Dann werden das bzw. "
+"die fehlschlagenden Beispiele und die Ursache(n) des Fehlschlags nach stdout "
+"ausgegeben, und die letzte Ausgabezeile ist ``***Test Failed*** N "
+"failures.``, wobei *N* die Anzahl der fehlgeschlagenen Beispiele ist."
 
 #: ../../library/doctest.rst:163
 msgid "Run it with the ``-v`` switch instead::"
-msgstr ""
+msgstr "Führe es stattdessen mit dem Schalter ``-v`` aus::"
 
 #: ../../library/doctest.rst:165
 msgid "python M.py -v"
-msgstr ""
+msgstr "python M.py -v"
 
 #: ../../library/doctest.rst:167
 msgid ""
 "and a detailed report of all examples tried is printed to standard output, "
 "along with assorted summaries at the end."
 msgstr ""
+"Dann wird ein ausführlicher Bericht über alle ausprobierten Beispiele auf "
+"der Standardausgabe ausgegeben, am Ende mit verschiedenen Zusammenfassungen."
 
 #: ../../library/doctest.rst:170
 msgid ""
@@ -248,34 +368,46 @@ msgid ""
 "cases, :data:`sys.argv` is not examined by :func:`testmod` (so passing ``-"
 "v`` or not has no effect)."
 msgstr ""
+"Du kannst den ausführlichen Modus erzwingen, indem du ``verbose=True`` "
+"an :func:`testmod` übergibst, oder ihn mit ``verbose=False`` unterbinden. In "
+"beiden Fällen wird :data:`sys.argv` von :func:`testmod` nicht untersucht "
+"(die Übergabe von ``-v`` hat also keine Wirkung)."
 
 #: ../../library/doctest.rst:175
 msgid ""
 "There is also a command line shortcut for running :func:`testmod`, see "
 "section :ref:`doctest-cli`."
 msgstr ""
+"Es gibt auch eine Abkürzung über die Befehlszeile, um :func:`testmod` "
+"auszuführen, siehe Abschnitt :ref:`doctest-cli`."
 
 #: ../../library/doctest.rst:178
 msgid ""
 "For more information on :func:`testmod`, see section :ref:`doctest-basic-"
 "api`."
 msgstr ""
+"Weitere Informationen zu :func:`testmod` findest du im "
+"Abschnitt :ref:`doctest-basic-api`."
 
 #: ../../library/doctest.rst:184
 msgid "Simple Usage: Checking Examples in a Text File"
-msgstr ""
+msgstr "Einfache Verwendung: Beispiele in einer Textdatei prüfen"
 
 #: ../../library/doctest.rst:186
 msgid ""
 "Another simple application of doctest is testing interactive examples in a "
 "text file.  This can be done with the :func:`testfile` function::"
 msgstr ""
+"Eine weitere einfache Anwendung von doctest ist das Testen interaktiver "
+"Beispiele in einer Textdatei. Das geht mit der Funktion :func:`testfile`::"
 
 #: ../../library/doctest.rst:189
 msgid ""
 "import doctest\n"
 "doctest.testfile(\"example.txt\")"
 msgstr ""
+"import doctest\n"
+"doctest.testfile(\"example.txt\")"
 
 #: ../../library/doctest.rst:192
 msgid ""
@@ -284,6 +416,11 @@ msgid ""
 "if it were a single giant docstring; the file doesn't need to contain a "
 "Python program!   For example, perhaps :file:`example.txt` contains this:"
 msgstr ""
+"Dieses kurze Skript führt alle interaktiven Python-Beispiele in der "
+"Datei :file:`example.txt` aus und prüft sie. Der Dateiinhalt wird behandelt, "
+"als wäre er ein einziger riesiger Docstring. Die Datei muss kein Python-"
+"Programm enthalten! Vielleicht enthält :file:`example.txt` zum Beispiel "
+"Folgendes:"
 
 #: ../../library/doctest.rst:197
 msgid ""
@@ -303,12 +440,29 @@ msgid ""
 "    >>> factorial(6)\n"
 "    120"
 msgstr ""
+"The ``example`` module\n"
+"======================\n"
+"\n"
+"Using ``factorial``\n"
+"-------------------\n"
+"\n"
+"This is an example text file in reStructuredText format.  First import\n"
+"``factorial`` from the ``example`` module:\n"
+"\n"
+"    >>> from example import factorial\n"
+"\n"
+"Now use it:\n"
+"\n"
+"    >>> factorial(6)\n"
+"    120"
 
 #: ../../library/doctest.rst:215
 msgid ""
 "Running ``doctest.testfile(\"example.txt\")`` then finds the error in this "
 "documentation::"
 msgstr ""
+"Ein Aufruf von ``doctest.testfile(\"example.txt\")`` findet dann den Fehler "
+"in dieser Dokumentation::"
 
 #: ../../library/doctest.rst:218
 msgid ""
@@ -320,6 +474,13 @@ msgid ""
 "Got:\n"
 "    720"
 msgstr ""
+"File \"./example.txt\", line 14, in example.txt\n"
+"Failed example:\n"
+"    factorial(6)\n"
+"Expected:\n"
+"    120\n"
+"Got:\n"
+"    720"
 
 #: ../../library/doctest.rst:226
 msgid ""
@@ -328,6 +489,10 @@ msgid ""
 "cause(s) of the failure(s) are printed to stdout, using the same format "
 "as :func:`!testmod`."
 msgstr ""
+"Wie :func:`testmod` zeigt auch :func:`testfile` nichts an, sofern kein "
+"Beispiel fehlschlägt. Schlägt ein Beispiel fehl, werden das bzw. die "
+"fehlschlagenden Beispiele und die Ursache(n) im selben Format wie "
+"bei :func:`!testmod` nach stdout ausgegeben."
 
 #: ../../library/doctest.rst:231
 msgid ""
@@ -336,47 +501,62 @@ msgid ""
 "optional arguments that can be used to tell it to look for files in other "
 "locations."
 msgstr ""
+"Standardmäßig sucht :func:`testfile` Dateien im Verzeichnis des aufrufenden "
+"Moduls. Eine Beschreibung der optionalen Argumente, mit denen sich Dateien "
+"an anderen Orten suchen lassen, findest du im Abschnitt :ref:`doctest-basic-"
+"api`."
 
 #: ../../library/doctest.rst:235
 msgid ""
 "Like :func:`testmod`, :func:`testfile`'s verbosity can be set with the ``-"
 "v`` command-line switch or with the optional keyword argument *verbose*."
 msgstr ""
+"Wie bei :func:`testmod` lässt sich die Ausführlichkeit von :func:`testfile` "
+"mit dem Befehlszeilenschalter ``-v`` oder dem optionalen "
+"Schlüsselwortargument *verbose* einstellen."
 
 #: ../../library/doctest.rst:239
 msgid ""
 "There is also a command line shortcut for running :func:`testfile`, see "
 "section :ref:`doctest-cli`."
 msgstr ""
+"Es gibt auch eine Abkürzung über die Befehlszeile, um :func:`testfile` "
+"auszuführen, siehe Abschnitt :ref:`doctest-cli`."
 
 #: ../../library/doctest.rst:242
 msgid ""
 "For more information on :func:`testfile`, see section :ref:`doctest-basic-"
 "api`."
 msgstr ""
+"Weitere Informationen zu :func:`testfile` findest du im "
+"Abschnitt :ref:`doctest-basic-api`."
 
 #: ../../library/doctest.rst:248
 msgid "Command-line Usage"
-msgstr ""
+msgstr "Verwendung über die Befehlszeile"
 
 #: ../../library/doctest.rst:250
 msgid ""
 "The :mod:`!doctest` module can be invoked as a script from the command line:"
 msgstr ""
+"Das Modul :mod:`!doctest` lässt sich als Skript über die Befehlszeile "
+"aufrufen:"
 
 #: ../../library/doctest.rst:252
 msgid "python -m doctest [-v] [-o OPTION] [-f] file [file ...]"
-msgstr ""
+msgstr "python -m doctest [-v] [-o OPTION] [-f] file [file ...]"
 
 #: ../../library/doctest.rst:260
 msgid ""
 "Detailed report of all examples tried is printed to standard output, along "
 "with assorted summaries at the end::"
 msgstr ""
+"Ein ausführlicher Bericht über alle ausprobierten Beispiele wird auf der "
+"Standardausgabe ausgegeben, am Ende mit verschiedenen Zusammenfassungen::"
 
 #: ../../library/doctest.rst:263
 msgid "python -m doctest -v example.py"
-msgstr ""
+msgstr "python -m doctest -v example.py"
 
 #: ../../library/doctest.rst:265
 msgid ""
@@ -384,30 +564,38 @@ msgid ""
 "run :func:`testmod` on it. Note that this may not work correctly if the file "
 "is part of a package and imports other submodules from that package."
 msgstr ""
+"Damit wird :file:`example.py` als eigenständiges Modul importiert "
+"und :func:`testmod` darauf ausgeführt. Beachte, dass das womöglich nicht "
+"richtig funktioniert, wenn die Datei Teil eines Pakets ist und andere "
+"Untermodule dieses Pakets importiert."
 
 #: ../../library/doctest.rst:269
 msgid ""
 "If the file name does not end with :file:`.py`, :mod:`!doctest` infers that "
 "it must be run with :func:`testfile` instead::"
 msgstr ""
+"Endet der Dateiname nicht mit :file:`.py`, schließt :mod:`!doctest` daraus, "
+"dass sie stattdessen mit :func:`testfile` ausgeführt werden muss::"
 
 #: ../../library/doctest.rst:272
 msgid "python -m doctest -v example.txt"
-msgstr ""
+msgstr "python -m doctest -v example.txt"
 
 #: ../../library/doctest.rst:276
 msgid ""
 "Option flags control various aspects of doctest's behavior, see "
 "section :ref:`doctest-options`."
 msgstr ""
+"Options-Flags steuern verschiedene Aspekte des Verhaltens von doctest, siehe "
+"Abschnitt :ref:`doctest-options`."
 
 #: ../../library/doctest.rst:283
 msgid "This is shorthand for ``-o FAIL_FAST``."
-msgstr ""
+msgstr "Das ist eine Kurzform für ``-o FAIL_FAST``."
 
 #: ../../library/doctest.rst:291
 msgid "How It Works"
-msgstr ""
+msgstr "So funktioniert es"
 
 #: ../../library/doctest.rst:293
 msgid ""
@@ -418,16 +606,26 @@ msgid ""
 "examples; for information about actually running doctest on these examples, "
 "see the following sections."
 msgstr ""
+"Dieser Abschnitt untersucht ausführlich, wie doctest funktioniert: welche "
+"Docstrings es betrachtet, wie es interaktive Beispiele findet, welchen "
+"Ausführungskontext es verwendet, wie es mit Ausnahmen umgeht und wie sich "
+"sein Verhalten mit Options-Flags steuern lässt. Das sind die Informationen, "
+"die du zum Schreiben von doctest-Beispielen brauchst. Informationen zum "
+"tatsächlichen Ausführen von doctest auf diesen Beispielen findest du in den "
+"folgenden Abschnitten."
 
 #: ../../library/doctest.rst:304
 msgid "Which Docstrings Are Examined?"
-msgstr ""
+msgstr "Welche Docstrings werden untersucht?"
 
 #: ../../library/doctest.rst:306
 msgid ""
 "The module docstring, and all function, class and method docstrings are "
 "searched.  Objects imported into the module are not searched."
 msgstr ""
+"Durchsucht werden der Docstring des Moduls sowie alle Docstrings von "
+"Funktionen, Klassen und Methoden. In das Modul importierte Objekte werden "
+"nicht durchsucht."
 
 #: ../../library/doctest.rst:316
 msgid ""
@@ -441,10 +639,21 @@ msgid ""
 "docstrings.  In output, a key ``K`` in ``M.__test__`` appears with name "
 "``M.__test__.K``."
 msgstr ""
+"Außerdem gibt es Fälle, in denen Tests zwar Teil eines Moduls, aber nicht "
+"Teil des Hilfetextes sein sollen, sodass die Tests nicht im Docstring stehen "
+"dürfen. Doctest sucht nach einer Variablen auf Modulebene namens "
+"``__test__`` und findet darüber weitere Tests. Existiert ``M.__test__``, "
+"muss es ein Dictionary sein, und jeder Eintrag ordnet einem (String-)Namen "
+"ein Funktionsobjekt, ein Klassenobjekt oder einen String zu. Die Docstrings "
+"der in ``M.__test__`` gefundenen Funktions- und Klassenobjekte werden "
+"durchsucht, und Strings werden behandelt, als wären sie Docstrings. In der "
+"Ausgabe erscheint ein Schlüssel ``K`` in ``M.__test__`` unter dem Namen "
+"``M.__test__.K``."
 
 #: ../../library/doctest.rst:325
 msgid "For example, place this block of code at the top of :file:`example.py`:"
 msgstr ""
+"Setze zum Beispiel diesen Codeblock an den Anfang von :file:`example.py`:"
 
 #: ../../library/doctest.rst:327
 msgid ""
@@ -458,6 +667,15 @@ msgid ""
 "\"\"\"\n"
 "}"
 msgstr ""
+"__test__ = {\n"
+"    'numbers': \"\"\"\n"
+">>> factorial(6)\n"
+"720\n"
+"\n"
+">>> [factorial(n) for n in range(6)]\n"
+"[1, 1, 2, 6, 24, 120]\n"
+"\"\"\"\n"
+"}"
 
 #: ../../library/doctest.rst:339
 msgid ""
@@ -467,28 +685,40 @@ msgid ""
 "so, :mod:`!doctest` searches them recursively for docstrings, which are then "
 "scanned for tests."
 msgstr ""
+"Der Wert von ``example.__test__[\"numbers\"]`` wird als Docstring behandelt, "
+"und alle darin enthaltenen Tests werden ausgeführt. Wichtig ist, dass der "
+"Wert auf eine Funktion, ein Klassenobjekt oder ein Modul abgebildet werden "
+"kann. Dann durchsucht :mod:`!doctest` diese rekursiv nach Docstrings, die "
+"anschließend nach Tests durchsucht werden."
 
 #: ../../library/doctest.rst:345
 msgid ""
 "Any classes found are recursively searched similarly, to test docstrings in "
 "their contained methods and nested classes."
 msgstr ""
+"Gefundene Klassen werden ebenso rekursiv durchsucht, um die Docstrings ihrer "
+"enthaltenen Methoden und verschachtelten Klassen zu testen."
 
 #: ../../library/doctest.rst:350
 msgid ""
 "``doctest`` can only automatically discover classes and functions that are "
 "defined at the module level or inside other classes."
 msgstr ""
+"``doctest`` kann nur Klassen und Funktionen automatisch finden, die auf "
+"Modulebene oder in anderen Klassen definiert sind."
 
 #: ../../library/doctest.rst:353
 msgid ""
 "Since nested classes and functions only exist when an outer function is "
 "called, they cannot be discovered. Define them outside to make them visible."
 msgstr ""
+"Da verschachtelte Klassen und Funktionen nur existieren, wenn eine äußere "
+"Funktion aufgerufen wird, können sie nicht gefunden werden. Definiere sie "
+"außerhalb, um sie sichtbar zu machen."
 
 #: ../../library/doctest.rst:359
 msgid "How are Docstring Examples Recognized?"
-msgstr ""
+msgstr "Wie werden Beispiele in Docstrings erkannt?"
 
 #: ../../library/doctest.rst:361
 msgid ""
@@ -496,6 +726,9 @@ msgid ""
 "but doctest isn't trying to do an exact emulation of any specific Python "
 "shell."
 msgstr ""
+"In den meisten Fällen funktioniert das Kopieren und Einfügen einer "
+"interaktiven Konsolensitzung gut, doctest versucht aber nicht, eine "
+"bestimmte Python-Shell exakt nachzubilden."
 
 #: ../../library/doctest.rst:366
 msgid ""
@@ -515,6 +748,21 @@ msgid ""
 "NO!!!\n"
 ">>>"
 msgstr ""
+">>> # comments are ignored\n"
+">>> x = 12\n"
+">>> x\n"
+"12\n"
+">>> if x == 13:\n"
+"...     print(\"yes\")\n"
+"... else:\n"
+"...     print(\"no\")\n"
+"...     print(\"NO\")\n"
+"...     print(\"NO!!!\")\n"
+"...\n"
+"no\n"
+"NO\n"
+"NO!!!\n"
+">>>"
 
 #: ../../library/doctest.rst:386
 msgid ""
@@ -522,10 +770,14 @@ msgid ""
 "'`` line containing the code, and the expected output (if any) extends to "
 "the next ``'>>> '`` or all-whitespace line."
 msgstr ""
+"Jede erwartete Ausgabe muss unmittelbar auf die letzte Zeile ``'>>> '`` oder "
+"``'... '`` mit dem Code folgen, und die erwartete Ausgabe (falls vorhanden) "
+"reicht bis zur nächsten Zeile ``'>>> '`` oder bis zu einer Zeile, die nur "
+"Leerraum enthält."
 
 #: ../../library/doctest.rst:390
 msgid "The fine print:"
-msgstr ""
+msgstr "Das Kleingedruckte:"
 
 #: ../../library/doctest.rst:392
 msgid ""
@@ -534,6 +786,10 @@ msgid ""
 "a blank line, put ``<BLANKLINE>`` in your doctest example each place a blank "
 "line is expected."
 msgstr ""
+"Die erwartete Ausgabe kann keine Zeile enthalten, die nur aus Leerraum "
+"besteht, da eine solche Zeile als Ende der erwarteten Ausgabe gilt. Enthält "
+"die erwartete Ausgabe doch eine Leerzeile, setze in deinem doctest-Beispiel "
+"an jeder Stelle, an der eine Leerzeile erwartet wird, ``<BLANKLINE>`` ein."
 
 #: ../../library/doctest.rst:397
 msgid ""
@@ -549,12 +805,26 @@ msgid ""
 "possible to use a different algorithm for handling tabs by writing a "
 "custom :class:`DocTestParser` class."
 msgstr ""
+"Alle echten Tabulatorzeichen werden mit Tabulatorstopps alle 8 Spalten in "
+"Leerzeichen umgewandelt. Tabulatoren in der Ausgabe des getesteten Codes "
+"werden nicht verändert. Da echte Tabulatoren in der Beispielausgabe aber "
+"umgewandelt *werden*, kann der doctest bei Code, dessen Ausgabe echte "
+"Tabulatoren enthält, nur bestehen, wenn die "
+"Option :const:`NORMALIZE_WHITESPACE` oder eine entsprechende :ref:`Direktive "
+"<doctest-directives>` aktiv ist. Alternativ kann der Test so umgeschrieben "
+"werden, dass er die Ausgabe festhält und im Rahmen des Tests mit einem "
+"erwarteten Wert vergleicht. Diese Behandlung von Tabulatoren im Quelltext "
+"ergab sich durch Ausprobieren und hat sich als am wenigsten fehleranfällige "
+"Methode erwiesen. Mit einer eigenen Klasse :class:`DocTestParser` lässt sich "
+"ein anderer Algorithmus für die Behandlung von Tabulatoren verwenden."
 
 #: ../../library/doctest.rst:409
 msgid ""
 "Output to stdout is captured, but not output to stderr (exception tracebacks "
 "are captured via a different means)."
 msgstr ""
+"Ausgaben nach stdout werden festgehalten, Ausgaben nach stderr nicht "
+"(Tracebacks von Ausnahmen werden auf anderem Weg festgehalten)."
 
 #: ../../library/doctest.rst:412
 msgid ""
@@ -562,6 +832,10 @@ msgid ""
 "any other reason use a backslash, you should use a raw docstring, which will "
 "preserve your backslashes exactly as you type them::"
 msgstr ""
+"Setzt du in einer interaktiven Sitzung eine Zeile mit einem Backslash fort "
+"oder verwendest du aus einem anderen Grund einen Backslash, solltest du "
+"einen Raw-Docstring verwenden, der deine Backslashes genau so beibehält, wie "
+"du sie eingibst::"
 
 #: ../../library/doctest.rst:416
 msgid ""
@@ -571,6 +845,11 @@ msgid ""
 ">>> print(f.__doc__)\n"
 "Backslashes in a raw docstring: m\\n"
 msgstr ""
+">>> def f(x):\n"
+"...     r'''Backslashes in a raw docstring: m\\n'''\n"
+"...\n"
+">>> print(f.__doc__)\n"
+"Backslashes in a raw docstring: m\\n"
 
 #: ../../library/doctest.rst:422
 msgid ""
@@ -579,6 +858,10 @@ msgid ""
 "Alternatively, you can double each backslash in the doctest version (and not "
 "use a raw string)::"
 msgstr ""
+"Andernfalls wird der Backslash als Teil des Strings interpretiert. Zum "
+"Beispiel würde das ``\\n`` oben als Zeilenumbruchzeichen interpretiert. "
+"Alternativ kannst du in der doctest-Version jeden Backslash verdoppeln (und "
+"keinen Raw-String verwenden)::"
 
 #: ../../library/doctest.rst:426
 msgid ""
@@ -588,10 +871,15 @@ msgid ""
 ">>> print(f.__doc__)\n"
 "Backslashes in a raw docstring: m\\n"
 msgstr ""
+">>> def f(x):\n"
+"...     '''Backslashes in a raw docstring: m\\\\n'''\n"
+"...\n"
+">>> print(f.__doc__)\n"
+"Backslashes in a raw docstring: m\\n"
 
 #: ../../library/doctest.rst:432
 msgid "The starting column doesn't matter::"
-msgstr ""
+msgstr "Die Anfangsspalte spielt keine Rolle::"
 
 #: ../../library/doctest.rst:434
 msgid ""
@@ -600,16 +888,23 @@ msgid ""
 "          >>> math.floor(1.9)\n"
 "          1"
 msgstr ""
+">>> assert \"Easy!\"\n"
+"      >>> import math\n"
+"          >>> math.floor(1.9)\n"
+"          1"
 
 #: ../../library/doctest.rst:439
 msgid ""
 "and as many leading whitespace characters are stripped from the expected "
 "output as appeared in the initial ``'>>> '`` line that started the example."
 msgstr ""
+"Aus der erwarteten Ausgabe werden so viele führende Leerraumzeichen "
+"entfernt, wie in der ersten Zeile ``'>>> '`` standen, mit der das Beispiel "
+"begann."
 
 #: ../../library/doctest.rst:446
 msgid "What's the Execution Context?"
-msgstr ""
+msgstr "Wie sieht der Ausführungskontext aus?"
 
 #: ../../library/doctest.rst:448
 msgid ""
@@ -621,16 +916,27 @@ msgid ""
 "names defined earlier in the docstring being run. Examples cannot see names "
 "defined in other docstrings."
 msgstr ""
+"Standardmäßig verwendet :mod:`!doctest` jedes Mal, wenn es einen zu "
+"testenden Docstring findet, eine *flache Kopie* der globalen Variablen "
+"von :mod:`!M`, damit das Ausführen der Tests die echten globalen Variablen "
+"des Moduls nicht ändert und ein Test in :mod:`!M` keine Krümel hinterlassen "
+"kann, durch die ein anderer Test versehentlich funktioniert. Beispiele "
+"können also alle auf oberster Ebene in :mod:`!M` definierten Namen und die "
+"weiter vorn im laufenden Docstring definierten Namen frei verwenden. "
+"Beispiele sehen keine Namen, die in anderen Docstrings definiert sind."
 
 #: ../../library/doctest.rst:456
 msgid ""
 "You can force use of your own dict as the execution context by passing "
 "``globs=your_dict`` to :func:`testmod` or :func:`testfile` instead."
 msgstr ""
+"Du kannst stattdessen dein eigenes Dictionary als Ausführungskontext "
+"erzwingen, indem du ``globs=your_dict`` an :func:`testmod` "
+"oder :func:`testfile` übergibst."
 
 #: ../../library/doctest.rst:463
 msgid "What About Exceptions?"
-msgstr ""
+msgstr "Was ist mit Ausnahmen?"
 
 #: ../../library/doctest.rst:465
 msgid ""
@@ -640,10 +946,15 @@ msgid ""
 "numbers), this is one case where doctest works hard to be flexible in what "
 "it accepts."
 msgstr ""
+"Kein Problem, sofern der Traceback die einzige Ausgabe des Beispiels ist: "
+"Füge einfach den Traceback ein. [#]_ Da Tracebacks Details enthalten, die "
+"sich wahrscheinlich schnell ändern (zum Beispiel genaue Dateipfade und "
+"Zeilennummern), ist das ein Fall, in dem doctest sich große Mühe gibt, bei "
+"dem, was es akzeptiert, flexibel zu sein."
 
 #: ../../library/doctest.rst:471
 msgid "Simple example::"
-msgstr ""
+msgstr "Einfaches Beispiel::"
 
 #: ../../library/doctest.rst:473
 msgid ""
@@ -652,12 +963,18 @@ msgid ""
 "  File \"<stdin>\", line 1, in <module>\n"
 "ValueError: list.remove(x): x not in list"
 msgstr ""
+">>> [1, 2, 3].remove(42)\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"ValueError: list.remove(x): x not in list"
 
 #: ../../library/doctest.rst:478
 msgid ""
 "That doctest succeeds if :exc:`ValueError` is raised, with the "
 "``list.remove(x): x not in list`` detail as shown."
 msgstr ""
+"Dieser doctest besteht, wenn :exc:`ValueError` mit dem gezeigten Detail "
+"``list.remove(x): x not in list`` ausgelöst wird."
 
 #: ../../library/doctest.rst:481
 msgid ""
@@ -665,12 +982,17 @@ msgid ""
 "which may be either of the following two lines, indented the same as the "
 "first line of the example::"
 msgstr ""
+"Die erwartete Ausgabe für eine Ausnahme muss mit einem Traceback-Header "
+"beginnen, der eine der folgenden beiden Zeilen sein kann, genauso eingerückt "
+"wie die erste Zeile des Beispiels::"
 
 #: ../../library/doctest.rst:485
 msgid ""
 "Traceback (most recent call last):\n"
 "Traceback (innermost last):"
 msgstr ""
+"Traceback (most recent call last):\n"
+"Traceback (innermost last):"
 
 #: ../../library/doctest.rst:488
 msgid ""
@@ -678,6 +1000,9 @@ msgid ""
 "contents are ignored by doctest.  The traceback stack is typically omitted, "
 "or copied verbatim from an interactive session."
 msgstr ""
+"Auf den Traceback-Header folgt ein optionaler Traceback-Stack, dessen Inhalt "
+"von doctest ignoriert wird. Der Traceback-Stack wird typischerweise "
+"weggelassen oder unverändert aus einer interaktiven Sitzung kopiert."
 
 #: ../../library/doctest.rst:492
 msgid ""
@@ -686,6 +1011,10 @@ msgid ""
 "a traceback, but can extend across multiple lines if the exception has a "
 "multi-line detail::"
 msgstr ""
+"Auf den Traceback-Stack folgt der interessanteste Teil: die Zeile(n) mit "
+"Ausnahmetyp und Detail. Das ist normalerweise die letzte Zeile eines "
+"Tracebacks, kann sich aber über mehrere Zeilen erstrecken, wenn die Ausnahme "
+"ein mehrzeiliges Detail hat::"
 
 #: ../../library/doctest.rst:497
 msgid ""
@@ -696,12 +1025,20 @@ msgid ""
 "    line\n"
 "detail"
 msgstr ""
+">>> raise ValueError('multi\\n    line\\ndetail')\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"ValueError: multi\n"
+"    line\n"
+"detail"
 
 #: ../../library/doctest.rst:504
 msgid ""
 "The last three lines (starting with :exc:`ValueError`) are compared against "
 "the exception's type and detail, and the rest are ignored."
 msgstr ""
+"Die letzten drei Zeilen (beginnend mit :exc:`ValueError`) werden mit Typ und "
+"Detail der Ausnahme verglichen, der Rest wird ignoriert."
 
 #: ../../library/doctest.rst:507
 msgid ""
@@ -709,6 +1046,9 @@ msgid ""
 "documentation value to the example.  So the last example is probably better "
 "as::"
 msgstr ""
+"Bewährt hat sich, den Traceback-Stack wegzulassen, sofern er dem Beispiel "
+"keinen nennenswerten Dokumentationswert hinzufügt. Das letzte Beispiel wäre "
+"also wohl besser so::"
 
 #: ../../library/doctest.rst:510
 msgid ""
@@ -719,6 +1059,12 @@ msgid ""
 "    line\n"
 "detail"
 msgstr ""
+">>> raise ValueError('multi\\n    line\\ndetail')\n"
+"Traceback (most recent call last):\n"
+"    ...\n"
+"ValueError: multi\n"
+"    line\n"
+"detail"
 
 #: ../../library/doctest.rst:517
 msgid ""
@@ -728,10 +1074,17 @@ msgid ""
 "left out, or could just as well be three (or three hundred) commas or "
 "digits, or an indented transcript of a Monty Python skit."
 msgstr ""
+"Beachte, dass Tracebacks sehr besonders behandelt werden. Insbesondere ist "
+"im umgeschriebenen Beispiel die Verwendung von ``...`` unabhängig von der "
+"doctest-Option :const:`ELLIPSIS`. Die Auslassungspunkte in diesem Beispiel "
+"könnten weggelassen werden oder genauso gut drei (oder dreihundert) Kommas "
+"oder Ziffern sein oder ein eingerücktes Transkript eines Monty-Python-"
+"Sketches."
 
 #: ../../library/doctest.rst:523
 msgid "Some details you should read once, but won't need to remember:"
 msgstr ""
+"Einige Details, die du einmal lesen solltest, dir aber nicht merken musst:"
 
 #: ../../library/doctest.rst:525
 msgid ""
@@ -742,6 +1095,12 @@ msgid ""
 "ordinary output rarely begins with a traceback header line, so this doesn't "
 "create real problems."
 msgstr ""
+"Doctest kann nicht erraten, ob deine erwartete Ausgabe aus einem Traceback "
+"einer Ausnahme oder aus einer normalen Ausgabe stammt. Ein Beispiel, das "
+"``ValueError: 42 is prime`` erwartet, besteht also, egal ob "
+"tatsächlich :exc:`ValueError` ausgelöst wird oder das Beispiel diesen "
+"Traceback-Text nur ausgibt. In der Praxis beginnt normale Ausgabe selten mit "
+"einer Traceback-Header-Zeile, daher führt das nicht zu echten Problemen."
 
 #: ../../library/doctest.rst:532
 msgid ""
@@ -751,6 +1110,12 @@ msgid ""
 "with an alphanumeric is taken to be the start of the exception detail.  Of "
 "course this does the right thing for genuine tracebacks."
 msgstr ""
+"Jede Zeile des Traceback-Stacks (falls vorhanden) muss weiter eingerückt "
+"sein als die erste Zeile des Beispiels *oder* mit einem nicht "
+"alphanumerischen Zeichen beginnen. Die erste Zeile nach dem Traceback-"
+"Header, die gleich weit eingerückt ist und mit einem alphanumerischen "
+"Zeichen beginnt, gilt als Beginn des Ausnahmedetails. Bei echten Tracebacks "
+"ist das natürlich richtig."
 
 #: ../../library/doctest.rst:538
 msgid ""
@@ -758,6 +1123,9 @@ msgid ""
 "everything following the leftmost colon and any module information in the "
 "exception name is ignored."
 msgstr ""
+"Ist die doctest-Option :const:`IGNORE_EXCEPTION_DETAIL` angegeben, wird "
+"alles nach dem am weitesten links stehenden Doppelpunkt sowie jede "
+"Modulinformation im Ausnahmenamen ignoriert."
 
 #: ../../library/doctest.rst:542
 msgid ""
@@ -767,12 +1135,20 @@ msgid ""
 "need to test a :exc:`!SyntaxError` that omits the traceback header, you will "
 "need to manually add the traceback header line to your test example."
 msgstr ""
+"Die interaktive Shell lässt bei manchen :exc:`SyntaxError`\\ s die Traceback-"
+"Header-Zeile weg. doctest verwendet die Traceback-Header-Zeile aber, um "
+"Ausnahmen von Nicht-Ausnahmen zu unterscheiden. Im seltenen Fall, dass du "
+"einen :exc:`!SyntaxError` testen musst, bei dem der Traceback-Header fehlt, "
+"musst du die Traceback-Header-Zeile also von Hand in dein Testbeispiel "
+"einfügen."
 
 #: ../../library/doctest.rst:550
 msgid ""
 "For some exceptions, Python displays the position of the error using ``^`` "
 "markers and tildes::"
 msgstr ""
+"Bei manchen Ausnahmen zeigt Python die Position des Fehlers mit ``^``-"
+"Markierungen und Tilden an::"
 
 #: ../../library/doctest.rst:553
 msgid ""
@@ -782,6 +1158,11 @@ msgid ""
 "    ~~^~~~~~\n"
 "TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'"
 msgstr ""
+">>> 1 + None\n"
+"  File \"<stdin>\", line 1\n"
+"    1 + None\n"
+"    ~~^~~~~~\n"
+"TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'"
 
 #: ../../library/doctest.rst:559
 msgid ""
@@ -790,6 +1171,9 @@ msgid ""
 "following test would pass, even though it puts the ``^`` marker in the wrong "
 "location::"
 msgstr ""
+"Da die Zeilen mit der Fehlerposition vor Ausnahmetyp und Detail stehen, "
+"werden sie von doctest nicht geprüft. Zum Beispiel würde der folgende Test "
+"bestehen, obwohl er die ``^``-Markierung an die falsche Stelle setzt::"
 
 #: ../../library/doctest.rst:563
 msgid ""
@@ -799,10 +1183,15 @@ msgid ""
 "    ^~~~~~~~\n"
 "TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'"
 msgstr ""
+">>> 1 + None\n"
+"  File \"<stdin>\", line 1\n"
+"    1 + None\n"
+"    ^~~~~~~~\n"
+"TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'"
 
 #: ../../library/doctest.rst:574
 msgid "Option Flags"
-msgstr ""
+msgstr "Options-Flags"
 
 #: ../../library/doctest.rst:576
 msgid ""
@@ -813,12 +1202,21 @@ msgid ""
 "directives>`, and may be passed to the doctest command line interface via "
 "the ``-o`` option."
 msgstr ""
+"Eine Reihe von Options-Flags steuert verschiedene Aspekte des Verhaltens von "
+"doctest. Symbolische Namen der Flags werden als Modulkonstanten "
+"bereitgestellt, die sich :ref:`bitweise ODER-verknüpfen <bitwise>` und an "
+"verschiedene Funktionen übergeben lassen. Die Namen lassen sich auch "
+"in :ref:`doctest-Direktiven <doctest-directives>` verwenden und über die "
+"Option ``-o`` an die Befehlszeilenschnittstelle von doctest übergeben."
 
 #: ../../library/doctest.rst:582
 msgid ""
 "The first group of options define test semantics, controlling aspects of how "
 "doctest decides whether actual output matches an example's expected output:"
 msgstr ""
+"Die erste Gruppe von Optionen legt die Test-Semantik fest und steuert, wie "
+"doctest entscheidet, ob die tatsächliche Ausgabe zur erwarteten Ausgabe "
+"eines Beispiels passt:"
 
 #: ../../library/doctest.rst:588
 msgid ""
@@ -831,6 +1229,15 @@ msgid ""
 "integer\" output still work in these cases.  This option will probably go "
 "away, but not for several years."
 msgstr ""
+"Enthält ein erwarteter Ausgabeblock nur ``1``, gilt standardmäßig ein "
+"tatsächlicher Ausgabeblock, der nur ``1`` oder nur ``True`` enthält, als "
+"passend, ebenso ``0`` gegenüber ``False``. "
+"Ist :const:`DONT_ACCEPT_TRUE_FOR_1` angegeben, ist keine dieser Ersetzungen "
+"erlaubt. Das Standardverhalten trägt dem Rechnung, dass Python den "
+"Rückgabetyp vieler Funktionen von Ganzzahl auf boolesch geändert hat. "
+"Doctests, die eine Ausgabe als „kleine Ganzzahl“ erwarten, funktionieren in "
+"diesen Fällen weiterhin. Diese Option wird wahrscheinlich verschwinden, aber "
+"nicht in den nächsten Jahren."
 
 #: ../../library/doctest.rst:600
 msgid ""
@@ -841,6 +1248,12 @@ msgid ""
 "When :const:`DONT_ACCEPT_BLANKLINE` is specified, this substitution is not "
 "allowed."
 msgstr ""
+"Enthält ein erwarteter Ausgabeblock eine Zeile, die nur den String "
+"``<BLANKLINE>`` enthält, passt diese Zeile standardmäßig auf eine Leerzeile "
+"in der tatsächlichen Ausgabe. Da eine echte Leerzeile die erwartete Ausgabe "
+"begrenzt, ist das die einzige Möglichkeit, eine erwartete Leerzeile "
+"mitzuteilen. Ist :const:`DONT_ACCEPT_BLANKLINE` angegeben, ist diese "
+"Ersetzung nicht erlaubt."
 
 #: ../../library/doctest.rst:609
 msgid ""
@@ -851,6 +1264,13 @@ msgid ""
 "useful when a line of expected output is very long, and you want to wrap it "
 "across multiple lines in your source."
 msgstr ""
+"Ist das angegeben, werden alle Folgen von Leerraum (Leerzeichen und "
+"Zeilenumbrüche) als gleich behandelt. Jede Folge von Leerraum in der "
+"erwarteten Ausgabe passt auf jede Folge von Leerraum in der tatsächlichen "
+"Ausgabe. Standardmäßig muss Leerraum exakt "
+"übereinstimmen. :const:`NORMALIZE_WHITESPACE` ist besonders nützlich, wenn "
+"eine Zeile der erwarteten Ausgabe sehr lang ist und du sie im Quelltext über "
+"mehrere Zeilen umbrechen willst."
 
 #: ../../library/doctest.rst:620
 msgid ""
@@ -860,6 +1280,12 @@ msgid ""
 "this simple. Complicated uses can lead to the same kinds of \"oops, it "
 "matched too much!\" surprises that ``.*`` is prone to in regular expressions."
 msgstr ""
+"Ist das angegeben, kann eine Auslassungsmarkierung (``...``) in der "
+"erwarteten Ausgabe auf jeden Teilstring der tatsächlichen Ausgabe passen. "
+"Dazu gehören Teilstrings über Zeilengrenzen hinweg und leere Teilstrings, "
+"daher hält man die Verwendung am besten einfach. Komplizierte Verwendungen "
+"können zu denselben Überraschungen nach dem Motto „Hoppla, das passte zu "
+"viel!“ führen, für die ``.*`` in regulären Ausdrücken anfällig ist."
 
 #: ../../library/doctest.rst:629
 msgid ""
@@ -867,6 +1293,9 @@ msgid ""
 "of the expected type is raised, even if the details (message and fully "
 "qualified exception name) don't match."
 msgstr ""
+"Ist das angegeben, bestehen Doctests, die Ausnahmen erwarten, solange eine "
+"Ausnahme des erwarteten Typs ausgelöst wird, auch wenn die Details (Meldung "
+"und vollqualifizierter Ausnahmename) nicht übereinstimmen."
 
 #: ../../library/doctest.rst:633
 msgid ""
@@ -877,6 +1306,13 @@ msgid ""
 "implementations and versions of Python and the code/libraries in use. Hence, "
 "all three of these variations will work with the flag specified:"
 msgstr ""
+"Zum Beispiel besteht ein Beispiel, das ``ValueError: 42`` erwartet, wenn die "
+"tatsächlich ausgelöste Ausnahme ``ValueError: 3*14`` ist, schlägt aber fehl, "
+"wenn stattdessen etwa ein :exc:`TypeError` ausgelöst wird. Außerdem wird "
+"jeder vollqualifizierte Name vor der Ausnahmeklasse ignoriert, der sich "
+"zwischen Implementierungen und Versionen von Python und dem verwendeten Code "
+"bzw. den Bibliotheken unterscheiden kann. Mit diesem Flag funktionieren "
+"daher alle drei dieser Varianten:"
 
 #: ../../library/doctest.rst:641
 msgid ""
@@ -892,6 +1328,17 @@ msgid ""
 "Traceback (most recent call last):\n"
 "__main__.Exception: message"
 msgstr ""
+">>> raise Exception('message')\n"
+"Traceback (most recent call last):\n"
+"Exception: message\n"
+"\n"
+">>> raise Exception('message')\n"
+"Traceback (most recent call last):\n"
+"builtins.Exception: message\n"
+"\n"
+">>> raise Exception('message')\n"
+"Traceback (most recent call last):\n"
+"__main__.Exception: message"
 
 #: ../../library/doctest.rst:655
 msgid ""
@@ -899,12 +1346,18 @@ msgid ""
 "exception message, but such a test may still fail based on whether the "
 "module name is present or matches exactly."
 msgstr ""
+"Beachte, dass sich auch mit :const:`ELLIPSIS` die Details der "
+"Ausnahmemeldung ignorieren lassen, ein solcher Test kann aber trotzdem "
+"fehlschlagen, je nachdem, ob der Modulname vorhanden ist oder exakt "
+"übereinstimmt."
 
 #: ../../library/doctest.rst:659
 msgid ""
 ":const:`IGNORE_EXCEPTION_DETAIL` now also ignores any information relating "
 "to the module containing the exception under test."
 msgstr ""
+":const:`IGNORE_EXCEPTION_DETAIL` ignoriert jetzt auch alle Informationen "
+"über das Modul, das die getestete Ausnahme enthält."
 
 #: ../../library/doctest.rst:666
 msgid ""
@@ -914,31 +1367,44 @@ msgid ""
 "be checked.  E.g., the example's output might be random; or the example "
 "might depend on resources which would be unavailable to the test driver."
 msgstr ""
+"Ist das angegeben, wird das Beispiel überhaupt nicht ausgeführt. Das kann in "
+"Zusammenhängen nützlich sein, in denen doctest-Beispiele sowohl als "
+"Dokumentation als auch als Testfälle dienen und ein Beispiel zu "
+"Dokumentationszwecken enthalten sein, aber nicht geprüft werden soll. Zum "
+"Beispiel könnte die Ausgabe des Beispiels zufällig sein, oder das Beispiel "
+"könnte von Ressourcen abhängen, die dem Testtreiber nicht zur Verfügung "
+"stehen."
 
 #: ../../library/doctest.rst:672
 msgid ""
 "The SKIP flag can also be used for temporarily \"commenting out\" examples."
 msgstr ""
+"Mit dem Flag SKIP lassen sich Beispiele auch vorübergehend „auskommentieren“."
 
 #: ../../library/doctest.rst:677
 msgid "A bitmask or'ing together all the comparison flags above."
-msgstr ""
+msgstr "Eine Bitmaske, die alle obigen Vergleichs-Flags ODER-verknüpft."
 
 #: ../../library/doctest.rst:679
 msgid "The second group of options controls how test failures are reported:"
 msgstr ""
+"Die zweite Gruppe von Optionen steuert, wie Testfehlschläge gemeldet werden:"
 
 #: ../../library/doctest.rst:684
 msgid ""
 "When specified, failures that involve multi-line expected and actual outputs "
 "are displayed using a unified diff."
 msgstr ""
+"Ist das angegeben, werden Fehlschläge mit mehrzeiliger erwarteter und "
+"tatsächlicher Ausgabe als Unified-Diff angezeigt."
 
 #: ../../library/doctest.rst:690
 msgid ""
 "When specified, failures that involve multi-line expected and actual outputs "
 "will be displayed using a context diff."
 msgstr ""
+"Ist das angegeben, werden Fehlschläge mit mehrzeiliger erwarteter und "
+"tatsächlicher Ausgabe als Kontextdiff angezeigt."
 
 #: ../../library/doctest.rst:696
 msgid ""
@@ -949,6 +1415,13 @@ msgid ""
 "output contains letter ``l``, a line is inserted with a caret marking the "
 "mismatching column positions."
 msgstr ""
+"Ist das angegeben, werden Unterschiede von ``difflib.Differ`` berechnet, mit "
+"demselben Algorithmus wie das beliebte Hilfsprogramm :file:`ndiff.py`. Das "
+"ist die einzige Methode, die Unterschiede sowohl innerhalb von Zeilen als "
+"auch zeilenübergreifend markiert. Enthält zum Beispiel eine Zeile der "
+"erwarteten Ausgabe die Ziffer ``1``, wo die tatsächliche Ausgabe den "
+"Buchstaben ``l`` enthält, wird eine Zeile mit einem Zirkumflex eingefügt, "
+"der die abweichenden Spaltenpositionen markiert."
 
 #: ../../library/doctest.rst:705
 msgid ""
@@ -960,6 +1433,14 @@ msgid ""
 "remaining examples are still run, and still count towards the total number "
 "of failures reported; only the output is suppressed."
 msgstr ""
+"Ist das angegeben, wird das erste fehlschlagende Beispiel in jedem Doctest "
+"angezeigt, die Ausgabe für alle übrigen Beispiele aber unterdrückt. So "
+"meldet doctest keine korrekten Beispiele, die wegen früherer Fehlschläge "
+"scheitern. Es kann aber auch fehlerhafte Beispiele verbergen, die unabhängig "
+"vom ersten Fehlschlag scheitern. Ist :const:`REPORT_ONLY_FIRST_FAILURE` "
+"angegeben, werden die übrigen Beispiele trotzdem ausgeführt und zählen "
+"weiterhin zur gemeldeten Gesamtzahl der Fehlschläge. Nur die Ausgabe wird "
+"unterdrückt."
 
 #: ../../library/doctest.rst:716
 msgid ""
@@ -968,16 +1449,24 @@ msgid ""
 "most 1.  This flag may be useful during debugging, since examples after the "
 "first failure won't even produce debugging output."
 msgstr ""
+"Ist das angegeben, wird nach dem ersten fehlschlagenden Beispiel beendet, "
+"ohne zu versuchen, die übrigen Beispiele auszuführen. Die gemeldete Anzahl "
+"der Fehlschläge ist daher höchstens 1. Dieses Flag kann beim Debuggen "
+"nützlich sein, da Beispiele nach dem ersten Fehlschlag nicht einmal Debug-"
+"Ausgabe erzeugen."
 
 #: ../../library/doctest.rst:724
 msgid "A bitmask or'ing together all the reporting flags above."
-msgstr ""
+msgstr "Eine Bitmaske, die alle obigen Melde-Flags ODER-verknüpft."
 
 #: ../../library/doctest.rst:727
 msgid ""
 "There is also a way to register new option flag names, though this isn't "
 "useful unless you intend to extend :mod:`!doctest` internals via subclassing:"
 msgstr ""
+"Es gibt auch eine Möglichkeit, neue Namen für Options-Flags zu registrieren, "
+"das ist aber nur nützlich, wenn du die Interna von :mod:`!doctest` durch "
+"Unterklassen erweitern willst:"
 
 #: ../../library/doctest.rst:733
 msgid ""
@@ -987,14 +1476,20 @@ msgid ""
 "options that are supported by your subclasses.  :func:`register_optionflag` "
 "should always be called using the following idiom::"
 msgstr ""
+"Erzeugt ein neues Options-Flag mit dem angegebenen Namen und gibt den "
+"ganzzahligen Wert des neuen Flags zurück. :func:`register_optionflag` lässt "
+"sich beim Ableiten von :class:`OutputChecker` oder :class:`DocTestRunner` "
+"verwenden, um neue Optionen zu erzeugen, die deine Unterklassen "
+"unterstützen. :func:`register_optionflag` sollte immer nach folgendem Muster "
+"aufgerufen werden::"
 
 #: ../../library/doctest.rst:739
 msgid "MY_FLAG = register_optionflag('MY_FLAG')"
-msgstr ""
+msgstr "MY_FLAG = register_optionflag('MY_FLAG')"
 
 #: ../../library/doctest.rst:749
 msgid "Directives"
-msgstr ""
+msgstr "Direktiven"
 
 #: ../../library/doctest.rst:751
 msgid ""
@@ -1002,6 +1497,9 @@ msgid ""
 "options>` for an individual example.  Doctest directives are special Python "
 "comments following an example's source code:"
 msgstr ""
+"Mit doctest-Direktiven lassen sich die :ref:`Options-Flags <doctest-"
+"options>` für ein einzelnes Beispiel ändern. Doctest-Direktiven sind "
+"besondere Python-Kommentare, die auf den Quellcode eines Beispiels folgen:"
 
 #: ../../library/doctest.rst:762
 msgid ""
@@ -1009,16 +1507,22 @@ msgid ""
 "option name.  The directive option name can be any of the option flag names "
 "explained above."
 msgstr ""
+"Zwischen ``+`` bzw. ``-`` und dem Namen der Direktivenoption ist kein "
+"Leerraum erlaubt. Der Name der Direktivenoption kann jeder der oben "
+"erklärten Namen von Options-Flags sein."
 
 #: ../../library/doctest.rst:766
 msgid ""
 "An example's doctest directives modify doctest's behavior for that single "
 "example.  Use ``+`` to enable the named behavior, or ``-`` to disable it."
 msgstr ""
+"Die doctest-Direktiven eines Beispiels ändern das Verhalten von doctest für "
+"dieses eine Beispiel. Verwende ``+``, um das genannte Verhalten zu "
+"aktivieren, oder ``-``, um es zu deaktivieren."
 
 #: ../../library/doctest.rst:769
 msgid "For example, this test passes:"
-msgstr ""
+msgstr "Zum Beispiel besteht dieser Test:"
 
 #: ../../library/doctest.rst:771
 msgid ""
@@ -1026,6 +1530,9 @@ msgid ""
 "[0,   1,  2,  3,  4,  5,  6,  7,  8,  9,\n"
 "10,  11, 12, 13, 14, 15, 16, 17, 18, 19]"
 msgstr ""
+">>> print(list(range(20)))  # doctest: +NORMALIZE_WHITESPACE\n"
+"[0,   1,  2,  3,  4,  5,  6,  7,  8,  9,\n"
+"10,  11, 12, 13, 14, 15, 16, 17, 18, 19]"
 
 #: ../../library/doctest.rst:778
 msgid ""
@@ -1034,30 +1541,42 @@ msgid ""
 "actual output is on a single line.  This test also passes, and also requires "
 "a directive to do so:"
 msgstr ""
+"Ohne die Direktive würde er fehlschlagen, sowohl weil die tatsächliche "
+"Ausgabe vor den einstelligen Listenelementen keine zwei Leerzeichen hat, als "
+"auch weil die tatsächliche Ausgabe in einer einzigen Zeile steht. Auch "
+"dieser Test besteht und braucht dafür ebenfalls eine Direktive:"
 
 #: ../../library/doctest.rst:783
 msgid ""
 ">>> print(list(range(20)))  # doctest: +ELLIPSIS\n"
 "[0, 1, ..., 18, 19]"
 msgstr ""
+">>> print(list(range(20)))  # doctest: +ELLIPSIS\n"
+"[0, 1, ..., 18, 19]"
 
 #: ../../library/doctest.rst:789
 msgid ""
 "Multiple directives can be used on a single physical line, separated by "
 "commas:"
 msgstr ""
+"In einer einzigen physischen Zeile lassen sich mehrere Direktiven verwenden, "
+"getrennt durch Kommas:"
 
 #: ../../library/doctest.rst:792
 msgid ""
 ">>> print(list(range(20)))  # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE\n"
 "[0,    1, ...,   18,    19]"
 msgstr ""
+">>> print(list(range(20)))  # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE\n"
+"[0,    1, ...,   18,    19]"
 
 #: ../../library/doctest.rst:798
 msgid ""
 "If multiple directive comments are used for a single example, then they are "
 "combined:"
 msgstr ""
+"Werden für ein einzelnes Beispiel mehrere Direktiven-Kommentare verwendet, "
+"werden sie kombiniert:"
 
 #: ../../library/doctest.rst:801
 msgid ""
@@ -1065,6 +1584,9 @@ msgid ""
 "...                         # doctest: +NORMALIZE_WHITESPACE\n"
 "[0,    1, ...,   18,    19]"
 msgstr ""
+">>> print(list(range(20)))  # doctest: +ELLIPSIS\n"
+"...                         # doctest: +NORMALIZE_WHITESPACE\n"
+"[0,    1, ...,   18,    19]"
 
 #: ../../library/doctest.rst:808
 msgid ""
@@ -1072,6 +1594,10 @@ msgid ""
 "containing only directives.  This can be useful when an example is too long "
 "for a directive to comfortably fit on the same line:"
 msgstr ""
+"Wie das vorige Beispiel zeigt, kannst du deinem Beispiel ``...``-Zeilen "
+"hinzufügen, die nur Direktiven enthalten. Das kann nützlich sein, wenn ein "
+"Beispiel zu lang ist, als dass eine Direktive bequem in dieselbe Zeile "
+"passen würde:"
 
 #: ../../library/doctest.rst:812
 msgid ""
@@ -1079,6 +1605,9 @@ msgid ""
 "... # doctest: +ELLIPSIS\n"
 "[0, ..., 4, 10, ..., 19, 30, ..., 39]"
 msgstr ""
+">>> print(list(range(5)) + list(range(10, 20)) + list(range(30, 40)))\n"
+"... # doctest: +ELLIPSIS\n"
+"[0, ..., 4, 10, ..., 19, 30, ..., 39]"
 
 #: ../../library/doctest.rst:819
 msgid ""
@@ -1089,6 +1618,12 @@ msgid ""
 "defaults.  In such cases, disabling an option via ``-`` in a directive can "
 "be useful."
 msgstr ""
+"Beachte: Da alle Optionen standardmäßig deaktiviert sind und Direktiven nur "
+"für das Beispiel gelten, in dem sie stehen, ist das Aktivieren von Optionen "
+"(über ``+`` in einer Direktive) meist die einzig sinnvolle Wahl. Options-"
+"Flags lassen sich aber auch an Funktionen übergeben, die Doctests ausführen, "
+"und so andere Standardwerte festlegen. In solchen Fällen kann das "
+"Deaktivieren einer Option über ``-`` in einer Direktive nützlich sein."
 
 #: ../../library/doctest.rst:829
 msgid "Warnings"
@@ -1103,26 +1638,37 @@ msgid ""
 "Python doesn't guarantee that the element is printed in any particular "
 "order, so a test like ::"
 msgstr ""
+":mod:`!doctest` nimmt es mit exakten Übereinstimmungen in der erwarteten "
+"Ausgabe sehr genau. Passt auch nur ein einziges Zeichen nicht, schlägt der "
+"Test fehl. Das wird dich wahrscheinlich ein paarmal überraschen, während du "
+"genau lernst, was Python bei der Ausgabe garantiert und was nicht. Zum "
+"Beispiel garantiert Python bei der Ausgabe einer Menge nicht, dass die "
+"Elemente in einer bestimmten Reihenfolge ausgegeben werden, daher ist ein "
+"Test wie ::"
 
 #: ../../library/doctest.rst:837
 msgid ""
 ">>> foo()\n"
 "{\"spam\", \"eggs\"}"
 msgstr ""
+">>> foo()\n"
+"{\"spam\", \"eggs\"}"
 
 #: ../../library/doctest.rst:840
 msgid "is vulnerable!  One workaround is to do ::"
-msgstr ""
+msgstr "anfällig! Eine Umgehung ist ::"
 
 #: ../../library/doctest.rst:842
 msgid ""
 ">>> foo() == {\"spam\", \"eggs\"}\n"
 "True"
 msgstr ""
+">>> foo() == {\"spam\", \"eggs\"}\n"
+"True"
 
 #: ../../library/doctest.rst:845
 msgid "instead.  Another is to do ::"
-msgstr ""
+msgstr "Eine andere ist ::"
 
 #: ../../library/doctest.rst:847
 msgid ""
@@ -1130,14 +1676,19 @@ msgid ""
 ">>> d\n"
 "['eggs', 'spam']"
 msgstr ""
+">>> d = sorted(foo())\n"
+">>> d\n"
+"['eggs', 'spam']"
 
 #: ../../library/doctest.rst:851
 msgid "There are others, but you get the idea."
-msgstr ""
+msgstr "Es gibt noch weitere, aber du verstehst das Prinzip."
 
 #: ../../library/doctest.rst:853
 msgid "Another bad idea is to print things that embed an object address, like"
 msgstr ""
+"Eine weitere schlechte Idee ist es, Dinge auszugeben, die eine Objektadresse "
+"enthalten, wie"
 
 #: ../../library/doctest.rst:855
 msgid ""
@@ -1147,17 +1698,26 @@ msgid ""
 ">>> C()  # the default repr() for instances embeds an address\n"
 "<C object at 0x00AC18F0>"
 msgstr ""
+">>> id(1.0)  # certain to fail some of the time\n"
+"7948648\n"
+">>> class C: pass\n"
+">>> C()  # the default repr() for instances embeds an address\n"
+"<C object at 0x00AC18F0>"
 
 #: ../../library/doctest.rst:863
 msgid ""
 "The :const:`ELLIPSIS` directive gives a nice approach for the last example:"
 msgstr ""
+"Die Direktive :const:`ELLIPSIS` bietet einen schönen Ansatz für das letzte "
+"Beispiel:"
 
 #: ../../library/doctest.rst:865
 msgid ""
 ">>> C()  # doctest: +ELLIPSIS\n"
 "<C object at 0x...>"
 msgstr ""
+">>> C()  # doctest: +ELLIPSIS\n"
+"<C object at 0x...>"
 
 #: ../../library/doctest.rst:871
 msgid ""
@@ -1165,6 +1725,10 @@ msgid ""
 "platforms, because Python defers to the platform C library for some floating-"
 "point calculations, and C libraries vary widely in quality here. ::"
 msgstr ""
+"Auch Gleitkommazahlen unterliegen kleinen Ausgabeunterschieden zwischen "
+"Plattformen, weil Python für manche Gleitkommaberechnungen auf die C-"
+"Bibliothek der Plattform zurückgreift und C-Bibliotheken sich hier in der "
+"Qualität stark unterscheiden. ::"
 
 #: ../../library/doctest.rst:875
 msgid ""
@@ -1175,28 +1739,40 @@ msgid ""
 ">>> print(f'{1000**0.1:.4f}') # much safer\n"
 "1.9953"
 msgstr ""
+">>> 1000**0.1  # risky\n"
+"1.9952623149688797\n"
+">>> round(1000**0.1, 9) # safer\n"
+"1.995262315\n"
+">>> print(f'{1000**0.1:.4f}') # much safer\n"
+"1.9953"
 
 #: ../../library/doctest.rst:882
 msgid ""
 "Numbers of the form ``I/2.**J`` are safe across all platforms, and I often "
 "contrive doctest examples to produce numbers of that form::"
 msgstr ""
+"Zahlen der Form ``I/2.**J`` sind auf allen Plattformen sicher, und ich "
+"gestalte doctest-Beispiele oft so, dass sie Zahlen dieser Form erzeugen::"
 
 #: ../../library/doctest.rst:885
 msgid ""
 ">>> 3./4  # utterly safe\n"
 "0.75"
 msgstr ""
+">>> 3./4  # utterly safe\n"
+"0.75"
 
 #: ../../library/doctest.rst:888
 msgid ""
 "Simple fractions are also easier for people to understand, and that makes "
 "for better documentation."
 msgstr ""
+"Einfache Brüche sind außerdem für Menschen leichter zu verstehen, und das "
+"ergibt eine bessere Dokumentation."
 
 #: ../../library/doctest.rst:895
 msgid "Basic API"
-msgstr ""
+msgstr "Grundlegende API"
 
 #: ../../library/doctest.rst:897
 msgid ""
@@ -1205,24 +1781,35 @@ msgid ""
 "less formal introduction to these two functions, see sections :ref:`doctest-"
 "simple-testmod` and :ref:`doctest-simple-testfile`."
 msgstr ""
+"Die Funktionen :func:`testmod` und :func:`testfile` bieten eine einfache "
+"Schnittstelle zu doctest, die für die meisten grundlegenden Verwendungen "
+"ausreichen sollte. Eine weniger formale Einführung in diese beiden "
+"Funktionen findest du in den Abschnitten :ref:`doctest-simple-testmod` "
+"und :ref:`doctest-simple-testfile`."
 
 #: ../../library/doctest.rst:905
 msgid ""
 "All arguments except *filename* are optional, and should be specified in "
 "keyword form."
 msgstr ""
+"Alle Argumente außer *filename* sind optional und sollten als "
+"Schlüsselwortargumente angegeben werden."
 
 #: ../../library/doctest.rst:908
 msgid ""
 "Test examples in the file named *filename*.  Return ``(failure_count, "
 "test_count)``."
 msgstr ""
+"Testet die Beispiele in der Datei namens *filename*. Gibt ``(failure_count, "
+"test_count)`` zurück."
 
 #: ../../library/doctest.rst:911
 msgid ""
 "Optional argument *module_relative* specifies how the filename should be "
 "interpreted:"
 msgstr ""
+"Das optionale Argument *module_relative* gibt an, wie der Dateiname "
+"interpretiert werden soll:"
 
 #: ../../library/doctest.rst:914
 msgid ""
@@ -1233,6 +1820,13 @@ msgid ""
 "should use ``/`` characters to separate path segments, and may not be an "
 "absolute path (i.e., it may not begin with ``/``)."
 msgstr ""
+"Ist *module_relative* ``True`` (Standard), gibt *filename* einen "
+"betriebssystemunabhängigen, modulrelativen Pfad an. Standardmäßig ist dieser "
+"Pfad relativ zum Verzeichnis des aufrufenden Moduls. Wird aber das Argument "
+"*package* angegeben, ist er relativ zu diesem Paket. Um "
+"Betriebssystemunabhängigkeit sicherzustellen, sollte *filename* Pfadsegmente "
+"mit ``/`` trennen und darf kein absoluter Pfad sein (darf also nicht mit ``/"
+"`` beginnen)."
 
 #: ../../library/doctest.rst:921
 msgid ""
@@ -1240,12 +1834,17 @@ msgid ""
 "path.  The path may be absolute or relative; relative paths are resolved "
 "with respect to the current working directory."
 msgstr ""
+"Ist *module_relative* ``False``, gibt *filename* einen "
+"betriebssystemspezifischen Pfad an. Der Pfad kann absolut oder relativ sein. "
+"Relative Pfade werden bezogen auf das aktuelle Arbeitsverzeichnis aufgelöst."
 
 #: ../../library/doctest.rst:925
 msgid ""
 "Optional argument *name* gives the name of the test; by default, or if "
 "``None``, ``os.path.basename(filename)`` is used."
 msgstr ""
+"Das optionale Argument *name* gibt den Namen des Tests an. Standardmäßig "
+"oder bei ``None`` wird ``os.path.basename(filename)`` verwendet."
 
 #: ../../library/doctest.rst:928
 msgid ""
@@ -1255,6 +1854,12 @@ msgid ""
 "directory is used as the base directory for module-relative filenames.  It "
 "is an error to specify *package* if *module_relative* is ``False``."
 msgstr ""
+"Das optionale Argument *package* ist ein Python-Paket oder der Name eines "
+"Python-Pakets, dessen Verzeichnis als Basisverzeichnis für einen "
+"modulrelativen Dateinamen verwendet werden soll. Wird kein Paket angegeben, "
+"wird das Verzeichnis des aufrufenden Moduls als Basisverzeichnis für "
+"modulrelative Dateinamen verwendet. Es ist ein Fehler, *package* anzugeben, "
+"wenn *module_relative* ``False`` ist."
 
 #: ../../library/doctest.rst:934
 msgid ""
@@ -1263,6 +1868,11 @@ msgid ""
 "doctest, so its examples start with a clean slate. By default, or if "
 "``None``, a new empty dict is used."
 msgstr ""
+"Das optionale Argument *globs* gibt ein Dictionary an, das beim Ausführen "
+"der Beispiele als globale Variablen verwendet wird. Für den Doctest wird "
+"eine neue flache Kopie dieses Dictionarys angelegt, sodass seine Beispiele "
+"mit einer sauberen Ausgangslage beginnen. Standardmäßig oder bei ``None`` "
+"wird ein neues leeres Dictionary verwendet."
 
 #: ../../library/doctest.rst:939
 msgid ""
@@ -1276,6 +1886,17 @@ msgid ""
 "passing an *extraglobs* dict mapping the generic name to the subclass to be "
 "tested."
 msgstr ""
+"Das optionale Argument *extraglobs* gibt ein Dictionary an, das in die "
+"globalen Variablen für die Ausführung der Beispiele eingemischt wird. Das "
+"funktioniert wie :meth:`dict.update`: Haben *globs* und *extraglobs* einen "
+"gemeinsamen Schlüssel, erscheint der zugehörige Wert aus *extraglobs* im "
+"kombinierten Dictionary. Standardmäßig oder bei ``None`` werden keine "
+"zusätzlichen globalen Variablen verwendet. Das ist eine fortgeschrittene "
+"Funktion, mit der sich Doctests parametrisieren lassen. Zum Beispiel lässt "
+"sich ein Doctest für eine Basisklasse mit einem allgemeinen Namen für die "
+"Klasse schreiben und dann wiederverwenden, um beliebig viele Unterklassen zu "
+"testen, indem man ein Dictionary *extraglobs* übergibt, das den allgemeinen "
+"Namen auf die zu testende Unterklasse abbildet."
 
 #: ../../library/doctest.rst:948
 msgid ""
@@ -1283,6 +1904,9 @@ msgid ""
 "failures if false; by default, or if ``None``, it's true if and only if ``'-"
 "v'`` is in :data:`sys.argv`."
 msgstr ""
+"Das optionale Argument *verbose* gibt bei wahrem Wert sehr viel aus, bei "
+"falschem nur Fehlschläge. Standardmäßig oder bei ``None`` ist es genau dann "
+"wahr, wenn ``'-v'`` in :data:`sys.argv` steht."
 
 #: ../../library/doctest.rst:952
 msgid ""
@@ -1290,6 +1914,10 @@ msgid ""
 "prints nothing at the end.  In verbose mode, the summary is detailed, else "
 "the summary is very brief (in fact, empty if all tests passed)."
 msgstr ""
+"Das optionale Argument *report* gibt bei wahrem Wert am Ende eine "
+"Zusammenfassung aus, sonst am Ende nichts. Im ausführlichen Modus ist die "
+"Zusammenfassung detailliert, sonst sehr knapp (tatsächlich leer, wenn alle "
+"Tests bestanden)."
 
 #: ../../library/doctest.rst:956
 msgid ""
@@ -1297,6 +1925,9 @@ msgid ""
 "the :ref:`bitwise OR <bitwise>` of option flags. See section :ref:`doctest-"
 "options`."
 msgstr ""
+"Das optionale Argument *optionflags* (Standardwert ``0``) nimmt "
+"das :ref:`bitweise ODER <bitwise>` von Options-Flags. Siehe "
+"Abschnitt :ref:`doctest-options`."
 
 #: ../../library/doctest.rst:960
 msgid ""
@@ -1305,6 +1936,11 @@ msgid ""
 "This allows failures to be post-mortem debugged. Default behavior is to "
 "continue running examples."
 msgstr ""
+"Das optionale Argument *raise_on_error* ist standardmäßig falsch. Ist es "
+"wahr, wird beim ersten Fehlschlag oder bei der ersten unerwarteten Ausnahme "
+"in einem Beispiel eine Ausnahme ausgelöst. So lassen sich Fehlschläge post "
+"mortem debuggen. Standardmäßig wird mit der Ausführung der Beispiele "
+"fortgefahren."
 
 #: ../../library/doctest.rst:965 ../../library/doctest.rst:1111
 msgid ""
@@ -1312,18 +1948,25 @@ msgid ""
 "that should be used to extract tests from the files.  It defaults to a "
 "normal parser (i.e., ``DocTestParser()``)."
 msgstr ""
+"Das optionale Argument *parser* gibt einen :class:`DocTestParser` (oder eine "
+"Unterklasse) an, mit dem Tests aus den Dateien extrahiert werden. Standard "
+"ist ein normaler Parser (also ``DocTestParser()``)."
 
 #: ../../library/doctest.rst:969 ../../library/doctest.rst:1115
 msgid ""
 "Optional argument *encoding* specifies an encoding that should be used to "
 "convert the file to unicode."
 msgstr ""
+"Das optionale Argument *encoding* gibt eine Kodierung an, mit der die Datei "
+"in Unicode umgewandelt werden soll."
 
 #: ../../library/doctest.rst:975
 msgid ""
 "All arguments are optional, and all except for *m* should be specified in "
 "keyword form."
 msgstr ""
+"Alle Argumente sind optional, und alle außer *m* sollten als "
+"Schlüsselwortargumente angegeben werden."
 
 #: ../../library/doctest.rst:978
 msgid ""
@@ -1331,6 +1974,9 @@ msgid ""
 "*m* (or module :mod:`__main__` if *m* is not supplied or is ``None``), "
 "starting with ``m.__doc__``."
 msgstr ""
+"Testet Beispiele in Docstrings von Funktionen und Klassen, die vom Modul *m* "
+"aus erreichbar sind (oder vom Modul :mod:`__main__`, wenn *m* nicht "
+"angegeben oder ``None`` ist), beginnend mit ``m.__doc__``."
 
 #: ../../library/doctest.rst:982
 msgid ""
@@ -1339,21 +1985,29 @@ msgid ""
 "function and class docstrings are searched for examples; strings are "
 "searched directly, as if they were docstrings."
 msgstr ""
+"Testet außerdem Beispiele, die vom Dictionary ``m.__test__`` aus erreichbar "
+"sind, sofern es existiert. ``m.__test__`` ordnet Namen (Strings) Funktionen, "
+"Klassen und Strings zu. Die Docstrings von Funktionen und Klassen werden "
+"nach Beispielen durchsucht, Strings werden direkt durchsucht, als wären sie "
+"Docstrings."
 
 #: ../../library/doctest.rst:987
 msgid ""
 "Only docstrings attached to objects belonging to module *m* are searched."
 msgstr ""
+"Nur Docstrings von Objekten, die zum Modul *m* gehören, werden durchsucht."
 
 #: ../../library/doctest.rst:989
 msgid "Return ``(failure_count, test_count)``."
-msgstr ""
+msgstr "Gibt ``(failure_count, test_count)`` zurück."
 
 #: ../../library/doctest.rst:991
 msgid ""
 "Optional argument *name* gives the name of the module; by default, or if "
 "``None``, ``m.__name__`` is used."
 msgstr ""
+"Das optionale Argument *name* gibt den Namen des Moduls an. Standardmäßig "
+"oder bei ``None`` wird ``m.__name__`` verwendet."
 
 #: ../../library/doctest.rst:994
 msgid ""
@@ -1365,6 +2019,13 @@ msgid ""
 "tests. The *exclude_empty* argument to the newer :class:`DocTestFinder` "
 "constructor defaults to true."
 msgstr ""
+"Das optionale Argument *exclude_empty* ist standardmäßig falsch. Ist es "
+"wahr, werden Objekte, für die keine Doctests gefunden werden, nicht "
+"berücksichtigt. Der Standard ist ein Kniff zur Abwärtskompatibilität, damit "
+"Code, der noch :meth:`doctest.master.summarize <DocTestRunner.summarize>` "
+"zusammen mit :func:`testmod` verwendet, weiterhin Ausgaben für Objekte ohne "
+"Tests erhält. Das Argument *exclude_empty* des neueren Konstruktors "
+"von :class:`DocTestFinder` ist standardmäßig wahr."
 
 #: ../../library/doctest.rst:1002
 msgid ""
@@ -1372,24 +2033,34 @@ msgid ""
 "*raise_on_error*, and *globs* are the same as for function :func:`testfile` "
 "above, except that *globs* defaults to ``m.__dict__``."
 msgstr ""
+"Die optionalen Argumente *extraglobs*, *verbose*, *report*, *optionflags*, "
+"*raise_on_error* und *globs* sind dieselben wie bei der "
+"Funktion :func:`testfile` oben, nur dass *globs* standardmäßig "
+"``m.__dict__`` ist."
 
 #: ../../library/doctest.rst:1009
 msgid ""
 "Test examples associated with object *f*; for example, *f* may be a string, "
 "a module, a function, or a class object."
 msgstr ""
+"Testet Beispiele, die zum Objekt *f* gehören. *f* kann zum Beispiel ein "
+"String, ein Modul, eine Funktion oder ein Klassenobjekt sein."
 
 #: ../../library/doctest.rst:1012
 msgid ""
 "A shallow copy of dictionary argument *globs* is used for the execution "
 "context."
 msgstr ""
+"Als Ausführungskontext wird eine flache Kopie des Dictionary-Arguments "
+"*globs* verwendet."
 
 #: ../../library/doctest.rst:1014
 msgid ""
 "Optional argument *name* is used in failure messages, and defaults to "
 "``\"NoName\"``."
 msgstr ""
+"Das optionale Argument *name* wird in Fehlermeldungen verwendet und ist "
+"standardmäßig ``\"NoName\"``."
 
 #: ../../library/doctest.rst:1017
 msgid ""
@@ -1397,6 +2068,9 @@ msgid ""
 "are no failures.  By default, output is generated only in case of an example "
 "failure."
 msgstr ""
+"Ist das optionale Argument *verbose* wahr, wird auch dann eine Ausgabe "
+"erzeugt, wenn es keine Fehlschläge gibt. Standardmäßig wird nur bei einem "
+"Fehlschlag eines Beispiels eine Ausgabe erzeugt."
 
 #: ../../library/doctest.rst:1020
 msgid ""
@@ -1405,15 +2079,21 @@ msgid ""
 "``None``, flags are deduced corresponding to the set of future features "
 "found in *globs*."
 msgstr ""
+"Das optionale Argument *compileflags* gibt die Flags an, die der Python-"
+"Compiler beim Ausführen der Beispiele verwenden soll. Standardmäßig oder bei "
+"``None`` werden die Flags passend zu den in *globs* gefundenen Future-"
+"Features abgeleitet."
 
 #: ../../library/doctest.rst:1024
 msgid ""
 "Optional argument *optionflags* works as for function :func:`testfile` above."
 msgstr ""
+"Das optionale Argument *optionflags* funktioniert wie bei der "
+"Funktion :func:`testfile` oben."
 
 #: ../../library/doctest.rst:1030
 msgid "Unittest API"
-msgstr ""
+msgstr "Unittest-API"
 
 #: ../../library/doctest.rst:1032
 msgid ""
@@ -1424,6 +2104,12 @@ msgid ""
 "discovery, include a :ref:`load_tests <load_tests-protocol>` function in "
 "your test module::"
 msgstr ""
+"Wächst deine Sammlung von Modulen mit Doctests, willst du alle ihre Doctests "
+"systematisch ausführen können. :mod:`!doctest` bietet zwei Funktionen, mit "
+"denen sich :mod:`unittest`-Testsuites aus Modulen und Textdateien mit "
+"Doctests erzeugen lassen. Zur Integration in die Testerkennung "
+"von :mod:`unittest` nimm eine Funktion :ref:`load_tests <load_tests-"
+"protocol>` in dein Testmodul auf::"
 
 #: ../../library/doctest.rst:1038
 msgid ""
@@ -1435,18 +2121,29 @@ msgid ""
 "    tests.addTests(doctest.DocTestSuite(my_module_with_doctests))\n"
 "    return tests"
 msgstr ""
+"import unittest\n"
+"import doctest\n"
+"import my_module_with_doctests\n"
+"\n"
+"def load_tests(loader, tests, ignore):\n"
+"    tests.addTests(doctest.DocTestSuite(my_module_with_doctests))\n"
+"    return tests"
 
 #: ../../library/doctest.rst:1046
 msgid ""
 "There are two main functions for creating :class:`unittest.TestSuite` "
 "instances from text files and modules with doctests:"
 msgstr ""
+"Es gibt zwei Hauptfunktionen, um :class:`unittest.TestSuite`-Instanzen aus "
+"Textdateien und Modulen mit Doctests zu erzeugen:"
 
 #: ../../library/doctest.rst:1052
 msgid ""
 "Convert doctest tests from one or more text files to "
 "a :class:`unittest.TestSuite`."
 msgstr ""
+"Wandelt doctest-Tests aus einer oder mehreren Textdateien in "
+"eine :class:`unittest.TestSuite` um."
 
 #: ../../library/doctest.rst:1055
 msgid ""
@@ -1459,20 +2156,33 @@ msgid ""
 "number. If all the examples in a file are skipped, then the synthesized unit "
 "test is also marked as skipped."
 msgstr ""
+"Die zurückgegebene :class:`unittest.TestSuite` wird vom unittest-Framework "
+"ausgeführt und führt die interaktiven Beispiele in jeder Datei aus. Jede "
+"Datei wird als eigener Unit-Test ausgeführt, und jedes Beispiel in einer "
+"Datei wird als :ref:`Subtest <subtests>` ausgeführt. Schlägt ein Beispiel in "
+"einer Datei fehl, schlägt der erzeugte Unit-Test fehl. Der Traceback für "
+"Fehlschlag oder Fehler enthält den Namen der Datei mit dem Test und eine "
+"(manchmal ungefähre) Zeilennummer. Werden alle Beispiele in einer Datei "
+"übersprungen, wird der erzeugte Unit-Test ebenfalls als übersprungen "
+"markiert."
 
 #: ../../library/doctest.rst:1065
 msgid "Pass one or more paths (as strings) to text files to be examined."
 msgstr ""
+"Übergib einen oder mehrere Pfade (als Strings) zu den zu untersuchenden "
+"Textdateien."
 
 #: ../../library/doctest.rst:1067
 msgid "Options may be provided as keyword arguments:"
-msgstr ""
+msgstr "Optionen können als Schlüsselwortargumente angegeben werden:"
 
 #: ../../library/doctest.rst:1069
 msgid ""
 "Optional argument *module_relative* specifies how the filenames in *paths* "
 "should be interpreted:"
 msgstr ""
+"Das optionale Argument *module_relative* gibt an, wie die Dateinamen in "
+"*paths* interpretiert werden sollen:"
 
 #: ../../library/doctest.rst:1072
 msgid ""
@@ -1484,6 +2194,13 @@ msgid ""
 "segments, and may not be an absolute path (i.e., it may not begin with ``/"
 "``)."
 msgstr ""
+"Ist *module_relative* ``True`` (Standard), gibt jeder Dateiname in *paths* "
+"einen betriebssystemunabhängigen, modulrelativen Pfad an. Standardmäßig ist "
+"dieser Pfad relativ zum Verzeichnis des aufrufenden Moduls. Wird aber das "
+"Argument *package* angegeben, ist er relativ zu diesem Paket. Um "
+"Betriebssystemunabhängigkeit sicherzustellen, sollte jeder Dateiname "
+"Pfadsegmente mit ``/`` trennen und darf kein absoluter Pfad sein (darf also "
+"nicht mit ``/`` beginnen)."
 
 #: ../../library/doctest.rst:1080
 msgid ""
@@ -1491,6 +2208,9 @@ msgid ""
 "an OS-specific path.  The path may be absolute or relative; relative paths "
 "are resolved with respect to the current working directory."
 msgstr ""
+"Ist *module_relative* ``False``, gibt jeder Dateiname in *paths* einen "
+"betriebssystemspezifischen Pfad an. Der Pfad kann absolut oder relativ sein. "
+"Relative Pfade werden bezogen auf das aktuelle Arbeitsverzeichnis aufgelöst."
 
 #: ../../library/doctest.rst:1084
 msgid ""
@@ -1501,6 +2221,12 @@ msgid ""
 "filenames.  It is an error to specify *package* if *module_relative* is "
 "``False``."
 msgstr ""
+"Das optionale Argument *package* ist ein Python-Paket oder der Name eines "
+"Python-Pakets, dessen Verzeichnis als Basisverzeichnis für modulrelative "
+"Dateinamen in *paths* verwendet werden soll. Wird kein Paket angegeben, wird "
+"das Verzeichnis des aufrufenden Moduls als Basisverzeichnis für "
+"modulrelative Dateinamen verwendet. Es ist ein Fehler, *package* anzugeben, "
+"wenn *module_relative* ``False`` ist."
 
 #: ../../library/doctest.rst:1091
 msgid ""
@@ -1509,6 +2235,11 @@ msgid ""
 "will be passed a :class:`DocTest` object.  The *setUp* function can access "
 "the test globals as the :attr:`~DocTest.globs` attribute of the test passed."
 msgstr ""
+"Das optionale Argument *setUp* gibt eine Set-up-Funktion für die Testsuite "
+"an. Sie wird vor dem Ausführen der Tests in jeder Datei aufgerufen. Der "
+"Funktion *setUp* wird ein :class:`DocTest`-Objekt übergeben. Die Funktion "
+"*setUp* kann über das Attribut :attr:`~DocTest.globs` des übergebenen Tests "
+"auf die globalen Variablen des Tests zugreifen."
 
 #: ../../library/doctest.rst:1096
 msgid ""
@@ -1518,6 +2249,12 @@ msgid ""
 "can access the test globals as the :attr:`~DocTest.globs` attribute of the "
 "test passed."
 msgstr ""
+"Das optionale Argument *tearDown* gibt eine Tear-down-Funktion für die "
+"Testsuite an. Sie wird nach dem Ausführen der Tests in jeder Datei "
+"aufgerufen. Der Funktion *tearDown* wird ein :class:`DocTest`-Objekt "
+"übergeben. Die Funktion *tearDown* kann über das "
+"Attribut :attr:`~DocTest.globs` des übergebenen Tests auf die globalen "
+"Variablen des Tests zugreifen."
 
 #: ../../library/doctest.rst:1102
 msgid ""
@@ -1525,6 +2262,9 @@ msgid ""
 "variables for the tests.  A new copy of this dictionary is created for each "
 "test.  By default, *globs* is a new empty dictionary."
 msgstr ""
+"Das optionale Argument *globs* ist ein Dictionary mit den anfänglichen "
+"globalen Variablen für die Tests. Für jeden Test wird eine neue Kopie dieses "
+"Dictionarys angelegt. Standardmäßig ist *globs* ein neues leeres Dictionary."
 
 #: ../../library/doctest.rst:1106
 msgid ""
@@ -1534,20 +2274,28 @@ msgid ""
 "function :func:`set_unittest_reportflags` below for a better way to set "
 "reporting options."
 msgstr ""
+"Das optionale Argument *optionflags* gibt die Standard-doctest-Optionen für "
+"die Tests an, gebildet durch ODER-Verknüpfung einzelner Options-Flags. Siehe "
+"Abschnitt :ref:`doctest-options`. Eine bessere Möglichkeit, Meldeoptionen zu "
+"setzen, findest du bei der Funktion :func:`set_unittest_reportflags` unten."
 
 #: ../../library/doctest.rst:1118
 msgid ""
 "The global ``__file__`` is added to the globals provided to doctests loaded "
 "from a text file using :func:`DocFileSuite`."
 msgstr ""
+"Die globale Variable ``__file__`` wird den globalen Variablen hinzugefügt, "
+"die Doctests bereitgestellt werden, die mit :func:`DocFileSuite` aus einer "
+"Textdatei geladen werden."
 
 #: ../../library/doctest.rst:1121 ../../library/doctest.rst:1162
 msgid "Run each example as a :ref:`subtest <subtests>`."
-msgstr ""
+msgstr "Führt jedes Beispiel als :ref:`Subtest <subtests>` aus."
 
 #: ../../library/doctest.rst:1127
 msgid "Convert doctest tests for a module to a :class:`unittest.TestSuite`."
 msgstr ""
+"Wandelt doctest-Tests eines Moduls in eine :class:`unittest.TestSuite` um."
 
 #: ../../library/doctest.rst:1129
 msgid ""
@@ -1560,6 +2308,15 @@ msgid ""
 "number. If all the examples in a docstring are skipped, then the synthesized "
 "unit test is also marked as skipped."
 msgstr ""
+"Die zurückgegebene :class:`unittest.TestSuite` wird vom unittest-Framework "
+"ausgeführt und führt jeden Doctest im Modul aus. Jeder Docstring wird als "
+"eigener Unit-Test ausgeführt, und jedes Beispiel in einem Docstring wird "
+"als :ref:`Subtest <subtests>` ausgeführt. Schlägt einer der Doctests fehl, "
+"schlägt der erzeugte Unit-Test fehl. Der Traceback für Fehlschlag oder "
+"Fehler enthält den Namen der Datei mit dem Test und eine (manchmal "
+"ungefähre) Zeilennummer. Werden alle Beispiele in einem Docstring "
+"übersprungen, wird der erzeugte Unit-Test ebenfalls als übersprungen "
+"markiert."
 
 #: ../../library/doctest.rst:1139
 msgid ""
@@ -1567,6 +2324,9 @@ msgid ""
 "module object or a (possibly dotted) module name.  If not specified, the "
 "module calling this function is used."
 msgstr ""
+"Das optionale Argument *module* gibt das zu testende Modul an. Es kann ein "
+"Modulobjekt oder ein (möglicherweise gepunkteter) Modulname sein. Wird es "
+"nicht angegeben, wird das Modul verwendet, das diese Funktion aufruft."
 
 #: ../../library/doctest.rst:1143
 msgid ""
@@ -1574,18 +2334,28 @@ msgid ""
 "variables for the tests.  A new copy of this dictionary is created for each "
 "test.  By default, *globs* is the module's :attr:`~module.__dict__`."
 msgstr ""
+"Das optionale Argument *globs* ist ein Dictionary mit den anfänglichen "
+"globalen Variablen für die Tests. Für jeden Test wird eine neue Kopie dieses "
+"Dictionarys angelegt. Standardmäßig ist *globs* das :attr:`~module.__dict__` "
+"des Moduls."
 
 #: ../../library/doctest.rst:1147
 msgid ""
 "Optional argument *extraglobs* specifies an extra set of global variables, "
 "which is merged into *globs*.  By default, no extra globals are used."
 msgstr ""
+"Das optionale Argument *extraglobs* gibt eine zusätzliche Menge globaler "
+"Variablen an, die in *globs* eingemischt wird. Standardmäßig werden keine "
+"zusätzlichen globalen Variablen verwendet."
 
 #: ../../library/doctest.rst:1150
 msgid ""
 "Optional argument *test_finder* is the :class:`DocTestFinder` object (or a "
 "drop-in replacement) that is used to extract doctests from the module."
 msgstr ""
+"Das optionale Argument *test_finder* ist das :class:`DocTestFinder`-Objekt "
+"(oder ein gleichwertiger Ersatz), mit dem Doctests aus dem Modul extrahiert "
+"werden."
 
 #: ../../library/doctest.rst:1153
 msgid ""
@@ -1593,16 +2363,21 @@ msgid ""
 "for function :func:`DocFileSuite` above, but they are called for each "
 "docstring."
 msgstr ""
+"Die optionalen Argumente *setUp*, *tearDown* und *optionflags* sind "
+"dieselben wie bei der Funktion :func:`DocFileSuite` oben, werden aber für "
+"jeden Docstring aufgerufen."
 
 #: ../../library/doctest.rst:1156
 msgid "This function uses the same search technique as :func:`testmod`."
-msgstr ""
+msgstr "Diese Funktion verwendet dieselbe Suchtechnik wie :func:`testmod`."
 
 #: ../../library/doctest.rst:1158
 msgid ""
 ":func:`DocTestSuite` returns an empty :class:`unittest.TestSuite` if "
 "*module* contains no docstrings instead of raising :exc:`ValueError`."
 msgstr ""
+":func:`DocTestSuite` gibt eine leere :class:`unittest.TestSuite` zurück, "
+"wenn *module* keine Docstrings enthält, statt :exc:`ValueError` auszulösen."
 
 #: ../../library/doctest.rst:1165
 msgid ""
@@ -1612,6 +2387,13 @@ msgid ""
 "documented here (it's an internal detail), but studying its code can answer "
 "questions about the exact details of :mod:`unittest` integration."
 msgstr ""
+"Unter der Haube erzeugt :func:`DocTestSuite` "
+"eine :class:`unittest.TestSuite` aus :class:`!doctest.DocTestCase`-"
+"Instanzen, und :class:`!DocTestCase` ist eine Unterklasse "
+"von :class:`unittest.TestCase`. :class:`!DocTestCase` ist hier nicht "
+"dokumentiert (es ist ein internes Detail), ein Blick in seinen Code kann "
+"aber Fragen zu den genauen Details der Integration mit :mod:`unittest` "
+"beantworten."
 
 #: ../../library/doctest.rst:1171
 msgid ""
@@ -1619,6 +2401,9 @@ msgid ""
 "of :class:`!doctest.DocFileCase` instances, and :class:`!DocFileCase` is a "
 "subclass of :class:`!DocTestCase`."
 msgstr ""
+"Ebenso erzeugt :func:`DocFileSuite` eine :class:`unittest.TestSuite` "
+"aus :class:`!doctest.DocFileCase`-Instanzen, und :class:`!DocFileCase` ist "
+"eine Unterklasse von :class:`!DocTestCase`."
 
 #: ../../library/doctest.rst:1175
 msgid ""
@@ -1632,22 +2417,38 @@ msgid ""
 "(perhaps, e.g., specified by command line options), but there's no way to "
 "pass options through :mod:`!unittest` to :mod:`!doctest` test runners."
 msgstr ""
+"Beide Arten, eine :class:`unittest.TestSuite` zu erzeugen, führen also "
+"Instanzen von :class:`!DocTestCase` aus. Das ist aus einem subtilen Grund "
+"wichtig: Wenn du :mod:`!doctest`-Funktionen selbst ausführst, kannst du die "
+"verwendeten :mod:`!doctest`-Optionen direkt steuern, indem du Options-Flags "
+"an :mod:`!doctest`-Funktionen übergibst. Schreibst du aber "
+"ein :mod:`unittest`-Framework, steuert letztlich :mod:`!unittest`, wann und "
+"wie Tests ausgeführt werden. Der Autor des Frameworks will typischerweise "
+"die Meldeoptionen von :mod:`!doctest` steuern (vielleicht z. B. über "
+"Befehlszeilenoptionen angegeben), es gibt aber keinen Weg, Optionen "
+"über :mod:`!unittest` an die Test-Runner von :mod:`!doctest` weiterzugeben."
 
 #: ../../library/doctest.rst:1185
 msgid ""
 "For this reason, :mod:`!doctest` also supports a notion of :mod:`!doctest` "
 "reporting flags specific to :mod:`unittest` support, via this function:"
 msgstr ""
+"Aus diesem Grund unterstützt :mod:`!doctest` über diese Funktion auch "
+"eigene :mod:`!doctest`-Melde-Flags speziell für die Unterstützung "
+"von :mod:`unittest`:"
 
 #: ../../library/doctest.rst:1191
 msgid "Set the :mod:`!doctest` reporting flags to use."
-msgstr ""
+msgstr "Setzt die zu verwendenden Melde-Flags von :mod:`!doctest`."
 
 #: ../../library/doctest.rst:1193
 msgid ""
 "Argument *flags* takes the :ref:`bitwise OR <bitwise>` of option flags.  See "
 "section :ref:`doctest-options`.  Only \"reporting flags\" can be used."
 msgstr ""
+"Das Argument *flags* nimmt das :ref:`bitweise ODER <bitwise>` von Options-"
+"Flags. Siehe Abschnitt :ref:`doctest-options`. Nur „Melde-Flags“ können "
+"verwendet werden."
 
 #: ../../library/doctest.rst:1196
 msgid ""
@@ -1663,16 +2464,30 @@ msgid ""
 "instance was constructed, :mod:`!doctest`'s :mod:`!unittest` reporting flags "
 "are ignored."
 msgstr ""
+"Das ist eine modulweite globale Einstellung und betrifft alle künftigen "
+"Doctests, die vom Modul :mod:`unittest` ausgeführt werden: Die "
+"Methode :meth:`!runTest` von :class:`!DocTestCase` betrachtet die Options-"
+"Flags, die beim Erzeugen der :class:`!DocTestCase`-Instanz für den Testfall "
+"angegeben wurden. Wurden keine Melde-Flags angegeben (der typische und "
+"erwartete Fall), werden die :mod:`!unittest`-Melde-Flags von :mod:`!"
+"doctest` :ref:`bitweise ODER-verknüpft <bitwise>` in die Options-Flags "
+"aufgenommen, und die so erweiterten Options-Flags werden an "
+"die :class:`DocTestRunner`-Instanz übergeben, die zum Ausführen des Doctests "
+"erzeugt wird. Wurden beim Erzeugen der :class:`!DocTestCase`-Instanz Melde-"
+"Flags angegeben, werden die :mod:`!unittest`-Melde-Flags von :mod:`!doctest` "
+"ignoriert."
 
 #: ../../library/doctest.rst:1207
 msgid ""
 "The value of the :mod:`unittest` reporting flags in effect before the "
 "function was called is returned by the function."
 msgstr ""
+"Die Funktion gibt den Wert der :mod:`unittest`-Melde-Flags zurück, der vor "
+"ihrem Aufruf galt."
 
 #: ../../library/doctest.rst:1214
 msgid "Advanced API"
-msgstr ""
+msgstr "Erweiterte API"
 
 #: ../../library/doctest.rst:1216
 msgid ""
@@ -1681,30 +2496,43 @@ msgid ""
 "you require more fine-grained control over testing, or wish to extend "
 "doctest's capabilities, then you should use the advanced API."
 msgstr ""
+"Die grundlegende API ist ein einfacher Wrapper, der doctest leicht benutzbar "
+"machen soll. Sie ist recht flexibel und sollte die Bedürfnisse der meisten "
+"Benutzer erfüllen. Brauchst du aber eine feinere Steuerung beim Testen oder "
+"willst du die Fähigkeiten von doctest erweitern, solltest du die erweiterte "
+"API verwenden."
 
 #: ../../library/doctest.rst:1221
 msgid ""
 "The advanced API revolves around two container classes, which are used to "
 "store the interactive examples extracted from doctest cases:"
 msgstr ""
+"Die erweiterte API dreht sich um zwei Container-Klassen, in denen die aus "
+"doctest-Fällen extrahierten interaktiven Beispiele gespeichert werden:"
 
 #: ../../library/doctest.rst:1224
 msgid ""
 ":class:`Example`: A single Python :term:`statement`, paired with its "
 "expected output."
 msgstr ""
+":class:`Example`: Eine einzelne Python-:term:`Anweisung <statement>` "
+"zusammen mit ihrer erwarteten Ausgabe."
 
 #: ../../library/doctest.rst:1227
 msgid ""
 ":class:`DocTest`: A collection of :class:`Example`\\ s, typically extracted "
 "from a single docstring or text file."
 msgstr ""
+":class:`DocTest`: Eine Sammlung von :class:`Example`\\ s, typischerweise aus "
+"einem einzelnen Docstring oder einer Textdatei extrahiert."
 
 #: ../../library/doctest.rst:1230
 msgid ""
 "Additional processing classes are defined to find, parse, and run, and check "
 "doctest examples:"
 msgstr ""
+"Weitere Verarbeitungsklassen sind definiert, um doctest-Beispiele zu finden, "
+"zu parsen, auszuführen und zu prüfen:"
 
 #: ../../library/doctest.rst:1233
 msgid ""
@@ -1712,30 +2540,41 @@ msgid ""
 "a :class:`DocTestParser` to create a :class:`DocTest` from every docstring "
 "that contains interactive examples."
 msgstr ""
+":class:`DocTestFinder`: Findet alle Docstrings in einem bestimmten Modul und "
+"erzeugt mit einem :class:`DocTestParser` aus jedem Docstring mit "
+"interaktiven Beispielen einen :class:`DocTest`."
 
 #: ../../library/doctest.rst:1237
 msgid ""
 ":class:`DocTestParser`: Creates a :class:`DocTest` object from a string "
 "(such as an object's docstring)."
 msgstr ""
+":class:`DocTestParser`: Erzeugt ein :class:`DocTest`-Objekt aus einem String "
+"(etwa dem Docstring eines Objekts)."
 
 #: ../../library/doctest.rst:1240
 msgid ""
 ":class:`DocTestRunner`: Executes the examples in a :class:`DocTest`, and "
 "uses an :class:`OutputChecker` to verify their output."
 msgstr ""
+":class:`DocTestRunner`: Führt die Beispiele in einem :class:`DocTest` aus "
+"und prüft ihre Ausgabe mit einem :class:`OutputChecker`."
 
 #: ../../library/doctest.rst:1243
 msgid ""
 ":class:`OutputChecker`: Compares the actual output from a doctest example "
 "with the expected output, and decides whether they match."
 msgstr ""
+":class:`OutputChecker`: Vergleicht die tatsächliche Ausgabe eines doctest-"
+"Beispiels mit der erwarteten Ausgabe und entscheidet, ob sie übereinstimmen."
 
 #: ../../library/doctest.rst:1246
 msgid ""
 "The relationships among these processing classes are summarized in the "
 "following diagram::"
 msgstr ""
+"Die Beziehungen zwischen diesen Verarbeitungsklassen fasst das folgende "
+"Diagramm zusammen::"
 
 #: ../../library/doctest.rst:1249
 msgid ""
@@ -1748,10 +2587,18 @@ msgid ""
 "           DocTestParser   | Example |   OutputChecker\n"
 "                           +---------+"
 msgstr ""
+"                            list of:\n"
+"+------+                   +---------+\n"
+"|module| --DocTestFinder-> | DocTest | --DocTestRunner-> results\n"
+"+------+    |        ^     +---------+     |       ^    (printed)\n"
+"            |        |     | Example |     |       |\n"
+"            v        |     |   ...   |     v       |\n"
+"           DocTestParser   | Example |   OutputChecker\n"
+"                           +---------+"
 
 #: ../../library/doctest.rst:1262
 msgid "DocTest Objects"
-msgstr ""
+msgstr "DocTest-Objekte"
 
 #: ../../library/doctest.rst:1267
 msgid ""
@@ -1759,18 +2606,25 @@ msgid ""
 "The constructor arguments are used to initialize the attributes of the same "
 "names."
 msgstr ""
+"Eine Sammlung von doctest-Beispielen, die in einem einzigen Namensraum "
+"ausgeführt werden sollen. Die Konstruktorargumente dienen zur "
+"Initialisierung der gleichnamigen Attribute."
 
 #: ../../library/doctest.rst:1271
 msgid ""
 ":class:`DocTest` defines the following attributes.  They are initialized by "
 "the constructor, and should not be modified directly."
 msgstr ""
+":class:`DocTest` definiert die folgenden Attribute. Sie werden vom "
+"Konstruktor initialisiert und sollten nicht direkt geändert werden."
 
 #: ../../library/doctest.rst:1277
 msgid ""
 "A list of :class:`Example` objects encoding the individual interactive "
 "Python examples that should be run by this test."
 msgstr ""
+"Eine Liste von :class:`Example`-Objekten, die die einzelnen interaktiven "
+"Python-Beispiele kodieren, die dieser Test ausführen soll."
 
 #: ../../library/doctest.rst:1283
 msgid ""
@@ -1779,12 +2633,19 @@ msgid ""
 "the examples (such as binding new variables) will be reflected "
 "in :attr:`globs` after the test is run."
 msgstr ""
+"Der Namensraum (auch globale Variablen genannt), in dem die Beispiele "
+"ausgeführt werden sollen. Das ist ein Dictionary, das Namen auf Werte "
+"abbildet. Alle Änderungen, die die Beispiele am Namensraum vornehmen (etwa "
+"das Binden neuer Variablen), sind nach dem Ausführen des Tests "
+"in :attr:`globs` sichtbar."
 
 #: ../../library/doctest.rst:1291
 msgid ""
 "A string name identifying the :class:`DocTest`.  Typically, this is the name "
 "of the object or file that the test was extracted from."
 msgstr ""
+"Ein String-Name, der den :class:`DocTest` kennzeichnet. Typischerweise ist "
+"das der Name des Objekts oder der Datei, aus der der Test extrahiert wurde."
 
 #: ../../library/doctest.rst:1297
 msgid ""
@@ -1792,6 +2653,9 @@ msgid ""
 "``None`` if the filename is unknown, or if the :class:`!DocTest` was not "
 "extracted from a file."
 msgstr ""
+"Der Name der Datei, aus der dieser :class:`DocTest` extrahiert wurde, oder "
+"``None``, wenn der Dateiname unbekannt ist oder der :class:`!DocTest` nicht "
+"aus einer Datei extrahiert wurde."
 
 #: ../../library/doctest.rst:1304
 msgid ""
@@ -1799,16 +2663,22 @@ msgid ""
 "or ``None`` if the line number is unavailable.  This line number is zero-"
 "based with respect to the beginning of the file."
 msgstr ""
+"Die Zeilennummer in :attr:`filename`, an der dieser :class:`DocTest` "
+"beginnt, oder ``None``, wenn die Zeilennummer nicht verfügbar ist. Diese "
+"Zeilennummer beginnt bezogen auf den Anfang der Datei bei null."
 
 #: ../../library/doctest.rst:1311
 msgid ""
 "The string that the test was extracted from, or ``None`` if the string is "
 "unavailable, or if the test was not extracted from a string."
 msgstr ""
+"Der String, aus dem der Test extrahiert wurde, oder ``None``, wenn der "
+"String nicht verfügbar ist oder der Test nicht aus einem String extrahiert "
+"wurde."
 
 #: ../../library/doctest.rst:1318
 msgid "Example Objects"
-msgstr ""
+msgstr "Example-Objekte"
 
 #: ../../library/doctest.rst:1323
 msgid ""
@@ -1816,12 +2686,17 @@ msgid ""
 "expected output.  The constructor arguments are used to initialize the "
 "attributes of the same names."
 msgstr ""
+"Ein einzelnes interaktives Beispiel, bestehend aus einer Python-Anweisung "
+"und ihrer erwarteten Ausgabe. Die Konstruktorargumente dienen zur "
+"Initialisierung der gleichnamigen Attribute."
 
 #: ../../library/doctest.rst:1328
 msgid ""
 ":class:`Example` defines the following attributes.  They are initialized by "
 "the constructor, and should not be modified directly."
 msgstr ""
+":class:`Example` definiert die folgenden Attribute. Sie werden vom "
+"Konstruktor initialisiert und sollten nicht direkt geändert werden."
 
 #: ../../library/doctest.rst:1334
 msgid ""
@@ -1829,6 +2704,9 @@ msgid ""
 "a single Python statement, and always ends with a newline; the constructor "
 "adds a newline when necessary."
 msgstr ""
+"Ein String mit dem Quellcode des Beispiels. Dieser Quellcode besteht aus "
+"einer einzigen Python-Anweisung und endet immer mit einem Zeilenumbruch. Der "
+"Konstruktor fügt bei Bedarf einen Zeilenumbruch hinzu."
 
 #: ../../library/doctest.rst:1341
 msgid ""
@@ -1837,6 +2715,10 @@ msgid ""
 "newline unless no output is expected, in which case it's an empty string.  "
 "The constructor adds a newline when necessary."
 msgstr ""
+"Die erwartete Ausgabe beim Ausführen des Quellcodes des Beispiels (entweder "
+"aus stdout oder im Fall einer Ausnahme ein Traceback). :attr:`want` endet "
+"mit einem Zeilenumbruch, sofern keine Ausgabe erwartet wird. Dann ist es ein "
+"leerer String. Der Konstruktor fügt bei Bedarf einen Zeilenumbruch hinzu."
 
 #: ../../library/doctest.rst:1349
 msgid ""
@@ -1846,6 +2728,12 @@ msgid ""
 "of :func:`traceback.format_exception_only`.  :attr:`exc_msg` ends with a "
 "newline unless it's ``None``.  The constructor adds a newline if needed."
 msgstr ""
+"Die vom Beispiel erzeugte Ausnahmemeldung, wenn das Beispiel eine Ausnahme "
+"erzeugen soll, oder ``None``, wenn keine Ausnahme erwartet wird. Diese "
+"Ausnahmemeldung wird mit dem Rückgabewert "
+"von :func:`traceback.format_exception_only` verglichen. :attr:`exc_msg` "
+"endet mit einem Zeilenumbruch, sofern es nicht ``None`` ist. Der Konstruktor "
+"fügt bei Bedarf einen Zeilenumbruch hinzu."
 
 #: ../../library/doctest.rst:1358
 msgid ""
@@ -1853,12 +2741,17 @@ msgid ""
 "begins.  This line number is zero-based with respect to the beginning of the "
 "containing string."
 msgstr ""
+"Die Zeilennummer in dem String mit diesem Beispiel, an der das Beispiel "
+"beginnt. Diese Zeilennummer beginnt bezogen auf den Anfang des umgebenden "
+"Strings bei null."
 
 #: ../../library/doctest.rst:1365
 msgid ""
 "The example's indentation in the containing string, i.e., the number of "
 "space characters that precede the example's first prompt."
 msgstr ""
+"Die Einrückung des Beispiels im umgebenden String, also die Anzahl der "
+"Leerzeichen vor der ersten Eingabeaufforderung des Beispiels."
 
 #: ../../library/doctest.rst:1371
 msgid ""
@@ -1868,10 +2761,16 @@ msgid ""
 "by the :class:`DocTestRunner`'s :ref:`optionflags <doctest-options>`). By "
 "default, no options are set."
 msgstr ""
+"Ein Dictionary, das Options-Flags auf ``True`` oder ``False`` abbildet und "
+"dazu dient, die Standardoptionen für dieses Beispiel zu überschreiben. "
+"Options-Flags, die nicht in diesem Dictionary stehen, behalten ihren "
+"Standardwert (wie in den :ref:`optionflags <doctest-options>` "
+"des :class:`DocTestRunner` angegeben). Standardmäßig sind keine Optionen "
+"gesetzt."
 
 #: ../../library/doctest.rst:1381
 msgid "DocTestFinder objects"
-msgstr ""
+msgstr "DocTestFinder-Objekte"
 
 #: ../../library/doctest.rst:1386
 msgid ""
@@ -1880,24 +2779,37 @@ msgid ""
 "contained objects. :class:`DocTest`\\ s can be extracted from modules, "
 "classes, functions, methods, staticmethods, classmethods, and properties."
 msgstr ""
+"Eine Verarbeitungsklasse, mit der die für ein bestimmtes Objekt "
+"relevanten :class:`DocTest`\\ s aus seinem Docstring und den Docstrings der "
+"darin enthaltenen Objekte extrahiert werden. :class:`DocTest`\\ s lassen "
+"sich aus Modulen, Klassen, Funktionen, Methoden, statischen Methoden, "
+"Klassenmethoden und Properties extrahieren."
 
 #: ../../library/doctest.rst:1391
 msgid ""
 "The optional argument *verbose* can be used to display the objects searched "
 "by the finder.  It defaults to ``False`` (no output)."
 msgstr ""
+"Mit dem optionalen Argument *verbose* lassen sich die vom Finder "
+"durchsuchten Objekte anzeigen. Standard ist ``False`` (keine Ausgabe)."
 
 #: ../../library/doctest.rst:1394
 msgid ""
 "The optional argument *parser* specifies the :class:`DocTestParser` object "
 "(or a drop-in replacement) that is used to extract doctests from docstrings."
 msgstr ""
+"Das optionale Argument *parser* gibt das :class:`DocTestParser`-Objekt (oder "
+"einen gleichwertigen Ersatz) an, mit dem Doctests aus Docstrings extrahiert "
+"werden."
 
 #: ../../library/doctest.rst:1397
 msgid ""
 "If the optional argument *recurse* is false, then :meth:`DocTestFinder.find` "
 "will only examine the given object, and not any contained objects."
 msgstr ""
+"Ist das optionale Argument *recurse* falsch, "
+"untersucht :meth:`DocTestFinder.find` nur das angegebene Objekt und keine "
+"darin enthaltenen Objekte."
 
 #: ../../library/doctest.rst:1400
 msgid ""
@@ -1905,16 +2817,21 @@ msgid ""
 "then :meth:`DocTestFinder.find` will include tests for objects with empty "
 "docstrings."
 msgstr ""
+"Ist das optionale Argument *exclude_empty* falsch, "
+"schließt :meth:`DocTestFinder.find` Tests für Objekte mit leeren Docstrings "
+"ein."
 
 #: ../../library/doctest.rst:1404
 msgid ":class:`DocTestFinder` defines the following method:"
-msgstr ""
+msgstr ":class:`DocTestFinder` definiert folgende Methode:"
 
 #: ../../library/doctest.rst:1409
 msgid ""
 "Return a list of the :class:`DocTest`\\ s that are defined by *obj*'s "
 "docstring, or by any of its contained objects' docstrings."
 msgstr ""
+"Gibt eine Liste der :class:`DocTest`\\ s zurück, die vom Docstring von *obj* "
+"oder von den Docstrings der darin enthaltenen Objekte definiert werden."
 
 #: ../../library/doctest.rst:1412
 msgid ""
@@ -1922,6 +2839,9 @@ msgid ""
 "used to construct names for the returned :class:`DocTest`\\ s.  If *name* is "
 "not specified, then ``obj.__name__`` is used."
 msgstr ""
+"Das optionale Argument *name* gibt den Namen des Objekts an. Aus diesem "
+"Namen werden die Namen der zurückgegebenen :class:`DocTest`\\ s gebildet. "
+"Wird *name* nicht angegeben, wird ``obj.__name__`` verwendet."
 
 #: ../../library/doctest.rst:1416
 msgid ""
@@ -1930,10 +2850,14 @@ msgid ""
 "will attempt to automatically determine the correct module.  The object's "
 "module is used:"
 msgstr ""
+"Der optionale Parameter *module* ist das Modul, das das angegebene Objekt "
+"enthält. Wird das Modul nicht angegeben oder ist es ``None``, versucht der "
+"Test-Finder, das richtige Modul automatisch zu ermitteln. Das Modul des "
+"Objekts wird verwendet:"
 
 #: ../../library/doctest.rst:1420
 msgid "As a default namespace, if *globs* is not specified."
-msgstr ""
+msgstr "Als Standard-Namensraum, wenn *globs* nicht angegeben ist."
 
 #: ../../library/doctest.rst:1422
 msgid ""
@@ -1941,14 +2865,17 @@ msgid ""
 "imported from other modules.  (Contained objects with modules other than "
 "*module* are ignored.)"
 msgstr ""
+"Um zu verhindern, dass der DocTestFinder DocTests aus Objekten extrahiert, "
+"die aus anderen Modulen importiert wurden. (Enthaltene Objekte aus anderen "
+"Modulen als *module* werden ignoriert.)"
 
 #: ../../library/doctest.rst:1426
 msgid "To find the name of the file containing the object."
-msgstr ""
+msgstr "Um den Namen der Datei zu finden, die das Objekt enthält."
 
 #: ../../library/doctest.rst:1428
 msgid "To help find the line number of the object within its file."
-msgstr ""
+msgstr "Um die Zeilennummer des Objekts in seiner Datei zu finden."
 
 #: ../../library/doctest.rst:1430
 msgid ""
@@ -1958,6 +2885,11 @@ msgid ""
 "objects are considered to belong to the (non-existent) module, so all "
 "contained objects will (recursively) be searched for doctests."
 msgstr ""
+"Ist *module* ``False``, wird nicht versucht, das Modul zu finden. Das ist "
+"eher abseitig und vor allem beim Testen von doctest selbst nützlich: Ist "
+"*module* ``False`` oder ``None``, lässt sich aber nicht automatisch finden, "
+"gelten alle Objekte als zum (nicht existierenden) Modul gehörend, und alle "
+"enthaltenen Objekte werden (rekursiv) nach Doctests durchsucht."
 
 #: ../../library/doctest.rst:1436
 msgid ""
@@ -1968,26 +2900,37 @@ msgid ""
 "module's :attr:`~module.__dict__`, if specified, or ``{}`` otherwise. If "
 "*extraglobs* is not specified, then it defaults to ``{}``."
 msgstr ""
+"Die globalen Variablen jedes :class:`DocTest` entstehen durch Kombination "
+"von *globs* und *extraglobs* (Bindungen in *extraglobs* überschreiben "
+"Bindungen in *globs*). Für jeden :class:`!DocTest` wird eine neue flache "
+"Kopie des Dictionarys der globalen Variablen angelegt. Wird *globs* nicht "
+"angegeben, ist der Standard das :attr:`~module.__dict__` des Moduls, falls "
+"angegeben, sonst ``{}``. Wird *extraglobs* nicht angegeben, ist der Standard "
+"``{}``."
 
 #: ../../library/doctest.rst:1447
 msgid "DocTestParser objects"
-msgstr ""
+msgstr "DocTestParser-Objekte"
 
 #: ../../library/doctest.rst:1452
 msgid ""
 "A processing class used to extract interactive examples from a string, and "
 "use them to create a :class:`DocTest` object."
 msgstr ""
+"Eine Verarbeitungsklasse, mit der interaktive Beispiele aus einem String "
+"extrahiert und daraus ein :class:`DocTest`-Objekt erzeugt wird."
 
 #: ../../library/doctest.rst:1456
 msgid ":class:`DocTestParser` defines the following methods:"
-msgstr ""
+msgstr ":class:`DocTestParser` definiert folgende Methoden:"
 
 #: ../../library/doctest.rst:1461
 msgid ""
 "Extract all doctest examples from the given string, and collect them into "
 "a :class:`DocTest` object."
 msgstr ""
+"Extrahiert alle doctest-Beispiele aus dem angegebenen String und sammelt sie "
+"in einem :class:`DocTest`-Objekt."
 
 #: ../../library/doctest.rst:1464
 msgid ""
@@ -1995,6 +2938,9 @@ msgid ""
 "new :class:`!DocTest` object.  See the documentation for :class:`DocTest` "
 "for more information."
 msgstr ""
+"*globs*, *name*, *filename* und *lineno* sind Attribute des neuen :class:`!"
+"DocTest`-Objekts. Weitere Informationen findest du in der Dokumentation "
+"von :class:`DocTest`."
 
 #: ../../library/doctest.rst:1471
 msgid ""
@@ -2003,6 +2949,10 @@ msgid ""
 "argument *name* is a name identifying this string, and is only used for "
 "error messages."
 msgstr ""
+"Extrahiert alle doctest-Beispiele aus dem angegebenen String und gibt sie "
+"als Liste von :class:`Example`-Objekten zurück. Zeilennummern beginnen bei "
+"0. Das optionale Argument *name* ist ein Name, der diesen String "
+"kennzeichnet, und wird nur für Fehlermeldungen verwendet."
 
 #: ../../library/doctest.rst:1478
 msgid ""
@@ -2011,32 +2961,39 @@ msgid ""
 "the :class:`!Example`\\ s are 0-based.  The optional argument *name* is a "
 "name identifying this string, and is only used for error messages."
 msgstr ""
+"Teilt den angegebenen String in Beispiele und dazwischenliegenden Text und "
+"gibt sie als Liste abwechselnder :class:`Example`\\ s und Strings zurück. "
+"Die Zeilennummern der :class:`!Example`\\ s beginnen bei 0. Das optionale "
+"Argument *name* ist ein Name, der diesen String kennzeichnet, und wird nur "
+"für Fehlermeldungen verwendet."
 
 #: ../../library/doctest.rst:1485
 msgid "TestResults objects"
-msgstr ""
+msgstr "TestResults-Objekte"
 
 #: ../../library/doctest.rst:1492
 msgid "Number of failed tests."
-msgstr ""
+msgstr "Anzahl der fehlgeschlagenen Tests."
 
 #: ../../library/doctest.rst:1496
 msgid "Number of attempted tests."
-msgstr ""
+msgstr "Anzahl der versuchten Tests."
 
 #: ../../library/doctest.rst:1500
 msgid "Number of skipped tests."
-msgstr ""
+msgstr "Anzahl der übersprungenen Tests."
 
 #: ../../library/doctest.rst:1508
 msgid "DocTestRunner objects"
-msgstr ""
+msgstr "DocTestRunner-Objekte"
 
 #: ../../library/doctest.rst:1513
 msgid ""
 "A processing class used to execute and verify the interactive examples in "
 "a :class:`DocTest`."
 msgstr ""
+"Eine Verarbeitungsklasse, mit der die interaktiven Beispiele in "
+"einem :class:`DocTest` ausgeführt und geprüft werden."
 
 #: ../../library/doctest.rst:1516
 msgid ""
@@ -2047,6 +3004,12 @@ msgid ""
 "customized by passing a subclass of :class:`!OutputChecker` to the "
 "constructor."
 msgstr ""
+"Der Vergleich zwischen erwarteten und tatsächlichen Ausgaben erfolgt durch "
+"einen :class:`OutputChecker`. Dieser Vergleich lässt sich mit einer Reihe "
+"von Options-Flags anpassen, weitere Informationen siehe "
+"Abschnitt :ref:`doctest-options`. Reichen die Options-Flags nicht aus, lässt "
+"sich der Vergleich auch anpassen, indem man dem Konstruktor eine Unterklasse "
+"von :class:`!OutputChecker` übergibt."
 
 #: ../../library/doctest.rst:1522
 msgid ""
@@ -2059,6 +3022,14 @@ msgid ""
 "methods :meth:`report_skip`, :meth:`report_start`, :meth:`report_success`, :meth:`report_unexpected_exception`, "
 "and :meth:`report_failure`."
 msgstr ""
+"Die Anzeigeausgabe des Test-Runners lässt sich auf zwei Arten steuern. "
+"Erstens kann an :meth:`run` eine Ausgabefunktion übergeben werden. Diese "
+"Funktion wird mit den anzuzeigenden Strings aufgerufen. Standard ist "
+"``sys.stdout.write``. Reicht das Festhalten der Ausgabe nicht aus, lässt "
+"sich die Anzeigeausgabe auch anpassen, indem man DocTestRunner ableitet und "
+"die "
+"Methoden :meth:`report_skip`, :meth:`report_start`, :meth:`report_success`, :meth:`report_unexpected_exception` "
+"und :meth:`report_failure` überschreibt."
 
 #: ../../library/doctest.rst:1530
 msgid ""
@@ -2066,6 +3037,10 @@ msgid ""
 "object (or drop-in replacement) that should be used to compare the expected "
 "outputs to the actual outputs of doctest examples."
 msgstr ""
+"Das optionale Schlüsselwortargument *checker* gibt "
+"das :class:`OutputChecker`-Objekt (oder einen gleichwertigen Ersatz) an, mit "
+"dem die erwarteten Ausgaben mit den tatsächlichen Ausgaben der doctest-"
+"Beispiele verglichen werden."
 
 #: ../../library/doctest.rst:1534
 msgid ""
@@ -2076,6 +3051,12 @@ msgid ""
 "``None``, then verbose output is used iff the command-line switch ``-v`` is "
 "used."
 msgstr ""
+"Das optionale Schlüsselwortargument *verbose* steuert die Ausführlichkeit "
+"des :class:`DocTestRunner`. Ist *verbose* ``True``, werden zu jedem Beispiel "
+"bei seiner Ausführung Informationen ausgegeben. Ist *verbose* ``False``, "
+"werden nur Fehlschläge ausgegeben. Ist *verbose* nicht angegeben oder "
+"``None``, wird genau dann ausführlich ausgegeben, wenn der "
+"Befehlszeilenschalter ``-v`` verwendet wird."
 
 #: ../../library/doctest.rst:1540
 msgid ""
@@ -2083,6 +3064,10 @@ msgid ""
 "test runner compares expected output to actual output, and how it displays "
 "failures. For more information, see section :ref:`doctest-options`."
 msgstr ""
+"Mit dem optionalen Schlüsselwortargument *optionflags* lässt sich steuern, "
+"wie der Test-Runner die erwartete mit der tatsächlichen Ausgabe vergleicht "
+"und wie er Fehlschläge anzeigt. Weitere Informationen siehe "
+"Abschnitt :ref:`doctest-options`."
 
 #: ../../library/doctest.rst:1544
 msgid ""
@@ -2092,10 +3077,15 @@ msgid ""
 "The :meth:`run` and :meth:`summarize` methods return a :class:`TestResults` "
 "instance."
 msgstr ""
+"Der Test-Runner sammelt Statistiken. Die Gesamtzahl der versuchten, "
+"fehlgeschlagenen und übersprungenen Beispiele ist auch über die "
+"Attribute :attr:`tries`, :attr:`failures` und :attr:`skips` verfügbar. Die "
+"Methoden :meth:`run` und :meth:`summarize` geben eine :class:`TestResults`-"
+"Instanz zurück."
 
 #: ../../library/doctest.rst:1549
 msgid ":class:`DocTestRunner` defines the following methods:"
-msgstr ""
+msgstr ":class:`DocTestRunner` definiert folgende Methoden:"
 
 #: ../../library/doctest.rst:1554
 msgid ""
@@ -2103,6 +3093,9 @@ msgid ""
 "subclasses of :class:`DocTestRunner` to customize their output; it should "
 "not be called directly."
 msgstr ""
+"Meldet, dass das angegebene Beispiel übersprungen wurde. Diese Methode wird "
+"bereitgestellt, damit Unterklassen von :class:`DocTestRunner` ihre Ausgabe "
+"anpassen können. Sie sollte nicht direkt aufgerufen werden."
 
 #: ../../library/doctest.rst:1558 ../../library/doctest.rst:1571
 msgid ""
@@ -2110,6 +3103,9 @@ msgid ""
 "containing *example*.  *out* is the output function that was passed "
 "to :meth:`DocTestRunner.run`."
 msgstr ""
+"*example* ist das Beispiel, das gerade verarbeitet werden soll. *test* ist "
+"der Test, der *example* enthält. *out* ist die Ausgabefunktion, die "
+"an :meth:`DocTestRunner.run` übergeben wurde."
 
 #: ../../library/doctest.rst:1567
 msgid ""
@@ -2117,6 +3113,10 @@ msgid ""
 "method is provided to allow subclasses of :class:`DocTestRunner` to "
 "customize their output; it should not be called directly."
 msgstr ""
+"Meldet, dass der Test-Runner gleich das angegebene Beispiel verarbeitet. "
+"Diese Methode wird bereitgestellt, damit Unterklassen "
+"von :class:`DocTestRunner` ihre Ausgabe anpassen können. Sie sollte nicht "
+"direkt aufgerufen werden."
 
 #: ../../library/doctest.rst:1578
 msgid ""
@@ -2124,6 +3124,9 @@ msgid ""
 "allow subclasses of :class:`DocTestRunner` to customize their output; it "
 "should not be called directly."
 msgstr ""
+"Meldet, dass das angegebene Beispiel erfolgreich ausgeführt wurde. Diese "
+"Methode wird bereitgestellt, damit Unterklassen von :class:`DocTestRunner` "
+"ihre Ausgabe anpassen können. Sie sollte nicht direkt aufgerufen werden."
 
 #: ../../library/doctest.rst:1582 ../../library/doctest.rst:1593
 msgid ""
@@ -2131,6 +3134,10 @@ msgid ""
 "from the example.  *test* is the test containing *example*.  *out* is the "
 "output function that was passed to :meth:`DocTestRunner.run`."
 msgstr ""
+"*example* ist das Beispiel, das gerade verarbeitet werden soll. *got* ist "
+"die tatsächliche Ausgabe des Beispiels. *test* ist der Test, der *example* "
+"enthält. *out* ist die Ausgabefunktion, die an :meth:`DocTestRunner.run` "
+"übergeben wurde."
 
 #: ../../library/doctest.rst:1589
 msgid ""
@@ -2138,6 +3145,9 @@ msgid ""
 "subclasses of :class:`DocTestRunner` to customize their output; it should "
 "not be called directly."
 msgstr ""
+"Meldet, dass das angegebene Beispiel fehlgeschlagen ist. Diese Methode wird "
+"bereitgestellt, damit Unterklassen von :class:`DocTestRunner` ihre Ausgabe "
+"anpassen können. Sie sollte nicht direkt aufgerufen werden."
 
 #: ../../library/doctest.rst:1600
 msgid ""
@@ -2145,6 +3155,10 @@ msgid ""
 "provided to allow subclasses of :class:`DocTestRunner` to customize their "
 "output; it should not be called directly."
 msgstr ""
+"Meldet, dass das angegebene Beispiel eine unerwartete Ausnahme ausgelöst "
+"hat. Diese Methode wird bereitgestellt, damit Unterklassen "
+"von :class:`DocTestRunner` ihre Ausgabe anpassen können. Sie sollte nicht "
+"direkt aufgerufen werden."
 
 #: ../../library/doctest.rst:1604
 msgid ""
@@ -2153,6 +3167,11 @@ msgid ""
 "by :func:`sys.exc_info`). *test* is the test containing *example*.  *out* is "
 "the output function that was passed to :meth:`DocTestRunner.run`."
 msgstr ""
+"*example* ist das Beispiel, das gerade verarbeitet werden soll. *exc_info* "
+"ist ein Tupel mit Informationen über die unerwartete Ausnahme (wie "
+"es :func:`sys.exc_info` zurückgibt). *test* ist der Test, der *example* "
+"enthält. *out* ist die Ausgabefunktion, die an :meth:`DocTestRunner.run` "
+"übergeben wurde."
 
 #: ../../library/doctest.rst:1612
 msgid ""
@@ -2160,6 +3179,9 @@ msgid ""
 "results using the writer function *out*. Return a :class:`TestResults` "
 "instance."
 msgstr ""
+"Führt die Beispiele in *test* (einem :class:`DocTest`-Objekt) aus und zeigt "
+"die Ergebnisse mit der Writer-Funktion *out* an. Gibt "
+"eine :class:`TestResults`-Instanz zurück."
 
 #: ../../library/doctest.rst:1616
 msgid ""
@@ -2168,6 +3190,10 @@ msgid ""
 "to help with garbage collection. If you would like to examine the namespace "
 "after the test completes, then use *clear_globs=False*."
 msgstr ""
+"Die Beispiele werden im Namensraum ``test.globs`` ausgeführt. Ist "
+"*clear_globs* wahr (Standard), wird dieser Namensraum nach dem Test geleert, "
+"um die Garbage Collection zu unterstützen. Willst du den Namensraum nach "
+"Abschluss des Tests untersuchen, verwende *clear_globs=False*."
 
 #: ../../library/doctest.rst:1621
 msgid ""
@@ -2175,6 +3201,9 @@ msgid ""
 "compiler when running the examples.  If not specified, then it will default "
 "to the set of future-import flags that apply to *globs*."
 msgstr ""
+"*compileflags* gibt die Flags an, die der Python-Compiler beim Ausführen der "
+"Beispiele verwenden soll. Wird es nicht angegeben, ist der Standard die "
+"Menge der Future-Import-Flags, die für *globs* gelten."
 
 #: ../../library/doctest.rst:1625
 msgid ""
@@ -2182,12 +3211,17 @@ msgid ""
 "output checker, and the results are formatted by the :meth:`!"
 "DocTestRunner.report_\\*` methods."
 msgstr ""
+"Die Ausgabe jedes Beispiels wird mit dem Ausgabeprüfer "
+"des :class:`DocTestRunner` geprüft, und die Ergebnisse werden von den "
+"Methoden :meth:`!DocTestRunner.report_\\*` formatiert."
 
 #: ../../library/doctest.rst:1632
 msgid ""
 "Print a summary of all the test cases that have been run by this "
 "DocTestRunner, and return a :class:`TestResults` instance."
 msgstr ""
+"Gibt eine Zusammenfassung aller Testfälle aus, die dieser DocTestRunner "
+"ausgeführt hat, und gibt eine :class:`TestResults`-Instanz zurück."
 
 #: ../../library/doctest.rst:1635
 msgid ""
@@ -2195,26 +3229,29 @@ msgid ""
 "the verbosity is not specified, then the :class:`DocTestRunner`'s verbosity "
 "is used."
 msgstr ""
+"Das optionale Argument *verbose* steuert, wie ausführlich die "
+"Zusammenfassung ist. Wird die Ausführlichkeit nicht angegeben, wird die "
+"Ausführlichkeit des :class:`DocTestRunner` verwendet."
 
 #: ../../library/doctest.rst:1639
 msgid ":class:`DocTestRunner` has the following attributes:"
-msgstr ""
+msgstr ":class:`DocTestRunner` hat folgende Attribute:"
 
 #: ../../library/doctest.rst:1643
 msgid "Number of attempted examples."
-msgstr ""
+msgstr "Anzahl der versuchten Beispiele."
 
 #: ../../library/doctest.rst:1647
 msgid "Number of failed examples."
-msgstr ""
+msgstr "Anzahl der fehlgeschlagenen Beispiele."
 
 #: ../../library/doctest.rst:1651
 msgid "Number of skipped examples."
-msgstr ""
+msgstr "Anzahl der übersprungenen Beispiele."
 
 #: ../../library/doctest.rst:1659
 msgid "OutputChecker objects"
-msgstr ""
+msgstr "OutputChecker-Objekte"
 
 #: ../../library/doctest.rst:1664
 msgid ""
@@ -2224,10 +3261,16 @@ msgid ""
 "returns ``True`` if they match; and :meth:`output_difference`, which returns "
 "a string describing the differences between two outputs."
 msgstr ""
+"Eine Klasse, mit der geprüft wird, ob die tatsächliche Ausgabe eines doctest-"
+"Beispiels zur erwarteten Ausgabe passt. :class:`OutputChecker` definiert "
+"zwei Methoden: :meth:`check_output`, die ein angegebenes Paar von Ausgaben "
+"vergleicht und ``True`` zurückgibt, wenn sie übereinstimmen, "
+"und :meth:`output_difference`, die einen String zurückgibt, der die "
+"Unterschiede zwischen zwei Ausgaben beschreibt."
 
 #: ../../library/doctest.rst:1671
 msgid ":class:`OutputChecker` defines the following methods:"
-msgstr ""
+msgstr ":class:`OutputChecker` definiert folgende Methoden:"
 
 #: ../../library/doctest.rst:1675
 msgid ""
@@ -2237,6 +3280,12 @@ msgid ""
 "using, several non-exact match types are also possible.  See "
 "section :ref:`doctest-options` for more information about option flags."
 msgstr ""
+"Gibt genau dann ``True`` zurück, wenn die tatsächliche Ausgabe eines "
+"Beispiels (*got*) zur erwarteten Ausgabe (*want*) passt. Diese Strings "
+"gelten immer als passend, wenn sie identisch sind. Je nachdem, welche "
+"Options-Flags der Test-Runner verwendet, sind aber auch mehrere nicht exakte "
+"Arten der Übereinstimmung möglich. Weitere Informationen zu Options-Flags "
+"siehe Abschnitt :ref:`doctest-options`."
 
 #: ../../library/doctest.rst:1684
 msgid ""
@@ -2244,20 +3293,27 @@ msgid ""
 "given example (*example*) and the actual output (*got*).  *optionflags* is "
 "the set of option flags used to compare *want* and *got*."
 msgstr ""
+"Gibt einen String zurück, der die Unterschiede zwischen der erwarteten "
+"Ausgabe eines bestimmten Beispiels (*example*) und der tatsächlichen Ausgabe "
+"(*got*) beschreibt. *optionflags* ist die Menge der Options-Flags, mit denen "
+"*want* und *got* verglichen werden."
 
 #: ../../library/doctest.rst:1692
 msgid "Debugging"
-msgstr ""
+msgstr "Debuggen"
 
 #: ../../library/doctest.rst:1694
 msgid "Doctest provides several mechanisms for debugging doctest examples:"
 msgstr ""
+"Doctest bietet mehrere Mechanismen zum Debuggen von doctest-Beispielen:"
 
 #: ../../library/doctest.rst:1696
 msgid ""
 "Several functions convert doctests to executable Python programs, which can "
 "be run under the Python debugger, :mod:`pdb`."
 msgstr ""
+"Mehrere Funktionen wandeln Doctests in ausführbare Python-Programme um, die "
+"sich unter dem Python-Debugger :mod:`pdb` ausführen lassen."
 
 #: ../../library/doctest.rst:1699
 msgid ""
@@ -2266,12 +3322,18 @@ msgid ""
 "about that example. This information can be used to perform post-mortem "
 "debugging on the example."
 msgstr ""
+"Die Klasse :class:`DebugRunner` ist eine Unterklasse "
+"von :class:`DocTestRunner`, die beim ersten fehlschlagenden Beispiel eine "
+"Ausnahme mit Informationen über dieses Beispiel auslöst. Mit diesen "
+"Informationen lässt sich das Beispiel post mortem debuggen."
 
 #: ../../library/doctest.rst:1704
 msgid ""
 "The :mod:`unittest` cases generated by :func:`DocTestSuite` support "
 "the :meth:`debug` method defined by :class:`unittest.TestCase`."
 msgstr ""
+"Die von :func:`DocTestSuite` erzeugten :mod:`unittest`-Fälle unterstützen "
+"die von :class:`unittest.TestCase` definierte Methode :meth:`debug`."
 
 #: ../../library/doctest.rst:1707
 msgid ""
@@ -2280,6 +3342,10 @@ msgid ""
 "inspect current values of variables, and so on.  For example, "
 "suppose :file:`a.py` contains just this module docstring::"
 msgstr ""
+"Du kannst einem doctest-Beispiel einen Aufruf von :func:`pdb.set_trace` "
+"hinzufügen, dann landest du im Python-Debugger, wenn diese Zeile ausgeführt "
+"wird. Dort kannst du die aktuellen Werte von Variablen untersuchen und so "
+"weiter. Angenommen, :file:`a.py` enthält nur diesen Modul-Docstring::"
 
 #: ../../library/doctest.rst:1712
 msgid ""
@@ -2293,10 +3359,19 @@ msgid ""
 "9\n"
 "\"\"\""
 msgstr ""
+"\"\"\"\n"
+">>> def f(x):\n"
+"...     g(x*2)\n"
+">>> def g(x):\n"
+"...     print(x+3)\n"
+"...     import pdb; pdb.set_trace()\n"
+">>> f(3)\n"
+"9\n"
+"\"\"\""
 
 #: ../../library/doctest.rst:1722
 msgid "Then an interactive Python session may look like this::"
-msgstr ""
+msgstr "Dann könnte eine interaktive Python-Sitzung so aussehen::"
 
 #: ../../library/doctest.rst:1724
 msgid ""
@@ -2330,16 +3405,47 @@ msgid ""
 "(0, 3)\n"
 ">>>"
 msgstr ""
+">>> import a, doctest\n"
+">>> doctest.testmod(a)\n"
+"--Return--\n"
+"> <doctest a[1]>(3)g()->None\n"
+"-> import pdb; pdb.set_trace()\n"
+"(Pdb) list\n"
+"  1     def g(x):\n"
+"  2         print(x+3)\n"
+"  3  ->     import pdb; pdb.set_trace()\n"
+"[EOF]\n"
+"(Pdb) p x\n"
+"6\n"
+"(Pdb) step\n"
+"--Return--\n"
+"> <doctest a[0]>(2)f()->None\n"
+"-> g(x*2)\n"
+"(Pdb) list\n"
+"  1     def f(x):\n"
+"  2  ->     g(x*2)\n"
+"[EOF]\n"
+"(Pdb) p x\n"
+"3\n"
+"(Pdb) step\n"
+"--Return--\n"
+"> <doctest a[2]>(1)?()->None\n"
+"-> f(3)\n"
+"(Pdb) cont\n"
+"(0, 3)\n"
+">>>"
 
 #: ../../library/doctest.rst:1755
 msgid ""
 "Functions that convert doctests to Python code, and possibly run the "
 "synthesized code under the debugger:"
 msgstr ""
+"Funktionen, die Doctests in Python-Code umwandeln und den erzeugten Code "
+"eventuell unter dem Debugger ausführen:"
 
 #: ../../library/doctest.rst:1761
 msgid "Convert text with examples to a script."
-msgstr ""
+msgstr "Wandelt Text mit Beispielen in ein Skript um."
 
 #: ../../library/doctest.rst:1763
 msgid ""
@@ -2348,6 +3454,10 @@ msgid ""
 "regular code, and everything else is converted to Python comments.  The "
 "generated script is returned as a string. For example, ::"
 msgstr ""
+"Das Argument *s* ist ein String mit doctest-Beispielen. Der String wird in "
+"ein Python-Skript umgewandelt, wobei die doctest-Beispiele in *s* zu "
+"normalem Code und alles andere zu Python-Kommentaren wird. Das erzeugte "
+"Skript wird als String zurückgegeben. Zum Beispiel zeigt ::"
 
 #: ../../library/doctest.rst:1768
 msgid ""
@@ -2361,10 +3471,19 @@ msgid ""
 "    3\n"
 "\"\"\"))"
 msgstr ""
+"import doctest\n"
+"print(doctest.script_from_examples(r\"\"\"\n"
+"    Set x and y to 1 and 2.\n"
+"    >>> x, y = 1, 2\n"
+"\n"
+"    Print their sum:\n"
+"    >>> print(x+y)\n"
+"    3\n"
+"\"\"\"))"
 
 #: ../../library/doctest.rst:1778
 msgid "displays::"
-msgstr ""
+msgstr "Folgendes an::"
 
 #: ../../library/doctest.rst:1780
 msgid ""
@@ -2376,6 +3495,13 @@ msgid ""
 "# Expected:\n"
 "## 3"
 msgstr ""
+"# Set x and y to 1 and 2.\n"
+"x, y = 1, 2\n"
+"#\n"
+"# Print their sum:\n"
+"print(x+y)\n"
+"# Expected:\n"
+"## 3"
 
 #: ../../library/doctest.rst:1788
 msgid ""
@@ -2383,10 +3509,13 @@ msgid ""
 "also be useful when you want to transform an interactive Python session into "
 "a Python script."
 msgstr ""
+"Diese Funktion wird intern von anderen Funktionen verwendet (siehe unten), "
+"kann aber auch nützlich sein, wenn du eine interaktive Python-Sitzung in ein "
+"Python-Skript umwandeln willst."
 
 #: ../../library/doctest.rst:1795
 msgid "Convert the doctest for an object to a script."
-msgstr ""
+msgstr "Wandelt den Doctest eines Objekts in ein Skript um."
 
 #: ../../library/doctest.rst:1797
 msgid ""
@@ -2397,22 +3526,33 @@ msgid ""
 "as described for :func:`script_from_examples` above.  For example, if "
 "module :file:`a.py` contains a top-level function :func:`!f`, then ::"
 msgstr ""
+"Das Argument *module* ist ein Modulobjekt oder der gepunktete Name eines "
+"Moduls, das das Objekt mit den interessierenden Doctests enthält. Das "
+"Argument *name* ist der Name (im Modul) des Objekts mit den interessierenden "
+"Doctests. Das Ergebnis ist ein String mit dem in ein Python-Skript "
+"umgewandelten Docstring des Objekts, wie oben "
+"bei :func:`script_from_examples` beschrieben. Enthält das Modul :file:`a.py` "
+"zum Beispiel eine Funktion :func:`!f` auf oberster Ebene, dann gibt ::"
 
 #: ../../library/doctest.rst:1804
 msgid ""
 "import a, doctest\n"
 "print(doctest.testsource(a, \"a.f\"))"
 msgstr ""
+"import a, doctest\n"
+"print(doctest.testsource(a, \"a.f\"))"
 
 #: ../../library/doctest.rst:1807
 msgid ""
 "prints a script version of function :func:`!f`'s docstring, with doctests "
 "converted to code, and the rest placed in comments."
 msgstr ""
+"eine Skriptversion des Docstrings der Funktion :func:`!f` aus, in der die "
+"Doctests in Code umgewandelt und der Rest in Kommentare gesetzt ist."
 
 #: ../../library/doctest.rst:1813
 msgid "Debug the doctests for an object."
-msgstr ""
+msgstr "Debuggt die Doctests eines Objekts."
 
 #: ../../library/doctest.rst:1815
 msgid ""
@@ -2421,12 +3561,19 @@ msgid ""
 "named object's docstring is written to a temporary file, and then that file "
 "is run under the control of the Python debugger, :mod:`pdb`."
 msgstr ""
+"Die Argumente *module* und *name* sind dieselben wie bei der "
+"Funktion :func:`testsource` oben. Das erzeugte Python-Skript für den "
+"Docstring des benannten Objekts wird in eine temporäre Datei geschrieben, "
+"und diese Datei wird dann unter Kontrolle des Python-Debuggers :mod:`pdb` "
+"ausgeführt."
 
 #: ../../library/doctest.rst:1820
 msgid ""
 "A shallow copy of ``module.__dict__`` is used for both local and global "
 "execution context."
 msgstr ""
+"Als lokaler und globaler Ausführungskontext wird eine flache Kopie von "
+"``module.__dict__`` verwendet."
 
 #: ../../library/doctest.rst:1823
 msgid ""
@@ -2439,22 +3586,34 @@ msgid ""
 "the debugger from the start, via passing an appropriate :func:`exec` call "
 "to :func:`pdb.run`."
 msgstr ""
+"Das optionale Argument *pm* steuert, ob Post-mortem-Debugging verwendet "
+"wird. Hat *pm* einen wahren Wert, wird die Skriptdatei direkt ausgeführt, "
+"und der Debugger kommt nur ins Spiel, wenn das Skript durch eine nicht "
+"behandelte Ausnahme endet. Dann wird über :func:`pdb.post_mortem` das Post-"
+"mortem-Debugging mit dem Traceback-Objekt der nicht behandelten Ausnahme "
+"gestartet. Ist *pm* nicht angegeben oder falsch, wird das Skript von Anfang "
+"an unter dem Debugger ausgeführt, indem ein passender :func:`exec`-Aufruf "
+"an :func:`pdb.run` übergeben wird."
 
 #: ../../library/doctest.rst:1834
 msgid "Debug the doctests in a string."
-msgstr ""
+msgstr "Debuggt die Doctests in einem String."
 
 #: ../../library/doctest.rst:1836
 msgid ""
 "This is like function :func:`debug` above, except that a string containing "
 "doctest examples is specified directly, via the *src* argument."
 msgstr ""
+"Das ist wie die Funktion :func:`debug` oben, nur dass ein String mit doctest-"
+"Beispielen direkt über das Argument *src* angegeben wird."
 
 #: ../../library/doctest.rst:1839
 msgid ""
 "Optional argument *pm* has the same meaning as in function :func:`debug` "
 "above."
 msgstr ""
+"Das optionale Argument *pm* hat dieselbe Bedeutung wie bei der "
+"Funktion :func:`debug` oben."
 
 #: ../../library/doctest.rst:1841
 msgid ""
@@ -2462,6 +3621,10 @@ msgid ""
 "execution context.  If not specified, or ``None``, an empty dictionary is "
 "used. If specified, a shallow copy of the dictionary is used."
 msgstr ""
+"Das optionale Argument *globs* gibt ein Dictionary an, das als lokaler und "
+"globaler Ausführungskontext verwendet wird. Wird es nicht angegeben oder ist "
+"es ``None``, wird ein leeres Dictionary verwendet. Wird es angegeben, wird "
+"eine flache Kopie des Dictionarys verwendet."
 
 #: ../../library/doctest.rst:1846
 msgid ""
@@ -2470,6 +3633,10 @@ msgid ""
 "here.  See the source code, and especially :class:`DebugRunner`'s docstring "
 "(which is a doctest!) for more details:"
 msgstr ""
+"Die Klasse :class:`DebugRunner` und die besonderen Ausnahmen, die sie "
+"auslösen kann, sind vor allem für Autoren von Test-Frameworks interessant "
+"und werden hier nur skizziert. Weitere Einzelheiten findest du im Quellcode "
+"und besonders im Docstring von :class:`DebugRunner` (der ein Doctest ist!):"
 
 #: ../../library/doctest.rst:1854
 msgid ""
@@ -2480,6 +3647,12 @@ msgid ""
 "a :exc:`DocTestFailure` exception is raised, containing the test, the "
 "example, and the actual output."
 msgstr ""
+"Eine Unterklasse von :class:`DocTestRunner`, die eine Ausnahme auslöst, "
+"sobald ein Fehlschlag auftritt. Tritt eine unerwartete Ausnahme auf, wird "
+"eine Ausnahme :exc:`UnexpectedException` ausgelöst, die den Test, das "
+"Beispiel und die ursprüngliche Ausnahme enthält. Passt die Ausgabe nicht, "
+"wird eine Ausnahme :exc:`DocTestFailure` ausgelöst, die den Test, das "
+"Beispiel und die tatsächliche Ausgabe enthält."
 
 #: ../../library/doctest.rst:1861
 msgid ""
@@ -2487,12 +3660,15 @@ msgid ""
 "documentation for :class:`DocTestRunner` in section :ref:`doctest-advanced-"
 "api`."
 msgstr ""
+"Informationen zu den Konstruktorparametern und Methoden findest du in der "
+"Dokumentation von :class:`DocTestRunner` im Abschnitt :ref:`doctest-advanced-"
+"api`."
 
 #: ../../library/doctest.rst:1864
 msgid ""
 "There are two exceptions that may be raised by :class:`DebugRunner` "
 "instances:"
-msgstr ""
+msgstr ":class:`DebugRunner`-Instanzen können zwei Ausnahmen auslösen:"
 
 #: ../../library/doctest.rst:1869
 msgid ""
@@ -2500,22 +3676,28 @@ msgid ""
 "example's actual output did not match its expected output. The constructor "
 "arguments are used to initialize the attributes of the same names."
 msgstr ""
+"Eine Ausnahme, die :class:`DocTestRunner` auslöst, um anzuzeigen, dass die "
+"tatsächliche Ausgabe eines doctest-Beispiels nicht zu seiner erwarteten "
+"Ausgabe passte. Die Konstruktorargumente dienen zur Initialisierung der "
+"gleichnamigen Attribute."
 
 #: ../../library/doctest.rst:1873
 msgid ":exc:`DocTestFailure` defines the following attributes:"
-msgstr ""
+msgstr ":exc:`DocTestFailure` definiert folgende Attribute:"
 
 #: ../../library/doctest.rst:1878 ../../library/doctest.rst:1902
 msgid "The :class:`DocTest` object that was being run when the example failed."
 msgstr ""
+"Das :class:`DocTest`-Objekt, das ausgeführt wurde, als das Beispiel "
+"fehlschlug."
 
 #: ../../library/doctest.rst:1883 ../../library/doctest.rst:1907
 msgid "The :class:`Example` that failed."
-msgstr ""
+msgstr "Das fehlgeschlagene :class:`Example`."
 
 #: ../../library/doctest.rst:1888
 msgid "The example's actual output."
-msgstr ""
+msgstr "Die tatsächliche Ausgabe des Beispiels."
 
 #: ../../library/doctest.rst:1893
 msgid ""
@@ -2523,38 +3705,45 @@ msgid ""
 "example raised an unexpected exception.  The constructor arguments are used "
 "to initialize the attributes of the same names."
 msgstr ""
+"Eine Ausnahme, die :class:`DocTestRunner` auslöst, um anzuzeigen, dass ein "
+"doctest-Beispiel eine unerwartete Ausnahme ausgelöst hat. Die "
+"Konstruktorargumente dienen zur Initialisierung der gleichnamigen Attribute."
 
 #: ../../library/doctest.rst:1897
 msgid ":exc:`UnexpectedException` defines the following attributes:"
-msgstr ""
+msgstr ":exc:`UnexpectedException` definiert folgende Attribute:"
 
 #: ../../library/doctest.rst:1912
 msgid ""
 "A tuple containing information about the unexpected exception, as returned "
 "by :func:`sys.exc_info`."
 msgstr ""
+"Ein Tupel mit Informationen über die unerwartete Ausnahme, wie "
+"es :func:`sys.exc_info` zurückgibt."
 
 #: ../../library/doctest.rst:1919
 msgid "Soapbox"
-msgstr ""
+msgstr "Meinungsecke"
 
 #: ../../library/doctest.rst:1921
 msgid ""
 "As mentioned in the introduction, :mod:`!doctest` has grown to have three "
 "primary uses:"
 msgstr ""
+"Wie in der Einführung erwähnt, hat :mod:`!doctest` inzwischen drei "
+"Hauptverwendungen:"
 
 #: ../../library/doctest.rst:1924
 msgid "Checking examples in docstrings."
-msgstr ""
+msgstr "Prüfen von Beispielen in Docstrings."
 
 #: ../../library/doctest.rst:1926
 msgid "Regression testing."
-msgstr ""
+msgstr "Regressionstests."
 
 #: ../../library/doctest.rst:1928
 msgid "Executable documentation / literate testing."
-msgstr ""
+msgstr "Ausführbare Dokumentation / Literate Testing."
 
 #: ../../library/doctest.rst:1930
 msgid ""
@@ -2562,6 +3751,9 @@ msgid ""
 "them. In particular, filling your docstrings with obscure test cases makes "
 "for bad documentation."
 msgstr ""
+"Diese Verwendungen haben unterschiedliche Anforderungen, und es ist wichtig, "
+"sie zu unterscheiden. Insbesondere ergibt das Vollstopfen deiner Docstrings "
+"mit obskuren Testfällen eine schlechte Dokumentation."
 
 #: ../../library/doctest.rst:1934
 msgid ""
@@ -2574,6 +3766,14 @@ msgid ""
 "at how often one of my :mod:`!doctest` examples stops working after a "
 "\"harmless\" change."
 msgstr ""
+"Wähle beim Schreiben eines Docstrings die Beispiele mit Bedacht aus. Das ist "
+"eine Kunst, die man lernen muss --- anfangs fällt sie vielleicht nicht "
+"leicht. Beispiele sollten der Dokumentation echten Mehrwert verleihen. Ein "
+"gutes Beispiel sagt oft mehr als viele Worte. Mit Sorgfalt erstellt, sind "
+"die Beispiele für deine Benutzer von unschätzbarem Wert und zahlen die Zeit, "
+"die das Sammeln kostet, im Lauf der Jahre, in denen sich Dinge ändern, "
+"vielfach zurück. Ich staune immer noch, wie oft eines meiner :mod:`!doctest`-"
+"Beispiele nach einer „harmlosen“ Änderung nicht mehr funktioniert."
 
 #: ../../library/doctest.rst:1942
 msgid ""
@@ -2595,12 +3795,33 @@ msgid ""
 "functionality seemingly at random.  It's a different attitude, and produces "
 "different results, blurring the distinction between testing and explaining."
 msgstr ""
+"Doctest ist auch ein hervorragendes Werkzeug für Regressionstests, besonders "
+"wenn du nicht an erklärendem Text sparst. Durch das Verschränken von Prosa "
+"und Beispielen lässt sich viel leichter verfolgen, was eigentlich getestet "
+"wird und warum. Schlägt ein Test fehl, kann gute Prosa es viel leichter "
+"machen, herauszufinden, worin das Problem besteht und wie es behoben werden "
+"sollte. Zwar könnte man auch bei codebasierten Tests ausführliche Kommentare "
+"schreiben, aber nur wenige Programmierer tun das. Viele haben festgestellt, "
+"dass doctest-Ansätze stattdessen zu viel übersichtlicheren Tests führen. "
+"Vielleicht liegt das einfach daran, dass doctest das Schreiben von Prosa "
+"etwas einfacher macht als das Schreiben von Code, während das Schreiben von "
+"Kommentaren im Code etwas schwieriger ist. Ich glaube, es geht tiefer: Die "
+"natürliche Haltung beim Schreiben eines doctest-basierten Tests ist, dass "
+"man die Feinheiten seiner Software erklären und mit Beispielen "
+"veranschaulichen will. Das führt wiederum ganz natürlich zu Testdateien, die "
+"mit den einfachsten Funktionen beginnen und logisch zu Komplikationen und "
+"Grenzfällen fortschreiten. Das Ergebnis ist eine zusammenhängende Erzählung "
+"statt einer Sammlung isolierter Funktionen, die scheinbar zufällig isolierte "
+"Funktionsteile testen. Es ist eine andere Haltung, führt zu anderen "
+"Ergebnissen und verwischt die Grenze zwischen Testen und Erklären."
 
 #: ../../library/doctest.rst:1960
 msgid ""
 "Regression testing is best confined to dedicated objects or files.  There "
 "are several options for organizing tests:"
 msgstr ""
+"Regressionstests beschränkt man am besten auf eigene Objekte oder Dateien. "
+"Es gibt mehrere Möglichkeiten, Tests zu organisieren:"
 
 #: ../../library/doctest.rst:1963
 msgid ""
@@ -2609,6 +3830,10 @@ msgid ""
 "although is easiest to do for new projects, designed from the start to use "
 "doctest."
 msgstr ""
+"Schreibe Textdateien mit Testfällen als interaktiven Beispielen und teste "
+"die Dateien mit :func:`testfile` oder :func:`DocFileSuite`. Das wird "
+"empfohlen, lässt sich aber am einfachsten bei neuen Projekten umsetzen, die "
+"von Anfang an auf doctest ausgelegt sind."
 
 #: ../../library/doctest.rst:1968
 msgid ""
@@ -2617,12 +3842,18 @@ msgid ""
 "be included in the same file as the module, or separated out into a separate "
 "test file."
 msgstr ""
+"Definiere Funktionen namens ``_regrtest_topic``, die aus einzelnen "
+"Docstrings mit Testfällen zu den genannten Themen bestehen. Diese Funktionen "
+"können in derselben Datei wie das Modul stehen oder in eine eigene Testdatei "
+"ausgelagert werden."
 
 #: ../../library/doctest.rst:1972
 msgid ""
 "Define a :attr:`~module.__test__` dictionary mapping from regression test "
 "topics to docstrings containing test cases."
 msgstr ""
+"Definiere ein Dictionary :attr:`~module.__test__`, das Themen von "
+"Regressionstests auf Docstrings mit Testfällen abbildet."
 
 #: ../../library/doctest.rst:1975
 msgid ""
@@ -2631,6 +3862,11 @@ msgid ""
 "run only the failing doctest while you debug the problem.  Here is a minimal "
 "example of such a test runner::"
 msgstr ""
+"Hast du deine Tests in einem Modul untergebracht, kann das Modul selbst der "
+"Test-Runner sein. Schlägt ein Test fehl, kannst du deinen Test-Runner so "
+"einrichten, dass er nur den fehlschlagenden Doctest erneut ausführt, während "
+"du das Problem debuggst. Hier ein minimales Beispiel für einen solchen Test-"
+"Runner::"
 
 #: ../../library/doctest.rst:1980
 msgid ""
@@ -2649,6 +3885,20 @@ msgid ""
 "        fail, total = doctest.testmod(optionflags=flags)\n"
 "        print(f\"{fail} failures out of {total} tests\")"
 msgstr ""
+"if __name__ == '__main__':\n"
+"    import doctest\n"
+"    flags = doctest.REPORT_NDIFF|doctest.FAIL_FAST\n"
+"    if len(sys.argv) > 1:\n"
+"        name = sys.argv[1]\n"
+"        if name in globals():\n"
+"            obj = globals()[name]\n"
+"        else:\n"
+"            obj = __test__[name]\n"
+"        doctest.run_docstring_examples(obj, globals(), name=name,\n"
+"                                       optionflags=flags)\n"
+"    else:\n"
+"        fail, total = doctest.testmod(optionflags=flags)\n"
+"        print(f\"{fail} failures out of {total} tests\")"
 
 #: ../../library/doctest.rst:1997
 msgid "Footnotes"
@@ -2660,14 +3910,18 @@ msgid ""
 "Trying to guess where one ends and the other begins is too error-prone, and "
 "that also makes for a confusing test."
 msgstr ""
+"Beispiele, die sowohl eine erwartete Ausgabe als auch eine Ausnahme "
+"enthalten, werden nicht unterstützt. Zu raten, wo das eine endet und das "
+"andere beginnt, ist zu fehleranfällig und ergibt außerdem einen verwirrenden "
+"Test."
 
 #: ../../library/doctest.rst:382
 msgid ">>>"
-msgstr ""
+msgstr ">>>"
 
 #: ../../library/doctest.rst:382
 msgid "interpreter prompt"
-msgstr ""
+msgstr "Eingabeaufforderung des Interpreters"
 
 #: ../../library/doctest.rst:382 ../../library/doctest.rst:617
 msgid "..."
@@ -2679,19 +3933,19 @@ msgstr "^ (Caret)"
 
 #: ../../library/doctest.rst:548
 msgid "marker"
-msgstr ""
+msgstr "Markierung"
 
 #: ../../library/doctest.rst:597
 msgid "<BLANKLINE>"
-msgstr ""
+msgstr "<BLANKLINE>"
 
 #: ../../library/doctest.rst:617 ../../library/doctest.rst:742
 msgid "in doctests"
-msgstr ""
+msgstr "in Doctests"
 
 #: ../../library/doctest.rst:742
 msgid "# (hash)"
-msgstr "Hash"
+msgstr "# (Raute)"
 
 #: ../../library/doctest.rst:742
 msgid "+ (plus)"
