@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:02+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 22:47+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/zoneinfo.rst:2
 msgid ":mod:`!zoneinfo` --- IANA time zone support"
-msgstr ""
+msgstr ":mod:`!zoneinfo` --- Unterstützung für IANA-Zeitzonen"
 
 #: ../../library/zoneinfo.rst:9
 msgid "**Source code:** :source:`Lib/zoneinfo`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/zoneinfo`"
 
 #: ../../library/zoneinfo.rst:13
 msgid ""
@@ -32,40 +35,52 @@ msgid ""
 "if no system time zone data is available, the library will fall back to "
 "using the first-party :pypi:`tzdata` package available on PyPI."
 msgstr ""
+"Das Modul :mod:`!zoneinfo` stellt eine konkrete Zeitzonenimplementierung "
+"bereit, die die IANA-Zeitzonendatenbank unterstützt, wie ursprünglich "
+"in :pep:`615` festgelegt. Standardmäßig verwendet :mod:`!zoneinfo` die "
+"Zeitzonendaten des Systems, sofern verfügbar. Sind keine Zeitzonendaten des "
+"Systems verfügbar, greift die Bibliothek auf das offizielle "
+"Paket :pypi:`tzdata` auf PyPI zurück."
 
 #: ../../library/zoneinfo.rst:21
 msgid "Module: :mod:`datetime`"
-msgstr ""
+msgstr "Modul: :mod:`datetime`"
 
 #: ../../library/zoneinfo.rst:22
 msgid ""
 "Provides the :class:`~datetime.time` and :class:`~datetime.datetime` types "
 "with which the :class:`ZoneInfo` class is designed to be used."
 msgstr ""
+"Stellt die Typen :class:`~datetime.time` und :class:`~datetime.datetime` "
+"bereit, für deren Verwendung die Klasse :class:`ZoneInfo` gedacht ist."
 
 #: ../../library/zoneinfo.rst:25
 msgid "Package :pypi:`tzdata`"
-msgstr ""
+msgstr "Paket :pypi:`tzdata`"
 
 #: ../../library/zoneinfo.rst:26
 msgid ""
 "First-party package maintained by the CPython core developers to supply time "
 "zone data via PyPI."
 msgstr ""
+"Offizielles Paket, das von den CPython-Kernentwicklern gepflegt wird, um "
+"Zeitzonendaten über PyPI bereitzustellen."
 
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/zoneinfo.rst:32
 msgid "Using ``ZoneInfo``"
-msgstr ""
+msgstr "``ZoneInfo`` verwenden"
 
 #: ../../library/zoneinfo.rst:34
 msgid ""
@@ -75,6 +90,11 @@ msgid ""
 "the :meth:`datetime.replace <datetime.datetime.replace>` method "
 "or :meth:`datetime.astimezone <datetime.datetime.astimezone>`::"
 msgstr ""
+":class:`ZoneInfo` ist eine konkrete Implementierung der abstrakten "
+"Basisklasse :class:`datetime.tzinfo` und soll an ``tzinfo`` angehängt "
+"werden, entweder über den Konstruktor, die Methode :meth:`datetime.replace "
+"<datetime.datetime.replace>` oder :meth:`datetime.astimezone "
+"<datetime.datetime.astimezone>`::"
 
 #: ../../library/zoneinfo.rst:39
 msgid ""
@@ -89,12 +109,24 @@ msgid ""
 ">>> when.tzname()\n"
 "'PDT'"
 msgstr ""
+">>> from zoneinfo import ZoneInfo\n"
+">>> import datetime as dt\n"
+"\n"
+">>> when = dt.datetime(2020, 10, 31, 12, tzinfo=ZoneInfo(\"America/"
+"Los_Angeles\"))\n"
+">>> print(when)\n"
+"2020-10-31 12:00:00-07:00\n"
+"\n"
+">>> when.tzname()\n"
+"'PDT'"
 
 #: ../../library/zoneinfo.rst:49
 msgid ""
 "Datetimes constructed in this way are compatible with datetime arithmetic "
 "and handle daylight saving time transitions with no further intervention::"
 msgstr ""
+"Auf diese Weise erzeugte datetime-Objekte sind mit datetime-Arithmetik "
+"kompatibel und verarbeiten Übergänge der Sommerzeit ohne weiteres Zutun::"
 
 #: ../../library/zoneinfo.rst:52
 msgid ""
@@ -106,6 +138,13 @@ msgid ""
 ">>> when_add.tzname()\n"
 "'PST'"
 msgstr ""
+">>> when_add = when + dt.timedelta(days=1)\n"
+"\n"
+">>> print(when_add)\n"
+"2020-11-01 12:00:00-08:00\n"
+"\n"
+">>> when_add.tzname()\n"
+"'PST'"
 
 #: ../../library/zoneinfo.rst:60
 msgid ""
@@ -115,6 +154,11 @@ msgid ""
 "offset from *before* the transition is used when ``fold=0``, and the offset "
 "*after* the transition is used when ``fold=1``, for example::"
 msgstr ""
+"Diese Zeitzonen unterstützen auch das in :pep:`495` eingeführte "
+"Attribut :attr:`~datetime.datetime.fold`. Bei Offset-Übergängen, die "
+"mehrdeutige Zeiten erzeugen (etwa beim Übergang von Sommerzeit zu "
+"Normalzeit), wird bei ``fold=0`` der Offset *vor* dem Übergang verwendet und "
+"bei ``fold=1`` der Offset *nach* dem Übergang, zum Beispiel::"
 
 #: ../../library/zoneinfo.rst:66
 msgid ""
@@ -126,12 +170,21 @@ msgid ""
 ">>> print(when.replace(fold=1))\n"
 "2020-11-01 01:00:00-08:00"
 msgstr ""
+">>> when = dt.datetime(2020, 11, 1, 1, tzinfo=ZoneInfo(\"America/"
+"Los_Angeles\"))\n"
+">>> print(when)\n"
+"2020-11-01 01:00:00-07:00\n"
+"\n"
+">>> print(when.replace(fold=1))\n"
+"2020-11-01 01:00:00-08:00"
 
 #: ../../library/zoneinfo.rst:73
 msgid ""
 "When converting from another time zone, the fold will be set to the correct "
 "value::"
 msgstr ""
+"Bei der Umwandlung aus einer anderen Zeitzone wird fold auf den richtigen "
+"Wert gesetzt::"
 
 #: ../../library/zoneinfo.rst:76
 msgid ""
@@ -146,10 +199,20 @@ msgid ""
 ">>> print((when_utc + dt.timedelta(hours=1)).astimezone(LOS_ANGELES))\n"
 "2020-11-01 01:00:00-08:00"
 msgstr ""
+">>> LOS_ANGELES = ZoneInfo(\"America/Los_Angeles\")\n"
+">>> when_utc = dt.datetime(2020, 11, 1, 8, tzinfo=dt.timezone.utc)\n"
+"\n"
+">>> # Before the PDT -> PST transition\n"
+">>> print(when_utc.astimezone(LOS_ANGELES))\n"
+"2020-11-01 01:00:00-07:00\n"
+"\n"
+">>> # After the PDT -> PST transition\n"
+">>> print((when_utc + dt.timedelta(hours=1)).astimezone(LOS_ANGELES))\n"
+"2020-11-01 01:00:00-08:00"
 
 #: ../../library/zoneinfo.rst:88
 msgid "Data sources"
-msgstr ""
+msgstr "Datenquellen"
 
 #: ../../library/zoneinfo.rst:90
 msgid ""
@@ -162,10 +225,18 @@ msgid ""
 "system data nor tzdata are available, all calls to :class:`ZoneInfo` will "
 "raise :exc:`ZoneInfoNotFoundError`."
 msgstr ""
+"Das Modul ``zoneinfo`` stellt selbst keine Zeitzonendaten bereit, sondern "
+"bezieht Zeitzoneninformationen aus der Zeitzonendatenbank des Systems oder, "
+"sofern verfügbar, aus dem offiziellen PyPI-Paket :pypi:`tzdata`. Manche "
+"Systeme, insbesondere Windows-Systeme, haben keine IANA-Datenbank. Für "
+"plattformübergreifende Projekte, die Zeitzonendaten benötigen, wird daher "
+"empfohlen, eine Abhängigkeit von tzdata zu deklarieren. Sind weder "
+"Systemdaten noch tzdata verfügbar, lösen alle Aufrufe "
+"von :class:`ZoneInfo` :exc:`ZoneInfoNotFoundError` aus."
 
 #: ../../library/zoneinfo.rst:102
 msgid "Configuring the data sources"
-msgstr ""
+msgstr "Die Datenquellen konfigurieren"
 
 #: ../../library/zoneinfo.rst:104
 msgid ""
@@ -174,28 +245,39 @@ msgid ""
 "failure looks for a match in the tzdata package. This behavior can be "
 "configured in three ways:"
 msgstr ""
+"Beim Aufruf von ``ZoneInfo(key)`` durchsucht der Konstruktor zuerst die "
+"in :data:`TZPATH` angegebenen Verzeichnisse nach einer zu ``key`` passenden "
+"Datei und sucht bei Misserfolg im Paket tzdata. Dieses Verhalten lässt sich "
+"auf drei Arten konfigurieren:"
 
 #: ../../library/zoneinfo.rst:109
 msgid ""
 "The default :data:`TZPATH` when not otherwise specified can be configured "
 "at :ref:`compile time <zoneinfo_data_compile_time_config>`."
 msgstr ""
+"Der Standardwert von :data:`TZPATH`, sofern nicht anders angegeben, "
+"kann :ref:`zur Kompilierzeit <zoneinfo_data_compile_time_config>` "
+"konfiguriert werden."
 
 #: ../../library/zoneinfo.rst:111
 msgid ""
 ":data:`TZPATH` can be configured using :ref:`an environment variable "
 "<zoneinfo_data_environment_var>`."
 msgstr ""
+":data:`TZPATH` kann über :ref:`eine Umgebungsvariable "
+"<zoneinfo_data_environment_var>` konfiguriert werden."
 
 #: ../../library/zoneinfo.rst:113
 msgid ""
 "At :ref:`runtime <zoneinfo_data_runtime_config>`, the search path can be "
 "manipulated using the :func:`reset_tzpath` function."
 msgstr ""
+":ref:`Zur Laufzeit <zoneinfo_data_runtime_config>` lässt sich der Suchpfad "
+"mit der Funktion :func:`reset_tzpath` ändern."
 
 #: ../../library/zoneinfo.rst:119
 msgid "Compile-time configuration"
-msgstr ""
+msgstr "Konfiguration zur Kompilierzeit"
 
 #: ../../library/zoneinfo.rst:121
 msgid ""
@@ -208,16 +290,26 @@ msgid ""
 "tzpath <--with-tzpath>`), which should be a string delimited "
 "by :data:`os.pathsep`."
 msgstr ""
+"Der Standardwert von :data:`TZPATH` enthält mehrere gängige "
+"Installationsorte der Zeitzonendatenbank (außer unter Windows, wo es keine "
+"„bekannten“ Orte für Zeitzonendaten gibt). Auf POSIX-Systemen können "
+"Distributoren und alle, die Python aus dem Quellcode bauen und wissen, wo "
+"die Zeitzonendaten ihres Systems liegen, den Standard-Zeitzonenpfad ändern, "
+"indem sie die Kompilierzeitoption ``TZPATH`` angeben (oder, "
+"wahrscheinlicher, das :option:`configure-Flag --with-tzpath <--with-"
+"tzpath>`). Sie sollte ein durch :data:`os.pathsep` getrennter String sein."
 
 #: ../../library/zoneinfo.rst:130
 msgid ""
 "On all platforms, the configured value is available as the ``TZPATH`` key "
 "in :func:`sysconfig.get_config_var`."
 msgstr ""
+"Auf allen Plattformen ist der konfigurierte Wert als Schlüssel ``TZPATH`` "
+"in :func:`sysconfig.get_config_var` verfügbar."
 
 #: ../../library/zoneinfo.rst:136
 msgid "Environment configuration"
-msgstr ""
+msgstr "Konfiguration über die Umgebung"
 
 #: ../../library/zoneinfo.rst:138
 msgid ""
@@ -226,6 +318,10 @@ msgid ""
 "module will use the environment variable ``PYTHONTZPATH``, if it exists, to "
 "set the search path."
 msgstr ""
+"Bei der Initialisierung von :data:`TZPATH` (entweder beim Import oder wann "
+"immer :func:`reset_tzpath` ohne Argumente aufgerufen wird) verwendet das "
+"Modul ``zoneinfo`` die Umgebungsvariable ``PYTHONTZPATH``, sofern vorhanden, "
+"um den Suchpfad zu setzen."
 
 #: ../../library/zoneinfo.rst:145
 msgid ""
@@ -237,16 +333,25 @@ msgid ""
 "other implementations are free to silently ignore the erroneous component or "
 "raise an exception."
 msgstr ""
+"Das ist ein durch :data:`os.pathsep` getrennter String mit dem zu "
+"verwendenden Zeitzonen-Suchpfad. Er darf nur absolute, keine relativen Pfade "
+"enthalten. In ``PYTHONTZPATH`` angegebene relative Komponenten werden nicht "
+"verwendet, ansonsten ist das Verhalten bei Angabe eines relativen Pfads "
+"implementierungsabhängig. CPython löst :exc:`InvalidTZPathWarning` aus, "
+"andere Implementierungen dürfen die fehlerhafte Komponente aber "
+"stillschweigend ignorieren oder eine Ausnahme auslösen."
 
 #: ../../library/zoneinfo.rst:153
 msgid ""
 "To set the system to ignore the system data and use the tzdata package "
 "instead, set ``PYTHONTZPATH=\"\"``."
 msgstr ""
+"Damit die Systemdaten ignoriert und stattdessen das Paket tzdata verwendet "
+"wird, setze ``PYTHONTZPATH=\"\"``."
 
 #: ../../library/zoneinfo.rst:159
 msgid "Runtime configuration"
-msgstr ""
+msgstr "Konfiguration zur Laufzeit"
 
 #: ../../library/zoneinfo.rst:161
 msgid ""
@@ -256,10 +361,14 @@ msgid ""
 "the use of a specific time zone path (or require disabling access to the "
 "system time zones)."
 msgstr ""
+"Der TZ-Suchpfad kann auch zur Laufzeit mit der Funktion :func:`reset_tzpath` "
+"konfiguriert werden. Das ist im Allgemeinen nicht ratsam, in Testfunktionen, "
+"die einen bestimmten Zeitzonenpfad benötigen (oder den Zugriff auf die "
+"Zeitzonen des Systems deaktivieren müssen), aber vertretbar."
 
 #: ../../library/zoneinfo.rst:168
 msgid "The ``ZoneInfo`` class"
-msgstr ""
+msgstr "Die Klasse ``ZoneInfo``"
 
 #: ../../library/zoneinfo.rst:172
 msgid ""
@@ -269,6 +378,12 @@ msgid ""
 "cache invalidation via :meth:`ZoneInfo.clear_cache`, for all values of "
 "``key``, the following assertion will always be true:"
 msgstr ""
+"Eine konkrete Unterklasse von :class:`datetime.tzinfo`, die eine durch den "
+"String ``key`` angegebene IANA-Zeitzone darstellt. Aufrufe des primären "
+"Konstruktors geben immer Objekte zurück, die beim Vergleich identisch sind. "
+"Anders gesagt: Abgesehen von einer Cache-Invalidierung "
+"über :meth:`ZoneInfo.clear_cache` gilt für alle Werte von ``key`` immer die "
+"folgende Assertion:"
 
 #: ../../library/zoneinfo.rst:178
 msgid ""
@@ -276,6 +391,9 @@ msgid ""
 "b = ZoneInfo(key)\n"
 "assert a is b"
 msgstr ""
+"a = ZoneInfo(key)\n"
+"b = ZoneInfo(key)\n"
+"assert a is b"
 
 #: ../../library/zoneinfo.rst:184
 msgid ""
@@ -283,16 +401,22 @@ msgid ""
 "level references. The constructor will raise :exc:`ValueError` if a non-"
 "conforming key is passed."
 msgstr ""
+"``key`` muss die Form eines relativen, normalisierten POSIX-Pfads ohne "
+"Verweise auf übergeordnete Ebenen haben. Der Konstruktor "
+"löst :exc:`ValueError` aus, wenn ein nicht konformer Schlüssel übergeben "
+"wird."
 
 #: ../../library/zoneinfo.rst:188
 msgid ""
 "If no file matching ``key`` is found, the constructor will "
 "raise :exc:`ZoneInfoNotFoundError`."
 msgstr ""
+"Wird keine zu ``key`` passende Datei gefunden, löst der "
+"Konstruktor :exc:`ZoneInfoNotFoundError` aus."
 
 #: ../../library/zoneinfo.rst:192
 msgid "The ``ZoneInfo`` class has two alternate constructors:"
-msgstr ""
+msgstr "Die Klasse ``ZoneInfo`` hat zwei alternative Konstruktoren:"
 
 #: ../../library/zoneinfo.rst:196
 msgid ""
@@ -300,23 +424,33 @@ msgid ""
 "(e.g. a file opened in binary mode or an :class:`io.BytesIO` object). Unlike "
 "the primary constructor, this always constructs a new object."
 msgstr ""
+"Erzeugt ein ``ZoneInfo``-Objekt aus einem dateiähnlichen Objekt, das Bytes "
+"zurückgibt (z. B. eine im Binärmodus geöffnete Datei oder "
+"ein :class:`io.BytesIO`-Objekt). Anders als der primäre Konstruktor erzeugt "
+"er immer ein neues Objekt."
 
 #: ../../library/zoneinfo.rst:200
 msgid ""
 "The ``key`` parameter sets the name of the zone for the purposes "
 "of :py:meth:`~object.__str__` and :py:meth:`~object.__repr__`."
 msgstr ""
+"Der Parameter ``key`` legt den Namen der Zone für :py:meth:`~object.__str__` "
+"und :py:meth:`~object.__repr__` fest."
 
 #: ../../library/zoneinfo.rst:203
 msgid ""
 "Objects created via this constructor cannot be pickled (see `pickling`_)."
 msgstr ""
+"Mit diesem Konstruktor erzeugte Objekte können nicht serialisiert werden "
+"(siehe `pickling`_)."
 
 #: ../../library/zoneinfo.rst:205
 msgid ""
 ":exc:`ValueError` is raised if the data read from *file_obj* is not a valid "
 "TZif file."
 msgstr ""
+":exc:`ValueError` wird ausgelöst, wenn die aus *file_obj* gelesenen Daten "
+"keine gültige TZif-Datei sind."
 
 #: ../../library/zoneinfo.rst:210
 msgid ""
@@ -326,22 +460,32 @@ msgid ""
 "it can also be used to create a system with a different cache invalidation "
 "strategy."
 msgstr ""
+"Ein alternativer Konstruktor, der den Cache des Konstruktors umgeht. Er ist "
+"identisch mit dem primären Konstruktor, gibt aber bei jedem Aufruf ein neues "
+"Objekt zurück. Am ehesten ist er für Test- oder Demonstrationszwecke "
+"nützlich, kann aber auch verwendet werden, um ein System mit einer anderen "
+"Strategie zur Cache-Invalidierung aufzubauen."
 
 #: ../../library/zoneinfo.rst:216
 msgid ""
 "Objects created via this constructor will also bypass the cache of a "
 "deserializing process when unpickled."
 msgstr ""
+"Mit diesem Konstruktor erzeugte Objekte umgehen beim Deserialisieren auch "
+"den Cache des deserialisierenden Prozesses."
 
 #: ../../library/zoneinfo.rst:223
 msgid ""
 "Using this constructor may change the semantics of your datetimes in "
 "surprising ways, only use it if you know that you need to."
 msgstr ""
+"Dieser Konstruktor kann die Semantik deiner datetime-Objekte auf "
+"überraschende Weise ändern. Verwende ihn nur, wenn du weißt, dass du ihn "
+"brauchst."
 
 #: ../../library/zoneinfo.rst:226
 msgid "The following class methods are also available:"
-msgstr ""
+msgstr "Außerdem stehen folgende Klassenmethoden zur Verfügung:"
 
 #: ../../library/zoneinfo.rst:230
 msgid ""
@@ -349,6 +493,10 @@ msgid ""
 "arguments are passed, all caches are invalidated and the next call to the "
 "primary constructor for each key will return a new instance."
 msgstr ""
+"Eine Methode zum Invalidieren des Caches der Klasse ``ZoneInfo``. Werden "
+"keine Argumente übergeben, werden alle Caches invalidiert, und der nächste "
+"Aufruf des primären Konstruktors gibt für jeden Schlüssel eine neue Instanz "
+"zurück."
 
 #: ../../library/zoneinfo.rst:234
 msgid ""
@@ -356,6 +504,10 @@ msgid ""
 "the specified keys will be removed from the cache. Keys passed to "
 "``only_keys`` but not found in the cache are ignored."
 msgstr ""
+"Wird dem Parameter ``only_keys`` ein Iterable von Schlüsselnamen übergeben, "
+"werden nur die angegebenen Schlüssel aus dem Cache entfernt. An "
+"``only_keys`` übergebene, aber nicht im Cache gefundene Schlüssel werden "
+"ignoriert."
 
 #: ../../library/zoneinfo.rst:242
 msgid ""
@@ -363,10 +515,14 @@ msgid ""
 "``ZoneInfo`` in surprising ways; this modifies module state and thus may "
 "have wide-ranging effects. Only use it if you know that you need to."
 msgstr ""
+"Der Aufruf dieser Funktion kann die Semantik von datetime-Objekten mit "
+"``ZoneInfo`` auf überraschende Weise ändern. Sie verändert den Modulzustand "
+"und kann daher weitreichende Auswirkungen haben. Verwende sie nur, wenn du "
+"weißt, dass du sie brauchst."
 
 #: ../../library/zoneinfo.rst:247
 msgid "The class has one attribute:"
-msgstr ""
+msgstr "Die Klasse hat ein Attribut:"
 
 #: ../../library/zoneinfo.rst:251
 msgid ""
@@ -375,12 +531,18 @@ msgid ""
 "zone database (e.g. ``America/New_York``, ``Europe/Paris`` or ``Asia/"
 "Tokyo``)."
 msgstr ""
+"Das ist ein schreibgeschütztes :term:`Attribut <attribute>`, das den an den "
+"Konstruktor übergebenen Wert von ``key`` zurückgibt, der ein Suchschlüssel "
+"in der IANA-Zeitzonendatenbank sein sollte (z. B. ``America/New_York``, "
+"``Europe/Paris`` oder ``Asia/Tokyo``)."
 
 #: ../../library/zoneinfo.rst:256
 msgid ""
 "For zones constructed from file without specifying a ``key`` parameter, this "
 "will be set to ``None``."
 msgstr ""
+"Bei Zonen, die ohne Angabe eines Parameters ``key`` aus einer Datei erzeugt "
+"wurden, ist dies ``None``."
 
 #: ../../library/zoneinfo.rst:261
 msgid ""
@@ -390,10 +552,15 @@ msgid ""
 "Unicode Common Locale Data Repository) can be used to get more user-friendly "
 "strings from these keys."
 msgstr ""
+"Auch wenn es recht verbreitet ist, diese Werte Endbenutzern anzuzeigen, sind "
+"sie als Primärschlüssel zur Darstellung der jeweiligen Zonen gedacht und "
+"nicht unbedingt als für Benutzer sichtbare Elemente. Projekte wie CLDR (das "
+"Unicode Common Locale Data Repository) können verwendet werden, um aus "
+"diesen Schlüsseln benutzerfreundlichere Strings zu erhalten."
 
 #: ../../library/zoneinfo.rst:268
 msgid "String representations"
-msgstr ""
+msgstr "String-Darstellungen"
 
 #: ../../library/zoneinfo.rst:270
 msgid ""
@@ -401,6 +568,10 @@ msgid ""
 "a :class:`ZoneInfo` object defaults to using the :attr:`ZoneInfo.key` "
 "attribute (see the note on usage in the attribute documentation)::"
 msgstr ""
+"Die String-Darstellung, die beim Aufruf von :py:class:`str` für "
+"ein :class:`ZoneInfo`-Objekt zurückgegeben wird, verwendet standardmäßig das "
+"Attribut :attr:`ZoneInfo.key` (siehe den Hinweis zur Verwendung in der "
+"Dokumentation des Attributs)::"
 
 #: ../../library/zoneinfo.rst:274
 msgid ""
@@ -412,6 +583,13 @@ msgid ""
 ">>> f\"{when.isoformat()} [{when.tzinfo}]\"\n"
 "'2020-04-01T03:15:00+12:00 [Pacific/Kwajalein]'"
 msgstr ""
+">>> zone = ZoneInfo(\"Pacific/Kwajalein\")\n"
+">>> str(zone)\n"
+"'Pacific/Kwajalein'\n"
+"\n"
+">>> when = dt.datetime(2020, 4, 1, 3, 15, tzinfo=zone)\n"
+">>> f\"{when.isoformat()} [{when.tzinfo}]\"\n"
+"'2020-04-01T03:15:00+12:00 [Pacific/Kwajalein]'"
 
 #: ../../library/zoneinfo.rst:282
 msgid ""
@@ -420,10 +598,15 @@ msgid ""
 "implementation-defined and not necessarily stable between versions, but it "
 "is guaranteed not to be a valid ``ZoneInfo`` key."
 msgstr ""
+"Bei Objekten, die ohne Angabe eines Parameters ``key`` aus einer Datei "
+"erzeugt wurden, ruft ``str`` ersatzweise :func:`repr` auf. Das ``repr`` von "
+"``ZoneInfo`` ist implementierungsabhängig und nicht unbedingt zwischen "
+"Versionen stabil, es ist aber garantiert kein gültiger ``ZoneInfo``-"
+"Schlüssel."
 
 #: ../../library/zoneinfo.rst:290
 msgid "Pickle serialization"
-msgstr ""
+msgstr "Pickle-Serialisierung"
 
 #: ../../library/zoneinfo.rst:292
 msgid ""
@@ -431,10 +614,15 @@ msgid ""
 "serialized by key, and ``ZoneInfo`` objects constructed from files (even "
 "those with a value for ``key`` specified) cannot be pickled."
 msgstr ""
+"Statt alle Übergangsdaten zu serialisieren, werden ``ZoneInfo``-Objekte über "
+"ihren Schlüssel serialisiert, und aus Dateien erzeugte ``ZoneInfo``-Objekte "
+"(auch solche mit angegebenem Wert für ``key``) können nicht serialisiert "
+"werden."
 
 #: ../../library/zoneinfo.rst:296
 msgid "The behavior of a ``ZoneInfo`` file depends on how it was constructed:"
 msgstr ""
+"Das Verhalten einer ``ZoneInfo``-Datei hängt davon ab, wie sie erzeugt wurde:"
 
 #: ../../library/zoneinfo.rst:298
 msgid ""
@@ -445,6 +633,13 @@ msgid ""
 "if ``europe_berlin_pkl`` is a string containing a pickle constructed from "
 "``ZoneInfo(\"Europe/Berlin\")``, one would expect the following behavior:"
 msgstr ""
+"``ZoneInfo(key)``: Mit dem primären Konstruktor erzeugt, wird ein "
+"``ZoneInfo``-Objekt über seinen Schlüssel serialisiert. Beim Deserialisieren "
+"verwendet der deserialisierende Prozess den primären Konstruktor, daher wird "
+"erwartet, dass es sich um dasselbe Objekt handelt wie andere Referenzen auf "
+"dieselbe Zeitzone. Ist ``europe_berlin_pkl`` zum Beispiel ein String mit "
+"einem aus ``ZoneInfo(\"Europe/Berlin\")`` erzeugten Pickle, wäre folgendes "
+"Verhalten zu erwarten:"
 
 #: ../../library/zoneinfo.rst:306
 msgid ""
@@ -453,6 +648,10 @@ msgid ""
 ">>> a is b\n"
 "True"
 msgstr ""
+">>> a = ZoneInfo(\"Europe/Berlin\")\n"
+">>> b = pickle.loads(europe_berlin_pkl)\n"
+">>> a is b\n"
+"True"
 
 #: ../../library/zoneinfo.rst:313
 msgid ""
@@ -463,6 +662,12 @@ msgid ""
 "constructed from ``ZoneInfo.no_cache(\"Europe/Berlin\")``, one would expect "
 "the following behavior:"
 msgstr ""
+"``ZoneInfo.no_cache(key)``: Mit dem Cache-umgehenden Konstruktor erzeugt, "
+"wird das ``ZoneInfo``-Objekt ebenfalls über seinen Schlüssel serialisiert, "
+"beim Deserialisieren verwendet der deserialisierende Prozess aber den Cache-"
+"umgehenden Konstruktor. Ist ``europe_berlin_pkl_nc`` ein String mit einem "
+"aus ``ZoneInfo.no_cache(\"Europe/Berlin\")`` erzeugten Pickle, wäre "
+"folgendes Verhalten zu erwarten:"
 
 #: ../../library/zoneinfo.rst:320
 msgid ""
@@ -471,6 +676,10 @@ msgid ""
 ">>> a is b\n"
 "False"
 msgstr ""
+">>> a = ZoneInfo(\"Europe/Berlin\")\n"
+">>> b = pickle.loads(europe_berlin_pkl_nc)\n"
+">>> a is b\n"
+"False"
 
 #: ../../library/zoneinfo.rst:327
 msgid ""
@@ -481,6 +690,12 @@ msgid ""
 "serializing by key or storing the contents of the file object and "
 "serializing that."
 msgstr ""
+"``ZoneInfo.from_file(file_obj, /, key=None)``: Aus einer Datei erzeugt, löst "
+"das ``ZoneInfo``-Objekt beim Serialisieren eine Ausnahme aus. Will ein "
+"Endbenutzer ein aus einer Datei erzeugtes ``ZoneInfo`` serialisieren, wird "
+"empfohlen, einen Wrapper-Typ oder eine eigene Serialisierungsfunktion zu "
+"verwenden: entweder über den Schlüssel serialisieren oder den Inhalt des "
+"Dateiobjekts speichern und diesen serialisieren."
 
 #: ../../library/zoneinfo.rst:333
 msgid ""
@@ -492,6 +707,13 @@ msgid ""
 "a ``ZoneInfo`` pickled in an environment with a different version of the "
 "time zone data."
 msgstr ""
+"Diese Art der Serialisierung setzt voraus, dass die Zeitzonendaten für den "
+"benötigten Schlüssel sowohl auf der serialisierenden als auch auf der "
+"deserialisierenden Seite verfügbar sind, ähnlich wie erwartet wird, dass "
+"Referenzen auf Klassen und Funktionen in beiden Umgebungen existieren. Es "
+"bedeutet auch, dass keine Garantien für die Konsistenz der Ergebnisse "
+"gegeben werden, wenn ein ``ZoneInfo`` deserialisiert wird, das in einer "
+"Umgebung mit einer anderen Version der Zeitzonendaten serialisiert wurde."
 
 #: ../../library/zoneinfo.rst:341
 msgid "Functions"
@@ -503,6 +725,9 @@ msgid ""
 "anywhere on the time zone path. This is recalculated on every call to the "
 "function."
 msgstr ""
+"Gibt eine Menge aller gültigen Schlüssel für IANA-Zeitzonen zurück, die "
+"irgendwo im Zeitzonenpfad verfügbar sind. Sie wird bei jedem Aufruf der "
+"Funktion neu berechnet."
 
 #: ../../library/zoneinfo.rst:349
 msgid ""
@@ -510,6 +735,9 @@ msgid ""
 "\"special\" zones such as those under the ``posix/`` and ``right/`` "
 "directories, the ``posixrules``  or the ``localtime`` zone."
 msgstr ""
+"Diese Funktion enthält nur kanonische Zonennamen und keine „besonderen“ "
+"Zonen wie die in den Verzeichnissen ``posix/`` und ``right/``, "
+"``posixrules`` oder die Zone ``localtime``."
 
 #: ../../library/zoneinfo.rst:355
 msgid ""
@@ -517,6 +745,9 @@ msgid ""
 "if a file on the time zone path is a valid time zone is to read the \"magic "
 "string\" at the beginning."
 msgstr ""
+"Diese Funktion kann sehr viele Dateien öffnen, da der beste Weg "
+"festzustellen, ob eine Datei im Zeitzonenpfad eine gültige Zeitzone ist, "
+"darin besteht, den „Magic String“ am Anfang zu lesen."
 
 #: ../../library/zoneinfo.rst:361
 msgid ""
@@ -525,12 +756,19 @@ msgid ""
 "Locale Data Repository) to get more user-friendly strings. See also the "
 "cautionary note on :attr:`ZoneInfo.key`."
 msgstr ""
+"Diese Werte sind nicht dafür gedacht, Endbenutzern angezeigt zu werden. Für "
+"benutzersichtbare Elemente sollten Anwendungen etwas wie CLDR (das Unicode "
+"Common Locale Data Repository) verwenden, um benutzerfreundlichere Strings "
+"zu erhalten. Siehe auch den Warnhinweis zu :attr:`ZoneInfo.key`."
 
 #: ../../library/zoneinfo.rst:368
 msgid ""
 "Sets or resets the time zone search path (:data:`TZPATH`) for the module. "
 "When called with no arguments, :data:`TZPATH` is set to the default value."
 msgstr ""
+"Setzt den Zeitzonen-Suchpfad (:data:`TZPATH`) des Moduls oder setzt ihn "
+"zurück. Beim Aufruf ohne Argumente wird :data:`TZPATH` auf den Standardwert "
+"gesetzt."
 
 #: ../../library/zoneinfo.rst:371
 msgid ""
@@ -538,6 +776,9 @@ msgid ""
 "and so calls to the primary ``ZoneInfo`` constructor will only use the new "
 "``TZPATH`` in the case of a cache miss."
 msgstr ""
+"Der Aufruf von ``reset_tzpath`` invalidiert den :class:`ZoneInfo`-Cache "
+"nicht. Aufrufe des primären ``ZoneInfo``-Konstruktors verwenden den neuen "
+"``TZPATH`` daher nur bei einem Cache-Fehltreffer."
 
 #: ../../library/zoneinfo.rst:375
 msgid ""
@@ -546,10 +787,14 @@ msgid ""
 "paths. :exc:`ValueError` will be raised if something other than an absolute "
 "path is passed."
 msgstr ""
+"Der Parameter ``to`` muss eine :term:`Sequenz <sequence>` von Strings "
+"oder :class:`os.PathLike` sein, kein String, und alle müssen absolute Pfade "
+"sein. Wird etwas anderes als ein absoluter Pfad übergeben, "
+"wird :exc:`ValueError` ausgelöst."
 
 #: ../../library/zoneinfo.rst:381
 msgid "Globals"
-msgstr ""
+msgstr "Globale Variablen"
 
 #: ../../library/zoneinfo.rst:385
 msgid ""
@@ -557,12 +802,18 @@ msgid ""
 "constructing a ``ZoneInfo`` from a key, the key is joined to each entry in "
 "the ``TZPATH``, and the first file found is used."
 msgstr ""
+"Eine schreibgeschützte Sequenz, die den Zeitzonen-Suchpfad darstellt -- beim "
+"Erzeugen eines ``ZoneInfo`` aus einem Schlüssel wird der Schlüssel mit jedem "
+"Eintrag in ``TZPATH`` verbunden, und die erste gefundene Datei wird "
+"verwendet."
 
 #: ../../library/zoneinfo.rst:389
 msgid ""
 "``TZPATH`` may contain only absolute paths, never relative paths, regardless "
 "of how it is configured."
 msgstr ""
+"``TZPATH`` darf unabhängig von der Konfiguration nur absolute, niemals "
+"relative Pfade enthalten."
 
 #: ../../library/zoneinfo.rst:392
 msgid ""
@@ -571,16 +822,22 @@ msgid ""
 "``zoneinfo.TZPATH`` rather than importing ``TZPATH`` from ``zoneinfo`` or "
 "assigning a long-lived variable to ``zoneinfo.TZPATH``."
 msgstr ""
+"Das Objekt, auf das ``zoneinfo.TZPATH`` zeigt, kann sich durch einen Aufruf "
+"von :func:`reset_tzpath` ändern. Es wird daher empfohlen, "
+"``zoneinfo.TZPATH`` zu verwenden, statt ``TZPATH`` aus ``zoneinfo`` zu "
+"importieren oder ``zoneinfo.TZPATH`` einer langlebigen Variable zuzuweisen."
 
 #: ../../library/zoneinfo.rst:397
 msgid ""
 "For more information on configuring the time zone search path, "
 "see :ref:`zoneinfo_data_configuration`."
 msgstr ""
+"Weitere Informationen zur Konfiguration des Zeitzonen-Suchpfads findest du "
+"unter :ref:`zoneinfo_data_configuration`."
 
 #: ../../library/zoneinfo.rst:401
 msgid "Exceptions and warnings"
-msgstr ""
+msgstr "Ausnahmen und Warnungen"
 
 #: ../../library/zoneinfo.rst:405
 msgid ""
@@ -588,9 +845,14 @@ msgid ""
 "specified key could not be found on the system. This is a subclass "
 "of :exc:`KeyError`."
 msgstr ""
+"Wird ausgelöst, wenn das Erzeugen eines :class:`ZoneInfo`-Objekts "
+"fehlschlägt, weil der angegebene Schlüssel auf dem System nicht gefunden "
+"wurde. Das ist eine Unterklasse von :exc:`KeyError`."
 
 #: ../../library/zoneinfo.rst:411
 msgid ""
 "Raised when :envvar:`PYTHONTZPATH` contains an invalid component that will "
 "be filtered out, such as a relative path."
 msgstr ""
+"Wird ausgelöst, wenn :envvar:`PYTHONTZPATH` eine ungültige Komponente "
+"enthält, die herausgefiltert wird, etwa einen relativen Pfad."
