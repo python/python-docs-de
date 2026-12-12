@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 23:03+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../../library/pathlib.rst:2
 msgid ":mod:`!pathlib` --- Object-oriented filesystem paths"
-msgstr ""
+msgstr ":mod:`!pathlib` --- Objektorientierte Dateisystempfade"
 
 #: ../../library/pathlib.rst:9
 msgid "**Source code:** :source:`Lib/pathlib/`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/pathlib/`"
 
 #: ../../library/pathlib.rst:15
 msgid ""
@@ -36,6 +36,11 @@ msgid ""
 "operations without I/O, and :ref:`concrete paths <concrete-paths>`, which "
 "inherit from pure paths but also provide I/O operations."
 msgstr ""
+"Dieses Modul bietet Klassen, die Dateisystempfade mit einer für verschiedene "
+"Betriebssysteme passenden Semantik darstellen. Die Pfadklassen teilen sich "
+"in :ref:`reine Pfade <pure-paths>`, die rein rechnerische Operationen ohne E/"
+"A bereitstellen, und :ref:`konkrete Pfade <concrete-paths>`, die von reinen "
+"Pfaden erben, aber auch E/A-Operationen bereitstellen."
 
 #: ../../library/pathlib.rst:21
 msgid ""
@@ -46,6 +51,12 @@ msgid ""
 "PosixPath subclasses PurePosixPath and Path, and WindowsPath\n"
 "subclasses PureWindowsPath and Path."
 msgstr ""
+"Vererbungsdiagramm der in pathlib verfügbaren Klassen. Die\n"
+"grundlegendste Klasse ist PurePath, die drei direkte Unterklassen hat:\n"
+"PurePosixPath, PureWindowsPath und Path. Neben diesen vier\n"
+"Klassen gibt es zwei Klassen mit Mehrfachvererbung:\n"
+"PosixPath erbt von PurePosixPath und Path, und WindowsPath\n"
+"erbt von PureWindowsPath und Path."
 
 #: ../../library/pathlib.rst:31
 msgid ""
@@ -54,10 +65,14 @@ msgid ""
 "instantiates a :ref:`concrete path <concrete-paths>` for the platform the "
 "code is running on."
 msgstr ""
+"Hast du dieses Modul noch nie verwendet oder bist du unsicher, welche Klasse "
+"für deine Aufgabe die richtige ist, ist :class:`Path` höchstwahrscheinlich "
+"das, was du brauchst. Es instanziiert einen :ref:`konkreten Pfad <concrete-"
+"paths>` für die Plattform, auf der der Code läuft."
 
 #: ../../library/pathlib.rst:35
 msgid "Pure paths are useful in some special cases; for example:"
-msgstr ""
+msgstr "Reine Pfade sind in einigen Sonderfällen nützlich, zum Beispiel:"
 
 #: ../../library/pathlib.rst:37
 msgid ""
@@ -65,6 +80,9 @@ msgid ""
 "You cannot instantiate a :class:`WindowsPath` when running on Unix, but you "
 "can instantiate :class:`PureWindowsPath`."
 msgstr ""
+"Wenn du Windows-Pfade auf einer Unix-Maschine bearbeiten willst (oder "
+"umgekehrt). Unter Unix kannst du keinen :class:`WindowsPath` instanziieren, "
+"wohl aber :class:`PureWindowsPath`."
 
 #: ../../library/pathlib.rst:40
 msgid ""
@@ -72,32 +90,38 @@ msgid ""
 "accessing the OS. In this case, instantiating one of the pure classes may be "
 "useful since those simply don't have any OS-accessing operations."
 msgstr ""
+"Du willst sicherstellen, dass dein Code nur Pfade bearbeitet, ohne "
+"tatsächlich auf das Betriebssystem zuzugreifen. In diesem Fall kann es "
+"nützlich sein, eine der reinen Klassen zu instanziieren, da diese schlicht "
+"keine Operationen mit Betriebssystemzugriff haben."
 
 #: ../../library/pathlib.rst:45
 msgid ":pep:`428`: The pathlib module -- object-oriented filesystem paths."
-msgstr ""
+msgstr ":pep:`428`: Das Modul pathlib -- objektorientierte Dateisystempfade."
 
 #: ../../library/pathlib.rst:48
 msgid ""
 "For low-level path manipulation on strings, you can also use "
 "the :mod:`os.path` module."
 msgstr ""
+"Für die Low-Level-Bearbeitung von Pfaden als Strings kannst du auch das "
+"Modul :mod:`os.path` verwenden."
 
 #: ../../library/pathlib.rst:53
 msgid "Basic use"
-msgstr ""
+msgstr "Grundlegende Verwendung"
 
 #: ../../library/pathlib.rst:55
 msgid "Importing the main class::"
-msgstr ""
+msgstr "Die Hauptklasse importieren::"
 
 #: ../../library/pathlib.rst:57
 msgid ">>> from pathlib import Path"
-msgstr ""
+msgstr ">>> from pathlib import Path"
 
 #: ../../library/pathlib.rst:59
 msgid "Listing subdirectories::"
-msgstr ""
+msgstr "Unterverzeichnisse auflisten::"
 
 #: ../../library/pathlib.rst:61
 msgid ""
@@ -106,10 +130,14 @@ msgid ""
 "[PosixPath('.hg'), PosixPath('docs'), PosixPath('dist'),\n"
 " PosixPath('__pycache__'), PosixPath('build')]"
 msgstr ""
+">>> p = Path('.')\n"
+">>> [x for x in p.iterdir() if x.is_dir()]\n"
+"[PosixPath('.hg'), PosixPath('docs'), PosixPath('dist'),\n"
+" PosixPath('__pycache__'), PosixPath('build')]"
 
 #: ../../library/pathlib.rst:66
 msgid "Listing Python source files in this directory tree::"
-msgstr ""
+msgstr "Python-Quelldateien in diesem Verzeichnisbaum auflisten::"
 
 #: ../../library/pathlib.rst:68
 msgid ""
@@ -118,10 +146,14 @@ msgid ""
 " PosixPath('pathlib.py'), PosixPath('docs/conf.py'),\n"
 " PosixPath('build/lib/pathlib.py')]"
 msgstr ""
+">>> list(p.glob('**/*.py'))\n"
+"[PosixPath('test_pathlib.py'), PosixPath('setup.py'),\n"
+" PosixPath('pathlib.py'), PosixPath('docs/conf.py'),\n"
+" PosixPath('build/lib/pathlib.py')]"
 
 #: ../../library/pathlib.rst:73
 msgid "Navigating inside a directory tree::"
-msgstr ""
+msgstr "In einem Verzeichnisbaum navigieren::"
 
 #: ../../library/pathlib.rst:75
 msgid ""
@@ -132,10 +164,16 @@ msgid ""
 ">>> q.resolve()\n"
 "PosixPath('/etc/rc.d/init.d/halt')"
 msgstr ""
+">>> p = Path('/etc')\n"
+">>> q = p / 'init.d' / 'reboot'\n"
+">>> q\n"
+"PosixPath('/etc/init.d/reboot')\n"
+">>> q.resolve()\n"
+"PosixPath('/etc/rc.d/init.d/halt')"
 
 #: ../../library/pathlib.rst:82
 msgid "Querying path properties::"
-msgstr ""
+msgstr "Pfadeigenschaften abfragen::"
 
 #: ../../library/pathlib.rst:84
 msgid ""
@@ -144,10 +182,14 @@ msgid ""
 ">>> q.is_dir()\n"
 "False"
 msgstr ""
+">>> q.exists()\n"
+"True\n"
+">>> q.is_dir()\n"
+"False"
 
 #: ../../library/pathlib.rst:89
 msgid "Opening a file::"
-msgstr ""
+msgstr "Eine Datei öffnen::"
 
 #: ../../library/pathlib.rst:91
 msgid ""
@@ -155,6 +197,9 @@ msgid ""
 "...\n"
 "'#!/bin/bash\\n'"
 msgstr ""
+">>> with q.open() as f: f.readline()\n"
+"...\n"
+"'#!/bin/bash\\n'"
 
 #: ../../library/pathlib.rst:97
 msgid "Exceptions"
@@ -165,10 +210,12 @@ msgid ""
 "An exception inheriting :exc:`NotImplementedError` that is raised when an "
 "unsupported operation is called on a path object."
 msgstr ""
+"Eine von :exc:`NotImplementedError` erbende Ausnahme, die ausgelöst wird, "
+"wenn für ein Pfadobjekt eine nicht unterstützte Operation aufgerufen wird."
 
 #: ../../library/pathlib.rst:110
 msgid "Pure paths"
-msgstr ""
+msgstr "Reine Pfade"
 
 #: ../../library/pathlib.rst:112
 msgid ""
@@ -176,18 +223,26 @@ msgid ""
 "access a filesystem.  There are three ways to access these classes, which we "
 "also call *flavours*:"
 msgstr ""
+"Reine Pfadobjekte bieten Operationen zur Pfadbearbeitung, die nicht "
+"tatsächlich auf ein Dateisystem zugreifen. Es gibt drei Wege, auf diese "
+"Klassen zuzugreifen, die wir auch *Varianten* (flavours) nennen:"
 
 #: ../../library/pathlib.rst:118
 msgid ""
 "A generic class that represents the system's path flavour (instantiating it "
 "creates either a :class:`PurePosixPath` or a :class:`PureWindowsPath`)::"
 msgstr ""
+"Eine generische Klasse, die die Pfadvariante des Systems darstellt (ihre "
+"Instanziierung erzeugt entweder einen :class:`PurePosixPath` oder "
+"einen :class:`PureWindowsPath`)::"
 
 #: ../../library/pathlib.rst:121
 msgid ""
 ">>> PurePath('setup.py')      # Running on a Unix machine\n"
 "PurePosixPath('setup.py')"
 msgstr ""
+">>> PurePath('setup.py')      # Running on a Unix machine\n"
+"PurePosixPath('setup.py')"
 
 #: ../../library/pathlib.rst:124
 msgid ""
@@ -196,6 +251,11 @@ msgid ""
 "the :meth:`~os.PathLike.__fspath__` method returns a string, such as another "
 "path object::"
 msgstr ""
+"Jedes Element von *pathsegments* kann entweder ein String sein, der ein "
+"Pfadsegment darstellt, oder ein Objekt, das die "
+"Schnittstelle :class:`os.PathLike` implementiert, deren "
+"Methode :meth:`~os.PathLike.__fspath__` einen String zurückgibt, etwa ein "
+"anderes Pfadobjekt::"
 
 #: ../../library/pathlib.rst:129
 msgid ""
@@ -204,24 +264,34 @@ msgid ""
 ">>> PurePath(Path('foo'), Path('bar'))\n"
 "PurePosixPath('foo/bar')"
 msgstr ""
+">>> PurePath('foo', 'some/path', 'bar')\n"
+"PurePosixPath('foo/some/path/bar')\n"
+">>> PurePath(Path('foo'), Path('bar'))\n"
+"PurePosixPath('foo/bar')"
 
 #: ../../library/pathlib.rst:134
 msgid ""
 "When *pathsegments* is empty or consists only of empty strings, the current "
 "directory is assumed::"
 msgstr ""
+"Ist *pathsegments* leer oder besteht es nur aus leeren Strings, wird das "
+"aktuelle Verzeichnis angenommen::"
 
 #: ../../library/pathlib.rst:137
 msgid ""
 ">>> PurePath(), PurePath('')\n"
 "(PurePosixPath('.'), PurePosixPath('.'))"
 msgstr ""
+">>> PurePath(), PurePath('')\n"
+"(PurePosixPath('.'), PurePosixPath('.'))"
 
 #: ../../library/pathlib.rst:140
 msgid ""
 "If a segment is an absolute path, all previous segments are ignored "
 "(like :func:`os.path.join`)::"
 msgstr ""
+"Ist ein Segment ein absoluter Pfad, werden alle vorherigen Segmente "
+"ignoriert (wie bei :func:`os.path.join`)::"
 
 #: ../../library/pathlib.rst:143
 msgid ""
@@ -230,18 +300,26 @@ msgid ""
 ">>> PureWindowsPath('c:/Windows', 'd:bar')\n"
 "PureWindowsPath('d:bar')"
 msgstr ""
+">>> PurePath('/etc', '/usr', 'lib64')\n"
+"PurePosixPath('/usr/lib64')\n"
+">>> PureWindowsPath('c:/Windows', 'd:bar')\n"
+"PureWindowsPath('d:bar')"
 
 #: ../../library/pathlib.rst:148
 msgid ""
 "On Windows, the drive is not reset when a rooted relative path segment "
 "(e.g., ``r'\\foo'``) is encountered::"
 msgstr ""
+"Unter Windows wird das Laufwerk nicht zurückgesetzt, wenn ein relatives "
+"Pfadsegment mit Wurzel (z. B. ``r'\\foo'``) auftritt::"
 
 #: ../../library/pathlib.rst:151
 msgid ""
 ">>> PureWindowsPath('c:/Windows', '/Program Files')\n"
 "PureWindowsPath('c:/Program Files')"
 msgstr ""
+">>> PureWindowsPath('c:/Windows', '/Program Files')\n"
+"PureWindowsPath('c:/Program Files')"
 
 #: ../../library/pathlib.rst:154
 msgid ""
@@ -249,6 +327,10 @@ msgid ""
 "and leading double slashes (``'//'``) are not, since this would change the "
 "meaning of a path for various reasons (e.g. symbolic links, UNC paths)::"
 msgstr ""
+"Überflüssige Schrägstriche und einzelne Punkte werden zusammengefasst, "
+"doppelte Punkte (``'..'``) und führende doppelte Schrägstriche (``'//'``) "
+"aber nicht, da das die Bedeutung eines Pfads aus verschiedenen Gründen "
+"ändern würde (z. B. symbolische Links, UNC-Pfade)::"
 
 #: ../../library/pathlib.rst:158
 msgid ""
@@ -261,6 +343,14 @@ msgid ""
 ">>> PurePath('foo/../bar')\n"
 "PurePosixPath('foo/../bar')"
 msgstr ""
+">>> PurePath('foo//bar')\n"
+"PurePosixPath('foo/bar')\n"
+">>> PurePath('//foo/bar')\n"
+"PurePosixPath('//foo/bar')\n"
+">>> PurePath('foo/./bar')\n"
+"PurePosixPath('foo/bar')\n"
+">>> PurePath('foo/../bar')\n"
+"PurePosixPath('foo/../bar')"
 
 #: ../../library/pathlib.rst:167
 msgid ""
@@ -268,40 +358,52 @@ msgid ""
 "``PurePosixPath('bar')``, which is wrong if ``foo`` is a symbolic link to "
 "another directory)"
 msgstr ""
+"(ein naiver Ansatz würde ``PurePosixPath('foo/../bar')`` mit "
+"``PurePosixPath('bar')`` gleichsetzen, was falsch ist, wenn ``foo`` ein "
+"symbolischer Link auf ein anderes Verzeichnis ist)"
 
 #: ../../library/pathlib.rst:171
 msgid ""
 "Pure path objects implement the :class:`os.PathLike` interface, allowing "
 "them to be used anywhere the interface is accepted."
 msgstr ""
+"Reine Pfadobjekte implementieren die Schnittstelle :class:`os.PathLike`, "
+"sodass sie überall verwendet werden können, wo die Schnittstelle akzeptiert "
+"wird."
 
 #: ../../library/pathlib.rst:174
 msgid "Added support for the :class:`os.PathLike` interface."
-msgstr ""
+msgstr "Unterstützung für die Schnittstelle :class:`os.PathLike` hinzugefügt."
 
 #: ../../library/pathlib.rst:179
 msgid ""
 "A subclass of :class:`PurePath`, this path flavour represents non-Windows "
 "filesystem paths::"
 msgstr ""
+"Diese Unterklasse von :class:`PurePath` ist eine Pfadvariante, die "
+"Dateisystempfade außerhalb von Windows darstellt::"
 
 #: ../../library/pathlib.rst:182
 msgid ""
 ">>> PurePosixPath('/etc/hosts')\n"
 "PurePosixPath('/etc/hosts')"
 msgstr ""
+">>> PurePosixPath('/etc/hosts')\n"
+"PurePosixPath('/etc/hosts')"
 
 #: ../../library/pathlib.rst:185 ../../library/pathlib.rst:197
 #: ../../library/pathlib.rst:798 ../../library/pathlib.rst:808
 #: ../../library/pathlib.rst:823
 msgid "*pathsegments* is specified similarly to :class:`PurePath`."
-msgstr ""
+msgstr "*pathsegments* wird ähnlich wie bei :class:`PurePath` angegeben."
 
 #: ../../library/pathlib.rst:189
 msgid ""
 "A subclass of :class:`PurePath`, this path flavour represents Windows "
 "filesystem paths, including `UNC paths`_::"
 msgstr ""
+"Diese Unterklasse von :class:`PurePath` ist eine Pfadvariante, die Windows-"
+"Dateisystempfade einschließlich `UNC paths`_ darstellt::"
 
 #: ../../library/pathlib.rst:192
 msgid ""
@@ -310,16 +412,22 @@ msgid ""
 ">>> PureWindowsPath('//server/share/file')\n"
 "PureWindowsPath('//server/share/file')"
 msgstr ""
+">>> PureWindowsPath('c:/', 'Users', 'Ximénez')\n"
+"PureWindowsPath('c:/Users/Ximénez')\n"
+">>> PureWindowsPath('//server/share/file')\n"
+"PureWindowsPath('//server/share/file')"
 
 #: ../../library/pathlib.rst:201
 msgid ""
 "Regardless of the system you're running on, you can instantiate all of these "
 "classes, since they don't provide any operation that does system calls."
 msgstr ""
+"Unabhängig vom System, auf dem du arbeitest, kannst du alle diese Klassen "
+"instanziieren, da sie keine Operationen mit Systemaufrufen bereitstellen."
 
 #: ../../library/pathlib.rst:206
 msgid "General properties"
-msgstr ""
+msgstr "Allgemeine Eigenschaften"
 
 #: ../../library/pathlib.rst:208
 msgid ""
@@ -327,6 +435,9 @@ msgid ""
 "comparable and orderable.  These properties respect the flavour's case-"
 "folding semantics::"
 msgstr ""
+"Pfade sind unveränderlich und :term:`hashbar <hashable>`. Pfade derselben "
+"Variante sind vergleichbar und sortierbar. Diese Eigenschaften "
+"berücksichtigen die Semantik der Groß-/Kleinschreibung der Variante::"
 
 #: ../../library/pathlib.rst:212
 msgid ""
@@ -339,10 +450,20 @@ msgid ""
 ">>> PureWindowsPath('C:') < PureWindowsPath('d:')\n"
 "True"
 msgstr ""
+">>> PurePosixPath('foo') == PurePosixPath('FOO')\n"
+"False\n"
+">>> PureWindowsPath('foo') == PureWindowsPath('FOO')\n"
+"True\n"
+">>> PureWindowsPath('FOO') in { PureWindowsPath('foo') }\n"
+"True\n"
+">>> PureWindowsPath('C:') < PureWindowsPath('d:')\n"
+"True"
 
 #: ../../library/pathlib.rst:221
 msgid "Paths of a different flavour compare unequal and cannot be ordered::"
 msgstr ""
+"Pfade verschiedener Varianten sind ungleich und können nicht sortiert "
+"werden::"
 
 #: ../../library/pathlib.rst:223
 msgid ""
@@ -354,10 +475,17 @@ msgid ""
 "TypeError: '<' not supported between instances of 'PureWindowsPath' and "
 "'PurePosixPath'"
 msgstr ""
+">>> PureWindowsPath('foo') == PurePosixPath('foo')\n"
+"False\n"
+">>> PureWindowsPath('foo') < PurePosixPath('foo')\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"TypeError: '<' not supported between instances of 'PureWindowsPath' and "
+"'PurePosixPath'"
 
 #: ../../library/pathlib.rst:232
 msgid "Operators"
-msgstr ""
+msgstr "Operatoren"
 
 #: ../../library/pathlib.rst:234
 msgid ""
@@ -366,6 +494,11 @@ msgid ""
 "the drive is not reset when the argument is a rooted relative path (e.g., "
 "``r'\\foo'``)::"
 msgstr ""
+"Der Schrägstrich-Operator hilft beim Erzeugen von Kindpfaden, "
+"wie :func:`os.path.join`. Ist das Argument ein absoluter Pfad, wird der "
+"vorherige Pfad ignoriert. Unter Windows wird das Laufwerk nicht "
+"zurückgesetzt, wenn das Argument ein relativer Pfad mit Wurzel ist (z. B. "
+"``r'\\foo'``)::"
 
 #: ../../library/pathlib.rst:239
 msgid ""
@@ -382,12 +515,26 @@ msgid ""
 ">>> PureWindowsPath('c:/Windows', '/Program Files')\n"
 "PureWindowsPath('c:/Program Files')"
 msgstr ""
+">>> p = PurePath('/etc')\n"
+">>> p\n"
+"PurePosixPath('/etc')\n"
+">>> p / 'init.d' / 'apache2'\n"
+"PurePosixPath('/etc/init.d/apache2')\n"
+">>> q = PurePath('bin')\n"
+">>> '/usr' / q\n"
+"PurePosixPath('/usr/bin')\n"
+">>> p / '/an_absolute_path'\n"
+"PurePosixPath('/an_absolute_path')\n"
+">>> PureWindowsPath('c:/Windows', '/Program Files')\n"
+"PureWindowsPath('c:/Program Files')"
 
 #: ../../library/pathlib.rst:252
 msgid ""
 "A path object can be used anywhere an object "
 "implementing :class:`os.PathLike` is accepted::"
 msgstr ""
+"Ein Pfadobjekt kann überall verwendet werden, wo ein Objekt akzeptiert wird, "
+"das :class:`os.PathLike` implementiert::"
 
 #: ../../library/pathlib.rst:255
 msgid ""
@@ -396,6 +543,10 @@ msgid ""
 ">>> os.fspath(p)\n"
 "'/etc'"
 msgstr ""
+">>> import os\n"
+">>> p = PurePath('/etc')\n"
+">>> os.fspath(p)\n"
+"'/etc'"
 
 #: ../../library/pathlib.rst:260
 msgid ""
@@ -403,6 +554,9 @@ msgid ""
 "native form, e.g. with backslashes under Windows), which you can pass to any "
 "function taking a file path as a string::"
 msgstr ""
+"Die String-Darstellung eines Pfads ist der rohe Dateisystempfad selbst (in "
+"nativer Form, z. B. mit Backslashes unter Windows), den du an jede Funktion "
+"übergeben kannst, die einen Dateipfad als String entgegennimmt::"
 
 #: ../../library/pathlib.rst:264
 msgid ""
@@ -413,38 +567,53 @@ msgid ""
 ">>> str(p)\n"
 "'c:\\\\Program Files'"
 msgstr ""
+">>> p = PurePath('/etc')\n"
+">>> str(p)\n"
+"'/etc'\n"
+">>> p = PureWindowsPath('c:/Program Files')\n"
+">>> str(p)\n"
+"'c:\\\\Program Files'"
 
 #: ../../library/pathlib.rst:271
 msgid ""
 "Similarly, calling :class:`bytes` on a path gives the raw filesystem path as "
 "a bytes object, as encoded by :func:`os.fsencode`::"
 msgstr ""
+"Ebenso ergibt der Aufruf von :class:`bytes` für einen Pfad den rohen "
+"Dateisystempfad als bytes-Objekt, wie von :func:`os.fsencode` kodiert::"
 
 #: ../../library/pathlib.rst:274
 msgid ""
 ">>> bytes(p)\n"
 "b'/etc'"
 msgstr ""
+">>> bytes(p)\n"
+"b'/etc'"
 
 #: ../../library/pathlib.rst:278
 msgid ""
 "Calling :class:`bytes` is only recommended under Unix.  Under Windows, the "
 "unicode form is the canonical representation of filesystem paths."
 msgstr ""
+"Der Aufruf von :class:`bytes` wird nur unter Unix empfohlen. Unter Windows "
+"ist die Unicode-Form die kanonische Darstellung von Dateisystempfaden."
 
 #: ../../library/pathlib.rst:283
 msgid "Accessing individual parts"
-msgstr ""
+msgstr "Auf einzelne Teile zugreifen"
 
 #: ../../library/pathlib.rst:285
 msgid ""
 "To access the individual \"parts\" (components) of a path, use the following "
 "property:"
 msgstr ""
+"Um auf die einzelnen „Teile“ (Komponenten) eines Pfads zuzugreifen, verwende "
+"folgende Eigenschaft:"
 
 #: ../../library/pathlib.rst:290
 msgid "A tuple giving access to the path's various components::"
 msgstr ""
+"Ein Tupel, das Zugriff auf die verschiedenen Komponenten des Pfads bietet::"
 
 #: ../../library/pathlib.rst:292
 msgid ""
@@ -456,14 +625,23 @@ msgid ""
 ">>> p.parts\n"
 "('c:\\\\', 'Program Files', 'PSF')"
 msgstr ""
+">>> p = PurePath('/usr/bin/python3')\n"
+">>> p.parts\n"
+"('/', 'usr', 'bin', 'python3')\n"
+"\n"
+">>> p = PureWindowsPath('c:/Program Files/PSF')\n"
+">>> p.parts\n"
+"('c:\\\\', 'Program Files', 'PSF')"
 
 #: ../../library/pathlib.rst:300
 msgid "(note how the drive and local root are regrouped in a single part)"
 msgstr ""
+"(beachte, wie Laufwerk und lokale Wurzel zu einem einzigen Teil "
+"zusammengefasst werden)"
 
 #: ../../library/pathlib.rst:304
 msgid "Methods and properties"
-msgstr ""
+msgstr "Methoden und Eigenschaften"
 
 #: ../../library/pathlib.rst:310
 msgid ""
@@ -471,10 +649,14 @@ msgid ""
 "and :attr:`~PurePath.suffix` properties describe different parts of a path.  "
 "For example, given::"
 msgstr ""
+"Die "
+"Eigenschaften :attr:`~PurePath.parent`, :attr:`~PurePath.name`, :attr:`~PurePath.stem` "
+"und :attr:`~PurePath.suffix` beschreiben verschiedene Teile eines Pfads. Zum "
+"Beispiel bei::"
 
 #: ../../library/pathlib.rst:314
 msgid ">>> p = PurePosixPath('/srv/holy/grail.tar.gz')"
-msgstr ""
+msgstr ">>> p = PurePosixPath('/srv/holy/grail.tar.gz')"
 
 #: ../../library/pathlib.rst:316
 msgid ""
@@ -482,26 +664,36 @@ msgid ""
 "PurePosixPath('/srv/holy'), p.name is 'grail.tar.gz',\n"
 "p.stem is 'grail.tar', and p.suffix is '.gz'."
 msgstr ""
+"Für p = PurePosixPath('/srv/holy/grail.tar.gz') ist p.parent\n"
+"PurePosixPath('/srv/holy'), p.name ist 'grail.tar.gz',\n"
+"p.stem ist 'grail.tar' und p.suffix ist '.gz'."
 
 #: ../../library/pathlib.rst:323
 msgid ""
 "The stem excludes only the final suffix: in this example, it includes "
 "``.tar``."
 msgstr ""
+"Der Stamm schließt nur die letzte Endung aus: In diesem Beispiel enthält er "
+"``.tar``."
 
 #: ../../library/pathlib.rst:325
 msgid "Pure paths provide the following methods and properties:"
-msgstr ""
+msgstr "Reine Pfade bieten folgende Methoden und Eigenschaften:"
 
 #: ../../library/pathlib.rst:329
 msgid ""
 "The implementation of the :mod:`os.path` module used for low-level path "
 "parsing and joining: either :mod:`!posixpath` or :mod:`!ntpath`."
 msgstr ""
+"Die Implementierung des Moduls :mod:`os.path`, die für das Low-Level-Parsen "
+"und Verbinden von Pfaden verwendet wird: entweder :mod:`!posixpath` "
+"oder :mod:`!ntpath`."
 
 #: ../../library/pathlib.rst:336
 msgid "A string representing the drive letter or name, if any::"
 msgstr ""
+"Ein String, der den Laufwerksbuchstaben oder -namen darstellt, sofern "
+"vorhanden::"
 
 #: ../../library/pathlib.rst:338
 msgid ""
@@ -512,20 +704,30 @@ msgid ""
 ">>> PurePosixPath('/etc').drive\n"
 "''"
 msgstr ""
+">>> PureWindowsPath('c:/Program Files/').drive\n"
+"'c:'\n"
+">>> PureWindowsPath('/Program Files/').drive\n"
+"''\n"
+">>> PurePosixPath('/etc').drive\n"
+"''"
 
 #: ../../library/pathlib.rst:345
 msgid "UNC shares are also considered drives::"
-msgstr ""
+msgstr "UNC-Freigaben gelten ebenfalls als Laufwerke::"
 
 #: ../../library/pathlib.rst:347
 msgid ""
 ">>> PureWindowsPath('//host/share/foo.txt').drive\n"
 "'\\\\\\\\host\\\\share'"
 msgstr ""
+">>> PureWindowsPath('//host/share/foo.txt').drive\n"
+"'\\\\\\\\host\\\\share'"
 
 #: ../../library/pathlib.rst:352
 msgid "A string representing the (local or global) root, if any::"
 msgstr ""
+"Ein String, der die (lokale oder globale) Wurzel darstellt, sofern "
+"vorhanden::"
 
 #: ../../library/pathlib.rst:354
 msgid ""
@@ -536,22 +738,32 @@ msgid ""
 ">>> PurePosixPath('/etc').root\n"
 "'/'"
 msgstr ""
+">>> PureWindowsPath('c:/Program Files/').root\n"
+"'\\\\'\n"
+">>> PureWindowsPath('c:Program Files/').root\n"
+"''\n"
+">>> PurePosixPath('/etc').root\n"
+"'/'"
 
 #: ../../library/pathlib.rst:361
 msgid "UNC shares always have a root::"
-msgstr ""
+msgstr "UNC-Freigaben haben immer eine Wurzel::"
 
 #: ../../library/pathlib.rst:363
 msgid ""
 ">>> PureWindowsPath('//host/share').root\n"
 "'\\\\'"
 msgstr ""
+">>> PureWindowsPath('//host/share').root\n"
+"'\\\\'"
 
 #: ../../library/pathlib.rst:366
 msgid ""
 "If the path starts with more than two successive "
 "slashes, :class:`~pathlib.PurePosixPath` collapses them::"
 msgstr ""
+"Beginnt der Pfad mit mehr als zwei aufeinanderfolgenden Schrägstrichen, "
+"fasst :class:`~pathlib.PurePosixPath` sie zusammen::"
 
 #: ../../library/pathlib.rst:369
 msgid ""
@@ -562,6 +774,12 @@ msgid ""
 ">>> PurePosixPath('////etc').root\n"
 "'/'"
 msgstr ""
+">>> PurePosixPath('//etc').root\n"
+"'//'\n"
+">>> PurePosixPath('///etc').root\n"
+"'/'\n"
+">>> PurePosixPath('////etc').root\n"
+"'/'"
 
 #: ../../library/pathlib.rst:378
 msgid ""
@@ -569,6 +787,9 @@ msgid ""
 "paragraph `4.11 Pathname Resolution <https://pubs.opengroup.org/onlinepubs/"
 "009695399/basedefs/xbd_chap04.html#tag_04_11>`_:"
 msgstr ""
+"Dieses Verhalten entspricht *The Open Group Base Specifications Issue 6*, "
+"Absatz `4.11 Pathname Resolution <https://pubs.opengroup.org/onlinepubs/"
+"009695399/basedefs/xbd_chap04.html#tag_04_11>`_:"
 
 #: ../../library/pathlib.rst:382
 msgid ""
@@ -576,10 +797,14 @@ msgid ""
 "an implementation-defined manner, although more than two leading slashes "
 "shall be treated as a single slash.\"*"
 msgstr ""
+"*„Ein Pfadname, der mit zwei aufeinanderfolgenden Schrägstrichen beginnt, "
+"kann implementierungsabhängig interpretiert werden, mehr als zwei führende "
+"Schrägstriche müssen jedoch wie ein einzelner Schrägstrich behandelt "
+"werden.“*"
 
 #: ../../library/pathlib.rst:388
 msgid "The concatenation of the drive and root::"
-msgstr ""
+msgstr "Die Verkettung von Laufwerk und Wurzel::"
 
 #: ../../library/pathlib.rst:390
 msgid ""
@@ -592,11 +817,21 @@ msgid ""
 ">>> PureWindowsPath('//host/share').anchor\n"
 "'\\\\\\\\host\\\\share\\\\'"
 msgstr ""
+">>> PureWindowsPath('c:/Program Files/').anchor\n"
+"'c:\\\\'\n"
+">>> PureWindowsPath('c:Program Files/').anchor\n"
+"'c:'\n"
+">>> PurePosixPath('/etc').anchor\n"
+"'/'\n"
+">>> PureWindowsPath('//host/share').anchor\n"
+"'\\\\\\\\host\\\\share\\\\'"
 
 #: ../../library/pathlib.rst:402
 msgid ""
 "An immutable sequence providing access to the logical ancestors of the path::"
 msgstr ""
+"Eine unveränderliche Sequenz, die Zugriff auf die logischen Vorfahren des "
+"Pfads bietet::"
 
 #: ../../library/pathlib.rst:405
 msgid ""
@@ -608,16 +843,25 @@ msgid ""
 ">>> p.parents[2]\n"
 "PureWindowsPath('c:/')"
 msgstr ""
+">>> p = PureWindowsPath('c:/foo/bar/setup.py')\n"
+">>> p.parents[0]\n"
+"PureWindowsPath('c:/foo/bar')\n"
+">>> p.parents[1]\n"
+"PureWindowsPath('c:/foo')\n"
+">>> p.parents[2]\n"
+"PureWindowsPath('c:/')"
 
 #: ../../library/pathlib.rst:413
 msgid ""
 "The parents sequence now supports :term:`slices <slice>` and negative index "
 "values."
 msgstr ""
+"Die Sequenz parents unterstützt jetzt :term:`Slices <slice>` und negative "
+"Indexwerte."
 
 #: ../../library/pathlib.rst:418
 msgid "The logical parent of the path::"
-msgstr ""
+msgstr "Der logische Elternpfad des Pfads::"
 
 #: ../../library/pathlib.rst:420
 msgid ""
@@ -625,10 +869,13 @@ msgid ""
 ">>> p.parent\n"
 "PurePosixPath('/a/b/c')"
 msgstr ""
+">>> p = PurePosixPath('/a/b/c/d')\n"
+">>> p.parent\n"
+"PurePosixPath('/a/b/c')"
 
 #: ../../library/pathlib.rst:424
 msgid "You cannot go past an anchor, or empty path::"
-msgstr ""
+msgstr "Über einen Anker oder einen leeren Pfad kommst du nicht hinaus::"
 
 #: ../../library/pathlib.rst:426
 msgid ""
@@ -639,10 +886,16 @@ msgid ""
 ">>> p.parent\n"
 "PurePosixPath('.')"
 msgstr ""
+">>> p = PurePosixPath('/')\n"
+">>> p.parent\n"
+"PurePosixPath('/')\n"
+">>> p = PurePosixPath('.')\n"
+">>> p.parent\n"
+"PurePosixPath('.')"
 
 #: ../../library/pathlib.rst:434
 msgid "This is a purely lexical operation, hence the following behaviour::"
-msgstr ""
+msgstr "Das ist eine rein lexikalische Operation, daher folgendes Verhalten::"
 
 #: ../../library/pathlib.rst:436
 msgid ""
@@ -650,6 +903,9 @@ msgid ""
 ">>> p.parent\n"
 "PurePosixPath('foo')"
 msgstr ""
+">>> p = PurePosixPath('foo/..')\n"
+">>> p.parent\n"
+"PurePosixPath('foo')"
 
 #: ../../library/pathlib.rst:440
 msgid ""
@@ -657,22 +913,29 @@ msgid ""
 "to first call :meth:`Path.resolve` so as to resolve symlinks and eliminate "
 "``\"..\"`` components."
 msgstr ""
+"Willst du einen beliebigen Dateisystempfad nach oben durchlaufen, wird "
+"empfohlen, zuerst :meth:`Path.resolve` aufzurufen, um symbolische Links "
+"aufzulösen und ``\"..\"``-Komponenten zu entfernen."
 
 #: ../../library/pathlib.rst:447
 msgid ""
 "A string representing the final path component, excluding the drive and "
 "root, if any::"
 msgstr ""
+"Ein String, der die letzte Pfadkomponente ohne Laufwerk und Wurzel "
+"darstellt, sofern vorhanden::"
 
 #: ../../library/pathlib.rst:450
 msgid ""
 ">>> PurePosixPath('my/library/setup.py').name\n"
 "'setup.py'"
 msgstr ""
+">>> PurePosixPath('my/library/setup.py').name\n"
+"'setup.py'"
 
 #: ../../library/pathlib.rst:453
 msgid "UNC drive names are not considered::"
-msgstr ""
+msgstr "UNC-Laufwerksnamen werden nicht berücksichtigt::"
 
 #: ../../library/pathlib.rst:455
 msgid ""
@@ -681,10 +944,16 @@ msgid ""
 ">>> PureWindowsPath('//some/share').name\n"
 "''"
 msgstr ""
+">>> PureWindowsPath('//some/share/setup.py').name\n"
+"'setup.py'\n"
+">>> PureWindowsPath('//some/share').name\n"
+"''"
 
 #: ../../library/pathlib.rst:463
 msgid "The last dot-separated portion of the final component, if any::"
 msgstr ""
+"Der letzte durch einen Punkt abgetrennte Teil der letzten Komponente, sofern "
+"vorhanden::"
 
 #: ../../library/pathlib.rst:465
 msgid ""
@@ -695,19 +964,25 @@ msgid ""
 ">>> PurePosixPath('my/library').suffix\n"
 "''"
 msgstr ""
+">>> PurePosixPath('my/library/setup.py').suffix\n"
+"'.py'\n"
+">>> PurePosixPath('my/library.tar.gz').suffix\n"
+"'.gz'\n"
+">>> PurePosixPath('my/library').suffix\n"
+"''"
 
 #: ../../library/pathlib.rst:472
 msgid "This is commonly called the file extension."
-msgstr ""
+msgstr "Das wird gemeinhin Dateiendung genannt."
 
 #: ../../library/pathlib.rst:476 ../../library/pathlib.rst:491
 #: ../../library/pathlib.rst:507
 msgid "A single dot (\"``.``\") is considered a valid suffix."
-msgstr ""
+msgstr "Ein einzelner Punkt („``.``“) gilt als gültige Endung."
 
 #: ../../library/pathlib.rst:480
 msgid "A list of the path's suffixes, often called file extensions::"
-msgstr ""
+msgstr "Eine Liste der Endungen des Pfads, oft Dateiendungen genannt::"
 
 #: ../../library/pathlib.rst:482
 msgid ""
@@ -718,10 +993,16 @@ msgid ""
 ">>> PurePosixPath('my/library').suffixes\n"
 "[]"
 msgstr ""
+">>> PurePosixPath('my/library.tar.gar').suffixes\n"
+"['.tar', '.gar']\n"
+">>> PurePosixPath('my/library.tar.gz').suffixes\n"
+"['.tar', '.gz']\n"
+">>> PurePosixPath('my/library').suffixes\n"
+"[]"
 
 #: ../../library/pathlib.rst:496
 msgid "The final path component, without its suffix::"
-msgstr ""
+msgstr "Die letzte Pfadkomponente ohne ihre Endung::"
 
 #: ../../library/pathlib.rst:498
 msgid ""
@@ -732,11 +1013,18 @@ msgid ""
 ">>> PurePosixPath('my/library').stem\n"
 "'library'"
 msgstr ""
+">>> PurePosixPath('my/library.tar.gz').stem\n"
+"'library.tar'\n"
+">>> PurePosixPath('my/library.tar').stem\n"
+"'library'\n"
+">>> PurePosixPath('my/library').stem\n"
+"'library'"
 
 #: ../../library/pathlib.rst:512
 msgid ""
 "Return a string representation of the path with forward slashes (``/``)::"
 msgstr ""
+"Gibt eine String-Darstellung des Pfads mit Schrägstrichen (``/``) zurück::"
 
 #: ../../library/pathlib.rst:514
 msgid ""
@@ -746,12 +1034,20 @@ msgid ""
 ">>> p.as_posix()\n"
 "'c:/windows'"
 msgstr ""
+">>> p = PureWindowsPath('c:\\\\windows')\n"
+">>> str(p)\n"
+"'c:\\\\windows'\n"
+">>> p.as_posix()\n"
+"'c:/windows'"
 
 #: ../../library/pathlib.rst:523
 msgid ""
 "Return whether the path is absolute or not.  A path is considered absolute "
 "if it has both a root and (if the flavour allows) a drive::"
 msgstr ""
+"Gibt zurück, ob der Pfad absolut ist oder nicht. Ein Pfad gilt als absolut, "
+"wenn er sowohl eine Wurzel als auch (sofern die Variante es erlaubt) ein "
+"Laufwerk hat::"
 
 #: ../../library/pathlib.rst:526
 msgid ""
@@ -769,28 +1065,48 @@ msgid ""
 ">>> PureWindowsPath('//some/share').is_absolute()\n"
 "True"
 msgstr ""
+">>> PurePosixPath('/a/b').is_absolute()\n"
+"True\n"
+">>> PurePosixPath('a/b').is_absolute()\n"
+"False\n"
+"\n"
+">>> PureWindowsPath('c:/a/b').is_absolute()\n"
+"True\n"
+">>> PureWindowsPath('/a/b').is_absolute()\n"
+"False\n"
+">>> PureWindowsPath('c:').is_absolute()\n"
+"False\n"
+">>> PureWindowsPath('//some/share').is_absolute()\n"
+"True"
 
 #: ../../library/pathlib.rst:543
 msgid "Return whether or not this path is relative to the *other* path."
-msgstr ""
+msgstr "Gibt zurück, ob dieser Pfad relativ zum Pfad *other* ist oder nicht."
 
 #: ../../library/pathlib.rst:551
 msgid ""
 "This method is string-based; it neither accesses the filesystem nor treats "
 "\"``..``\" segments specially. The following code is equivalent:"
 msgstr ""
+"Diese Methode arbeitet auf Strings. Sie greift weder auf das Dateisystem zu "
+"noch behandelt sie „``..``“-Segmente besonders. Der folgende Code ist "
+"gleichwertig:"
 
 #: ../../library/pathlib.rst:562
 msgid ""
 "Passing additional arguments is deprecated; if supplied, they are joined "
 "with *other*."
 msgstr ""
+"Die Übergabe zusätzlicher Argumente ist veraltet. Werden sie angegeben, "
+"werden sie mit *other* verbunden."
 
 #: ../../library/pathlib.rst:567
 msgid ""
 "Calling this method is equivalent to combining the path with each of the "
 "given *pathsegments* in turn::"
 msgstr ""
+"Der Aufruf dieser Methode entspricht dem Verbinden des Pfads mit jedem der "
+"angegebenen *pathsegments* der Reihe nach::"
 
 #: ../../library/pathlib.rst:570
 msgid ""
@@ -803,12 +1119,23 @@ msgid ""
 ">>> PureWindowsPath('c:').joinpath('/Program Files')\n"
 "PureWindowsPath('c:/Program Files')"
 msgstr ""
+">>> PurePosixPath('/etc').joinpath('passwd')\n"
+"PurePosixPath('/etc/passwd')\n"
+">>> PurePosixPath('/etc').joinpath(PurePosixPath('passwd'))\n"
+"PurePosixPath('/etc/passwd')\n"
+">>> PurePosixPath('/etc').joinpath('init.d', 'apache2')\n"
+"PurePosixPath('/etc/init.d/apache2')\n"
+">>> PureWindowsPath('c:').joinpath('/Program Files')\n"
+"PureWindowsPath('c:/Program Files')"
 
 #: ../../library/pathlib.rst:582
 msgid ""
 "Match this path against the provided glob-style pattern.  Return ``True`` if "
 "matching is successful, ``False`` otherwise.  For example::"
 msgstr ""
+"Vergleicht diesen Pfad mit dem angegebenen Muster im Glob-Stil. Gibt "
+"``True`` zurück, wenn der Vergleich erfolgreich ist, sonst ``False``. Zum "
+"Beispiel::"
 
 #: ../../library/pathlib.rst:585
 msgid ""
@@ -821,6 +1148,14 @@ msgid ""
 ">>> PurePath('/a/b/c.py').full_match('/a/**')\n"
 "True"
 msgstr ""
+">>> PurePath('a/b.py').full_match('a/*.py')\n"
+"True\n"
+">>> PurePath('a/b.py').full_match('*.py')\n"
+"False\n"
+">>> PurePath('/a/b/c.py').full_match('**/*.py')\n"
+"True\n"
+">>> PurePath('/a/b/c.py').full_match('/a/**')\n"
+"True"
 
 #: ../../library/pathlib.rst:594
 msgid ""
@@ -830,6 +1165,11 @@ msgid ""
 "match path \"``/a``\". Since :class:`PurePath` drops trailing slashes, this "
 "pattern also does not match \"``/a/``\"."
 msgstr ""
+"Muster, die wie im obigen Beispiel auf „``/**``“ enden, können bei der "
+"Übergabe an ``full_match`` überraschen. Obwohl „``**``“ auf 0 Segmente "
+"passen kann, erfordert „``.../**``“ ein Trennzeichen. Daher passt „``/a/"
+"**``“ nicht auf den Pfad „``/a``“. Da :class:`PurePath` abschließende "
+"Schrägstriche entfernt, passt dieses Muster auch nicht auf „``/a/``“."
 
 #: ../../library/pathlib.rst:602
 msgid ""
@@ -838,14 +1178,20 @@ msgid ""
 ">>> PurePath('/a/').full_match('/a/**')\n"
 "False"
 msgstr ""
+">>> PurePath('/a').full_match('/a/**')\n"
+"False\n"
+">>> PurePath('/a/').full_match('/a/**')\n"
+"False"
 
 #: ../../library/pathlib.rst:608 ../../library/pathlib.rst:1374
 msgid ":ref:`pathlib-pattern-language` documentation."
-msgstr ""
+msgstr "Dokumentation zu :ref:`pathlib-pattern-language`."
 
 #: ../../library/pathlib.rst:610
 msgid "As with other methods, case-sensitivity follows platform defaults::"
 msgstr ""
+"Wie bei anderen Methoden folgt die Groß-/Kleinschreibung den Standards der "
+"Plattform::"
 
 #: ../../library/pathlib.rst:612
 msgid ""
@@ -854,17 +1200,26 @@ msgid ""
 ">>> PureWindowsPath('b.py').full_match('*.PY')\n"
 "True"
 msgstr ""
+">>> PurePosixPath('b.py').full_match('*.PY')\n"
+"False\n"
+">>> PureWindowsPath('b.py').full_match('*.PY')\n"
+"True"
 
 #: ../../library/pathlib.rst:617
 msgid ""
 "Set *case_sensitive* to ``True`` or ``False`` to override this behaviour."
 msgstr ""
+"Setze *case_sensitive* auf ``True`` oder ``False``, um dieses Verhalten zu "
+"überschreiben."
 
 #: ../../library/pathlib.rst:624
 msgid ""
 "Match this path against the provided non-recursive glob-style pattern. "
 "Return ``True`` if matching is successful, ``False`` otherwise."
 msgstr ""
+"Vergleicht diesen Pfad mit dem angegebenen nicht rekursiven Muster im Glob-"
+"Stil. Gibt ``True`` zurück, wenn der Vergleich erfolgreich ist, sonst "
+"``False``."
 
 #: ../../library/pathlib.rst:627
 msgid ""
@@ -873,6 +1228,11 @@ msgid ""
 "\"``**``\" isn't supported (it acts like non-recursive \"``*``\"), and if a "
 "relative pattern is provided, then matching is done from the right::"
 msgstr ""
+"Diese Methode ähnelt :meth:`~PurePath.full_match`, aber leere Muster sind "
+"nicht erlaubt (:exc:`ValueError` wird ausgelöst), der rekursive Platzhalter "
+"„``**``“ wird nicht unterstützt (er verhält sich wie das nicht rekursive "
+"„``*``“), und wird ein relatives Muster angegeben, erfolgt der Vergleich von "
+"rechts::"
 
 #: ../../library/pathlib.rst:632
 msgid ""
@@ -883,22 +1243,32 @@ msgid ""
 ">>> PurePath('/a/b/c.py').match('a/*.py')\n"
 "False"
 msgstr ""
+">>> PurePath('a/b.py').match('*.py')\n"
+"True\n"
+">>> PurePath('/a/b/c.py').match('b/*.py')\n"
+"True\n"
+">>> PurePath('/a/b/c.py').match('a/*.py')\n"
+"False"
 
 #: ../../library/pathlib.rst:639 ../../library/pathlib.rst:1398
 #: ../../library/pathlib.rst:1432
 msgid "The *pattern* parameter accepts a :term:`path-like object`."
 msgstr ""
+"Der Parameter *pattern* akzeptiert ein :term:`pfadähnliches Objekt <path-"
+"like object>`."
 
 #: ../../library/pathlib.rst:642 ../../library/pathlib.rst:1392
 #: ../../library/pathlib.rst:1426
 msgid "The *case_sensitive* parameter was added."
-msgstr ""
+msgstr "Der Parameter *case_sensitive* wurde hinzugefügt."
 
 #: ../../library/pathlib.rst:648
 msgid ""
 "Compute a version of this path relative to the path represented by *other*.  "
 "If it's impossible, :exc:`ValueError` is raised::"
 msgstr ""
+"Berechnet eine Version dieses Pfads relativ zu dem durch *other* "
+"dargestellten Pfad. Ist das nicht möglich, wird :exc:`ValueError` ausgelöst::"
 
 #: ../../library/pathlib.rst:651
 msgid ""
@@ -915,6 +1285,18 @@ msgid ""
 "ValueError: '/etc/passwd' is not in the subpath of '/usr' OR one path is "
 "relative and the other is absolute."
 msgstr ""
+">>> p = PurePosixPath('/etc/passwd')\n"
+">>> p.relative_to('/')\n"
+"PurePosixPath('etc/passwd')\n"
+">>> p.relative_to('/etc')\n"
+"PurePosixPath('passwd')\n"
+">>> p.relative_to('/usr')\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"  File \"pathlib.py\", line 941, in relative_to\n"
+"    raise ValueError(error_message.format(str(self), str(formatted)))\n"
+"ValueError: '/etc/passwd' is not in the subpath of '/usr' OR one path is "
+"relative and the other is absolute."
 
 #: ../../library/pathlib.rst:663
 msgid ""
@@ -923,6 +1305,10 @@ msgid ""
 "path. In all other cases, such as the paths referencing different "
 "drives, :exc:`ValueError` is raised.::"
 msgstr ""
+"Ist *walk_up* falsch (Standard), muss der Pfad mit *other* beginnen. Ist das "
+"Argument wahr, können ``..``-Einträge hinzugefügt werden, um den relativen "
+"Pfad zu bilden. In allen anderen Fällen, etwa wenn die Pfade auf "
+"verschiedene Laufwerke verweisen, wird :exc:`ValueError` ausgelöst.::"
 
 #: ../../library/pathlib.rst:668
 msgid ""
@@ -936,6 +1322,15 @@ msgid ""
 "ValueError: '/etc/passwd' is not on the same drive as 'foo' OR one path is "
 "relative and the other is absolute."
 msgstr ""
+">>> p.relative_to('/usr', walk_up=True)\n"
+"PurePosixPath('../etc/passwd')\n"
+">>> p.relative_to('foo', walk_up=True)\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"  File \"pathlib.py\", line 941, in relative_to\n"
+"    raise ValueError(error_message.format(str(self), str(formatted)))\n"
+"ValueError: '/etc/passwd' is not on the same drive as 'foo' OR one path is "
+"relative and the other is absolute."
 
 #: ../../library/pathlib.rst:678
 msgid ""
@@ -944,24 +1339,35 @@ msgid ""
 "*walk_up* option as it assumes that no symlinks are present in the path; "
 "call :meth:`~Path.resolve` first if necessary to resolve symlinks."
 msgstr ""
+"Diese Funktion ist Teil von :class:`PurePath` und arbeitet mit Strings. Sie "
+"prüft die zugrunde liegende Dateistruktur nicht und greift nicht darauf zu. "
+"Das kann die Option *walk_up* beeinflussen, da sie annimmt, dass im Pfad "
+"keine symbolischen Links vorhanden sind. Rufe bei Bedarf "
+"zuerst :meth:`~Path.resolve` auf, um symbolische Links aufzulösen."
 
 #: ../../library/pathlib.rst:684
 msgid ""
 "The *walk_up* parameter was added (old behavior is the same as "
 "``walk_up=False``)."
 msgstr ""
+"Der Parameter *walk_up* wurde hinzugefügt (das alte Verhalten entspricht "
+"``walk_up=False``)."
 
 #: ../../library/pathlib.rst:689
 msgid ""
 "Passing additional positional arguments is deprecated; if supplied, they are "
 "joined with *other*."
 msgstr ""
+"Die Übergabe zusätzlicher Positionsargumente ist veraltet. Werden sie "
+"angegeben, werden sie mit *other* verbunden."
 
 #: ../../library/pathlib.rst:694
 msgid ""
 "Return a new path with the :attr:`name` changed.  If the original path "
 "doesn't have a name, ValueError is raised::"
 msgstr ""
+"Gibt einen neuen Pfad mit geändertem :attr:`name` zurück. Hat der "
+"ursprüngliche Pfad keinen Namen, wird ValueError ausgelöst::"
 
 #: ../../library/pathlib.rst:697
 msgid ""
@@ -977,12 +1383,25 @@ msgid ""
 "    raise ValueError(\"%r has an empty name\" % (self,))\n"
 "ValueError: PureWindowsPath('c:/') has an empty name"
 msgstr ""
+">>> p = PureWindowsPath('c:/Downloads/pathlib.tar.gz')\n"
+">>> p.with_name('setup.py')\n"
+"PureWindowsPath('c:/Downloads/setup.py')\n"
+">>> p = PureWindowsPath('c:/')\n"
+">>> p.with_name('setup.py')\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"  File \"/home/antoine/cpython/default/Lib/pathlib.py\", line 751, in "
+"with_name\n"
+"    raise ValueError(\"%r has an empty name\" % (self,))\n"
+"ValueError: PureWindowsPath('c:/') has an empty name"
 
 #: ../../library/pathlib.rst:711
 msgid ""
 "Return a new path with the :attr:`stem` changed.  If the original path "
 "doesn't have a name, ValueError is raised::"
 msgstr ""
+"Gibt einen neuen Pfad mit geändertem :attr:`stem` zurück. Hat der "
+"ursprüngliche Pfad keinen Namen, wird ValueError ausgelöst::"
 
 #: ../../library/pathlib.rst:714
 msgid ""
@@ -1004,6 +1423,23 @@ msgid ""
 "    raise ValueError(\"%r has an empty name\" % (self,))\n"
 "ValueError: PureWindowsPath('c:/') has an empty name"
 msgstr ""
+">>> p = PureWindowsPath('c:/Downloads/draft.txt')\n"
+">>> p.with_stem('final')\n"
+"PureWindowsPath('c:/Downloads/final.txt')\n"
+">>> p = PureWindowsPath('c:/Downloads/pathlib.tar.gz')\n"
+">>> p.with_stem('lib')\n"
+"PureWindowsPath('c:/Downloads/lib.gz')\n"
+">>> p = PureWindowsPath('c:/')\n"
+">>> p.with_stem('')\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"  File \"/home/antoine/cpython/default/Lib/pathlib.py\", line 861, in "
+"with_stem\n"
+"    return self.with_name(stem + self.suffix)\n"
+"  File \"/home/antoine/cpython/default/Lib/pathlib.py\", line 851, in "
+"with_name\n"
+"    raise ValueError(\"%r has an empty name\" % (self,))\n"
+"ValueError: PureWindowsPath('c:/') has an empty name"
 
 #: ../../library/pathlib.rst:735
 msgid ""
@@ -1011,6 +1447,10 @@ msgid ""
 "doesn't have a suffix, the new *suffix* is appended instead.  If the "
 "*suffix* is an empty string, the original suffix is removed::"
 msgstr ""
+"Gibt einen neuen Pfad mit geänderter :attr:`suffix` zurück. Hat der "
+"ursprüngliche Pfad keine Endung, wird stattdessen die neue *suffix* "
+"angehängt. Ist *suffix* ein leerer String, wird die ursprüngliche Endung "
+"entfernt::"
 
 #: ../../library/pathlib.rst:739
 msgid ""
@@ -1024,12 +1464,23 @@ msgid ""
 ">>> p.with_suffix('')\n"
 "PureWindowsPath('README')"
 msgstr ""
+">>> p = PureWindowsPath('c:/Downloads/pathlib.tar.gz')\n"
+">>> p.with_suffix('.bz2')\n"
+"PureWindowsPath('c:/Downloads/pathlib.tar.bz2')\n"
+">>> p = PureWindowsPath('README')\n"
+">>> p.with_suffix('.txt')\n"
+"PureWindowsPath('README.txt')\n"
+">>> p = PureWindowsPath('README.txt')\n"
+">>> p.with_suffix('')\n"
+"PureWindowsPath('README')"
 
 #: ../../library/pathlib.rst:751
 msgid ""
 "A single dot (\"``.``\") is considered a valid suffix. In previous "
 "versions, :exc:`ValueError` is raised if a single dot is supplied."
 msgstr ""
+"Ein einzelner Punkt („``.``“) gilt als gültige Endung. In früheren Versionen "
+"wurde :exc:`ValueError` ausgelöst, wenn ein einzelner Punkt angegeben wurde."
 
 #: ../../library/pathlib.rst:757
 msgid ""
@@ -1038,6 +1489,11 @@ msgid ""
 "such as from :attr:`parent` and :meth:`relative_to`. Subclasses may override "
 "this method to pass information to derivative paths, for example::"
 msgstr ""
+"Erzeugt ein neues Pfadobjekt desselben Typs, indem die angegebenen "
+"*pathsegments* verbunden werden. Diese Methode wird immer dann aufgerufen, "
+"wenn ein abgeleiteter Pfad erzeugt wird, etwa über :attr:`parent` "
+"und :meth:`relative_to`. Unterklassen können diese Methode überschreiben, um "
+"Informationen an abgeleitete Pfade weiterzugeben, zum Beispiel::"
 
 #: ../../library/pathlib.rst:762
 msgid ""
@@ -1055,10 +1511,23 @@ msgid ""
 "hosts = etc / 'hosts'\n"
 "print(hosts.session_id)  # 42"
 msgstr ""
+"from pathlib import PurePosixPath\n"
+"\n"
+"class MyPath(PurePosixPath):\n"
+"    def __init__(self, *pathsegments, session_id):\n"
+"        super().__init__(*pathsegments)\n"
+"        self.session_id = session_id\n"
+"\n"
+"    def with_segments(self, *pathsegments):\n"
+"        return type(self)(*pathsegments, session_id=self.session_id)\n"
+"\n"
+"etc = MyPath('/etc', session_id=42)\n"
+"hosts = etc / 'hosts'\n"
+"print(hosts.session_id)  # 42"
 
 #: ../../library/pathlib.rst:783
 msgid "Concrete paths"
-msgstr ""
+msgstr "Konkrete Pfade"
 
 #: ../../library/pathlib.rst:785
 msgid ""
@@ -1066,6 +1535,9 @@ msgid ""
 "operations provided by the latter, they also provide methods to do system "
 "calls on path objects.  There are three ways to instantiate concrete paths:"
 msgstr ""
+"Konkrete Pfade sind Unterklassen der reinen Pfadklassen. Neben den "
+"Operationen der letzteren bieten sie auch Methoden, um Systemaufrufe für "
+"Pfadobjekte auszuführen. Es gibt drei Wege, konkrete Pfade zu instanziieren:"
 
 #: ../../library/pathlib.rst:791
 msgid ""
@@ -1073,48 +1545,65 @@ msgid ""
 "system's path flavour (instantiating it creates either a :class:`PosixPath` "
 "or a :class:`WindowsPath`)::"
 msgstr ""
+"Diese Unterklasse von :class:`PurePath` stellt konkrete Pfade der "
+"Pfadvariante des Systems dar (ihre Instanziierung erzeugt entweder "
+"einen :class:`PosixPath` oder einen :class:`WindowsPath`)::"
 
 #: ../../library/pathlib.rst:795
 msgid ""
 ">>> Path('setup.py')\n"
 "PosixPath('setup.py')"
 msgstr ""
+">>> Path('setup.py')\n"
+"PosixPath('setup.py')"
 
 #: ../../library/pathlib.rst:802
 msgid ""
 "A subclass of :class:`Path` and :class:`PurePosixPath`, this class "
 "represents concrete non-Windows filesystem paths::"
 msgstr ""
+"Diese Unterklasse von :class:`Path` und :class:`PurePosixPath` stellt "
+"konkrete Dateisystempfade außerhalb von Windows dar::"
 
 #: ../../library/pathlib.rst:805
 msgid ""
 ">>> PosixPath('/etc/hosts')\n"
 "PosixPath('/etc/hosts')"
 msgstr ""
+">>> PosixPath('/etc/hosts')\n"
+"PosixPath('/etc/hosts')"
 
 #: ../../library/pathlib.rst:810
 msgid ""
 "Raises :exc:`UnsupportedOperation` on Windows. In previous "
 "versions, :exc:`NotImplementedError` was raised instead."
 msgstr ""
+"Löst unter Windows :exc:`UnsupportedOperation` aus. In früheren Versionen "
+"wurde stattdessen :exc:`NotImplementedError` ausgelöst."
 
 #: ../../library/pathlib.rst:817
 msgid ""
 "A subclass of :class:`Path` and :class:`PureWindowsPath`, this class "
 "represents concrete Windows filesystem paths::"
 msgstr ""
+"Diese Unterklasse von :class:`Path` und :class:`PureWindowsPath` stellt "
+"konkrete Windows-Dateisystempfade dar::"
 
 #: ../../library/pathlib.rst:820
 msgid ""
 ">>> WindowsPath('c:/', 'Users', 'Ximénez')\n"
 "WindowsPath('c:/Users/Ximénez')"
 msgstr ""
+">>> WindowsPath('c:/', 'Users', 'Ximénez')\n"
+"WindowsPath('c:/Users/Ximénez')"
 
 #: ../../library/pathlib.rst:825
 msgid ""
 "Raises :exc:`UnsupportedOperation` on non-Windows platforms. In previous "
 "versions, :exc:`NotImplementedError` was raised instead."
 msgstr ""
+"Löst auf Plattformen außer Windows :exc:`UnsupportedOperation` aus. In "
+"früheren Versionen wurde stattdessen :exc:`NotImplementedError` ausgelöst."
 
 #: ../../library/pathlib.rst:830
 msgid ""
@@ -1122,6 +1611,9 @@ msgid ""
 "(allowing system calls on non-compatible path flavours could lead to bugs or "
 "failures in your application)::"
 msgstr ""
+"Du kannst nur die Klassenvariante instanziieren, die deinem System "
+"entspricht (Systemaufrufe auf inkompatiblen Pfadvarianten zuzulassen, könnte "
+"zu Fehlern oder Ausfällen in deiner Anwendung führen)::"
 
 #: ../../library/pathlib.rst:834
 msgid ""
@@ -1139,42 +1631,66 @@ msgid ""
 "    % (cls.__name__,))\n"
 "UnsupportedOperation: cannot instantiate 'WindowsPath' on your system"
 msgstr ""
+">>> import os\n"
+">>> os.name\n"
+"'posix'\n"
+">>> Path('setup.py')\n"
+"PosixPath('setup.py')\n"
+">>> PosixPath('setup.py')\n"
+"PosixPath('setup.py')\n"
+">>> WindowsPath('setup.py')\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 1, in <module>\n"
+"  File \"pathlib.py\", line 798, in __new__\n"
+"    % (cls.__name__,))\n"
+"UnsupportedOperation: cannot instantiate 'WindowsPath' on your system"
 
 #: ../../library/pathlib.rst:848
 msgid ""
 "Some concrete path methods can raise an :exc:`OSError` if a system call "
 "fails (for example because the path doesn't exist)."
 msgstr ""
+"Manche Methoden konkreter Pfade können :exc:`OSError` auslösen, wenn ein "
+"Systemaufruf fehlschlägt (zum Beispiel weil der Pfad nicht existiert)."
 
 #: ../../library/pathlib.rst:853
 msgid "Parsing and generating URIs"
-msgstr ""
+msgstr "URIs parsen und erzeugen"
 
 #: ../../library/pathlib.rst:855
 msgid ""
 "Concrete path objects can be created from, and represented as, 'file' URIs "
 "conforming to :rfc:`8089`."
 msgstr ""
+"Konkrete Pfadobjekte können aus „file“-URIs gemäß :rfc:`8089` erzeugt und "
+"als solche dargestellt werden."
 
 #: ../../library/pathlib.rst:860
 msgid ""
 "File URIs are not portable across machines with different :ref:`filesystem "
 "encodings <filesystem-encoding>`."
 msgstr ""
+"Datei-URIs sind nicht zwischen Maschinen mit "
+"unterschiedlichen :ref:`Dateisystemkodierungen <filesystem-encoding>` "
+"portabel."
 
 #: ../../library/pathlib.rst:865
 msgid "Return a new path object from parsing a 'file' URI. For example::"
 msgstr ""
+"Gibt ein neues Pfadobjekt zurück, das durch Parsen einer „file“-URI "
+"entsteht. Zum Beispiel::"
 
 #: ../../library/pathlib.rst:867
 msgid ""
 ">>> p = Path.from_uri('file:///etc/hosts')\n"
 "PosixPath('/etc/hosts')"
 msgstr ""
+">>> p = Path.from_uri('file:///etc/hosts')\n"
+"PosixPath('/etc/hosts')"
 
 #: ../../library/pathlib.rst:870
 msgid "On Windows, DOS device and UNC paths may be parsed from URIs::"
-msgstr ""
+msgstr "Unter Windows lassen sich DOS-Geräte- und UNC-Pfade aus URIs parsen::"
 
 #: ../../library/pathlib.rst:872
 msgid ""
@@ -1183,10 +1699,14 @@ msgid ""
 ">>> p = Path.from_uri('file://server/share')\n"
 "WindowsPath('//server/share')"
 msgstr ""
+">>> p = Path.from_uri('file:///c:/windows')\n"
+"WindowsPath('c:/windows')\n"
+">>> p = Path.from_uri('file://server/share')\n"
+"WindowsPath('//server/share')"
 
 #: ../../library/pathlib.rst:877
 msgid "Several variant forms are supported::"
-msgstr ""
+msgstr "Mehrere Varianten werden unterstützt::"
 
 #: ../../library/pathlib.rst:879
 msgid ""
@@ -1199,12 +1719,22 @@ msgid ""
 ">>> p = Path.from_uri('file:/c|/windows')\n"
 "WindowsPath('c:/windows')"
 msgstr ""
+">>> p = Path.from_uri('file:////server/share')\n"
+"WindowsPath('//server/share')\n"
+">>> p = Path.from_uri('file://///server/share')\n"
+"WindowsPath('//server/share')\n"
+">>> p = Path.from_uri('file:c:/windows')\n"
+"WindowsPath('c:/windows')\n"
+">>> p = Path.from_uri('file:/c|/windows')\n"
+"WindowsPath('c:/windows')"
 
 #: ../../library/pathlib.rst:888
 msgid ""
 ":exc:`ValueError` is raised if the URI does not start with ``file:``, or the "
 "parsed path isn't absolute."
 msgstr ""
+":exc:`ValueError` wird ausgelöst, wenn die URI nicht mit ``file:`` beginnt "
+"oder der geparste Pfad nicht absolut ist."
 
 #: ../../library/pathlib.rst:893
 msgid ""
@@ -1212,12 +1742,18 @@ msgid ""
 "if the authority isn't empty or ``localhost``, then on Windows a UNC path is "
 "returned (as before), and on other platforms a :exc:`ValueError` is raised."
 msgstr ""
+"Die URL-Authority wird verworfen, wenn sie dem lokalen Hostnamen entspricht. "
+"Ist die Authority dagegen weder leer noch ``localhost``, wird unter Windows "
+"(wie bisher) ein UNC-Pfad zurückgegeben und auf anderen "
+"Plattformen :exc:`ValueError` ausgelöst."
 
 #: ../../library/pathlib.rst:902
 msgid ""
 "Represent the path as a 'file' URI.  :exc:`ValueError` is raised if the path "
 "isn't absolute."
 msgstr ""
+"Stellt den Pfad als „file“-URI dar. :exc:`ValueError` wird ausgelöst, wenn "
+"der Pfad nicht absolut ist."
 
 #: ../../library/pathlib.rst:905
 msgid ""
@@ -1228,6 +1764,12 @@ msgid ""
 ">>> p.as_uri()\n"
 "'file:///c:/Windows'"
 msgstr ""
+">>> p = PosixPath('/etc/passwd')\n"
+">>> p.as_uri()\n"
+"'file:///etc/passwd'\n"
+">>> p = WindowsPath('c:/Windows')\n"
+">>> p.as_uri()\n"
+"'file:///c:/Windows'"
 
 #: ../../library/pathlib.rst:916
 msgid ""
@@ -1235,10 +1777,13 @@ msgid ""
 "possible but deprecated. The method's use of :func:`os.fsencode` makes it "
 "strictly impure."
 msgstr ""
+"Der Aufruf dieser Methode über :class:`PurePath` statt :class:`Path` ist "
+"möglich, aber veraltet. Da die Methode :func:`os.fsencode` verwendet, ist "
+"sie streng genommen nicht rein."
 
 #: ../../library/pathlib.rst:922
 msgid "Expanding and resolving paths"
-msgstr ""
+msgstr "Pfade expandieren und auflösen"
 
 #: ../../library/pathlib.rst:926
 msgid ""
@@ -1246,12 +1791,18 @@ msgid ""
 "by :func:`os.path.expanduser` with ``~`` construct). If the home directory "
 "can't be resolved, :exc:`RuntimeError` is raised."
 msgstr ""
+"Gibt ein neues Pfadobjekt zurück, das das Home-Verzeichnis des Benutzers "
+"darstellt (wie von :func:`os.path.expanduser` mit dem Konstrukt ``~`` "
+"zurückgegeben). Kann das Home-Verzeichnis nicht ermittelt werden, "
+"wird :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/pathlib.rst:932
 msgid ""
 ">>> Path.home()\n"
 "PosixPath('/home/antoine')"
 msgstr ""
+">>> Path.home()\n"
+"PosixPath('/home/antoine')"
 
 #: ../../library/pathlib.rst:940
 msgid ""
@@ -1259,6 +1810,9 @@ msgid ""
 "by :meth:`os.path.expanduser`. If a home directory can't be "
 "resolved, :exc:`RuntimeError` is raised."
 msgstr ""
+"Gibt einen neuen Pfad mit expandierten Konstrukten ``~`` und ``~user`` "
+"zurück, wie von :meth:`os.path.expanduser` zurückgegeben. Kann ein Home-"
+"Verzeichnis nicht ermittelt werden, wird :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/pathlib.rst:946
 msgid ""
@@ -1266,24 +1820,33 @@ msgid ""
 ">>> p.expanduser()\n"
 "PosixPath('/home/eric/films/Monty Python')"
 msgstr ""
+">>> p = PosixPath('~/films/Monty Python')\n"
+">>> p.expanduser()\n"
+"PosixPath('/home/eric/films/Monty Python')"
 
 #: ../../library/pathlib.rst:955
 msgid ""
 "Return a new path object representing the current directory (as returned "
 "by :func:`os.getcwd`)::"
 msgstr ""
+"Gibt ein neues Pfadobjekt zurück, das das aktuelle Verzeichnis darstellt "
+"(wie von :func:`os.getcwd` zurückgegeben)::"
 
 #: ../../library/pathlib.rst:958
 msgid ""
 ">>> Path.cwd()\n"
 "PosixPath('/home/antoine/pathlib')"
 msgstr ""
+">>> Path.cwd()\n"
+"PosixPath('/home/antoine/pathlib')"
 
 #: ../../library/pathlib.rst:964
 msgid ""
 "Make the path absolute, without normalization or resolving symlinks. Returns "
 "a new path object::"
 msgstr ""
+"Macht den Pfad absolut, ohne ihn zu normalisieren oder symbolische Links "
+"aufzulösen. Gibt ein neues Pfadobjekt zurück::"
 
 #: ../../library/pathlib.rst:967
 msgid ""
@@ -1293,12 +1856,19 @@ msgid ""
 ">>> p.absolute()\n"
 "PosixPath('/home/antoine/pathlib/tests')"
 msgstr ""
+">>> p = Path('tests')\n"
+">>> p\n"
+"PosixPath('tests')\n"
+">>> p.absolute()\n"
+"PosixPath('/home/antoine/pathlib/tests')"
 
 #: ../../library/pathlib.rst:976
 msgid ""
 "Make the path absolute, resolving any symlinks.  A new path object is "
 "returned::"
 msgstr ""
+"Macht den Pfad absolut und löst dabei alle symbolischen Links auf. Ein neues "
+"Pfadobjekt wird zurückgegeben::"
 
 #: ../../library/pathlib.rst:979
 msgid ""
@@ -1308,12 +1878,19 @@ msgid ""
 ">>> p.resolve()\n"
 "PosixPath('/home/antoine/pathlib')"
 msgstr ""
+">>> p = Path()\n"
+">>> p\n"
+"PosixPath('.')\n"
+">>> p.resolve()\n"
+"PosixPath('/home/antoine/pathlib')"
 
 #: ../../library/pathlib.rst:985
 msgid ""
 "\"``..``\" components are also eliminated (this is the only method to do "
 "so)::"
 msgstr ""
+"Auch „``..``“-Komponenten werden entfernt (das ist die einzige Methode, die "
+"das tut)::"
 
 #: ../../library/pathlib.rst:987
 msgid ""
@@ -1321,6 +1898,9 @@ msgid ""
 ">>> p.resolve()\n"
 "PosixPath('/home/antoine/pathlib/setup.py')"
 msgstr ""
+">>> p = Path('docs/../setup.py')\n"
+">>> p.resolve()\n"
+"PosixPath('/home/antoine/pathlib/setup.py')"
 
 #: ../../library/pathlib.rst:991
 msgid ""
@@ -1329,10 +1909,15 @@ msgid ""
 "resolved as far as possible and any remainder is appended without checking "
 "whether it exists."
 msgstr ""
+"Existiert ein Pfad nicht oder tritt eine Schleife symbolischer Links auf und "
+"ist *strict* ``True``, wird :exc:`OSError` ausgelöst. Ist *strict* "
+"``False``, wird der Pfad so weit wie möglich aufgelöst, und der Rest wird "
+"angehängt, ohne zu prüfen, ob er existiert."
 
 #: ../../library/pathlib.rst:996
 msgid "The *strict* parameter was added (pre-3.6 behavior is strict)."
 msgstr ""
+"Der Parameter *strict* wurde hinzugefügt (das Verhalten vor 3.6 ist strikt)."
 
 #: ../../library/pathlib.rst:999
 msgid ""
@@ -1340,12 +1925,18 @@ msgid ""
 "strict mode, and no exception is raised in non-strict mode. In previous "
 "versions, :exc:`RuntimeError` is raised no matter the value of *strict*."
 msgstr ""
+"Schleifen symbolischer Links werden wie andere Fehler behandelt: Im strikten "
+"Modus wird :exc:`OSError` ausgelöst, im nicht strikten Modus keine Ausnahme. "
+"In früheren Versionen wurde unabhängig vom Wert von "
+"*strict* :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/pathlib.rst:1007
 msgid ""
 "Return the path to which the symbolic link points (as returned "
 "by :func:`os.readlink`)::"
 msgstr ""
+"Gibt den Pfad zurück, auf den der symbolische Link zeigt (wie "
+"von :func:`os.readlink` zurückgegeben)::"
 
 #: ../../library/pathlib.rst:1010
 msgid ""
@@ -1354,16 +1945,23 @@ msgid ""
 ">>> p.readlink()\n"
 "PosixPath('setup.py')"
 msgstr ""
+">>> p = Path('mylink')\n"
+">>> p.symlink_to('setup.py')\n"
+">>> p.readlink()\n"
+"PosixPath('setup.py')"
 
 #: ../../library/pathlib.rst:1017
 msgid ""
 "Raises :exc:`UnsupportedOperation` if :func:`os.readlink` is not available. "
 "In previous versions, :exc:`NotImplementedError` was raised."
 msgstr ""
+"Löst :exc:`UnsupportedOperation` aus, wenn :func:`os.readlink` nicht "
+"verfügbar ist. In früheren Versionen wurde :exc:`NotImplementedError` "
+"ausgelöst."
 
 #: ../../library/pathlib.rst:1023
 msgid "Querying file type and status"
-msgstr ""
+msgstr "Dateityp und -status abfragen"
 
 #: ../../library/pathlib.rst:1027
 msgid ""
@@ -1371,6 +1969,9 @@ msgid ""
 "now return ``False`` instead of raising an exception for paths that contain "
 "characters unrepresentable at the OS level."
 msgstr ""
+":meth:`~Path.exists`, :meth:`~Path.is_dir`, :meth:`~Path.is_file`, :meth:`~Path.is_mount`, :meth:`~Path.is_symlink`, :meth:`~Path.is_block_device`, :meth:`~Path.is_char_device`, :meth:`~Path.is_fifo`, :meth:`~Path.is_socket` "
+"geben jetzt ``False`` zurück, statt bei Pfaden, die auf Betriebssystemebene "
+"nicht darstellbare Zeichen enthalten, eine Ausnahme auszulösen."
 
 #: ../../library/pathlib.rst:1036
 msgid ""
@@ -1382,6 +1983,13 @@ msgid ""
 "Use :meth:`~Path.stat` to retrieve the file status without suppressing "
 "exceptions."
 msgstr ""
+"Die oben genannten Methoden geben jetzt ``False`` zurück, statt "
+"eine :exc:`OSError`-Ausnahme des Betriebssystems auszulösen. In früheren "
+"Versionen wurden manche Arten von :exc:`OSError`-Ausnahmen ausgelöst und "
+"andere unterdrückt. Das neue Verhalten ist konsistent "
+"mit :func:`os.path.exists`, :func:`os.path.isdir` usw. "
+"Verwende :meth:`~Path.stat`, um den Dateistatus abzurufen, ohne Ausnahmen zu "
+"unterdrücken."
 
 #: ../../library/pathlib.rst:1046
 msgid ""
@@ -1389,12 +1997,18 @@ msgid ""
 "path, like :func:`os.stat`. The result is looked up at each call to this "
 "method."
 msgstr ""
+"Gibt ein :class:`os.stat_result`-Objekt mit Informationen über diesen Pfad "
+"zurück, wie :func:`os.stat`. Das Ergebnis wird bei jedem Aufruf dieser "
+"Methode neu ermittelt."
 
 #: ../../library/pathlib.rst:1049
 msgid ""
 "This method normally follows symlinks; to stat a symlink add the argument "
 "``follow_symlinks=False``, or use :meth:`~Path.lstat`."
 msgstr ""
+"Diese Methode folgt normalerweise symbolischen Links. Um stat für einen "
+"symbolischen Link selbst auszuführen, füge das Argument "
+"``follow_symlinks=False`` hinzu oder verwende :meth:`~Path.lstat`."
 
 #: ../../library/pathlib.rst:1054
 msgid ""
@@ -1404,19 +2018,27 @@ msgid ""
 ">>> p.stat().st_mtime\n"
 "1327883547.852554"
 msgstr ""
+">>> p = Path('setup.py')\n"
+">>> p.stat().st_size\n"
+"956\n"
+">>> p.stat().st_mtime\n"
+"1327883547.852554"
 
 #: ../../library/pathlib.rst:1060 ../../library/pathlib.rst:1092
 #: ../../library/pathlib.rst:1106 ../../library/pathlib.rst:1120
 #: ../../library/pathlib.rst:1769 ../../library/pathlib.rst:1785
 #: ../../library/pathlib.rst:1806
 msgid "The *follow_symlinks* parameter was added."
-msgstr ""
+msgstr "Der Parameter *follow_symlinks* wurde hinzugefügt."
 
 #: ../../library/pathlib.rst:1066
 msgid ""
 "Like :meth:`Path.stat` but, if the path points to a symbolic link, return "
 "the symbolic link's information rather than its target's."
 msgstr ""
+"Wie :meth:`Path.stat`, gibt aber, wenn der Pfad auf einen symbolischen Link "
+"zeigt, die Informationen des symbolischen Links statt die seines Ziels "
+"zurück."
 
 #: ../../library/pathlib.rst:1072
 msgid ""
@@ -1424,12 +2046,19 @@ msgid ""
 "``False`` if the path is invalid, inaccessible or missing. "
 "Use :meth:`Path.stat` to distinguish between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf eine existierende Datei oder ein "
+"existierendes Verzeichnis zeigt, und ``False``, wenn der Pfad ungültig, "
+"nicht zugänglich oder nicht vorhanden ist. Verwende :meth:`Path.stat`, um "
+"zwischen diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1076
 msgid ""
 "This method normally follows symlinks; to check if a symlink exists, add the "
 "argument ``follow_symlinks=False``."
 msgstr ""
+"Diese Methode folgt normalerweise symbolischen Links. Um zu prüfen, ob ein "
+"symbolischer Link existiert, füge das Argument ``follow_symlinks=False`` "
+"hinzu."
 
 #: ../../library/pathlib.rst:1081
 msgid ""
@@ -1444,6 +2073,16 @@ msgid ""
 ">>> Path('nonexistentfile').exists()\n"
 "False"
 msgstr ""
+">>> Path('').exists()  # The current directory.\n"
+"True\n"
+">>> Path('.').exists()\n"
+"True\n"
+">>> Path('setup.py').exists()\n"
+"True\n"
+">>> Path('/etc').exists()\n"
+"True\n"
+">>> Path('nonexistentfile').exists()\n"
+"False"
 
 #: ../../library/pathlib.rst:1098
 msgid ""
@@ -1452,12 +2091,18 @@ msgid ""
 "something other than a regular file. Use :meth:`Path.stat` to distinguish "
 "between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf eine reguläre Datei zeigt. ``False`` "
+"wird zurückgegeben, wenn der Pfad ungültig, nicht zugänglich oder nicht "
+"vorhanden ist oder auf etwas anderes als eine reguläre Datei zeigt. "
+"Verwende :meth:`Path.stat`, um zwischen diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1103
 msgid ""
 "This method normally follows symlinks; to exclude symlinks, add the argument "
 "``follow_symlinks=False``."
 msgstr ""
+"Diese Methode folgt normalerweise symbolischen Links. Um symbolische Links "
+"auszuschließen, füge das Argument ``follow_symlinks=False`` hinzu."
 
 #: ../../library/pathlib.rst:1112
 msgid ""
@@ -1466,12 +2111,19 @@ msgid ""
 "something other than a directory. Use :meth:`Path.stat` to distinguish "
 "between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf ein Verzeichnis zeigt. ``False`` "
+"wird zurückgegeben, wenn der Pfad ungültig, nicht zugänglich oder nicht "
+"vorhanden ist oder auf etwas anderes als ein Verzeichnis zeigt. "
+"Verwende :meth:`Path.stat`, um zwischen diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1117
 msgid ""
 "This method normally follows symlinks; to exclude symlinks to directories, "
 "add the argument ``follow_symlinks=False``."
 msgstr ""
+"Diese Methode folgt normalerweise symbolischen Links. Um symbolische Links "
+"auf Verzeichnisse auszuschließen, füge das Argument "
+"``follow_symlinks=False`` hinzu."
 
 #: ../../library/pathlib.rst:1126
 msgid ""
@@ -1480,12 +2132,19 @@ msgid ""
 "or missing, or if it points to something other than a symbolic link. "
 "Use :meth:`Path.stat` to distinguish between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf einen symbolischen Link zeigt, auch "
+"wenn dieser defekt ist. ``False`` wird zurückgegeben, wenn der Pfad "
+"ungültig, nicht zugänglich oder nicht vorhanden ist oder auf etwas anderes "
+"als einen symbolischen Link zeigt. Verwende :meth:`Path.stat`, um zwischen "
+"diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1134
 msgid ""
 "Return ``True`` if the path points to a junction, and ``False`` for any "
 "other type of file. Currently only Windows supports junctions."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf eine Junction zeigt, und ``False`` "
+"bei jeder anderen Dateiart. Derzeit unterstützt nur Windows Junctions."
 
 #: ../../library/pathlib.rst:1142
 msgid ""
@@ -1498,10 +2157,19 @@ msgid ""
 "letter root (e.g. ``c:\\``), a UNC share (e.g. ``\\\\server\\share``), or a "
 "mounted filesystem directory."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad ein :dfn:`Einhängepunkt` ist: eine "
+"Stelle in einem Dateisystem, an der ein anderes Dateisystem eingehängt "
+"wurde. Unter POSIX prüft die Funktion, ob das übergeordnete Verzeichnis von "
+"*path*, :file:`path/..`, auf einem anderen Gerät liegt als *path* oder "
+"ob :file:`path/..` und *path* auf denselben I-Node auf demselben Gerät "
+"zeigen --- das sollte Einhängepunkte für alle Unix- und POSIX-Varianten "
+"erkennen. Unter Windows gilt als Einhängepunkt die Wurzel eines "
+"Laufwerksbuchstabens (z. B. ``c:\\``), eine UNC-Freigabe (z. B. ``\\"
+"\\server\\share``) oder ein eingehängtes Dateisystemverzeichnis."
 
 #: ../../library/pathlib.rst:1153
 msgid "Windows support was added."
-msgstr ""
+msgstr "Unterstützung für Windows wurde hinzugefügt."
 
 #: ../../library/pathlib.rst:1158
 msgid ""
@@ -1510,6 +2178,10 @@ msgid ""
 "something other than a Unix socket. Use :meth:`Path.stat` to distinguish "
 "between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf einen Unix-Socket zeigt. ``False`` "
+"wird zurückgegeben, wenn der Pfad ungültig, nicht zugänglich oder nicht "
+"vorhanden ist oder auf etwas anderes als einen Unix-Socket zeigt. "
+"Verwende :meth:`Path.stat`, um zwischen diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1166
 msgid ""
@@ -1517,6 +2189,10 @@ msgid ""
 "the path is invalid, inaccessible or missing, or if it points to something "
 "other than a FIFO. Use :meth:`Path.stat` to distinguish between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf ein FIFO zeigt. ``False`` wird "
+"zurückgegeben, wenn der Pfad ungültig, nicht zugänglich oder nicht vorhanden "
+"ist oder auf etwas anderes als ein FIFO zeigt. Verwende :meth:`Path.stat`, "
+"um zwischen diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1174
 msgid ""
@@ -1525,6 +2201,10 @@ msgid ""
 "something other than a block device. Use :meth:`Path.stat` to distinguish "
 "between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf ein Blockgerät zeigt. ``False`` wird "
+"zurückgegeben, wenn der Pfad ungültig, nicht zugänglich oder nicht vorhanden "
+"ist oder auf etwas anderes als ein Blockgerät zeigt. "
+"Verwende :meth:`Path.stat`, um zwischen diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1182
 msgid ""
@@ -1533,6 +2213,10 @@ msgid ""
 "something other than a character device. Use :meth:`Path.stat` to "
 "distinguish between these cases."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad auf ein Zeichengerät zeigt. ``False`` "
+"wird zurückgegeben, wenn der Pfad ungültig, nicht zugänglich oder nicht "
+"vorhanden ist oder auf etwas anderes als ein Zeichengerät zeigt. "
+"Verwende :meth:`Path.stat`, um zwischen diesen Fällen zu unterscheiden."
 
 #: ../../library/pathlib.rst:1190
 msgid ""
@@ -1540,12 +2224,17 @@ msgid ""
 "be either a Path object, or a string.  The semantics are similar "
 "to :func:`os.path.samefile` and :func:`os.path.samestat`."
 msgstr ""
+"Gibt zurück, ob dieser Pfad auf dieselbe Datei zeigt wie *other_path*, der "
+"entweder ein Path-Objekt oder ein String sein kann. Die Semantik "
+"ähnelt :func:`os.path.samefile` und :func:`os.path.samestat`."
 
 #: ../../library/pathlib.rst:1194
 msgid ""
 "An :exc:`OSError` can be raised if either file cannot be accessed for some "
 "reason."
 msgstr ""
+"Kann auf eine der beiden Dateien aus irgendeinem Grund nicht zugegriffen "
+"werden, kann :exc:`OSError` ausgelöst werden."
 
 #: ../../library/pathlib.rst:1199
 msgid ""
@@ -1556,6 +2245,12 @@ msgid ""
 ">>> p.samefile('spam')\n"
 "True"
 msgstr ""
+">>> p = Path('spam')\n"
+">>> q = Path('eggs')\n"
+">>> p.samefile(q)\n"
+"False\n"
+">>> p.samefile('spam')\n"
+"True"
 
 #: ../../library/pathlib.rst:1211
 msgid ""
@@ -1564,6 +2259,10 @@ msgid ""
 "help reduce the number of system calls needed when switching on file type. "
 "For example::"
 msgstr ""
+"Ein :class:`~pathlib.types.PathInfo`-Objekt, das das Abfragen von "
+"Dateitypinformationen unterstützt. Das Objekt stellt Methoden bereit, die "
+"ihre Ergebnisse zwischenspeichern, was die Anzahl nötiger Systemaufrufe beim "
+"Verzweigen nach Dateityp verringern kann. Zum Beispiel::"
 
 #: ../../library/pathlib.rst:1216
 msgid ""
@@ -1579,6 +2278,17 @@ msgid ""
 "...\n"
 "directory"
 msgstr ""
+">>> p = Path('src')\n"
+">>> if p.info.is_symlink():\n"
+"...     print('symlink')\n"
+"... elif p.info.is_dir():\n"
+"...     print('directory')\n"
+"... elif p.info.exists():\n"
+"...     print('something else')\n"
+"... else:\n"
+"...     print('not found')\n"
+"...\n"
+"directory"
 
 #: ../../library/pathlib.rst:1228
 msgid ""
@@ -1587,6 +2297,10 @@ msgid ""
 "the parent directory. Merely accessing :attr:`Path.info` does not perform "
 "any filesystem queries."
 msgstr ""
+"Wurde der Pfad von :meth:`Path.iterdir` erzeugt, wird dieses Attribut mit "
+"einigen Informationen zum Dateityp initialisiert, die beim Durchsuchen des "
+"übergeordneten Verzeichnisses gewonnen wurden. Der bloße Zugriff "
+"auf :attr:`Path.info` führt keine Dateisystemabfragen durch."
 
 #: ../../library/pathlib.rst:1233
 msgid ""
@@ -1596,16 +2310,23 @@ msgid ""
 "instead you can create a new path object with an empty info cache via ``p = "
 "Path(p)``."
 msgstr ""
+"Um aktuelle Informationen abzurufen, rufst du am "
+"besten :meth:`Path.is_dir`, :meth:`~Path.is_file` "
+"und :meth:`~Path.is_symlink` statt der Methoden dieses Attributs auf. Der "
+"Cache lässt sich nicht zurücksetzen. Stattdessen kannst du mit ``p = "
+"Path(p)`` ein neues Pfadobjekt mit leerem Info-Cache erzeugen."
 
 #: ../../library/pathlib.rst:1242
 msgid "Reading and writing files"
-msgstr ""
+msgstr "Dateien lesen und schreiben"
 
 #: ../../library/pathlib.rst:1247
 msgid ""
 "Open the file pointed to by the path, like the built-in :func:`open` "
 "function does::"
 msgstr ""
+"Öffnet die Datei, auf die der Pfad zeigt, wie die integrierte "
+"Funktion :func:`open`::"
 
 #: ../../library/pathlib.rst:1250
 msgid ""
@@ -1615,10 +2336,17 @@ msgid ""
 "...\n"
 "'#!/usr/bin/env python3\\n'"
 msgstr ""
+">>> p = Path('setup.py')\n"
+">>> with p.open() as f:\n"
+"...     f.readline()\n"
+"...\n"
+"'#!/usr/bin/env python3\\n'"
 
 #: ../../library/pathlib.rst:1259
 msgid "Return the decoded contents of the pointed-to file as a string::"
 msgstr ""
+"Gibt den dekodierten Inhalt der Datei, auf die der Pfad zeigt, als String "
+"zurück::"
 
 #: ../../library/pathlib.rst:1261 ../../library/pathlib.rst:1294
 msgid ""
@@ -1628,20 +2356,29 @@ msgid ""
 ">>> p.read_text()\n"
 "'Text file contents'"
 msgstr ""
+">>> p = Path('my_text_file')\n"
+">>> p.write_text('Text file contents')\n"
+"18\n"
+">>> p.read_text()\n"
+"'Text file contents'"
 
 #: ../../library/pathlib.rst:1267
 msgid ""
 "The file is opened and then closed. The optional parameters have the same "
 "meaning as in :func:`open`."
 msgstr ""
+"Die Datei wird geöffnet und dann geschlossen. Die optionalen Parameter haben "
+"dieselbe Bedeutung wie bei :func:`open`."
 
 #: ../../library/pathlib.rst:1272 ../../library/pathlib.rst:1305
 msgid "The *newline* parameter was added."
-msgstr ""
+msgstr "Der Parameter *newline* wurde hinzugefügt."
 
 #: ../../library/pathlib.rst:1278
 msgid "Return the binary contents of the pointed-to file as a bytes object::"
 msgstr ""
+"Gibt den binären Inhalt der Datei, auf die der Pfad zeigt, als bytes-Objekt "
+"zurück::"
 
 #: ../../library/pathlib.rst:1280 ../../library/pathlib.rst:1314
 msgid ""
@@ -1651,38 +2388,51 @@ msgid ""
 ">>> p.read_bytes()\n"
 "b'Binary file contents'"
 msgstr ""
+">>> p = Path('my_binary_file')\n"
+">>> p.write_bytes(b'Binary file contents')\n"
+"20\n"
+">>> p.read_bytes()\n"
+"b'Binary file contents'"
 
 #: ../../library/pathlib.rst:1291
 msgid ""
 "Open the file pointed to in text mode, write *data* to it, and close the "
 "file::"
 msgstr ""
+"Öffnet die Datei, auf die der Pfad zeigt, im Textmodus, schreibt *data* "
+"hinein und schließt die Datei::"
 
 #: ../../library/pathlib.rst:1300
 msgid ""
 "An existing file of the same name is overwritten. The optional parameters "
 "have the same meaning as in :func:`open`."
 msgstr ""
+"Eine bestehende Datei mit demselben Namen wird überschrieben. Die optionalen "
+"Parameter haben dieselbe Bedeutung wie bei :func:`open`."
 
 #: ../../library/pathlib.rst:1311
 msgid ""
 "Open the file pointed to in bytes mode, write *data* to it, and close the "
 "file::"
 msgstr ""
+"Öffnet die Datei, auf die der Pfad zeigt, im Byte-Modus, schreibt *data* "
+"hinein und schließt die Datei::"
 
 #: ../../library/pathlib.rst:1320
 msgid "An existing file of the same name is overwritten."
-msgstr ""
+msgstr "Eine bestehende Datei mit demselben Namen wird überschrieben."
 
 #: ../../library/pathlib.rst:1326
 msgid "Reading directories"
-msgstr ""
+msgstr "Verzeichnisse lesen"
 
 #: ../../library/pathlib.rst:1330
 msgid ""
 "When the path points to a directory, yield path objects of the directory "
 "contents::"
 msgstr ""
+"Zeigt der Pfad auf ein Verzeichnis, werden Pfadobjekte für den Inhalt des "
+"Verzeichnisses geliefert::"
 
 #: ../../library/pathlib.rst:1333
 msgid ""
@@ -1697,6 +2447,16 @@ msgid ""
 "PosixPath('docs/_static')\n"
 "PosixPath('docs/Makefile')"
 msgstr ""
+">>> p = Path('docs')\n"
+">>> for child in p.iterdir(): child\n"
+"...\n"
+"PosixPath('docs/conf.py')\n"
+"PosixPath('docs/_templates')\n"
+"PosixPath('docs/make.bat')\n"
+"PosixPath('docs/index.rst')\n"
+"PosixPath('docs/_build')\n"
+"PosixPath('docs/_static')\n"
+"PosixPath('docs/Makefile')"
 
 #: ../../library/pathlib.rst:1344
 msgid ""
@@ -1705,18 +2465,28 @@ msgid ""
 "directory after creating the iterator, it is unspecified whether a path "
 "object for that file is included."
 msgstr ""
+"Die Kindelemente werden in beliebiger Reihenfolge geliefert, und die "
+"besonderen Einträge ``'.'`` und ``'..'`` sind nicht enthalten. Wird nach dem "
+"Erzeugen des Iterators eine Datei aus dem Verzeichnis entfernt oder "
+"hinzugefügt, ist nicht festgelegt, ob ein Pfadobjekt für diese Datei "
+"enthalten ist."
 
 #: ../../library/pathlib.rst:1349
 msgid ""
 "If the path is not a directory or otherwise inaccessible, :exc:`OSError` is "
 "raised."
 msgstr ""
+"Ist der Pfad kein Verzeichnis oder anderweitig nicht zugänglich, "
+"wird :exc:`OSError` ausgelöst."
 
 #: ../../library/pathlib.rst:1355
 msgid ""
 "Glob the given relative *pattern* in the directory represented by this path, "
 "yielding all matching files (of any kind)::"
 msgstr ""
+"Wendet das angegebene relative Glob-Muster *pattern* in dem durch diesen "
+"Pfad dargestellten Verzeichnis an und liefert alle passenden Dateien (jeder "
+"Art)::"
 
 #: ../../library/pathlib.rst:1358
 msgid ""
@@ -1732,12 +2502,25 @@ msgid ""
 " PosixPath('setup.py'),\n"
 " PosixPath('test_pathlib.py')]"
 msgstr ""
+">>> sorted(Path('.').glob('*.py'))\n"
+"[PosixPath('pathlib.py'), PosixPath('setup.py'), "
+"PosixPath('test_pathlib.py')]\n"
+">>> sorted(Path('.').glob('*/*.py'))\n"
+"[PosixPath('docs/conf.py')]\n"
+">>> sorted(Path('.').glob('**/*.py'))\n"
+"[PosixPath('build/lib/pathlib.py'),\n"
+" PosixPath('docs/conf.py'),\n"
+" PosixPath('pathlib.py'),\n"
+" PosixPath('setup.py'),\n"
+" PosixPath('test_pathlib.py')]"
 
 #: ../../library/pathlib.rst:1370 ../../library/pathlib.rst:1413
 msgid ""
 "The paths are returned in no particular order. If you need a specific order, "
 "sort the results."
 msgstr ""
+"Die Pfade werden in keiner bestimmten Reihenfolge zurückgegeben. Brauchst du "
+"eine bestimmte Reihenfolge, sortiere die Ergebnisse."
 
 #: ../../library/pathlib.rst:1376
 msgid ""
@@ -1746,6 +2529,12 @@ msgid ""
 "typically, case-sensitive on POSIX, and case-insensitive on Windows. Set "
 "*case_sensitive* to ``True`` or ``False`` to override this behaviour."
 msgstr ""
+"Standardmäßig oder wenn das reine Schlüsselwortargument *case_sensitive* auf "
+"``None`` gesetzt ist, vergleicht diese Methode Pfade nach "
+"plattformspezifischen Regeln zur Groß-/Kleinschreibung: typischerweise unter "
+"POSIX mit und unter Windows ohne Beachtung der Groß-/Kleinschreibung. Setze "
+"*case_sensitive* auf ``True`` oder ``False``, um dieses Verhalten zu "
+"überschreiben."
 
 #: ../../library/pathlib.rst:1381
 msgid ""
@@ -1753,6 +2542,10 @@ msgid ""
 "``False``, this method follows symlinks except when expanding \"``**``\" "
 "wildcards. Set *recurse_symlinks* to ``True`` to always follow symlinks."
 msgstr ""
+"Standardmäßig oder wenn das reine Schlüsselwortargument *recurse_symlinks* "
+"auf ``False`` gesetzt ist, folgt diese Methode symbolischen Links, außer "
+"beim Expandieren von „``**``“-Platzhaltern. Setze *recurse_symlinks* auf "
+"``True``, um symbolischen Links immer zu folgen."
 
 #: ../../library/pathlib.rst:1386 ../../library/pathlib.rst:1417
 msgid ""
@@ -1760,16 +2553,21 @@ msgid ""
 "suppressed. This includes :exc:`PermissionError` when accessing directories "
 "without read permission."
 msgstr ""
+"Alle beim Durchsuchen des Dateisystems ausgelösten :exc:`OSError`-Ausnahmen "
+"werden unterdrückt. Dazu gehört :exc:`PermissionError` beim Zugriff auf "
+"Verzeichnisse ohne Leseberechtigung."
 
 #: ../../library/pathlib.rst:1390
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``pathlib.Path.glob`` with "
 "arguments ``self``, ``pattern``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``pathlib.Path.glob`` mit den "
+"Argumenten ``self``, ``pattern`` aus."
 
 #: ../../library/pathlib.rst:1395 ../../library/pathlib.rst:1429
 msgid "The *recurse_symlinks* parameter was added."
-msgstr ""
+msgstr "Der Parameter *recurse_symlinks* wurde hinzugefügt."
 
 #: ../../library/pathlib.rst:1401
 msgid ""
@@ -1777,28 +2575,39 @@ msgid ""
 "suppressed. In previous versions, such exceptions are suppressed in many "
 "cases, but not all."
 msgstr ""
+"Alle beim Durchsuchen des Dateisystems ausgelösten :exc:`OSError`-Ausnahmen "
+"werden unterdrückt. In früheren Versionen wurden solche Ausnahmen in vielen, "
+"aber nicht allen Fällen unterdrückt."
 
 #: ../../library/pathlib.rst:1409
 msgid ""
 "Glob the given relative *pattern* recursively.  This is like "
 "calling :func:`Path.glob` with \"``**/``\" added in front of the *pattern*."
 msgstr ""
+"Wendet das angegebene relative Glob-Muster *pattern* rekursiv an. Das ist "
+"wie ein Aufruf von :func:`Path.glob` mit vorangestelltem „``**/``“ vor "
+"*pattern*."
 
 #: ../../library/pathlib.rst:1422
 msgid ":ref:`pathlib-pattern-language` and :meth:`Path.glob` documentation."
 msgstr ""
+"Dokumentation zu :ref:`pathlib-pattern-language` und :meth:`Path.glob`."
 
 #: ../../library/pathlib.rst:1424
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``pathlib.Path.rglob`` with "
 "arguments ``self``, ``pattern``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``pathlib.Path.rglob`` mit den "
+"Argumenten ``self``, ``pattern`` aus."
 
 #: ../../library/pathlib.rst:1438
 msgid ""
 "Generate the file names in a directory tree by walking the tree either top-"
 "down or bottom-up."
 msgstr ""
+"Erzeugt die Dateinamen in einem Verzeichnisbaum, indem der Baum entweder von "
+"oben nach unten oder von unten nach oben durchlaufen wird."
 
 #: ../../library/pathlib.rst:1441
 msgid ""
@@ -1806,6 +2615,9 @@ msgid ""
 "but excluding '.' and '..'), the method yields a 3-tuple of ``(dirpath, "
 "dirnames, filenames)``."
 msgstr ""
+"Für jedes Verzeichnis im Verzeichnisbaum mit Wurzel *self* (einschließlich "
+"*self*, aber ohne '.' und '..') liefert die Methode ein 3-Tupel ``(dirpath, "
+"dirnames, filenames)``."
 
 #: ../../library/pathlib.rst:1445
 msgid ""
@@ -1816,6 +2628,13 @@ msgid ""
 "begins with *self*) to a file or directory in *dirpath*, do ``dirpath / "
 "name``. Whether or not the lists are sorted is file system-dependent."
 msgstr ""
+"*dirpath* ist ein :class:`Path` zum gerade durchlaufenen Verzeichnis, "
+"*dirnames* ist eine Liste von Strings mit den Namen der Unterverzeichnisse "
+"in *dirpath* (ohne ``'.'`` und ``'..'``), und *filenames* ist eine Liste von "
+"Strings mit den Namen der Dateien in *dirpath*, die keine Verzeichnisse "
+"sind. Um einen vollständigen Pfad (der mit *self* beginnt) zu einer Datei "
+"oder einem Verzeichnis in *dirpath* zu erhalten, verwende ``dirpath / "
+"name``. Ob die Listen sortiert sind, hängt vom Dateisystem ab."
 
 #: ../../library/pathlib.rst:1453
 msgid ""
@@ -1827,6 +2646,14 @@ msgid ""
 "*top_down*, the list of subdirectories is retrieved before the triples for "
 "the directory and its subdirectories are walked."
 msgstr ""
+"Ist das optionale Argument *top_down* wahr (Standard), wird das Tripel für "
+"ein Verzeichnis vor den Tripeln seiner Unterverzeichnisse erzeugt "
+"(Verzeichnisse werden von oben nach unten durchlaufen). Ist *top_down* "
+"falsch, wird das Tripel für ein Verzeichnis nach den Tripeln aller seiner "
+"Unterverzeichnisse erzeugt (Verzeichnisse werden von unten nach oben "
+"durchlaufen). Unabhängig vom Wert von *top_down* wird die Liste der "
+"Unterverzeichnisse abgerufen, bevor die Tripel für das Verzeichnis und seine "
+"Unterverzeichnisse durchlaufen werden."
 
 #: ../../library/pathlib.rst:1461
 msgid ""
@@ -1841,6 +2668,16 @@ msgid ""
 "directories in *dirnames* have already been generated by the time *dirnames* "
 "is yielded to the caller."
 msgstr ""
+"Ist *top_down* wahr, kann der Aufrufer die Liste *dirnames* an Ort und "
+"Stelle ändern (zum Beispiel mit :keyword:`del` oder Slice-Zuweisung), "
+"und :meth:`Path.walk` steigt nur in die Unterverzeichnisse ab, deren Namen "
+"in *dirnames* verbleiben. So lässt sich die Suche beschneiden, eine "
+"bestimmte Besuchsreihenfolge erzwingen oder :meth:`Path.walk` sogar über "
+"Verzeichnisse informieren, die der Aufrufer erzeugt oder umbenennt, bevor "
+"er :meth:`Path.walk` fortsetzt. Ist *top_down* falsch, hat das Ändern von "
+"*dirnames* keine Wirkung auf das Verhalten von :meth:`Path.walk`, da die "
+"Verzeichnisse in *dirnames* bereits erzeugt wurden, wenn *dirnames* an den "
+"Aufrufer geliefert wird."
 
 #: ../../library/pathlib.rst:1471
 msgid ""
@@ -1850,6 +2687,12 @@ msgid ""
 "error to continue the walk or re-raise it to stop the walk. Note that the "
 "filename is available as the ``filename`` attribute of the exception object."
 msgstr ""
+"Standardmäßig werden Fehler von :func:`os.scandir` ignoriert. Wird das "
+"optionale Argument *on_error* angegeben, sollte es ein aufrufbares Objekt "
+"sein. Es wird mit einem Argument aufgerufen, einer :exc:`OSError`-Instanz. "
+"Das aufrufbare Objekt kann den Fehler behandeln, um das Durchlaufen "
+"fortzusetzen, oder ihn erneut auslösen, um es abzubrechen. Beachte, dass der "
+"Dateiname als Attribut ``filename`` des Ausnahmeobjekts verfügbar ist."
 
 #: ../../library/pathlib.rst:1477
 msgid ""
@@ -1859,6 +2702,11 @@ msgid ""
 "their targets, and consequently visit directories pointed to by symlinks "
 "(where supported)."
 msgstr ""
+"Standardmäßig folgt :meth:`Path.walk` symbolischen Links nicht, sondern fügt "
+"sie der Liste *filenames* hinzu. Setze *follow_symlinks* auf wahr, um "
+"symbolische Links aufzulösen und sie je nach Ziel in *dirnames* und "
+"*filenames* einzuordnen und folglich auch Verzeichnisse zu besuchen, auf die "
+"symbolische Links zeigen (sofern unterstützt)."
 
 #: ../../library/pathlib.rst:1484
 msgid ""
@@ -1867,6 +2715,10 @@ msgid ""
 "itself. :meth:`Path.walk` does not keep track of the directories it has "
 "already visited."
 msgstr ""
+"Beachte, dass das Setzen von *follow_symlinks* auf wahr zu einer "
+"Endlosrekursion führen kann, wenn ein Link auf ein ihm übergeordnetes "
+"Verzeichnis zeigt. :meth:`Path.walk` merkt sich nicht, welche Verzeichnisse "
+"es bereits besucht hat."
 
 #: ../../library/pathlib.rst:1489
 msgid ""
@@ -1876,18 +2728,27 @@ msgid ""
 "try to descend into it. To prevent such behavior, remove directories from "
 "*dirnames* as appropriate."
 msgstr ""
+":meth:`Path.walk` nimmt an, dass die durchlaufenen Verzeichnisse während der "
+"Ausführung nicht geändert werden. Wurde zum Beispiel ein Verzeichnis aus "
+"*dirnames* durch einen symbolischen Link ersetzt und ist *follow_symlinks* "
+"falsch, versucht :meth:`Path.walk` trotzdem, hineinzusteigen. Um das zu "
+"verhindern, entferne Verzeichnisse bei Bedarf aus *dirnames*."
 
 #: ../../library/pathlib.rst:1497
 msgid ""
 "Unlike :func:`os.walk`, :meth:`Path.walk` lists symlinks to directories in "
 "*filenames* if *follow_symlinks* is false."
 msgstr ""
+"Anders als :func:`os.walk` listet :meth:`Path.walk` symbolische Links auf "
+"Verzeichnisse in *filenames* auf, wenn *follow_symlinks* falsch ist."
 
 #: ../../library/pathlib.rst:1500
 msgid ""
 "This example displays the number of bytes used by all files in each "
 "directory, while ignoring ``__pycache__`` directories::"
 msgstr ""
+"Dieses Beispiel zeigt die Anzahl der Bytes aller Dateien in jedem "
+"Verzeichnis an und ignoriert dabei ``__pycache__``-Verzeichnisse::"
 
 #: ../../library/pathlib.rst:1503
 msgid ""
@@ -1905,6 +2766,19 @@ msgid ""
 "  if '__pycache__' in dirs:\n"
 "        dirs.remove('__pycache__')"
 msgstr ""
+"from pathlib import Path\n"
+"for root, dirs, files in Path(\"cpython/Lib/"
+"concurrent\").walk(on_error=print):\n"
+"  print(\n"
+"      root,\n"
+"      \"consumes\",\n"
+"      sum((root / file).stat().st_size for file in files),\n"
+"      \"bytes in\",\n"
+"      len(files),\n"
+"      \"non-directory files\"\n"
+"  )\n"
+"  if '__pycache__' in dirs:\n"
+"        dirs.remove('__pycache__')"
 
 #: ../../library/pathlib.rst:1516
 msgid ""
@@ -1912,6 +2786,10 @@ msgid ""
 "Walking the tree bottom-up is essential as :func:`rmdir` doesn't allow "
 "deleting a directory before it is empty::"
 msgstr ""
+"Das nächste Beispiel ist eine einfache Implementierung "
+"von :func:`shutil.rmtree`. Den Baum von unten nach oben zu durchlaufen, ist "
+"unerlässlich, da :func:`rmdir` das Löschen eines Verzeichnisses erst "
+"erlaubt, wenn es leer ist::"
 
 #: ../../library/pathlib.rst:1520
 msgid ""
@@ -1924,10 +2802,18 @@ msgid ""
 "    for name in dirs:\n"
 "        (root / name).rmdir()"
 msgstr ""
+"# Delete everything reachable from the directory \"top\".\n"
+"# CAUTION:  This is dangerous! For example, if top == Path('/'),\n"
+"# it could delete all of your files.\n"
+"for root, dirs, files in top.walk(top_down=False):\n"
+"    for name in files:\n"
+"        (root / name).unlink()\n"
+"    for name in dirs:\n"
+"        (root / name).rmdir()"
 
 #: ../../library/pathlib.rst:1533
 msgid "Creating files and directories"
-msgstr ""
+msgstr "Dateien und Verzeichnisse erzeugen"
 
 #: ../../library/pathlib.rst:1537
 msgid ""
@@ -1937,12 +2823,19 @@ msgid ""
 "(and its modification time is updated to the current time), "
 "otherwise :exc:`FileExistsError` is raised."
 msgstr ""
+"Erzeugt eine Datei unter diesem Pfad. Wird *mode* angegeben, wird es mit dem "
+"``umask``-Wert des Prozesses kombiniert, um Dateimodus und Zugriffsflags zu "
+"bestimmen. Existiert die Datei bereits, ist die Funktion erfolgreich, wenn "
+"*exist_ok* wahr ist (und ihre Änderungszeit wird auf die aktuelle Zeit "
+"gesetzt), andernfalls wird :exc:`FileExistsError` ausgelöst."
 
 #: ../../library/pathlib.rst:1544
 msgid ""
 "The :meth:`~Path.open`, :meth:`~Path.write_text` "
 "and :meth:`~Path.write_bytes` methods are often used to create files."
 msgstr ""
+"Die Methoden :meth:`~Path.open`, :meth:`~Path.write_text` "
+"und :meth:`~Path.write_bytes` werden oft zum Erzeugen von Dateien verwendet."
 
 #: ../../library/pathlib.rst:1551
 msgid ""
@@ -1950,6 +2843,10 @@ msgid ""
 "combined with the process's ``umask`` value to determine the file mode and "
 "access flags.  If the path already exists, :exc:`FileExistsError` is raised."
 msgstr ""
+"Erzeugt ein neues Verzeichnis unter diesem Pfad. Wird *mode* angegeben, wird "
+"es mit dem ``umask``-Wert des Prozesses kombiniert, um Dateimodus und "
+"Zugriffsflags zu bestimmen. Existiert der Pfad bereits, "
+"wird :exc:`FileExistsError` ausgelöst."
 
 #: ../../library/pathlib.rst:1556
 msgid ""
@@ -1957,6 +2854,9 @@ msgid ""
 "needed; they are created with the default permissions without taking *mode* "
 "into account (mimicking the POSIX ``mkdir -p`` command)."
 msgstr ""
+"Ist *parents* wahr, werden fehlende übergeordnete Verzeichnisse dieses Pfads "
+"bei Bedarf erzeugt. Sie werden mit den Standardberechtigungen erzeugt, ohne "
+"*mode* zu berücksichtigen (wie der POSIX-Befehl ``mkdir -p``)."
 
 #: ../../library/pathlib.rst:1560
 msgid ""
@@ -1966,18 +2866,27 @@ msgid ""
 "directories are created with the default permissions (also subject to the "
 "umask)."
 msgstr ""
+"Ist *parent_mode* nicht ``None``, wird es als Modus für alle neu erzeugten "
+"Zwischenverzeichnisse verwendet, wenn *parents* wahr ist. Wie *mode* wird es "
+"mit dem ``umask``-Wert des Prozesses kombiniert. Andernfalls werden "
+"Zwischenverzeichnisse mit den Standardberechtigungen erzeugt (ebenfalls "
+"abhängig von der umask)."
 
 #: ../../library/pathlib.rst:1566
 msgid ""
 "If *parents* is false (the default), a missing parent "
 "raises :exc:`FileNotFoundError`."
 msgstr ""
+"Ist *parents* falsch (Standard), löst ein fehlendes übergeordnetes "
+"Verzeichnis :exc:`FileNotFoundError` aus."
 
 #: ../../library/pathlib.rst:1569
 msgid ""
 "If *exist_ok* is false (the default), :exc:`FileExistsError` is raised if "
 "the target directory already exists."
 msgstr ""
+"Ist *exist_ok* falsch (Standard), wird :exc:`FileExistsError` ausgelöst, "
+"wenn das Zielverzeichnis bereits existiert."
 
 #: ../../library/pathlib.rst:1572
 msgid ""
@@ -1985,18 +2894,21 @@ msgid ""
 "given path already exists in the file system and is not a directory (same "
 "behavior as the POSIX ``mkdir -p`` command)."
 msgstr ""
+"Ist *exist_ok* wahr, wird :exc:`FileExistsError` nur ausgelöst, wenn der "
+"angegebene Pfad bereits im Dateisystem existiert und kein Verzeichnis ist "
+"(dasselbe Verhalten wie der POSIX-Befehl ``mkdir -p``)."
 
 #: ../../library/pathlib.rst:1576
 msgid "The *exist_ok* parameter was added."
-msgstr ""
+msgstr "Der Parameter *exist_ok* wurde hinzugefügt."
 
 #: ../../library/pathlib.rst:1579
 msgid "The *parent_mode* parameter."
-msgstr ""
+msgstr "Der Parameter *parent_mode*."
 
 #: ../../library/pathlib.rst:1585
 msgid "Make this path a symbolic link pointing to *target*."
-msgstr ""
+msgstr "Macht diesen Pfad zu einem symbolischen Link, der auf *target* zeigt."
 
 #: ../../library/pathlib.rst:1587
 msgid ""
@@ -2006,6 +2918,12 @@ msgid ""
 "a directory if *target_is_directory* is true or a file symlink (the default) "
 "otherwise.  On non-Windows platforms, *target_is_directory* is ignored."
 msgstr ""
+"Unter Windows stellt ein symbolischer Link entweder eine Datei oder ein "
+"Verzeichnis dar und passt sich nicht dynamisch an das Ziel an. Ist das Ziel "
+"vorhanden, wird der Typ des symbolischen Links passend erzeugt. Andernfalls "
+"wird der symbolische Link als Verzeichnis erzeugt, wenn "
+"*target_is_directory* wahr ist, sonst als Datei-Link (Standard). Auf anderen "
+"Plattformen als Windows wird *target_is_directory* ignoriert."
 
 #: ../../library/pathlib.rst:1595
 msgid ""
@@ -2018,42 +2936,61 @@ msgid ""
 ">>> p.lstat().st_size\n"
 "8"
 msgstr ""
+">>> p = Path('mylink')\n"
+">>> p.symlink_to('setup.py')\n"
+">>> p.resolve()\n"
+"PosixPath('/home/antoine/pathlib/setup.py')\n"
+">>> p.stat().st_size\n"
+"956\n"
+">>> p.lstat().st_size\n"
+"8"
 
 #: ../../library/pathlib.rst:1605
 msgid ""
 "The order of arguments (link, target) is the reverse of :func:`os.symlink`'s."
 msgstr ""
+"Die Reihenfolge der Argumente (link, target) ist umgekehrt wie "
+"bei :func:`os.symlink`."
 
 #: ../../library/pathlib.rst:1608
 msgid ""
 "Raises :exc:`UnsupportedOperation` if :func:`os.symlink` is not available. "
 "In previous versions, :exc:`NotImplementedError` was raised."
 msgstr ""
+"Löst :exc:`UnsupportedOperation` aus, wenn :func:`os.symlink` nicht "
+"verfügbar ist. In früheren Versionen wurde :exc:`NotImplementedError` "
+"ausgelöst."
 
 #: ../../library/pathlib.rst:1615
 msgid "Make this path a hard link to the same file as *target*."
-msgstr ""
+msgstr "Macht diesen Pfad zu einem Hardlink auf dieselbe Datei wie *target*."
 
 #: ../../library/pathlib.rst:1618
 msgid ""
 "The order of arguments (link, target) is the reverse of :func:`os.link`'s."
 msgstr ""
+"Die Reihenfolge der Argumente (link, target) ist umgekehrt wie "
+"bei :func:`os.link`."
 
 #: ../../library/pathlib.rst:1623
 msgid ""
 "Raises :exc:`UnsupportedOperation` if :func:`os.link` is not available. In "
 "previous versions, :exc:`NotImplementedError` was raised."
 msgstr ""
+"Löst :exc:`UnsupportedOperation` aus, wenn :func:`os.link` nicht verfügbar "
+"ist. In früheren Versionen wurde :exc:`NotImplementedError` ausgelöst."
 
 #: ../../library/pathlib.rst:1629
 msgid "Copying, moving and deleting"
-msgstr ""
+msgstr "Kopieren, Verschieben und Löschen"
 
 #: ../../library/pathlib.rst:1633
 msgid ""
 "Copy this file or directory tree to the given *target*, and return a "
 "new :class:`!Path` instance pointing to *target*."
 msgstr ""
+"Kopiert diese Datei oder diesen Verzeichnisbaum nach *target* und gibt eine "
+"neue :class:`!Path`-Instanz zurück, die auf *target* zeigt."
 
 #: ../../library/pathlib.rst:1636
 msgid ""
@@ -2062,6 +2999,10 @@ msgid ""
 "default), the symlink's target is copied. Otherwise, the symlink is "
 "recreated at the destination."
 msgstr ""
+"Ist die Quelle eine Datei, wird das Ziel ersetzt, wenn es eine bestehende "
+"Datei ist. Ist die Quelle ein symbolischer Link und *follow_symlinks* wahr "
+"(Standard), wird das Ziel des symbolischen Links kopiert. Andernfalls wird "
+"der symbolische Link am Zielort neu erzeugt."
 
 #: ../../library/pathlib.rst:1641
 msgid ""
@@ -2072,6 +3013,13 @@ msgid ""
 "argument has no effect when copying files on Windows (where metadata is "
 "always preserved)."
 msgstr ""
+"Ist *preserve_metadata* falsch (Standard), wird nur das Kopieren von "
+"Verzeichnisstrukturen und Dateidaten garantiert. Setze *preserve_metadata* "
+"auf wahr, um sicherzustellen, dass Datei- und Verzeichnisberechtigungen, "
+"Flags, Zeitpunkte des letzten Zugriffs und der letzten Änderung sowie "
+"erweiterte Attribute kopiert werden, sofern unterstützt. Beim Kopieren von "
+"Dateien unter Windows hat dieses Argument keine Wirkung (dort bleiben "
+"Metadaten immer erhalten)."
 
 #: ../../library/pathlib.rst:1649
 msgid ""
@@ -2079,6 +3027,9 @@ msgid ""
 "performs a lightweight copy, where data blocks are only copied when "
 "modified. This is known as copy-on-write."
 msgstr ""
+"Sofern Betriebssystem und Dateisystem es unterstützen, führt diese Methode "
+"eine leichtgewichtige Kopie durch, bei der Datenblöcke erst beim Ändern "
+"kopiert werden. Das nennt man Copy-on-Write."
 
 #: ../../library/pathlib.rst:1659
 msgid ""
@@ -2087,6 +3038,10 @@ msgid ""
 "to :meth:`Path.copy`. Returns a new :class:`!Path` instance pointing to the "
 "copy."
 msgstr ""
+"Kopiert diese Datei oder diesen Verzeichnisbaum in das angegebene "
+"Verzeichnis *target_dir*, das ein bestehendes Verzeichnis sein sollte. "
+"Andere Argumente werden genauso behandelt wie bei :meth:`Path.copy`. Gibt "
+"eine neue :class:`!Path`-Instanz zurück, die auf die Kopie zeigt."
 
 #: ../../library/pathlib.rst:1669
 msgid ""
@@ -2096,6 +3051,12 @@ msgid ""
 "permission. On Windows, if *target* exists, :exc:`FileExistsError` will be "
 "raised. *target* can be either a string or another path object::"
 msgstr ""
+"Benennt diese Datei oder dieses Verzeichnis in *target* um und gibt eine "
+"neue :class:`!Path`-Instanz zurück, die auf *target* zeigt. Existiert "
+"*target* unter Unix und ist eine Datei, wird sie stillschweigend ersetzt, "
+"sofern der Benutzer die Berechtigung hat. Existiert *target* unter Windows, "
+"wird :exc:`FileExistsError` ausgelöst. *target* kann entweder ein String "
+"oder ein anderes Pfadobjekt sein::"
 
 #: ../../library/pathlib.rst:1675
 msgid ""
@@ -2108,6 +3069,14 @@ msgid ""
 ">>> target.open().read()\n"
 "'some text'"
 msgstr ""
+">>> p = Path('foo')\n"
+">>> p.open('w').write('some text')\n"
+"9\n"
+">>> target = Path('bar')\n"
+">>> p.rename(target)\n"
+"PosixPath('bar')\n"
+">>> target.open().read()\n"
+"'some text'"
 
 #: ../../library/pathlib.rst:1684 ../../library/pathlib.rst:1700
 msgid ""
@@ -2115,16 +3084,22 @@ msgid ""
 "relative to the current working directory, *not* the directory of "
 "the :class:`!Path` object."
 msgstr ""
+"Der Zielpfad kann absolut oder relativ sein. Relative Pfade werden relativ "
+"zum aktuellen Arbeitsverzeichnis interpretiert, *nicht* zum Verzeichnis "
+"des :class:`!Path`-Objekts."
 
 #: ../../library/pathlib.rst:1688
 msgid ""
 "It is implemented in terms of :func:`os.rename` and gives the same "
 "guarantees."
 msgstr ""
+"Sie ist mithilfe von :func:`os.rename` implementiert und bietet dieselben "
+"Garantien."
 
 #: ../../library/pathlib.rst:1690 ../../library/pathlib.rst:1704
 msgid "Added return value, return the new :class:`!Path` instance."
 msgstr ""
+"Rückgabewert hinzugefügt, die neue :class:`!Path`-Instanz wird zurückgegeben."
 
 #: ../../library/pathlib.rst:1696
 msgid ""
@@ -2132,12 +3107,18 @@ msgid ""
 "new :class:`!Path` instance pointing to *target*.  If *target* points to an "
 "existing file or empty directory, it will be unconditionally replaced."
 msgstr ""
+"Benennt diese Datei oder dieses Verzeichnis in *target* um und gibt eine "
+"neue :class:`!Path`-Instanz zurück, die auf *target* zeigt. Zeigt *target* "
+"auf eine bestehende Datei oder ein leeres Verzeichnis, wird es bedingungslos "
+"ersetzt."
 
 #: ../../library/pathlib.rst:1710
 msgid ""
 "Move this file or directory tree to the given *target*, and return a "
 "new :class:`!Path` instance pointing to *target*."
 msgstr ""
+"Verschiebt diese Datei oder diesen Verzeichnisbaum nach *target* und gibt "
+"eine neue :class:`!Path`-Instanz zurück, die auf *target* zeigt."
 
 #: ../../library/pathlib.rst:1713
 msgid ""
@@ -2146,6 +3127,10 @@ msgid ""
 "point to the same file or directory, or the *target* is a non-empty "
 "directory, then :exc:`OSError` is raised."
 msgstr ""
+"Existiert *target* nicht, wird es erzeugt. Sind sowohl dieser Pfad als auch "
+"*target* bestehende Dateien, wird das Ziel überschrieben. Zeigen beide Pfade "
+"auf dieselbe Datei oder dasselbe Verzeichnis oder ist *target* ein nicht "
+"leeres Verzeichnis, wird :exc:`OSError` ausgelöst."
 
 #: ../../library/pathlib.rst:1718
 msgid ""
@@ -2153,6 +3138,9 @@ msgid ""
 "with :func:`os.replace`. Otherwise, this path is copied (preserving metadata "
 "and symlinks) and then deleted."
 msgstr ""
+"Liegen beide Pfade im selben Dateisystem, wird das Verschieben "
+"mit :func:`os.replace` durchgeführt. Andernfalls wird dieser Pfad kopiert "
+"(unter Erhalt von Metadaten und symbolischen Links) und dann gelöscht."
 
 #: ../../library/pathlib.rst:1727
 msgid ""
@@ -2160,76 +3148,103 @@ msgid ""
 "be an existing directory. Returns a new :class:`!Path` instance pointing to "
 "the moved path."
 msgstr ""
+"Verschiebt diese Datei oder diesen Verzeichnisbaum in das angegebene "
+"Verzeichnis *target_dir*, das ein bestehendes Verzeichnis sein sollte. Gibt "
+"eine neue :class:`!Path`-Instanz zurück, die auf den verschobenen Pfad zeigt."
 
 #: ../../library/pathlib.rst:1736
 msgid ""
 "Remove this file or symbolic link.  If the path points to a directory, "
 "use :func:`Path.rmdir` instead."
 msgstr ""
+"Entfernt diese Datei oder diesen symbolischen Link. Zeigt der Pfad auf ein "
+"Verzeichnis, verwende stattdessen :func:`Path.rmdir`."
 
 #: ../../library/pathlib.rst:1739
 msgid ""
 "If *missing_ok* is false (the default), :exc:`FileNotFoundError` is raised "
 "if the path does not exist."
 msgstr ""
+"Ist *missing_ok* falsch (Standard), wird :exc:`FileNotFoundError` ausgelöst, "
+"wenn der Pfad nicht existiert."
 
 #: ../../library/pathlib.rst:1742
 msgid ""
 "If *missing_ok* is true, :exc:`FileNotFoundError` exceptions will be ignored "
 "(same behavior as the POSIX ``rm -f`` command)."
 msgstr ""
+"Ist *missing_ok* wahr, werden :exc:`FileNotFoundError`-Ausnahmen ignoriert "
+"(dasselbe Verhalten wie der POSIX-Befehl ``rm -f``)."
 
 #: ../../library/pathlib.rst:1745
 msgid "The *missing_ok* parameter was added."
-msgstr ""
+msgstr "Der Parameter *missing_ok* wurde hinzugefügt."
 
 #: ../../library/pathlib.rst:1751
 msgid "Remove this directory.  The directory must be empty."
-msgstr ""
+msgstr "Entfernt dieses Verzeichnis. Das Verzeichnis muss leer sein."
 
 #: ../../library/pathlib.rst:1755
 msgid "Permissions and ownership"
-msgstr ""
+msgstr "Berechtigungen und Besitz"
 
 #: ../../library/pathlib.rst:1759
 msgid ""
 "Return the name of the user owning the file. :exc:`KeyError` is raised if "
 "the file's user identifier (UID) isn't found in the system database."
 msgstr ""
+"Gibt den Namen des Benutzers zurück, dem die Datei gehört. :exc:`KeyError` "
+"wird ausgelöst, wenn die Benutzerkennung (UID) der Datei nicht in der "
+"Systemdatenbank gefunden wird."
 
 #: ../../library/pathlib.rst:1762
 msgid ""
 "This method normally follows symlinks; to get the owner of the symlink, add "
 "the argument ``follow_symlinks=False``."
 msgstr ""
+"Diese Methode folgt normalerweise symbolischen Links. Um den Besitzer des "
+"symbolischen Links selbst zu erhalten, füge das Argument "
+"``follow_symlinks=False`` hinzu."
 
 #: ../../library/pathlib.rst:1765
 msgid ""
 "Raises :exc:`UnsupportedOperation` if the :mod:`pwd` module is not "
 "available. In earlier versions, :exc:`NotImplementedError` was raised."
 msgstr ""
+"Löst :exc:`UnsupportedOperation` aus, wenn das Modul :mod:`pwd` nicht "
+"verfügbar ist. In früheren Versionen wurde :exc:`NotImplementedError` "
+"ausgelöst."
 
 #: ../../library/pathlib.rst:1775
 msgid ""
 "Return the name of the group owning the file. :exc:`KeyError` is raised if "
 "the file's group identifier (GID) isn't found in the system database."
 msgstr ""
+"Gibt den Namen der Gruppe zurück, der die Datei gehört. :exc:`KeyError` wird "
+"ausgelöst, wenn die Gruppenkennung (GID) der Datei nicht in der "
+"Systemdatenbank gefunden wird."
 
 #: ../../library/pathlib.rst:1778
 msgid ""
 "This method normally follows symlinks; to get the group of the symlink, add "
 "the argument ``follow_symlinks=False``."
 msgstr ""
+"Diese Methode folgt normalerweise symbolischen Links. Um die Gruppe des "
+"symbolischen Links selbst zu erhalten, füge das Argument "
+"``follow_symlinks=False`` hinzu."
 
 #: ../../library/pathlib.rst:1781
 msgid ""
 "Raises :exc:`UnsupportedOperation` if the :mod:`grp` module is not "
 "available. In earlier versions, :exc:`NotImplementedError` was raised."
 msgstr ""
+"Löst :exc:`UnsupportedOperation` aus, wenn das Modul :mod:`grp` nicht "
+"verfügbar ist. In früheren Versionen wurde :exc:`NotImplementedError` "
+"ausgelöst."
 
 #: ../../library/pathlib.rst:1791
 msgid "Change the file mode and permissions, like :func:`os.chmod`."
-msgstr ""
+msgstr "Ändert Dateimodus und Berechtigungen, wie :func:`os.chmod`."
 
 #: ../../library/pathlib.rst:1793
 msgid ""
@@ -2237,6 +3252,10 @@ msgid ""
 "permissions on the symlink itself; on these platforms you may add the "
 "argument ``follow_symlinks=False``, or use :meth:`~Path.lchmod`."
 msgstr ""
+"Diese Methode folgt normalerweise symbolischen Links. Manche Unix-Varianten "
+"unterstützen das Ändern der Berechtigungen des symbolischen Links selbst. "
+"Auf diesen Plattformen kannst du das Argument ``follow_symlinks=False`` "
+"hinzufügen oder :meth:`~Path.lchmod` verwenden."
 
 #: ../../library/pathlib.rst:1799
 msgid ""
@@ -2247,26 +3266,37 @@ msgid ""
 ">>> p.stat().st_mode\n"
 "33060"
 msgstr ""
+">>> p = Path('setup.py')\n"
+">>> p.stat().st_mode\n"
+"33277\n"
+">>> p.chmod(0o444)\n"
+">>> p.stat().st_mode\n"
+"33060"
 
 #: ../../library/pathlib.rst:1812
 msgid ""
 "Like :meth:`Path.chmod` but, if the path points to a symbolic link, the "
 "symbolic link's mode is changed rather than its target's."
 msgstr ""
+"Wie :meth:`Path.chmod`, ändert aber, wenn der Pfad auf einen symbolischen "
+"Link zeigt, den Modus des symbolischen Links statt den seines Ziels."
 
 #: ../../library/pathlib.rst:1819
 msgid "Pattern language"
-msgstr ""
+msgstr "Mustersprache"
 
 #: ../../library/pathlib.rst:1821
 msgid ""
 "The following wildcards are supported in patterns "
 "for :meth:`~PurePath.full_match`, :meth:`~Path.glob` and :meth:`~Path.rglob`:"
 msgstr ""
+"Die folgenden Platzhalter werden in Mustern "
+"für :meth:`~PurePath.full_match`, :meth:`~Path.glob` und :meth:`~Path.rglob` "
+"unterstützt:"
 
 #: ../../library/pathlib.rst:1824
 msgid "``**`` (entire segment)"
-msgstr ""
+msgstr "``**`` (ganzes Segment)"
 
 #: ../../library/pathlib.rst:1825
 msgid ""
@@ -2274,34 +3304,38 @@ msgid ""
 "in :meth:`~PurePath.full_match`, \"``a/**``\" does not match \"``a``\", "
 "whereas :meth:`~Path.glob` yields \"``a``\" for that pattern."
 msgstr ""
+"Passt auf eine beliebige Anzahl von Datei- oder Verzeichnissegmenten, auch "
+"null. Beachte, dass „``a/**``“ bei :meth:`~PurePath.full_match` nicht auf "
+"„``a``“ passt, während :meth:`~Path.glob` für dieses Muster „``a``“ liefert."
 
 #: ../../library/pathlib.rst:1828
 msgid "``*`` (entire segment)"
-msgstr ""
+msgstr "``*`` (ganzes Segment)"
 
 #: ../../library/pathlib.rst:1829
 msgid "Matches one file or directory segment."
-msgstr ""
+msgstr "Passt auf ein Datei- oder Verzeichnissegment."
 
 #: ../../library/pathlib.rst:1830
 msgid "``*`` (part of a segment)"
-msgstr ""
+msgstr "``*`` (Teil eines Segments)"
 
 #: ../../library/pathlib.rst:1831
 msgid "Matches any number of non-separator characters, including zero."
 msgstr ""
+"Passt auf eine beliebige Anzahl von Zeichen außer Trennzeichen, auch null."
 
 #: ../../library/pathlib.rst:1832
 msgid "``?``"
-msgstr ""
+msgstr "``?``"
 
 #: ../../library/pathlib.rst:1833
 msgid "Matches one non-separator character."
-msgstr ""
+msgstr "Passt auf ein Zeichen, das kein Trennzeichen ist."
 
 #: ../../library/pathlib.rst:1834
 msgid "``[seq]``"
-msgstr ""
+msgstr "``[seq]``"
 
 #: ../../library/pathlib.rst:1835
 msgid ""
@@ -2310,30 +3344,40 @@ msgid ""
 "lowercase ASCII letter. Multiple ranges can be combined: ``[a-zA-Z0-9_]`` "
 "matches any ASCII letter, digit, or underscore."
 msgstr ""
+"Passt auf ein Zeichen in *seq*, wobei *seq* eine Folge von Zeichen ist. "
+"Bereichsausdrücke werden unterstützt. Zum Beispiel passt ``[a-z]`` auf jeden "
+"ASCII-Kleinbuchstaben. Mehrere Bereiche können kombiniert werden: ``[a-zA-"
+"Z0-9_]`` passt auf jeden ASCII-Buchstaben, jede Ziffer oder einen "
+"Unterstrich."
 
 #: ../../library/pathlib.rst:1839
 msgid "``[!seq]``"
-msgstr ""
+msgstr "``[!seq]``"
 
 #: ../../library/pathlib.rst:1840
 msgid ""
 "Matches one character not in *seq*, where *seq* follows the same rules as "
 "above."
 msgstr ""
+"Passt auf ein Zeichen, das nicht in *seq* ist, wobei für *seq* dieselben "
+"Regeln wie oben gelten."
 
 #: ../../library/pathlib.rst:1842
 msgid ""
 "For a literal match, wrap the meta-characters in brackets. For example, "
 "``\"[?]\"`` matches the character ``\"?\"``."
 msgstr ""
+"Für einen literalen Treffer setze die Metazeichen in eckige Klammern. Zum "
+"Beispiel passt ``\"[?]\"`` auf das Zeichen ``\"?\"``."
 
 #: ../../library/pathlib.rst:1845
 msgid "The \"``**``\" wildcard enables recursive globbing. A few examples:"
 msgstr ""
+"Der Platzhalter „``**``“ ermöglicht rekursives Globbing. Einige Beispiele:"
 
 #: ../../library/pathlib.rst:1848
 msgid "Pattern"
-msgstr ""
+msgstr "Muster"
 
 #: ../../library/pathlib.rst:1848
 msgid "Meaning"
@@ -2341,82 +3385,99 @@ msgstr "Bedeutung"
 
 #: ../../library/pathlib.rst:1850
 msgid "\"``**/*``\""
-msgstr ""
+msgstr "\"``**/*``\""
 
 #: ../../library/pathlib.rst:1850
 msgid "Any path with at least one segment."
-msgstr ""
+msgstr "Jeder Pfad mit mindestens einem Segment."
 
 #: ../../library/pathlib.rst:1851
 msgid "\"``**/*.py``\""
-msgstr ""
+msgstr "\"``**/*.py``\""
 
 #: ../../library/pathlib.rst:1851
 msgid "Any path with a final segment ending \"``.py``\"."
-msgstr ""
+msgstr "Jeder Pfad, dessen letztes Segment auf „``.py``“ endet."
 
 #: ../../library/pathlib.rst:1852
 msgid "\"``assets/**``\""
-msgstr ""
+msgstr "\"``assets/**``\""
 
 #: ../../library/pathlib.rst:1852
 msgid "Any path starting with \"``assets/``\"."
-msgstr ""
+msgstr "Jeder Pfad, der mit „``assets/``“ beginnt."
 
 #: ../../library/pathlib.rst:1853
 msgid "\"``assets/**/*``\""
-msgstr ""
+msgstr "\"``assets/**/*``\""
 
 #: ../../library/pathlib.rst:1853
 msgid ""
 "Any path starting with \"``assets/``\", excluding \"``assets/``\" itself."
-msgstr ""
+msgstr "Jeder Pfad, der mit „``assets/``“ beginnt, außer „``assets/``“ selbst."
 
 #: ../../library/pathlib.rst:1857
 msgid ""
 "Globbing with the \"``**``\" wildcard visits every directory in the tree. "
 "Large directory trees may take a long time to search."
 msgstr ""
+"Globbing mit dem Platzhalter „``**``“ besucht jedes Verzeichnis im Baum. Das "
+"Durchsuchen großer Verzeichnisbäume kann lange dauern."
 
 #: ../../library/pathlib.rst:1860
 msgid ""
 "Globbing with a pattern that ends with \"``**``\" returns both files and "
 "directories. In previous versions, only directories were returned."
 msgstr ""
+"Globbing mit einem Muster, das auf „``**``“ endet, liefert sowohl Dateien "
+"als auch Verzeichnisse. In früheren Versionen wurden nur Verzeichnisse "
+"zurückgegeben."
 
 #: ../../library/pathlib.rst:1864
 msgid ""
 "In :meth:`Path.glob` and :meth:`~Path.rglob`, a trailing slash may be added "
 "to the pattern to match only directories."
 msgstr ""
+"Bei :meth:`Path.glob` und :meth:`~Path.rglob` kann dem Muster ein "
+"abschließender Schrägstrich hinzugefügt werden, um nur Verzeichnisse zu "
+"finden."
 
 #: ../../library/pathlib.rst:1867
 msgid ""
 "Globbing with a pattern that ends with a pathname components separator "
 "(:data:`~os.sep` or :data:`~os.altsep`) returns only directories."
 msgstr ""
+"Globbing mit einem Muster, das auf ein Trennzeichen für Pfadnamenkomponenten "
+"(:data:`~os.sep` oder :data:`~os.altsep`) endet, liefert nur Verzeichnisse."
 
 #: ../../library/pathlib.rst:1873
 msgid "Comparison to the :mod:`glob` module"
-msgstr ""
+msgstr "Vergleich mit dem Modul :mod:`glob`"
 
 #: ../../library/pathlib.rst:1875
 msgid ""
 "The patterns accepted and results generated by :meth:`Path.glob` "
 "and :meth:`Path.rglob` differ slightly from those by the :mod:`glob` module:"
 msgstr ""
+"Die von :meth:`Path.glob` und :meth:`Path.rglob` akzeptierten Muster und "
+"erzeugten Ergebnisse unterscheiden sich leicht von denen des "
+"Moduls :mod:`glob`:"
 
 #: ../../library/pathlib.rst:1878
 msgid ""
 "Files beginning with a dot are not special in pathlib. This is like passing "
 "``include_hidden=True`` to :func:`glob.glob`."
 msgstr ""
+"Dateien, die mit einem Punkt beginnen, sind in pathlib nicht besonders. Das "
+"entspricht der Übergabe von ``include_hidden=True`` an :func:`glob.glob`."
 
 #: ../../library/pathlib.rst:1880
 msgid ""
 "\"``**``\" pattern components are always recursive in pathlib. This is like "
 "passing ``recursive=True`` to :func:`glob.glob`."
 msgstr ""
+"Musterkomponenten „``**``“ sind in pathlib immer rekursiv. Das entspricht "
+"der Übergabe von ``recursive=True`` an :func:`glob.glob`."
 
 #: ../../library/pathlib.rst:1882
 msgid ""
@@ -2424,12 +3485,19 @@ msgid ""
 "This behaviour has no equivalent in :func:`glob.glob`, but you can pass "
 "``recurse_symlinks=True`` to :meth:`Path.glob` for compatible behaviour."
 msgstr ""
+"Musterkomponenten „``**``“ folgen in pathlib standardmäßig keinen "
+"symbolischen Links. Dieses Verhalten hat keine Entsprechung "
+"in :func:`glob.glob`, für kompatibles Verhalten kannst du aber "
+"``recurse_symlinks=True`` an :meth:`Path.glob` übergeben."
 
 #: ../../library/pathlib.rst:1885
 msgid ""
 "Like all :class:`PurePath` and :class:`Path` objects, the values returned "
 "from :meth:`Path.glob` and :meth:`Path.rglob` don't include trailing slashes."
 msgstr ""
+"Wie bei allen :class:`PurePath`- und :class:`Path`-Objekten enthalten die "
+"von :meth:`Path.glob` und :meth:`Path.rglob` zurückgegebenen Werte keine "
+"abschließenden Schrägstriche."
 
 #: ../../library/pathlib.rst:1888
 msgid ""
@@ -2437,6 +3505,9 @@ msgid ""
 "include the *path* as a prefix, unlike the results of "
 "``glob.glob(root_dir=path)``."
 msgstr ""
+"Die von ``path.glob()`` und ``path.rglob()`` in pathlib zurückgegebenen "
+"Werte enthalten *path* als Präfix, anders als die Ergebnisse von "
+"``glob.glob(root_dir=path)``."
 
 #: ../../library/pathlib.rst:1891
 msgid ""
@@ -2445,10 +3516,14 @@ msgid ""
 "results of ``glob.glob(root_dir=path)`` never include an empty string that "
 "would correspond to *path*."
 msgstr ""
+"Die von ``path.glob()`` und ``path.rglob()`` in pathlib zurückgegebenen "
+"Werte können *path* selbst enthalten, zum Beispiel beim Globbing von "
+"„``**``“, während die Ergebnisse von ``glob.glob(root_dir=path)`` nie einen "
+"leeren String enthalten, der *path* entsprechen würde."
 
 #: ../../library/pathlib.rst:1898
 msgid "Comparison to the :mod:`os` and :mod:`os.path` modules"
-msgstr ""
+msgstr "Vergleich mit den Modulen :mod:`os` und :mod:`os.path`"
 
 #: ../../library/pathlib.rst:1900
 msgid ""
@@ -2458,6 +3533,12 @@ msgid ""
 "level ``str`` and ``bytes`` objects, which is a more *procedural* approach. "
 "Some users consider the object-oriented style to be more readable."
 msgstr ""
+"pathlib implementiert Pfadoperationen mit :class:`PurePath`- "
+"und :class:`Path`-Objekten und gilt daher als *objektorientiert*. Die "
+"Module :mod:`os` und :mod:`os.path` stellen dagegen Funktionen bereit, die "
+"mit Low-Level-Objekten vom Typ ``str`` und ``bytes`` arbeiten, was ein eher "
+"*prozeduraler* Ansatz ist. Manche Benutzer finden den objektorientierten "
+"Stil lesbarer."
 
 #: ../../library/pathlib.rst:1906
 msgid ""
@@ -2465,6 +3546,9 @@ msgid ""
 "and :ref:`paths relative to directory descriptors <dir_fd>`. These features "
 "aren't available in pathlib."
 msgstr ""
+"Viele Funktionen in :mod:`os` und :mod:`os.path` unterstützen ``bytes``-"
+"Pfade und :ref:`Pfade relativ zu Verzeichnisdeskriptoren <dir_fd>`. Diese "
+"Funktionen sind in pathlib nicht verfügbar."
 
 #: ../../library/pathlib.rst:1910
 msgid ""
@@ -2472,6 +3556,10 @@ msgid ""
 "and :mod:`os.path` modules, are written in C and are very speedy. pathlib is "
 "written in pure Python and is often slower, but rarely slow enough to matter."
 msgstr ""
+"Pythons Typen ``str`` und ``bytes`` sowie Teile der Module :mod:`os` "
+"und :mod:`os.path` sind in C geschrieben und sehr schnell. pathlib ist in "
+"reinem Python geschrieben und oft langsamer, aber selten so langsam, dass es "
+"ins Gewicht fällt."
 
 #: ../../library/pathlib.rst:1914
 msgid ""
@@ -2481,11 +3569,18 @@ msgid ""
 "are involved, :meth:`Path.absolute` preserves these segments for greater "
 "safety."
 msgstr ""
+"Die Pfadnormalisierung von pathlib ist etwas strenger und konsistenter als "
+"die von :mod:`os.path`. Während zum Beispiel :func:`os.path.abspath` "
+"„``..``“-Segmente aus einem Pfad entfernt, was bei symbolischen Links seine "
+"Bedeutung ändern kann, behält :meth:`Path.absolute` diese Segmente zur "
+"größeren Sicherheit bei."
 
 #: ../../library/pathlib.rst:1919
 msgid ""
 "pathlib's path normalization may render it unsuitable for some applications:"
 msgstr ""
+"Die Pfadnormalisierung von pathlib kann es für manche Anwendungen ungeeignet "
+"machen:"
 
 #: ../../library/pathlib.rst:1921
 msgid ""
@@ -2495,6 +3590,11 @@ msgid ""
 "separator may allow the path to be resolved as either a file or directory, "
 "rather than a directory only."
 msgstr ""
+"pathlib normalisiert ``Path(\"my_folder/\")`` zu ``Path(\"my_folder\")``, "
+"was die Bedeutung eines Pfads ändert, wenn er an verschiedene Betriebssystem-"
+"APIs und Befehlszeilenwerkzeuge übergeben wird. Insbesondere kann ein Pfad "
+"ohne abschließendes Trennzeichen entweder als Datei oder als Verzeichnis "
+"aufgelöst werden statt nur als Verzeichnis."
 
 #: ../../library/pathlib.rst:1926
 msgid ""
@@ -2504,278 +3604,287 @@ msgid ""
 "a separator in the path may force it to be looked up in :envvar:`PATH` "
 "rather than the current directory."
 msgstr ""
+"pathlib normalisiert ``Path(\"./my_program\")`` zu ``Path(\"my_program\")``, "
+"was die Bedeutung eines Pfads ändert, wenn er als Suchpfad für ausführbare "
+"Dateien verwendet wird, etwa in einer Shell oder beim Starten eines "
+"Kindprozesses. Insbesondere kann ein Pfad ohne Trennzeichen dazu führen, "
+"dass er in :envvar:`PATH` statt im aktuellen Verzeichnis gesucht wird."
 
 #: ../../library/pathlib.rst:1932
 msgid ""
 "As a consequence of these differences, pathlib is not a drop-in replacement "
 "for :mod:`os.path`."
 msgstr ""
+"Aufgrund dieser Unterschiede ist pathlib kein direkter Ersatz "
+"für :mod:`os.path`."
 
 #: ../../library/pathlib.rst:1937
 msgid "Corresponding tools"
-msgstr ""
+msgstr "Entsprechende Werkzeuge"
 
 #: ../../library/pathlib.rst:1939
 msgid ""
 "Below is a table mapping various :mod:`os` functions to their "
 "corresponding :class:`PurePath`/:class:`Path` equivalent."
 msgstr ""
+"Unten eine Tabelle, die verschiedene :mod:`os`-Funktionen "
+"ihren :class:`PurePath`/:class:`Path`-Entsprechungen zuordnet."
 
 #: ../../library/pathlib.rst:1943
 msgid ":mod:`os` and :mod:`os.path`"
-msgstr ""
+msgstr ":mod:`os` und :mod:`os.path`"
 
 #: ../../library/pathlib.rst:1943
 msgid ":mod:`!pathlib`"
-msgstr ""
+msgstr ":mod:`!pathlib`"
 
 #: ../../library/pathlib.rst:1945
 msgid ":func:`os.path.dirname`"
-msgstr ""
+msgstr ":func:`os.path.dirname`"
 
 #: ../../library/pathlib.rst:1945
 msgid ":attr:`PurePath.parent`"
-msgstr ""
+msgstr ":attr:`PurePath.parent`"
 
 #: ../../library/pathlib.rst:1946
 msgid ":func:`os.path.basename`"
-msgstr ""
+msgstr ":func:`os.path.basename`"
 
 #: ../../library/pathlib.rst:1946
 msgid ":attr:`PurePath.name`"
-msgstr ""
+msgstr ":attr:`PurePath.name`"
 
 #: ../../library/pathlib.rst:1947
 msgid ":func:`os.path.splitext`"
-msgstr ""
+msgstr ":func:`os.path.splitext`"
 
 #: ../../library/pathlib.rst:1947
 msgid ":attr:`PurePath.stem`, :attr:`PurePath.suffix`"
-msgstr ""
+msgstr ":attr:`PurePath.stem`, :attr:`PurePath.suffix`"
 
 #: ../../library/pathlib.rst:1948
 msgid ":func:`os.path.join`"
-msgstr ""
+msgstr ":func:`os.path.join`"
 
 #: ../../library/pathlib.rst:1948
 msgid ":meth:`PurePath.joinpath`"
-msgstr ""
+msgstr ":meth:`PurePath.joinpath`"
 
 #: ../../library/pathlib.rst:1949
 msgid ":func:`os.path.isabs`"
-msgstr ""
+msgstr ":func:`os.path.isabs`"
 
 #: ../../library/pathlib.rst:1949
 msgid ":meth:`PurePath.is_absolute`"
-msgstr ""
+msgstr ":meth:`PurePath.is_absolute`"
 
 #: ../../library/pathlib.rst:1950
 msgid ":func:`os.path.relpath`"
-msgstr ""
+msgstr ":func:`os.path.relpath`"
 
 #: ../../library/pathlib.rst:1950
 msgid ":meth:`PurePath.relative_to` [1]_"
-msgstr ""
+msgstr ":meth:`PurePath.relative_to` [1]_"
 
 #: ../../library/pathlib.rst:1951
 msgid ":func:`os.path.expanduser`"
-msgstr ""
+msgstr ":func:`os.path.expanduser`"
 
 #: ../../library/pathlib.rst:1951
 msgid ":meth:`Path.expanduser` [2]_"
-msgstr ""
+msgstr ":meth:`Path.expanduser` [2]_"
 
 #: ../../library/pathlib.rst:1952
 msgid ":func:`os.path.realpath`"
-msgstr ""
+msgstr ":func:`os.path.realpath`"
 
 #: ../../library/pathlib.rst:1952
 msgid ":meth:`Path.resolve`"
-msgstr ""
+msgstr ":meth:`Path.resolve`"
 
 #: ../../library/pathlib.rst:1953
 msgid ":func:`os.path.abspath`"
-msgstr ""
+msgstr ":func:`os.path.abspath`"
 
 #: ../../library/pathlib.rst:1953
 msgid ":meth:`Path.absolute` [3]_"
-msgstr ""
+msgstr ":meth:`Path.absolute` [3]_"
 
 #: ../../library/pathlib.rst:1954
 msgid ":func:`os.path.exists`"
-msgstr ""
+msgstr ":func:`os.path.exists`"
 
 #: ../../library/pathlib.rst:1954
 msgid ":meth:`Path.exists`"
-msgstr ""
+msgstr ":meth:`Path.exists`"
 
 #: ../../library/pathlib.rst:1955
 msgid ":func:`os.path.isfile`"
-msgstr ""
+msgstr ":func:`os.path.isfile`"
 
 #: ../../library/pathlib.rst:1955
 msgid ":meth:`Path.is_file`"
-msgstr ""
+msgstr ":meth:`Path.is_file`"
 
 #: ../../library/pathlib.rst:1956
 msgid ":func:`os.path.isdir`"
-msgstr ""
+msgstr ":func:`os.path.isdir`"
 
 #: ../../library/pathlib.rst:1956
 msgid ":meth:`Path.is_dir`"
-msgstr ""
+msgstr ":meth:`Path.is_dir`"
 
 #: ../../library/pathlib.rst:1957
 msgid ":func:`os.path.islink`"
-msgstr ""
+msgstr ":func:`os.path.islink`"
 
 #: ../../library/pathlib.rst:1957
 msgid ":meth:`Path.is_symlink`"
-msgstr ""
+msgstr ":meth:`Path.is_symlink`"
 
 #: ../../library/pathlib.rst:1958
 msgid ":func:`os.path.isjunction`"
-msgstr ""
+msgstr ":func:`os.path.isjunction`"
 
 #: ../../library/pathlib.rst:1958
 msgid ":meth:`Path.is_junction`"
-msgstr ""
+msgstr ":meth:`Path.is_junction`"
 
 #: ../../library/pathlib.rst:1959
 msgid ":func:`os.path.ismount`"
-msgstr ""
+msgstr ":func:`os.path.ismount`"
 
 #: ../../library/pathlib.rst:1959
 msgid ":meth:`Path.is_mount`"
-msgstr ""
+msgstr ":meth:`Path.is_mount`"
 
 #: ../../library/pathlib.rst:1960
 msgid ":func:`os.path.samefile`"
-msgstr ""
+msgstr ":func:`os.path.samefile`"
 
 #: ../../library/pathlib.rst:1960
 msgid ":meth:`Path.samefile`"
-msgstr ""
+msgstr ":meth:`Path.samefile`"
 
 #: ../../library/pathlib.rst:1961
 msgid ":func:`os.getcwd`"
-msgstr ""
+msgstr ":func:`os.getcwd`"
 
 #: ../../library/pathlib.rst:1961
 msgid ":meth:`Path.cwd`"
-msgstr ""
+msgstr ":meth:`Path.cwd`"
 
 #: ../../library/pathlib.rst:1962
 msgid ":func:`os.stat`"
-msgstr ""
+msgstr ":func:`os.stat`"
 
 #: ../../library/pathlib.rst:1962
 msgid ":meth:`Path.stat`"
-msgstr ""
+msgstr ":meth:`Path.stat`"
 
 #: ../../library/pathlib.rst:1963
 msgid ":func:`os.lstat`"
-msgstr ""
+msgstr ":func:`os.lstat`"
 
 #: ../../library/pathlib.rst:1963
 msgid ":meth:`Path.lstat`"
-msgstr ""
+msgstr ":meth:`Path.lstat`"
 
 #: ../../library/pathlib.rst:1964
 msgid ":func:`os.listdir`"
-msgstr ""
+msgstr ":func:`os.listdir`"
 
 #: ../../library/pathlib.rst:1964
 msgid ":meth:`Path.iterdir`"
-msgstr ""
+msgstr ":meth:`Path.iterdir`"
 
 #: ../../library/pathlib.rst:1965
 msgid ":func:`os.walk`"
-msgstr ""
+msgstr ":func:`os.walk`"
 
 #: ../../library/pathlib.rst:1965
 msgid ":meth:`Path.walk` [4]_"
-msgstr ""
+msgstr ":meth:`Path.walk` [4]_"
 
 #: ../../library/pathlib.rst:1966
 msgid ":func:`os.mkdir`, :func:`os.makedirs`"
-msgstr ""
+msgstr ":func:`os.mkdir`, :func:`os.makedirs`"
 
 #: ../../library/pathlib.rst:1966
 msgid ":meth:`Path.mkdir`"
-msgstr ""
+msgstr ":meth:`Path.mkdir`"
 
 #: ../../library/pathlib.rst:1967
 msgid ":func:`os.link`"
-msgstr ""
+msgstr ":func:`os.link`"
 
 #: ../../library/pathlib.rst:1967
 msgid ":meth:`Path.hardlink_to`"
-msgstr ""
+msgstr ":meth:`Path.hardlink_to`"
 
 #: ../../library/pathlib.rst:1968
 msgid ":func:`os.symlink`"
-msgstr ""
+msgstr ":func:`os.symlink`"
 
 #: ../../library/pathlib.rst:1968
 msgid ":meth:`Path.symlink_to`"
-msgstr ""
+msgstr ":meth:`Path.symlink_to`"
 
 #: ../../library/pathlib.rst:1969
 msgid ":func:`os.readlink`"
-msgstr ""
+msgstr ":func:`os.readlink`"
 
 #: ../../library/pathlib.rst:1969
 msgid ":meth:`Path.readlink`"
-msgstr ""
+msgstr ":meth:`Path.readlink`"
 
 #: ../../library/pathlib.rst:1970
 msgid ":func:`os.rename`"
-msgstr ""
+msgstr ":func:`os.rename`"
 
 #: ../../library/pathlib.rst:1970
 msgid ":meth:`Path.rename`"
-msgstr ""
+msgstr ":meth:`Path.rename`"
 
 #: ../../library/pathlib.rst:1971
 msgid ":func:`os.replace`"
-msgstr ""
+msgstr ":func:`os.replace`"
 
 #: ../../library/pathlib.rst:1971
 msgid ":meth:`Path.replace`"
-msgstr ""
+msgstr ":meth:`Path.replace`"
 
 #: ../../library/pathlib.rst:1972
 msgid ":func:`os.remove`, :func:`os.unlink`"
-msgstr ""
+msgstr ":func:`os.remove`, :func:`os.unlink`"
 
 #: ../../library/pathlib.rst:1972
 msgid ":meth:`Path.unlink`"
-msgstr ""
+msgstr ":meth:`Path.unlink`"
 
 #: ../../library/pathlib.rst:1973
 msgid ":func:`os.rmdir`"
-msgstr ""
+msgstr ":func:`os.rmdir`"
 
 #: ../../library/pathlib.rst:1973
 msgid ":meth:`Path.rmdir`"
-msgstr ""
+msgstr ":meth:`Path.rmdir`"
 
 #: ../../library/pathlib.rst:1974
 msgid ":func:`os.chmod`"
-msgstr ""
+msgstr ":func:`os.chmod`"
 
 #: ../../library/pathlib.rst:1974
 msgid ":meth:`Path.chmod`"
-msgstr ""
+msgstr ":meth:`Path.chmod`"
 
 #: ../../library/pathlib.rst:1975
 msgid ":func:`os.lchmod`"
-msgstr ""
+msgstr ":func:`os.lchmod`"
 
 #: ../../library/pathlib.rst:1975
 msgid ":meth:`Path.lchmod`"
-msgstr ""
+msgstr ":meth:`Path.lchmod`"
 
 #: ../../library/pathlib.rst:1979
 msgid "Footnotes"
@@ -2788,6 +3897,11 @@ msgid ""
 "is a lexical operation that raises :exc:`ValueError` when its inputs' "
 "anchors differ (e.g. if one path is absolute and the other relative.)"
 msgstr ""
+":func:`os.path.relpath` ruft :func:`~os.path.abspath` auf, um Pfade absolut "
+"zu machen und „``..``“-Teile zu entfernen, "
+"während :meth:`PurePath.relative_to` eine lexikalische Operation ist, "
+"die :exc:`ValueError` auslöst, wenn sich die Anker ihrer Eingaben "
+"unterscheiden (z. B. wenn ein Pfad absolut und der andere relativ ist)."
 
 #: ../../library/pathlib.rst:1984
 msgid ""
@@ -2795,6 +3909,9 @@ msgid ""
 "can't be resolved, whereas :meth:`Path.expanduser` "
 "raises :exc:`RuntimeError`."
 msgstr ""
+":func:`os.path.expanduser` gibt den Pfad unverändert zurück, wenn das Home-"
+"Verzeichnis nicht ermittelt werden kann, "
+"während :meth:`Path.expanduser` :exc:`RuntimeError` auslöst."
 
 #: ../../library/pathlib.rst:1987
 msgid ""
@@ -2802,6 +3919,9 @@ msgid ""
 "symlinks, which may change the meaning of the path, "
 "whereas :meth:`Path.absolute` leaves any \"``..``\" components in the path."
 msgstr ""
+":func:`os.path.abspath` entfernt „``..``“-Komponenten, ohne symbolische "
+"Links aufzulösen, was die Bedeutung des Pfads ändern kann, "
+"während :meth:`Path.absolute` alle „``..``“-Komponenten im Pfad belässt."
 
 #: ../../library/pathlib.rst:1990
 msgid ""
@@ -2809,15 +3929,21 @@ msgid ""
 "*dirnames* and *filenames*, whereas :meth:`Path.walk` categorizes all "
 "symlinks into *filenames* when *follow_symlinks* is false (the default.)"
 msgstr ""
+":func:`os.walk` folgt beim Einordnen von Pfaden in *dirnames* und "
+"*filenames* immer symbolischen Links, während :meth:`Path.walk` alle "
+"symbolischen Links in *filenames* einordnet, wenn *follow_symlinks* falsch "
+"ist (Standard)."
 
 #: ../../library/pathlib.rst:1996
 msgid "Protocols"
-msgstr ""
+msgstr "Protokolle"
 
 #: ../../library/pathlib.rst:2002
 msgid ""
 "The :mod:`!pathlib.types` module provides types for static type checking."
 msgstr ""
+"Das Modul :mod:`!pathlib.types` stellt Typen für die statische Typprüfung "
+"bereit."
 
 #: ../../library/pathlib.rst:2009
 msgid ""
@@ -2825,18 +3951,26 @@ msgid ""
 "<pathlib.Path.info>` attribute. Implementations may return cached results "
 "from their methods."
 msgstr ""
+"Ein :class:`typing.Protocol`, das das Attribut :attr:`Path.info "
+"<pathlib.Path.info>` beschreibt. Implementierungen dürfen aus ihren Methoden "
+"zwischengespeicherte Ergebnisse zurückgeben."
 
 #: ../../library/pathlib.rst:2015
 msgid ""
 "Return ``True`` if the path is an existing file or directory, or any other "
 "kind of file; return ``False`` if the path doesn't exist."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad eine existierende Datei, ein Verzeichnis "
+"oder eine andere Art von Datei ist. Gibt ``False`` zurück, wenn der Pfad "
+"nicht existiert."
 
 #: ../../library/pathlib.rst:2018
 msgid ""
 "If *follow_symlinks* is ``False``, return ``True`` for symlinks without "
 "checking if their targets exist."
 msgstr ""
+"Ist *follow_symlinks* ``False``, wird für symbolische Links ``True`` "
+"zurückgegeben, ohne zu prüfen, ob ihre Ziele existieren."
 
 #: ../../library/pathlib.rst:2023
 msgid ""
@@ -2844,6 +3978,9 @@ msgid ""
 "directory; return ``False`` if the path is (or points to) any other kind of "
 "file, or if it doesn't exist."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad ein Verzeichnis oder ein symbolischer "
+"Link auf ein Verzeichnis ist. Gibt ``False`` zurück, wenn der Pfad eine "
+"andere Art von Datei ist (oder auf eine solche zeigt) oder nicht existiert."
 
 #: ../../library/pathlib.rst:2027
 msgid ""
@@ -2851,6 +3988,10 @@ msgid ""
 "directory (without following symlinks); return ``False`` if the path is any "
 "other kind of file, or if it doesn't exist."
 msgstr ""
+"Ist *follow_symlinks* ``False``, wird nur dann ``True`` zurückgegeben, wenn "
+"der Pfad ein Verzeichnis ist (ohne symbolischen Links zu folgen). Gibt "
+"``False`` zurück, wenn der Pfad eine andere Art von Datei ist oder nicht "
+"existiert."
 
 #: ../../library/pathlib.rst:2033
 msgid ""
@@ -2858,6 +3999,10 @@ msgid ""
 "file; return ``False`` if the path is (or points to) a directory or other "
 "non-file, or if it doesn't exist."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad eine Datei oder ein symbolischer Link "
+"auf eine Datei ist. Gibt ``False`` zurück, wenn der Pfad ein Verzeichnis "
+"oder etwas anderes als eine Datei ist (oder auf ein solches zeigt) oder "
+"nicht existiert."
 
 #: ../../library/pathlib.rst:2037
 msgid ""
@@ -2865,6 +4010,10 @@ msgid ""
 "file (without following symlinks); return ``False`` if the path is a "
 "directory or other non-file, or if it doesn't exist."
 msgstr ""
+"Ist *follow_symlinks* ``False``, wird nur dann ``True`` zurückgegeben, wenn "
+"der Pfad eine Datei ist (ohne symbolischen Links zu folgen). Gibt ``False`` "
+"zurück, wenn der Pfad ein Verzeichnis oder etwas anderes als eine Datei ist "
+"oder nicht existiert."
 
 #: ../../library/pathlib.rst:2043
 msgid ""
@@ -2872,6 +4021,9 @@ msgid ""
 "``False`` if the path is a directory or any kind of file, or if it doesn't "
 "exist."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Pfad ein symbolischer Link ist (auch wenn er "
+"defekt ist). Gibt ``False`` zurück, wenn der Pfad ein Verzeichnis oder "
+"irgendeine Art von Datei ist oder nicht existiert."
 
 #: ../../library/pathlib.rst:11
 msgid "path"
