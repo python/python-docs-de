@@ -1,20 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:02+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 22:44+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,11 +22,11 @@ msgstr ""
 
 #: ../../library/xml.dom.minidom.rst:2
 msgid ":mod:`!xml.dom.minidom` --- Minimal DOM implementation"
-msgstr ""
+msgstr ":mod:`!xml.dom.minidom` --- Minimale DOM-Implementierung"
 
 #: ../../library/xml.dom.minidom.rst:7
 msgid "**Source code:** :source:`Lib/xml/dom/minidom.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/xml/dom/minidom.py`"
 
 #: ../../library/xml.dom.minidom.rst:11
 msgid ""
@@ -37,18 +36,28 @@ msgid ""
 "Users who are not already proficient with the DOM should consider using "
 "the :mod:`xml.etree.ElementTree` module for their XML processing instead."
 msgstr ""
+":mod:`!xml.dom.minidom` ist eine minimale Implementierung der Document-"
+"Object-Model-Schnittstelle mit einer API ähnlich der in anderen Sprachen. "
+"Sie soll einfacher als das vollständige DOM und auch deutlich kleiner sein. "
+"Benutzer, die sich noch nicht mit dem DOM auskennen, sollten für ihre XML-"
+"Verarbeitung stattdessen das Modul :mod:`xml.etree.ElementTree` in Betracht "
+"ziehen."
 
 #: ../../library/xml.dom.minidom.rst:20
 msgid ""
 "If you need to parse untrusted or unauthenticated data, see :ref:`xml-"
 "security`."
 msgstr ""
+"Musst du nicht vertrauenswürdige oder nicht authentifizierte Daten parsen, "
+"siehe :ref:`xml-security`."
 
 #: ../../library/xml.dom.minidom.rst:24
 msgid ""
 "DOM applications typically start by parsing some XML into a DOM.  "
 "With :mod:`!xml.dom.minidom`, this is done through the parse functions::"
 msgstr ""
+"DOM-Anwendungen beginnen typischerweise damit, XML in ein DOM zu parsen. "
+"Mit :mod:`!xml.dom.minidom` geschieht das über die Parse-Funktionen::"
 
 #: ../../library/xml.dom.minidom.rst:27
 msgid ""
@@ -61,11 +70,21 @@ msgid ""
 "\n"
 "dom3 = parseString('<myxml>Some data<empty/> some more data</myxml>')"
 msgstr ""
+"from xml.dom.minidom import parse, parseString\n"
+"\n"
+"dom1 = parse('c:\\\\temp\\\\mydata.xml')  # parse an XML file by name\n"
+"\n"
+"datasource = open('c:\\\\temp\\\\mydata.xml')\n"
+"dom2 = parse(datasource)  # parse an open file\n"
+"\n"
+"dom3 = parseString('<myxml>Some data<empty/> some more data</myxml>')"
 
 #: ../../library/xml.dom.minidom.rst:36
 msgid ""
 "The :func:`parse` function can take either a filename or an open file object."
 msgstr ""
+"Die Funktion :func:`parse` kann entweder einen Dateinamen oder ein "
+"geöffnetes Dateiobjekt entgegennehmen."
 
 #: ../../library/xml.dom.minidom.rst:41
 msgid ""
@@ -75,12 +94,20 @@ msgid ""
 "parser and activate namespace support; other parser configuration (like "
 "setting an entity resolver) must have been done in advance."
 msgstr ""
+"Gibt ein :class:`Document` aus der angegebenen Eingabe zurück. "
+"*filename_or_file* kann entweder ein Dateiname oder ein dateiähnliches "
+"Objekt sein. *parser* muss, sofern angegeben, ein SAX2-Parserobjekt sein. "
+"Diese Funktion ändert den Dokument-Handler des Parsers und aktiviert die "
+"Namensraum-Unterstützung. Andere Parser-Konfigurationen (etwa das Setzen "
+"eines Entity-Resolvers) müssen vorher erfolgt sein."
 
 #: ../../library/xml.dom.minidom.rst:47
 msgid ""
 "If you have XML in a string, you can use the :func:`parseString` function "
 "instead:"
 msgstr ""
+"Hast du XML in einem String, kannst du stattdessen die "
+"Funktion :func:`parseString` verwenden:"
 
 #: ../../library/xml.dom.minidom.rst:53
 msgid ""
@@ -88,12 +115,17 @@ msgid ""
 "an :class:`io.StringIO` object for the string and passes that on "
 "to :func:`parse`."
 msgstr ""
+"Gibt ein :class:`Document` zurück, das *string* darstellt. Diese Methode "
+"erzeugt ein :class:`io.StringIO`-Objekt für den String und übergibt es "
+"an :func:`parse`."
 
 #: ../../library/xml.dom.minidom.rst:56
 msgid ""
 "Both functions return a :class:`Document` object representing the content of "
 "the document."
 msgstr ""
+"Beide Funktionen geben ein :class:`Document`-Objekt zurück, das den Inhalt "
+"des Dokuments darstellt."
 
 #: ../../library/xml.dom.minidom.rst:59
 msgid ""
@@ -105,6 +137,13 @@ msgid ""
 "it's simply that these functions do not provide a parser implementation "
 "themselves."
 msgstr ""
+"Die Funktionen :func:`parse` und :func:`parseString` verbinden einen XML-"
+"Parser mit einem „DOM-Builder“, der Parse-Ereignisse von jedem SAX-Parser "
+"entgegennehmen und in einen DOM-Baum umwandeln kann. Die Namen der "
+"Funktionen sind vielleicht irreführend, aber leicht zu verstehen, wenn man "
+"die Schnittstellen kennenlernt. Das Parsen des Dokuments ist abgeschlossen, "
+"bevor diese Funktionen zurückkehren. Diese Funktionen stellen lediglich "
+"selbst keine Parser-Implementierung bereit."
 
 #: ../../library/xml.dom.minidom.rst:66
 msgid ""
@@ -114,6 +153,11 @@ msgid ""
 "the :mod:`!xml.dom.minidom` module.  Once you have a :class:`Document`, you "
 "can add child nodes to it to populate the DOM::"
 msgstr ""
+"Du kannst ein :class:`Document` auch erzeugen, indem du eine Methode eines "
+"„DOM-Implementation“-Objekts aufrufst. Dieses Objekt erhältst du durch "
+"Aufruf der Funktion :func:`getDOMImplementation` im Paket :mod:`xml.dom` "
+"oder im Modul :mod:`!xml.dom.minidom`. Hast du ein :class:`Document`, kannst "
+"du ihm Kindknoten hinzufügen, um das DOM zu füllen::"
 
 #: ../../library/xml.dom.minidom.rst:72
 msgid ""
@@ -126,6 +170,14 @@ msgid ""
 "text = newdoc.createTextNode('Some textual content.')\n"
 "top_element.appendChild(text)"
 msgstr ""
+"from xml.dom.minidom import getDOMImplementation\n"
+"\n"
+"impl = getDOMImplementation()\n"
+"\n"
+"newdoc = impl.createDocument(None, \"some_tag\", None)\n"
+"top_element = newdoc.documentElement\n"
+"text = newdoc.createTextNode('Some textual content.')\n"
+"top_element.appendChild(text)"
 
 #: ../../library/xml.dom.minidom.rst:81
 msgid ""
@@ -135,12 +187,20 @@ msgid ""
 "the :attr:`documentElement` property.  It gives you the main element in the "
 "XML document: the one that holds all others.  Here is an example program::"
 msgstr ""
+"Hast du ein DOM-Dokumentobjekt, kannst du über seine Eigenschaften und "
+"Methoden auf die Teile deines XML-Dokuments zugreifen. Diese Eigenschaften "
+"sind in der DOM-Spezifikation definiert. Die wichtigste Eigenschaft des "
+"Dokumentobjekts ist :attr:`documentElement`. Sie liefert das Hauptelement "
+"des XML-Dokuments, also das, das alle anderen enthält. Hier ein "
+"Beispielprogramm::"
 
 #: ../../library/xml.dom.minidom.rst:87
 msgid ""
 "dom3 = parseString(\"<myxml>Some data</myxml>\")\n"
 "assert dom3.documentElement.tagName == \"myxml\""
 msgstr ""
+"dom3 = parseString(\"<myxml>Some data</myxml>\")\n"
+"assert dom3.documentElement.tagName == \"myxml\""
 
 #: ../../library/xml.dom.minidom.rst:90
 msgid ""
@@ -151,21 +211,30 @@ msgid ""
 "useless.  Otherwise, Python's garbage collector will eventually take care of "
 "the objects in the tree."
 msgstr ""
+"Bist du mit einem DOM-Baum fertig, kannst du optional die "
+"Methode :meth:`unlink` aufrufen, um das frühzeitige Aufräumen der nicht mehr "
+"benötigten Objekte zu fördern. :meth:`unlink` ist eine :mod:`!"
+"xml.dom.minidom`\\ -spezifische Erweiterung der DOM-API, die den Knoten und "
+"seine Nachfahren im Wesentlichen unbrauchbar macht. Andernfalls kümmert sich "
+"irgendwann der Garbage Collector von Python um die Objekte im Baum."
 
 #: ../../library/xml.dom.minidom.rst:99
 msgid ""
 "`Document Object Model (DOM) Level 1 Specification <https://www.w3.org/TR/"
 "REC-DOM-Level-1/>`_"
 msgstr ""
+"`Document Object Model (DOM) Level 1 Specification <https://www.w3.org/TR/"
+"REC-DOM-Level-1/>`_"
 
 #: ../../library/xml.dom.minidom.rst:100
 msgid ""
 "The W3C recommendation for the DOM supported by :mod:`!xml.dom.minidom`."
 msgstr ""
+"Die W3C-Empfehlung für das von :mod:`!xml.dom.minidom` unterstützte DOM."
 
 #: ../../library/xml.dom.minidom.rst:106
 msgid "DOM Objects"
-msgstr ""
+msgstr "DOM-Objekte"
 
 #: ../../library/xml.dom.minidom.rst:108
 msgid ""
@@ -173,6 +242,9 @@ msgid ""
 "the :mod:`xml.dom` module documentation.  This section lists the differences "
 "between the API and :mod:`!xml.dom.minidom`."
 msgstr ""
+"Die Definition der DOM-API für Python ist Teil der Dokumentation des "
+"Moduls :mod:`xml.dom`. Dieser Abschnitt listet die Unterschiede zwischen der "
+"API und :mod:`!xml.dom.minidom` auf."
 
 #: ../../library/xml.dom.minidom.rst:115
 msgid ""
@@ -183,6 +255,13 @@ msgid ""
 "practice.  This only needs to be called on the :class:`Document` object, but "
 "may be called on child nodes to discard children of that node."
 msgstr ""
+"Löst interne Referenzen im DOM auf, sodass es in Python-Versionen ohne "
+"zyklische Garbage Collection freigegeben wird. Auch wenn zyklische Garbage "
+"Collection verfügbar ist, kann das große Speichermengen früher freigeben. Es "
+"ist daher gute Praxis, dies für DOM-Objekte aufzurufen, sobald sie nicht "
+"mehr benötigt werden. Es muss nur für das :class:`Document`-Objekt "
+"aufgerufen werden, kann aber auch für Kindknoten aufgerufen werden, um deren "
+"Kindknoten zu verwerfen."
 
 #: ../../library/xml.dom.minidom.rst:122
 msgid ""
@@ -190,12 +269,17 @@ msgid ""
 "statement. The following code will automatically unlink *dom* when "
 "the :keyword:`!with` block is exited::"
 msgstr ""
+"Du kannst den expliziten Aufruf dieser Methode vermeiden, indem du "
+"die :keyword:`with`-Anweisung verwendest. Der folgende Code löst *dom* "
+"automatisch auf, wenn der :keyword:`!with`-Block verlassen wird::"
 
 #: ../../library/xml.dom.minidom.rst:126
 msgid ""
 "with xml.dom.minidom.parse(datasource) as dom:\n"
 "    ... # Work with dom."
 msgstr ""
+"with xml.dom.minidom.parse(datasource) as dom:\n"
+"    ... # Work with dom."
 
 #: ../../library/xml.dom.minidom.rst:133
 msgid ""
@@ -206,12 +290,21 @@ msgid ""
 "subnodes of the current one.  The *newl* parameter specifies the string to "
 "use to terminate newlines."
 msgstr ""
+"Schreibt XML in das Writer-Objekt. Der Writer erhält als Eingabe Texte, "
+"keine Bytes, und sollte eine Methode :meth:`write` haben, die der der "
+"Dateiobjekt-Schnittstelle entspricht. Der Parameter *indent* ist die "
+"Einrückung des aktuellen Knotens. Der Parameter *addindent* ist die "
+"zusätzliche Einrückung für Unterknoten des aktuellen Knotens. Der Parameter "
+"*newl* gibt den String an, mit dem Zeilen abgeschlossen werden."
 
 #: ../../library/xml.dom.minidom.rst:140
 msgid ""
 "For the :class:`Document` node, an additional keyword argument *encoding* "
 "can be used to specify the encoding field of the XML header."
 msgstr ""
+"Beim Knoten :class:`Document` kann mit dem zusätzlichen "
+"Schlüsselwortargument *encoding* das Kodierungsfeld des XML-Headers "
+"angegeben werden."
 
 #: ../../library/xml.dom.minidom.rst:143
 msgid ""
@@ -221,6 +314,11 @@ msgid ""
 "otherwise it is set to ``\"no\"``. Not stating the argument will omit the "
 "declaration from the document."
 msgstr ""
+"Ebenso bewirkt die explizite Angabe des Arguments *standalone*, dass dem "
+"Prolog des XML-Dokuments die Standalone-Dokumentdeklaration hinzugefügt "
+"wird. Ist der Wert ``True``, wird ``standalone=\"yes\"`` hinzugefügt, "
+"andernfalls wird er auf ``\"no\"`` gesetzt. Wird das Argument nicht "
+"angegeben, wird die Deklaration im Dokument weggelassen."
 
 #: ../../library/xml.dom.minidom.rst:150
 msgid ""
@@ -232,23 +330,34 @@ msgid ""
 "not allowed in XML, check them with :func:`xml.is_valid_text` before "
 "serialization."
 msgstr ""
+":exc:`ValueError` wird ausgelöst, wenn der Inhalt des Knotens nicht in XML "
+"dargestellt werden kann, zum Beispiel wenn ein Kommentar ``\"--\"`` oder ein "
+"CDATA-Abschnitt ``\"]]>\"`` enthält. Die Zeichen werden nicht geprüft: Der "
+"Text, die Attributwerte und der Inhalt von Kommentaren, "
+"Verarbeitungsanweisungen und CDATA-Abschnitten werden unverändert "
+"geschrieben. Können sie Zeichen enthalten, die in XML nicht erlaubt sind, "
+"prüfe sie vor der Serialisierung mit :func:`xml.is_valid_text`."
 
 #: ../../library/xml.dom.minidom.rst:159
 msgid ""
 "The :meth:`writexml` method now preserves the attribute order specified by "
 "the user."
 msgstr ""
+"Die Methode :meth:`writexml` behält jetzt die vom Benutzer angegebene "
+"Reihenfolge der Attribute bei."
 
 #: ../../library/xml.dom.minidom.rst:163 ../../library/xml.dom.minidom.rst:184
 #: ../../library/xml.dom.minidom.rst:203
 msgid "The *standalone* parameter was added."
-msgstr ""
+msgstr "Der Parameter *standalone* wurde hinzugefügt."
 
 #: ../../library/xml.dom.minidom.rst:168
 msgid ""
 "Return a string or byte string containing the XML represented by the DOM "
 "node."
 msgstr ""
+"Gibt einen String oder Byte-String mit dem XML zurück, das der DOM-Knoten "
+"darstellt."
 
 #: ../../library/xml.dom.minidom.rst:171
 msgid ""
@@ -258,16 +367,24 @@ msgid ""
 "encoding. Encoding this string in an encoding other than UTF-8 is likely "
 "incorrect, since UTF-8 is the default encoding of XML."
 msgstr ""
+"Mit einem expliziten Argument *encoding* [1]_ ist das Ergebnis ein Byte-"
+"String in der angegebenen Kodierung. Ohne Argument *encoding* ist das "
+"Ergebnis ein Unicode-String, und die XML-Deklaration im resultierenden "
+"String gibt keine Kodierung an. Diesen String in einer anderen Kodierung als "
+"UTF-8 zu kodieren, ist wahrscheinlich falsch, da UTF-8 die Standardkodierung "
+"von XML ist."
 
 #: ../../library/xml.dom.minidom.rst:178 ../../library/xml.dom.minidom.rst:197
 msgid "The *standalone* argument behaves exactly as in :meth:`writexml`."
-msgstr ""
+msgstr "Das Argument *standalone* verhält sich genau wie bei :meth:`writexml`."
 
 #: ../../library/xml.dom.minidom.rst:180
 msgid ""
 "The :meth:`toxml` method now preserves the attribute order specified by the "
 "user."
 msgstr ""
+"Die Methode :meth:`toxml` behält jetzt die vom Benutzer angegebene "
+"Reihenfolge der Attribute bei."
 
 #: ../../library/xml.dom.minidom.rst:190
 msgid ""
@@ -275,22 +392,30 @@ msgid ""
 "indentation string and defaults to a tabulator; *newl* specifies the string "
 "emitted at the end of each line and defaults to ``\\n``."
 msgstr ""
+"Gibt eine hübsch formatierte Version des Dokuments zurück. *indent* gibt den "
+"Einrückungsstring an und ist standardmäßig ein Tabulator. *newl* gibt den "
+"String an, der am Ende jeder Zeile ausgegeben wird, und ist standardmäßig "
+"``\\n``."
 
 #: ../../library/xml.dom.minidom.rst:194
 msgid ""
 "The *encoding* argument behaves like the corresponding argument "
 "of :meth:`toxml`."
 msgstr ""
+"Das Argument *encoding* verhält sich wie das entsprechende Argument "
+"von :meth:`toxml`."
 
 #: ../../library/xml.dom.minidom.rst:199
 msgid ""
 "The :meth:`toprettyxml` method now preserves the attribute order specified "
 "by the user."
 msgstr ""
+"Die Methode :meth:`toprettyxml` behält jetzt die vom Benutzer angegebene "
+"Reihenfolge der Attribute bei."
 
 #: ../../library/xml.dom.minidom.rst:209
 msgid "DOM Example"
-msgstr ""
+msgstr "DOM-Beispiel"
 
 #: ../../library/xml.dom.minidom.rst:211
 msgid ""
@@ -298,6 +423,9 @@ msgid ""
 "this particular case, we do not take much advantage of the flexibility of "
 "the DOM."
 msgstr ""
+"Dieses Beispielprogramm ist ein recht realistisches Beispiel für ein "
+"einfaches Programm. In diesem konkreten Fall nutzen wir die Flexibilität des "
+"DOM kaum aus."
 
 #: ../../library/xml.dom.minidom.rst:214
 msgid ""
@@ -366,22 +494,91 @@ msgid ""
 "\n"
 "handleSlideshow(dom)\n"
 msgstr ""
+"import xml.dom.minidom\n"
+"\n"
+"document = \"\"\"\\\n"
+"<slideshow>\n"
+"<title>Demo slideshow</title>\n"
+"<slide><title>Slide title</title>\n"
+"<point>This is a demo</point>\n"
+"<point>Of a program for processing slides</point>\n"
+"</slide>\n"
+"\n"
+"<slide><title>Another demo slide</title>\n"
+"<point>It is important</point>\n"
+"<point>To have more than</point>\n"
+"<point>one slide</point>\n"
+"</slide>\n"
+"</slideshow>\n"
+"\"\"\"\n"
+"\n"
+"dom = xml.dom.minidom.parseString(document)\n"
+"\n"
+"def getText(nodelist):\n"
+"    rc = []\n"
+"    for node in nodelist:\n"
+"        if node.nodeType == node.TEXT_NODE:\n"
+"            rc.append(node.data)\n"
+"    return ''.join(rc)\n"
+"\n"
+"def handleSlideshow(slideshow):\n"
+"    print(\"<html>\")\n"
+"    handleSlideshowTitle(slideshow.getElementsByTagName(\"title\")[0])\n"
+"    slides = slideshow.getElementsByTagName(\"slide\")\n"
+"    handleToc(slides)\n"
+"    handleSlides(slides)\n"
+"    print(\"</html>\")\n"
+"\n"
+"def handleSlides(slides):\n"
+"    for slide in slides:\n"
+"        handleSlide(slide)\n"
+"\n"
+"def handleSlide(slide):\n"
+"    handleSlideTitle(slide.getElementsByTagName(\"title\")[0])\n"
+"    handlePoints(slide.getElementsByTagName(\"point\"))\n"
+"\n"
+"def handleSlideshowTitle(title):\n"
+"    print(f\"<title>{getText(title.childNodes)}</title>\")\n"
+"\n"
+"def handleSlideTitle(title):\n"
+"    print(f\"<h2>{getText(title.childNodes)}</h2>\")\n"
+"\n"
+"def handlePoints(points):\n"
+"    print(\"<ul>\")\n"
+"    for point in points:\n"
+"        handlePoint(point)\n"
+"    print(\"</ul>\")\n"
+"\n"
+"def handlePoint(point):\n"
+"    print(f\"<li>{getText(point.childNodes)}</li>\")\n"
+"\n"
+"def handleToc(slides):\n"
+"    for slide in slides:\n"
+"        title = slide.getElementsByTagName(\"title\")[0]\n"
+"        print(f\"<p>{getText(title.childNodes)}</p>\")\n"
+"\n"
+"handleSlideshow(dom)\n"
 
 #: ../../library/xml.dom.minidom.rst:220
 msgid "minidom and the DOM standard"
-msgstr ""
+msgstr "minidom und der DOM-Standard"
 
 #: ../../library/xml.dom.minidom.rst:222
 msgid ""
 "The :mod:`!xml.dom.minidom` module is essentially a DOM 1.0-compatible DOM "
 "with some DOM 2 features (primarily namespace features)."
 msgstr ""
+"Das Modul :mod:`!xml.dom.minidom` ist im Wesentlichen ein DOM-1.0-"
+"kompatibles DOM mit einigen DOM-2-Funktionen (vor allem Namensraum-"
+"Funktionen)."
 
 #: ../../library/xml.dom.minidom.rst:225
 msgid ""
 "Usage of the DOM interface in Python is straight-forward.  The following "
 "mapping rules apply:"
 msgstr ""
+"Die Verwendung der DOM-Schnittstelle in Python ist unkompliziert. Es gelten "
+"folgende Abbildungsregeln:"
 
 #: ../../library/xml.dom.minidom.rst:228
 msgid ""
@@ -391,6 +588,11 @@ msgid ""
 "operations (and attributes) from the base interfaces, plus any new "
 "operations."
 msgstr ""
+"Auf Schnittstellen wird über Instanzobjekte zugegriffen. Anwendungen sollten "
+"die Klassen nicht selbst instanziieren, sondern die Erzeugungsfunktionen "
+"des :class:`Document`-Objekts verwenden. Abgeleitete Schnittstellen "
+"unterstützen alle Operationen (und Attribute) der Basisschnittstellen sowie "
+"alle neuen Operationen."
 
 #: ../../library/xml.dom.minidom.rst:233
 msgid ""
@@ -398,6 +600,10 @@ msgid ""
 "parameters, the arguments are passed in normal order (from left to right). "
 "There are no optional arguments. ``void`` operations return ``None``."
 msgstr ""
+"Operationen werden als Methoden verwendet. Da das DOM nur :keyword:`in`-"
+"Parameter verwendet, werden die Argumente in normaler Reihenfolge (von links "
+"nach rechts) übergeben. Es gibt keine optionalen Argumente. ``void``-"
+"Operationen geben ``None`` zurück."
 
 #: ../../library/xml.dom.minidom.rst:237
 msgid ""
@@ -406,12 +612,19 @@ msgid ""
 "through accessor methods :meth:`_get_foo` and :meth:`_set_foo`.  "
 "``readonly`` attributes must not be changed; this is not enforced at runtime."
 msgstr ""
+"IDL-Attribute werden auf Instanzattribute abgebildet. Zur Kompatibilität mit "
+"der OMG-IDL-Sprachabbildung für Python kann auf ein Attribut ``foo`` auch "
+"über die Zugriffsmethoden :meth:`_get_foo` und :meth:`_set_foo` zugegriffen "
+"werden. ``readonly``-Attribute dürfen nicht geändert werden. Das wird zur "
+"Laufzeit aber nicht erzwungen."
 
 #: ../../library/xml.dom.minidom.rst:242
 msgid ""
 "The types ``short int``, ``unsigned int``, ``unsigned long long``, and "
 "``boolean`` all map to Python integer objects."
 msgstr ""
+"Die Typen ``short int``, ``unsigned int``, ``unsigned long long`` und "
+"``boolean`` werden alle auf Python-Ganzzahlobjekte abgebildet."
 
 #: ../../library/xml.dom.minidom.rst:245
 msgid ""
@@ -420,6 +633,10 @@ msgid ""
 "of type ``DOMString`` may also be ``None`` where allowed to have the IDL "
 "``null`` value by the DOM specification from the W3C."
 msgstr ""
+"Der Typ ``DOMString`` wird auf Python-Strings abgebildet. :mod:`!"
+"xml.dom.minidom` unterstützt sowohl Bytes als auch Strings, erzeugt aber "
+"normalerweise Strings. Werte vom Typ ``DOMString`` können auch ``None`` "
+"sein, wo die DOM-Spezifikation des W3C den IDL-Wert ``null`` erlaubt."
 
 #: ../../library/xml.dom.minidom.rst:250
 msgid ""
@@ -427,6 +644,10 @@ msgid ""
 "``xml.dom.minidom.Node.PROCESSING_INSTRUCTION_NODE``); they must not be "
 "changed."
 msgstr ""
+"``const``-Deklarationen werden auf Variablen in ihrem jeweiligen "
+"Gültigkeitsbereich abgebildet (z. B. "
+"``xml.dom.minidom.Node.PROCESSING_INSTRUCTION_NODE``). Sie dürfen nicht "
+"geändert werden."
 
 #: ../../library/xml.dom.minidom.rst:253
 msgid ""
@@ -434,6 +655,9 @@ msgid ""
 "Instead, :mod:`!xml.dom.minidom` uses standard Python exceptions such "
 "as :exc:`TypeError` and :exc:`AttributeError`."
 msgstr ""
+"``DOMException`` wird in :mod:`!xml.dom.minidom` derzeit nicht unterstützt. "
+"Stattdessen verwendet :mod:`!xml.dom.minidom` Standard-Python-Ausnahmen "
+"wie :exc:`TypeError` und :exc:`AttributeError`."
 
 #: ../../library/xml.dom.minidom.rst:257
 msgid ""
@@ -441,6 +665,9 @@ msgid ""
 "interfaces has two implementations, which provide additional methods and "
 "operations."
 msgstr ""
+"Für die Schnittstellen :class:`~xml.dom.NodeList` "
+"und :class:`~xml.dom.NamedNodeMap` gibt es jeweils zwei Implementierungen, "
+"die zusätzliche Methoden und Operationen bereitstellen."
 
 #: ../../library/xml.dom.minidom.rst:261
 msgid ""
@@ -448,6 +675,9 @@ msgid ""
 "nodes which cannot have children, a subclass of :class:`tuple`. It supports "
 "iteration, concatenation, indexing and slicing."
 msgstr ""
+":attr:`~xml.dom.Node.childNodes` ist eine Unterklasse von :class:`list` "
+"oder, bei Knoten ohne Kindknoten, eine Unterklasse von :class:`tuple`. Es "
+"unterstützt Iteration, Verkettung, Indizierung und Slicing."
 
 #: ../../library/xml.dom.minidom.rst:265
 msgid ""
@@ -459,12 +689,22 @@ msgid ""
 "and :attr:`~xml.dom.DocumentType.notations` are read-only and support only "
 "``len()`` and subscription by a name."
 msgstr ""
+":attr:`~xml.dom.Node.attributes` unterstützt ``len()``, den "
+"Operator :keyword:`in`, Indizierung über einen Namen oder ein Tupel "
+"``(namespaceURI, localName)``, Zuweisung und Löschung sowie die "
+"Methoden :meth:`!get`, :meth:`!keys`, :meth:`!keysNS`, :meth:`!"
+"values`, :meth:`!items` und :meth:`!"
+"itemsNS`. :attr:`~xml.dom.DocumentType.entities` "
+"und :attr:`~xml.dom.DocumentType.notations` sind schreibgeschützt und "
+"unterstützen nur ``len()`` und Indizierung über einen Namen."
 
 #: ../../library/xml.dom.minidom.rst:273
 msgid ""
 ":attr:`~xml.dom.Document.strictErrorChecking` "
 "and :attr:`~xml.dom.Attr.specified` are always ``False``."
 msgstr ""
+":attr:`~xml.dom.Document.strictErrorChecking` "
+"und :attr:`~xml.dom.Attr.specified` sind immer ``False``."
 
 #: ../../library/xml.dom.minidom.rst:276
 msgid ""
@@ -473,25 +713,33 @@ msgid ""
 "raise :exc:`~xml.dom.NotFoundErr` if there is no matching attribute, while "
 "the DOM specifies that this has no effect."
 msgstr ""
+":meth:`~xml.dom.Element.removeAttribute` "
+"und :meth:`~xml.dom.Element.removeAttributeNS` "
+"lösen :exc:`~xml.dom.NotFoundErr` aus, wenn kein passendes Attribut "
+"existiert, während das DOM festlegt, dass dies keine Wirkung hat."
 
 #: ../../library/xml.dom.minidom.rst:281
 msgid ""
 "The following interfaces have no implementation in :mod:`!xml.dom.minidom`:"
 msgstr ""
+"Die folgenden Schnittstellen sind in :mod:`!xml.dom.minidom` nicht "
+"implementiert:"
 
 #: ../../library/xml.dom.minidom.rst:283
 msgid ":class:`DOMTimeStamp`"
-msgstr ""
+msgstr ":class:`DOMTimeStamp`"
 
 #: ../../library/xml.dom.minidom.rst:285
 msgid ":class:`EntityReference`"
-msgstr ""
+msgstr ":class:`EntityReference`"
 
 #: ../../library/xml.dom.minidom.rst:287
 msgid ""
 "Most of these reflect information in the XML document that is not of general "
 "utility to most DOM users."
 msgstr ""
+"Die meisten davon spiegeln Informationen im XML-Dokument wider, die für die "
+"meisten DOM-Benutzer nicht von allgemeinem Nutzen sind."
 
 #: ../../library/xml.dom.minidom.rst:291
 msgid "Footnotes"
@@ -506,3 +754,9 @@ msgid ""
 "EncodingDecl and https://www.iana.org/assignments/character-sets/character-"
 "sets.xhtml."
 msgstr ""
+"Der in der XML-Ausgabe enthaltene Kodierungsname sollte den einschlägigen "
+"Standards entsprechen. Zum Beispiel ist „UTF-8“ gültig, „UTF8“ in der "
+"Deklaration eines XML-Dokuments dagegen nicht, obwohl Python es als "
+"Kodierungsnamen akzeptiert. Siehe https://www.w3.org/TR/2006/REC-"
+"xml11-20060816/#NT-EncodingDecl und https://www.iana.org/assignments/"
+"character-sets/character-sets.xhtml."
