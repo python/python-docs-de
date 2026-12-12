@@ -1,20 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-12 13:07+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,7 +22,7 @@ msgstr ""
 
 #: ../../library/concurrent.futures.rst:2
 msgid ":mod:`!concurrent.futures` --- Launching parallel tasks"
-msgstr ""
+msgstr ":mod:`!concurrent.futures` --- Parallele Aufgaben starten"
 
 #: ../../library/concurrent.futures.rst:9
 msgid ""
@@ -31,12 +30,17 @@ msgid ""
 "concurrent/futures/process.py`, and :source:`Lib/concurrent/futures/"
 "interpreter.py`"
 msgstr ""
+"**Quellcode:** :source:`Lib/concurrent/futures/thread.py`, "
+":source:`Lib/concurrent/futures/process.py` und "
+":source:`Lib/concurrent/futures/interpreter.py`"
 
 #: ../../library/concurrent.futures.rst:15
 msgid ""
 "The :mod:`!concurrent.futures` module provides a high-level interface for "
 "asynchronously executing callables."
 msgstr ""
+"Das Modul :mod:`!concurrent.futures` bietet eine High-Level-Schnittstelle "
+"zur asynchronen Ausführung aufrufbarer Objekte."
 
 #: ../../library/concurrent.futures.rst:18
 msgid ""
@@ -45,6 +49,11 @@ msgid ""
 "separate processes, using :class:`ProcessPoolExecutor`. Each implements the "
 "same interface, which is defined by the abstract :class:`Executor` class."
 msgstr ""
+"Die asynchrone Ausführung kann mit Threads erfolgen, über "
+":class:`ThreadPoolExecutor` oder :class:`InterpreterPoolExecutor`, oder mit "
+"separaten Prozessen, über :class:`ProcessPoolExecutor`. Alle implementieren "
+"dieselbe Schnittstelle, die durch die abstrakte Klasse :class:`Executor` "
+"definiert ist."
 
 #: ../../library/concurrent.futures.rst:24
 msgid ""
@@ -53,26 +62,35 @@ msgid ""
 "tasks and coroutines. See the :doc:`asyncio's Future <asyncio-future>` "
 "documentation for a detailed comparison of the two."
 msgstr ""
+":class:`concurrent.futures.Future` darf nicht mit :class:`asyncio.Future` "
+"verwechselt werden, das für die Verwendung mit :mod:`asyncio`-Tasks und "
+"-Coroutinen gedacht ist. Einen ausführlichen Vergleich der beiden findest du "
+"in der Dokumentation zu :doc:`asyncios Future <asyncio-future>`."
 
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/concurrent.futures.rst:32
 msgid "Executor Objects"
-msgstr ""
+msgstr "Executor-Objekte"
 
 #: ../../library/concurrent.futures.rst:36
 msgid ""
 "An abstract class that provides methods to execute calls asynchronously.  It "
 "should not be used directly, but through its concrete subclasses."
 msgstr ""
+"Eine abstrakte Klasse mit Methoden zur asynchronen Ausführung von Aufrufen. "
+"Sie sollte nicht direkt verwendet werden, sondern über ihre konkreten "
+"Unterklassen."
 
 #: ../../library/concurrent.futures.rst:41
 msgid ""
@@ -80,6 +98,9 @@ msgid ""
 "returns a :class:`Future` object representing the execution of the "
 "callable. ::"
 msgstr ""
+"Plant die Ausführung des aufrufbaren Objekts *fn* als ``fn(*args, "
+"**kwargs)`` ein und gibt ein :class:`Future`-Objekt zurück, das die "
+"Ausführung des aufrufbaren Objekts repräsentiert. ::"
 
 #: ../../library/concurrent.futures.rst:45
 msgid ""
@@ -87,10 +108,14 @@ msgid ""
 "    future = executor.submit(pow, 323, 1235)\n"
 "    print(future.result())"
 msgstr ""
+"with ThreadPoolExecutor(max_workers=1) as executor:\n"
+"    future = executor.submit(pow, 323, 1235)\n"
+"    print(future.result())"
 
 #: ../../library/concurrent.futures.rst:51
 msgid "Similar to :func:`map(fn, *iterables) <map>` except:"
 msgstr ""
+"Ähnlich wie :func:`map(fn, *iterables) <map>`, mit folgenden Unterschieden:"
 
 #: ../../library/concurrent.futures.rst:53
 msgid ""
@@ -99,12 +124,19 @@ msgid ""
 "results have not yet been yielded. If the buffer is full, iteration over the "
 "*iterables* pauses until a result is yielded from the buffer."
 msgstr ""
+"Die *iterables* werden sofort statt verzögert eingesammelt, es sei denn, "
+"*buffersize* ist angegeben, um die Anzahl der übermittelten Aufgaben zu "
+"begrenzen, deren Ergebnisse noch nicht geliefert wurden. Ist der Puffer "
+"voll, pausiert die Iteration über die *iterables*, bis ein Ergebnis aus dem "
+"Puffer geliefert wird."
 
 #: ../../library/concurrent.futures.rst:58
 msgid ""
 "*fn* is executed asynchronously and several calls to *fn* may be made "
 "concurrently."
 msgstr ""
+"*fn* wird asynchron ausgeführt, und mehrere Aufrufe von *fn* können "
+"nebenläufig erfolgen."
 
 #: ../../library/concurrent.futures.rst:61
 msgid ""
@@ -114,12 +146,19 @@ msgid ""
 "can be an int or a float.  If *timeout* is not specified or ``None``, there "
 "is no limit to the wait time."
 msgstr ""
+"Der zurückgegebene Iterator löst einen :exc:`TimeoutError` aus, wenn "
+":meth:`~iterator.__next__` aufgerufen wird und das Ergebnis *timeout* "
+"Sekunden nach dem ursprünglichen Aufruf von :meth:`Executor.map` nicht "
+"verfügbar ist. *timeout* kann eine Ganzzahl oder eine Gleitkommazahl sein. "
+"Ist *timeout* nicht angegeben oder ``None``, ist die Wartezeit unbegrenzt."
 
 #: ../../library/concurrent.futures.rst:67
 msgid ""
 "If a *fn* call raises an exception, then that exception will be raised when "
 "its value is retrieved from the iterator."
 msgstr ""
+"Löst ein Aufruf von *fn* eine Ausnahme aus, wird diese Ausnahme ausgelöst, "
+"wenn sein Wert aus dem Iterator abgerufen wird."
 
 #: ../../library/concurrent.futures.rst:70
 msgid ""
@@ -131,14 +170,21 @@ msgid ""
 "size of 1.  With :class:`ThreadPoolExecutor` "
 "and :class:`InterpreterPoolExecutor`, *chunksize* has no effect."
 msgstr ""
+"Bei Verwendung von :class:`ProcessPoolExecutor` zerlegt diese Methode die "
+"*iterables* in mehrere Blöcke, die sie dem Pool als separate Aufgaben "
+"übermittelt. Die (ungefähre) Größe dieser Blöcke lässt sich festlegen, indem "
+"*chunksize* auf eine positive Ganzzahl gesetzt wird. Bei sehr langen "
+"Iterables kann ein großer Wert für *chunksize* die Leistung gegenüber der "
+"Standardgröße 1 deutlich verbessern. Bei :class:`ThreadPoolExecutor` und "
+":class:`InterpreterPoolExecutor` hat *chunksize* keine Wirkung."
 
 #: ../../library/concurrent.futures.rst:79
 msgid "Added the *chunksize* parameter."
-msgstr ""
+msgstr "Der Parameter *chunksize* wurde hinzugefügt."
 
 #: ../../library/concurrent.futures.rst:82
 msgid "Added the *buffersize* parameter."
-msgstr ""
+msgstr "Der Parameter *buffersize* wurde hinzugefügt."
 
 #: ../../library/concurrent.futures.rst:87
 msgid ""
@@ -147,6 +193,10 @@ msgid ""
 "to :meth:`Executor.submit` and :meth:`Executor.map` made after shutdown will "
 "raise :exc:`RuntimeError`."
 msgstr ""
+"Signalisiert dem Executor, dass er alle verwendeten Ressourcen freigeben "
+"soll, sobald die aktuell ausstehenden Futures fertig ausgeführt sind. "
+"Aufrufe von :meth:`Executor.submit` und :meth:`Executor.map` nach dem "
+"Herunterfahren lösen :exc:`RuntimeError` aus."
 
 #: ../../library/concurrent.futures.rst:92
 msgid ""
@@ -158,6 +208,13 @@ msgid ""
 "*wait*, the entire Python program will not exit until all pending futures "
 "are done executing."
 msgstr ""
+"Ist *wait* ``True``, kehrt diese Methode erst zurück, wenn alle ausstehenden "
+"Futures fertig ausgeführt und die mit dem Executor verbundenen Ressourcen "
+"freigegeben sind. Ist *wait* ``False``, kehrt diese Methode sofort zurück, "
+"und die mit dem Executor verbundenen Ressourcen werden freigegeben, wenn "
+"alle ausstehenden Futures fertig ausgeführt sind. Unabhängig vom Wert von "
+"*wait* wird das gesamte Python-Programm erst beendet, wenn alle ausstehenden "
+"Futures fertig ausgeführt sind."
 
 #: ../../library/concurrent.futures.rst:100
 msgid ""
@@ -165,6 +222,10 @@ msgid ""
 "that the executor has not started running. Any futures that are completed or "
 "running won't be cancelled, regardless of the value of *cancel_futures*."
 msgstr ""
+"Ist *cancel_futures* ``True``, bricht diese Methode alle ausstehenden "
+"Futures ab, deren Ausführung der Executor noch nicht begonnen hat. "
+"Abgeschlossene oder laufende Futures werden unabhängig vom Wert von "
+"*cancel_futures* nicht abgebrochen."
 
 #: ../../library/concurrent.futures.rst:105
 msgid ""
@@ -172,6 +233,9 @@ msgid ""
 "executor has started running will be completed prior to this method "
 "returning. The remaining futures are cancelled."
 msgstr ""
+"Sind sowohl *cancel_futures* als auch *wait* ``True``, werden alle Futures, "
+"deren Ausführung der Executor begonnen hat, abgeschlossen, bevor diese "
+"Methode zurückkehrt. Die übrigen Futures werden abgebrochen."
 
 #: ../../library/concurrent.futures.rst:109
 msgid ""
@@ -180,6 +244,10 @@ msgid ""
 "shutdown the :class:`Executor` (waiting as if :meth:`Executor.shutdown` were "
 "called with *wait* set to ``True``)::"
 msgstr ""
+"Du musst diese Methode nicht explizit aufrufen, wenn du den Executor als "
+":term:`Kontextmanager <context manager>` über die :keyword:`with`-Anweisung "
+"verwendest. Diese fährt den :class:`Executor` herunter (und wartet, als ob "
+":meth:`Executor.shutdown` mit *wait* auf ``True`` aufgerufen worden wäre)::"
 
 #: ../../library/concurrent.futures.rst:114
 msgid ""
@@ -190,26 +258,37 @@ msgid ""
 "    e.submit(shutil.copy, 'src3.txt', 'dest3.txt')\n"
 "    e.submit(shutil.copy, 'src4.txt', 'dest4.txt')"
 msgstr ""
+"import shutil\n"
+"with ThreadPoolExecutor(max_workers=4) as e:\n"
+"    e.submit(shutil.copy, 'src1.txt', 'dest1.txt')\n"
+"    e.submit(shutil.copy, 'src2.txt', 'dest2.txt')\n"
+"    e.submit(shutil.copy, 'src3.txt', 'dest3.txt')\n"
+"    e.submit(shutil.copy, 'src4.txt', 'dest4.txt')"
 
 #: ../../library/concurrent.futures.rst:121
 msgid "Added the *cancel_futures* parameter."
-msgstr ""
+msgstr "Der Parameter *cancel_futures* wurde hinzugefügt."
 
 #: ../../library/concurrent.futures.rst:126
 msgid "ThreadPoolExecutor"
-msgstr ""
+msgstr "ThreadPoolExecutor"
 
 #: ../../library/concurrent.futures.rst:128
 msgid ""
 ":class:`ThreadPoolExecutor` is an :class:`Executor` subclass that uses a "
 "pool of threads to execute calls asynchronously."
 msgstr ""
+":class:`ThreadPoolExecutor` ist eine Unterklasse von :class:`Executor`, die "
+"einen Pool von Threads verwendet, um Aufrufe asynchron auszuführen."
 
 #: ../../library/concurrent.futures.rst:131
 msgid ""
 "Deadlocks can occur when the callable associated with a :class:`Future` "
 "waits on the results of another :class:`Future`.  For example::"
 msgstr ""
+"Deadlocks können auftreten, wenn das mit einem :class:`Future` verbundene "
+"aufrufbare Objekt auf die Ergebnisse eines anderen :class:`Future` wartet. "
+"Zum Beispiel::"
 
 #: ../../library/concurrent.futures.rst:134
 msgid ""
@@ -229,10 +308,25 @@ msgid ""
 "a = executor.submit(wait_on_b)\n"
 "b = executor.submit(wait_on_a)"
 msgstr ""
+"import time\n"
+"def wait_on_b():\n"
+"    time.sleep(5)\n"
+"    print(b.result())  # b will never complete because it is waiting on a.\n"
+"    return 5\n"
+"\n"
+"def wait_on_a():\n"
+"    time.sleep(5)\n"
+"    print(a.result())  # a will never complete because it is waiting on b.\n"
+"    return 6\n"
+"\n"
+"\n"
+"executor = ThreadPoolExecutor(max_workers=2)\n"
+"a = executor.submit(wait_on_b)\n"
+"b = executor.submit(wait_on_a)"
 
 #: ../../library/concurrent.futures.rst:150
 msgid "And::"
-msgstr ""
+msgstr "Und::"
 
 #: ../../library/concurrent.futures.rst:152
 msgid ""
@@ -247,12 +341,24 @@ msgid ""
 "# Note: calling future.result() would also cause a deadlock because\n"
 "# the single worker thread is already waiting for wait_on_future()."
 msgstr ""
+"def wait_on_future():\n"
+"    f = executor.submit(pow, 5, 2)\n"
+"    # This will never complete because there is only one worker thread and\n"
+"    # it is executing this function.\n"
+"    print(f.result())\n"
+"\n"
+"executor = ThreadPoolExecutor(max_workers=1)\n"
+"future = executor.submit(wait_on_future)\n"
+"# Note: calling future.result() would also cause a deadlock because\n"
+"# the single worker thread is already waiting for wait_on_future()."
 
 #: ../../library/concurrent.futures.rst:167
 msgid ""
 "An :class:`Executor` subclass that uses a pool of at most *max_workers* "
 "threads to execute calls asynchronously."
 msgstr ""
+"Eine Unterklasse von :class:`Executor`, die einen Pool von höchstens "
+"*max_workers* Threads verwendet, um Aufrufe asynchron auszuführen."
 
 #: ../../library/concurrent.futures.rst:170
 msgid ""
@@ -263,6 +369,13 @@ msgid ""
 "exit gracefully. For this reason, it is recommended that "
 "``ThreadPoolExecutor`` not be used for long-running tasks."
 msgstr ""
+"Alle in ``ThreadPoolExecutor`` eingereihten Threads werden gejoint, bevor "
+"der Interpreter beendet werden kann. Beachte, dass der Exit-Handler, der das "
+"erledigt, *vor* allen mit ``atexit`` hinzugefügten Exit-Handlern ausgeführt "
+"wird. Ausnahmen im Haupt-Thread müssen daher abgefangen und behandelt "
+"werden, damit den Threads signalisiert wird, sich sauber zu beenden. Aus "
+"diesem Grund wird empfohlen, ``ThreadPoolExecutor`` nicht für lang laufende "
+"Aufgaben zu verwenden."
 
 #: ../../library/concurrent.futures.rst:177
 msgid ""
@@ -272,6 +385,12 @@ msgid ""
 "jobs will raise a :exc:`~concurrent.futures.thread.BrokenThreadPool`, as "
 "well as any attempt to submit more jobs to the pool."
 msgstr ""
+"*initializer* ist ein optionales aufrufbares Objekt, das zu Beginn jedes "
+"Worker-Threads aufgerufen wird. *initargs* ist ein Tupel von Argumenten, die "
+"an den Initialisierer übergeben werden. Löst *initializer* eine Ausnahme "
+"aus, lösen alle derzeit ausstehenden Jobs einen "
+":exc:`~concurrent.futures.thread.BrokenThreadPool` aus, ebenso jeder "
+"Versuch, dem Pool weitere Jobs zu übermitteln."
 
 #: ../../library/concurrent.futures.rst:183
 msgid ""
@@ -279,6 +398,9 @@ msgid ""
 "to :meth:`prepare_context`, allowing customization of the worker execution "
 "context."
 msgstr ""
+"*ctxkwargs* ist eine Abbildung zusätzlicher Schlüsselwortargumente, die an "
+":meth:`prepare_context` übergeben werden und eine Anpassung des "
+"Ausführungskontexts der Worker ermöglichen."
 
 #: ../../library/concurrent.futures.rst:189
 msgid ""
@@ -286,6 +408,9 @@ msgid ""
 "based executor (for example, in a concurrent environment like threads or "
 "interpreters)."
 msgstr ""
+"Richtet den nötigen Kontext für das Erzeugen von Worker-Instanzen in einem "
+"Pool-basierten Executor ein (zum Beispiel in einer nebenläufigen Umgebung "
+"wie Threads oder Interpretern)."
 
 #: ../../library/concurrent.futures.rst:195
 msgid ""
@@ -295,6 +420,11 @@ msgid ""
 "work and the number of workers should be higher than the number of workers "
 "for :class:`ProcessPoolExecutor`."
 msgstr ""
+"Ist *max_workers* ``None`` oder nicht angegeben, ist der Standardwert die "
+"Anzahl der Prozessoren der Maschine, multipliziert mit ``5``. Dabei wird "
+"angenommen, dass :class:`ThreadPoolExecutor` oft verwendet wird, um I/O "
+"statt CPU-Arbeit zu überlappen, und die Anzahl der Worker höher sein sollte "
+"als bei :class:`ProcessPoolExecutor`."
 
 #: ../../library/concurrent.futures.rst:203
 msgid ""
@@ -302,11 +432,14 @@ msgid ""
 "the :class:`threading.Thread` names for worker threads created by the pool "
 "for easier debugging."
 msgstr ""
+"Der Parameter *thread_name_prefix* wurde hinzugefügt, damit du die "
+":class:`threading.Thread`-Namen der vom Pool erzeugten Worker-Threads zur "
+"einfacheren Fehlersuche steuern kannst."
 
 #: ../../library/concurrent.futures.rst:208
 #: ../../library/concurrent.futures.rst:420
 msgid "Added the *initializer* and *initargs* arguments."
-msgstr ""
+msgstr "Die Argumente *initializer* und *initargs* wurden hinzugefügt."
 
 #: ../../library/concurrent.futures.rst:211
 msgid ""
@@ -315,28 +448,39 @@ msgid ""
 "It utilizes at most 32 CPU cores for CPU bound tasks which release the GIL. "
 "And it avoids using very large resources implicitly on many-core machines."
 msgstr ""
+"Der Standardwert von *max_workers* wurde auf ``min(32, os.cpu_count() + 4)`` "
+"geändert. Dieser Standardwert sichert mindestens 5 Worker für I/O-gebundene "
+"Aufgaben. Für CPU-gebundene Aufgaben, die den GIL freigeben, nutzt er "
+"höchstens 32 CPU-Kerne. Außerdem vermeidet er, auf Maschinen mit vielen "
+"Kernen implizit sehr viele Ressourcen zu belegen."
 
 #: ../../library/concurrent.futures.rst:217
 msgid ""
 "ThreadPoolExecutor now reuses idle worker threads before starting "
 "*max_workers* worker threads too."
 msgstr ""
+"ThreadPoolExecutor verwendet jetzt außerdem untätige Worker-Threads wieder, "
+"bevor er *max_workers* Worker-Threads startet."
 
 #: ../../library/concurrent.futures.rst:220
 msgid ""
 "Default value of *max_workers* is changed to ``min(32, "
 "(os.process_cpu_count() or 1) + 4)``."
 msgstr ""
+"Der Standardwert von *max_workers* wurde auf ``min(32, "
+"(os.process_cpu_count() or 1) + 4)`` geändert."
 
 #: ../../library/concurrent.futures.rst:224
 msgid ""
 "Added *ctxkwargs* to pass additional arguments to :meth:`prepare_context` "
 "class method."
 msgstr ""
+"*ctxkwargs* wurde hinzugefügt, um zusätzliche Argumente an die "
+"Klassenmethode :meth:`prepare_context` zu übergeben."
 
 #: ../../library/concurrent.futures.rst:232
 msgid "ThreadPoolExecutor Example"
-msgstr ""
+msgstr "ThreadPoolExecutor-Beispiel"
 
 #: ../../library/concurrent.futures.rst:235
 msgid ""
@@ -368,10 +512,37 @@ msgid ""
 "        else:\n"
 "            print('%r page is %d bytes' % (url, len(data)))"
 msgstr ""
+"import concurrent.futures\n"
+"import urllib.request\n"
+"\n"
+"URLS = ['http://www.foxnews.com/',\n"
+"        'http://www.cnn.com/',\n"
+"        'http://europe.wsj.com/',\n"
+"        'http://www.bbc.co.uk/',\n"
+"        'http://nonexistent-subdomain.python.org/']\n"
+"\n"
+"# Retrieve a single page and report the URL and contents\n"
+"def load_url(url, timeout):\n"
+"    with urllib.request.urlopen(url, timeout=timeout) as conn:\n"
+"        return conn.read()\n"
+"\n"
+"# We can use a with statement to ensure threads are cleaned up promptly\n"
+"with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n"
+"    # Start the load operations and mark each future with its URL\n"
+"    future_to_url = {executor.submit(load_url, url, 60): url for url in "
+"URLS}\n"
+"    for future in concurrent.futures.as_completed(future_to_url):\n"
+"        url = future_to_url[future]\n"
+"        try:\n"
+"            data = future.result()\n"
+"        except Exception as exc:\n"
+"            print('%r generated an exception: %s' % (url, exc))\n"
+"        else:\n"
+"            print('%r page is %d bytes' % (url, len(data)))"
 
 #: ../../library/concurrent.futures.rst:264
 msgid "InterpreterPoolExecutor"
-msgstr ""
+msgstr "InterpreterPoolExecutor"
 
 #: ../../library/concurrent.futures.rst:268
 msgid ""
@@ -381,6 +552,11 @@ msgid ""
 "that each worker has its own interpreter, and runs each task using that "
 "interpreter."
 msgstr ""
+"Die Klasse :class:`InterpreterPoolExecutor` verwendet einen Pool von "
+"Interpretern, um Aufrufe asynchron auszuführen. Sie ist eine Unterklasse von "
+":class:`ThreadPoolExecutor`, d. h., jeder Worker läuft in seinem eigenen "
+"Thread. Der Unterschied ist, dass jeder Worker seinen eigenen Interpreter "
+"hat und jede Aufgabe mit diesem Interpreter ausführt."
 
 #: ../../library/concurrent.futures.rst:274
 msgid ""
@@ -390,6 +566,11 @@ msgid ""
 "interpreter can run on one CPU core, while code in another interpreter runs "
 "unblocked on a different core."
 msgstr ""
+"Der größte Vorteil von Interpretern gegenüber reinen Threads ist echte "
+"Mehrkern-Parallelität. Jeder Interpreter hat seinen eigenen :term:`Global "
+"Interpreter Lock <global interpreter lock>`, sodass Code in einem "
+"Interpreter auf einem CPU-Kern laufen kann, während Code in einem anderen "
+"Interpreter ungehindert auf einem anderen Kern läuft."
 
 #: ../../library/concurrent.futures.rst:280
 msgid ""
@@ -403,6 +584,16 @@ msgid ""
 "deal with several of the big pain points of using threads, like race "
 "conditions."
 msgstr ""
+"Der Preis dafür ist, dass das Schreiben von nebenläufigem Code für mehrere "
+"Interpreter zusätzlichen Aufwand erfordern kann. Das liegt aber daran, dass "
+"du gezwungen bist, bewusst festzulegen, wie und wann Interpreter "
+"interagieren, und explizit anzugeben, welche Daten zwischen Interpretern "
+"geteilt werden. Daraus ergeben sich mehrere Vorteile, die den Zusatzaufwand "
+"ausgleichen, darunter echte Mehrkern-Parallelität. So kann auf diese Weise "
+"geschriebener Code zum Beispiel leichter nachvollziehbar machen, wie sich "
+"die Nebenläufigkeit verhält. Ein weiterer großer Vorteil ist, dass du dich "
+"mit mehreren der großen Schwachstellen von Threads nicht herumschlagen "
+"musst, etwa mit Race Conditions."
 
 #: ../../library/concurrent.futures.rst:290
 msgid ""
@@ -417,6 +608,16 @@ msgid ""
 "different interpreter, including :mod:`sys`, :mod:`builtins`, and even "
 "``__main__``."
 msgstr ""
+"Der Interpreter jedes Workers ist von allen anderen Interpretern isoliert. "
+"„Isoliert“ bedeutet, dass jeder Interpreter seinen eigenen Laufzeitzustand "
+"hat und völlig unabhängig arbeitet. Leitest du zum Beispiel "
+":data:`sys.stdout` in einem Interpreter um, wird es nicht automatisch in "
+"einem anderen Interpreter umgeleitet. Importierst du ein Modul in einem "
+"Interpreter, wird es in keinem anderen automatisch importiert. Du müsstest "
+"das Modul in dem Interpreter, in dem du es brauchst, separat importieren. "
+"Tatsächlich ist jedes in einem Interpreter importierte Modul ein vollständig "
+"separates Objekt gegenüber demselben Modul in einem anderen Interpreter, "
+"einschließlich :mod:`sys`, :mod:`builtins` und sogar ``__main__``."
 
 #: ../../library/concurrent.futures.rst:302
 msgid ""
@@ -427,6 +628,13 @@ msgid ""
 "copies manually.  Immutable objects and data, like the builtin singletons, "
 "strings, and tuples of immutable objects, don't have these limitations."
 msgstr ""
+"Isolation bedeutet, dass ein veränderliches Objekt oder andere Daten nicht "
+"von mehr als einem Interpreter gleichzeitig verwendet werden können. Das "
+"heißt praktisch, dass Interpreter solche Objekte oder Daten nicht wirklich "
+"teilen können. Stattdessen muss jeder Interpreter seine eigene Kopie haben, "
+"und du musst alle Änderungen zwischen den Kopien manuell synchronisieren. "
+"Unveränderliche Objekte und Daten, etwa die integrierten Singletons, Strings "
+"und Tupel aus unveränderlichen Objekten, haben diese Einschränkungen nicht."
 
 #: ../../library/concurrent.futures.rst:310
 msgid ""
@@ -435,6 +643,11 @@ msgid ""
 "efficient alternative is to serialize with :mod:`pickle` and then send the "
 "bytes over a shared :mod:`socket <socket>` or :func:`pipe <os.pipe>`."
 msgstr ""
+"Kommunikation und Synchronisation zwischen Interpretern gelingen am "
+"effektivsten mit dafür vorgesehenen Werkzeugen, etwa den in :pep:`734` "
+"vorgeschlagenen. Eine weniger effiziente Alternative ist, mit :mod:`pickle` "
+"zu serialisieren und die Bytes dann über einen gemeinsamen :mod:`Socket "
+"<socket>` oder eine :func:`Pipe <os.pipe>` zu senden."
 
 #: ../../library/concurrent.futures.rst:319
 msgid ""
@@ -446,6 +659,14 @@ msgid ""
 "Interpreter Lock <global interpreter lock>`, which means code run with this "
 "executor has true multi-core parallelism."
 msgstr ""
+"Eine Unterklasse von :class:`ThreadPoolExecutor`, die Aufrufe asynchron mit "
+"einem Pool von höchstens *max_workers* Threads ausführt. Jeder Thread führt "
+"Aufgaben in seinem eigenen Interpreter aus. Die Worker-Interpreter sind "
+"voneinander isoliert, d. h., jeder hat seinen eigenen Laufzeitzustand, und "
+"sie können keine veränderlichen Objekte oder andere Daten teilen. Jeder "
+"Interpreter hat seinen eigenen :term:`Global Interpreter Lock <global "
+"interpreter lock>`, sodass mit diesem Executor ausgeführter Code echte "
+"Mehrkern-Parallelität hat."
 
 #: ../../library/concurrent.futures.rst:327
 msgid ""
@@ -455,16 +676,25 @@ msgid ""
 "executor serializes the *initializer* and *initargs* using :mod:`pickle` "
 "when sending them to the worker's interpreter."
 msgstr ""
+"Die optionalen Argumente *initializer* und *initargs* haben dieselbe "
+"Bedeutung wie bei :class:`!ThreadPoolExecutor`: Der Initialisierer wird beim "
+"Erzeugen jedes Workers ausgeführt, in diesem Fall allerdings im Interpreter "
+"des Workers. Der Executor serialisiert *initializer* und *initargs* mit "
+":mod:`pickle`, wenn er sie an den Interpreter des Workers sendet."
 
 #: ../../library/concurrent.futures.rst:335
 msgid ""
 "The executor may replace uncaught exceptions from *initializer* "
 "with :class:`~concurrent.interpreters.ExecutionFailed`."
 msgstr ""
+"Der Executor kann nicht abgefangene Ausnahmen aus *initializer* durch "
+":class:`~concurrent.interpreters.ExecutionFailed` ersetzen."
 
 #: ../../library/concurrent.futures.rst:338
 msgid "Other caveats from parent :class:`ThreadPoolExecutor` apply here."
 msgstr ""
+"Andere Einschränkungen der Elternklasse :class:`ThreadPoolExecutor` gelten "
+"auch hier."
 
 #: ../../library/concurrent.futures.rst:340
 msgid ""
@@ -473,6 +703,10 @@ msgid ""
 "sending them to its interpreter.  The worker likewise serializes the return "
 "value when sending it back."
 msgstr ""
+":meth:`~Executor.submit` und :meth:`~Executor.map` funktionieren wie "
+"gewohnt, außer dass der Worker das aufrufbare Objekt und die Argumente mit "
+":mod:`pickle` serialisiert, wenn er sie an seinen Interpreter sendet. Ebenso "
+"serialisiert der Worker den Rückgabewert, wenn er ihn zurücksendet."
 
 #: ../../library/concurrent.futures.rst:345
 msgid ""
@@ -486,10 +720,18 @@ msgid ""
 "corresponding :class:`~concurrent.interpreters.ExecutionFailed` instance "
 "instead."
 msgstr ""
+"Löst die aktuelle Aufgabe eines Workers eine nicht abgefangene Ausnahme aus, "
+"versucht der Worker immer, die Ausnahme unverändert zu erhalten. Gelingt "
+"das, setzt er zusätzlich ``__cause__`` auf eine entsprechende "
+":class:`~concurrent.interpreters.ExecutionFailed`-Instanz, die eine "
+"Zusammenfassung der ursprünglichen Ausnahme enthält. Im seltenen Fall, dass "
+"der Worker das Original nicht unverändert erhalten kann, erhält er "
+"stattdessen direkt die entsprechende "
+":class:`~concurrent.interpreters.ExecutionFailed`-Instanz."
 
 #: ../../library/concurrent.futures.rst:357
 msgid "ProcessPoolExecutor"
-msgstr ""
+msgstr "ProcessPoolExecutor"
 
 #: ../../library/concurrent.futures.rst:359
 msgid ""
@@ -500,6 +742,12 @@ msgid ""
 "<global interpreter lock>` but also means that only picklable objects can be "
 "executed and returned."
 msgstr ""
+"Die Klasse :class:`ProcessPoolExecutor` ist eine Unterklasse von "
+":class:`Executor`, die einen Pool von Prozessen verwendet, um Aufrufe "
+"asynchron auszuführen. :class:`ProcessPoolExecutor` verwendet das Modul "
+":mod:`multiprocessing`, wodurch der :term:`Global Interpreter Lock <global "
+"interpreter lock>` umgangen werden kann. Das bedeutet aber auch, dass nur "
+"picklebare Objekte ausgeführt und zurückgegeben werden können."
 
 #: ../../library/concurrent.futures.rst:366
 msgid ""
@@ -507,12 +755,18 @@ msgid ""
 "means that :class:`ProcessPoolExecutor` will not work in the interactive "
 "interpreter."
 msgstr ""
+"Das Modul ``__main__`` muss von Worker-Unterprozessen importierbar sein. Das "
+"bedeutet, dass :class:`ProcessPoolExecutor` im interaktiven Interpreter "
+"nicht funktioniert."
 
 #: ../../library/concurrent.futures.rst:369
 msgid ""
 "Calling :class:`Executor` or :class:`Future` methods from a callable "
 "submitted to a :class:`ProcessPoolExecutor` will result in deadlock."
 msgstr ""
+"Der Aufruf von :class:`Executor`- oder :class:`Future`-Methoden aus einem "
+"aufrufbaren Objekt, das an einen :class:`ProcessPoolExecutor` übermittelt "
+"wurde, führt zu einem Deadlock."
 
 #: ../../library/concurrent.futures.rst:372
 msgid ""
@@ -522,6 +776,12 @@ msgid ""
 "a :class:`ProcessPoolExecutor`. A function defined in a REPL or a lambda "
 "should not be expected to work."
 msgstr ""
+"Beachte, dass die Einschränkungen gemäß :class:`multiprocessing.Process`, "
+"nach denen Funktionen und Argumente picklebar sein müssen, auch bei der "
+"Verwendung von :meth:`~Executor.submit` und :meth:`~Executor.map` auf einem "
+":class:`ProcessPoolExecutor` gelten. Von einer in einer REPL definierten "
+"Funktion oder einem Lambda solltest du nicht erwarten, dass sie "
+"funktionieren."
 
 #: ../../library/concurrent.futures.rst:381
 msgid ""
@@ -537,6 +797,18 @@ msgid ""
 "given, the default :mod:`multiprocessing` context is used. "
 "See :ref:`multiprocessing-start-methods`."
 msgstr ""
+"Eine Unterklasse von :class:`Executor`, die Aufrufe asynchron mit einem Pool "
+"von höchstens *max_workers* Prozessen ausführt. Ist *max_workers* ``None`` "
+"oder nicht angegeben, ist der Standardwert :func:`os.process_cpu_count`. Ist "
+"*max_workers* kleiner oder gleich ``0``, wird ein :exc:`ValueError` "
+"ausgelöst. Unter Windows muss *max_workers* kleiner oder gleich ``61`` sein, "
+"andernfalls wird :exc:`ValueError` ausgelöst. Ist *max_workers* ``None``, "
+"beträgt der gewählte Standardwert höchstens ``61``, auch wenn mehr "
+"Prozessoren verfügbar sind. *mp_context* kann ein "
+":mod:`multiprocessing`-Kontext oder ``None`` sein. Er wird zum Starten der "
+"Worker verwendet. Ist *mp_context* ``None`` oder nicht angegeben, wird der "
+"Standard-:mod:`multiprocessing`-Kontext verwendet. Siehe "
+":ref:`multiprocessing-start-methods`."
 
 #: ../../library/concurrent.futures.rst:395
 msgid ""
@@ -546,6 +818,12 @@ msgid ""
 "jobs will raise a :exc:`~concurrent.futures.process.BrokenProcessPool`, as "
 "well as any attempt to submit more jobs to the pool."
 msgstr ""
+"*initializer* ist ein optionales aufrufbares Objekt, das zu Beginn jedes "
+"Worker-Prozesses aufgerufen wird. *initargs* ist ein Tupel von Argumenten, "
+"die an den Initialisierer übergeben werden. Löst *initializer* eine Ausnahme "
+"aus, lösen alle derzeit ausstehenden Jobs einen "
+":exc:`~concurrent.futures.process.BrokenProcessPool` aus, ebenso jeder "
+"Versuch, dem Pool weitere Jobs zu übermitteln."
 
 #: ../../library/concurrent.futures.rst:401
 msgid ""
@@ -557,6 +835,14 @@ msgid ""
 "default in absence of a *mp_context* parameter. This feature is incompatible "
 "with the \"fork\" start method."
 msgstr ""
+"*max_tasks_per_child* ist ein optionales Argument, das die maximale Anzahl "
+"von Aufgaben angibt, die ein einzelner Prozess ausführen kann, bevor er sich "
+"beendet und durch einen neuen Worker-Prozess ersetzt wird. Standardmäßig ist "
+"*max_tasks_per_child* ``None``, d. h., Worker-Prozesse leben so lange wie "
+"der Pool. Ist ein Maximum angegeben, wird standardmäßig die Startmethode "
+"„spawn“ von multiprocessing verwendet, sofern kein Parameter *mp_context* "
+"angegeben ist. Diese Funktion ist mit der Startmethode „fork“ nicht "
+"kompatibel."
 
 #: ../../library/concurrent.futures.rst:409
 msgid ""
@@ -565,18 +851,26 @@ msgid ""
 "Previously, behaviour was undefined but operations on the executor or its "
 "futures would often freeze or deadlock."
 msgstr ""
+"Wenn einer der Worker-Prozesse abrupt beendet wird, wird jetzt ein "
+":exc:`~concurrent.futures.process.BrokenProcessPool`-Fehler ausgelöst. "
+"Bisher war das Verhalten undefiniert, aber Operationen auf dem Executor oder "
+"seinen Futures froren oft ein oder endeten in einem Deadlock."
 
 #: ../../library/concurrent.futures.rst:416
 msgid ""
 "The *mp_context* argument was added to allow users to control the "
 "start_method for worker processes created by the pool."
 msgstr ""
+"Das Argument *mp_context* wurde hinzugefügt, damit du die Startmethode der "
+"vom Pool erzeugten Worker-Prozesse steuern kannst."
 
 #: ../../library/concurrent.futures.rst:422
 msgid ""
 "The *max_tasks_per_child* argument was added to allow users to control the "
 "lifetime of workers in the pool."
 msgstr ""
+"Das Argument *max_tasks_per_child* wurde hinzugefügt, damit du die "
+"Lebensdauer der Worker im Pool steuern kannst."
 
 #: ../../library/concurrent.futures.rst:426
 msgid ""
@@ -587,12 +881,20 @@ msgid ""
 "different start method. See the :func:`os.fork` documentation for further "
 "explanation."
 msgstr ""
+"Wenn deine Anwendung auf POSIX-Systemen mehrere Threads hat und der "
+":mod:`multiprocessing`-Kontext die Startmethode ``\"fork\"`` verwendet: Die "
+"intern zum Starten der Worker aufgerufene Funktion :func:`os.fork` kann eine "
+":exc:`DeprecationWarning` auslösen. Übergib ein *mp_context*, das für eine "
+"andere Startmethode konfiguriert ist. Weitere Erläuterungen findest du in "
+"der Dokumentation zu :func:`os.fork`."
 
 #: ../../library/concurrent.futures.rst:434
 msgid ""
 "*max_workers* uses :func:`os.process_cpu_count` by default, instead "
 "of :func:`os.cpu_count`."
 msgstr ""
+"*max_workers* verwendet standardmäßig :func:`os.process_cpu_count` statt "
+":func:`os.cpu_count`."
 
 #: ../../library/concurrent.futures.rst:438
 msgid ""
@@ -601,6 +903,10 @@ msgid ""
 "for :class:`ProcessPoolExecutor` you must explicitly pass "
 "``mp_context=multiprocessing.get_context(\"fork\")``."
 msgstr ""
+"Die Standard-Startmethode für Prozesse (siehe "
+":ref:`multiprocessing-start-methods`) ist nicht mehr *fork*. Brauchst du die "
+"Startmethode *fork* für :class:`ProcessPoolExecutor`, musst du explizit "
+"``mp_context=multiprocessing.get_context(\"fork\")`` übergeben."
 
 #: ../../library/concurrent.futures.rst:444
 msgid ""
@@ -608,6 +914,10 @@ msgid ""
 "process exited upon reaching its *max_tasks_per_child* limit while tasks "
 "remained queued."
 msgstr ""
+"Einen Deadlock (:gh:`115634`) behoben, bei dem der Executor hängen bleiben "
+"konnte, nachdem sich ein Worker-Prozess beim Erreichen seines Limits "
+"*max_tasks_per_child* beendet hatte, während noch Aufgaben in der "
+"Warteschlange standen."
 
 #: ../../library/concurrent.futures.rst:451
 msgid ""
@@ -616,6 +926,11 @@ msgid ""
 "each of them. Internally, it will also call :meth:`Executor.shutdown` to "
 "ensure that all other resources associated with the executor are freed."
 msgstr ""
+"Versucht, alle noch lebenden Worker-Prozesse sofort zu beenden, indem auf "
+"jedem von ihnen :meth:`Process.terminate "
+"<multiprocessing.Process.terminate>` aufgerufen wird. Intern ruft sie "
+"außerdem :meth:`Executor.shutdown` auf, damit alle anderen mit dem Executor "
+"verbundenen Ressourcen freigegeben werden."
 
 #: ../../library/concurrent.futures.rst:456
 #: ../../library/concurrent.futures.rst:468
@@ -623,6 +938,8 @@ msgid ""
 "After calling this method the caller should no longer submit tasks to the "
 "executor."
 msgstr ""
+"Nach dem Aufruf dieser Methode sollte der Aufrufer dem Executor keine "
+"Aufgaben mehr übermitteln."
 
 #: ../../library/concurrent.futures.rst:463
 msgid ""
@@ -631,10 +948,15 @@ msgid ""
 "Internally, it will also call :meth:`Executor.shutdown` to ensure that all "
 "other resources associated with the executor are freed."
 msgstr ""
+"Versucht, alle noch lebenden Worker-Prozesse sofort zu killen, indem auf "
+"jedem von ihnen :meth:`Process.kill <multiprocessing.Process.kill>` "
+"aufgerufen wird. Intern ruft sie außerdem :meth:`Executor.shutdown` auf, "
+"damit alle anderen mit dem Executor verbundenen Ressourcen freigegeben "
+"werden."
 
 #: ../../library/concurrent.futures.rst:476
 msgid "ProcessPoolExecutor Example"
-msgstr ""
+msgstr "ProcessPoolExecutor-Beispiel"
 
 #: ../../library/concurrent.futures.rst:479
 msgid ""
@@ -671,16 +993,51 @@ msgid ""
 "if __name__ == '__main__':\n"
 "    main()"
 msgstr ""
+"import concurrent.futures\n"
+"import math\n"
+"\n"
+"PRIMES = [\n"
+"    112272535095293,\n"
+"    112582705942171,\n"
+"    112272535095293,\n"
+"    115280095190773,\n"
+"    115797848077099,\n"
+"    1099726899285419]\n"
+"\n"
+"def is_prime(n):\n"
+"    if n < 2:\n"
+"        return False\n"
+"    if n == 2:\n"
+"        return True\n"
+"    if n % 2 == 0:\n"
+"        return False\n"
+"\n"
+"    sqrt_n = int(math.floor(math.sqrt(n)))\n"
+"    for i in range(3, sqrt_n + 1, 2):\n"
+"        if n % i == 0:\n"
+"            return False\n"
+"    return True\n"
+"\n"
+"def main():\n"
+"    with concurrent.futures.ProcessPoolExecutor() as executor:\n"
+"        for number, prime in zip(PRIMES, executor.map(is_prime, PRIMES)):\n"
+"            print('%d is prime: %s' % (number, prime))\n"
+"\n"
+"if __name__ == '__main__':\n"
+"    main()"
 
 #: ../../library/concurrent.futures.rst:514
 msgid "Future Objects"
-msgstr ""
+msgstr "Future-Objekte"
 
 #: ../../library/concurrent.futures.rst:516
 msgid ""
 "The :class:`Future` class encapsulates the asynchronous execution of a "
 "callable. :class:`Future` instances are created by :meth:`Executor.submit`."
 msgstr ""
+"Die Klasse :class:`Future` kapselt die asynchrone Ausführung eines "
+"aufrufbaren Objekts. :class:`Future`-Instanzen werden von "
+":meth:`Executor.submit` erzeugt."
 
 #: ../../library/concurrent.futures.rst:521
 msgid ""
@@ -688,6 +1045,9 @@ msgid ""
 "instances are created by :meth:`Executor.submit` and should not be created "
 "directly except for testing."
 msgstr ""
+"Kapselt die asynchrone Ausführung eines aufrufbaren Objekts. "
+":class:`Future`-Instanzen werden von :meth:`Executor.submit` erzeugt und "
+"sollten außer zu Testzwecken nicht direkt erzeugt werden."
 
 #: ../../library/concurrent.futures.rst:527
 msgid ""
@@ -696,21 +1056,29 @@ msgid ""
 "``False``, otherwise the call will be cancelled and the method will return "
 "``True``."
 msgstr ""
+"Versucht, den Aufruf abzubrechen. Wird der Aufruf gerade ausgeführt oder ist "
+"er beendet und kann nicht abgebrochen werden, gibt die Methode ``False`` "
+"zurück. Andernfalls wird der Aufruf abgebrochen, und die Methode gibt "
+"``True`` zurück."
 
 #: ../../library/concurrent.futures.rst:534
 msgid "Return ``True`` if the call was successfully cancelled."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn der Aufruf erfolgreich abgebrochen wurde."
 
 #: ../../library/concurrent.futures.rst:538
 msgid ""
 "Return ``True`` if the call is currently being executed and cannot be "
 "cancelled."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Aufruf gerade ausgeführt wird und nicht "
+"abgebrochen werden kann."
 
 #: ../../library/concurrent.futures.rst:543
 msgid ""
 "Return ``True`` if the call was successfully cancelled or finished running."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Aufruf erfolgreich abgebrochen wurde oder "
+"fertig ausgeführt ist."
 
 #: ../../library/concurrent.futures.rst:548
 msgid ""
@@ -720,6 +1088,12 @@ msgid ""
 "can be an int or float.  If *timeout* is not specified or ``None``, there is "
 "no limit to the wait time."
 msgstr ""
+"Gibt den vom Aufruf zurückgegebenen Wert zurück. Ist der Aufruf noch nicht "
+"abgeschlossen, wartet diese Methode bis zu *timeout* Sekunden. Ist der "
+"Aufruf nach *timeout* Sekunden nicht abgeschlossen, wird ein "
+":exc:`TimeoutError` ausgelöst. *timeout* kann eine Ganzzahl oder eine "
+"Gleitkommazahl sein. Ist *timeout* nicht angegeben oder ``None``, ist die "
+"Wartezeit unbegrenzt."
 
 #: ../../library/concurrent.futures.rst:555
 #: ../../library/concurrent.futures.rst:569
@@ -727,11 +1101,15 @@ msgid ""
 "If the future is cancelled before completing then :exc:`.CancelledError` "
 "will be raised."
 msgstr ""
+"Wird das Future vor dem Abschluss abgebrochen, wird :exc:`.CancelledError` "
+"ausgelöst."
 
 #: ../../library/concurrent.futures.rst:558
 msgid ""
 "If the call raised an exception, this method will raise the same exception."
 msgstr ""
+"Hat der Aufruf eine Ausnahme ausgelöst, löst diese Methode dieselbe Ausnahme "
+"aus."
 
 #: ../../library/concurrent.futures.rst:562
 msgid ""
@@ -741,10 +1119,17 @@ msgid ""
 "*timeout* can be an int or float.  If *timeout* is not specified or "
 "``None``, there is no limit to the wait time."
 msgstr ""
+"Gibt die vom Aufruf ausgelöste Ausnahme zurück. Ist der Aufruf noch nicht "
+"abgeschlossen, wartet diese Methode bis zu *timeout* Sekunden. Ist der "
+"Aufruf nach *timeout* Sekunden nicht abgeschlossen, wird ein "
+":exc:`TimeoutError` ausgelöst. *timeout* kann eine Ganzzahl oder eine "
+"Gleitkommazahl sein. Ist *timeout* nicht angegeben oder ``None``, ist die "
+"Wartezeit unbegrenzt."
 
 #: ../../library/concurrent.futures.rst:572
 msgid "If the call completed without raising, ``None`` is returned."
 msgstr ""
+"Wurde der Aufruf ohne Ausnahme abgeschlossen, wird ``None`` zurückgegeben."
 
 #: ../../library/concurrent.futures.rst:576
 msgid ""
@@ -752,6 +1137,9 @@ msgid ""
 "future as its only argument, when the future is cancelled or finishes "
 "running."
 msgstr ""
+"Hängt das aufrufbare Objekt *fn* an das Future an. *fn* wird mit dem Future "
+"als einzigem Argument aufgerufen, wenn das Future abgebrochen wird oder "
+"fertig ausgeführt ist."
 
 #: ../../library/concurrent.futures.rst:580
 msgid ""
@@ -761,18 +1149,27 @@ msgid ""
 "ignored.  If the callable raises a :exc:`BaseException` subclass, the "
 "behavior is undefined."
 msgstr ""
+"Hinzugefügte aufrufbare Objekte werden in der Reihenfolge aufgerufen, in der "
+"sie hinzugefügt wurden, und immer in einem Thread, der zu dem Prozess "
+"gehört, der sie hinzugefügt hat. Löst das aufrufbare Objekt eine Unterklasse "
+"von :exc:`Exception` aus, wird sie protokolliert und ignoriert. Löst es eine "
+"Unterklasse von :exc:`BaseException` aus, ist das Verhalten undefiniert."
 
 #: ../../library/concurrent.futures.rst:586
 msgid ""
 "If the future has already completed or been cancelled, *fn* will be called "
 "immediately."
 msgstr ""
+"Ist das Future bereits abgeschlossen oder abgebrochen, wird *fn* sofort "
+"aufgerufen."
 
 #: ../../library/concurrent.futures.rst:589
 msgid ""
 "The following :class:`Future` methods are meant for use in unit tests "
 "and :class:`Executor` implementations."
 msgstr ""
+"Die folgenden :class:`Future`-Methoden sind für die Verwendung in Unittests "
+"und :class:`Executor`-Implementierungen gedacht."
 
 #: ../../library/concurrent.futures.rst:594
 msgid ""
@@ -780,6 +1177,9 @@ msgid ""
 "before executing the work associated with the :class:`Future` and by unit "
 "tests."
 msgstr ""
+"Diese Methode sollte nur von :class:`Executor`-Implementierungen vor der "
+"Ausführung der mit dem :class:`Future` verbundenen Arbeit sowie von "
+"Unittests aufgerufen werden."
 
 #: ../../library/concurrent.futures.rst:598
 msgid ""
@@ -788,6 +1188,10 @@ msgid ""
 "waiting on the :class:`Future` completing (i.e. through :func:`as_completed` "
 "or :func:`wait`) will be woken up."
 msgstr ""
+"Gibt die Methode ``False`` zurück, wurde das :class:`Future` abgebrochen, d. "
+"h., :meth:`Future.cancel` wurde aufgerufen und hat ``True`` zurückgegeben. "
+"Alle Threads, die auf den Abschluss des :class:`Future` warten (d. h. über "
+":func:`as_completed` oder :func:`wait`), werden geweckt."
 
 #: ../../library/concurrent.futures.rst:603
 msgid ""
@@ -795,6 +1199,9 @@ msgid ""
 "and has been put in the running state, i.e. calls to :meth:`Future.running` "
 "will return ``True``."
 msgstr ""
+"Gibt die Methode ``True`` zurück, wurde das :class:`Future` nicht "
+"abgebrochen und in den Zustand „laufend“ versetzt, d. h., Aufrufe von "
+":meth:`Future.running` geben ``True`` zurück."
 
 #: ../../library/concurrent.futures.rst:607
 msgid ""
@@ -802,11 +1209,15 @@ msgid ""
 "after :meth:`Future.set_result` or :meth:`Future.set_exception` have been "
 "called."
 msgstr ""
+"Diese Methode kann nur einmal aufgerufen werden und nicht mehr, nachdem "
+":meth:`Future.set_result` oder :meth:`Future.set_exception` aufgerufen wurde."
 
 #: ../../library/concurrent.futures.rst:613
 msgid ""
 "Sets the result of the work associated with the :class:`Future` to *result*."
 msgstr ""
+"Setzt das Ergebnis der mit dem :class:`Future` verbundenen Arbeit auf "
+"*result*."
 
 #: ../../library/concurrent.futures.rst:616
 #: ../../library/concurrent.futures.rst:629
@@ -814,6 +1225,8 @@ msgid ""
 "This method should only be used by :class:`Executor` implementations and "
 "unit tests."
 msgstr ""
+"Diese Methode sollte nur von :class:`Executor`-Implementierungen und "
+"Unittests verwendet werden."
 
 #: ../../library/concurrent.futures.rst:619
 #: ../../library/concurrent.futures.rst:632
@@ -821,16 +1234,20 @@ msgid ""
 "This method raises :exc:`concurrent.futures.InvalidStateError` if "
 "the :class:`Future` is already done."
 msgstr ""
+"Diese Methode löst :exc:`concurrent.futures.InvalidStateError` aus, wenn das "
+":class:`Future` bereits erledigt ist."
 
 #: ../../library/concurrent.futures.rst:626
 msgid ""
 "Sets the result of the work associated with the :class:`Future` to "
 "the :class:`Exception` *exception*."
 msgstr ""
+"Setzt das Ergebnis der mit dem :class:`Future` verbundenen Arbeit auf die "
+":class:`Exception` *exception*."
 
 #: ../../library/concurrent.futures.rst:638
 msgid "Module Functions"
-msgstr ""
+msgstr "Modulfunktionen"
 
 #: ../../library/concurrent.futures.rst:642
 msgid ""
@@ -842,6 +1259,14 @@ msgid ""
 "The second set, named ``not_done``, contains the futures that did not "
 "complete (pending or running futures)."
 msgstr ""
+"Wartet auf den Abschluss der durch *fs* gegebenen :class:`Future`-Instanzen "
+"(die möglicherweise von verschiedenen :class:`Executor`-Instanzen erzeugt "
+"wurden). Doppelt in *fs* angegebene Futures werden entfernt und nur einmal "
+"zurückgegeben. Gibt ein benanntes 2-Tupel von Mengen zurück. Die erste Menge "
+"namens ``done`` enthält die Futures, die vor dem Ende des Wartens "
+"abgeschlossen wurden (fertige oder abgebrochene Futures). Die zweite Menge "
+"namens ``not_done`` enthält die Futures, die nicht abgeschlossen wurden "
+"(ausstehende oder laufende Futures)."
 
 #: ../../library/concurrent.futures.rst:650
 msgid ""
@@ -849,16 +1274,22 @@ msgid ""
 "before returning.  *timeout* can be an int or float.  If *timeout* is not "
 "specified or ``None``, there is no limit to the wait time."
 msgstr ""
+"Mit *timeout* lässt sich die maximale Anzahl Sekunden steuern, die vor der "
+"Rückkehr gewartet wird. *timeout* kann eine Ganzzahl oder eine "
+"Gleitkommazahl sein. Ist *timeout* nicht angegeben oder ``None``, ist die "
+"Wartezeit unbegrenzt."
 
 #: ../../library/concurrent.futures.rst:654
 msgid ""
 "*return_when* indicates when this function should return.  It must be one of "
 "the following constants:"
 msgstr ""
+"*return_when* gibt an, wann diese Funktion zurückkehren soll. Es muss eine "
+"der folgenden Konstanten sein:"
 
 #: ../../library/concurrent.futures.rst:660
 msgid "Constant"
-msgstr ""
+msgstr "Konstante"
 
 #: ../../library/concurrent.futures.rst:661
 msgid "Description"
@@ -867,6 +1298,8 @@ msgstr "Beschreibung"
 #: ../../library/concurrent.futures.rst:664
 msgid "The function will return when any future finishes or is cancelled."
 msgstr ""
+"Die Funktion kehrt zurück, sobald irgendein Future fertig ist oder "
+"abgebrochen wird."
 
 #: ../../library/concurrent.futures.rst:667
 msgid ""
@@ -874,10 +1307,15 @@ msgid ""
 "If no future raises an exception then it is equivalent "
 "to :const:`ALL_COMPLETED`."
 msgstr ""
+"Die Funktion kehrt zurück, sobald irgendein Future durch Auslösen einer "
+"Ausnahme endet. Löst kein Future eine Ausnahme aus, entspricht das "
+":const:`ALL_COMPLETED`."
 
 #: ../../library/concurrent.futures.rst:672
 msgid "The function will return when all futures finish or are cancelled."
 msgstr ""
+"Die Funktion kehrt zurück, wenn alle Futures fertig sind oder abgebrochen "
+"wurden."
 
 #: ../../library/concurrent.futures.rst:676
 msgid ""
@@ -891,34 +1329,49 @@ msgid ""
 "original call to :func:`as_completed`.  *timeout* can be an int or float. If "
 "*timeout* is not specified or ``None``, there is no limit to the wait time."
 msgstr ""
+"Gibt einen Iterator über die durch *fs* gegebenen :class:`Future`-Instanzen "
+"zurück (die möglicherweise von verschiedenen :class:`Executor`-Instanzen "
+"erzeugt wurden), der Futures liefert, sobald sie abgeschlossen sind (fertige "
+"oder abgebrochene Futures). Doppelt in *fs* angegebene Futures werden einmal "
+"zurückgegeben. Futures, die abgeschlossen wurden, bevor :func:`as_completed` "
+"aufgerufen wird, werden zuerst geliefert. Der zurückgegebene Iterator löst "
+"einen :exc:`TimeoutError` aus, wenn :meth:`~iterator.__next__` aufgerufen "
+"wird und das Ergebnis *timeout* Sekunden nach dem ursprünglichen Aufruf von "
+":func:`as_completed` nicht verfügbar ist. *timeout* kann eine Ganzzahl oder "
+"eine Gleitkommazahl sein. Ist *timeout* nicht angegeben oder ``None``, ist "
+"die Wartezeit unbegrenzt."
 
 #: ../../library/concurrent.futures.rst:689
 msgid ":pep:`3148` -- futures - execute computations asynchronously"
-msgstr ""
+msgstr ":pep:`3148` -- futures - Berechnungen asynchron ausführen"
 
 #: ../../library/concurrent.futures.rst:690
 msgid ""
 "The proposal which described this feature for inclusion in the Python "
 "standard library."
 msgstr ""
+"Der Vorschlag, der diese Funktion zur Aufnahme in die "
+"Python-Standardbibliothek beschrieben hat."
 
 #: ../../library/concurrent.futures.rst:695
 msgid "Exception classes"
-msgstr ""
+msgstr "Ausnahmeklassen"
 
 #: ../../library/concurrent.futures.rst:701
 msgid "Raised when a future is cancelled."
-msgstr ""
+msgstr "Wird ausgelöst, wenn ein Future abgebrochen wird."
 
 #: ../../library/concurrent.futures.rst:705
 msgid ""
 "A deprecated alias of :exc:`TimeoutError`, raised when a future operation "
 "exceeds the given timeout."
 msgstr ""
+"Ein veralteter Alias von :exc:`TimeoutError`, der ausgelöst wird, wenn eine "
+"Future-Operation das angegebene Zeitlimit überschreitet."
 
 #: ../../library/concurrent.futures.rst:710
 msgid "This class was made an alias of :exc:`TimeoutError`."
-msgstr ""
+msgstr "Diese Klasse wurde zu einem Alias von :exc:`TimeoutError`."
 
 #: ../../library/concurrent.futures.rst:715
 msgid ""
@@ -926,12 +1379,17 @@ msgid ""
 "executor is broken for some reason, and cannot be used to submit or execute "
 "new tasks."
 msgstr ""
+"Diese von :exc:`RuntimeError` abgeleitete Ausnahmeklasse wird ausgelöst, "
+"wenn ein Executor aus irgendeinem Grund defekt ist und nicht mehr zum "
+"Übermitteln oder Ausführen neuer Aufgaben verwendet werden kann."
 
 #: ../../library/concurrent.futures.rst:723
 msgid ""
 "Raised when an operation is performed on a future that is not allowed in the "
 "current state."
 msgstr ""
+"Wird ausgelöst, wenn auf einem Future eine Operation ausgeführt wird, die im "
+"aktuellen Zustand nicht erlaubt ist."
 
 #: ../../library/concurrent.futures.rst:732
 msgid ""
@@ -939,6 +1397,9 @@ msgid ""
 "is raised when one of the workers of "
 "a :class:`~concurrent.futures.ThreadPoolExecutor` has failed initializing."
 msgstr ""
+"Diese von :exc:`~concurrent.futures.BrokenExecutor` abgeleitete "
+"Ausnahmeklasse wird ausgelöst, wenn die Initialisierung eines Workers eines "
+":class:`~concurrent.futures.ThreadPoolExecutor` fehlgeschlagen ist."
 
 #: ../../library/concurrent.futures.rst:743
 msgid ""
@@ -947,6 +1408,9 @@ msgid ""
 "a :class:`~concurrent.futures.InterpreterPoolExecutor` has failed "
 "initializing."
 msgstr ""
+"Diese von :exc:`~concurrent.futures.thread.BrokenThreadPool` abgeleitete "
+"Ausnahmeklasse wird ausgelöst, wenn die Initialisierung eines Workers eines "
+":class:`~concurrent.futures.InterpreterPoolExecutor` fehlgeschlagen ist."
 
 #: ../../library/concurrent.futures.rst:754
 msgid ""
@@ -956,3 +1420,7 @@ msgid ""
 "terminated in a non-clean fashion (for example, if it was killed from the "
 "outside)."
 msgstr ""
+"Diese von :exc:`~concurrent.futures.BrokenExecutor` (früher "
+":exc:`RuntimeError`) abgeleitete Ausnahmeklasse wird ausgelöst, wenn einer "
+"der Worker eines :class:`~concurrent.futures.ProcessPoolExecutor` nicht "
+"sauber beendet wurde (zum Beispiel, weil er von außen gekillt wurde)."
