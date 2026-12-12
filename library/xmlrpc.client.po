@@ -1,20 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:02+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-12 13:05+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,11 +22,11 @@ msgstr ""
 
 #: ../../library/xmlrpc.client.rst:2
 msgid ":mod:`!xmlrpc.client` --- XML-RPC client access"
-msgstr ""
+msgstr ":mod:`!xmlrpc.client` --- XML-RPC-Clientzugriff"
 
 #: ../../library/xmlrpc.client.rst:7
 msgid "**Source code:** :source:`Lib/xmlrpc/client.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/xmlrpc/client.py`"
 
 #: ../../library/xmlrpc.client.rst:14
 msgid ""
@@ -37,6 +36,13 @@ msgid ""
 "This module supports writing XML-RPC client code; it handles all the details "
 "of translating between conformable Python objects and XML on the wire."
 msgstr ""
+"XML-RPC ist ein Verfahren für entfernte Prozeduraufrufe (Remote Procedure "
+"Call), das über HTTP(S) übertragenes XML als Transport verwendet. Damit kann "
+"ein Client Methoden mit Parametern auf einem entfernten Server aufrufen (der "
+"Server wird durch eine URI benannt) und strukturierte Daten zurückerhalten. "
+"Dieses Modul unterstützt das Schreiben von XML-RPC-Clientcode. Es kümmert "
+"sich um alle Details der Übersetzung zwischen passenden Python-Objekten und "
+"XML auf der Leitung."
 
 #: ../../library/xmlrpc.client.rst:23
 msgid ""
@@ -44,22 +50,29 @@ msgid ""
 "constructed data.  If you need to parse untrusted or unauthenticated data, "
 "see :ref:`xml-security`."
 msgstr ""
+"Das Modul :mod:`!xmlrpc.client` ist nicht sicher gegen böswillig erzeugte "
+"Daten. Musst du nicht vertrauenswürdige oder nicht authentifizierte Daten "
+"parsen, siehe :ref:`xml-security`."
 
 #: ../../library/xmlrpc.client.rst:29
 msgid ""
 "For HTTPS URIs, :mod:`!xmlrpc.client` now performs all the necessary "
 "certificate and hostname checks by default."
 msgstr ""
+"Bei HTTPS-URIs führt :mod:`!xmlrpc.client` jetzt standardmäßig alle nötigen "
+"Zertifikats- und Hostnamenprüfungen durch."
 
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/xmlrpc.client.rst:38
 msgid ""
@@ -72,6 +85,14 @@ msgid ""
 "an encoding, by default UTF-8. The optional fourth argument is a debugging "
 "flag."
 msgstr ""
+"Eine :class:`ServerProxy`-Instanz ist ein Objekt, das die Kommunikation mit "
+"einem entfernten XML-RPC-Server verwaltet. Das erforderliche erste Argument "
+"ist eine URI (Uniform Resource Indicator), normalerweise die URL des "
+"Servers. Das optionale zweite Argument ist eine Transport-Factory-Instanz. "
+"Standardmäßig ist das eine interne :class:`!SafeTransport`-Instanz für "
+"https:-URLs und sonst eine interne HTTP-:class:`!Transport`-Instanz. Das "
+"optionale dritte Argument ist eine Kodierung, standardmäßig UTF-8. Das "
+"optionale vierte Argument ist ein Debug-Flag."
 
 #: ../../library/xmlrpc.client.rst:46
 msgid ""
@@ -94,14 +115,33 @@ msgid ""
 "HTTPS connection. The obsolete *use_datetime* flag is similar to "
 "*use_builtin_types* but it applies only to date/time values."
 msgstr ""
+"Die folgenden Parameter steuern die Verwendung der zurückgegebenen Proxy-"
+"Instanz. Ist *allow_none* wahr, wird die Python-Konstante ``None`` in XML "
+"übersetzt. Standardmäßig löst ``None`` einen :exc:`TypeError` aus. Das ist "
+"eine häufig verwendete Erweiterung der XML-RPC-Spezifikation, wird aber "
+"nicht von allen Clients und Servern unterstützt. Eine Beschreibung findest "
+"du unter `http://ontosys.com/xml-rpc/extensions.php <https://web.archive.org/"
+"web/20130120074804/http://ontosys.com/xml-rpc/extensions.php>`_. Mit dem "
+"Flag *use_builtin_types* lässt sich erreichen, dass Datums-/Zeitwerte "
+"als :class:`datetime.datetime`-Objekte und Binärdaten als :class:`bytes`-"
+"Objekte dargestellt werden. Dieses Flag ist standardmäßig "
+"falsch. :class:`datetime.datetime`-, :class:`bytes`- und :class:`bytearray`-"
+"Objekte können an Aufrufe übergeben werden. Der Parameter *headers* ist eine "
+"optionale Folge von HTTP-Headern, die mit jeder Anfrage gesendet werden, "
+"ausgedrückt als Folge von 2-Tupeln aus Header-Name und -Wert (z. B. "
+"``[('Header-Name', 'value')]``). Wird eine HTTPS-URL angegeben, kann "
+"*context* ein :class:`ssl.SSLContext` sein, der die SSL-Einstellungen der "
+"zugrunde liegenden HTTPS-Verbindung konfiguriert. Das veraltete Flag "
+"*use_datetime* ähnelt *use_builtin_types*, gilt aber nur für Datums-/"
+"Zeitwerte."
 
 #: ../../library/xmlrpc.client.rst:66 ../../library/xmlrpc.client.rst:563
 msgid "The *use_builtin_types* flag was added."
-msgstr ""
+msgstr "Das Flag *use_builtin_types* wurde hinzugefügt."
 
 #: ../../library/xmlrpc.client.rst:69
 msgid "The *headers* parameter was added."
-msgstr ""
+msgstr "Der Parameter *headers* wurde hinzugefügt."
 
 #: ../../library/xmlrpc.client.rst:72
 msgid ""
@@ -112,6 +152,12 @@ msgid ""
 "invoking an XML-RPC method.  You only need to use this if the remote server "
 "requires a Basic Authentication user and password."
 msgstr ""
+"Sowohl der HTTP- als auch der HTTPS-Transport unterstützen die URL-"
+"Syntaxerweiterung für HTTP-Basic-Authentifizierung: ``http://"
+"user:pass@host:port/path``. Der Teil ``user:pass`` wird base64-kodiert als "
+"HTTP-Header „Authorization“ beim Verbindungsaufbau für den Aufruf einer XML-"
+"RPC-Methode an den entfernten Server gesendet. Das brauchst du nur, wenn der "
+"entfernte Server Benutzer und Passwort per Basic-Authentifizierung verlangt."
 
 #: ../../library/xmlrpc.client.rst:79
 msgid ""
@@ -121,6 +167,11 @@ msgid ""
 "remote server for the methods it supports (service discovery) and fetch "
 "other server-associated metadata."
 msgstr ""
+"Die zurückgegebene Instanz ist ein Proxy-Objekt mit Methoden, mit denen sich "
+"entsprechende RPC-Aufrufe auf dem entfernten Server ausführen lassen. "
+"Unterstützt der entfernte Server die Introspektions-API, kann der Proxy auch "
+"verwendet werden, um den entfernten Server nach den unterstützten Methoden "
+"zu fragen (Service Discovery) und andere serverbezogene Metadaten abzurufen."
 
 #: ../../library/xmlrpc.client.rst:85
 msgid ""
@@ -128,62 +179,69 @@ msgid ""
 "include the following (and except where noted, they are unmarshalled as the "
 "same Python type):"
 msgstr ""
+"Zu den passenden Typen (die sich also über XML marshallen lassen) gehören "
+"die folgenden (sofern nicht anders angegeben, werden sie als derselbe Python-"
+"Typ unmarshallt):"
 
 #: ../../library/xmlrpc.client.rst:92
 msgid "XML-RPC type"
-msgstr ""
+msgstr "XML-RPC-Typ"
 
 #: ../../library/xmlrpc.client.rst:92
 msgid "Python type"
-msgstr ""
+msgstr "Python-Typ"
 
 #: ../../library/xmlrpc.client.rst:94
 msgid "``boolean``"
-msgstr ""
+msgstr "``boolean``"
 
 #: ../../library/xmlrpc.client.rst:94
 msgid ":class:`bool`"
-msgstr ""
+msgstr ":class:`bool`"
 
 #: ../../library/xmlrpc.client.rst:96
 msgid "``int``, ``i1``, ``i2``,  ``i4``, ``i8`` or ``biginteger``"
-msgstr ""
+msgstr "``int``, ``i1``, ``i2``, ``i4``, ``i8`` oder ``biginteger``"
 
 #: ../../library/xmlrpc.client.rst:96
 msgid ""
 ":class:`int` in range from -2147483648 to 2147483647. Values get the "
 "``<int>`` tag."
 msgstr ""
+":class:`int` im Bereich von -2147483648 bis 2147483647. Werte erhalten das "
+"Tag ``<int>``."
 
 #: ../../library/xmlrpc.client.rst:101
 msgid "``double`` or ``float``"
-msgstr ""
+msgstr "``double`` oder ``float``"
 
 #: ../../library/xmlrpc.client.rst:101
 msgid ":class:`float`.  Values get the ``<double>`` tag."
-msgstr ""
+msgstr ":class:`float`. Werte erhalten das Tag ``<double>``."
 
 #: ../../library/xmlrpc.client.rst:104
 msgid "``string``"
-msgstr ""
+msgstr "``string``"
 
 #: ../../library/xmlrpc.client.rst:104
 msgid ":class:`str`"
-msgstr ""
+msgstr ":class:`str`"
 
 #: ../../library/xmlrpc.client.rst:106
 msgid "``array``"
-msgstr ""
+msgstr "``array``"
 
 #: ../../library/xmlrpc.client.rst:106
 msgid ""
 ":class:`list` or :class:`tuple` containing conformable elements.  Arrays are "
 "returned as :class:`lists <list>`."
 msgstr ""
+":class:`list` oder :class:`tuple` mit passenden Elementen. Arrays werden "
+"als :class:`Listen <list>` zurückgegeben."
 
 #: ../../library/xmlrpc.client.rst:110
 msgid "``struct``"
-msgstr ""
+msgstr "``struct``"
 
 #: ../../library/xmlrpc.client.rst:110
 msgid ""
@@ -191,43 +249,52 @@ msgid ""
 "Objects of user-defined classes can be passed in; only "
 "their :attr:`~object.__dict__` attribute is transmitted."
 msgstr ""
+":class:`dict`. Schlüssel müssen Strings sein, Werte können jeden passenden "
+"Typ haben. Objekte benutzerdefinierter Klassen können übergeben werden. "
+"Übertragen wird nur ihr Attribut :attr:`~object.__dict__`."
 
 #: ../../library/xmlrpc.client.rst:115
 msgid "``dateTime.iso8601``"
-msgstr ""
+msgstr "``dateTime.iso8601``"
 
 #: ../../library/xmlrpc.client.rst:115
 msgid ""
 ":class:`DateTime` or :class:`datetime.datetime`. Returned type depends on "
 "values of *use_builtin_types* and *use_datetime* flags."
 msgstr ""
+":class:`DateTime` oder :class:`datetime.datetime`. Der zurückgegebene Typ "
+"hängt von den Werten der Flags *use_builtin_types* und *use_datetime* ab."
 
 #: ../../library/xmlrpc.client.rst:119
 msgid "``base64``"
-msgstr ""
+msgstr "``base64``"
 
 #: ../../library/xmlrpc.client.rst:119
 msgid ""
 ":class:`Binary`, :class:`bytes` or :class:`bytearray`.  Returned type "
 "depends on the value of the *use_builtin_types* flag."
 msgstr ""
+":class:`Binary`, :class:`bytes` oder :class:`bytearray`. Der zurückgegebene "
+"Typ hängt vom Wert des Flags *use_builtin_types* ab."
 
 #: ../../library/xmlrpc.client.rst:123
 msgid "``nil``"
-msgstr ""
+msgstr "``nil``"
 
 #: ../../library/xmlrpc.client.rst:123
 msgid ""
 "The ``None`` constant.  Passing is allowed only if *allow_none* is true."
 msgstr ""
+"Die Konstante ``None``. Die Übergabe ist nur erlaubt, wenn *allow_none* wahr "
+"ist."
 
 #: ../../library/xmlrpc.client.rst:126
 msgid "``bigdecimal``"
-msgstr ""
+msgstr "``bigdecimal``"
 
 #: ../../library/xmlrpc.client.rst:126
 msgid ":class:`decimal.Decimal`.  Returned type only."
-msgstr ""
+msgstr ":class:`decimal.Decimal`. Nur als Rückgabetyp."
 
 #: ../../library/xmlrpc.client.rst:129
 msgid ""
@@ -238,6 +305,13 @@ msgid ""
 "base class called :exc:`Error`.  Note that the xmlrpc client module "
 "currently does not marshal instances of subclasses of built-in types."
 msgstr ""
+"Das ist die vollständige Menge der von XML-RPC unterstützten Datentypen. "
+"Methodenaufrufe können auch eine besondere :exc:`Fault`-Instanz auslösen, "
+"die XML-RPC-Serverfehler signalisiert, oder :exc:`ProtocolError`, um einen "
+"Fehler in der HTTP/HTTPS-Transportschicht zu signalisieren. "
+"Sowohl :exc:`Fault` als auch :exc:`ProtocolError` leiten sich von einer "
+"Basisklasse namens :exc:`Error` ab. Beachte, dass das XML-RPC-Clientmodul "
+"derzeit keine Instanzen von Unterklassen integrierter Typen marshallt."
 
 #: ../../library/xmlrpc.client.rst:136
 msgid ""
@@ -251,16 +325,27 @@ msgid ""
 "or :class:`bytearray` classes or the :class:`Binary` wrapper class described "
 "below."
 msgstr ""
+"Bei der Übergabe von Strings werden für XML besondere Zeichen wie ``<``, "
+"``>`` und ``&`` automatisch maskiert. Der Aufrufer muss aber sicherstellen, "
+"dass der String keine in XML unzulässigen Zeichen enthält, etwa die "
+"Steuerzeichen mit ASCII-Werten zwischen 0 und 31 (außer natürlich Tabulator, "
+"Zeilenvorschub und Wagenrücklauf). Andernfalls entsteht eine XML-RPC-"
+"Anfrage, die kein wohlgeformtes XML ist. Musst du beliebige Bytes über XML-"
+"RPC übergeben, verwende die Klassen :class:`bytes` oder :class:`bytearray` "
+"oder die unten beschriebene Wrapper-Klasse :class:`Binary`."
 
 #: ../../library/xmlrpc.client.rst:145
 msgid ""
 ":class:`!Server` is retained as an alias for :class:`ServerProxy` for "
 "backwards compatibility.  New code should use :class:`ServerProxy`."
 msgstr ""
+":class:`!Server` wird aus Gründen der Abwärtskompatibilität als Alias "
+"für :class:`ServerProxy` beibehalten. Neuer Code sollte :class:`ServerProxy` "
+"verwenden."
 
 #: ../../library/xmlrpc.client.rst:148
 msgid "Added the *context* argument."
-msgstr ""
+msgstr "Das Argument *context* wurde hinzugefügt."
 
 #: ../../library/xmlrpc.client.rst:151
 msgid ""
@@ -270,10 +355,15 @@ msgid ""
 "``bigdecimal``. See https://ws.apache.org/xmlrpc/types.html for a "
 "description."
 msgstr ""
+"Unterstützung für Typ-Tags mit Präfixen hinzugefügt (z. B. ``ex:nil``). "
+"Unterstützung für das Unmarshalling zusätzlicher Typen hinzugefügt, die die "
+"Apache-XML-RPC-Implementierung für Zahlen verwendet: ``i1``, ``i2``, ``i8``, "
+"``biginteger``, ``float`` und ``bigdecimal``. Eine Beschreibung findest du "
+"unter https://ws.apache.org/xmlrpc/types.html."
 
 #: ../../library/xmlrpc.client.rst:161
 msgid "`XML-RPC HOWTO <https://tldp.org/HOWTO/XML-RPC-HOWTO/index.html>`_"
-msgstr ""
+msgstr "`XML-RPC HOWTO <https://tldp.org/HOWTO/XML-RPC-HOWTO/index.html>`_"
 
 #: ../../library/xmlrpc.client.rst:162
 msgid ""
@@ -281,27 +371,31 @@ msgid ""
 "languages. Contains pretty much everything an XML-RPC client developer needs "
 "to know."
 msgstr ""
+"Eine gute Beschreibung der Funktionsweise von XML-RPC und von Client-"
+"Software in mehreren Sprachen. Enthält so ziemlich alles, was ein Entwickler "
+"von XML-RPC-Clients wissen muss."
 
 #: ../../library/xmlrpc.client.rst:165
 msgid ""
 "`XML-RPC Introspection <https://xmlrpc-c.sourceforge.io/introspection.html>`_"
 msgstr ""
+"`XML-RPC Introspection <https://xmlrpc-c.sourceforge.io/introspection.html>`_"
 
 #: ../../library/xmlrpc.client.rst:166
 msgid "Describes the XML-RPC protocol extension for introspection."
-msgstr ""
+msgstr "Beschreibt die Erweiterung des XML-RPC-Protokolls für Introspektion."
 
 #: ../../library/xmlrpc.client.rst:168
 msgid "`XML-RPC Specification <http://xmlrpc.scripting.com/spec.html>`_"
-msgstr ""
+msgstr "`XML-RPC-Spezifikation <http://xmlrpc.scripting.com/spec.html>`_"
 
 #: ../../library/xmlrpc.client.rst:169
 msgid "The official specification."
-msgstr ""
+msgstr "Die offizielle Spezifikation."
 
 #: ../../library/xmlrpc.client.rst:174
 msgid "ServerProxy Objects"
-msgstr ""
+msgstr "ServerProxy-Objekte"
 
 #: ../../library/xmlrpc.client.rst:176
 msgid ""
@@ -312,18 +406,31 @@ msgid ""
 "either by returning data in a conformant type or by raising a :class:`Fault` "
 "or :class:`ProtocolError` exception indicating an error."
 msgstr ""
+"Eine :class:`ServerProxy`-Instanz hat für jeden vom XML-RPC-Server "
+"akzeptierten entfernten Prozeduraufruf eine entsprechende Methode. Der "
+"Aufruf der Methode führt einen RPC aus, der sowohl nach Name als auch nach "
+"Argumentsignatur verteilt wird (z. B. kann derselbe Methodenname mit "
+"mehreren Argumentsignaturen überladen sein). Der RPC endet entweder mit der "
+"Rückgabe von Daten eines passenden Typs oder mit dem Auslösen "
+"einer :class:`Fault`- oder :class:`ProtocolError`-Ausnahme, die einen Fehler "
+"anzeigt."
 
 #: ../../library/xmlrpc.client.rst:183
 msgid ""
 "Servers that support the XML introspection API support some common methods "
 "grouped under the reserved :attr:`!system` attribute:"
 msgstr ""
+"Server, die die XML-Introspektions-API unterstützen, unterstützen einige "
+"gängige Methoden, die unter dem reservierten Attribut :attr:`!system` "
+"zusammengefasst sind:"
 
 #: ../../library/xmlrpc.client.rst:189
 msgid ""
 "This method returns a list of strings, one for each (non-system) method "
 "supported by the XML-RPC server."
 msgstr ""
+"Diese Methode gibt eine Liste von Strings zurück, einen für jede vom XML-RPC-"
+"Server unterstützte (Nicht-System-)Methode."
 
 #: ../../library/xmlrpc.client.rst:195
 msgid ""
@@ -332,12 +439,18 @@ msgid ""
 "signature is an array of types. The first of these types is the return type "
 "of the method, the rest are parameters."
 msgstr ""
+"Diese Methode nimmt einen Parameter, den Namen einer vom XML-RPC-Server "
+"implementierten Methode. Sie gibt ein Array möglicher Signaturen für diese "
+"Methode zurück. Eine Signatur ist ein Array von Typen. Der erste dieser "
+"Typen ist der Rückgabetyp der Methode, die übrigen sind Parameter."
 
 #: ../../library/xmlrpc.client.rst:200
 msgid ""
 "Because multiple signatures (ie. overloading) is permitted, this method "
 "returns a list of signatures rather than a singleton."
 msgstr ""
+"Da mehrere Signaturen (also Überladen) erlaubt sind, gibt diese Methode eine "
+"Liste von Signaturen statt eines einzelnen Werts zurück."
 
 #: ../../library/xmlrpc.client.rst:203
 msgid ""
@@ -347,6 +460,11 @@ msgid ""
 "array\". If it expects three integers and returns a string, its signature is "
 "\"string, int, int, int\"."
 msgstr ""
+"Signaturen selbst sind auf die Parameter der obersten Ebene beschränkt, die "
+"eine Methode erwartet. Erwartet eine Methode zum Beispiel ein Array von "
+"Structs als Parameter und gibt einen String zurück, ist ihre Signatur "
+"einfach „string, array“. Erwartet sie drei Ganzzahlen und gibt einen String "
+"zurück, ist ihre Signatur „string, int, int, int“."
 
 #: ../../library/xmlrpc.client.rst:208
 msgid ""
@@ -354,6 +472,9 @@ msgid ""
 "Python this means that the type of the returned  value will be something "
 "other than list."
 msgstr ""
+"Ist für die Methode keine Signatur definiert, wird ein Wert zurückgegeben, "
+"der kein Array ist. In Python bedeutet das, dass der Typ des zurückgegebenen "
+"Werts etwas anderes als list ist."
 
 #: ../../library/xmlrpc.client.rst:215
 msgid ""
@@ -362,16 +483,23 @@ msgid ""
 "method. If no such string is available, an empty string is returned. The "
 "documentation string may contain HTML markup."
 msgstr ""
+"Diese Methode nimmt einen Parameter, den Namen einer vom XML-RPC-Server "
+"implementierten Methode. Sie gibt einen Dokumentationsstring zurück, der die "
+"Verwendung dieser Methode beschreibt. Ist kein solcher String verfügbar, "
+"wird ein leerer String zurückgegeben. Der Dokumentationsstring kann HTML-"
+"Markup enthalten."
 
 #: ../../library/xmlrpc.client.rst:222
 msgid ""
 "Instances of :class:`ServerProxy` support the :term:`context manager` "
 "protocol for closing the underlying transport."
 msgstr ""
+"Instanzen von :class:`ServerProxy` unterstützen das :term:`Kontextmanager "
+"<context manager>`-Protokoll zum Schließen des zugrunde liegenden Transports."
 
 #: ../../library/xmlrpc.client.rst:226 ../../library/xmlrpc.client.rst:273
 msgid "A working example follows. The server code::"
-msgstr ""
+msgstr "Es folgt ein funktionierendes Beispiel. Der Servercode::"
 
 #: ../../library/xmlrpc.client.rst:228
 msgid ""
@@ -385,11 +513,20 @@ msgid ""
 "server.register_function(is_even, \"is_even\")\n"
 "server.serve_forever()"
 msgstr ""
+"from xmlrpc.server import SimpleXMLRPCServer\n"
+"\n"
+"def is_even(n):\n"
+"    return n % 2 == 0\n"
+"\n"
+"server = SimpleXMLRPCServer((\"localhost\", 8000))\n"
+"print(\"Listening on port 8000...\")\n"
+"server.register_function(is_even, \"is_even\")\n"
+"server.serve_forever()"
 
 #: ../../library/xmlrpc.client.rst:238 ../../library/xmlrpc.client.rst:288
 #: ../../library/xmlrpc.client.rst:415 ../../library/xmlrpc.client.rst:521
 msgid "The client code for the preceding server::"
-msgstr ""
+msgstr "Der Clientcode für den obigen Server::"
 
 #: ../../library/xmlrpc.client.rst:240
 msgid ""
@@ -399,10 +536,15 @@ msgid ""
 "    print(\"3 is even: %s\" % str(proxy.is_even(3)))\n"
 "    print(\"100 is even: %s\" % str(proxy.is_even(100)))"
 msgstr ""
+"import xmlrpc.client\n"
+"\n"
+"with xmlrpc.client.ServerProxy(\"http://localhost:8000/\") as proxy:\n"
+"    print(\"3 is even: %s\" % str(proxy.is_even(3)))\n"
+"    print(\"100 is even: %s\" % str(proxy.is_even(100)))"
 
 #: ../../library/xmlrpc.client.rst:249
 msgid "DateTime Objects"
-msgstr ""
+msgstr "DateTime-Objekte"
 
 #: ../../library/xmlrpc.client.rst:253
 msgid ""
@@ -411,22 +553,32 @@ msgid ""
 "the following methods, supported mainly for internal use by the marshalling/"
 "unmarshalling code:"
 msgstr ""
+"Diese Klasse kann mit Sekunden seit der Epoche, einem Zeittupel, einem "
+"Datums-/Zeitstring nach ISO 8601 oder einer :class:`datetime.datetime`-"
+"Instanz initialisiert werden. Sie hat folgende Methoden, die hauptsächlich "
+"für die interne Verwendung durch den Marshalling-/Unmarshalling-Code "
+"unterstützt werden:"
 
 #: ../../library/xmlrpc.client.rst:261
 msgid "Accept a string as the instance's new time value."
-msgstr ""
+msgstr "Akzeptiert einen String als neuen Zeitwert der Instanz."
 
 #: ../../library/xmlrpc.client.rst:266
 msgid ""
 "Write the XML-RPC encoding of this :class:`DateTime` item to the *out* "
 "stream object."
 msgstr ""
+"Schreibt die XML-RPC-Kodierung dieses :class:`DateTime`-Elements in das "
+"Stream-Objekt *out*."
 
 #: ../../library/xmlrpc.client.rst:269
 msgid ""
 "It also supports certain of Python's built-in operators through :meth:`rich "
 "comparison <object.__lt__>` and :meth:`~object.__repr__` methods."
 msgstr ""
+"Sie unterstützt außerdem einige der integrierten Operatoren von Python über "
+"die Methoden für :meth:`reichhaltige Vergleiche <object.__lt__>` "
+"und :meth:`~object.__repr__`."
 
 #: ../../library/xmlrpc.client.rst:275
 msgid ""
@@ -443,6 +595,18 @@ msgid ""
 "server.register_function(today, \"today\")\n"
 "server.serve_forever()"
 msgstr ""
+"import datetime as dt\n"
+"from xmlrpc.server import SimpleXMLRPCServer\n"
+"import xmlrpc.client\n"
+"\n"
+"def today():\n"
+"    today = dt.datetime.today()\n"
+"    return xmlrpc.client.DateTime(today)\n"
+"\n"
+"server = SimpleXMLRPCServer((\"localhost\", 8000))\n"
+"print(\"Listening on port 8000...\")\n"
+"server.register_function(today, \"today\")\n"
+"server.serve_forever()"
 
 #: ../../library/xmlrpc.client.rst:290
 msgid ""
@@ -456,10 +620,19 @@ msgid ""
 "converted = dt.datetime.strptime(today.value, \"%Y%m%dT%H:%M:%S\")\n"
 "print(f\"Today: {converted.strftime('%d.%m.%Y, %H:%M')}\")"
 msgstr ""
+"import xmlrpc.client\n"
+"import datetime as dt\n"
+"\n"
+"proxy = xmlrpc.client.ServerProxy(\"http://localhost:8000/\")\n"
+"\n"
+"today = proxy.today()\n"
+"# convert the ISO 8601 string to a datetime object\n"
+"converted = dt.datetime.strptime(today.value, \"%Y%m%dT%H:%M:%S\")\n"
+"print(f\"Today: {converted.strftime('%d.%m.%Y, %H:%M')}\")"
 
 #: ../../library/xmlrpc.client.rst:303
 msgid "Binary Objects"
-msgstr ""
+msgstr "Binary-Objekte"
 
 #: ../../library/xmlrpc.client.rst:307
 msgid ""
@@ -467,30 +640,42 @@ msgid ""
 "primary access to the content of a :class:`Binary` object is provided by an "
 "attribute:"
 msgstr ""
+"Diese Klasse kann aus bytes-Daten initialisiert werden (die NULs enthalten "
+"können). Der Hauptzugriff auf den Inhalt eines :class:`Binary`-Objekts "
+"erfolgt über ein Attribut:"
 
 #: ../../library/xmlrpc.client.rst:314
 msgid ""
 "The binary data encapsulated by the :class:`Binary` instance.  The data is "
 "provided as a :class:`bytes` object."
 msgstr ""
+"Die von der :class:`Binary`-Instanz gekapselten Binärdaten. Die Daten werden "
+"als :class:`bytes`-Objekt bereitgestellt."
 
 #: ../../library/xmlrpc.client.rst:317
 msgid ""
 ":class:`Binary` objects have the following methods, supported mainly for "
 "internal use by the marshalling/unmarshalling code:"
 msgstr ""
+":class:`Binary`-Objekte haben folgende Methoden, die hauptsächlich für die "
+"interne Verwendung durch den Marshalling-/Unmarshalling-Code unterstützt "
+"werden:"
 
 #: ../../library/xmlrpc.client.rst:323
 msgid ""
 "Accept a base64 :class:`bytes` object and decode it as the instance's new "
 "data."
 msgstr ""
+"Akzeptiert ein base64-:class:`bytes`-Objekt und dekodiert es als neue Daten "
+"der Instanz."
 
 #: ../../library/xmlrpc.client.rst:328
 msgid ""
 "Write the XML-RPC base 64 encoding of this binary item to the *out* stream "
 "object."
 msgstr ""
+"Schreibt die XML-RPC-Base-64-Kodierung dieses Binärelements in das Stream-"
+"Objekt *out*."
 
 #: ../../library/xmlrpc.client.rst:330
 msgid ""
@@ -498,18 +683,25 @@ msgid ""
 "2045 section 6.8 <2045#section-6.8>`, which was the de facto standard base64 "
 "specification when the XML-RPC spec was written."
 msgstr ""
+"Die kodierten Daten enthalten gemäß :rfc:`RFC 2045 Abschnitt 6.8 "
+"<2045#section-6.8>` alle 76 Zeichen einen Zeilenumbruch. Das war der De-"
+"facto-Standard für base64, als die XML-RPC-Spezifikation geschrieben wurde."
 
 #: ../../library/xmlrpc.client.rst:335
 msgid ""
 "It also supports certain of Python's built-in operators "
 "through :meth:`~object.__eq__` and :meth:`~object.__ne__` methods."
 msgstr ""
+"Sie unterstützt außerdem einige der integrierten Operatoren von Python über "
+"die Methoden :meth:`~object.__eq__` und :meth:`~object.__ne__`."
 
 #: ../../library/xmlrpc.client.rst:338
 msgid ""
 "Example usage of the binary objects.  We're going to transfer an image over "
 "XMLRPC::"
 msgstr ""
+"Beispiel für die Verwendung der Binary-Objekte. Wir übertragen ein Bild über "
+"XMLRPC::"
 
 #: ../../library/xmlrpc.client.rst:341
 msgid ""
@@ -526,10 +718,22 @@ msgid ""
 "\n"
 "server.serve_forever()"
 msgstr ""
+"from xmlrpc.server import SimpleXMLRPCServer\n"
+"import xmlrpc.client\n"
+"\n"
+"def python_logo():\n"
+"    with open(\"python_logo.jpg\", \"rb\") as handle:\n"
+"        return xmlrpc.client.Binary(handle.read())\n"
+"\n"
+"server = SimpleXMLRPCServer((\"localhost\", 8000))\n"
+"print(\"Listening on port 8000...\")\n"
+"server.register_function(python_logo, 'python_logo')\n"
+"\n"
+"server.serve_forever()"
 
 #: ../../library/xmlrpc.client.rst:354
 msgid "The client gets the image and saves it to a file::"
-msgstr ""
+msgstr "Der Client holt das Bild und speichert es in einer Datei::"
 
 #: ../../library/xmlrpc.client.rst:356
 msgid ""
@@ -539,46 +743,60 @@ msgid ""
 "with open(\"fetched_python_logo.jpg\", \"wb\") as handle:\n"
 "    handle.write(proxy.python_logo().data)"
 msgstr ""
+"import xmlrpc.client\n"
+"\n"
+"proxy = xmlrpc.client.ServerProxy(\"http://localhost:8000/\")\n"
+"with open(\"fetched_python_logo.jpg\", \"wb\") as handle:\n"
+"    handle.write(proxy.python_logo().data)"
 
 #: ../../library/xmlrpc.client.rst:365
 msgid "Error objects"
-msgstr ""
+msgstr "Fehlerobjekte"
 
 #: ../../library/xmlrpc.client.rst:369
 msgid ""
 "Base class of the :exc:`Fault`, :exc:`ProtocolError` "
 "and :exc:`ResponseError` exceptions."
 msgstr ""
+"Basisklasse der Ausnahmen :exc:`Fault`, :exc:`ProtocolError` "
+"und :exc:`ResponseError`."
 
 #: ../../library/xmlrpc.client.rst:375
 msgid ""
 "Raised when an XML-RPC response is malformed and cannot be unmarshalled, for "
 "example when it contains an unsupported type tag."
 msgstr ""
+"Wird ausgelöst, wenn eine XML-RPC-Antwort fehlerhaft ist und nicht "
+"unmarshallt werden kann, zum Beispiel wenn sie ein nicht unterstütztes Typ-"
+"Tag enthält."
 
 #: ../../library/xmlrpc.client.rst:382
 msgid "Fault Objects"
-msgstr ""
+msgstr "Fault-Objekte"
 
 #: ../../library/xmlrpc.client.rst:386
 msgid ""
 "A :class:`Fault` object encapsulates the content of an XML-RPC fault tag. "
 "Fault objects have the following attributes:"
 msgstr ""
+"Ein :class:`Fault`-Objekt kapselt den Inhalt eines XML-RPC-Fault-Tags. Fault-"
+"Objekte haben folgende Attribute:"
 
 #: ../../library/xmlrpc.client.rst:392
 msgid "An int indicating the fault type."
-msgstr ""
+msgstr "Eine Ganzzahl, die die Fehlerart angibt."
 
 #: ../../library/xmlrpc.client.rst:397
 msgid "A string containing a diagnostic message associated with the fault."
-msgstr ""
+msgstr "Ein String mit einer zum Fehler gehörenden Diagnosemeldung."
 
 #: ../../library/xmlrpc.client.rst:399
 msgid ""
 "In the following example we're going to intentionally cause a :exc:`Fault` "
 "by returning a complex type object.  The server code::"
 msgstr ""
+"Im folgenden Beispiel lösen wir absichtlich einen :exc:`Fault` aus, indem "
+"wir ein Objekt mit komplexem Typ zurückgeben. Der Servercode::"
 
 #: ../../library/xmlrpc.client.rst:402
 msgid ""
@@ -595,6 +813,18 @@ msgid ""
 "\n"
 "server.serve_forever()"
 msgstr ""
+"from xmlrpc.server import SimpleXMLRPCServer\n"
+"\n"
+"# A marshalling error is going to occur because we're returning a\n"
+"# complex number\n"
+"def add(x, y):\n"
+"    return x+y+0j\n"
+"\n"
+"server = SimpleXMLRPCServer((\"localhost\", 8000))\n"
+"print(\"Listening on port 8000...\")\n"
+"server.register_function(add, 'add')\n"
+"\n"
+"server.serve_forever()"
 
 #: ../../library/xmlrpc.client.rst:417
 msgid ""
@@ -608,10 +838,19 @@ msgid ""
 "    print(\"Fault code: %d\" % err.faultCode)\n"
 "    print(\"Fault string: %s\" % err.faultString)"
 msgstr ""
+"import xmlrpc.client\n"
+"\n"
+"proxy = xmlrpc.client.ServerProxy(\"http://localhost:8000/\")\n"
+"try:\n"
+"    proxy.add(2, 5)\n"
+"except xmlrpc.client.Fault as err:\n"
+"    print(\"A fault occurred\")\n"
+"    print(\"Fault code: %d\" % err.faultCode)\n"
+"    print(\"Fault string: %s\" % err.faultString)"
 
 #: ../../library/xmlrpc.client.rst:432
 msgid "ProtocolError Objects"
-msgstr ""
+msgstr "ProtocolError-Objekte"
 
 #: ../../library/xmlrpc.client.rst:436
 msgid ""
@@ -619,30 +858,38 @@ msgid ""
 "transport layer (such as a 404 'not found' error if the server named by the "
 "URI does not exist).  It has the following attributes:"
 msgstr ""
+"Ein :class:`ProtocolError`-Objekt beschreibt einen Protokollfehler in der "
+"zugrunde liegenden Transportschicht (etwa einen 404-Fehler „not found“, wenn "
+"der durch die URI benannte Server nicht existiert). Es hat folgende "
+"Attribute:"
 
 #: ../../library/xmlrpc.client.rst:443
 msgid "The URI or URL that triggered the error."
-msgstr ""
+msgstr "Die URI oder URL, die den Fehler ausgelöst hat."
 
 #: ../../library/xmlrpc.client.rst:448
 msgid "The error code."
-msgstr ""
+msgstr "Der Fehlercode."
 
 #: ../../library/xmlrpc.client.rst:453
 msgid "The error message or diagnostic string."
-msgstr ""
+msgstr "Die Fehlermeldung oder der Diagnosestring."
 
 #: ../../library/xmlrpc.client.rst:458
 msgid ""
 "A dict containing the headers of the HTTP/HTTPS request that triggered the "
 "error."
 msgstr ""
+"Ein Dictionary mit den Headern der HTTP/HTTPS-Anfrage, die den Fehler "
+"ausgelöst hat."
 
 #: ../../library/xmlrpc.client.rst:461
 msgid ""
 "In the following example we're going to intentionally cause "
 "a :exc:`ProtocolError` by providing an invalid URI::"
 msgstr ""
+"Im folgenden Beispiel lösen wir absichtlich einen :exc:`ProtocolError` aus, "
+"indem wir eine ungültige URI angeben::"
 
 #: ../../library/xmlrpc.client.rst:464
 msgid ""
@@ -660,16 +907,31 @@ msgid ""
 "    print(\"Error code: %d\" % err.errcode)\n"
 "    print(\"Error message: %s\" % err.errmsg)"
 msgstr ""
+"import xmlrpc.client\n"
+"\n"
+"# create a ServerProxy with a URI that doesn't respond to XMLRPC requests\n"
+"proxy = xmlrpc.client.ServerProxy(\"http://google.com/\")\n"
+"\n"
+"try:\n"
+"    proxy.some_method()\n"
+"except xmlrpc.client.ProtocolError as err:\n"
+"    print(\"A protocol error occurred\")\n"
+"    print(\"URL: %s\" % err.url)\n"
+"    print(\"HTTP/HTTPS headers: %s\" % err.headers)\n"
+"    print(\"Error code: %d\" % err.errcode)\n"
+"    print(\"Error message: %s\" % err.errmsg)"
 
 #: ../../library/xmlrpc.client.rst:479
 msgid "MultiCall Objects"
-msgstr ""
+msgstr "MultiCall-Objekte"
 
 #: ../../library/xmlrpc.client.rst:481
 msgid ""
 "The :class:`MultiCall` object provides a way to encapsulate multiple calls "
 "to a remote server into a single request [#]_."
 msgstr ""
+"Das :class:`MultiCall`-Objekt bietet die Möglichkeit, mehrere Aufrufe an "
+"einen entfernten Server in einer einzigen Anfrage zu kapseln [#]_."
 
 #: ../../library/xmlrpc.client.rst:487
 msgid ""
@@ -681,10 +943,18 @@ msgid ""
 "of this call is a :term:`generator`; iterating over this generator yields "
 "the individual results."
 msgstr ""
+"Erzeugt ein Objekt, mit dem Methodenaufrufe gebündelt werden. *server* ist "
+"das spätere Ziel des Aufrufs. Aufrufe können an das Ergebnisobjekt gerichtet "
+"werden, geben aber sofort ``None`` zurück und speichern nur den Aufrufnamen "
+"und die Argumente im :class:`MultiCall`-Objekt. Der Aufruf des Objekts "
+"selbst bewirkt, dass alle gespeicherten Aufrufe als eine einzige Anfrage "
+"``system.multicall`` übertragen werden. Das Ergebnis dieses Aufrufs ist "
+"ein :term:`Generator <generator>`. Das Iterieren über diesen Generator "
+"liefert die einzelnen Ergebnisse."
 
 #: ../../library/xmlrpc.client.rst:495
 msgid "A usage example of this class follows.  The server code::"
-msgstr ""
+msgstr "Es folgt ein Anwendungsbeispiel dieser Klasse. Der Servercode::"
 
 #: ../../library/xmlrpc.client.rst:497
 msgid ""
@@ -712,6 +982,29 @@ msgid ""
 "server.register_function(divide, 'divide')\n"
 "server.serve_forever()"
 msgstr ""
+"from xmlrpc.server import SimpleXMLRPCServer\n"
+"\n"
+"def add(x, y):\n"
+"    return x + y\n"
+"\n"
+"def subtract(x, y):\n"
+"    return x - y\n"
+"\n"
+"def multiply(x, y):\n"
+"    return x * y\n"
+"\n"
+"def divide(x, y):\n"
+"    return x // y\n"
+"\n"
+"# A simple server with simple arithmetic functions\n"
+"server = SimpleXMLRPCServer((\"localhost\", 8000))\n"
+"print(\"Listening on port 8000...\")\n"
+"server.register_multicall_functions()\n"
+"server.register_function(add, 'add')\n"
+"server.register_function(subtract, 'subtract')\n"
+"server.register_function(multiply, 'multiply')\n"
+"server.register_function(divide, 'divide')\n"
+"server.serve_forever()"
 
 #: ../../library/xmlrpc.client.rst:523
 msgid ""
@@ -727,10 +1020,21 @@ msgid ""
 "\n"
 "print(\"7+3=%d, 7-3=%d, 7*3=%d, 7//3=%d\" % tuple(result))"
 msgstr ""
+"import xmlrpc.client\n"
+"\n"
+"proxy = xmlrpc.client.ServerProxy(\"http://localhost:8000/\")\n"
+"multicall = xmlrpc.client.MultiCall(proxy)\n"
+"multicall.add(7, 3)\n"
+"multicall.subtract(7, 3)\n"
+"multicall.multiply(7, 3)\n"
+"multicall.divide(7, 3)\n"
+"result = multicall()\n"
+"\n"
+"print(\"7+3=%d, 7-3=%d, 7*3=%d, 7//3=%d\" % tuple(result))"
 
 #: ../../library/xmlrpc.client.rst:537
 msgid "Convenience Functions"
-msgstr ""
+msgstr "Hilfsfunktionen"
 
 #: ../../library/xmlrpc.client.rst:541
 msgid ""
@@ -743,6 +1047,14 @@ msgid ""
 "XML-RPC; to allow using it via an extension,  provide a true value for "
 "*allow_none*."
 msgstr ""
+"Wandelt *params* in eine XML-RPC-Anfrage um oder in eine Antwort, wenn "
+"*methodresponse* wahr ist. *params* kann entweder ein Tupel von Argumenten "
+"oder eine Instanz der Ausnahmeklasse :exc:`Fault` sein. Ist *methodresponse* "
+"wahr, kann nur ein einzelner Wert zurückgegeben werden, *params* muss also "
+"die Länge 1 haben. *encoding* ist, sofern angegeben, die im erzeugten XML zu "
+"verwendende Kodierung. Standard ist UTF-8. Pythons Wert :const:`None` kann "
+"in Standard-XML-RPC nicht verwendet werden. Um ihn über eine Erweiterung zu "
+"ermöglichen, gib für *allow_none* einen wahren Wert an."
 
 #: ../../library/xmlrpc.client.rst:552
 msgid ""
@@ -754,16 +1066,26 @@ msgid ""
 "values to be presented as :class:`datetime.datetime` objects and binary data "
 "to be presented as :class:`bytes` objects; this flag is false by default."
 msgstr ""
+"Wandelt eine XML-RPC-Anfrage oder -Antwort in Python-Objekte um, ein "
+"``(params, methodname)``. *params* ist ein Tupel von Argumenten. "
+"*methodname* ist ein String oder ``None``, wenn im Paket kein Methodenname "
+"vorhanden ist. Stellt das XML-RPC-Paket eine Fehlerbedingung dar, löst diese "
+"Funktion eine Ausnahme :exc:`Fault` aus. Mit dem Flag *use_builtin_types* "
+"lässt sich erreichen, dass Datums-/Zeitwerte als :class:`datetime.datetime`-"
+"Objekte und Binärdaten als :class:`bytes`-Objekte dargestellt werden. Dieses "
+"Flag ist standardmäßig falsch."
 
 #: ../../library/xmlrpc.client.rst:560
 msgid ""
 "The obsolete *use_datetime* flag is similar to *use_builtin_types* but it "
 "applies only to date/time values."
 msgstr ""
+"Das veraltete Flag *use_datetime* ähnelt *use_builtin_types*, gilt aber nur "
+"für Datums-/Zeitwerte."
 
 #: ../../library/xmlrpc.client.rst:570
 msgid "Example of Client Usage"
-msgstr ""
+msgstr "Beispiel für die Verwendung als Client"
 
 #: ../../library/xmlrpc.client.rst:574
 msgid ""
@@ -780,12 +1102,26 @@ msgid ""
 "    except Error as v:\n"
 "        print(\"ERROR\", v)"
 msgstr ""
+"# simple test program (from the XML-RPC specification)\n"
+"from xmlrpc.client import ServerProxy, Error\n"
+"\n"
+"# server = ServerProxy(\"http://localhost:8000\") # local server\n"
+"with ServerProxy(\"http://betty.userland.com\") as proxy:\n"
+"\n"
+"    print(proxy)\n"
+"\n"
+"    try:\n"
+"        print(proxy.examples.getStateName(41))\n"
+"    except Error as v:\n"
+"        print(\"ERROR\", v)"
 
 #: ../../library/xmlrpc.client.rst:587
 msgid ""
 "To access an XML-RPC server through a HTTP proxy, you need to define a "
 "custom transport.  The following example shows how::"
 msgstr ""
+"Um über einen HTTP-Proxy auf einen XML-RPC-Server zuzugreifen, musst du "
+"einen eigenen Transport definieren. Das folgende Beispiel zeigt, wie::"
 
 #: ../../library/xmlrpc.client.rst:590
 msgid ""
@@ -810,14 +1146,34 @@ msgid ""
 "transport=transport)\n"
 "print(server.examples.getStateName(41))"
 msgstr ""
+"import http.client\n"
+"import xmlrpc.client\n"
+"\n"
+"class ProxiedTransport(xmlrpc.client.Transport):\n"
+"\n"
+"    def set_proxy(self, host, port=None, headers=None):\n"
+"        self.proxy = host, port\n"
+"        self.proxy_headers = headers\n"
+"\n"
+"    def make_connection(self, host):\n"
+"        connection = http.client.HTTPConnection(*self.proxy)\n"
+"        connection.set_tunnel(host, headers=self.proxy_headers)\n"
+"        self._connection = host, connection\n"
+"        return connection\n"
+"\n"
+"transport = ProxiedTransport()\n"
+"transport.set_proxy('proxy-server', 8080)\n"
+"server = xmlrpc.client.ServerProxy('http://betty.userland.com', "
+"transport=transport)\n"
+"print(server.examples.getStateName(41))"
 
 #: ../../library/xmlrpc.client.rst:612
 msgid "Example of Client and Server Usage"
-msgstr ""
+msgstr "Beispiel für die Verwendung als Client und Server"
 
 #: ../../library/xmlrpc.client.rst:614
 msgid "See :ref:`simplexmlrpcserver-example`."
-msgstr ""
+msgstr "Siehe :ref:`simplexmlrpcserver-example`."
 
 #: ../../library/xmlrpc.client.rst:618
 msgid "Footnotes"
@@ -829,3 +1185,6 @@ msgid ""
 "<https://web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/"
 "msgReader$1208?mode=topic>`_."
 msgstr ""
+"Dieser Ansatz wurde erstmals in `einer Diskussion auf xmlrpc.com <https://"
+"web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/"
+"msgReader$1208?mode=topic>`_ vorgestellt."
