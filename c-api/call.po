@@ -1,20 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 22:41+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,27 +22,32 @@ msgstr ""
 
 #: ../../c-api/call.rst:6
 msgid "Call Protocol"
-msgstr ""
+msgstr "Aufrufprotokoll"
 
 #: ../../c-api/call.rst:8
 msgid ""
 "CPython supports two different calling protocols: *tp_call* and vectorcall."
 msgstr ""
+"CPython unterstützt zwei verschiedene Aufrufprotokolle: *tp_call* und "
+"Vectorcall."
 
 #: ../../c-api/call.rst:12
 msgid "The *tp_call* Protocol"
-msgstr ""
+msgstr "Das Protokoll *tp_call*"
 
 #: ../../c-api/call.rst:14
 msgid ""
 "Instances of classes that set :c:member:`~PyTypeObject.tp_call` are "
 "callable. The signature of the slot is::"
 msgstr ""
+"Instanzen von Klassen, die :c:member:`~PyTypeObject.tp_call` setzen, sind "
+"aufrufbar. Die Signatur des Slots ist::"
 
 #: ../../c-api/call.rst:17
 msgid ""
 "PyObject *tp_call(PyObject *callable, PyObject *args, PyObject *kwargs);"
 msgstr ""
+"PyObject *tp_call(PyObject *callable, PyObject *args, PyObject *kwargs);"
 
 #: ../../c-api/call.rst:19
 msgid ""
@@ -52,6 +56,11 @@ msgid ""
 "code. *args* must be non-NULL (use an empty tuple if there are no arguments) "
 "but *kwargs* may be *NULL* if there are no keyword arguments."
 msgstr ""
+"Ein Aufruf erfolgt mit einem Tupel für die Positionsargumente und einem "
+"Dictionary für die Schlüsselwortargumente, ähnlich wie ``callable(*args, "
+"**kwargs)`` in Python-Code. *args* darf nicht NULL sein (verwende ein leeres "
+"Tupel, wenn es keine Argumente gibt), *kwargs* darf dagegen *NULL* sein, "
+"wenn es keine Schlüsselwortargumente gibt."
 
 #: ../../c-api/call.rst:25
 msgid ""
@@ -59,22 +68,29 @@ msgid ""
 "*tp_call*: :c:member:`~PyTypeObject.tp_new` "
 "and :c:member:`~PyTypeObject.tp_init` also pass arguments this way."
 msgstr ""
+"Diese Konvention wird nicht nur von *tp_call* verwendet: "
+"Auch :c:member:`~PyTypeObject.tp_new` und :c:member:`~PyTypeObject.tp_init` "
+"übergeben Argumente auf diese Weise."
 
 #: ../../c-api/call.rst:29
 msgid ""
 "To call an object, use :c:func:`PyObject_Call` or another :ref:`call API "
 "<capi-call>`."
 msgstr ""
+"Um ein Objekt aufzurufen, verwende :c:func:`PyObject_Call` oder eine "
+"andere :ref:`Aufruf-API <capi-call>`."
 
 #: ../../c-api/call.rst:36
 msgid "The Vectorcall Protocol"
-msgstr ""
+msgstr "Das Vectorcall-Protokoll"
 
 #: ../../c-api/call.rst:40
 msgid ""
 "The vectorcall protocol was introduced in :pep:`590` as an additional "
 "protocol for making calls more efficient."
 msgstr ""
+"Das Vectorcall-Protokoll wurde in :pep:`590` als zusätzliches Protokoll "
+"eingeführt, um Aufrufe effizienter zu machen."
 
 #: ../../c-api/call.rst:43
 msgid ""
@@ -88,12 +104,23 @@ msgid ""
 "setting :c:member:`~PyTypeObject.tp_call` to :c:func:`PyVectorcall_Call`. "
 "This bears repeating:"
 msgstr ""
+"Als Faustregel bevorzugt CPython für interne Aufrufe Vectorcall, wenn das "
+"aufrufbare Objekt es unterstützt. Das ist aber keine feste Regel. Außerdem "
+"verwenden manche Erweiterungen von Drittanbietern *tp_call* direkt "
+"(statt :c:func:`PyObject_Call` zu verwenden). Daher muss eine Klasse, die "
+"Vectorcall unterstützt, auch :c:member:`~PyTypeObject.tp_call` "
+"implementieren. Außerdem muss sich das aufrufbare Objekt unabhängig vom "
+"verwendeten Protokoll gleich verhalten. Der empfohlene Weg dazu "
+"ist, :c:member:`~PyTypeObject.tp_call` auf :c:func:`PyVectorcall_Call` zu "
+"setzen. Das sei noch einmal betont:"
 
 #: ../../c-api/call.rst:57
 msgid ""
 "A class supporting vectorcall **must** also "
 "implement :c:member:`~PyTypeObject.tp_call` with the same semantics."
 msgstr ""
+"Eine Klasse, die Vectorcall unterstützt, **muss** "
+"auch :c:member:`~PyTypeObject.tp_call` mit derselben Semantik implementieren."
 
 #: ../../c-api/call.rst:62
 msgid ""
@@ -104,6 +131,13 @@ msgid ""
 "versions, vectorcall should only be used with :c:macro:`immutable "
 "<Py_TPFLAGS_IMMUTABLETYPE>` or static types."
 msgstr ""
+"Das Flag :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` wird jetzt von einer Klasse "
+"entfernt, wenn ihre Methode :py:meth:`~object.__call__` neu zugewiesen wird. "
+"(Dadurch wird intern nur :c:member:`~PyTypeObject.tp_call` gesetzt, sodass "
+"sich das Verhalten von der Vectorcall-Funktion unterscheiden kann.) In "
+"früheren Python-Versionen sollte Vectorcall nur "
+"mit :c:macro:`unveränderlichen <Py_TPFLAGS_IMMUTABLETYPE>` oder statischen "
+"Typen verwendet werden."
 
 #: ../../c-api/call.rst:69
 msgid ""
@@ -112,6 +146,10 @@ msgid ""
 "args tuple and kwargs dict anyway, then there is no point in implementing "
 "vectorcall."
 msgstr ""
+"Eine Klasse sollte Vectorcall nicht implementieren, wenn das langsamer wäre "
+"als *tp_call*. Muss das aufgerufene Objekt die Argumente zum Beispiel "
+"ohnehin in ein args-Tupel und ein kwargs-Dictionary umwandeln, ergibt es "
+"keinen Sinn, Vectorcall zu implementieren."
 
 #: ../../c-api/call.rst:74
 msgid ""
@@ -121,10 +159,15 @@ msgid ""
 "the object structure where a *vectorcallfunc* appears. This is a pointer to "
 "a function with the following signature:"
 msgstr ""
+"Klassen können das Vectorcall-Protokoll implementieren, indem sie das "
+"Flag :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` aktivieren "
+"und :c:member:`~PyTypeObject.tp_vectorcall_offset` auf den Offset in der "
+"Objektstruktur setzen, an dem sich eine *vectorcallfunc* befindet. Das ist "
+"ein Zeiger auf eine Funktion mit folgender Signatur:"
 
 #: ../../c-api/call.rst:82
 msgid "*callable* is the object being called."
-msgstr ""
+msgstr "*callable* ist das aufgerufene Objekt."
 
 #: ../../c-api/call.rst:83
 msgid ""
@@ -132,6 +175,9 @@ msgid ""
 "values of the keyword arguments. This can be *NULL* if there are no "
 "arguments."
 msgstr ""
+"*args* ist ein C-Array aus den Positionsargumenten, gefolgt von den Werten "
+"der Schlüsselwortargumente. Es kann *NULL* sein, wenn es keine Argumente "
+"gibt."
 
 #: ../../c-api/call.rst:86
 msgid ""
@@ -139,6 +185,9 @@ msgid ""
 "the :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET` flag. To get the actual number "
 "of positional arguments from *nargsf*, use :c:func:`PyVectorcall_NARGS`."
 msgstr ""
+"*nargsf* ist die Anzahl der Positionsargumente, eventuell zuzüglich des "
+"Flags :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET`. Die tatsächliche Anzahl der "
+"Positionsargumente aus *nargsf* erhältst du mit :c:func:`PyVectorcall_NARGS`."
 
 #: ../../c-api/call.rst:90
 msgid ""
@@ -147,6 +196,10 @@ msgid ""
 "of ``str`` or a subclass) and they must be unique. If there are no keyword "
 "arguments, then *kwnames* can instead be *NULL*."
 msgstr ""
+"*kwnames* ist ein Tupel mit den Namen der Schlüsselwortargumente, also den "
+"Schlüsseln des kwargs-Dictionarys. Diese Namen müssen Strings sein "
+"(Instanzen von ``str`` oder einer Unterklasse) und eindeutig sein. Gibt es "
+"keine Schlüsselwortargumente, kann *kwnames* stattdessen *NULL* sein."
 
 #: ../../c-api/call.rst:98
 msgid ""
@@ -155,12 +208,19 @@ msgid ""
 "argument 1 (not 0) in the allocated vector. The callee must restore the "
 "value of ``args[-1]`` before returning."
 msgstr ""
+"Ist dieses Flag im Argument *nargsf* eines Vectorcalls gesetzt, darf das "
+"aufgerufene Objekt ``args[-1]`` vorübergehend ändern. Mit anderen Worten: "
+"*args* zeigt auf Argument 1 (nicht 0) im zugewiesenen Vektor. Das "
+"aufgerufene Objekt muss den Wert von ``args[-1]`` vor der Rückkehr "
+"wiederherstellen."
 
 #: ../../c-api/call.rst:103
 msgid ""
 "For :c:func:`PyObject_VectorcallMethod`, this flag means instead that "
 "``args[0]`` may be changed."
 msgstr ""
+"Bei :c:func:`PyObject_VectorcallMethod` bedeutet dieses Flag stattdessen, "
+"dass ``args[0]`` geändert werden darf."
 
 #: ../../c-api/call.rst:106
 msgid ""
@@ -169,6 +229,11 @@ msgid ""
 "allow callables such as bound methods to make their onward calls (which "
 "include a prepended *self* argument) very efficiently."
 msgstr ""
+"Wann immer es günstig möglich ist (ohne zusätzliche Speicherzuweisung), "
+"sollten Aufrufer :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET` verwenden. "
+"Dadurch können aufrufbare Objekte wie gebundene Methoden ihre "
+"weiterführenden Aufrufe (die ein vorangestelltes *self*-Argument enthalten) "
+"sehr effizient ausführen."
 
 #: ../../c-api/call.rst:113
 msgid ""
@@ -176,10 +241,13 @@ msgid ""
 "call>` function as with any other callable. :c:func:`PyObject_Vectorcall` "
 "will usually be most efficient."
 msgstr ""
+"Um ein Objekt aufzurufen, das Vectorcall implementiert, verwende wie bei "
+"jedem anderen aufrufbaren Objekt eine Funktion der :ref:`Aufruf-API <capi-"
+"call>`. :c:func:`PyObject_Vectorcall` ist meist am effizientesten."
 
 #: ../../c-api/call.rst:119
 msgid "Recursion Control"
-msgstr ""
+msgstr "Rekursionskontrolle"
 
 #: ../../c-api/call.rst:121
 msgid ""
@@ -187,6 +255,10 @@ msgid ""
 "<recursion>`: CPython uses :c:func:`Py_EnterRecursiveCall` "
 "and :c:func:`Py_LeaveRecursiveCall` for calls made using *tp_call*."
 msgstr ""
+"Bei Verwendung von *tp_call* müssen sich aufgerufene Objekte nicht "
+"um :ref:`Rekursion <recursion>` kümmern: CPython "
+"verwendet :c:func:`Py_EnterRecursiveCall` "
+"und :c:func:`Py_LeaveRecursiveCall` für Aufrufe über *tp_call*."
 
 #: ../../c-api/call.rst:126
 msgid ""
@@ -194,26 +266,33 @@ msgid ""
 "callee should use *Py_EnterRecursiveCall* and *Py_LeaveRecursiveCall* if "
 "needed."
 msgstr ""
+"Aus Effizienzgründen gilt das nicht für Aufrufe über Vectorcall: Das "
+"aufgerufene Objekt sollte bei Bedarf *Py_EnterRecursiveCall* und "
+"*Py_LeaveRecursiveCall* verwenden."
 
 #: ../../c-api/call.rst:132
 msgid "Vectorcall Support API"
-msgstr ""
+msgstr "Unterstützungs-API für Vectorcall"
 
 #: ../../c-api/call.rst:136
 msgid ""
 "Given a vectorcall *nargsf* argument, return the actual number of arguments. "
 "Currently equivalent to::"
 msgstr ""
+"Gibt für ein Vectorcall-Argument *nargsf* die tatsächliche Anzahl der "
+"Argumente zurück. Derzeit gleichwertig mit::"
 
 #: ../../c-api/call.rst:140
 msgid "(Py_ssize_t)(nargsf & ~PY_VECTORCALL_ARGUMENTS_OFFSET)"
-msgstr ""
+msgstr "(Py_ssize_t)(nargsf & ~PY_VECTORCALL_ARGUMENTS_OFFSET)"
 
 #: ../../c-api/call.rst:142
 msgid ""
 "However, the function ``PyVectorcall_NARGS`` should be used to allow for "
 "future extensions."
 msgstr ""
+"Die Funktion ``PyVectorcall_NARGS`` sollte aber verwendet werden, um "
+"künftige Erweiterungen zu ermöglichen."
 
 #: ../../c-api/call.rst:149
 msgid ""
@@ -222,18 +301,27 @@ msgid ""
 "Otherwise, return the vectorcall function pointer stored in *op*. This "
 "function never raises an exception."
 msgstr ""
+"Unterstützt *op* das Vectorcall-Protokoll nicht (weil entweder der Typ oder "
+"die konkrete Instanz es nicht unterstützt), wird *NULL* zurückgegeben. "
+"Andernfalls wird der in *op* gespeicherte Vectorcall-Funktionszeiger "
+"zurückgegeben. Diese Funktion löst nie eine Ausnahme aus."
 
 #: ../../c-api/call.rst:154
 msgid ""
 "This is mostly useful to check whether or not *op* supports vectorcall, "
 "which can be done by checking ``PyVectorcall_Function(op) != NULL``."
 msgstr ""
+"Das ist vor allem nützlich, um zu prüfen, ob *op* Vectorcall unterstützt, "
+"was sich mit ``PyVectorcall_Function(op) != NULL`` prüfen lässt."
 
 #: ../../c-api/call.rst:161
 msgid ""
 "Call *callable*'s :c:type:`vectorcallfunc` with positional and keyword "
 "arguments given in a tuple and dict, respectively."
 msgstr ""
+"Ruft die :c:type:`vectorcallfunc` von *callable* mit Positions- und "
+"Schlüsselwortargumenten auf, die in einem Tupel bzw. Dictionary übergeben "
+"werden."
 
 #: ../../c-api/call.rst:164
 msgid ""
@@ -242,10 +330,15 @@ msgid ""
 "of ``tp_call``. It does not check the :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` "
 "flag and it does not fall back to ``tp_call``."
 msgstr ""
+"Das ist eine spezialisierte Funktion, die für den "
+"Slot :c:member:`~PyTypeObject.tp_call` gedacht ist oder in einer "
+"Implementierung von ``tp_call`` verwendet werden kann. Sie prüft das "
+"Flag :c:macro:`Py_TPFLAGS_HAVE_VECTORCALL` nicht und fällt nicht auf "
+"``tp_call`` zurück."
 
 #: ../../c-api/call.rst:175
 msgid "Object Calling API"
-msgstr ""
+msgstr "API zum Aufrufen von Objekten"
 
 #: ../../c-api/call.rst:177
 msgid ""
@@ -254,112 +347,119 @@ msgid ""
 "*tp_call* or vectorcall. In order to do as little conversion as possible, "
 "pick one that best fits the format of data you have available."
 msgstr ""
+"Zum Aufrufen eines Python-Objekts stehen verschiedene Funktionen zur "
+"Verfügung. Jede wandelt ihre Argumente in eine Konvention um, die das "
+"aufgerufene Objekt unterstützt – entweder *tp_call* oder Vectorcall. Um so "
+"wenig Umwandlung wie möglich zu benötigen, wähle diejenige, die am besten "
+"zum Format der verfügbaren Daten passt."
 
 #: ../../c-api/call.rst:183
 msgid ""
 "The following table summarizes the available functions; please see "
 "individual documentation for details."
 msgstr ""
+"Die folgende Tabelle fasst die verfügbaren Funktionen zusammen. Einzelheiten "
+"findest du in der jeweiligen Dokumentation."
 
 #: ../../c-api/call.rst:187
 msgid "Function"
-msgstr ""
+msgstr "Funktion"
 
 #: ../../c-api/call.rst:187
 msgid "callable"
-msgstr ""
+msgstr "callable"
 
 #: ../../c-api/call.rst:187
 msgid "args"
-msgstr ""
+msgstr "args"
 
 #: ../../c-api/call.rst:187
 msgid "kwargs"
-msgstr ""
+msgstr "kwargs"
 
 #: ../../c-api/call.rst:189
 msgid ":c:func:`PyObject_Call`"
-msgstr ""
+msgstr ":c:func:`PyObject_Call`"
 
 #: ../../c-api/call.rst:189 ../../c-api/call.rst:191 ../../c-api/call.rst:193
 #: ../../c-api/call.rst:195 ../../c-api/call.rst:197 ../../c-api/call.rst:201
 #: ../../c-api/call.rst:209 ../../c-api/call.rst:211
 msgid "``PyObject *``"
-msgstr ""
+msgstr "``PyObject *``"
 
 #: ../../c-api/call.rst:189
 msgid "tuple"
-msgstr ""
+msgstr "tuple"
 
 #: ../../c-api/call.rst:189 ../../c-api/call.rst:211
 msgid "dict/``NULL``"
-msgstr ""
+msgstr "dict/``NULL``"
 
 #: ../../c-api/call.rst:191
 msgid ":c:func:`PyObject_CallNoArgs`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallNoArgs`"
 
 #: ../../c-api/call.rst:191 ../../c-api/call.rst:193 ../../c-api/call.rst:195
 #: ../../c-api/call.rst:197 ../../c-api/call.rst:199 ../../c-api/call.rst:201
 #: ../../c-api/call.rst:203 ../../c-api/call.rst:205 ../../c-api/call.rst:207
 msgid "---"
-msgstr ""
+msgstr "---"
 
 #: ../../c-api/call.rst:193
 msgid ":c:func:`PyObject_CallOneArg`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallOneArg`"
 
 #: ../../c-api/call.rst:193 ../../c-api/call.rst:207
 msgid "1 object"
-msgstr ""
+msgstr "1 Objekt"
 
 #: ../../c-api/call.rst:195
 msgid ":c:func:`PyObject_CallObject`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallObject`"
 
 #: ../../c-api/call.rst:195
 msgid "tuple/``NULL``"
-msgstr ""
+msgstr "tuple/``NULL``"
 
 #: ../../c-api/call.rst:197
 msgid ":c:func:`PyObject_CallFunction`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallFunction`"
 
 #: ../../c-api/call.rst:197 ../../c-api/call.rst:199
 msgid "format"
-msgstr ""
+msgstr "format"
 
 #: ../../c-api/call.rst:199
 msgid ":c:func:`PyObject_CallMethod`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallMethod`"
 
 #: ../../c-api/call.rst:199
 msgid "obj + ``char*``"
-msgstr ""
+msgstr "obj + ``char*``"
 
 #: ../../c-api/call.rst:201
 msgid ":c:func:`PyObject_CallFunctionObjArgs`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallFunctionObjArgs`"
 
 #: ../../c-api/call.rst:201 ../../c-api/call.rst:203
 msgid "variadic"
-msgstr ""
+msgstr "variadisch"
 
 #: ../../c-api/call.rst:203
 msgid ":c:func:`PyObject_CallMethodObjArgs`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallMethodObjArgs`"
 
 #: ../../c-api/call.rst:203 ../../c-api/call.rst:205 ../../c-api/call.rst:207
 msgid "obj + name"
-msgstr ""
+msgstr "obj + Name"
 
 #: ../../c-api/call.rst:205
 msgid ":c:func:`PyObject_CallMethodNoArgs`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallMethodNoArgs`"
 
 #: ../../c-api/call.rst:207
 msgid ":c:func:`PyObject_CallMethodOneArg`"
-msgstr ""
+msgstr ":c:func:`PyObject_CallMethodOneArg`"
 
 #: ../../c-api/call.rst:209
 msgid ":c:func:`PyObject_Vectorcall`"
@@ -367,11 +467,11 @@ msgstr ":c:func:`PyObject_Vectorcall`"
 
 #: ../../c-api/call.rst:209 ../../c-api/call.rst:211 ../../c-api/call.rst:213
 msgid "vectorcall"
-msgstr ""
+msgstr "vectorcall"
 
 #: ../../c-api/call.rst:211
 msgid ":c:func:`PyObject_VectorcallDict`"
-msgstr ""
+msgstr ":c:func:`PyObject_VectorcallDict`"
 
 #: ../../c-api/call.rst:213
 msgid ":c:func:`PyObject_VectorcallMethod`"
@@ -379,19 +479,24 @@ msgstr ":c:func:`PyObject_VectorcallMethod`"
 
 #: ../../c-api/call.rst:213
 msgid "arg + name"
-msgstr ""
+msgstr "arg + Name"
 
 #: ../../c-api/call.rst:219
 msgid ""
 "Call a callable Python object *callable*, with arguments given by the tuple "
 "*args*, and named arguments given by the dictionary *kwargs*."
 msgstr ""
+"Ruft ein aufrufbares Python-Objekt *callable* mit den Argumenten aus dem "
+"Tupel *args* und den benannten Argumenten aus dem Dictionary *kwargs* auf."
 
 #: ../../c-api/call.rst:222
 msgid ""
 "*args* must not be *NULL*; use an empty tuple if no arguments are needed. If "
 "no named arguments are needed, *kwargs* can be *NULL*."
 msgstr ""
+"*args* darf nicht *NULL* sein. Verwende ein leeres Tupel, wenn keine "
+"Argumente benötigt werden. Werden keine benannten Argumente benötigt, darf "
+"*kwargs* *NULL* sein."
 
 #: ../../c-api/call.rst:225 ../../c-api/call.rst:237 ../../c-api/call.rst:248
 #: ../../c-api/call.rst:259 ../../c-api/call.rst:271 ../../c-api/call.rst:291
@@ -401,34 +506,43 @@ msgid ""
 "Return the result of the call on success, or raise an exception and return "
 "*NULL* on failure."
 msgstr ""
+"Gibt bei Erfolg das Ergebnis des Aufrufs zurück, oder löst bei einem Fehler "
+"eine Ausnahme aus und gibt *NULL* zurück."
 
 #: ../../c-api/call.rst:228
 msgid ""
 "This is the equivalent of the Python expression: ``callable(*args, "
 "**kwargs)``."
-msgstr ""
+msgstr "Das entspricht dem Python-Ausdruck ``callable(*args, **kwargs)``."
 
 #: ../../c-api/call.rst:234
 msgid ""
 "Call a callable Python object *callable* without any arguments. It is the "
 "most efficient way to call a callable Python object without any argument."
 msgstr ""
+"Ruft ein aufrufbares Python-Objekt *callable* ohne Argumente auf. Das ist "
+"der effizienteste Weg, ein aufrufbares Python-Objekt ohne Argumente "
+"aufzurufen."
 
 #: ../../c-api/call.rst:245
 msgid ""
 "Call a callable Python object *callable* with exactly 1 positional argument "
 "*arg* and no keyword arguments."
 msgstr ""
+"Ruft ein aufrufbares Python-Objekt *callable* mit genau 1 Positionsargument "
+"*arg* und ohne Schlüsselwortargumente auf."
 
 #: ../../c-api/call.rst:256
 msgid ""
 "Call a callable Python object *callable*, with arguments given by the tuple "
 "*args*.  If no arguments are needed, then *args* can be *NULL*."
 msgstr ""
+"Ruft ein aufrufbares Python-Objekt *callable* mit den Argumenten aus dem "
+"Tupel *args* auf. Werden keine Argumente benötigt, darf *args* *NULL* sein."
 
 #: ../../c-api/call.rst:262 ../../c-api/call.rst:274
 msgid "This is the equivalent of the Python expression: ``callable(*args)``."
-msgstr ""
+msgstr "Das entspricht dem Python-Ausdruck ``callable(*args)``."
 
 #: ../../c-api/call.rst:267
 msgid ""
@@ -437,16 +551,22 @@ msgid ""
 "style format string.  The format can be *NULL*, indicating that no arguments "
 "are provided."
 msgstr ""
+"Ruft ein aufrufbares Python-Objekt *callable* mit einer variablen Anzahl von "
+"C-Argumenten auf. Die C-Argumente werden mit einem Formatstring im Stil "
+"von :c:func:`Py_BuildValue` beschrieben. Das Format darf *NULL* sein, was "
+"bedeutet, dass keine Argumente übergeben werden."
 
 #: ../../c-api/call.rst:276
 msgid ""
 "Note that if you only pass :c:expr:`PyObject *` "
 "args, :c:func:`PyObject_CallFunctionObjArgs` is a faster alternative."
 msgstr ""
+"Übergibst du nur :c:expr:`PyObject *`-Argumente, "
+"ist :c:func:`PyObject_CallFunctionObjArgs` eine schnellere Alternative."
 
 #: ../../c-api/call.rst:279
 msgid "The type of *format* was changed from ``char *``."
-msgstr ""
+msgstr "Der Typ von *format* wurde von ``char *`` geändert."
 
 #: ../../c-api/call.rst:285
 msgid ""
@@ -454,26 +574,34 @@ msgid ""
 "arguments.  The C arguments are described by a :c:func:`Py_BuildValue` "
 "format string that should produce a tuple."
 msgstr ""
+"Ruft die Methode namens *name* des Objekts *obj* mit einer variablen Anzahl "
+"von C-Argumenten auf. Die C-Argumente werden durch "
+"einen :c:func:`Py_BuildValue`-Formatstring beschrieben, der ein Tupel "
+"erzeugen sollte."
 
 #: ../../c-api/call.rst:289
 msgid "The format can be *NULL*, indicating that no arguments are provided."
 msgstr ""
+"Das Format darf *NULL* sein, was bedeutet, dass keine Argumente übergeben "
+"werden."
 
 #: ../../c-api/call.rst:294
 msgid ""
 "This is the equivalent of the Python expression: ``obj.name(arg1, "
 "arg2, ...)``."
-msgstr ""
+msgstr "Das entspricht dem Python-Ausdruck ``obj.name(arg1, arg2, ...)``."
 
 #: ../../c-api/call.rst:297
 msgid ""
 "Note that if you only pass :c:expr:`PyObject *` "
 "args, :c:func:`PyObject_CallMethodObjArgs` is a faster alternative."
 msgstr ""
+"Übergibst du nur :c:expr:`PyObject *`-Argumente, "
+"ist :c:func:`PyObject_CallMethodObjArgs` eine schnellere Alternative."
 
 #: ../../c-api/call.rst:300
 msgid "The types of *name* and *format* were changed from ``char *``."
-msgstr ""
+msgstr "Die Typen von *name* und *format* wurden von ``char *`` geändert."
 
 #: ../../c-api/call.rst:306
 msgid ""
@@ -481,12 +609,15 @@ msgid ""
 "of :c:expr:`PyObject *` arguments.  The arguments are provided as a variable "
 "number of parameters followed by *NULL*."
 msgstr ""
+"Ruft ein aufrufbares Python-Objekt *callable* mit einer variablen Anzahl "
+"von :c:expr:`PyObject *`-Argumenten auf. Die Argumente werden als variable "
+"Anzahl von Parametern übergeben, gefolgt von *NULL*."
 
 #: ../../c-api/call.rst:313
 msgid ""
 "This is the equivalent of the Python expression: ``callable(arg1, "
 "arg2, ...)``."
-msgstr ""
+msgstr "Das entspricht dem Python-Ausdruck ``callable(arg1, arg2, ...)``."
 
 #: ../../c-api/call.rst:319
 msgid ""
@@ -495,12 +626,19 @@ msgid ""
 "number of :c:expr:`PyObject *` arguments.  The arguments are provided as a "
 "variable number of parameters followed by *NULL*."
 msgstr ""
+"Ruft eine Methode des Python-Objekts *obj* auf, wobei der Name der Methode "
+"als Python-String-Objekt in *name* angegeben wird. Sie wird mit einer "
+"variablen Anzahl von :c:expr:`PyObject *`-Argumenten aufgerufen. Die "
+"Argumente werden als variable Anzahl von Parametern übergeben, gefolgt von "
+"*NULL*."
 
 #: ../../c-api/call.rst:330
 msgid ""
 "Call a method of the Python object *obj* without arguments, where the name "
 "of the method is given as a Python string object in *name*."
 msgstr ""
+"Ruft eine Methode des Python-Objekts *obj* ohne Argumente auf, wobei der "
+"Name der Methode als Python-String-Objekt in *name* angegeben wird."
 
 #: ../../c-api/call.rst:341
 msgid ""
@@ -508,6 +646,9 @@ msgid ""
 "*arg*, where the name of the method is given as a Python string object in "
 "*name*."
 msgstr ""
+"Ruft eine Methode des Python-Objekts *obj* mit einem einzigen "
+"Positionsargument *arg* auf, wobei der Name der Methode als Python-String-"
+"Objekt in *name* angegeben wird."
 
 #: ../../c-api/call.rst:355
 msgid ""
@@ -515,9 +656,12 @@ msgid ""
 "for :c:type:`vectorcallfunc`. If *callable* supports vectorcall_, this "
 "directly calls the vectorcall function stored in *callable*."
 msgstr ""
+"Ruft ein aufrufbares Python-Objekt *callable* auf. Die Argumente sind "
+"dieselben wie bei :c:type:`vectorcallfunc`. Unterstützt *callable* "
+"vectorcall_, wird die in *callable* gespeicherte Vectorcall-Funktion direkt "
+"aufgerufen."
 
 #: ../../c-api/call.rst:363
-#, fuzzy
 msgid "as ``_PyObject_Vectorcall``"
 msgstr "als ``_PyObject_Vectorcall``"
 
@@ -526,6 +670,8 @@ msgid ""
 "Renamed to the current name, without the leading underscore. The old "
 "provisional name is :term:`soft deprecated`."
 msgstr ""
+"In den aktuellen Namen ohne führenden Unterstrich umbenannt. Der alte "
+"vorläufige Name ist :term:`sanft abgekündigt <soft deprecated>`."
 
 #: ../../c-api/call.rst:372
 msgid ""
@@ -533,6 +679,9 @@ msgid ""
 "vectorcall_ protocol, but with keyword arguments passed as a dictionary "
 "*kwdict*. The *args* array contains only the positional arguments."
 msgstr ""
+"Ruft *callable* mit Positionsargumenten auf, die genau wie beim vectorcall_-"
+"Protokoll übergeben werden, die Schlüsselwortargumente aber als Dictionary "
+"*kwdict*. Das Array *args* enthält nur die Positionsargumente."
 
 #: ../../c-api/call.rst:376
 msgid ""
@@ -541,6 +690,10 @@ msgid ""
 "already has a dictionary ready to use for the keyword arguments, but not a "
 "tuple for the positional arguments."
 msgstr ""
+"Unabhängig davon, welches Protokoll intern verwendet wird, ist eine "
+"Umwandlung der Argumente nötig. Daher sollte diese Funktion nur verwendet "
+"werden, wenn der Aufrufer bereits ein Dictionary für die "
+"Schlüsselwortargumente, aber kein Tupel für die Positionsargumente hat."
 
 #: ../../c-api/call.rst:386
 msgid ""
@@ -553,19 +706,32 @@ msgid ""
 "may temporarily be changed. Keyword arguments can be passed just like "
 "in :c:func:`PyObject_Vectorcall`."
 msgstr ""
+"Ruft eine Methode mit der Vectorcall-Aufrufkonvention auf. Der Name der "
+"Methode wird als Python-String *name* angegeben. Das Objekt, dessen Methode "
+"aufgerufen wird, ist *args[0]*, und das Array *args* ab *args[1]* stellt die "
+"Argumente des Aufrufs dar. Es muss mindestens ein Positionsargument geben. "
+"*nargsf* ist die Anzahl der Positionsargumente einschließlich *args[0]*, "
+"zuzüglich :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET`, wenn der Wert von "
+"``args[0]`` vorübergehend geändert werden darf. Schlüsselwortargumente "
+"können genau wie bei :c:func:`PyObject_Vectorcall` übergeben werden."
 
 #: ../../c-api/call.rst:395
 msgid ""
 "If the object has the :c:macro:`Py_TPFLAGS_METHOD_DESCRIPTOR` feature, this "
 "will call the unbound method object with the full *args* vector as arguments."
 msgstr ""
+"Hat das Objekt das Merkmal :c:macro:`Py_TPFLAGS_METHOD_DESCRIPTOR`, wird das "
+"ungebundene Methodenobjekt mit dem vollständigen Vektor *args* als "
+"Argumenten aufgerufen."
 
 #: ../../c-api/call.rst:406
 msgid "Call Support API"
-msgstr ""
+msgstr "Unterstützungs-API für Aufrufe"
 
 #: ../../c-api/call.rst:410
 msgid ""
 "Determine if the object *o* is callable.  Return ``1`` if the object is "
 "callable and ``0`` otherwise.  This function always succeeds."
 msgstr ""
+"Stellt fest, ob das Objekt *o* aufrufbar ist. Gibt ``1`` zurück, wenn das "
+"Objekt aufrufbar ist, sonst ``0``. Diese Funktion ist immer erfolgreich."
