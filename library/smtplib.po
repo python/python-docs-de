@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-12 13:09+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/smtplib.rst:2
 msgid ":mod:`!smtplib` --- SMTP protocol client"
-msgstr ""
+msgstr ":mod:`!smtplib` --- SMTP-Protokoll-Client"
 
 #: ../../library/smtplib.rst:7
 msgid "**Source code:** :source:`Lib/smtplib.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/smtplib.py`"
 
 #: ../../library/smtplib.rst:15
 msgid ""
@@ -31,22 +34,31 @@ msgid ""
 "daemon.  For details of SMTP and ESMTP operation, consult :rfc:`821` (Simple "
 "Mail Transfer Protocol) and :rfc:`1869` (SMTP Service Extensions)."
 msgstr ""
+"Das Modul :mod:`!smtplib` definiert ein SMTP-Client-Sitzungsobjekt, mit dem "
+"sich E-Mails an jeden Rechner im Internet senden lassen, auf dem ein SMTP- "
+"oder ESMTP-Listener-Daemon läuft. Details zur Funktionsweise von SMTP und "
+"ESMTP findest du in :rfc:`821` (Simple Mail Transfer Protocol) "
+"und :rfc:`1869` (SMTP Service Extensions)."
 
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/smtplib.rst:24
 msgid ""
 "An :class:`SMTP` instance encapsulates an SMTP connection.  It has methods "
 "that support a full repertoire of SMTP and ESMTP operations."
 msgstr ""
+"Eine :class:`SMTP`-Instanz kapselt eine SMTP-Verbindung. Sie hat Methoden, "
+"die das komplette Repertoire an SMTP- und ESMTP-Operationen unterstützen."
 
 #: ../../library/smtplib.rst:27
 msgid ""
@@ -54,6 +66,9 @@ msgid ""
 "with host and port automatically when the object is created; "
 "otherwise, :meth:`!connect` must be called manually."
 msgstr ""
+"Ist der Parameter host auf einen wahren Wert gesetzt, wird beim Erzeugen des "
+"Objekts automatisch :meth:`SMTP.connect` mit Host und Port aufgerufen. "
+"Andernfalls muss :meth:`!connect` manuell aufgerufen werden."
 
 #: ../../library/smtplib.rst:31
 msgid ""
@@ -71,6 +86,20 @@ msgid ""
 "omitted (or if *host* or *port* are ``''`` and/or ``0`` respectively) the OS "
 "default behavior will be used."
 msgstr ""
+"Ist *local_hostname* angegeben, wird es als FQDN des lokalen Hosts im HELO/"
+"EHLO-Befehl verwendet. Andernfalls wird der lokale Hostname "
+"mit :func:`socket.getfqdn` ermittelt. Gibt der Aufruf von :meth:`connect` "
+"etwas anderes als einen Erfolgscode zurück, wird ein :exc:`SMTPConnectError` "
+"ausgelöst. Der optionale Parameter *timeout* gibt ein Zeitlimit in Sekunden "
+"für blockierende Operationen wie den Verbindungsversuch an (ist er nicht "
+"angegeben, wird die globale Standardeinstellung für Zeitlimits verwendet). "
+"Läuft das Zeitlimit ab, wird :exc:`TimeoutError` ausgelöst. Mit dem "
+"optionalen Parameter *source_address* lässt sich auf einer Maschine mit "
+"mehreren Netzwerkschnittstellen an eine bestimmte Quelladresse und/oder an "
+"einen bestimmten Quell-TCP-Port binden. Er erwartet ein 2-Tupel ``(host, "
+"port)``, an das der Socket vor dem Verbinden als Quelladresse gebunden wird. "
+"Fehlt er (oder sind *host* bzw. *port* ``''`` und/oder ``0``), wird das "
+"Standardverhalten des Betriebssystems verwendet."
 
 #: ../../library/smtplib.rst:45
 msgid ""
@@ -78,6 +107,9 @@ msgid ""
 "connect, :meth:`sendmail`, and :meth:`SMTP.quit` methods. An example is "
 "included below."
 msgstr ""
+"Für die normale Verwendung brauchst du nur die Methoden zum Initialisieren/"
+"Verbinden, :meth:`sendmail` und :meth:`SMTP.quit`. Ein Beispiel findest du "
+"weiter unten."
 
 #: ../../library/smtplib.rst:49
 msgid ""
@@ -85,6 +117,9 @@ msgid ""
 "like this, the SMTP ``QUIT`` command is issued automatically when "
 "the :keyword:`!with` statement exits.  E.g.::"
 msgstr ""
+"Die Klasse :class:`SMTP` unterstützt die :keyword:`with`-Anweisung. Bei "
+"dieser Verwendung wird der SMTP-Befehl ``QUIT`` automatisch gesendet, wenn "
+"die :keyword:`!with`-Anweisung verlassen wird. Zum Beispiel::"
 
 #: ../../library/smtplib.rst:53
 msgid ""
@@ -95,6 +130,12 @@ msgid ""
 "(250, b'Ok')\n"
 ">>>"
 msgstr ""
+">>> from smtplib import SMTP\n"
+">>> with SMTP(\"domain.org\") as smtp:\n"
+"...     smtp.noop()\n"
+"...\n"
+"(250, b'Ok')\n"
+">>>"
 
 #: ../../library/smtplib.rst:60 ../../library/smtplib.rst:62
 msgid ""
@@ -102,28 +143,33 @@ msgid ""
 "``smtplib.SMTP.send`` with arguments ``self`` and ``data``, where ``data`` "
 "is the bytes about to be sent to the remote host."
 msgstr ""
+"Alle Befehle lösen ein :ref:`Audit-Ereignis <auditing>` "
+"``smtplib.SMTP.send`` mit den Argumenten ``self`` und ``data`` aus, wobei "
+"``data`` die Bytes sind, die gleich an den entfernten Host gesendet werden."
 
 #: ../../library/smtplib.rst:68
 msgid "The default port used for SMTP connections (25)."
-msgstr ""
+msgstr "Der Standardport für SMTP-Verbindungen (25)."
 
 #: ../../library/smtplib.rst:70
 msgid "Support for the :keyword:`with` statement was added."
-msgstr ""
+msgstr "Unterstützung für die :keyword:`with`-Anweisung wurde hinzugefügt."
 
 #: ../../library/smtplib.rst:73
 msgid "*source_address* argument was added."
-msgstr ""
+msgstr "Das Argument *source_address* wurde hinzugefügt."
 
 #: ../../library/smtplib.rst:76
 msgid "The SMTPUTF8 extension (:rfc:`6531`) is now supported."
-msgstr ""
+msgstr "Die SMTPUTF8-Erweiterung (:rfc:`6531`) wird jetzt unterstützt."
 
 #: ../../library/smtplib.rst:79
 msgid ""
 "If the *timeout* parameter is set to be zero, it will raise "
 "a :class:`ValueError` to prevent the creation of a non-blocking socket."
 msgstr ""
+"Ist der Parameter *timeout* auf null gesetzt, wird ein :class:`ValueError` "
+"ausgelöst, um die Erzeugung eines nicht blockierenden Sockets zu verhindern."
 
 #: ../../library/smtplib.rst:86
 msgid ""
@@ -132,6 +178,10 @@ msgid ""
 "is required from the beginning of the connection and "
 "using :meth:`SMTP.starttls` is not appropriate."
 msgstr ""
+"Eine :class:`SMTP_SSL`-Instanz verhält sich genau wie Instanzen "
+"von :class:`SMTP`. :class:`SMTP_SSL` sollte in Situationen verwendet werden, "
+"in denen SSL von Beginn der Verbindung an erforderlich ist "
+"und :meth:`SMTP.starttls` nicht geeignet ist."
 
 #: ../../library/smtplib.rst:91
 msgid ""
@@ -139,6 +189,9 @@ msgid ""
 "with host and port automatically when the object is created; "
 "otherwise, :meth:`!SMTP.connect` must be called manually."
 msgstr ""
+"Ist der Parameter host auf einen wahren Wert gesetzt, wird beim Erzeugen des "
+"Objekts automatisch :meth:`SMTP.connect` mit Host und Port aufgerufen. "
+"Andernfalls muss :meth:`!SMTP.connect` manuell aufgerufen werden."
 
 #: ../../library/smtplib.rst:95
 msgid ""
@@ -148,18 +201,23 @@ msgid ""
 "various aspects of the secure connection.  Please read :ref:`ssl-security` "
 "for best practices."
 msgstr ""
+"Die optionalen Argumente *local_hostname*, *timeout* und *source_address* "
+"haben dieselbe Bedeutung wie bei der Klasse :class:`SMTP`. Das ebenfalls "
+"optionale *context* kann einen :class:`~ssl.SSLContext` enthalten und "
+"ermöglicht die Konfiguration verschiedener Aspekte der sicheren Verbindung. "
+"Bewährte Vorgehensweisen findest du unter :ref:`ssl-security`."
 
 #: ../../library/smtplib.rst:103
 msgid "The default port used for SMTP-over-SSL connections (465)."
-msgstr ""
+msgstr "Der Standardport für SMTP-über-SSL-Verbindungen (465)."
 
 #: ../../library/smtplib.rst:105 ../../library/smtplib.rst:440
 msgid "*context* was added."
-msgstr ""
+msgstr "*context* wurde hinzugefügt."
 
 #: ../../library/smtplib.rst:108
 msgid "The *source_address* argument was added."
-msgstr ""
+msgstr "Das Argument *source_address* wurde hinzugefügt."
 
 #: ../../library/smtplib.rst:111
 msgid ""
@@ -167,16 +225,21 @@ msgid ""
 "with :attr:`ssl.SSLContext.check_hostname` and *Server Name Indication* "
 "(see :const:`ssl.HAS_SNI`)."
 msgstr ""
+"Die Klasse unterstützt jetzt die Hostnamenprüfung "
+"mit :attr:`ssl.SSLContext.check_hostname` und *Server Name Indication* "
+"(siehe :const:`ssl.HAS_SNI`)."
 
 #: ../../library/smtplib.rst:116
 msgid ""
 "If the *timeout* parameter is set to be zero, it will raise "
 "a :class:`ValueError` to prevent the creation of a non-blocking socket"
 msgstr ""
+"Ist der Parameter *timeout* auf null gesetzt, wird ein :class:`ValueError` "
+"ausgelöst, um die Erzeugung eines nicht blockierenden Sockets zu verhindern"
 
 #: ../../library/smtplib.rst:120 ../../library/smtplib.rst:428
 msgid "The deprecated *keyfile* and *certfile* parameters have been removed."
-msgstr ""
+msgstr "Die veralteten Parameter *keyfile* und *certfile* wurden entfernt."
 
 #: ../../library/smtplib.rst:126
 msgid ""
@@ -188,6 +251,13 @@ msgid ""
 "class. To specify a Unix socket, you must use an absolute path for *host*, "
 "starting with a '/'."
 msgstr ""
+"Das LMTP-Protokoll, das ESMTP sehr ähnlich ist, basiert stark auf dem "
+"Standard-SMTP-Client. Für LMTP werden häufig Unix-Sockets verwendet, daher "
+"muss unsere Methode :meth:`~SMTP.connect` diese ebenso unterstützen wie "
+"einen regulären host:port-Server. Die optionalen Argumente *local_hostname* "
+"und *source_address* haben dieselbe Bedeutung wie bei der "
+"Klasse :class:`SMTP`. Um einen Unix-Socket anzugeben, musst du für *host* "
+"einen absoluten Pfad verwenden, der mit „/“ beginnt."
 
 #: ../../library/smtplib.rst:133
 msgid ""
@@ -195,24 +265,29 @@ msgid ""
 "Unix socket, LMTP generally don't support or require any authentication, but "
 "your mileage might vary."
 msgstr ""
+"Authentifizierung wird über den regulären SMTP-Mechanismus unterstützt. Bei "
+"Verwendung eines Unix-Sockets unterstützt oder verlangt LMTP im Allgemeinen "
+"keine Authentifizierung, aber das kann bei dir anders sein."
 
 #: ../../library/smtplib.rst:137
 msgid "The optional *timeout* parameter was added."
-msgstr ""
+msgstr "Der optionale Parameter *timeout* wurde hinzugefügt."
 
 #: ../../library/smtplib.rst:141
 msgid "A nice selection of exceptions is defined as well:"
-msgstr ""
+msgstr "Außerdem ist eine ansehnliche Auswahl an Ausnahmen definiert:"
 
 #: ../../library/smtplib.rst:146
 msgid ""
 "Subclass of :exc:`OSError` that is the base exception class for all the "
 "other exceptions provided by this module."
 msgstr ""
+"Unterklasse von :exc:`OSError`, die die Basisausnahmeklasse für alle anderen "
+"von diesem Modul bereitgestellten Ausnahmen ist."
 
 #: ../../library/smtplib.rst:149
 msgid "SMTPException became subclass of :exc:`OSError`"
-msgstr ""
+msgstr "SMTPException wurde zu einer Unterklasse von :exc:`OSError`"
 
 #: ../../library/smtplib.rst:155
 msgid ""
@@ -220,6 +295,9 @@ msgid ""
 "an attempt is made to use the :class:`SMTP` instance before connecting it to "
 "a server."
 msgstr ""
+"Diese Ausnahme wird ausgelöst, wenn der Server die Verbindung unerwartet "
+"trennt oder wenn versucht wird, die :class:`SMTP`-Instanz zu verwenden, "
+"bevor sie mit einem Server verbunden wurde."
 
 #: ../../library/smtplib.rst:162
 msgid ""
@@ -227,14 +305,17 @@ msgid ""
 "exceptions are generated in some instances when the SMTP server returns an "
 "error code."
 msgstr ""
+"Basisklasse für alle Ausnahmen, die einen SMTP-Fehlercode enthalten. Diese "
+"Ausnahmen werden in manchen Fällen erzeugt, wenn der SMTP-Server einen "
+"Fehlercode zurückgibt."
 
 #: ../../library/smtplib.rst:167
 msgid "The error code."
-msgstr ""
+msgstr "Der Fehlercode."
 
 #: ../../library/smtplib.rst:171
 msgid "The error message."
-msgstr ""
+msgstr "Die Fehlermeldung."
 
 #: ../../library/smtplib.rst:176
 msgid ""
@@ -242,52 +323,64 @@ msgid ""
 "all :exc:`SMTPResponseException` exceptions, this sets 'sender' to the "
 "string that the SMTP server refused."
 msgstr ""
+"Absenderadresse abgelehnt. Zusätzlich zu den Attributen, die bei "
+"allen :exc:`SMTPResponseException`-Ausnahmen gesetzt werden, wird hier "
+"„sender“ auf den String gesetzt, den der SMTP-Server abgelehnt hat."
 
 #: ../../library/smtplib.rst:183
 msgid "All recipient addresses refused."
-msgstr ""
+msgstr "Alle Empfängeradressen abgelehnt."
 
 #: ../../library/smtplib.rst:187
 msgid ""
 "A dictionary of exactly the same sort as returned by :meth:`SMTP.sendmail` "
 "containing the errors for each recipient."
 msgstr ""
+"Ein Dictionary genau der Art, wie es :meth:`SMTP.sendmail` zurückgibt, mit "
+"den Fehlern für jeden Empfänger."
 
 #: ../../library/smtplib.rst:194
 msgid "The SMTP server refused to accept the message data."
-msgstr ""
+msgstr "Der SMTP-Server hat die Annahme der Nachrichtendaten verweigert."
 
 #: ../../library/smtplib.rst:199
 msgid "Error occurred during establishment of a connection  with the server."
-msgstr ""
+msgstr "Beim Aufbau einer Verbindung zum Server ist ein Fehler aufgetreten."
 
 #: ../../library/smtplib.rst:204
 msgid "The server refused our ``HELO`` message."
-msgstr ""
+msgstr "Der Server hat unsere ``HELO``-Nachricht abgelehnt."
 
 #: ../../library/smtplib.rst:209
 msgid "The command or option attempted is not supported by the server."
 msgstr ""
+"Der versuchte Befehl oder die versuchte Option wird vom Server nicht "
+"unterstützt."
 
 #: ../../library/smtplib.rst:216
 msgid ""
 "SMTP authentication went wrong.  Most probably the server didn't accept the "
 "username/password combination provided."
 msgstr ""
+"Bei der SMTP-Authentifizierung ist etwas schiefgegangen. "
+"Höchstwahrscheinlich hat der Server die angegebene Kombination aus "
+"Benutzername und Passwort nicht akzeptiert."
 
 #: ../../library/smtplib.rst:222
 msgid ":rfc:`821` - Simple Mail Transfer Protocol"
-msgstr ""
+msgstr ":rfc:`821` - Simple Mail Transfer Protocol"
 
 #: ../../library/smtplib.rst:223
 msgid ""
 "Protocol definition for SMTP.  This document covers the model, operating "
 "procedure, and protocol details for SMTP."
 msgstr ""
+"Protokolldefinition für SMTP. Dieses Dokument behandelt das Modell, die "
+"Arbeitsweise und die Protokolldetails von SMTP."
 
 #: ../../library/smtplib.rst:226
 msgid ":rfc:`1869` - SMTP Service Extensions"
-msgstr ""
+msgstr ":rfc:`1869` - SMTP Service Extensions"
 
 #: ../../library/smtplib.rst:227
 msgid ""
@@ -295,14 +388,17 @@ msgid ""
 "extending SMTP with new commands, supporting dynamic discovery of the "
 "commands provided by the server, and defines a few additional commands."
 msgstr ""
+"Definition der ESMTP-Erweiterungen für SMTP. Beschreibt einen Rahmen zur "
+"Erweiterung von SMTP um neue Befehle, unterstützt die dynamische Ermittlung "
+"der vom Server angebotenen Befehle und definiert einige zusätzliche Befehle."
 
 #: ../../library/smtplib.rst:235
 msgid "SMTP Objects"
-msgstr ""
+msgstr "SMTP-Objekte"
 
 #: ../../library/smtplib.rst:237
 msgid "An :class:`SMTP` instance has the following methods:"
-msgstr ""
+msgstr "Eine :class:`SMTP`-Instanz hat folgende Methoden:"
 
 #: ../../library/smtplib.rst:241
 msgid ""
@@ -311,22 +407,31 @@ msgid ""
 "the server.  A value of 2 for *level* results in these messages being "
 "timestamped."
 msgstr ""
+"Legt die Stufe der Debug-Ausgabe fest. Ein Wert von 1 oder ``True`` für "
+"*level* bewirkt Debug-Meldungen für die Verbindung und für alle an den "
+"Server gesendeten und von ihm empfangenen Nachrichten. Ein Wert von 2 für "
+"*level* versieht diese Meldungen zusätzlich mit Zeitstempeln."
 
 #: ../../library/smtplib.rst:246
 msgid "Added debuglevel 2."
-msgstr ""
+msgstr "Debug-Stufe 2 hinzugefügt."
 
 #: ../../library/smtplib.rst:251
 msgid ""
 "Send a command *cmd* to the server.  The optional argument *args* is simply "
 "concatenated to the command, separated by a space."
 msgstr ""
+"Sendet einen Befehl *cmd* an den Server. Das optionale Argument *args* wird "
+"einfach durch ein Leerzeichen getrennt an den Befehl angehängt."
 
 #: ../../library/smtplib.rst:254
 msgid ""
 "This returns a 2-tuple composed of a numeric response code and the actual "
 "response line (multiline responses are joined into one long line.)"
 msgstr ""
+"Gibt ein 2-Tupel aus einem numerischen Antwortcode und der eigentlichen "
+"Antwortzeile zurück (mehrzeilige Antworten werden zu einer langen Zeile "
+"zusammengefügt)."
 
 #: ../../library/smtplib.rst:257
 msgid ""
@@ -334,12 +439,17 @@ msgid ""
 "explicitly. It is used to implement other methods and may be useful for "
 "testing private extensions."
 msgstr ""
+"Im normalen Betrieb sollte es nicht nötig sein, diese Methode explizit "
+"aufzurufen. Sie wird zur Implementierung anderer Methoden verwendet und kann "
+"beim Testen privater Erweiterungen nützlich sein."
 
 #: ../../library/smtplib.rst:261
 msgid ""
 "If the connection to the server is lost while waiting for the "
 "reply, :exc:`SMTPServerDisconnected` will be raised."
 msgstr ""
+"Geht die Verbindung zum Server verloren, während auf die Antwort gewartet "
+"wird, wird :exc:`SMTPServerDisconnected` ausgelöst."
 
 #: ../../library/smtplib.rst:267
 msgid ""
@@ -351,18 +461,30 @@ msgid ""
 "Returns a 2-tuple of the response code and message sent by the server in its "
 "connection response."
 msgstr ""
+"Verbindet sich mit einem Host an einem angegebenen Port. Standardmäßig wird "
+"eine Verbindung zum lokalen Host am Standard-SMTP-Port (25) hergestellt. "
+"Endet der Hostname mit einem Doppelpunkt (``':'``), gefolgt von einer Zahl, "
+"wird dieses Suffix abgetrennt und die Zahl als zu verwendende Portnummer "
+"interpretiert. Diese Methode wird vom Konstruktor automatisch aufgerufen, "
+"wenn bei der Instanziierung ein Host angegeben wird. Gibt ein 2-Tupel aus "
+"dem Antwortcode und der Nachricht zurück, die der Server in seiner "
+"Verbindungsantwort gesendet hat."
 
 #: ../../library/smtplib.rst:275
 msgid ""
 "If port is not changed from its default value of 0, the value of "
 "the :attr:`default_port` attribute is used."
 msgstr ""
+"Wird port nicht von seinem Standardwert 0 geändert, wird der Wert des "
+"Attributs :attr:`default_port` verwendet."
 
 #: ../../library/smtplib.rst:278
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``smtplib.connect`` with "
 "arguments ``self``, ``host``, ``port``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``smtplib.connect`` mit den "
+"Argumenten ``self``, ``host``, ``port`` aus."
 
 #: ../../library/smtplib.rst:283
 msgid ""
@@ -371,6 +493,10 @@ msgid ""
 "returned by the server is stored as the :attr:`helo_resp` attribute of the "
 "object."
 msgstr ""
+"Identifiziert dich gegenüber dem SMTP-Server mit ``HELO``. Das Argument "
+"hostname ist standardmäßig der vollqualifizierte Domainname des lokalen "
+"Hosts. Die vom Server zurückgegebene Nachricht wird im "
+"Attribut :attr:`helo_resp` des Objekts gespeichert."
 
 #: ../../library/smtplib.rst:288
 msgid ""
@@ -378,6 +504,8 @@ msgid ""
 "explicitly. It will be implicitly called by the :meth:`sendmail` when "
 "necessary."
 msgstr ""
+"Im normalen Betrieb sollte es nicht nötig sein, diese Methode explizit "
+"aufzurufen. Sie wird bei Bedarf implizit von :meth:`sendmail` aufgerufen."
 
 #: ../../library/smtplib.rst:294
 msgid ""
@@ -390,6 +518,16 @@ msgid ""
 "and :attr:`esmtp_features` will be a dictionary containing the names of the "
 "SMTP service extensions this server supports, and their parameters (if any)."
 msgstr ""
+"Identifiziert dich gegenüber einem ESMTP-Server mit ``EHLO``. Das Argument "
+"hostname ist standardmäßig der vollqualifizierte Domainname des lokalen "
+"Hosts. Untersucht die Antwort auf ESMTP-Optionen und speichert diese zur "
+"Verwendung durch :meth:`has_extn`. Setzt außerdem mehrere informative "
+"Attribute: Die vom Server zurückgegebene Nachricht wird im "
+"Attribut :attr:`ehlo_resp` gespeichert, :attr:`does_esmtp` wird auf ``True`` "
+"oder ``False`` gesetzt, je nachdem, ob der Server ESMTP unterstützt, "
+"und :attr:`esmtp_features` ist ein Dictionary mit den Namen der von diesem "
+"Server unterstützten SMTP-Diensterweiterungen und ihren Parametern (falls "
+"vorhanden)."
 
 #: ../../library/smtplib.rst:304
 msgid ""
@@ -397,6 +535,9 @@ msgid ""
 "be necessary to call this method explicitly.  It will be implicitly called "
 "by :meth:`sendmail` when necessary."
 msgstr ""
+"Sofern du :meth:`has_extn` nicht vor dem Senden von E-Mails verwenden "
+"willst, sollte es nicht nötig sein, diese Methode explizit aufzurufen. Sie "
+"wird bei Bedarf implizit von :meth:`sendmail` aufgerufen."
 
 #: ../../library/smtplib.rst:310
 msgid ""
@@ -404,22 +545,28 @@ msgid ""
 "previous ``EHLO`` or ``HELO`` command this session.  It tries ESMTP ``EHLO`` "
 "first."
 msgstr ""
+"Diese Methode ruft :meth:`ehlo` und/oder :meth:`helo` auf, wenn es in dieser "
+"Sitzung noch keinen ``EHLO``- oder ``HELO``-Befehl gab. Sie versucht zuerst "
+"ESMTP ``EHLO``."
 
 #: ../../library/smtplib.rst:314 ../../library/smtplib.rst:343
 #: ../../library/smtplib.rst:431 ../../library/smtplib.rst:499
 msgid ":exc:`SMTPHeloError`"
-msgstr ""
+msgstr ":exc:`SMTPHeloError`"
 
 #: ../../library/smtplib.rst:315 ../../library/smtplib.rst:344
 #: ../../library/smtplib.rst:432 ../../library/smtplib.rst:500
 msgid "The server didn't reply properly to the ``HELO`` greeting."
-msgstr ""
+msgstr "Der Server hat nicht korrekt auf die ``HELO``-Begrüßung geantwortet."
 
 #: ../../library/smtplib.rst:319
 msgid ""
 "Return :const:`True` if *name* is in the set of SMTP service extensions "
 "returned by the server, :const:`False` otherwise. Case is ignored."
 msgstr ""
+"Gibt :const:`True` zurück, wenn *name* in der vom Server zurückgegebenen "
+"Menge der SMTP-Diensterweiterungen enthalten ist, "
+"andernfalls :const:`False`. Groß-/Kleinschreibung wird ignoriert."
 
 #: ../../library/smtplib.rst:325
 msgid ""
@@ -428,10 +575,17 @@ msgid ""
 "human name) if the user address is valid. Otherwise returns an SMTP error "
 "code of 400 or greater and an error string."
 msgstr ""
+"Prüft die Gültigkeit einer Adresse auf diesem Server mit SMTP ``VRFY``. Gibt "
+"ein Tupel aus Code 250 und einer vollständigen :rfc:`822`-Adresse "
+"(einschließlich Klarname) zurück, wenn die Benutzeradresse gültig ist. "
+"Andernfalls wird ein SMTP-Fehlercode von 400 oder höher und ein Fehlerstring "
+"zurückgegeben."
 
 #: ../../library/smtplib.rst:332
 msgid "Many sites disable SMTP ``VRFY`` in order to foil spammers."
 msgstr ""
+"Viele Sites deaktivieren SMTP ``VRFY``, um Spammern das Handwerk zu "
+"erschweren."
 
 #: ../../library/smtplib.rst:337
 msgid ""
@@ -441,31 +595,39 @@ msgid ""
 "``EHLO`` first. This method will return normally if the authentication was "
 "successful, or may raise the following exceptions:"
 msgstr ""
+"Meldet sich an einem SMTP-Server an, der Authentifizierung verlangt. Die "
+"Argumente sind der Benutzername und das Passwort für die Authentifizierung. "
+"Gab es in dieser Sitzung noch keinen ``EHLO``- oder ``HELO``-Befehl, "
+"versucht diese Methode zuerst ESMTP ``EHLO``. Diese Methode kehrt normal "
+"zurück, wenn die Authentifizierung erfolgreich war, oder kann folgende "
+"Ausnahmen auslösen:"
 
 #: ../../library/smtplib.rst:346
 msgid ":exc:`SMTPAuthenticationError`"
-msgstr ""
+msgstr ":exc:`SMTPAuthenticationError`"
 
 #: ../../library/smtplib.rst:347
 msgid "The server didn't accept the username/password combination."
 msgstr ""
+"Der Server hat die Kombination aus Benutzername und Passwort nicht "
+"akzeptiert."
 
 #: ../../library/smtplib.rst:349 ../../library/smtplib.rst:434
 #: ../../library/smtplib.rst:509
 msgid ":exc:`SMTPNotSupportedError`"
-msgstr ""
+msgstr ":exc:`SMTPNotSupportedError`"
 
 #: ../../library/smtplib.rst:350
 msgid "The ``AUTH`` command is not supported by the server."
-msgstr ""
+msgstr "Der Befehl ``AUTH`` wird vom Server nicht unterstützt."
 
 #: ../../library/smtplib.rst:352
 msgid ":exc:`SMTPException`"
-msgstr ""
+msgstr ":exc:`SMTPException`"
 
 #: ../../library/smtplib.rst:353
 msgid "No suitable authentication method was found."
-msgstr ""
+msgstr "Es wurde keine geeignete Authentifizierungsmethode gefunden."
 
 #: ../../library/smtplib.rst:355
 msgid ""
@@ -474,6 +636,10 @@ msgid ""
 "for a list of supported authentication methods.  *initial_response_ok* is "
 "passed through to :meth:`auth`."
 msgstr ""
+"Alle von :mod:`!smtplib` unterstützten Authentifizierungsmethoden werden der "
+"Reihe nach ausprobiert, sofern der Server sie als unterstützt ankündigt. "
+"Eine Liste der unterstützten Authentifizierungsmethoden findest du "
+"bei :meth:`auth`. *initial_response_ok* wird an :meth:`auth` durchgereicht."
 
 #: ../../library/smtplib.rst:360
 msgid ""
@@ -482,18 +648,27 @@ msgid ""
 "in :rfc:`4954` can be sent along with the ``AUTH`` command, rather than "
 "requiring a challenge/response."
 msgstr ""
+"Das optionale Schlüsselwortargument *initial_response_ok* gibt an, ob bei "
+"Authentifizierungsmethoden, die das unterstützen, eine „initial response“ "
+"gemäß :rfc:`4954` zusammen mit dem Befehl ``AUTH`` gesendet werden kann, "
+"statt ein Challenge-Response-Verfahren zu verlangen."
 
 #: ../../library/smtplib.rst:365
 msgid ""
 ":exc:`SMTPNotSupportedError` may be raised, and the *initial_response_ok* "
 "parameter was added."
 msgstr ""
+":exc:`SMTPNotSupportedError` kann ausgelöst werden, und der Parameter "
+"*initial_response_ok* wurde hinzugefügt."
 
 #: ../../library/smtplib.rst:372
 msgid ""
 "Issue an ``SMTP`` ``AUTH`` command for the specified authentication "
 "*mechanism*, and handle the challenge response via *authobject*."
 msgstr ""
+"Sendet einen ``SMTP``-Befehl ``AUTH`` für den angegebenen "
+"Authentifizierungsmechanismus *mechanism* und verarbeitet die Challenge-"
+"Response über *authobject*."
 
 #: ../../library/smtplib.rst:375
 msgid ""
@@ -501,15 +676,20 @@ msgid ""
 "argument to the ``AUTH`` command; the valid values are those listed in the "
 "``auth`` element of :attr:`esmtp_features`."
 msgstr ""
+"*mechanism* gibt an, welcher Authentifizierungsmechanismus als Argument des "
+"Befehls ``AUTH`` verwendet wird. Gültige Werte sind die im Element ``auth`` "
+"von :attr:`esmtp_features` aufgeführten."
 
 #: ../../library/smtplib.rst:379
 msgid ""
 "*authobject* must be a callable object taking an optional single argument::"
 msgstr ""
+"*authobject* muss ein aufrufbares Objekt sein, das ein einzelnes optionales "
+"Argument nimmt::"
 
 #: ../../library/smtplib.rst:381
 msgid "data = authobject(challenge=None)"
-msgstr ""
+msgstr "data = authobject(challenge=None)"
 
 #: ../../library/smtplib.rst:383
 msgid ""
@@ -521,6 +701,14 @@ msgid ""
 "``None`` when called with ``challenge=None``.  If *initial_response_ok* is "
 "false, then ``authobject()`` will not be called first with ``None``."
 msgstr ""
+"Ist das optionale Schlüsselwortargument *initial_response_ok* wahr, wird "
+"``authobject()`` zuerst ohne Argument aufgerufen. Es kann die „initial "
+"response“ gemäß :rfc:`4954` als ASCII-``str`` zurückgeben, die wie unten "
+"beschrieben kodiert und mit dem Befehl ``AUTH`` gesendet wird. Unterstützt "
+"``authobject()`` keine initial response (z. B. weil eine Challenge "
+"erforderlich ist), sollte es beim Aufruf mit ``challenge=None`` ``None`` "
+"zurückgeben. Ist *initial_response_ok* falsch, wird ``authobject()`` nicht "
+"zuerst mit ``None`` aufgerufen."
 
 #: ../../library/smtplib.rst:391
 msgid ""
@@ -530,6 +718,11 @@ msgid ""
 "should return ASCII ``str`` *data* that will be base64 encoded and sent to "
 "the server."
 msgstr ""
+"Gibt die Prüfung auf eine initial response ``None`` zurück oder ist "
+"*initial_response_ok* falsch, wird ``authobject()`` aufgerufen, um die "
+"Challenge-Response des Servers zu verarbeiten. Das übergebene Argument "
+"*challenge* ist dabei ``bytes``. Es sollte ASCII-``str``-Daten *data* "
+"zurückgeben, die base64-kodiert und an den Server gesendet werden."
 
 #: ../../library/smtplib.rst:397
 msgid ""
@@ -539,6 +732,11 @@ msgid ""
 "that the ``user`` and ``password`` properties of the ``SMTP`` instance are "
 "set to appropriate values."
 msgstr ""
+"Die Klasse ``SMTP`` stellt ``authobjects`` für die Mechanismen ``CRAM-MD5``, "
+"``PLAIN`` und ``LOGIN`` bereit. Sie heißen ``SMTP.auth_cram_md5``, "
+"``SMTP.auth_plain`` bzw. ``SMTP.auth_login``. Alle setzen voraus, dass die "
+"Eigenschaften ``user`` und ``password`` der ``SMTP``-Instanz auf passende "
+"Werte gesetzt sind."
 
 #: ../../library/smtplib.rst:403
 msgid ""
@@ -548,6 +746,12 @@ msgid ""
 "implementation of authentication methods not (or not yet) supported directly "
 "by :mod:`!smtplib`."
 msgstr ""
+"Benutzercode muss ``auth`` normalerweise nicht direkt aufrufen, sondern kann "
+"stattdessen die Methode :meth:`login` aufrufen, die jeden der oben genannten "
+"Mechanismen der Reihe nach in der aufgeführten Reihenfolge ausprobiert. "
+"``auth`` ist zugänglich, um die Implementierung von "
+"Authentifizierungsmethoden zu erleichtern, die :mod:`!smtplib` nicht (oder "
+"noch nicht) direkt unterstützt."
 
 #: ../../library/smtplib.rst:414
 msgid ""
@@ -555,12 +759,17 @@ msgid ""
 "commands that follow will be encrypted.  You should then call :meth:`ehlo` "
 "again."
 msgstr ""
+"Versetzt die SMTP-Verbindung in den TLS-Modus (Transport Layer Security). "
+"Alle folgenden SMTP-Befehle werden verschlüsselt. Anschließend solltest "
+"du :meth:`ehlo` erneut aufrufen."
 
 #: ../../library/smtplib.rst:418
 msgid ""
 "If *keyfile* and *certfile* are provided, they are used to create "
 "an :class:`ssl.SSLContext`."
 msgstr ""
+"Werden *keyfile* und *certfile* angegeben, werden sie verwendet, um "
+"einen :class:`ssl.SSLContext` zu erzeugen."
 
 #: ../../library/smtplib.rst:421
 msgid ""
@@ -568,24 +777,30 @@ msgid ""
 "an alternative to using a keyfile and a certfile and if specified both "
 "*keyfile* and *certfile* should be ``None``."
 msgstr ""
+"Der optionale Parameter *context* ist ein :class:`ssl.SSLContext`-Objekt. Er "
+"ist eine Alternative zur Verwendung von keyfile und certfile. Ist er "
+"angegeben, sollten sowohl *keyfile* als auch *certfile* ``None`` sein."
 
 #: ../../library/smtplib.rst:425
 msgid ""
 "If there has been no previous ``EHLO`` or ``HELO`` command this session, "
 "this method tries ESMTP ``EHLO`` first."
 msgstr ""
+"Gab es in dieser Sitzung noch keinen ``EHLO``- oder ``HELO``-Befehl, "
+"versucht diese Methode zuerst ESMTP ``EHLO``."
 
 #: ../../library/smtplib.rst:435
 msgid "The server does not support the STARTTLS extension."
-msgstr ""
+msgstr "Der Server unterstützt die STARTTLS-Erweiterung nicht."
 
 #: ../../library/smtplib.rst:437
 msgid ":exc:`RuntimeError`"
-msgstr ""
+msgstr ":exc:`RuntimeError`"
 
 #: ../../library/smtplib.rst:438
 msgid "SSL/TLS support is not available to your Python interpreter."
 msgstr ""
+"Für deinen Python-Interpreter ist keine SSL/TLS-Unterstützung verfügbar."
 
 #: ../../library/smtplib.rst:443
 msgid ""
@@ -593,6 +808,9 @@ msgid ""
 "with :attr:`ssl.SSLContext.check_hostname` and *Server Name Indicator* "
 "(see :const:`~ssl.HAS_SNI`)."
 msgstr ""
+"Die Methode unterstützt jetzt die Hostnamenprüfung "
+"mit :attr:`ssl.SSLContext.check_hostname` und *Server Name Indicator* "
+"(siehe :const:`~ssl.HAS_SNI`)."
 
 #: ../../library/smtplib.rst:448
 msgid ""
@@ -600,6 +818,9 @@ msgid ""
 "the :exc:`SMTPNotSupportedError` subclass instead of the "
 "base :exc:`SMTPException`."
 msgstr ""
+"Der bei fehlender STARTTLS-Unterstützung ausgelöste Fehler ist jetzt die "
+"Unterklasse :exc:`SMTPNotSupportedError` statt der "
+"Basisklasse :exc:`SMTPException`."
 
 #: ../../library/smtplib.rst:456
 msgid ""
@@ -615,6 +836,19 @@ msgid ""
 "to different recipients you have to use the low-level methods such "
 "as :meth:`!mail`, :meth:`!rcpt` and :meth:`!data` to send the message.)"
 msgstr ""
+"Sendet eine E-Mail. Die erforderlichen Argumente sind ein :rfc:`822`-"
+"Absenderadressstring, eine Liste von :rfc:`822`-Empfängeradressstrings (ein "
+"einzelner String wird als Liste mit einer Adresse behandelt) und ein "
+"Nachrichtenstring. Der Aufrufer kann als *mail_options* eine Liste von ESMTP-"
+"Optionen (etwa ``\"8bitmime\"``) übergeben, die in ``MAIL FROM``-Befehlen "
+"verwendet werden sollen. ESMTP-Optionen (etwa ``DSN``-Befehle), die bei "
+"allen ``RCPT``-Befehlen verwendet werden sollen, können als *rcpt_options* "
+"übergeben werden. Jede Option sollte als String mit dem vollständigen Text "
+"der Option übergeben werden, einschließlich eines eventuellen Schlüssels "
+"(zum Beispiel ``\"NOTIFY=SUCCESS,FAILURE\"``). (Musst du für verschiedene "
+"Empfänger unterschiedliche ESMTP-Optionen verwenden, musst du die Low-Level-"
+"Methoden wie :meth:`!mail`, :meth:`!rcpt` und :meth:`!data` zum Senden der "
+"Nachricht verwenden.)"
 
 #: ../../library/smtplib.rst:469
 msgid ""
@@ -622,6 +856,9 @@ msgid ""
 "envelope used by the transport agents.  ``sendmail`` does not modify the "
 "message headers in any way."
 msgstr ""
+"Die Parameter *from_addr* und *to_addrs* werden verwendet, um den von den "
+"Transport-Agenten genutzten Nachrichtenumschlag zu erstellen. ``sendmail`` "
+"verändert die Nachrichten-Header in keiner Weise."
 
 #: ../../library/smtplib.rst:473
 msgid ""
@@ -630,6 +867,10 @@ msgid ""
 "``\\r`` and ``\\n`` characters are converted to ``\\r\\n`` characters.  A "
 "byte string is not modified."
 msgstr ""
+"*msg* kann ein String mit Zeichen aus dem ASCII-Bereich oder ein Bytestring "
+"sein. Ein String wird mit dem ascii-Codec in Bytes kodiert, und einzelne "
+"``\\r``- und ``\\n``-Zeichen werden in ``\\r\\n``-Zeichen umgewandelt. Ein "
+"Bytestring wird nicht verändert."
 
 #: ../../library/smtplib.rst:478
 msgid ""
@@ -639,6 +880,12 @@ msgid ""
 "is in the feature set the server advertises).  If ``EHLO`` fails, ``HELO`` "
 "will be tried and ESMTP options suppressed."
 msgstr ""
+"Gab es in dieser Sitzung noch keinen ``EHLO``- oder ``HELO``-Befehl, "
+"versucht diese Methode zuerst ESMTP ``EHLO``. Unterstützt der Server ESMTP, "
+"werden ihm die Nachrichtengröße und jede der angegebenen Optionen übergeben "
+"(sofern die Option in der vom Server angekündigten Feature-Menge enthalten "
+"ist). Schlägt ``EHLO`` fehl, wird ``HELO`` versucht, und die ESMTP-Optionen "
+"werden unterdrückt."
 
 #: ../../library/smtplib.rst:484
 msgid ""
@@ -649,64 +896,82 @@ msgid ""
 "for each recipient that was refused.  Each entry contains a tuple of the "
 "SMTP error code and the accompanying error message sent by the server."
 msgstr ""
+"Diese Methode kehrt normal zurück, wenn die E-Mail für mindestens einen "
+"Empfänger angenommen wurde. Andernfalls löst sie eine Ausnahme aus. Das "
+"heißt: Löst diese Methode keine Ausnahme aus, sollte jemand deine E-Mail "
+"erhalten. Löst diese Methode keine Ausnahme aus, gibt sie ein Dictionary mit "
+"einem Eintrag für jeden abgelehnten Empfänger zurück. Jeder Eintrag enthält "
+"ein Tupel aus dem SMTP-Fehlercode und der zugehörigen Fehlermeldung, die der "
+"Server gesendet hat."
 
 #: ../../library/smtplib.rst:491
 msgid ""
 "If ``SMTPUTF8`` is included in *mail_options*, and the server supports it, "
 "*from_addr* and *to_addrs* may contain non-ASCII characters."
 msgstr ""
+"Ist ``SMTPUTF8`` in *mail_options* enthalten und unterstützt der Server es, "
+"können *from_addr* und *to_addrs* Nicht-ASCII-Zeichen enthalten."
 
 #: ../../library/smtplib.rst:494
 msgid "This method may raise the following exceptions:"
-msgstr ""
+msgstr "Diese Methode kann folgende Ausnahmen auslösen:"
 
 #: ../../library/smtplib.rst:496
 msgid ":exc:`SMTPRecipientsRefused`"
-msgstr ""
+msgstr ":exc:`SMTPRecipientsRefused`"
 
 #: ../../library/smtplib.rst:497
 msgid "All recipients were refused.  Nobody got the mail."
-msgstr ""
+msgstr "Alle Empfänger wurden abgelehnt. Niemand hat die E-Mail erhalten."
 
 #: ../../library/smtplib.rst:502
 msgid ":exc:`SMTPSenderRefused`"
-msgstr ""
+msgstr ":exc:`SMTPSenderRefused`"
 
 #: ../../library/smtplib.rst:503
 msgid "The server didn't accept the *from_addr*."
-msgstr ""
+msgstr "Der Server hat *from_addr* nicht akzeptiert."
 
 #: ../../library/smtplib.rst:505
 msgid ":exc:`SMTPDataError`"
-msgstr ""
+msgstr ":exc:`SMTPDataError`"
 
 #: ../../library/smtplib.rst:506
 msgid ""
 "The server replied with an unexpected error code (other than a refusal of a "
 "recipient)."
 msgstr ""
+"Der Server hat mit einem unerwarteten Fehlercode geantwortet (außer bei der "
+"Ablehnung eines Empfängers)."
 
 #: ../../library/smtplib.rst:510
 msgid ""
 "``SMTPUTF8`` was given in the *mail_options* but is not supported by the "
 "server."
 msgstr ""
+"``SMTPUTF8`` wurde in *mail_options* angegeben, wird aber vom Server nicht "
+"unterstützt."
 
 #: ../../library/smtplib.rst:513
 msgid ""
 "Unless otherwise noted, the connection will be open even after an exception "
 "is raised."
 msgstr ""
+"Sofern nicht anders angegeben, bleibt die Verbindung auch nach dem Auslösen "
+"einer Ausnahme offen."
 
 #: ../../library/smtplib.rst:516
 msgid "*msg* may be a byte string."
-msgstr ""
+msgstr "*msg* kann ein Bytestring sein."
 
 #: ../../library/smtplib.rst:519
 msgid ""
 "``SMTPUTF8`` support added, and :exc:`SMTPNotSupportedError` may be raised "
 "if ``SMTPUTF8`` is specified but the server does not support it."
 msgstr ""
+"Unterstützung für ``SMTPUTF8`` hinzugefügt. :exc:`SMTPNotSupportedError` "
+"kann ausgelöst werden, wenn ``SMTPUTF8`` angegeben ist, der Server es aber "
+"nicht unterstützt."
 
 #: ../../library/smtplib.rst:527
 msgid ""
@@ -715,6 +980,10 @@ msgid ""
 "the same meaning as for :meth:`sendmail`, except that *msg* is a ``Message`` "
 "object."
 msgstr ""
+"Dies ist eine Hilfsmethode, um :meth:`sendmail` mit einer Nachricht "
+"aufzurufen, die durch ein :class:`email.message.Message`-Objekt "
+"repräsentiert wird. Die Argumente haben dieselbe Bedeutung wie "
+"bei :meth:`sendmail`, außer dass *msg* ein ``Message``-Objekt ist."
 
 #: ../../library/smtplib.rst:532
 msgid ""
@@ -731,6 +1000,18 @@ msgid ""
 "there is no way to unambiguously detect the most recent set "
 "of :mailheader:`Resent-` headers."
 msgstr ""
+"Ist *from_addr* ``None`` oder *to_addrs* ``None``, füllt ``send_message`` "
+"diese Argumente mit Adressen, die aus den Headern von *msg* extrahiert "
+"werden, wie in :rfc:`5322` festgelegt\\: *from_addr* wird auf das "
+"Feld :mailheader:`Sender` gesetzt, falls vorhanden, und andernfalls auf das "
+"Feld :mailheader:`From`. *to_addrs* kombiniert die Werte (falls vorhanden) "
+"der Felder :mailheader:`To`, :mailheader:`Cc` und :mailheader:`Bcc` aus "
+"*msg*. Erscheint in der Nachricht genau ein Satz von :mailheader:`Resent-*`-"
+"Headern, werden die regulären Header ignoriert und stattdessen "
+"die :mailheader:`Resent-*`-Header verwendet. Enthält die Nachricht mehr als "
+"einen Satz von :mailheader:`Resent-*`-Headern, wird ein :exc:`ValueError` "
+"ausgelöst, da sich der neueste Satz von :mailheader:`Resent-`-Headern nicht "
+"eindeutig ermitteln lässt."
 
 #: ../../library/smtplib.rst:544
 msgid ""
@@ -746,16 +1027,30 @@ msgid ""
 "the :attr:`~email.policy.EmailPolicy.utf8` attribute set to ``True``, and "
 "``SMTPUTF8`` and ``BODY=8BITMIME`` are added to *mail_options*."
 msgstr ""
+"``send_message`` serialisiert *msg* "
+"mit :class:`~email.generator.BytesGenerator` mit ``\\r\\n`` als *linesep* "
+"und ruft :meth:`sendmail` auf, um die resultierende Nachricht zu übertragen. "
+"Unabhängig von den Werten von *from_addr* und *to_addrs* überträgt "
+"``send_message`` keine :mailheader:`Bcc`- oder :mailheader:`Resent-Bcc`-"
+"Header, die in *msg* vorkommen können. Enthält eine der Adressen in "
+"*from_addr* und *to_addrs* Nicht-ASCII-Zeichen und kündigt der Server keine "
+"``SMTPUTF8``-Unterstützung an, wird ein :exc:`SMTPNotSupportedError` "
+"ausgelöst. Andernfalls wird die ``Message`` mit einem Klon "
+"ihrer :mod:`~email.policy` serialisiert, dessen "
+"Attribut :attr:`~email.policy.EmailPolicy.utf8` auf ``True`` gesetzt ist, "
+"und ``SMTPUTF8`` und ``BODY=8BITMIME`` werden zu *mail_options* hinzugefügt."
 
 #: ../../library/smtplib.rst:558
 msgid "Support for internationalized addresses (``SMTPUTF8``)."
-msgstr ""
+msgstr "Unterstützung für internationalisierte Adressen (``SMTPUTF8``)."
 
 #: ../../library/smtplib.rst:564
 msgid ""
 "Terminate the SMTP session and close the connection.  Return the result of "
 "the SMTP ``QUIT`` command."
 msgstr ""
+"Beendet die SMTP-Sitzung und schließt die Verbindung. Gibt das Ergebnis des "
+"SMTP-Befehls ``QUIT`` zurück."
 
 #: ../../library/smtplib.rst:568
 msgid ""
@@ -764,34 +1059,42 @@ msgid ""
 "supported. Normally these do not need to be called directly, so they are not "
 "documented here.  For details, consult the module code."
 msgstr ""
+"Low-Level-Methoden, die den Standard-SMTP/ESMTP-Befehlen ``HELP``, ``RSET``, "
+"``NOOP``, ``MAIL``, ``RCPT`` und ``DATA`` entsprechen, werden ebenfalls "
+"unterstützt. Normalerweise müssen sie nicht direkt aufgerufen werden, daher "
+"sind sie hier nicht dokumentiert. Details findest du im Code des Moduls."
 
 #: ../../library/smtplib.rst:573
 msgid "Additionally, an SMTP instance has the following attributes:"
-msgstr ""
+msgstr "Zusätzlich hat eine SMTP-Instanz folgende Attribute:"
 
 #: ../../library/smtplib.rst:578
 msgid "The response to the ``HELO`` command, see :meth:`helo`."
-msgstr ""
+msgstr "Die Antwort auf den Befehl ``HELO``, siehe :meth:`helo`."
 
 #: ../../library/smtplib.rst:583
 msgid "The response to the ``EHLO`` command, see :meth:`ehlo`."
-msgstr ""
+msgstr "Die Antwort auf den Befehl ``EHLO``, siehe :meth:`ehlo`."
 
 #: ../../library/smtplib.rst:588
 msgid ""
 "A boolean value indicating whether the server supports ESMTP, "
 "see :meth:`ehlo`."
 msgstr ""
+"Ein boolescher Wert, der angibt, ob der Server ESMTP unterstützt, "
+"siehe :meth:`ehlo`."
 
 #: ../../library/smtplib.rst:594
 msgid ""
 "A dictionary of the names of SMTP service extensions supported by the "
 "server, see :meth:`ehlo`."
 msgstr ""
+"Ein Dictionary mit den Namen der vom Server unterstützten SMTP-"
+"Diensterweiterungen, siehe :meth:`ehlo`."
 
 #: ../../library/smtplib.rst:601
 msgid "SMTP Example"
-msgstr ""
+msgstr "SMTP-Beispiel"
 
 #: ../../library/smtplib.rst:603
 msgid ""
@@ -802,6 +1105,13 @@ msgid ""
 "In particular, the 'To' and 'From' addresses must be included in the message "
 "headers explicitly::"
 msgstr ""
+"Dieses Beispiel fragt den Benutzer nach den für den Nachrichtenumschlag "
+"nötigen Adressen („To“- und „From“-Adressen) und nach der zu übermittelnden "
+"Nachricht. Beachte, dass die Header, die mit der Nachricht gesendet werden "
+"sollen, in der eingegebenen Nachricht enthalten sein müssen. Dieses Beispiel "
+"verarbeitet die :rfc:`822`-Header in keiner Weise. Insbesondere müssen die "
+"„To“- und „From“-Adressen explizit in den Nachrichten-Headern enthalten "
+"sein::"
 
 #: ../../library/smtplib.rst:609
 msgid ""
@@ -832,6 +1142,32 @@ msgid ""
 "server.sendmail(from_addr, to_addrs, msg)\n"
 "server.quit()"
 msgstr ""
+"import smtplib\n"
+"\n"
+"def prompt(title):\n"
+"    return input(title).strip()\n"
+"\n"
+"from_addr = prompt(\"From: \")\n"
+"to_addrs  = prompt(\"To: \").split()\n"
+"print(\"Enter message, end with ^D (Unix) or ^Z (Windows):\")\n"
+"\n"
+"# Add the From: and To: headers at the start!\n"
+"lines = [f\"From: {from_addr}\", f\"To: {', '.join(to_addrs)}\", \"\"]\n"
+"while True:\n"
+"    try:\n"
+"        line = input()\n"
+"    except EOFError:\n"
+"        break\n"
+"    else:\n"
+"        lines.append(line)\n"
+"\n"
+"msg = \"\\r\\n\".join(lines)\n"
+"print(\"Message length is\", len(msg))\n"
+"\n"
+"server = smtplib.SMTP(\"localhost\")\n"
+"server.set_debuglevel(1)\n"
+"server.sendmail(from_addr, to_addrs, msg)\n"
+"server.quit()"
 
 #: ../../library/smtplib.rst:638
 msgid ""
@@ -839,10 +1175,14 @@ msgid ""
 "construct an email message, which you can then send "
 "via :meth:`~smtplib.SMTP.send_message`; see :ref:`email-examples`."
 msgstr ""
+"Im Allgemeinen wirst du die Funktionen des Pakets :mod:`email` verwenden "
+"wollen, um eine E-Mail-Nachricht zu erstellen, die du dann "
+"über :meth:`~smtplib.SMTP.send_message` senden kannst. Siehe :ref:`email-"
+"examples`."
 
 #: ../../library/smtplib.rst:9
 msgid "SMTP"
-msgstr ""
+msgstr "SMTP"
 
 #: ../../library/smtplib.rst:9
 msgid "protocol"
@@ -850,4 +1190,4 @@ msgstr "Protokoll"
 
 #: ../../library/smtplib.rst:9
 msgid "Simple Mail Transfer Protocol"
-msgstr ""
+msgstr "Simple Mail Transfer Protocol"
