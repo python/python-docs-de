@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 22:42+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/ftplib.rst:2
 msgid ":mod:`!ftplib` --- FTP protocol client"
-msgstr ""
+msgstr ":mod:`!ftplib` --- FTP-Protokoll-Client"
 
 #: ../../library/ftplib.rst:7
 msgid "**Source code:** :source:`Lib/ftplib.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/ftplib.py`"
 
 #: ../../library/ftplib.rst:15
 msgid ""
@@ -33,24 +36,33 @@ msgid ""
 "module :mod:`urllib.request` to handle URLs that use FTP.  For more "
 "information on FTP (File Transfer Protocol), see internet :rfc:`959`."
 msgstr ""
+"Dieses Modul definiert die Klasse :class:`FTP` und einige verwandte "
+"Elemente. Die Klasse :class:`FTP` implementiert die Clientseite des FTP-"
+"Protokolls. Damit kannst du Python-Programme schreiben, die verschiedene "
+"automatisierte FTP-Aufgaben erledigen, etwa das Spiegeln anderer FTP-Server. "
+"Sie wird auch vom Modul :mod:`urllib.request` verwendet, um URLs mit FTP zu "
+"verarbeiten. Weitere Informationen zu FTP (File Transfer Protocol) findest "
+"du in :rfc:`959`."
 
 #: ../../library/ftplib.rst:22
 msgid "The default encoding is UTF-8, following :rfc:`2640`."
-msgstr ""
+msgstr "Die Standardkodierung ist UTF-8, gemäß :rfc:`2640`."
 
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/ftplib.rst:26
 msgid "Here's a sample session using the :mod:`!ftplib` module::"
-msgstr ""
+msgstr "Hier eine Beispielsitzung mit dem Modul :mod:`!ftplib`::"
 
 #: ../../library/ftplib.rst:28
 msgid ""
@@ -73,18 +85,36 @@ msgid ""
 ">>> ftp.quit()\n"
 "'221 Goodbye.'"
 msgstr ""
+">>> from ftplib import FTP\n"
+">>> ftp = FTP('ftp.us.debian.org')  # connect to host, default port\n"
+">>> ftp.login()                     # user anonymous, passwd anonymous@\n"
+"'230 Login successful.'\n"
+">>> ftp.cwd('debian')               # change into \"debian\" directory\n"
+"'250 Directory successfully changed.'\n"
+">>> ftp.retrlines('LIST')           # list directory contents\n"
+"-rw-rw-r--    1 1176     1176         1063 Jun 15 10:18 README\n"
+"...\n"
+"drwxr-sr-x    5 1176     1176         4096 Dec 19  2000 pool\n"
+"drwxr-sr-x    4 1176     1176         4096 Nov 17  2008 project\n"
+"drwxr-xr-x    3 1176     1176         4096 Oct 10  2012 tools\n"
+"'226 Directory send OK.'\n"
+">>> with open('README', 'wb') as fp:\n"
+"...     ftp.retrbinary('RETR README', fp.write)\n"
+"'226 Transfer complete.'\n"
+">>> ftp.quit()\n"
+"'221 Goodbye.'"
 
 #: ../../library/ftplib.rst:51
 msgid "Reference"
-msgstr ""
+msgstr "Referenz"
 
 #: ../../library/ftplib.rst:56
 msgid "FTP objects"
-msgstr ""
+msgstr "FTP-Objekte"
 
 #: ../../library/ftplib.rst:87
 msgid "Return a new instance of the :class:`FTP` class."
-msgstr ""
+msgstr "Gibt eine neue Instanz der Klasse :class:`FTP` zurück."
 
 #: ../../library/ftplib.rst:0
 msgid "Parameters"
@@ -95,49 +125,56 @@ msgid ""
 "The hostname to connect to. If given, :code:`connect(host)` is implicitly "
 "called by the constructor."
 msgstr ""
+"Der Hostname, mit dem verbunden werden soll. Wird er angegeben, ruft der "
+"Konstruktor implizit :code:`connect(host)` auf."
 
 #: ../../library/ftplib.rst:93 ../../library/ftplib.rst:465
 msgid ""
 "|param_doc_user| If given, :code:`login(user, passwd, acct)` is implicitly "
 "called by the constructor."
 msgstr ""
+"|param_doc_user| Wird er angegeben, ruft der Konstruktor "
+"implizit :code:`login(user, passwd, acct)` auf."
 
 #: ../../library/ftplib.rst:98 ../../library/ftplib.rst:212
 #: ../../library/ftplib.rst:470
 msgid "|param_doc_passwd|"
-msgstr ""
+msgstr "|param_doc_passwd|"
 
 #: ../../library/ftplib.rst:101 ../../library/ftplib.rst:215
 #: ../../library/ftplib.rst:473
 msgid "|param_doc_acct|"
-msgstr ""
+msgstr "|param_doc_acct|"
 
 #: ../../library/ftplib.rst:104
 msgid ""
 "A timeout in seconds for blocking operations like :meth:`connect` (default: "
 "the global default timeout setting)."
 msgstr ""
+"Ein Timeout in Sekunden für blockierende Operationen wie :meth:`connect` "
+"(Standard: die globale Standard-Timeout-Einstellung)."
 
 #: ../../library/ftplib.rst:109 ../../library/ftplib.rst:183
 #: ../../library/ftplib.rst:488
 msgid "|param_doc_source_address|"
-msgstr ""
+msgstr "|param_doc_source_address|"
 
 #: ../../library/ftplib.rst:113 ../../library/ftplib.rst:492
 msgid "|param_doc_encoding|"
-msgstr ""
+msgstr "|param_doc_encoding|"
 
 #: ../../library/ftplib.rst:116
 msgid "The :class:`FTP` class supports the :keyword:`with` statement, e.g.:"
 msgstr ""
+"Die Klasse :class:`FTP` unterstützt die :keyword:`with`-Anweisung, z. B.:"
 
 #: ../../library/ftplib.rst:130
 msgid "Support for the :keyword:`with` statement was added."
-msgstr ""
+msgstr "Unterstützung für die :keyword:`with`-Anweisung wurde hinzugefügt."
 
 #: ../../library/ftplib.rst:133 ../../library/ftplib.rst:189
 msgid "*source_address* parameter was added."
-msgstr ""
+msgstr "Der Parameter *source_address* wurde hinzugefügt."
 
 #: ../../library/ftplib.rst:136 ../../library/ftplib.rst:505
 msgid ""
@@ -146,6 +183,10 @@ msgid ""
 "*encoding* parameter was added, and the default was changed from Latin-1 to "
 "UTF-8 to follow :rfc:`2640`."
 msgstr ""
+"Ist der Parameter *timeout* auf null gesetzt, wird :class:`ValueError` "
+"ausgelöst, um das Erzeugen eines nicht blockierenden Sockets zu verhindern. "
+"Der Parameter *encoding* wurde hinzugefügt, und der Standard wurde "
+"gemäß :rfc:`2640` von Latin-1 auf UTF-8 geändert."
 
 #: ../../library/ftplib.rst:142
 msgid ""
@@ -154,32 +195,42 @@ msgid ""
 "command which is used followed by ``lines`` for the text version or "
 "``binary`` for the binary version."
 msgstr ""
+"Mehrere :class:`!FTP`-Methoden gibt es in zwei Varianten: eine für "
+"Textdateien und eine für Binärdateien. Die Methoden sind nach dem "
+"verwendeten Befehl benannt, gefolgt von ``lines`` für die Textversion oder "
+"``binary`` für die Binärversion."
 
 #: ../../library/ftplib.rst:147
 msgid ":class:`FTP` instances have the following methods:"
-msgstr ""
+msgstr ":class:`FTP`-Instanzen haben folgende Methoden:"
 
 #: ../../library/ftplib.rst:151
 msgid ""
 "Set the instance's debugging level as an :class:`int`. This controls the "
 "amount of debugging output printed. The debug levels are:"
 msgstr ""
+"Setzt die Debug-Stufe der Instanz als :class:`int`. Sie steuert, wie viele "
+"Debug-Ausgaben erzeugt werden. Die Debug-Stufen sind:"
 
 #: ../../library/ftplib.rst:155
 msgid "``0`` (default): No debug output."
-msgstr ""
+msgstr "``0`` (Standard): Keine Debug-Ausgabe."
 
 #: ../../library/ftplib.rst:156
 msgid ""
 "``1``: Produce a moderate amount of debug output, generally a single line "
 "per request."
 msgstr ""
+"``1``: Erzeugt eine mäßige Menge an Debug-Ausgaben, meist eine Zeile pro "
+"Anfrage."
 
 #: ../../library/ftplib.rst:158
 msgid ""
 "``2`` or higher: Produce the maximum amount of debugging output, logging "
 "each line sent and received on the control connection."
 msgstr ""
+"``2`` oder höher: Erzeugt die maximale Menge an Debug-Ausgaben und "
+"protokolliert jede auf der Steuerverbindung gesendete und empfangene Zeile."
 
 #: ../../library/ftplib.rst:163
 msgid ""
@@ -188,10 +239,15 @@ msgid ""
 "when the :class:`FTP` instance was created. All other :class:`!FTP` methods "
 "can only be called after a connection has successfully been made."
 msgstr ""
+"Verbindet sich mit dem angegebenen Host und Port. Diese Funktion sollte pro "
+"Instanz nur einmal aufgerufen werden. Sie sollte nicht aufgerufen werden, "
+"wenn beim Erzeugen der :class:`FTP`-Instanz ein Argument *host* angegeben "
+"wurde. Alle anderen :class:`!FTP`-Methoden können erst aufgerufen werden, "
+"nachdem eine Verbindung erfolgreich hergestellt wurde."
 
 #: ../../library/ftplib.rst:170
 msgid "The host to connect to."
-msgstr ""
+msgstr "Der Host, mit dem verbunden werden soll."
 
 #: ../../library/ftplib.rst:173
 msgid ""
@@ -199,18 +255,25 @@ msgid ""
 "protocol specification). It is rarely needed to specify a different port "
 "number."
 msgstr ""
+"Der TCP-Port, mit dem verbunden werden soll (Standard: ``21``, wie in der "
+"FTP-Protokollspezifikation festgelegt). Eine andere Portnummer anzugeben, "
+"ist selten nötig."
 
 #: ../../library/ftplib.rst:178
 msgid ""
 "A timeout in seconds for the connection attempt (default: the global default "
 "timeout setting)."
 msgstr ""
+"Ein Timeout in Sekunden für den Verbindungsversuch (Standard: die globale "
+"Standard-Timeout-Einstellung)."
 
 #: ../../library/ftplib.rst:187
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``ftplib.connect`` with arguments "
 "``self``, ``host``, ``port``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``ftplib.connect`` mit den "
+"Argumenten ``self``, ``host``, ``port`` aus."
 
 #: ../../library/ftplib.rst:195
 msgid ""
@@ -218,6 +281,10 @@ msgid ""
 "connection.  (This message sometimes contains disclaimers or help "
 "information that may be relevant to the user.)"
 msgstr ""
+"Gibt die Begrüßungsnachricht zurück, die der Server als Antwort auf die "
+"erste Verbindung sendet. (Diese Nachricht enthält manchmal "
+"Haftungsausschlüsse oder Hilfeinformationen, die für den Benutzer relevant "
+"sein können.)"
 
 #: ../../library/ftplib.rst:202
 msgid ""
@@ -227,27 +294,38 @@ msgid ""
 "instance was created. Most FTP commands are only allowed after the client "
 "has logged in."
 msgstr ""
+"Meldet sich am verbundenen FTP-Server an. Diese Funktion sollte pro Instanz "
+"nur einmal aufgerufen werden, nachdem eine Verbindung hergestellt wurde. Sie "
+"sollte nicht aufgerufen werden, wenn beim Erzeugen der :class:`FTP`-Instanz "
+"die Argumente *host* und *user* angegeben wurden. Die meisten FTP-Befehle "
+"sind erst erlaubt, nachdem sich der Client angemeldet hat."
 
 #: ../../library/ftplib.rst:209
 msgid "|param_doc_user|"
-msgstr ""
+msgstr "|param_doc_user|"
 
 #: ../../library/ftplib.rst:221
 msgid ""
 "Abort a file transfer that is in progress.  Using this does not always work, "
 "but it's worth a try."
 msgstr ""
+"Bricht eine laufende Dateiübertragung ab. Das funktioniert nicht immer, ist "
+"aber einen Versuch wert."
 
 #: ../../library/ftplib.rst:227
 msgid ""
 "Send a simple command string to the server and return the response string."
 msgstr ""
+"Sendet einen einfachen Befehlsstring an den Server und gibt den "
+"Antwortstring zurück."
 
 #: ../../library/ftplib.rst:229 ../../library/ftplib.rst:238
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``ftplib.sendcmd`` with arguments "
 "``self``, ``cmd``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``ftplib.sendcmd`` mit den "
+"Argumenten ``self``, ``cmd`` aus."
 
 #: ../../library/ftplib.rst:234
 msgid ""
@@ -255,20 +333,27 @@ msgid ""
 "the response string if the response code corresponds to success (codes in "
 "the range 200--299).  Raise :exc:`error_reply` otherwise."
 msgstr ""
+"Sendet einen einfachen Befehlsstring an den Server und verarbeitet die "
+"Antwort. Gibt den Antwortstring zurück, wenn der Antwortcode einen Erfolg "
+"anzeigt (Codes im Bereich 200--299). Andernfalls wird :exc:`error_reply` "
+"ausgelöst."
 
 #: ../../library/ftplib.rst:243
 msgid "Retrieve a file in binary transfer mode."
-msgstr ""
+msgstr "Ruft eine Datei im binären Übertragungsmodus ab."
 
 #: ../../library/ftplib.rst:245
 msgid "An appropriate ``RETR`` command: :samp:`\"RETR {filename}\"`."
-msgstr ""
+msgstr "Ein passender ``RETR``-Befehl: :samp:`\"RETR {filename}\"`."
 
 #: ../../library/ftplib.rst:248
 msgid ""
 "A single parameter callable that is called for each block of data received, "
 "with its single argument being the data as :class:`bytes`."
 msgstr ""
+"Ein aufrufbares Objekt mit einem Parameter, das für jeden empfangenen "
+"Datenblock aufgerufen wird. Sein einziges Argument sind die Daten "
+"als :class:`bytes`."
 
 #: ../../library/ftplib.rst:254
 msgid ""
@@ -276,12 +361,18 @@ msgid ""
 "object created to do the actual transfer. This also corresponds to the "
 "largest size of data that will be passed to *callback*. Defaults to ``8192``."
 msgstr ""
+"Die maximale Blockgröße, die vom für die eigentliche Übertragung "
+"erzeugten :class:`~socket.socket`-Objekt auf niedriger Ebene gelesen wird. "
+"Sie entspricht auch der größten Datenmenge, die an *callback* übergeben "
+"wird. Standard ist ``8192``."
 
 #: ../../library/ftplib.rst:261 ../../library/ftplib.rst:308
 msgid ""
 "A ``REST`` command to be sent to the server. See the documentation for the "
 "*rest* parameter of the :meth:`transfercmd` method."
 msgstr ""
+"Ein ``REST``-Befehl, der an den Server gesendet wird. Siehe die "
+"Dokumentation des Parameters *rest* der Methode :meth:`transfercmd`."
 
 #: ../../library/ftplib.rst:268
 msgid ""
@@ -294,20 +385,31 @@ msgid ""
 "argument containing the line with the trailing CRLF stripped.  The default "
 "*callback* prints the line to :data:`sys.stdout`."
 msgstr ""
+"Ruft eine Datei oder ein Verzeichnislisting in der Kodierung ab, die bei der "
+"Initialisierung im Parameter *encoding* angegeben wurde. *cmd* sollte ein "
+"passender ``RETR``-Befehl (siehe :meth:`retrbinary`) oder ein Befehl wie "
+"``LIST`` oder ``NLST`` sein (meist einfach der String ``'LIST'``). ``LIST`` "
+"ruft eine Liste von Dateien mit Informationen über diese Dateien ab. "
+"``NLST`` ruft eine Liste von Dateinamen ab. Die Funktion *callback* wird für "
+"jede Zeile mit einem String-Argument aufgerufen, das die Zeile ohne "
+"abschließendes CRLF enthält. Das Standard-*callback* gibt die Zeile "
+"auf :data:`sys.stdout` aus."
 
 #: ../../library/ftplib.rst:281
 msgid ""
 "Enable \"passive\" mode if *val* is true, otherwise disable passive mode. "
 "Passive mode is on by default."
 msgstr ""
+"Aktiviert den „passiven“ Modus, wenn *val* wahr ist, andernfalls wird er "
+"deaktiviert. Der passive Modus ist standardmäßig eingeschaltet."
 
 #: ../../library/ftplib.rst:287
 msgid "Store a file in binary transfer mode."
-msgstr ""
+msgstr "Speichert eine Datei im binären Übertragungsmodus."
 
 #: ../../library/ftplib.rst:289
 msgid "An appropriate ``STOR`` command: :samp:`\"STOR {filename}\"`."
-msgstr ""
+msgstr "Ein passender ``STOR``-Befehl: :samp:`\"STOR {filename}\"`."
 
 #: ../../library/ftplib.rst:292
 msgid ""
@@ -315,20 +417,26 @@ msgid ""
 "its :meth:`~io.RawIOBase.read` method in blocks of size *blocksize* to "
 "provide the data to be stored."
 msgstr ""
+"Ein (im Binärmodus geöffnetes) Dateiobjekt, das mit seiner "
+"Methode :meth:`~io.RawIOBase.read` in Blöcken der Größe *blocksize* bis EOF "
+"gelesen wird, um die zu speichernden Daten bereitzustellen."
 
 #: ../../library/ftplib.rst:298
 msgid "The read block size. Defaults to ``8192``."
-msgstr ""
+msgstr "Die Blockgröße beim Lesen. Standard ist ``8192``."
 
 #: ../../library/ftplib.rst:302
 msgid ""
 "A single parameter callable that is called for each block of data sent, with "
 "its single argument being the data as :class:`bytes`."
 msgstr ""
+"Ein aufrufbares Objekt mit einem Parameter, das für jeden gesendeten "
+"Datenblock aufgerufen wird. Sein einziges Argument sind die Daten "
+"als :class:`bytes`."
 
 #: ../../library/ftplib.rst:312
 msgid "The *rest* parameter was added."
-msgstr ""
+msgstr "Der Parameter *rest* wurde hinzugefügt."
 
 #: ../../library/ftplib.rst:318
 msgid ""
@@ -338,6 +446,13 @@ msgid ""
 "method to provide the data to be stored.  *callback* is an optional single "
 "parameter callable that is called on each line after it is sent."
 msgstr ""
+"Speichert eine Datei im Zeilenmodus. *cmd* sollte ein passender ``STOR``-"
+"Befehl sein (siehe :meth:`storbinary`). Zeilen werden mit der "
+"Methode :meth:`~io.IOBase.readline` aus dem :term:`Dateiobjekt <file "
+"object>` *fp* (im Binärmodus geöffnet) bis EOF gelesen, um die zu "
+"speichernden Daten bereitzustellen. *callback* ist ein optionales "
+"aufrufbares Objekt mit einem Parameter, das nach dem Senden jeder Zeile "
+"aufgerufen wird."
 
 #: ../../library/ftplib.rst:327
 msgid ""
@@ -347,6 +462,12 @@ msgid ""
 "``EPSV`` or ``PASV`` command, connect to it, and start the transfer "
 "command.  Either way, return the socket for the connection."
 msgstr ""
+"Startet eine Übertragung über die Datenverbindung. Ist die Übertragung "
+"aktiv, wird ein ``EPRT``- oder ``PORT``-Befehl und der durch *cmd* "
+"angegebene Übertragungsbefehl gesendet und die Verbindung angenommen. Ist "
+"der Server passiv, wird ein ``EPSV``- oder ``PASV``-Befehl gesendet, eine "
+"Verbindung zu ihm hergestellt und der Übertragungsbefehl gestartet. In "
+"beiden Fällen wird der Socket für die Verbindung zurückgegeben."
 
 #: ../../library/ftplib.rst:333
 msgid ""
@@ -360,6 +481,15 @@ msgid ""
 "command, an :exc:`error_reply` exception will be raised.  If this happens, "
 "simply call :meth:`transfercmd` without a *rest* argument."
 msgstr ""
+"Wird das optionale *rest* angegeben, wird ein ``REST``-Befehl mit *rest* als "
+"Argument an den Server gesendet. *rest* ist meist ein Byte-Offset in der "
+"angeforderten Datei, der den Server anweist, das Senden der Dateibytes am "
+"angeforderten Offset fortzusetzen und die ersten Bytes zu überspringen. "
+"Beachte aber, dass die Methode :meth:`transfercmd` *rest* mit dem bei der "
+"Initialisierung angegebenen Parameter *encoding* in einen String umwandelt, "
+"der Inhalt des Strings aber nicht geprüft wird. Erkennt der Server den "
+"``REST``-Befehl nicht, wird eine Ausnahme :exc:`error_reply` ausgelöst. In "
+"diesem Fall rufe :meth:`transfercmd` einfach ohne Argument *rest* auf."
 
 #: ../../library/ftplib.rst:346
 msgid ""
@@ -368,6 +498,10 @@ msgid ""
 "``None`` will be returned as the expected size.  *cmd* and *rest* means the "
 "same thing as in :meth:`transfercmd`."
 msgstr ""
+"Wie :meth:`transfercmd`, gibt aber ein Tupel aus der Datenverbindung und der "
+"erwarteten Datengröße zurück. Konnte die erwartete Größe nicht ermittelt "
+"werden, wird ``None`` als erwartete Größe zurückgegeben. *cmd* und *rest* "
+"bedeuten dasselbe wie bei :meth:`transfercmd`."
 
 #: ../../library/ftplib.rst:354
 msgid ""
@@ -380,6 +514,16 @@ msgid ""
 "about the file name.  Content of this dictionary might be limited by the "
 "*facts* argument but server is not guaranteed to return all requested facts."
 msgstr ""
+"Listet ein Verzeichnis in einem standardisierten Format mit dem Befehl "
+"``MLSD`` auf (:rfc:`3659`). Wird *path* weggelassen, wird das aktuelle "
+"Verzeichnis angenommen. *facts* ist eine Liste von Strings, die die "
+"gewünschten Informationsarten angeben (z. B. ``[\"type\", \"size\", "
+"\"perm\"]``). Gibt ein Generatorobjekt zurück, das für jede im Pfad "
+"gefundene Datei ein Tupel aus zwei Elementen liefert. Das erste Element ist "
+"der Dateiname, das zweite ein Dictionary mit Angaben zum Dateinamen. Der "
+"Inhalt dieses Dictionarys kann durch das Argument *facts* eingeschränkt "
+"werden, es ist aber nicht garantiert, dass der Server alle angeforderten "
+"Angaben zurückgibt."
 
 #: ../../library/ftplib.rst:368
 msgid ""
@@ -388,10 +532,15 @@ msgid ""
 "directory).  Multiple arguments can be used to pass non-standard options to "
 "the ``NLST`` command."
 msgstr ""
+"Gibt eine Liste von Dateinamen zurück, wie sie der Befehl ``NLST`` liefert. "
+"Das optionale *argument* ist ein aufzulistendes Verzeichnis (Standard ist "
+"das aktuelle Serververzeichnis). Mit mehreren Argumenten lassen sich nicht "
+"standardmäßige Optionen an den Befehl ``NLST`` übergeben."
 
 #: ../../library/ftplib.rst:373 ../../library/ftplib.rst:385
 msgid "If your server supports the command, :meth:`mlsd` offers a better API."
 msgstr ""
+"Unterstützt dein Server den Befehl, bietet :meth:`mlsd` eine bessere API."
 
 #: ../../library/ftplib.rst:378
 msgid ""
@@ -402,10 +551,17 @@ msgid ""
 "function, it is used as a *callback* function as for :meth:`retrlines`; the "
 "default prints to :data:`sys.stdout`.  This method returns ``None``."
 msgstr ""
+"Erzeugt ein Verzeichnislisting, wie es der Befehl ``LIST`` liefert, und gibt "
+"es auf der Standardausgabe aus. Das optionale *argument* ist ein "
+"aufzulistendes Verzeichnis (Standard ist das aktuelle Serververzeichnis). "
+"Mit mehreren Argumenten lassen sich nicht standardmäßige Optionen an den "
+"Befehl ``LIST`` übergeben. Ist das letzte Argument eine Funktion, wird sie "
+"wie bei :meth:`retrlines` als *callback*-Funktion verwendet. Standardmäßig "
+"wird auf :data:`sys.stdout` ausgegeben. Diese Methode gibt ``None`` zurück."
 
 #: ../../library/ftplib.rst:390
 msgid "Rename file *fromname* on the server to *toname*."
-msgstr ""
+msgstr "Benennt die Datei *fromname* auf dem Server in *toname* um."
 
 #: ../../library/ftplib.rst:395
 msgid ""
@@ -413,22 +569,26 @@ msgid ""
 "the text of the response, otherwise raises :exc:`error_perm` on permission "
 "errors or :exc:`error_reply` on other errors."
 msgstr ""
+"Entfernt die Datei namens *filename* vom Server. Bei Erfolg wird der Text "
+"der Antwort zurückgegeben, andernfalls wird bei "
+"Berechtigungsfehlern :exc:`error_perm` und bei anderen "
+"Fehlern :exc:`error_reply` ausgelöst."
 
 #: ../../library/ftplib.rst:402
 msgid "Set the current directory on the server."
-msgstr ""
+msgstr "Setzt das aktuelle Verzeichnis auf dem Server."
 
 #: ../../library/ftplib.rst:407
 msgid "Create a new directory on the server."
-msgstr ""
+msgstr "Erzeugt ein neues Verzeichnis auf dem Server."
 
 #: ../../library/ftplib.rst:412
 msgid "Return the pathname of the current directory on the server."
-msgstr ""
+msgstr "Gibt den Pfadnamen des aktuellen Verzeichnisses auf dem Server zurück."
 
 #: ../../library/ftplib.rst:417
 msgid "Remove the directory named *dirname* on the server."
-msgstr ""
+msgstr "Entfernt das Verzeichnis namens *dirname* auf dem Server."
 
 #: ../../library/ftplib.rst:422
 msgid ""
@@ -437,6 +597,10 @@ msgid ""
 "returned. Note that the ``SIZE`` command is not  standardized, but is "
 "supported by many common server implementations."
 msgstr ""
+"Fragt die Größe der Datei namens *filename* auf dem Server ab. Bei Erfolg "
+"wird die Dateigröße als Ganzzahl zurückgegeben, andernfalls ``None``. "
+"Beachte, dass der Befehl ``SIZE`` nicht standardisiert ist, aber von vielen "
+"gängigen Serverimplementierungen unterstützt wird."
 
 #: ../../library/ftplib.rst:430
 msgid ""
@@ -446,6 +610,11 @@ msgid ""
 "to the :meth:`close` method which renders the :class:`FTP` instance useless "
 "for subsequent calls (see below)."
 msgstr ""
+"Sendet einen ``QUIT``-Befehl an den Server und schließt die Verbindung. Das "
+"ist die „höfliche“ Art, eine Verbindung zu schließen, sie kann aber eine "
+"Ausnahme auslösen, wenn der Server auf den ``QUIT``-Befehl mit einem Fehler "
+"antwortet. Das impliziert einen Aufruf der Methode :meth:`close`, wodurch "
+"die :class:`FTP`-Instanz für weitere Aufrufe unbrauchbar wird (siehe unten)."
 
 #: ../../library/ftplib.rst:439
 msgid ""
@@ -455,10 +624,16 @@ msgid ""
 "a call to :meth:`close` or :meth:`~FTP.quit` you cannot reopen the "
 "connection by issuing another :meth:`login` method)."
 msgstr ""
+"Schließt die Verbindung einseitig. Das sollte nicht auf eine bereits "
+"geschlossene Verbindung angewendet werden, etwa nach einem erfolgreichen "
+"Aufruf von :meth:`~FTP.quit`. Nach diesem Aufruf sollte die :class:`FTP`-"
+"Instanz nicht mehr verwendet werden (nach einem Aufruf von :meth:`close` "
+"oder :meth:`~FTP.quit` kannst du die Verbindung nicht durch einen erneuten "
+"Aufruf von :meth:`login` wieder öffnen)."
 
 #: ../../library/ftplib.rst:447
 msgid "FTP_TLS objects"
-msgstr ""
+msgstr "FTP_TLS-Objekte"
 
 #: ../../library/ftplib.rst:452
 msgid ""
@@ -466,12 +641,17 @@ msgid ""
 "in :rfc:`4217`. Connect to port 21 implicitly securing the FTP control "
 "connection before authenticating."
 msgstr ""
+"Eine Unterklasse von :class:`FTP`, die FTP um TLS-Unterstützung "
+"gemäß :rfc:`4217` erweitert. Verbindet sich mit Port 21 und sichert die FTP-"
+"Steuerverbindung implizit vor der Authentifizierung ab."
 
 #: ../../library/ftplib.rst:458
 msgid ""
 "The user must explicitly secure the data connection by calling "
 "the :meth:`prot_p` method."
 msgstr ""
+"Der Benutzer muss die Datenverbindung explizit durch Aufruf der "
+"Methode :meth:`prot_p` absichern."
 
 #: ../../library/ftplib.rst:476
 msgid ""
@@ -479,16 +659,23 @@ msgid ""
 "certificates and private keys into a single, potentially long-lived, "
 "structure. Please read :ref:`ssl-security` for best practices."
 msgstr ""
+"Ein SSL-Kontextobjekt, mit dem sich SSL-Konfigurationsoptionen, Zertifikate "
+"und private Schlüssel in einer einzigen, möglicherweise langlebigen Struktur "
+"bündeln lassen. Bewährte Vorgehensweisen findest du unter :ref:`ssl-"
+"security`."
 
 #: ../../library/ftplib.rst:483
 msgid ""
 "A timeout in seconds for blocking operations like :meth:`~FTP.connect` "
 "(default: the global default timeout setting)."
 msgstr ""
+"Ein Timeout in Sekunden für blockierende Operationen "
+"wie :meth:`~FTP.connect` (Standard: die globale Standard-Timeout-"
+"Einstellung)."
 
 #: ../../library/ftplib.rst:497
 msgid "Added the *source_address* parameter."
-msgstr ""
+msgstr "Der Parameter *source_address* wurde hinzugefügt."
 
 #: ../../library/ftplib.rst:500
 msgid ""
@@ -496,14 +683,17 @@ msgid ""
 "with :attr:`ssl.SSLContext.check_hostname` and *Server Name Indication* "
 "(see :const:`ssl.HAS_SNI`)."
 msgstr ""
+"Die Klasse unterstützt jetzt die Hostnamenprüfung "
+"mit :attr:`ssl.SSLContext.check_hostname` und *Server Name Indication* "
+"(siehe :const:`ssl.HAS_SNI`)."
 
 #: ../../library/ftplib.rst:511
 msgid "The deprecated *keyfile* and *certfile* parameters have been removed."
-msgstr ""
+msgstr "Die veralteten Parameter *keyfile* und *certfile* wurden entfernt."
 
 #: ../../library/ftplib.rst:514
 msgid "Here's a sample session using the :class:`FTP_TLS` class::"
-msgstr ""
+msgstr "Hier eine Beispielsitzung mit der Klasse :class:`FTP_TLS`::"
 
 #: ../../library/ftplib.rst:516
 msgid ""
@@ -521,16 +711,31 @@ msgid ""
 "'public_keys', 'pure-ftpd', 'qscan', 'qtc', 'sharedance', 'skycache', "
 "'sound', 'tmp', 'ucarp']"
 msgstr ""
+">>> ftps = FTP_TLS('ftp.pureftpd.org')\n"
+">>> ftps.login()\n"
+"'230 Anonymous user logged in'\n"
+">>> ftps.prot_p()\n"
+"'200 Data protection level set to \"private\"'\n"
+">>> ftps.nlst()\n"
+"['6jack', 'OpenBSD', 'antilink', 'blogbench', 'bsdcam', 'clockspeed', "
+"'djbdns-jedi', 'docs', 'eaccelerator-jedi', 'favicon.ico', 'francotone', "
+"'fugu', 'ignore', 'libpuzzle', 'metalog', 'minidentd', 'misc', 'mysql-udf-"
+"global-user-variables', 'php-jenkins-hash', 'php-skein-hash', 'php-webdav', "
+"'phpaudit', 'phpbench', 'pincaster', 'ping', 'posto', 'pub', 'public', "
+"'public_keys', 'pure-ftpd', 'qscan', 'qtc', 'sharedance', 'skycache', "
+"'sound', 'tmp', 'ucarp']"
 
 #: ../../library/ftplib.rst:524
 msgid ""
 ":class:`!FTP_TLS` class inherits from :class:`FTP`, defining these "
 "additional methods and attributes:"
 msgstr ""
+"Die Klasse :class:`!FTP_TLS` erbt von :class:`FTP` und definiert diese "
+"zusätzlichen Methoden und Attribute:"
 
 #: ../../library/ftplib.rst:529
 msgid "Set up a secure control connection by using TLS."
-msgstr ""
+msgstr "Richtet mit TLS eine sichere Steuerverbindung ein."
 
 #: ../../library/ftplib.rst:531
 msgid ""
@@ -538,6 +743,9 @@ msgid ""
 "with :attr:`ssl.SSLContext.check_hostname` and *Server Name Indication* "
 "(see :const:`ssl.HAS_SNI`)."
 msgstr ""
+"Die Methode unterstützt jetzt die Hostnamenprüfung "
+"mit :attr:`ssl.SSLContext.check_hostname` und *Server Name Indication* "
+"(siehe :const:`ssl.HAS_SNI`)."
 
 #: ../../library/ftplib.rst:538
 msgid ""
@@ -545,34 +753,43 @@ msgid ""
 "advantage of firewalls that know how to handle NAT with non-secure FTP "
 "without opening fixed ports."
 msgstr ""
+"Schaltet den Steuerkanal wieder auf Klartext zurück. Das kann nützlich sein, "
+"um Firewalls zu nutzen, die NAT bei nicht abgesichertem FTP verarbeiten "
+"können, ohne feste Ports zu öffnen."
 
 #: ../../library/ftplib.rst:546
 msgid "Set up secure data connection by using TLS."
-msgstr ""
+msgstr "Richtet mit TLS eine sichere Datenverbindung ein."
 
 #: ../../library/ftplib.rst:550
 msgid "Set up clear text data connection."
-msgstr ""
+msgstr "Richtet eine Datenverbindung im Klartext ein."
 
 #: ../../library/ftplib.rst:554
 msgid "Module variables"
-msgstr ""
+msgstr "Modulvariablen"
 
 #: ../../library/ftplib.rst:558
 msgid "Exception raised when an unexpected reply is received from the server."
 msgstr ""
+"Ausnahme, die ausgelöst wird, wenn vom Server eine unerwartete Antwort "
+"empfangen wird."
 
 #: ../../library/ftplib.rst:563
 msgid ""
 "Exception raised when an error code signifying a temporary error (response "
 "codes in the range 400--499) is received."
 msgstr ""
+"Ausnahme, die ausgelöst wird, wenn ein Fehlercode empfangen wird, der einen "
+"vorübergehenden Fehler anzeigt (Antwortcodes im Bereich 400--499)."
 
 #: ../../library/ftplib.rst:569
 msgid ""
 "Exception raised when an error code signifying a permanent error (response "
 "codes in the range 500--599) is received."
 msgstr ""
+"Ausnahme, die ausgelöst wird, wenn ein Fehlercode empfangen wird, der einen "
+"dauerhaften Fehler anzeigt (Antwortcodes im Bereich 500--599)."
 
 #: ../../library/ftplib.rst:575
 msgid ""
@@ -580,6 +797,9 @@ msgid ""
 "the response specifications of the File Transfer Protocol, i.e. begin with a "
 "digit in the range 1--5."
 msgstr ""
+"Ausnahme, die ausgelöst wird, wenn vom Server eine Antwort empfangen wird, "
+"die nicht den Antwortspezifikationen des File Transfer Protocol entspricht, "
+"also nicht mit einer Ziffer im Bereich 1--5 beginnt."
 
 #: ../../library/ftplib.rst:582
 msgid ""
@@ -588,10 +808,14 @@ msgid ""
 "opposed to programming errors made by the caller).  This set includes the "
 "four exceptions listed above as well as :exc:`OSError` and :exc:`EOFError`."
 msgstr ""
+"Die Menge aller Ausnahmen (als Tupel), die Methoden von :class:`FTP`-"
+"Instanzen infolge von Problemen mit der FTP-Verbindung auslösen können (im "
+"Gegensatz zu Programmierfehlern des Aufrufers). Diese Menge umfasst die vier "
+"oben aufgeführten Ausnahmen sowie :exc:`OSError` und :exc:`EOFError`."
 
 #: ../../library/ftplib.rst:590
 msgid "Module :mod:`netrc`"
-msgstr ""
+msgstr "Modul :mod:`netrc`"
 
 #: ../../library/ftplib.rst:591
 msgid ""
@@ -599,10 +823,13 @@ msgid ""
 "typically used by FTP clients to load user authentication information before "
 "prompting the user."
 msgstr ""
+"Parser für das Dateiformat :file:`.netrc`. Die Datei :file:`.netrc` wird "
+"typischerweise von FTP-Clients verwendet, um Authentifizierungsinformationen "
+"des Benutzers zu laden, bevor der Benutzer danach gefragt wird."
 
 #: ../../library/ftplib.rst:9
 msgid "FTP"
-msgstr ""
+msgstr "FTP"
 
 #: ../../library/ftplib.rst:9
 msgid "protocol"
@@ -610,4 +837,4 @@ msgstr "Protokoll"
 
 #: ../../library/ftplib.rst:9
 msgid "ftplib (standard module)"
-msgstr ""
+msgstr "ftplib (Standardmodul)"
