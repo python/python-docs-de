@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 22:40+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,33 +21,42 @@ msgstr ""
 
 #: ../../c-api/list.rst:6
 msgid "List Objects"
-msgstr ""
+msgstr "Listenobjekte"
 
 #: ../../c-api/list.rst:13
 msgid "This subtype of :c:type:`PyObject` represents a Python list object."
 msgstr ""
+"Dieser Untertyp von :c:type:`PyObject` stellt ein Python-Listenobjekt dar."
 
 #: ../../c-api/list.rst:18
 msgid ""
 "This instance of :c:type:`PyTypeObject` represents the Python list type. "
 "This is the same object as :class:`list` in the Python layer."
 msgstr ""
+"Diese Instanz von :c:type:`PyTypeObject` stellt den Python-Listentyp dar. Es "
+"ist dasselbe Objekt wie :class:`list` in der Python-Schicht."
 
 #: ../../c-api/list.rst:24
 msgid ""
 "Return true if *p* is a list object or an instance of a subtype of the list "
 "type.  This function always succeeds."
 msgstr ""
+"Gibt wahr zurück, wenn *p* ein Listenobjekt oder eine Instanz eines "
+"Untertyps des Listentyps ist. Diese Funktion ist immer erfolgreich."
 
 #: ../../c-api/list.rst:30
 msgid ""
 "Return true if *p* is a list object, but not an instance of a subtype of the "
 "list type.  This function always succeeds."
 msgstr ""
+"Gibt wahr zurück, wenn *p* ein Listenobjekt, aber keine Instanz eines "
+"Untertyps des Listentyps ist. Diese Funktion ist immer erfolgreich."
 
 #: ../../c-api/list.rst:36
 msgid "Return a new list of length *len* on success, or ``NULL`` on failure."
 msgstr ""
+"Gibt bei Erfolg eine neue Liste der Länge *len* zurück, bei einem Fehler "
+"``NULL``."
 
 #: ../../c-api/list.rst:40
 msgid ""
@@ -56,16 +68,25 @@ msgid ""
 "list is fully initialized: :c:func:`PyList_SetItem()` "
 "and :c:func:`PyList_SET_ITEM()`."
 msgstr ""
+"Ist *len* größer als null, werden die Elemente des zurückgegebenen "
+"Listenobjekts auf ``NULL`` gesetzt. Daher darfst du abstrakte API-Funktionen "
+"wie :c:func:`PySequence_SetItem` nicht verwenden oder das Objekt an Python-"
+"Code weitergeben, bevor du alle Elemente mit :c:func:`PyList_SetItem` "
+"oder :c:func:`PyList_SET_ITEM()` auf ein echtes Objekt gesetzt hast. "
+"Folgende APIs sind sicher, bevor die Liste vollständig initialisiert "
+"ist: :c:func:`PyList_SetItem()` und :c:func:`PyList_SET_ITEM()`."
 
 #: ../../c-api/list.rst:53
 msgid ""
 "Return the length of the list object in *list*; this is equivalent to "
 "``len(list)`` on a list object."
 msgstr ""
+"Gibt die Länge des Listenobjekts *list* zurück. Das entspricht ``len(list)`` "
+"auf einem Listenobjekt."
 
 #: ../../c-api/list.rst:59
 msgid "Similar to :c:func:`PyList_Size`, but without error checking."
-msgstr ""
+msgstr "Ähnlich wie :c:func:`PyList_Size`, aber ohne Fehlerprüfung."
 
 #: ../../c-api/list.rst:64
 msgid ""
@@ -74,12 +95,20 @@ msgid ""
 "supported.  If *index* is out of bounds (:code:`<0 or >=len(list)`), return "
 "``NULL`` and set an :exc:`IndexError` exception."
 msgstr ""
+"Gibt das Objekt an Position *index* in der Liste zurück, auf die *list* "
+"zeigt. Die Position darf nicht negativ sein, Indizierung vom Listenende aus "
+"wird nicht unterstützt. Liegt *index* außerhalb der Grenzen (:code:`<0 or "
+">=len(list)`), wird ``NULL`` zurückgegeben und eine :exc:`IndexError`-"
+"Ausnahme gesetzt."
 
 #: ../../c-api/list.rst:74
 msgid ""
 "Like :c:func:`PyList_GetItemRef`, but returns a :term:`borrowed reference` "
 "instead of a :term:`strong reference`."
 msgstr ""
+"Wie :c:func:`PyList_GetItemRef`, gibt aber eine :term:`geliehene Referenz "
+"<borrowed reference>` statt einer :term:`starken Referenz <strong "
+"reference>` zurück."
 
 #: ../../c-api/list.rst:79 ../../c-api/list.rst:91
 msgid ""
@@ -87,10 +116,15 @@ msgid ""
 "may become invalid if another thread modifies the list concurrently. "
 "Prefer :c:func:`PyList_GetItemRef`, which returns a :term:`strong reference`."
 msgstr ""
+"Im :term:`Free-Threading-Build <free-threaded build>` kann die "
+"zurückgegebene :term:`geliehene Referenz <borrowed reference>` ungültig "
+"werden, wenn ein anderer Thread die Liste gleichzeitig ändert. "
+"Bevorzuge :c:func:`PyList_GetItemRef`, das eine :term:`starke Referenz "
+"<strong reference>` zurückgibt."
 
 #: ../../c-api/list.rst:87
 msgid "Similar to :c:func:`PyList_GetItem`, but without error checking."
-msgstr ""
+msgstr "Ähnlich wie :c:func:`PyList_GetItem`, aber ohne Fehlerprüfung."
 
 #: ../../c-api/list.rst:99
 msgid ""
@@ -98,6 +132,9 @@ msgid ""
 "If *index* is out of bounds, return ``-1`` and set an :exc:`IndexError` "
 "exception."
 msgstr ""
+"Setzt das Element an Index *index* der Liste auf *item*. Gibt bei Erfolg "
+"``0`` zurück. Liegt *index* außerhalb der Grenzen, wird ``-1`` zurückgegeben "
+"und eine :exc:`IndexError`-Ausnahme gesetzt."
 
 #: ../../c-api/list.rst:105
 msgid ""
@@ -105,12 +142,18 @@ msgid ""
 "error. On success, it discards a reference to an item already in the list at "
 "the affected position (unless it was ``NULL``)."
 msgstr ""
+"Diese Funktion „:term:`stiehlt <steal>`“ eine Referenz auf *item*, auch im "
+"Fehlerfall. Bei Erfolg gibt sie eine Referenz auf ein Element frei, das sich "
+"bereits an der betroffenen Position in der Liste befand (sofern es nicht "
+"``NULL`` war)."
 
 #: ../../c-api/list.rst:113
 msgid ""
 "Macro form of :c:func:`PyList_SetItem` without error checking. This is "
 "normally only used to fill in new lists where there is no previous content."
 msgstr ""
+"Makroform von :c:func:`PyList_SetItem` ohne Fehlerprüfung. Wird "
+"normalerweise nur verwendet, um neue Listen ohne vorherigen Inhalt zu füllen."
 
 #: ../../c-api/list.rst:116
 msgid ""
@@ -118,6 +161,9 @@ msgid ""
 "in :ref:`debug mode <debug-build>` or :option:`with assertions <--with-"
 "assertions>`."
 msgstr ""
+"Die Grenzprüfung erfolgt als Assertion, wenn Python im :ref:`Debug-Modus "
+"<debug-build>` oder :option:`mit Assertions <--with-assertions>` gebaut "
+"wurde."
 
 #: ../../c-api/list.rst:122
 msgid ""
@@ -126,6 +172,10 @@ msgid ""
 "that is being replaced; any reference in *list* at position *i* will be "
 "leaked."
 msgstr ""
+"Dieses Makro „:term:`stiehlt <steal>`“ eine Referenz auf *item* und gibt im "
+"Gegensatz zu :c:func:`PyList_SetItem` *keine* Referenz auf ein ersetztes "
+"Element frei. Eine Referenz in *list* an Position *i* geht dadurch verloren "
+"(Speicherleck)."
 
 #: ../../c-api/list.rst:129
 msgid ""
@@ -134,6 +184,11 @@ msgid ""
 "other thread has a reference to the list. If the list may be shared, "
 "use :c:func:`PyList_SetItem` instead, which uses a :term:`per-object lock`."
 msgstr ""
+"Im :term:`Free-Threading-Build <free-threaded build>` hat dieses Makro keine "
+"interne Synchronisierung. Es wird normalerweise nur verwendet, um neue "
+"Listen zu füllen, auf die kein anderer Thread eine Referenz hat. Kann die "
+"Liste geteilt sein, verwende stattdessen :c:func:`PyList_SetItem`, das "
+"eine :term:`objektbezogene Sperre <per-object lock>` verwendet."
 
 #: ../../c-api/list.rst:138
 msgid ""
@@ -141,6 +196,9 @@ msgid ""
 "``0`` if successful; return ``-1`` and set an exception if unsuccessful. "
 "Analogous to ``list.insert(index, item)``."
 msgstr ""
+"Fügt das Element *item* vor dem Index *index* in die Liste *list* ein. Gibt "
+"bei Erfolg ``0`` zurück, bei einem Fehler ``-1`` und setzt eine Ausnahme. "
+"Entspricht ``list.insert(index, item)``."
 
 #: ../../c-api/list.rst:145
 msgid ""
@@ -148,6 +206,9 @@ msgid ""
 "successful; return ``-1`` and set an exception if unsuccessful.  Analogous "
 "to ``list.append(item)``."
 msgstr ""
+"Hängt das Objekt *item* an das Ende der Liste *list* an. Gibt bei Erfolg "
+"``0`` zurück, bei einem Fehler ``-1`` und setzt eine Ausnahme. Entspricht "
+"``list.append(item)``."
 
 #: ../../c-api/list.rst:152
 msgid ""
@@ -156,6 +217,10 @@ msgid ""
 "Analogous to ``list[low:high]``.  Indexing from the end of the list is not "
 "supported."
 msgstr ""
+"Gibt eine Liste der Objekte in *list* zurück, die die Objekte *zwischen* "
+"*low* und *high* enthält. Gibt bei einem Fehler ``NULL`` zurück und setzt "
+"eine Ausnahme. Entspricht ``list[low:high]``. Indizierung vom Listenende aus "
+"wird nicht unterstützt."
 
 #: ../../c-api/list.rst:159
 msgid ""
@@ -165,6 +230,11 @@ msgid ""
 "Return ``0`` on success, ``-1`` on failure.  Indexing from the end of the "
 "list is not supported."
 msgstr ""
+"Setzt den Slice von *list* zwischen *low* und *high* auf den Inhalt von "
+"*itemlist*. Entspricht ``list[low:high] = itemlist``. *itemlist* darf "
+"``NULL`` sein, was der Zuweisung einer leeren Liste entspricht (Löschen des "
+"Slices). Gibt bei Erfolg ``0`` zurück, bei einem Fehler ``-1``. Indizierung "
+"vom Listenende aus wird nicht unterstützt."
 
 #: ../../c-api/list.rst:167
 msgid ""
@@ -172,6 +242,9 @@ msgid ""
 "*list* and *itemlist* are locked for the duration of the operation. For "
 "other iterables (or ``NULL``), only *list* is locked."
 msgstr ""
+"Ist *itemlist* im :term:`Free-Threading-Build <free-threaded build>` "
+"eine :class:`list`, werden *list* und *itemlist* für die Dauer der Operation "
+"gesperrt. Bei anderen Iterables (oder ``NULL``) wird nur *list* gesperrt."
 
 #: ../../c-api/list.rst:174
 msgid ""
@@ -179,12 +252,17 @@ msgid ""
 "``PyList_SetSlice(list, PY_SSIZE_T_MAX, PY_SSIZE_T_MAX, iterable)`` and "
 "analogous to ``list.extend(iterable)`` or ``list += iterable``."
 msgstr ""
+"Erweitert *list* um den Inhalt von *iterable*. Das ist dasselbe wie "
+"``PyList_SetSlice(list, PY_SSIZE_T_MAX, PY_SSIZE_T_MAX, iterable)`` und "
+"entspricht ``list.extend(iterable)`` oder ``list += iterable``."
 
 #: ../../c-api/list.rst:178
 msgid ""
 "Raise an exception and return ``-1`` if *list* is not a :class:`list` "
 "object. Return 0 on success."
 msgstr ""
+"Löst eine Ausnahme aus und gibt ``-1`` zurück, wenn *list* "
+"kein :class:`list`-Objekt ist. Gibt bei Erfolg 0 zurück."
 
 #: ../../c-api/list.rst:185
 msgid ""
@@ -194,6 +272,12 @@ msgid ""
 "operation. For other iterables, only *list* is locked; *iterable* may be "
 "concurrently modified by another thread."
 msgstr ""
+"Ist *iterable* im :term:`Free-Threading-Build <free-threaded build>` "
+"eine :class:`list`, ein :class:`set`, ein :class:`dict` oder eine Dictionary-"
+"View, werden *list* und *iterable* (bzw. das zugrunde liegende Dictionary) "
+"für die Dauer der Operation gesperrt. Bei anderen Iterables wird nur *list* "
+"gesperrt, und *iterable* kann gleichzeitig von einem anderen Thread geändert "
+"werden."
 
 #: ../../c-api/list.rst:194
 msgid ""
@@ -201,18 +285,25 @@ msgid ""
 "0, PY_SSIZE_T_MAX, NULL)`` and analogous to ``list.clear()`` or ``del "
 "list[:]``."
 msgstr ""
+"Entfernt alle Elemente aus *list*. Das ist dasselbe wie "
+"``PyList_SetSlice(list, 0, PY_SSIZE_T_MAX, NULL)`` und entspricht "
+"``list.clear()`` oder ``del list[:]``."
 
 #: ../../c-api/list.rst:198
 msgid ""
 "Raise an exception and return ``-1`` if *list* is not a :class:`list` "
 "object.  Return 0 on success."
 msgstr ""
+"Löst eine Ausnahme aus und gibt ``-1`` zurück, wenn *list* "
+"kein :class:`list`-Objekt ist. Gibt bei Erfolg 0 zurück."
 
 #: ../../c-api/list.rst:206
 msgid ""
 "Sort the items of *list* in place.  Return ``0`` on success, ``-1`` on "
 "failure.  This is equivalent to ``list.sort()``."
 msgstr ""
+"Sortiert die Elemente von *list* an Ort und Stelle. Gibt bei Erfolg ``0`` "
+"zurück, bei einem Fehler ``-1``. Das entspricht ``list.sort()``."
 
 #: ../../c-api/list.rst:211
 msgid ""
@@ -222,18 +313,29 @@ msgid ""
 "(:class:`str`, :class:`int`, :class:`float`), the lock is not released "
 "during comparison."
 msgstr ""
+"Im :term:`Free-Threading-Build <free-threaded build>` kann der "
+"Elementvergleich über :meth:`~object.__lt__` beliebigen Python-Code "
+"ausführen, währenddessen die :term:`objektbezogene Sperre <per-object lock>` "
+"vorübergehend freigegeben werden kann. Bei integrierten Typen "
+"(:class:`str`, :class:`int`, :class:`float`) wird die Sperre während des "
+"Vergleichs nicht freigegeben."
 
 #: ../../c-api/list.rst:220
 msgid ""
 "Reverse the items of *list* in place.  Return ``0`` on success, ``-1`` on "
 "failure.  This is the equivalent of ``list.reverse()``."
 msgstr ""
+"Kehrt die Reihenfolge der Elemente von *list* an Ort und Stelle um. Gibt bei "
+"Erfolg ``0`` zurück, bei einem Fehler ``-1``. Das entspricht "
+"``list.reverse()``."
 
 #: ../../c-api/list.rst:228
 msgid ""
 "Return a new tuple object containing the contents of *list*; equivalent to "
 "``tuple(list)``."
 msgstr ""
+"Gibt ein neues Tupelobjekt mit dem Inhalt von *list* zurück. Entspricht "
+"``tuple(list)``."
 
 #: ../../c-api/list.rst:8
 msgid "object"
@@ -249,7 +351,7 @@ msgstr "integrierte Funktion"
 
 #: ../../c-api/list.rst:51
 msgid "len"
-msgstr ""
+msgstr "len"
 
 #: ../../c-api/list.rst:226
 msgid "tuple"
