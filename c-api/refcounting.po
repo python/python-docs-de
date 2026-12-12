@@ -1,20 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 22:41+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,17 +22,19 @@ msgstr ""
 
 #: ../../c-api/refcounting.rst:8
 msgid "Reference Counting"
-msgstr ""
+msgstr "Referenzzählung"
 
 #: ../../c-api/refcounting.rst:10
 msgid ""
 "The functions and macros in this section are used for managing reference "
 "counts of Python objects."
 msgstr ""
+"Die Funktionen und Makros in diesem Abschnitt dienen zur Verwaltung der "
+"Referenzzähler von Python-Objekten."
 
 #: ../../c-api/refcounting.rst:16
 msgid "Get the reference count of the Python object *o*."
-msgstr ""
+msgstr "Gibt den Referenzzähler des Python-Objekts *o* zurück."
 
 #: ../../c-api/refcounting.rst:18
 msgid ""
@@ -43,11 +44,19 @@ msgid ""
 "actual number of references.  Consequently, do not rely on the returned "
 "value to be accurate, other than a value of 0 or 1."
 msgstr ""
+"Beachte, dass der zurückgegebene Wert möglicherweise nicht widerspiegelt, "
+"wie viele Referenzen auf das Objekt tatsächlich gehalten werden. Manche "
+"Objekte sind zum Beispiel :term:`unsterblich <immortal>` und haben einen "
+"sehr hohen Referenzzähler, der nicht der tatsächlichen Anzahl der Referenzen "
+"entspricht. Verlass dich daher nicht darauf, dass der zurückgegebene Wert "
+"genau ist, außer bei den Werten 0 oder 1."
 
 #: ../../c-api/refcounting.rst:24
 msgid ""
 "Use the :c:func:`Py_SET_REFCNT()` function to set an object reference count."
 msgstr ""
+"Verwende die Funktion :c:func:`Py_SET_REFCNT()`, um den Referenzzähler eines "
+"Objekts zu setzen."
 
 #: ../../c-api/refcounting.rst:28
 msgid ""
@@ -56,46 +65,60 @@ msgid ""
 "by other threads. Use :c:func:`PyUnstable_Object_IsUniquelyReferenced` for "
 "that instead."
 msgstr ""
+"In :term:`Free-Threading-Builds <free-threaded build>` von Python reicht ein "
+"Rückgabewert von 1 nicht aus, um festzustellen, ob *o* gefahrlos so "
+"behandelt werden kann, als hätten andere Threads keinen Zugriff darauf. "
+"Verwende dafür stattdessen :c:func:`PyUnstable_Object_IsUniquelyReferenced`."
 
 #: ../../c-api/refcounting.rst:33
 msgid ""
 "See also the "
 "function :c:func:`PyUnstable_Object_IsUniqueReferencedTemporary()`."
 msgstr ""
+"Siehe auch die "
+"Funktion :c:func:`PyUnstable_Object_IsUniqueReferencedTemporary()`."
 
 #: ../../c-api/refcounting.rst:35
 msgid ":c:func:`Py_REFCNT()` is changed to the inline static function."
 msgstr ""
+":c:func:`Py_REFCNT()` wurde in eine statische Inline-Funktion geändert."
 
 #: ../../c-api/refcounting.rst:38
 msgid "The parameter type is no longer :c:expr:`const PyObject*`."
-msgstr ""
+msgstr "Der Parametertyp ist nicht mehr :c:expr:`const PyObject*`."
 
 #: ../../c-api/refcounting.rst:44
 msgid "Set the object *o* reference counter to *refcnt*."
-msgstr ""
+msgstr "Setzt den Referenzzähler des Objekts *o* auf *refcnt*."
 
 #: ../../c-api/refcounting.rst:46
 msgid ""
 "On :ref:`Python build with Free Threading <free-threading-build>`, if "
 "*refcnt* is larger than ``UINT32_MAX``, the object is made :term:`immortal`."
 msgstr ""
+"Ist *refcnt* in einem :ref:`Python-Build mit Free Threading <free-threading-"
+"build>` größer als ``UINT32_MAX``, wird das Objekt :term:`unsterblich "
+"<immortal>` gemacht."
 
 #: ../../c-api/refcounting.rst:49 ../../c-api/refcounting.rst:62
 #: ../../c-api/refcounting.rst:128
 msgid "This function has no effect on :term:`immortal` objects."
 msgstr ""
+"Diese Funktion hat keine Wirkung auf :term:`unsterbliche <immortal>` Objekte."
 
 #: ../../c-api/refcounting.rst:53 ../../c-api/refcounting.rst:77
 #: ../../c-api/refcounting.rst:156
 msgid "Immortal objects are not modified."
-msgstr ""
+msgstr "Unsterbliche Objekte werden nicht verändert."
 
 #: ../../c-api/refcounting.rst:59
 msgid ""
 "Indicate taking a new :term:`strong reference` to object *o*, indicating it "
 "is in use and should not be destroyed."
 msgstr ""
+"Zeigt an, dass eine neue :term:`starke Referenz <strong reference>` auf das "
+"Objekt *o* genommen wird, das also in Gebrauch ist und nicht zerstört werden "
+"soll."
 
 #: ../../c-api/refcounting.rst:64
 msgid ""
@@ -103,50 +126,70 @@ msgid ""
 "a :term:`strong reference` in-place. The :c:func:`Py_NewRef` function can be "
 "used to create a new :term:`strong reference`."
 msgstr ""
+"Diese Funktion wird meist verwendet, um eine :term:`geliehene Referenz "
+"<borrowed reference>` an Ort und Stelle in eine :term:`starke Referenz "
+"<strong reference>` umzuwandeln. Mit der Funktion :c:func:`Py_NewRef` lässt "
+"sich eine neue :term:`starke Referenz <strong reference>` erzeugen."
 
 #: ../../c-api/refcounting.rst:68
 msgid "When done using the object, release is by calling :c:func:`Py_DECREF`."
 msgstr ""
+"Wenn du das Objekt nicht mehr brauchst, gib es durch Aufruf "
+"von :c:func:`Py_DECREF` frei."
 
 #: ../../c-api/refcounting.rst:70
 msgid ""
 "The object must not be ``NULL``; if you aren't sure that it isn't ``NULL``, "
 "use :c:func:`Py_XINCREF`."
 msgstr ""
+"Das Objekt darf nicht ``NULL`` sein. Bist du nicht sicher, dass es nicht "
+"``NULL`` ist, verwende :c:func:`Py_XINCREF`."
 
 #: ../../c-api/refcounting.rst:73
 msgid ""
 "Do not expect this function to actually modify *o* in any way. For at "
 "least :pep:`some objects <0683>`, this function has no effect."
 msgstr ""
+"Erwarte nicht, dass diese Funktion *o* tatsächlich in irgendeiner Weise "
+"verändert. Zumindest bei :pep:`manchen Objekten <0683>` hat diese Funktion "
+"keine Wirkung."
 
 #: ../../c-api/refcounting.rst:83
 msgid ""
 "Similar to :c:func:`Py_INCREF`, but the object *o* can be ``NULL``, in which "
 "case this has no effect."
 msgstr ""
+"Ähnlich wie :c:func:`Py_INCREF`, aber das Objekt *o* darf ``NULL`` sein. "
+"Dann hat der Aufruf keine Wirkung."
 
 #: ../../c-api/refcounting.rst:86
 msgid "See also :c:func:`Py_XNewRef`."
-msgstr ""
+msgstr "Siehe auch :c:func:`Py_XNewRef`."
 
 #: ../../c-api/refcounting.rst:91
 msgid ""
 "Create a new :term:`strong reference` to an object: call :c:func:`Py_INCREF` "
 "on *o* and return the object *o*."
 msgstr ""
+"Erzeugt eine neue :term:`starke Referenz <strong reference>` auf ein Objekt: "
+"Ruft :c:func:`Py_INCREF` für *o* auf und gibt das Objekt *o* zurück."
 
 #: ../../c-api/refcounting.rst:94
 msgid ""
 "When the :term:`strong reference` is no longer needed, :c:func:`Py_DECREF` "
 "should be called on it to release the reference."
 msgstr ""
+"Wird die :term:`starke Referenz <strong reference>` nicht mehr benötigt, "
+"sollte :c:func:`Py_DECREF` dafür aufgerufen werden, um die Referenz "
+"freizugeben."
 
 #: ../../c-api/refcounting.rst:97
 msgid ""
 "The object *o* must not be ``NULL``; use :c:func:`Py_XNewRef` if *o* can be "
 "``NULL``."
 msgstr ""
+"Das Objekt *o* darf nicht ``NULL`` sein. Verwende :c:func:`Py_XNewRef`, wenn "
+"*o* ``NULL`` sein kann."
 
 #: ../../c-api/refcounting.rst:100
 msgid "For example::"
@@ -157,32 +200,37 @@ msgid ""
 "Py_INCREF(obj);\n"
 "self->attr = obj;"
 msgstr ""
+"Py_INCREF(obj);\n"
+"self->attr = obj;"
 
 #: ../../c-api/refcounting.rst:105
 msgid "can be written as::"
-msgstr ""
+msgstr "kann so geschrieben werden::"
 
 #: ../../c-api/refcounting.rst:107
 msgid "self->attr = Py_NewRef(obj);"
-msgstr ""
+msgstr "self->attr = Py_NewRef(obj);"
 
 #: ../../c-api/refcounting.rst:109
 msgid "See also :c:func:`Py_INCREF`."
-msgstr ""
+msgstr "Siehe auch :c:func:`Py_INCREF`."
 
 #: ../../c-api/refcounting.rst:116
 msgid "Similar to :c:func:`Py_NewRef`, but the object *o* can be NULL."
-msgstr ""
+msgstr "Ähnlich wie :c:func:`Py_NewRef`, aber das Objekt *o* darf NULL sein."
 
 #: ../../c-api/refcounting.rst:118
 msgid "If the object *o* is ``NULL``, the function just returns ``NULL``."
 msgstr ""
+"Ist das Objekt *o* ``NULL``, gibt die Funktion einfach ``NULL`` zurück."
 
 #: ../../c-api/refcounting.rst:125
 msgid ""
 "Release a :term:`strong reference` to object *o*, indicating the reference "
 "is no longer used."
 msgstr ""
+"Gibt eine :term:`starke Referenz <strong reference>` auf das Objekt *o* frei "
+"und zeigt damit an, dass die Referenz nicht mehr verwendet wird."
 
 #: ../../c-api/refcounting.rst:130
 msgid ""
@@ -190,24 +238,34 @@ msgid ""
 "reference count reaches 0), the object's type's deallocation function (which "
 "must not be ``NULL``) is invoked."
 msgstr ""
+"Sobald die letzte :term:`starke Referenz <strong reference>` freigegeben ist "
+"(der Referenzzähler des Objekts also 0 erreicht), wird die Freigabefunktion "
+"des Objekttyps aufgerufen (die nicht ``NULL`` sein darf)."
 
 #: ../../c-api/refcounting.rst:135
 msgid ""
 "This function is usually used to delete a :term:`strong reference` before "
 "exiting its scope."
 msgstr ""
+"Diese Funktion wird meist verwendet, um eine :term:`starke Referenz <strong "
+"reference>` zu löschen, bevor ihr Gültigkeitsbereich verlassen wird."
 
 #: ../../c-api/refcounting.rst:138
 msgid ""
 "The object must not be ``NULL``; if you aren't sure that it isn't ``NULL``, "
 "use :c:func:`Py_XDECREF`."
 msgstr ""
+"Das Objekt darf nicht ``NULL`` sein. Bist du nicht sicher, dass es nicht "
+"``NULL`` ist, verwende :c:func:`Py_XDECREF`."
 
 #: ../../c-api/refcounting.rst:141
 msgid ""
 "Do not expect this function to actually modify *o* in any way. For at "
 "least :pep:`some objects <683>`, this function has no effect."
 msgstr ""
+"Erwarte nicht, dass diese Funktion *o* tatsächlich in irgendeiner Weise "
+"verändert. Zumindest bei :pep:`manchen Objekten <683>` hat diese Funktion "
+"keine Wirkung."
 
 #: ../../c-api/refcounting.rst:147
 msgid ""
@@ -221,6 +279,17 @@ msgid ""
 "object in a temporary variable, update the list data structure, and then "
 "call :c:func:`Py_DECREF` for the temporary variable."
 msgstr ""
+"Die Freigabefunktion kann dazu führen, dass beliebiger Python-Code "
+"ausgeführt wird (z. B. wenn eine Klasseninstanz mit einer "
+"Methode :meth:`~object.__del__` freigegeben wird). Ausnahmen in solchem Code "
+"werden zwar nicht weitergegeben, der ausgeführte Code hat aber freien "
+"Zugriff auf alle globalen Python-Variablen. Das bedeutet, dass jedes von "
+"einer globalen Variable aus erreichbare Objekt in einem konsistenten Zustand "
+"sein sollte, bevor :c:func:`Py_DECREF` aufgerufen wird. Code, der ein Objekt "
+"aus einer Liste löscht, sollte zum Beispiel eine Referenz auf das gelöschte "
+"Objekt in eine temporäre Variable kopieren, die Datenstruktur der Liste "
+"aktualisieren und dann :c:func:`Py_DECREF` für die temporäre Variable "
+"aufrufen."
 
 #: ../../c-api/refcounting.rst:162
 msgid ""
@@ -228,6 +297,9 @@ msgid ""
 "case this has no effect. The same warning from :c:func:`Py_DECREF` applies "
 "here as well."
 msgstr ""
+"Ähnlich wie :c:func:`Py_DECREF`, aber das Objekt *o* darf ``NULL`` sein. "
+"Dann hat der Aufruf keine Wirkung. Die Warnung zu :c:func:`Py_DECREF` gilt "
+"hier ebenso."
 
 #: ../../c-api/refcounting.rst:169
 msgid ""
@@ -238,18 +310,30 @@ msgid ""
 "to the object passed because the macro carefully uses a temporary variable "
 "and sets the argument to ``NULL`` before releasing the reference."
 msgstr ""
+"Gibt eine :term:`starke Referenz <strong reference>` auf das Objekt *o* "
+"frei. Das Objekt darf ``NULL`` sein, dann hat das Makro keine Wirkung. "
+"Andernfalls ist die Wirkung dieselbe wie bei :c:func:`Py_DECREF`, nur dass "
+"das Argument zusätzlich auf ``NULL`` gesetzt wird. Die Warnung "
+"zu :c:func:`Py_DECREF` gilt hier für das übergebene Objekt nicht, da das "
+"Makro sorgfältig eine temporäre Variable verwendet und das Argument auf "
+"``NULL`` setzt, bevor die Referenz freigegeben wird."
 
 #: ../../c-api/refcounting.rst:177
 msgid ""
 "It is a good idea to use this macro whenever releasing a reference to an "
 "object that might be traversed during garbage collection."
 msgstr ""
+"Es ist empfehlenswert, dieses Makro immer dann zu verwenden, wenn eine "
+"Referenz auf ein Objekt freigegeben wird, das während der Garbage Collection "
+"durchlaufen werden könnte."
 
 #: ../../c-api/refcounting.rst:180
 msgid ""
 "The macro argument is now only evaluated once. If the argument has side "
 "effects, these are no longer duplicated."
 msgstr ""
+"Das Makroargument wird jetzt nur noch einmal ausgewertet. Hat das Argument "
+"Seiteneffekte, werden diese nicht mehr dupliziert."
 
 #: ../../c-api/refcounting.rst:187
 msgid ""
@@ -257,6 +341,10 @@ msgid ""
 "version of :c:func:`Py_XINCREF`. It can be used for runtime dynamic "
 "embedding of Python."
 msgstr ""
+"Zeigt an, dass eine neue :term:`starke Referenz <strong reference>` auf das "
+"Objekt *o* genommen wird. Eine Funktionsversion von :c:func:`Py_XINCREF`. "
+"Sie kann für das dynamische Einbetten von Python zur Laufzeit verwendet "
+"werden."
 
 #: ../../c-api/refcounting.rst:194
 msgid ""
@@ -264,30 +352,37 @@ msgid ""
 "of :c:func:`Py_XDECREF`. It can be used for runtime dynamic embedding of "
 "Python."
 msgstr ""
+"Gibt eine :term:`starke Referenz <strong reference>` auf das Objekt *o* "
+"frei. Eine Funktionsversion von :c:func:`Py_XDECREF`. Sie kann für das "
+"dynamische Einbetten von Python zur Laufzeit verwendet werden."
 
 #: ../../c-api/refcounting.rst:201
 msgid ""
 "Macro safely releasing a :term:`strong reference` to object *dst* and "
 "setting *dst* to *src*."
 msgstr ""
+"Makro, das eine :term:`starke Referenz <strong reference>` auf das Objekt "
+"*dst* sicher freigibt und *dst* auf *src* setzt."
 
 #: ../../c-api/refcounting.rst:204
 msgid "As in case of :c:func:`Py_CLEAR`, \"the obvious\" code can be deadly::"
-msgstr ""
+msgstr "Wie bei :c:func:`Py_CLEAR` kann „der naheliegende“ Code tödlich sein::"
 
 #: ../../c-api/refcounting.rst:206
 msgid ""
 "Py_DECREF(dst);\n"
 "dst = src;"
 msgstr ""
+"Py_DECREF(dst);\n"
+"dst = src;"
 
 #: ../../c-api/refcounting.rst:209
 msgid "The safe way is::"
-msgstr ""
+msgstr "Der sichere Weg ist::"
 
 #: ../../c-api/refcounting.rst:211
 msgid "Py_SETREF(dst, src);"
-msgstr ""
+msgstr "Py_SETREF(dst, src);"
 
 #: ../../c-api/refcounting.rst:213
 msgid ""
@@ -295,15 +390,23 @@ msgid ""
 "old value of *dst*, so that any code triggered as a side-effect of *dst* "
 "getting torn down no longer believes *dst* points to a valid object."
 msgstr ""
+"Damit wird *dst* auf *src* gesetzt, *bevor* die Referenz auf den alten Wert "
+"von *dst* freigegeben wird. So glaubt Code, der als Seiteneffekt des Abbaus "
+"von *dst* ausgelöst wird, nicht mehr, dass *dst* auf ein gültiges Objekt "
+"zeigt."
 
 #: ../../c-api/refcounting.rst:220 ../../c-api/refcounting.rst:232
 msgid ""
 "The macro arguments are now only evaluated once. If an argument has side "
 "effects, these are no longer duplicated."
 msgstr ""
+"Die Makroargumente werden jetzt nur noch einmal ausgewertet. Hat ein "
+"Argument Seiteneffekte, werden diese nicht mehr dupliziert."
 
 #: ../../c-api/refcounting.rst:227
 msgid ""
 "Variant of :c:macro:`Py_SETREF` macro that uses :c:func:`Py_XDECREF` instead "
 "of :c:func:`Py_DECREF`."
 msgstr ""
+"Variante des Makros :c:macro:`Py_SETREF`, die :c:func:`Py_XDECREF` "
+"statt :c:func:`Py_DECREF` verwendet."
