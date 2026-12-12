@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-11 22:43+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/shelve.rst:2
 msgid ":mod:`!shelve` --- Python object persistence"
-msgstr ""
+msgstr ":mod:`!shelve` --- Persistenz von Python-Objekten"
 
 #: ../../library/shelve.rst:7
 msgid "**Source code:** :source:`Lib/shelve.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/shelve.py`"
 
 #: ../../library/shelve.rst:13
 msgid ""
@@ -33,6 +36,12 @@ msgid ""
 "and objects containing lots of shared  sub-objects.  The keys are ordinary "
 "strings."
 msgstr ""
+"Ein „Shelf“ ist ein persistentes, Dictionary-ähnliches Objekt. Der "
+"Unterschied zu „dbm“-Datenbanken besteht darin, dass die Werte (nicht die "
+"Schlüssel!) in einem Shelf im Wesentlichen beliebige Python-Objekte sein "
+"können --- alles, was das Modul :mod:`pickle` verarbeiten kann. Dazu gehören "
+"die meisten Klasseninstanzen, rekursive Datentypen und Objekte mit vielen "
+"gemeinsam genutzten Unterobjekten. Die Schlüssel sind gewöhnliche Strings."
 
 #: ../../library/shelve.rst:23
 msgid ""
@@ -43,6 +52,12 @@ msgid ""
 "*flag* parameter has the same interpretation as the *flag* parameter "
 "of :func:`dbm.open`."
 msgstr ""
+"Öffnet ein persistentes Dictionary. Der angegebene Dateiname ist der "
+"Basisdateiname der zugrunde liegenden Datenbank. Als Nebeneffekt kann dem "
+"Dateinamen eine Erweiterung hinzugefügt und mehr als eine Datei erzeugt "
+"werden. Standardmäßig wird die zugrunde liegende Datenbankdatei zum Lesen "
+"und Schreiben geöffnet. Der optionale Parameter *flag* wird genauso "
+"interpretiert wie der Parameter *flag* von :func:`dbm.open`."
 
 #: ../../library/shelve.rst:29
 msgid ""
@@ -50,6 +65,9 @@ msgid ""
 "to serialize values.  The version of the pickle protocol can be specified "
 "with the *protocol* parameter."
 msgstr ""
+"Standardmäßig werden Werte mit Pickles serialisiert, die "
+"mit :const:`pickle.DEFAULT_PROTOCOL` erzeugt werden. Die Version des Pickle-"
+"Protokolls kann mit dem Parameter *protocol* angegeben werden."
 
 #: ../../library/shelve.rst:33
 msgid ""
@@ -65,6 +83,19 @@ msgid ""
 "way to determine which accessed entries are mutable, nor which ones were "
 "actually mutated)."
 msgstr ""
+"Aufgrund der Python-Semantik kann ein Shelf nicht wissen, wann ein "
+"veränderlicher Eintrag des persistenten Dictionarys geändert wird. "
+"Standardmäßig werden geänderte Objekte *nur* geschrieben, wenn sie dem Shelf "
+"zugewiesen werden (siehe :ref:`shelve-example`). Ist der optionale Parameter "
+"*writeback* auf ``True`` gesetzt, werden alle abgerufenen Einträge "
+"zusätzlich im Speicher zwischengespeichert und bei :meth:`~Shelf.sync` "
+"und :meth:`~Shelf.close` zurückgeschrieben. Das kann das Ändern "
+"veränderlicher Einträge im persistenten Dictionary bequemer machen. Werden "
+"aber viele Einträge abgerufen, kann der Cache sehr viel Speicher "
+"verbrauchen, und das Schließen kann sehr langsam werden, da alle abgerufenen "
+"Einträge zurückgeschrieben werden (es lässt sich nicht feststellen, welche "
+"abgerufenen Einträge veränderlich sind oder welche tatsächlich geändert "
+"wurden)."
 
 #: ../../library/shelve.rst:45
 msgid ""
@@ -72,6 +103,9 @@ msgid ""
 "and :func:`pickle.loads` for serializing and deserializing. This can be "
 "changed by supplying *serializer* and *deserializer*, respectively."
 msgstr ""
+"Standardmäßig verwendet :mod:`!shelve` :func:`pickle.dumps` "
+"und :func:`pickle.loads` zum Serialisieren und Deserialisieren. Das lässt "
+"sich durch Angabe von *serializer* bzw. *deserializer* ändern."
 
 #: ../../library/shelve.rst:49
 msgid ""
@@ -80,33 +114,48 @@ msgid ""
 "a :term:`bytes-like object`; the *protocol* value may be ignored by the "
 "serializer."
 msgstr ""
+"Das Argument *serializer* muss ein aufrufbares Objekt sein, das ein Objekt "
+"``obj`` und *protocol* entgegennimmt und die Darstellung von ``obj`` "
+"als :term:`bytes-ähnliches Objekt <bytes-like object>` zurückgibt. Der Wert "
+"*protocol* darf vom Serialisierer ignoriert werden."
 
 #: ../../library/shelve.rst:54
 msgid ""
 "The *deserializer* argument must be a callable which takes a serialized "
 "object given as a :class:`bytes` object and returns the corresponding object."
 msgstr ""
+"Das Argument *deserializer* muss ein aufrufbares Objekt sein, das ein "
+"als :class:`bytes`-Objekt übergebenes serialisiertes Objekt entgegennimmt "
+"und das entsprechende Objekt zurückgibt."
 
 #: ../../library/shelve.rst:57
 msgid ""
 "A :exc:`ShelveError` is raised if *serializer* is given but *deserializer* "
 "is not, or vice-versa."
 msgstr ""
+"Wird *serializer* angegeben, *deserializer* aber nicht (oder umgekehrt), "
+"wird :exc:`ShelveError` ausgelöst."
 
 #: ../../library/shelve.rst:60 ../../library/shelve.rst:184
 msgid ""
 ":const:`pickle.DEFAULT_PROTOCOL` is now used as the default pickle protocol."
 msgstr ""
+":const:`pickle.DEFAULT_PROTOCOL` wird jetzt als Standard-Pickle-Protokoll "
+"verwendet."
 
 #: ../../library/shelve.rst:64
 msgid "Accepts :term:`path-like object` for filename."
 msgstr ""
+"Akzeptiert ein :term:`pfadähnliches Objekt <path-like object>` als "
+"Dateinamen."
 
 #: ../../library/shelve.rst:67
 msgid ""
 "Accepts custom *serializer* and *deserializer* functions in place "
 "of :func:`pickle.dumps` and :func:`pickle.loads`."
 msgstr ""
+"Akzeptiert eigene Funktionen *serializer* und *deserializer* anstelle "
+"von :func:`pickle.dumps` und :func:`pickle.loads`."
 
 #: ../../library/shelve.rst:73
 msgid ""
@@ -114,12 +163,17 @@ msgid ""
 "call :meth:`~Shelf.close` explicitly when you don't need it any more, or "
 "use :func:`shelve.open` as a context manager::"
 msgstr ""
+"Verlass dich nicht darauf, dass das Shelf automatisch geschlossen wird. Rufe "
+"immer explizit :meth:`~Shelf.close` auf, wenn du es nicht mehr brauchst, "
+"oder verwende :func:`shelve.open` als Kontextmanager::"
 
 #: ../../library/shelve.rst:77
 msgid ""
 "with shelve.open('spam') as db:\n"
 "    db['eggs'] = 'eggs'"
 msgstr ""
+"with shelve.open('spam') as db:\n"
+"    db['eggs'] = 'eggs'"
 
 #: ../../library/shelve.rst:84
 msgid ""
@@ -127,6 +181,9 @@ msgid ""
 "to load a shelf from an untrusted source.  Like with pickle, loading a shelf "
 "can execute arbitrary code."
 msgstr ""
+"Da das Modul :mod:`!shelve` auf :mod:`pickle` aufbaut, ist es unsicher, ein "
+"Shelf aus einer nicht vertrauenswürdigen Quelle zu laden. Wie bei pickle "
+"kann das Laden eines Shelfs beliebigen Code ausführen."
 
 #: ../../library/shelve.rst:88
 msgid ""
@@ -135,10 +192,14 @@ msgid ""
 "This eases the transition from dictionary based scripts to those requiring "
 "persistent storage."
 msgstr ""
+"Shelf-Objekte unterstützen die meisten Methoden und Operationen von "
+"Dictionaries (außer Kopieren, Konstruktoren und den Operatoren ``|`` und ``|"
+"=``). Das erleichtert den Übergang von Dictionary-basierten Skripten zu "
+"solchen, die persistente Speicherung benötigen."
 
 #: ../../library/shelve.rst:92
 msgid "Two additional methods are supported:"
-msgstr ""
+msgstr "Zwei zusätzliche Methoden werden unterstützt:"
 
 #: ../../library/shelve.rst:96
 msgid ""
@@ -147,18 +208,27 @@ msgid ""
 "dictionary on disk, if feasible.  This is called automatically "
 "when :meth:`reorganize` is called or the shelf is closed with :meth:`close`."
 msgstr ""
+"Schreibt alle Einträge im Cache zurück, wenn das Shelf mit *writeback* "
+"auf :const:`True` geöffnet wurde. Leert außerdem den Cache und "
+"synchronisiert das persistente Dictionary auf der Festplatte, sofern "
+"möglich. Das wird automatisch aufgerufen, wenn :meth:`reorganize` aufgerufen "
+"oder das Shelf mit :meth:`close` geschlossen wird."
 
 #: ../../library/shelve.rst:103
 msgid ""
 "Calls :meth:`sync` and attempts to shrink space used on disk by removing "
 "empty space resulting from deletions."
 msgstr ""
+"Ruft :meth:`sync` auf und versucht, den belegten Festplattenplatz zu "
+"verkleinern, indem durch Löschungen entstandener leerer Platz entfernt wird."
 
 #: ../../library/shelve.rst:110
 msgid ""
 "Synchronize and close the persistent *dict* object.  Operations on a closed "
 "shelf will fail with a :exc:`ValueError`."
 msgstr ""
+"Synchronisiert und schließt das persistente *dict*-Objekt. Operationen auf "
+"einem geschlossenen Shelf schlagen mit :exc:`ValueError` fehl."
 
 #: ../../library/shelve.rst:116
 msgid ""
@@ -166,10 +236,14 @@ msgid ""
 "persistent-dict-with-multiple-standard-file-format/>`_ with widely supported "
 "storage formats and having the speed of native dictionaries."
 msgstr ""
+"`Rezept für ein persistentes Dictionary <https://code.activestate.com/"
+"recipes/576642-persistent-dict-with-multiple-standard-file-format/>`_ mit "
+"weit verbreiteten Speicherformaten und der Geschwindigkeit nativer "
+"Dictionaries."
 
 #: ../../library/shelve.rst:122
 msgid "Restrictions"
-msgstr ""
+msgstr "Einschränkungen"
 
 #: ../../library/shelve.rst:128
 msgid ""
@@ -181,6 +255,14 @@ msgid ""
 "the database should be fairly small, and in rare cases key collisions may "
 "cause the database to refuse updates."
 msgstr ""
+"Welches Datenbankpaket verwendet wird (etwa :mod:`dbm.ndbm` "
+"oder :mod:`dbm.gnu`), hängt davon ab, welche Schnittstelle verfügbar ist. "
+"Daher ist es nicht sicher, die Datenbank direkt mit :mod:`dbm` zu öffnen. "
+"Die Datenbank unterliegt (leider) auch den Einschränkungen von :mod:`dbm`, "
+"sofern es verwendet wird --- das bedeutet, dass die in der Datenbank "
+"gespeicherten Objekte (bzw. ihre serialisierte Darstellung) eher klein sein "
+"sollten und in seltenen Fällen Schlüsselkollisionen dazu führen können, dass "
+"die Datenbank Aktualisierungen verweigert."
 
 #: ../../library/shelve.rst:136
 msgid ""
@@ -191,12 +273,22 @@ msgid ""
 "this differs across Unix versions and requires knowledge about the database "
 "implementation used."
 msgstr ""
+"Das Modul :mod:`!shelve` unterstützt keinen *nebenläufigen* Lese-/"
+"Schreibzugriff auf gespeicherte Objekte. (Mehrere gleichzeitige Lesezugriffe "
+"sind sicher.) Hat ein Programm ein Shelf zum Schreiben geöffnet, sollte kein "
+"anderes Programm es zum Lesen oder Schreiben geöffnet haben. Das lässt sich "
+"mit Unix-Dateisperren lösen, die sich aber je nach Unix-Version "
+"unterscheiden und Wissen über die verwendete Datenbankimplementierung "
+"erfordern."
 
 #: ../../library/shelve.rst:143
 msgid ""
 "On macOS :mod:`dbm.ndbm` can silently corrupt the database file on updates, "
 "which can cause hard crashes when trying to read from the database."
 msgstr ""
+"Unter macOS kann :mod:`dbm.ndbm` die Datenbankdatei bei Aktualisierungen "
+"unbemerkt beschädigen, was beim Lesen aus der Datenbank zu harten Abstürzen "
+"führen kann."
 
 #: ../../library/shelve.rst:146
 msgid ""
@@ -205,12 +297,18 @@ msgid ""
 "Additionally, it will never run automatically and instead needs to be called "
 "explicitly."
 msgstr ""
+":meth:`Shelf.reorganize` ist möglicherweise nicht für alle Datenbankpakete "
+"verfügbar und kann beim Aufruf vorübergehend den Ressourcenverbrauch "
+"(insbesondere den Festplattenplatz) erhöhen. Außerdem läuft es nie "
+"automatisch, sondern muss explizit aufgerufen werden."
 
 #: ../../library/shelve.rst:155
 msgid ""
 "A subclass of :class:`collections.abc.MutableMapping` which stores pickled "
 "values in the *dict* object."
 msgstr ""
+"Eine Unterklasse von :class:`collections.abc.MutableMapping`, die "
+"serialisierte Werte im *dict*-Objekt speichert."
 
 #: ../../library/shelve.rst:158
 msgid ""
@@ -219,6 +317,11 @@ msgid ""
 "with the *protocol* parameter.  See the :mod:`pickle` documentation for a "
 "discussion of the pickle protocols."
 msgstr ""
+"Standardmäßig werden Werte mit Pickles serialisiert, die "
+"mit :const:`pickle.DEFAULT_PROTOCOL` erzeugt werden. Die Version des Pickle-"
+"Protokolls kann mit dem Parameter *protocol* angegeben werden. Eine "
+"Erörterung der Pickle-Protokolle findest du in der Dokumentation "
+"von :mod:`pickle`."
 
 #: ../../library/shelve.rst:163
 msgid ""
@@ -227,39 +330,52 @@ msgid ""
 "times. This allows natural operations on mutable entries, but can consume "
 "much more memory and make sync and close take a long time."
 msgstr ""
+"Ist der Parameter *writeback* ``True``, hält das Objekt einen Cache aller "
+"abgerufenen Einträge und schreibt sie beim Synchronisieren und Schließen in "
+"*dict* zurück. Das ermöglicht natürliche Operationen auf veränderlichen "
+"Einträgen, kann aber viel mehr Speicher verbrauchen und Synchronisieren und "
+"Schließen lange dauern lassen."
 
 #: ../../library/shelve.rst:168
 msgid ""
 "The *keyencoding* parameter is the encoding used to encode keys before they "
 "are used with the underlying dict."
 msgstr ""
+"Der Parameter *keyencoding* ist die Kodierung, mit der Schlüssel kodiert "
+"werden, bevor sie mit dem zugrunde liegenden Dictionary verwendet werden."
 
 #: ../../library/shelve.rst:171
 msgid ""
 "The *serializer* and *deserializer* parameters have the same interpretation "
 "as in :func:`~shelve.open`."
 msgstr ""
+"Die Parameter *serializer* und *deserializer* werden genauso interpretiert "
+"wie bei :func:`~shelve.open`."
 
 #: ../../library/shelve.rst:174
 msgid ""
 "A :class:`Shelf` object can also be used as a context manager, in which case "
 "it will be automatically closed when the :keyword:`with` block ends."
 msgstr ""
+"Ein :class:`Shelf`-Objekt kann auch als Kontextmanager verwendet werden. "
+"Dann wird es automatisch geschlossen, wenn der :keyword:`with`-Block endet."
 
 #: ../../library/shelve.rst:177
 msgid ""
 "Added the *keyencoding* parameter; previously, keys were always encoded in "
 "UTF-8."
 msgstr ""
+"Der Parameter *keyencoding* wurde hinzugefügt. Bisher wurden Schlüssel immer "
+"in UTF-8 kodiert."
 
 #: ../../library/shelve.rst:181
 msgid "Added context manager support."
-msgstr ""
+msgstr "Unterstützung für Kontextmanager hinzugefügt."
 
 #: ../../library/shelve.rst:188 ../../library/shelve.rst:207
 #: ../../library/shelve.rst:223
 msgid "Added the *serializer* and *deserializer* parameters."
-msgstr ""
+msgstr "Die Parameter *serializer* und *deserializer* wurden hinzugefügt."
 
 #: ../../library/shelve.rst:196
 msgid ""
@@ -274,6 +390,16 @@ msgid ""
 "*deserializer* parameters have the same interpretation as "
 "in :func:`~shelve.open`."
 msgstr ""
+"Eine Unterklasse von :class:`Shelf`, die die Methoden :meth:`!"
+"first`, :meth:`!next`, :meth:`!previous`, :meth:`!last` und :meth:`!"
+"set_location` bereitstellt. Diese gibt es im Drittanbietermodul :mod:`!"
+"bsddb` aus `pybsddb <https://www.jcea.es/programacion/pybsddb.htm>`_, nicht "
+"aber in anderen Datenbankmodulen. Das an den Konstruktor übergebene *dict*-"
+"Objekt muss diese Methoden unterstützen. Das erreicht man im Allgemeinen "
+"durch Aufruf von :func:`!bsddb.hashopen`, :func:`!bsddb.btopen` oder :func:`!"
+"bsddb.rnopen`. Die optionalen Parameter *protocol*, *writeback*, "
+"*keyencoding*, *serializer* und *deserializer* werden genauso interpretiert "
+"wie bei :func:`~shelve.open`."
 
 #: ../../library/shelve.rst:215
 msgid ""
@@ -285,16 +411,25 @@ msgid ""
 "*serializer* and *deserializer* parameters have the same interpretation as "
 "in :func:`~shelve.open`."
 msgstr ""
+"Eine Unterklasse von :class:`Shelf`, die statt eines Dictionary-ähnlichen "
+"Objekts einen Dateinamen *filename* akzeptiert. Die zugrunde liegende Datei "
+"wird mit :func:`dbm.open` geöffnet. Standardmäßig wird die Datei erzeugt und "
+"zum Lesen und Schreiben geöffnet. Der optionale Parameter *flag* wird "
+"genauso interpretiert wie bei der Funktion :func:`.open`. Die optionalen "
+"Parameter *protocol*, *writeback*, *serializer* und *deserializer* werden "
+"genauso interpretiert wie bei :func:`~shelve.open`."
 
 #: ../../library/shelve.rst:230
 msgid "Example"
-msgstr ""
+msgstr "Beispiel"
 
 #: ../../library/shelve.rst:232
 msgid ""
 "To summarize the interface (``key`` is a string, ``data`` is an arbitrary "
 "object)::"
 msgstr ""
+"Zusammenfassung der Schnittstelle (``key`` ist ein String, ``data`` ein "
+"beliebiges Objekt)::"
 
 #: ../../library/shelve.rst:235
 msgid ""
@@ -328,10 +463,39 @@ msgid ""
 "\n"
 "d.close()                  # close it"
 msgstr ""
+"import shelve\n"
+"\n"
+"d = shelve.open(filename)  # open -- file may get suffix added by low-level\n"
+"                           # library\n"
+"\n"
+"d[key] = data              # store data at key (overwrites old data if\n"
+"                           # using an existing key)\n"
+"data = d[key]              # retrieve a COPY of data at key (raise KeyError\n"
+"                           # if no such key)\n"
+"del d[key]                 # delete data stored at key (raises KeyError\n"
+"                           # if no such key)\n"
+"\n"
+"flag = key in d            # true if the key exists\n"
+"klist = list(d.keys())     # a list of all existing keys (slow!)\n"
+"\n"
+"# as d was opened WITHOUT writeback=True, beware:\n"
+"d['xx'] = [0, 1, 2]        # this works as expected, but...\n"
+"d['xx'].append(3)          # *this doesn't!* -- d['xx'] is STILL [0, 1, 2]!\n"
+"\n"
+"# having opened d without writeback=True, you need to code carefully:\n"
+"temp = d['xx']             # extracts the copy\n"
+"temp.append(5)             # mutates the copy\n"
+"d['xx'] = temp             # stores the copy right back, to persist it\n"
+"\n"
+"# or, d=shelve.open(filename,writeback=True) would let you just code\n"
+"# d['xx'].append(5) and have it work as expected, BUT it would also\n"
+"# consume more memory and make the d.close() operation slower.\n"
+"\n"
+"d.close()                  # close it"
 
 #: ../../library/shelve.rst:267
 msgid "Exceptions"
-msgstr ""
+msgstr "Ausnahmen"
 
 #: ../../library/shelve.rst:271
 msgid ""
@@ -339,26 +503,32 @@ msgid ""
 "is missing in the :func:`~shelve.open`, :class:`Shelf`, :class:`BsdDbShelf` "
 "and :class:`DbfilenameShelf`."
 msgstr ""
+"Ausnahme, die ausgelöst wird, wenn "
+"bei :func:`~shelve.open`, :class:`Shelf`, :class:`BsdDbShelf` "
+"und :class:`DbfilenameShelf` eines der Argumente *deserializer* und "
+"*serializer* fehlt."
 
 #: ../../library/shelve.rst:275
 msgid "The *deserializer* and *serializer* arguments must be given together."
 msgstr ""
+"Die Argumente *deserializer* und *serializer* müssen zusammen angegeben "
+"werden."
 
 #: ../../library/shelve.rst:282
 msgid "Module :mod:`dbm`"
-msgstr ""
+msgstr "Modul :mod:`dbm`"
 
 #: ../../library/shelve.rst:283
 msgid "Generic interface to ``dbm``-style databases."
-msgstr ""
+msgstr "Generische Schnittstelle zu Datenbanken im Stil von ``dbm``."
 
 #: ../../library/shelve.rst:285
 msgid "Module :mod:`pickle`"
-msgstr ""
+msgstr "Modul :mod:`pickle`"
 
 #: ../../library/shelve.rst:286
 msgid "Object serialization used by :mod:`!shelve`."
-msgstr ""
+msgstr "Von :mod:`!shelve` verwendete Objektserialisierung."
 
 #: ../../library/shelve.rst:9 ../../library/shelve.rst:124
 msgid "module"
@@ -366,12 +536,12 @@ msgstr "Modul"
 
 #: ../../library/shelve.rst:9
 msgid "pickle"
-msgstr ""
+msgstr "pickle"
 
 #: ../../library/shelve.rst:124
 msgid "dbm.ndbm"
-msgstr ""
+msgstr "dbm.ndbm"
 
 #: ../../library/shelve.rst:124
 msgid "dbm.gnu"
-msgstr ""
+msgstr "dbm.gnu"
