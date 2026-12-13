@@ -1,15 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-12 13:49+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,11 +21,11 @@ msgstr ""
 
 #: ../../library/dataclasses.rst:2
 msgid ":mod:`!dataclasses` --- Data Classes"
-msgstr ""
+msgstr ":mod:`!dataclasses` --- Datenklassen"
 
 #: ../../library/dataclasses.rst:7
 msgid "**Source code:** :source:`Lib/dataclasses.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/dataclasses.py`"
 
 #: ../../library/dataclasses.rst:11
 msgid ""
@@ -31,12 +34,19 @@ msgid ""
 "as :meth:`~object.__init__` and :meth:`~object.__repr__` to user-defined "
 "classes.  It was originally described in :pep:`557`."
 msgstr ""
+"Dieses Modul stellt einen Dekorator und Funktionen bereit, mit denen "
+"benutzerdefinierten Klassen automatisch erzeugte :term:`spezielle Methoden "
+"<special method>` wie :meth:`~object.__init__` und :meth:`~object.__repr__` "
+"hinzugefügt werden. Es wurde ursprünglich in :pep:`557` beschrieben."
 
 #: ../../library/dataclasses.rst:16
 msgid ""
 "The member variables to use in these generated methods are defined "
 "using :pep:`526` type annotations.  For example, this code::"
 msgstr ""
+"Die Elementvariablen, die in diesen erzeugten Methoden verwendet werden, "
+"werden mit Typannotationen gemäß :pep:`526` definiert. Zum Beispiel fügt "
+"dieser Code::"
 
 #: ../../library/dataclasses.rst:19
 msgid ""
@@ -52,10 +62,21 @@ msgid ""
 "    def total_cost(self) -> float:\n"
 "        return self.unit_price * self.quantity_on_hand"
 msgstr ""
+"from dataclasses import dataclass\n"
+"\n"
+"@dataclass\n"
+"class InventoryItem:\n"
+"    \"\"\"Class for keeping track of an item in inventory.\"\"\"\n"
+"    name: str\n"
+"    unit_price: float\n"
+"    quantity_on_hand: int = 0\n"
+"\n"
+"    def total_cost(self) -> float:\n"
+"        return self.unit_price * self.quantity_on_hand"
 
 #: ../../library/dataclasses.rst:31
 msgid "will add, among other things, a :meth:`!__init__` that looks like::"
-msgstr ""
+msgstr "unter anderem eine Methode :meth:`!__init__` hinzu, die so aussieht::"
 
 #: ../../library/dataclasses.rst:33
 msgid ""
@@ -65,16 +86,24 @@ msgid ""
 "    self.unit_price = unit_price\n"
 "    self.quantity_on_hand = quantity_on_hand"
 msgstr ""
+"def __init__(self, name: str, unit_price: float, quantity_on_hand: int = "
+"0):\n"
+"    self.name = name\n"
+"    self.unit_price = unit_price\n"
+"    self.quantity_on_hand = quantity_on_hand"
 
 #: ../../library/dataclasses.rst:38
 msgid ""
 "Note that this method is automatically added to the class: it is not "
 "directly specified in the :class:`!InventoryItem` definition shown above."
 msgstr ""
+"Beachte, dass diese Methode der Klasse automatisch hinzugefügt wird: Sie ist "
+"in der oben gezeigten Definition von :class:`!InventoryItem` nicht direkt "
+"angegeben."
 
 #: ../../library/dataclasses.rst:44
 msgid "Module contents"
-msgstr ""
+msgstr "Inhalt des Moduls"
 
 #: ../../library/dataclasses.rst:48
 msgid ""
@@ -82,6 +111,9 @@ msgid ""
 "generated :term:`special methods <special method>` to classes, as described "
 "below."
 msgstr ""
+"Diese Funktion ist ein :term:`Dekorator <decorator>`, mit dem Klassen wie "
+"unten beschrieben erzeugte :term:`spezielle Methoden <special method>` "
+"hinzugefügt werden."
 
 #: ../../library/dataclasses.rst:51
 msgid ""
@@ -90,12 +122,19 @@ msgid ""
 "<variable annotation>`.  With two exceptions described below, nothing in "
 "``@dataclass`` examines the type specified in the variable annotation."
 msgstr ""
+"Der Dekorator ``@dataclass`` untersucht die Klasse, um Felder (``field``) zu "
+"finden. Ein ``field`` ist als Klassenvariable mit einer :term:`Typannotation "
+"<variable annotation>` definiert. Mit zwei unten beschriebenen Ausnahmen "
+"untersucht ``@dataclass`` den in der Variablenannotation angegebenen Typ "
+"nicht."
 
 #: ../../library/dataclasses.rst:57
 msgid ""
 "The order of the fields in all of the generated methods is the order in "
 "which they appear in the class definition."
 msgstr ""
+"Die Reihenfolge der Felder in allen erzeugten Methoden ist die Reihenfolge, "
+"in der sie in der Klassendefinition erscheinen."
 
 #: ../../library/dataclasses.rst:60
 msgid ""
@@ -105,6 +144,11 @@ msgid ""
 "decorator returns the same class that it is called on; no new class is "
 "created."
 msgstr ""
+"Der Dekorator ``@dataclass`` fügt der Klasse verschiedene, unten "
+"beschriebene „Dunder“-Methoden hinzu. Existiert eine der hinzugefügten "
+"Methoden bereits in der Klasse, hängt das Verhalten vom Parameter ab, wie "
+"unten dokumentiert. Der Dekorator gibt dieselbe Klasse zurück, auf die er "
+"angewendet wird. Es wird keine neue Klasse erzeugt."
 
 #: ../../library/dataclasses.rst:66
 msgid ""
@@ -112,6 +156,10 @@ msgid ""
 "acts as if it has the default values documented in this signature.  That is, "
 "these three uses of ``@dataclass`` are equivalent::"
 msgstr ""
+"Wird ``@dataclass`` nur als einfacher Dekorator ohne Parameter verwendet, "
+"verhält er sich so, als hätte er die in dieser Signatur dokumentierten "
+"Standardwerte. Diese drei Verwendungen von ``@dataclass`` sind also "
+"äquivalent::"
 
 #: ../../library/dataclasses.rst:71
 msgid ""
@@ -129,21 +177,38 @@ msgid ""
 "class C:\n"
 "    ..."
 msgstr ""
+"@dataclass\n"
+"class C:\n"
+"    ...\n"
+"\n"
+"@dataclass()\n"
+"class C:\n"
+"    ...\n"
+"\n"
+"@dataclass(init=True, repr=True, eq=True, order=False, unsafe_hash=False, "
+"frozen=False,\n"
+"           match_args=True, kw_only=False, slots=False, weakref_slot=False)\n"
+"class C:\n"
+"    ..."
 
 #: ../../library/dataclasses.rst:84
 msgid "The parameters to ``@dataclass`` are:"
-msgstr ""
+msgstr "Die Parameter von ``@dataclass`` sind:"
 
 #: ../../library/dataclasses.rst:86
 msgid ""
 "*init*: If true (the default), a :meth:`~object.__init__` method will be "
 "generated."
 msgstr ""
+"*init*: Ist es wahr (Standard), wird eine Methode :meth:`~object.__init__` "
+"erzeugt."
 
 #: ../../library/dataclasses.rst:89
 msgid ""
 "If the class already defines :meth:`!__init__`, this parameter is ignored."
 msgstr ""
+"Definiert die Klasse bereits :meth:`!__init__`, wird dieser Parameter "
+"ignoriert."
 
 #: ../../library/dataclasses.rst:92
 msgid ""
@@ -154,28 +219,42 @@ msgid ""
 "example: ``InventoryItem(name='widget', unit_price=3.0, "
 "quantity_on_hand=10)``."
 msgstr ""
+"*repr*: Ist es wahr (Standard), wird eine Methode :meth:`~object.__repr__` "
+"erzeugt. Der erzeugte repr-String enthält den Klassennamen sowie Name und "
+"repr jedes Felds in der Reihenfolge, in der sie in der Klasse definiert "
+"sind. Felder, die als von repr ausgeschlossen markiert sind, werden nicht "
+"einbezogen. Zum Beispiel: ``InventoryItem(name='widget', unit_price=3.0, "
+"quantity_on_hand=10)``."
 
 #: ../../library/dataclasses.rst:99
 msgid ""
 "If the class already defines :meth:`!__repr__`, this parameter is ignored."
 msgstr ""
+"Definiert die Klasse bereits :meth:`!__repr__`, wird dieser Parameter "
+"ignoriert."
 
 #: ../../library/dataclasses.rst:102
 msgid ""
 "*eq*: If true (the default), an :meth:`~object.__eq__` method will be "
 "generated."
 msgstr ""
+"*eq*: Ist es wahr (Standard), wird eine Methode :meth:`~object.__eq__` "
+"erzeugt."
 
 #: ../../library/dataclasses.rst:105
 msgid ""
 "This method compares the class by comparing each field in order. Both "
 "instances in the comparison must be of the identical type."
 msgstr ""
+"Diese Methode vergleicht die Klasse, indem sie jedes Feld der Reihe nach "
+"vergleicht. Beide Instanzen im Vergleich müssen exakt denselben Typ haben."
 
 #: ../../library/dataclasses.rst:108
 msgid ""
 "If the class already defines :meth:`!__eq__`, this parameter is ignored."
 msgstr ""
+"Definiert die Klasse bereits :meth:`!__eq__`, wird dieser Parameter "
+"ignoriert."
 
 #: ../../library/dataclasses.rst:110
 msgid ""
@@ -183,6 +262,9 @@ msgid ""
 "example, ``self.a == other.a and self.b == other.b``), rather than comparing "
 "tuples of fields as in previous versions."
 msgstr ""
+"Die erzeugte Methode ``__eq__`` vergleicht jetzt jedes Feld einzeln (zum "
+"Beispiel ``self.a == other.a and self.b == other.b``), statt wie in früheren "
+"Versionen Tupel aus Feldern zu vergleichen."
 
 #: ../../library/dataclasses.rst:115
 msgid ""
@@ -190,6 +272,9 @@ msgid ""
 "where attributes compare equal by identity but not by value (such as "
 "``float('nan')``)."
 msgstr ""
+"Diese Änderung macht den Vergleich schneller, kann aber die Ergebnisse "
+"ändern, wenn Attribute nach Identität, aber nicht nach Wert gleich sind "
+"(etwa ``float('nan')``)."
 
 #: ../../library/dataclasses.rst:119
 msgid ""
@@ -197,6 +282,9 @@ msgid ""
 "of the fields and comparing them (for example, ``(self.a, self.b) == "
 "(other.a, other.b)``)."
 msgstr ""
+"In Python 3.12 und früher wurde der Vergleich durchgeführt, indem Tupel der "
+"Felder erzeugt und verglichen wurden (zum Beispiel ``(self.a, self.b) == "
+"(other.a, other.b)``)."
 
 #: ../../library/dataclasses.rst:123
 msgid ""
@@ -207,6 +295,12 @@ msgid ""
 "comparison must be of the identical type.  If *order* is true and *eq* is "
 "false, a :exc:`ValueError` is raised."
 msgstr ""
+"*order*: Ist es wahr (Standard ist ``False``), werden die "
+"Methoden :meth:`~object.__lt__`, :meth:`~object.__le__`, :meth:`~object.__gt__` "
+"und :meth:`~object.__ge__` erzeugt. Diese vergleichen die Klasse, als wäre "
+"sie ein Tupel ihrer Felder in deren Reihenfolge. Beide Instanzen im "
+"Vergleich müssen exakt denselben Typ haben. Ist *order* wahr und *eq* "
+"falsch, wird ein :exc:`ValueError` ausgelöst."
 
 #: ../../library/dataclasses.rst:130
 msgid ""
@@ -214,6 +308,9 @@ msgid ""
 "__le__`, :meth:`!__gt__`, or :meth:`!__ge__`, then :exc:`TypeError` is "
 "raised."
 msgstr ""
+"Definiert die Klasse bereits eine der Methoden :meth:`!__lt__`, :meth:`!"
+"__le__`, :meth:`!__gt__` oder :meth:`!__ge__`, wird :exc:`TypeError` "
+"ausgelöst."
 
 #: ../../library/dataclasses.rst:134
 msgid ""
@@ -222,6 +319,11 @@ msgid ""
 "Otherwise, generate a :meth:`~object.__hash__` method according to how *eq* "
 "and *frozen* are set. The default value is ``False``."
 msgstr ""
+"*unsafe_hash*: Ist es wahr, wird ``dataclasses`` gezwungen, eine "
+"Methode :meth:`~object.__hash__` zu erzeugen, auch wenn das möglicherweise "
+"nicht sicher ist. Andernfalls wird eine Methode :meth:`~object.__hash__` "
+"abhängig davon erzeugt, wie *eq* und *frozen* gesetzt sind. Der Standardwert "
+"ist ``False``."
 
 #: ../../library/dataclasses.rst:140
 msgid ""
@@ -232,6 +334,13 @@ msgid ""
 "and behavior of :meth:`!__eq__`, and the values of the *eq* and *frozen* "
 "flags in the ``@dataclass`` decorator."
 msgstr ""
+":meth:`!__hash__` wird von der integrierten Funktion :meth:`hash` verwendet "
+"sowie beim Hinzufügen von Objekten zu Hash-basierten Sammlungen wie "
+"Dictionaries und Mengen. Das Vorhandensein von :meth:`!__hash__` impliziert, "
+"dass Instanzen der Klasse unveränderlich sind. Veränderlichkeit ist eine "
+"komplizierte Eigenschaft, die von der Absicht des Programmierers, dem "
+"Vorhandensein und Verhalten von :meth:`!__eq__` sowie den Werten der Flags "
+"*eq* und *frozen* im Dekorator ``@dataclass`` abhängt."
 
 #: ../../library/dataclasses.rst:147
 msgid ""
@@ -241,6 +350,12 @@ msgid ""
 "Setting the class attribute ``__hash__ = None`` has a specific meaning to "
 "Python, as described in the :meth:`!__hash__` documentation."
 msgstr ""
+"Standardmäßig fügt ``@dataclass`` nicht implizit eine "
+"Methode :meth:`~object.__hash__` hinzu, sofern das nicht sicher ist. Ebenso "
+"wenig fügt es eine bestehende, explizit definierte Methode :meth:`!__hash__` "
+"hinzu oder ändert sie. Das Setzen des Klassenattributs ``__hash__ = None`` "
+"hat für Python eine bestimmte Bedeutung, wie in der Dokumentation zu :meth:`!"
+"__hash__` beschrieben."
 
 #: ../../library/dataclasses.rst:153
 msgid ""
@@ -251,6 +366,13 @@ msgid ""
 "logically immutable but can still be mutated. This is a specialized use case "
 "and should be considered carefully."
 msgstr ""
+"Ist :meth:`!__hash__` nicht explizit definiert oder auf ``None`` gesetzt, "
+"*kann* ``@dataclass`` eine implizite Methode :meth:`!__hash__` hinzufügen. "
+"Obwohl nicht empfohlen, kannst du ``@dataclass`` mit ``unsafe_hash=True`` "
+"zwingen, eine Methode :meth:`!__hash__` zu erzeugen. Das kann sinnvoll sein, "
+"wenn deine Klasse logisch unveränderlich ist, aber dennoch verändert werden "
+"kann. Das ist ein spezieller Anwendungsfall und sollte sorgfältig abgewogen "
+"werden."
 
 #: ../../library/dataclasses.rst:160
 msgid ""
@@ -259,6 +381,10 @@ msgid ""
 "in your dataclass and set ``unsafe_hash=True``; this will result in "
 "a :exc:`TypeError`."
 msgstr ""
+"Hier die Regeln für das implizite Erzeugen einer Methode :meth:`!__hash__`. "
+"Beachte, dass du in deiner Datenklasse nicht gleichzeitig eine explizite "
+"Methode :meth:`!__hash__` haben und ``unsafe_hash=True`` setzen kannst. Das "
+"führt zu einem :exc:`TypeError`."
 
 #: ../../library/dataclasses.rst:165
 msgid ""
@@ -270,6 +396,13 @@ msgid ""
 "superclass will be used (if the superclass is :class:`object`, this means it "
 "will fall back to id-based hashing)."
 msgstr ""
+"Sind *eq* und *frozen* beide wahr, erzeugt ``@dataclass`` standardmäßig eine "
+"Methode :meth:`!__hash__` für dich. Ist *eq* wahr und *frozen* falsch, "
+"wird :meth:`!__hash__` auf ``None`` gesetzt und die Klasse damit als nicht "
+"hashbar markiert (was sie auch ist, da sie veränderlich ist). Ist *eq* "
+"falsch, bleibt :meth:`!__hash__` unverändert, d. h., die Methode :meth:`!"
+"__hash__` der Oberklasse wird verwendet (ist die Oberklasse :class:`object`, "
+"wird also auf Hashing anhand der id zurückgegriffen)."
 
 #: ../../library/dataclasses.rst:173
 msgid ""
@@ -277,12 +410,19 @@ msgid ""
 "generate an exception.  This emulates read-only frozen instances. See "
 "the :ref:`discussion <dataclasses-frozen>` below."
 msgstr ""
+"*frozen*: Ist es wahr (Standard ist ``False``), löst eine Zuweisung an "
+"Felder eine Ausnahme aus. Damit werden schreibgeschützte, eingefrorene "
+"Instanzen nachgebildet. Siehe die :ref:`Diskussion <dataclasses-frozen>` "
+"weiter unten."
 
 #: ../../library/dataclasses.rst:177
 msgid ""
 "If :meth:`~object.__setattr__` or :meth:`~object.__delattr__` is defined in "
 "the class and *frozen* is true, then :exc:`TypeError` is raised."
 msgstr ""
+"Ist in der Klasse :meth:`~object.__setattr__` "
+"oder :meth:`~object.__delattr__` definiert und *frozen* wahr, "
+"wird :exc:`TypeError` ausgelöst."
 
 #: ../../library/dataclasses.rst:180
 msgid ""
@@ -293,6 +433,12 @@ msgid ""
 "if :attr:`!__match_args__` is already defined in the class, then :attr:`!"
 "__match_args__` will not be generated."
 msgstr ""
+"*match_args*: Ist es wahr (Standard ist ``True``), wird das "
+"Tupel :attr:`~object.__match_args__` aus der Liste der nicht nur als "
+"Schlüsselwort zulässigen Parameter der erzeugten "
+"Methode :meth:`~object.__init__` erstellt (auch wenn :meth:`!__init__` nicht "
+"erzeugt wird, siehe oben). Ist es falsch oder ist :attr:`!__match_args__` in "
+"der Klasse bereits definiert, wird :attr:`!__match_args__` nicht erzeugt."
 
 #: ../../library/dataclasses.rst:189
 msgid ""
@@ -303,10 +449,19 @@ msgid ""
 "is called. See the :term:`parameter` glossary entry for details.  Also see "
 "the :const:`KW_ONLY` section."
 msgstr ""
+"*kw_only*: Ist es wahr (Standardwert ist ``False``), werden alle Felder als "
+"nur als Schlüsselwort zulässig markiert. Ist ein Feld als nur als "
+"Schlüsselwort zulässig markiert, hat das nur die Wirkung, dass der aus "
+"diesem Feld erzeugte Parameter von :meth:`~object.__init__` beim Aufruf "
+"von :meth:`!__init__` mit einem Schlüsselwort angegeben werden muss. Details "
+"findest du im Glossareintrag :term:`Parameter <parameter>`. Siehe auch den "
+"Abschnitt zu :const:`KW_ONLY`."
 
 #: ../../library/dataclasses.rst:197
 msgid "Keyword-only fields are not included in :attr:`!__match_args__`."
 msgstr ""
+"Nur als Schlüsselwort zulässige Felder sind nicht in :attr:`!__match_args__` "
+"enthalten."
 
 #: ../../library/dataclasses.rst:201
 msgid ""
@@ -315,6 +470,10 @@ msgid ""
 "original one. If :attr:`!__slots__` is already defined in the class, "
 "then :exc:`TypeError` is raised."
 msgstr ""
+"*slots*: Ist es wahr (Standard ist ``False``), wird das "
+"Attribut :attr:`~object.__slots__` erzeugt und statt der ursprünglichen "
+"Klasse eine neue Klasse zurückgegeben. Ist :attr:`!__slots__` in der Klasse "
+"bereits definiert, wird :exc:`TypeError` ausgelöst."
 
 #: ../../library/dataclasses.rst:207
 msgid ""
@@ -323,6 +482,11 @@ msgid ""
 "``__init_subclass__`` with no parameters or use default values as a "
 "workaround. See :gh:`91126` for full details."
 msgstr ""
+"Werden bei Verwendung von ``slots=True`` Parameter "
+"an :meth:`~object.__init_subclass__` einer Basisklasse übergeben, führt das "
+"zu einem :exc:`TypeError`. Verwende als Abhilfe entweder "
+"``__init_subclass__`` ohne Parameter oder Standardwerte. Alle Details "
+"findest du unter :gh:`91126`."
 
 #: ../../library/dataclasses.rst:215
 msgid ""
@@ -333,6 +497,13 @@ msgid ""
 "Use :func:`fields` instead. To be able to determine inherited slots, base "
 "class :attr:`!__slots__` may be any iterable, but *not* an iterator."
 msgstr ""
+"Ist ein Feldname bereits in den :attr:`!__slots__` einer Basisklasse "
+"enthalten, wird er nicht in die erzeugten :attr:`!__slots__` aufgenommen, um "
+"zu verhindern, dass sie :ref:`überschrieben werden <datamodel-note-slots>`. "
+"Verwende daher :attr:`!__slots__` nicht, um die Feldnamen einer Datenklasse "
+"abzurufen. Verwende stattdessen :func:`fields`. Damit geerbte Slots "
+"ermittelt werden können, darf :attr:`!__slots__` einer Basisklasse jedes "
+"Iterable sein, aber *kein* Iterator."
 
 #: ../../library/dataclasses.rst:225
 msgid ""
@@ -341,12 +512,18 @@ msgid ""
 "<weakref.ref>`. It is an error to specify ``weakref_slot=True`` without also "
 "specifying ``slots=True``."
 msgstr ""
+"*weakref_slot*: Ist es wahr (Standard ist ``False``), wird ein Slot namens "
+"„__weakref__“ hinzugefügt, der nötig ist, damit eine Instanz :func:`schwach "
+"referenzierbar <weakref.ref>` ist. Es ist ein Fehler, ``weakref_slot=True`` "
+"anzugeben, ohne auch ``slots=True`` anzugeben."
 
 #: ../../library/dataclasses.rst:233
 msgid ""
 "``field``\\s may optionally specify a default value, using normal Python "
 "syntax::"
 msgstr ""
+"Felder (``field``) können optional mit normaler Python-Syntax einen "
+"Standardwert angeben::"
 
 #: ../../library/dataclasses.rst:236
 msgid ""
@@ -355,16 +532,23 @@ msgid ""
 "    a: int       # 'a' has no default value\n"
 "    b: int = 0   # assign a default value for 'b'"
 msgstr ""
+"@dataclass\n"
+"class C:\n"
+"    a: int       # 'a' has no default value\n"
+"    b: int = 0   # assign a default value for 'b'"
 
 #: ../../library/dataclasses.rst:241
 msgid ""
 "In this example, both :attr:`!a` and :attr:`!b` will be included in the "
 "added :meth:`~object.__init__` method, which will be defined as::"
 msgstr ""
+"In diesem Beispiel werden sowohl :attr:`!a` als auch :attr:`!b` in die "
+"hinzugefügte Methode :meth:`~object.__init__` aufgenommen, die so definiert "
+"wird::"
 
 #: ../../library/dataclasses.rst:244
 msgid "def __init__(self, a: int, b: int = 0):"
-msgstr ""
+msgstr "def __init__(self, a: int, b: int = 0):"
 
 #: ../../library/dataclasses.rst:246
 msgid ""
@@ -372,6 +556,9 @@ msgid ""
 "field with a default value.  This is true whether this occurs in a single "
 "class, or as a result of class inheritance."
 msgstr ""
+"Folgt ein Feld ohne Standardwert auf ein Feld mit Standardwert, "
+"wird :exc:`TypeError` ausgelöst. Das gilt unabhängig davon, ob dies in einer "
+"einzelnen Klasse oder durch Klassenvererbung geschieht."
 
 #: ../../library/dataclasses.rst:252
 msgid ""
@@ -381,6 +568,11 @@ msgid ""
 "replace the default field value with a call to the provided :func:`!field` "
 "function.  For example::"
 msgstr ""
+"Für häufige und einfache Anwendungsfälle wird keine weitere Funktionalität "
+"benötigt. Es gibt aber einige Funktionen von Datenklassen, die zusätzliche "
+"Informationen pro Feld erfordern. Um diesen Bedarf zu decken, kannst du den "
+"Standardwert des Felds durch einen Aufruf der bereitgestellten "
+"Funktion :func:`!field` ersetzen. Zum Beispiel::"
 
 #: ../../library/dataclasses.rst:258
 msgid ""
@@ -391,6 +583,12 @@ msgid ""
 "c = C()\n"
 "c.mylist += [1, 2, 3]"
 msgstr ""
+"@dataclass\n"
+"class C:\n"
+"    mylist: list[int] = field(default_factory=list)\n"
+"\n"
+"c = C()\n"
+"c.mylist += [1, 2, 3]"
 
 #: ../../library/dataclasses.rst:265
 msgid ""
@@ -399,10 +597,15 @@ msgid ""
 "used because ``None`` is a valid value for some parameters with a distinct "
 "meaning.  No code should directly use the :const:`MISSING` value."
 msgstr ""
+"Wie oben gezeigt, ist der Wert :const:`MISSING` ein :class:`sentinel`-"
+"Objekt, mit dem erkannt wird, ob der Benutzer bestimmte Parameter angegeben "
+"hat. Dieser Sentinel wird verwendet, weil ``None`` für einige Parameter ein "
+"gültiger Wert mit eigener Bedeutung ist. Kein Code sollte den "
+"Wert :const:`MISSING` direkt verwenden."
 
 #: ../../library/dataclasses.rst:270
 msgid "The parameters to :func:`!field` are:"
-msgstr ""
+msgstr "Die Parameter von :func:`!field` sind:"
 
 #: ../../library/dataclasses.rst:272
 msgid ""
@@ -410,6 +613,9 @@ msgid ""
 "is needed because the :func:`!field` call itself replaces the normal "
 "position of the default value."
 msgstr ""
+"*default*: Ist er angegeben, ist das der Standardwert dieses Felds. Das ist "
+"nötig, weil der Aufruf von :func:`!field` selbst die normale Position des "
+"Standardwerts einnimmt."
 
 #: ../../library/dataclasses.rst:276
 msgid ""
@@ -419,18 +625,27 @@ msgid ""
 "discussed below.  It is an error to specify both *default* and "
 "*default_factory*."
 msgstr ""
+"*default_factory*: Ist es angegeben, muss es ein aufrufbares Objekt ohne "
+"Argumente sein, das aufgerufen wird, wenn ein Standardwert für dieses Feld "
+"benötigt wird. Unter anderem lassen sich damit Felder mit veränderlichen "
+"Standardwerten angeben, wie weiter unten besprochen. Es ist ein Fehler, "
+"sowohl *default* als auch *default_factory* anzugeben."
 
 #: ../../library/dataclasses.rst:282
 msgid ""
 "*init*: If true (the default), this field is included as a parameter to the "
 "generated :meth:`~object.__init__` method."
 msgstr ""
+"*init*: Ist es wahr (Standard), wird dieses Feld als Parameter in die "
+"erzeugte Methode :meth:`~object.__init__` aufgenommen."
 
 #: ../../library/dataclasses.rst:285
 msgid ""
 "*repr*: If true (the default), this field is included in the string returned "
 "by the generated :meth:`~object.__repr__` method."
 msgstr ""
+"*repr*: Ist es wahr (Standard), wird dieses Feld in den String aufgenommen, "
+"den die erzeugte Methode :meth:`~object.__repr__` zurückgibt."
 
 #: ../../library/dataclasses.rst:288
 msgid ""
@@ -442,6 +657,13 @@ msgid ""
 "comparisons.  Setting this value to anything other than ``None`` is "
 "discouraged."
 msgstr ""
+"*hash*: Kann ein bool oder ``None`` sein. Ist es wahr, wird dieses Feld in "
+"die erzeugte Methode :meth:`~object.__hash__` aufgenommen. Ist es falsch, "
+"wird dieses Feld von der erzeugten Methode :meth:`~object.__hash__` "
+"ausgeschlossen. Bei ``None`` (Standard) wird der Wert von *compare* "
+"verwendet: Das wäre normalerweise das erwartete Verhalten, da ein Feld in "
+"den Hash einbezogen werden sollte, wenn es für Vergleiche verwendet wird. "
+"Von einem anderen Wert als ``None`` wird abgeraten."
 
 #: ../../library/dataclasses.rst:296
 msgid ""
@@ -451,6 +673,11 @@ msgid ""
 "hash value.  Even if a field is excluded from the hash, it will still be "
 "used for comparisons."
 msgstr ""
+"Ein möglicher Grund, ``hash=False``, aber ``compare=True`` zu setzen, wäre, "
+"dass die Berechnung eines Hash-Werts für ein Feld aufwendig ist, das Feld "
+"für Gleichheitstests benötigt wird und andere Felder zum Hash-Wert des Typs "
+"beitragen. Auch wenn ein Feld vom Hash ausgeschlossen ist, wird es weiterhin "
+"für Vergleiche verwendet."
 
 #: ../../library/dataclasses.rst:302
 msgid ""
@@ -458,6 +685,9 @@ msgid ""
 "equality and comparison methods "
 "(:meth:`~object.__eq__`, :meth:`~object.__gt__`, et al.)."
 msgstr ""
+"*compare*: Ist es wahr (Standard), wird dieses Feld in die erzeugten "
+"Gleichheits- und Vergleichsmethoden "
+"(:meth:`~object.__eq__`, :meth:`~object.__gt__` usw.) aufgenommen."
 
 #: ../../library/dataclasses.rst:306
 msgid ""
@@ -468,20 +698,32 @@ msgid ""
 "mechanism. Multiple third-parties can each have their own key, to use as a "
 "namespace in the metadata."
 msgstr ""
+"*metadata*: Kann ein Mapping oder ``None`` sein. ``None`` wird als leeres "
+"dict behandelt. Dieser Wert wird in :func:`~types.MappingProxyType` "
+"eingepackt, um ihn schreibgeschützt zu machen, und im :class:`Field`-Objekt "
+"bereitgestellt. Datenklassen verwenden ihn überhaupt nicht. Er dient als "
+"Erweiterungsmechanismus für Drittanbieter. Mehrere Drittanbieter können "
+"jeweils einen eigenen Schlüssel haben, der als Namensraum in den Metadaten "
+"dient."
 
 #: ../../library/dataclasses.rst:314
 msgid ""
 "*kw_only*: If true, this field will be marked as keyword-only. This is used "
 "when the generated :meth:`~object.__init__` method's parameters are computed."
 msgstr ""
+"*kw_only*: Ist es wahr, wird dieses Feld als nur als Schlüsselwort zulässig "
+"markiert. Das wird verwendet, wenn die Parameter der erzeugten "
+"Methode :meth:`~object.__init__` berechnet werden."
 
 #: ../../library/dataclasses.rst:318
 msgid "Keyword-only fields are also not included in :attr:`!__match_args__`."
 msgstr ""
+"Nur als Schlüsselwort zulässige Felder sind auch nicht in :attr:`!"
+"__match_args__` enthalten."
 
 #: ../../library/dataclasses.rst:322
 msgid "*doc*: optional docstring for this field."
-msgstr ""
+msgstr "*doc*: optionaler Docstring für dieses Feld."
 
 #: ../../library/dataclasses.rst:326
 msgid ""
@@ -493,6 +735,13 @@ msgid ""
 "fields, just as if the default value itself were specified.  For example, "
 "after::"
 msgstr ""
+"Wird der Standardwert eines Felds durch einen Aufruf von :func:`!field` "
+"angegeben, wird das Klassenattribut für dieses Feld durch den angegebenen "
+"Wert *default* ersetzt. Ist *default* nicht angegeben, wird das "
+"Klassenattribut gelöscht. Die Absicht ist, dass nach der Ausführung des "
+"Dekorators :deco:`dataclass` alle Klassenattribute die Standardwerte der "
+"Felder enthalten, so als wäre der Standardwert selbst angegeben worden. Zum "
+"Beispiel nach::"
 
 #: ../../library/dataclasses.rst:335
 msgid ""
@@ -503,6 +752,12 @@ msgid ""
 "    z: int = field(repr=False, default=10)\n"
 "    t: int = 20"
 msgstr ""
+"@dataclass\n"
+"class C:\n"
+"    x: int\n"
+"    y: int = field(repr=False)\n"
+"    z: int = field(repr=False, default=10)\n"
+"    t: int = 20"
 
 #: ../../library/dataclasses.rst:342
 msgid ""
@@ -510,12 +765,17 @@ msgid ""
 "C.t` will be ``20``, and the class attributes :attr:`!C.x` and :attr:`!C.y` "
 "will not be set."
 msgstr ""
+"Das Klassenattribut :attr:`!C.z` ist ``10``, das Klassenattribut :attr:`!"
+"C.t` ist ``20``, und die Klassenattribute :attr:`!C.x` und :attr:`!C.y` "
+"werden nicht gesetzt."
 
 #: ../../library/dataclasses.rst:346
 msgid ""
 "If *metadata* is ``None``, use an empty :class:`frozendict`, instead of "
 "a :func:`~types.MappingProxyType` of an empty :class:`dict`."
 msgstr ""
+"Ist *metadata* ``None``, wird ein leeres :class:`frozendict` verwendet statt "
+"eines :func:`~types.MappingProxyType` eines leeren :class:`dict`."
 
 #: ../../library/dataclasses.rst:352
 msgid ""
@@ -524,14 +784,18 @@ msgid ""
 "method (see below).  Users should never instantiate a :class:`!Field` object "
 "directly.  Its documented attributes are:"
 msgstr ""
+":class:`!Field`-Objekte beschreiben jedes definierte Feld. Diese Objekte "
+"werden intern erzeugt und von der Methode :func:`fields` auf Modulebene "
+"zurückgegeben (siehe unten). Benutzer sollten ein :class:`!Field`-Objekt nie "
+"direkt instanziieren. Seine dokumentierten Attribute sind:"
 
 #: ../../library/dataclasses.rst:357
 msgid ":attr:`!name`: The name of the field."
-msgstr ""
+msgstr ":attr:`!name`: Der Name des Felds."
 
 #: ../../library/dataclasses.rst:358
 msgid ":attr:`!type`: The type of the field."
-msgstr ""
+msgstr ":attr:`!type`: Der Typ des Felds."
 
 #: ../../library/dataclasses.rst:359
 msgid ""
@@ -540,12 +804,18 @@ msgid ""
 "kw_only` have the identical meaning and values as they do in "
 "the :func:`field` function."
 msgstr ""
+":attr:`!default`, :attr:`!default_factory`, :attr:`!init`, :attr:`!"
+"repr`, :attr:`!hash`, :attr:`!compare`, :attr:`!metadata` und :attr:`!"
+"kw_only` haben genau dieselbe Bedeutung und dieselben Werte wie in der "
+"Funktion :func:`field`."
 
 #: ../../library/dataclasses.rst:363
 msgid ""
 "Other attributes may exist, but they are private and must not be inspected "
 "or relied on."
 msgstr ""
+"Es können weitere Attribute existieren, diese sind aber privat und dürfen "
+"nicht untersucht oder vorausgesetzt werden."
 
 #: ../../library/dataclasses.rst:368
 msgid ""
@@ -555,6 +825,12 @@ msgid ""
 "the :func:`fields` function nor used in any way except adding them as "
 "parameters to :meth:`~object.__init__` and an optional :meth:`__post_init__`."
 msgstr ""
+"Typannotationen ``InitVar[T]`` beschreiben Variablen, die :ref:`nur für die "
+"Initialisierung <dataclasses-init-only-variables>` dienen. Mit :class:`!"
+"InitVar` annotierte Felder gelten als Pseudofelder und werden daher weder "
+"von der Funktion :func:`fields` zurückgegeben noch auf andere Weise "
+"verwendet, außer dass sie als Parameter zu :meth:`~object.__init__` und "
+"einer optionalen Methode :meth:`__post_init__` hinzugefügt werden."
 
 #: ../../library/dataclasses.rst:377
 msgid ""
@@ -563,6 +839,11 @@ msgid ""
 "Raises :exc:`TypeError` if not passed a dataclass or instance of one. Does "
 "not return pseudo-fields which are ``ClassVar`` or ``InitVar``."
 msgstr ""
+"Gibt ein Tupel von :class:`Field`-Objekten zurück, die die Felder dieser "
+"Datenklasse definieren. Akzeptiert entweder eine Datenklasse oder eine "
+"Instanz einer Datenklasse. Löst :exc:`TypeError` aus, wenn weder eine "
+"Datenklasse noch eine Instanz davon übergeben wird. Gibt keine Pseudofelder "
+"zurück, die ``ClassVar`` oder ``InitVar`` sind."
 
 #: ../../library/dataclasses.rst:384
 msgid ""
@@ -571,10 +852,17 @@ msgid ""
 "``name: value`` pairs.  dataclasses, dicts, frozendicts, lists, and tuples "
 "are recursed into.  Other objects are copied with :func:`copy.deepcopy`."
 msgstr ""
+"Wandelt die Datenklasse *obj* in ein dict um (mithilfe der Factory-Funktion "
+"*dict_factory*). Jede Datenklasse wird in ein dict ihrer Felder als ``name: "
+"value``-Paare umgewandelt. In Datenklassen, Dictionaries, frozendicts, "
+"Listen und Tupel wird rekursiv abgestiegen. Andere Objekte werden "
+"mit :func:`copy.deepcopy` kopiert."
 
 #: ../../library/dataclasses.rst:390
 msgid "Example of using :func:`!asdict` on nested dataclasses::"
 msgstr ""
+"Beispiel für die Verwendung von :func:`!asdict` mit verschachtelten "
+"Datenklassen::"
 
 #: ../../library/dataclasses.rst:392
 msgid ""
@@ -593,19 +881,37 @@ msgid ""
 "c = C([Point(0, 0), Point(10, 4)])\n"
 "assert asdict(c) == {'mylist': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}"
 msgstr ""
+"@dataclass\n"
+"class Point:\n"
+"     x: int\n"
+"     y: int\n"
+"\n"
+"@dataclass\n"
+"class C:\n"
+"     mylist: list[Point]\n"
+"\n"
+"p = Point(10, 20)\n"
+"assert asdict(p) == {'x': 10, 'y': 20}\n"
+"\n"
+"c = C([Point(0, 0), Point(10, 4)])\n"
+"assert asdict(c) == {'mylist': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}"
 
 #: ../../library/dataclasses.rst:407 ../../library/dataclasses.rst:427
 msgid "To create a shallow copy, the following workaround may be used::"
 msgstr ""
+"Um eine flache Kopie zu erzeugen, kann folgende Umgehungslösung verwendet "
+"werden::"
 
 #: ../../library/dataclasses.rst:409
 msgid "{field.name: getattr(obj, field.name) for field in fields(obj)}"
-msgstr ""
+msgstr "{field.name: getattr(obj, field.name) for field in fields(obj)}"
 
 #: ../../library/dataclasses.rst:411
 msgid ""
 ":func:`!asdict` raises :exc:`TypeError` if *obj* is not a dataclass instance."
 msgstr ""
+":func:`!asdict` löst :exc:`TypeError` aus, wenn *obj* keine Instanz einer "
+"Datenklasse ist."
 
 #: ../../library/dataclasses.rst:416
 msgid ""
@@ -614,26 +920,35 @@ msgid ""
 "values.  dataclasses, dicts, frozendicts, lists, and tuples are recursed "
 "into. Other objects are copied with :func:`copy.deepcopy`."
 msgstr ""
+"Wandelt die Datenklasse *obj* in ein Tupel um (mithilfe der Factory-Funktion "
+"*tuple_factory*). Jede Datenklasse wird in ein Tupel ihrer Feldwerte "
+"umgewandelt. In Datenklassen, Dictionaries, frozendicts, Listen und Tupel "
+"wird rekursiv abgestiegen. Andere Objekte werden mit :func:`copy.deepcopy` "
+"kopiert."
 
 #: ../../library/dataclasses.rst:422
 msgid "Continuing from the previous example::"
-msgstr ""
+msgstr "Fortsetzung des vorherigen Beispiels::"
 
 #: ../../library/dataclasses.rst:424
 msgid ""
 "assert astuple(p) == (10, 20)\n"
 "assert astuple(c) == ([(0, 0), (10, 4)],)"
 msgstr ""
+"assert astuple(p) == (10, 20)\n"
+"assert astuple(c) == ([(0, 0), (10, 4)],)"
 
 #: ../../library/dataclasses.rst:429
 msgid "tuple(getattr(obj, field.name) for field in dataclasses.fields(obj))"
-msgstr ""
+msgstr "tuple(getattr(obj, field.name) for field in dataclasses.fields(obj))"
 
 #: ../../library/dataclasses.rst:431
 msgid ""
 ":func:`!astuple` raises :exc:`TypeError` if *obj* is not a dataclass "
 "instance."
 msgstr ""
+":func:`!astuple` löst :exc:`TypeError` aus, wenn *obj* keine Instanz einer "
+"Datenklasse ist."
 
 #: ../../library/dataclasses.rst:436
 msgid ""
@@ -646,12 +961,24 @@ msgid ""
 "*slots*, and *weakref_slot* have the same meaning as they do "
 "in :deco:`dataclass`."
 msgstr ""
+"Erzeugt eine neue Datenklasse mit dem Namen *cls_name*, den in *fields* "
+"definierten Feldern und den in *bases* angegebenen Basisklassen, "
+"initialisiert mit dem in *namespace* angegebenen Namensraum. *fields* ist "
+"ein Iterable, dessen Elemente jeweils ``name``, ``(name, type)`` oder "
+"``(name, type, Field)`` sind. Ist nur ``name`` angegeben, "
+"wird :data:`typing.Any` als ``type`` verwendet. Die Werte von *init*, "
+"*repr*, *eq*, *order*, *unsafe_hash*, *frozen*, *match_args*, *kw_only*, "
+"*slots* und *weakref_slot* haben dieselbe Bedeutung wie "
+"bei :deco:`dataclass`."
 
 #: ../../library/dataclasses.rst:446
 msgid ""
 "If *module* is defined, the :attr:`!__module__` attribute of the dataclass "
 "is set to that value. By default, it is set to the module name of the caller."
 msgstr ""
+"Ist *module* angegeben, wird das Attribut :attr:`!__module__` der "
+"Datenklasse auf diesen Wert gesetzt. Standardmäßig wird es auf den "
+"Modulnamen des Aufrufers gesetzt."
 
 #: ../../library/dataclasses.rst:450
 msgid ""
@@ -660,6 +987,10 @@ msgid ""
 "keyword arguments as :deco:`dataclass`. By default, the :deco:`dataclass` "
 "function is used."
 msgstr ""
+"Der Parameter *decorator* ist ein aufrufbares Objekt, mit dem die "
+"Datenklasse erzeugt wird. Es sollte das Klassenobjekt als erstes Argument "
+"sowie dieselben Schlüsselwortargumente wie :deco:`dataclass` nehmen. "
+"Standardmäßig wird die Funktion :deco:`dataclass` verwendet."
 
 #: ../../library/dataclasses.rst:455
 msgid ""
@@ -668,6 +999,12 @@ msgid ""
 "the :deco:`dataclass` function to convert that class to a dataclass.  This "
 "function is provided as a convenience.  For example::"
 msgstr ""
+"Diese Funktion ist nicht unbedingt erforderlich, denn jeder Python-"
+"Mechanismus zum Erzeugen einer neuen Klasse "
+"mit :attr:`~object.__annotations__` kann anschließend die "
+"Funktion :deco:`dataclass` anwenden, um diese Klasse in eine Datenklasse "
+"umzuwandeln. Diese Funktion wird der Bequemlichkeit halber bereitgestellt. "
+"Zum Beispiel::"
 
 #: ../../library/dataclasses.rst:461
 msgid ""
@@ -677,10 +1014,15 @@ msgid ""
 "                    ('z', int, field(default=5))],\n"
 "                   namespace={'add_one': lambda self: self.x + 1})"
 msgstr ""
+"C = make_dataclass('C',\n"
+"                   [('x', int),\n"
+"                     'y',\n"
+"                    ('z', int, field(default=5))],\n"
+"                   namespace={'add_one': lambda self: self.x + 1})"
 
 #: ../../library/dataclasses.rst:467
 msgid "Is equivalent to::"
-msgstr ""
+msgstr "Ist äquivalent zu::"
 
 #: ../../library/dataclasses.rst:469
 msgid ""
@@ -693,10 +1035,18 @@ msgid ""
 "    def add_one(self):\n"
 "        return self.x + 1"
 msgstr ""
+"@dataclass\n"
+"class C:\n"
+"    x: int\n"
+"    y: 'typing.Any'\n"
+"    z: int = 5\n"
+"\n"
+"    def add_one(self):\n"
+"        return self.x + 1"
 
 #: ../../library/dataclasses.rst:478
 msgid "Added the *decorator* parameter."
-msgstr ""
+msgstr "Der Parameter *decorator* wurde hinzugefügt."
 
 #: ../../library/dataclasses.rst:483
 msgid ""
@@ -705,6 +1055,10 @@ msgid ""
 "keys in *changes* are not field names of the given dataclass, "
 "raises :exc:`TypeError`."
 msgstr ""
+"Erzeugt ein neues Objekt desselben Typs wie *obj* und ersetzt dabei Felder "
+"durch Werte aus *changes*. Ist *obj* keine Datenklasse, "
+"wird :exc:`TypeError` ausgelöst. Sind Schlüssel in *changes* keine Feldnamen "
+"der angegebenen Datenklasse, wird :exc:`TypeError` ausgelöst."
 
 #: ../../library/dataclasses.rst:488
 msgid ""
@@ -712,6 +1066,10 @@ msgid ""
 "method of the dataclass.  This ensures that :meth:`__post_init__`, if "
 "present, is also called."
 msgstr ""
+"Das neu zurückgegebene Objekt wird durch Aufruf der "
+"Methode :meth:`~object.__init__` der Datenklasse erzeugt. Dadurch wird "
+"sichergestellt, dass auch :meth:`__post_init__` aufgerufen wird, sofern "
+"vorhanden."
 
 #: ../../library/dataclasses.rst:492
 msgid ""
@@ -719,12 +1077,17 @@ msgid ""
 "on the call to :func:`!replace` so that they can be passed to :meth:`!"
 "__init__` and :meth:`__post_init__`."
 msgstr ""
+"Init-only-Variablen ohne Standardwerte müssen, falls vorhanden, beim Aufruf "
+"von :func:`!replace` angegeben werden, damit sie an :meth:`!__init__` "
+"und :meth:`__post_init__` übergeben werden können."
 
 #: ../../library/dataclasses.rst:496
 msgid ""
 "It is an error for *changes* to contain any fields that are defined as "
 "having ``init=False``.  A :exc:`ValueError` will be raised in this case."
 msgstr ""
+"Es ist ein Fehler, wenn *changes* Felder enthält, die mit ``init=False`` "
+"definiert sind. In diesem Fall wird ein :exc:`ValueError` ausgelöst."
 
 #: ../../library/dataclasses.rst:500
 msgid ""
@@ -736,12 +1099,22 @@ msgid ""
 "perhaps a custom :func:`!replace` (or similarly named) method which handles "
 "instance copying."
 msgstr ""
+"Sei gewarnt, wie Felder mit ``init=False`` bei einem Aufruf von :func:`!"
+"replace` funktionieren. Sie werden nicht aus dem Quellobjekt kopiert, "
+"sondern in :meth:`__post_init__` initialisiert, falls sie überhaupt "
+"initialisiert werden. Es wird erwartet, dass Felder mit ``init=False`` nur "
+"selten und mit Bedacht verwendet werden. Werden sie verwendet, kann es "
+"sinnvoll sein, alternative Klassenkonstruktoren oder eine eigene "
+"Methode :func:`!replace` (oder eine ähnlich benannte) zu haben, die das "
+"Kopieren von Instanzen übernimmt."
 
 #: ../../library/dataclasses.rst:509
 msgid ""
 "Dataclass instances are also supported by generic "
 "function :func:`copy.replace`."
 msgstr ""
+"Instanzen von Datenklassen werden auch von der generischen "
+"Funktion :func:`copy.replace` unterstützt."
 
 #: ../../library/dataclasses.rst:513
 msgid ""
@@ -749,6 +1122,9 @@ msgid ""
 "dataclass, but not including :ref:`generic aliases <types-genericalias>`) or "
 "an instance of one, otherwise return ``False``."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Parameter eine Datenklasse (einschließlich "
+"Unterklassen einer Datenklasse, aber ohne :ref:`generische Aliase <types-"
+"genericalias>`) oder eine Instanz davon ist, andernfalls ``False``."
 
 #: ../../library/dataclasses.rst:517
 msgid ""
@@ -756,21 +1132,28 @@ msgid ""
 "dataclass itself), then add a further check for ``not isinstance(obj, "
 "type)``::"
 msgstr ""
+"Musst du wissen, ob eine Klasse eine Instanz einer Datenklasse ist (und "
+"nicht selbst eine Datenklasse), füge eine weitere Prüfung auf ``not "
+"isinstance(obj, type)`` hinzu::"
 
 #: ../../library/dataclasses.rst:521
 msgid ""
 "def is_dataclass_instance(obj):\n"
 "    return is_dataclass(obj) and not isinstance(obj, type)"
 msgstr ""
+"def is_dataclass_instance(obj):\n"
+"    return is_dataclass(obj) and not isinstance(obj, type)"
 
 #: ../../library/dataclasses.rst:526
 msgid ""
 "A :class:`sentinel` object signifying a missing default or *default_factory*."
 msgstr ""
+"Ein :class:`sentinel`-Objekt, das einen fehlenden Standardwert oder eine "
+"fehlende *default_factory* kennzeichnet."
 
 #: ../../library/dataclasses.rst:528
 msgid ":const:`!MISSING` is now a :class:`sentinel` object."
-msgstr ""
+msgstr ":const:`!MISSING` ist jetzt ein :class:`sentinel`-Objekt."
 
 #: ../../library/dataclasses.rst:533
 msgid ""
@@ -782,12 +1165,22 @@ msgid ""
 "signify :meth:`~object.__init__` parameters that must be specified as "
 "keywords when the class is instantiated."
 msgstr ""
+"Ein :class:`sentinel`-Objekt, das als Typannotation verwendet wird. Alle "
+"Felder nach einem Pseudofeld vom Typ :const:`!KW_ONLY` werden als nur als "
+"Schlüsselwort zulässige Felder markiert. Beachte, dass ein Pseudofeld vom "
+"Typ :const:`!KW_ONLY` ansonsten völlig ignoriert wird. Das gilt auch für den "
+"Namen eines solchen Felds. Konventionell wird für ein :const:`!KW_ONLY`-Feld "
+"der Name ``_`` verwendet. Nur als Schlüsselwort zulässige Felder "
+"kennzeichnen Parameter von :meth:`~object.__init__`, die beim Instanziieren "
+"der Klasse als Schlüsselwörter angegeben werden müssen."
 
 #: ../../library/dataclasses.rst:542
 msgid ""
 "In this example, the fields ``y`` and ``z`` will be marked as keyword-only "
 "fields::"
 msgstr ""
+"In diesem Beispiel werden die Felder ``y`` und ``z`` als nur als "
+"Schlüsselwort zulässige Felder markiert::"
 
 #: ../../library/dataclasses.rst:544
 msgid ""
@@ -800,16 +1193,26 @@ msgid ""
 "\n"
 "p = Point(0, y=1.5, z=2.0)"
 msgstr ""
+"@dataclass\n"
+"class Point:\n"
+"    x: float\n"
+"    _: KW_ONLY\n"
+"    y: float\n"
+"    z: float\n"
+"\n"
+"p = Point(0, y=1.5, z=2.0)"
 
 #: ../../library/dataclasses.rst:553
 msgid ""
 "In a single dataclass, it is an error to specify more than one field whose "
 "type is :const:`!KW_ONLY`."
 msgstr ""
+"In einer einzelnen Datenklasse ist es ein Fehler, mehr als ein Feld mit dem "
+"Typ :const:`!KW_ONLY` anzugeben."
 
 #: ../../library/dataclasses.rst:558
 msgid ":const:`!KW_ONLY` is now a :class:`sentinel` object."
-msgstr ""
+msgstr ":const:`!KW_ONLY` ist jetzt ein :class:`sentinel`-Objekt."
 
 #: ../../library/dataclasses.rst:563
 msgid ""
@@ -817,10 +1220,14 @@ msgid ""
 "or :meth:`~object.__delattr__` is called on a dataclass which was defined "
 "with ``frozen=True``. It is a subclass of :exc:`AttributeError`."
 msgstr ""
+"Wird ausgelöst, wenn eine implizit definierte "
+"Methode :meth:`~object.__setattr__` oder :meth:`~object.__delattr__` auf "
+"einer mit ``frozen=True`` definierten Datenklasse aufgerufen wird. Sie ist "
+"eine Unterklasse von :exc:`AttributeError`."
 
 #: ../../library/dataclasses.rst:570
 msgid "Post-init processing"
-msgstr ""
+msgstr "Verarbeitung nach der Initialisierung"
 
 #: ../../library/dataclasses.rst:574
 msgid ""
@@ -831,12 +1238,20 @@ msgid ""
 "no :meth:`!__init__` method is generated, then :meth:`!__post_init__` will "
 "not automatically be called."
 msgstr ""
+"Ist sie in der Klasse definiert, wird sie von der erzeugten "
+"Methode :meth:`~object.__init__` aufgerufen, normalerweise als :meth:`!"
+"self.__post_init__`. Sind aber ``InitVar``-Felder definiert, werden diese "
+"ebenfalls an :meth:`!__post_init__` übergeben, und zwar in der Reihenfolge, "
+"in der sie in der Klasse definiert sind. Wird keine Methode :meth:`!"
+"__init__` erzeugt, wird :meth:`!__post_init__` nicht automatisch aufgerufen."
 
 #: ../../library/dataclasses.rst:581
 msgid ""
 "Among other uses, this allows for initializing field values that depend on "
 "one or more other fields.  For example::"
 msgstr ""
+"Unter anderem lassen sich damit Feldwerte initialisieren, die von einem oder "
+"mehreren anderen Feldern abhängen. Zum Beispiel::"
 
 #: ../../library/dataclasses.rst:584
 msgid ""
@@ -849,6 +1264,14 @@ msgid ""
 "    def __post_init__(self):\n"
 "        self.c = self.a + self.b"
 msgstr ""
+"@dataclass\n"
+"class C:\n"
+"    a: float\n"
+"    b: float\n"
+"    c: float = field(init=False)\n"
+"\n"
+"    def __post_init__(self):\n"
+"        self.c = self.a + self.b"
 
 #: ../../library/dataclasses.rst:593
 msgid ""
@@ -857,6 +1280,10 @@ msgid ""
 "__init__` method that has to be called, it is common to call this method in "
 "a :meth:`__post_init__` method::"
 msgstr ""
+"Die von :deco:`dataclass` erzeugte Methode :meth:`~object.__init__` ruft die "
+"Methoden :meth:`!__init__` der Basisklassen nicht auf. Hat die Basisklasse "
+"eine Methode :meth:`!__init__`, die aufgerufen werden muss, ruft man diese "
+"üblicherweise in einer Methode :meth:`__post_init__` auf::"
 
 #: ../../library/dataclasses.rst:598
 msgid ""
@@ -872,6 +1299,17 @@ msgid ""
 "    def __post_init__(self):\n"
 "        super().__init__(self.side, self.side)"
 msgstr ""
+"class Rectangle:\n"
+"    def __init__(self, height, width):\n"
+"        self.height = height\n"
+"        self.width = width\n"
+"\n"
+"@dataclass\n"
+"class Square(Rectangle):\n"
+"    side: float\n"
+"\n"
+"    def __post_init__(self):\n"
+"        super().__init__(self.side, self.side)"
 
 #: ../../library/dataclasses.rst:610
 msgid ""
@@ -879,6 +1317,10 @@ msgid ""
 "methods don't need to be called, since the derived dataclass will take care "
 "of initializing all fields of any base class that is a dataclass itself."
 msgstr ""
+"Beachte aber, dass die von Datenklassen erzeugten Methoden :meth:`!__init__` "
+"im Allgemeinen nicht aufgerufen werden müssen, da die abgeleitete "
+"Datenklasse sich um die Initialisierung aller Felder jeder Basisklasse "
+"kümmert, die selbst eine Datenklasse ist."
 
 #: ../../library/dataclasses.rst:614
 msgid ""
@@ -886,10 +1328,13 @@ msgid ""
 "to :meth:`!__post_init__`.  Also see the warning about how :func:`replace` "
 "handles ``init=False`` fields."
 msgstr ""
+"Möglichkeiten, Parameter an :meth:`!__post_init__` zu übergeben, findest du "
+"im Abschnitt zu Init-only-Variablen weiter unten. Siehe auch die Warnung "
+"dazu, wie :func:`replace` Felder mit ``init=False`` behandelt."
 
 #: ../../library/dataclasses.rst:621
 msgid "Class variables"
-msgstr ""
+msgstr "Klassenvariablen"
 
 #: ../../library/dataclasses.rst:623
 msgid ""
@@ -901,10 +1346,17 @@ msgid ""
 "Such ``ClassVar`` pseudo-fields are not returned by the module-"
 "level :func:`fields` function."
 msgstr ""
+"Eine der wenigen Stellen, an denen :deco:`dataclass` tatsächlich den Typ "
+"eines Felds untersucht, ist die Feststellung, ob ein Feld eine "
+"Klassenvariable gemäß :pep:`526` ist. Dazu wird geprüft, ob der Typ des "
+"Felds :data:`typing.ClassVar` ist. Ist ein Feld eine ``ClassVar``, wird es "
+"nicht als Feld berücksichtigt und von den Mechanismen der Datenklassen "
+"ignoriert. Solche ``ClassVar``-Pseudofelder werden von der "
+"Funktion :func:`fields` auf Modulebene nicht zurückgegeben."
 
 #: ../../library/dataclasses.rst:634
 msgid "Init-only variables"
-msgstr ""
+msgstr "Init-only-Variablen"
 
 #: ../../library/dataclasses.rst:636
 msgid ""
@@ -918,12 +1370,23 @@ msgid ""
 "optional :meth:`__post_init__` method.  They are not otherwise used by "
 "dataclasses."
 msgstr ""
+"Eine weitere Stelle, an der :deco:`dataclass` eine Typannotation untersucht, "
+"ist die Feststellung, ob ein Feld eine Init-only-Variable ist. Dazu wird "
+"geprüft, ob der Typ eines Felds vom Typ :class:`InitVar` ist. Ist ein Feld "
+"eine :class:`InitVar`, gilt es als Pseudofeld, das Init-only-Feld genannt "
+"wird. Da es kein echtes Feld ist, wird es von der Funktion :func:`fields` "
+"auf Modulebene nicht zurückgegeben. Init-only-Felder werden als Parameter "
+"zur erzeugten Methode :meth:`~object.__init__` hinzugefügt und an die "
+"optionale Methode :meth:`__post_init__` übergeben. Ansonsten werden sie von "
+"Datenklassen nicht verwendet."
 
 #: ../../library/dataclasses.rst:646
 msgid ""
 "For example, suppose a field will be initialized from a database, if a value "
 "is not provided when creating the class::"
 msgstr ""
+"Angenommen, ein Feld soll aus einer Datenbank initialisiert werden, wenn "
+"beim Erzeugen der Klasse kein Wert angegeben wird::"
 
 #: ../../library/dataclasses.rst:649
 msgid ""
@@ -939,16 +1402,29 @@ msgid ""
 "\n"
 "c = C(10, database=my_database)"
 msgstr ""
+"@dataclass\n"
+"class C:\n"
+"    i: int\n"
+"    j: int | None = None\n"
+"    database: InitVar[DatabaseType | None] = None\n"
+"\n"
+"    def __post_init__(self, database):\n"
+"        if self.j is None and database is not None:\n"
+"            self.j = database.lookup('j')\n"
+"\n"
+"c = C(10, database=my_database)"
 
 #: ../../library/dataclasses.rst:661
 msgid ""
 "In this case, :func:`fields` will return :class:`Field` objects for :attr:`!"
 "i` and :attr:`!j`, but not for :attr:`!database`."
 msgstr ""
+"In diesem Fall gibt :func:`fields` :class:`Field`-Objekte für :attr:`!i` "
+"und :attr:`!j` zurück, aber nicht für :attr:`!database`."
 
 #: ../../library/dataclasses.rst:667
 msgid "Frozen instances"
-msgstr ""
+msgstr "Eingefrorene Instanzen"
 
 #: ../../library/dataclasses.rst:669
 msgid ""
@@ -959,6 +1435,12 @@ msgid ""
 "the class.  These methods will raise a :exc:`FrozenInstanceError` when "
 "invoked."
 msgstr ""
+"Es ist nicht möglich, wirklich unveränderliche Python-Objekte zu erzeugen. "
+"Indem du ``frozen=True`` an den Dekorator :deco:`dataclass` übergibst, "
+"kannst du Unveränderlichkeit aber nachbilden. In diesem Fall fügen "
+"Datenklassen der Klasse die Methoden :meth:`~object.__setattr__` "
+"und :meth:`~object.__delattr__` hinzu. Diese Methoden lösen beim Aufruf "
+"eine :exc:`FrozenInstanceError` aus."
 
 #: ../../library/dataclasses.rst:675
 msgid ""
@@ -966,6 +1448,10 @@ msgid ""
 "``frozen=True``: :meth:`~object.__init__` cannot use simple assignment to "
 "initialize fields, and must use :meth:`!object.__setattr__`."
 msgstr ""
+"Bei Verwendung von ``frozen=True`` gibt es einen winzigen "
+"Leistungsnachteil: :meth:`~object.__init__` kann keine einfache Zuweisung "
+"zum Initialisieren von Feldern verwenden und muss :meth:`!"
+"object.__setattr__` verwenden."
 
 #: ../../library/dataclasses.rst:684
 msgid "Inheritance"
@@ -982,6 +1468,15 @@ msgid ""
 "ordered mapping of fields.  Because the fields are in insertion order, "
 "derived classes override base classes.  An example::"
 msgstr ""
+"Wird die Datenklasse vom Dekorator :deco:`dataclass` erzeugt, durchläuft er "
+"alle Basisklassen der Klasse in umgekehrter MRO (also beginnend "
+"bei :class:`object`) und fügt für jede gefundene Datenklasse die Felder "
+"dieser Basisklasse zu einem geordneten Mapping von Feldern hinzu. Nachdem "
+"alle Felder der Basisklassen hinzugefügt sind, fügt er seine eigenen Felder "
+"zu dem geordneten Mapping hinzu. Alle erzeugten Methoden verwenden dieses "
+"kombinierte, berechnete geordnete Mapping von Feldern. Da die Felder in "
+"Einfügereihenfolge vorliegen, überschreiben abgeleitete Klassen "
+"Basisklassen. Ein Beispiel::"
 
 #: ../../library/dataclasses.rst:696
 msgid ""
@@ -995,6 +1490,15 @@ msgid ""
 "    z: int = 10\n"
 "    x: int = 15"
 msgstr ""
+"@dataclass\n"
+"class Base:\n"
+"    x: Any = 15.0\n"
+"    y: int = 0\n"
+"\n"
+"@dataclass\n"
+"class C(Base):\n"
+"    z: int = 10\n"
+"    x: int = 15"
 
 #: ../../library/dataclasses.rst:706
 msgid ""
@@ -1002,20 +1506,25 @@ msgid ""
 "The final type of :attr:`!x` is :class:`int`, as specified in class :class:`!"
 "C`."
 msgstr ""
+"Die endgültige Liste der Felder ist in dieser Reihenfolge :attr:`!"
+"x`, :attr:`!y`, :attr:`!z`. Der endgültige Typ von :attr:`!x` "
+"ist :class:`int`, wie in der Klasse :class:`!C` angegeben."
 
 #: ../../library/dataclasses.rst:709
 msgid ""
 "The generated :meth:`~object.__init__` method for :class:`!C` will look "
 "like::"
 msgstr ""
+"Die für :class:`!C` erzeugte Methode :meth:`~object.__init__` sieht so aus::"
 
 #: ../../library/dataclasses.rst:711
 msgid "def __init__(self, x: int = 15, y: int = 0, z: int = 10):"
-msgstr ""
+msgstr "def __init__(self, x: int = 15, y: int = 0, z: int = 10):"
 
 #: ../../library/dataclasses.rst:714
 msgid "Re-ordering of keyword-only parameters in :meth:`!__init__`"
 msgstr ""
+"Neuordnung nur als Schlüsselwort zulässiger Parameter in :meth:`!__init__`"
 
 #: ../../library/dataclasses.rst:716
 msgid ""
@@ -1024,6 +1533,11 @@ msgid ""
 "only) parameters.  This is a requirement of how keyword-only parameters are "
 "implemented in Python: they must come after non-keyword-only parameters."
 msgstr ""
+"Nachdem die für :meth:`~object.__init__` benötigten Parameter berechnet "
+"sind, werden alle nur als Schlüsselwort zulässigen Parameter hinter alle "
+"regulären (nicht nur als Schlüsselwort zulässigen) Parameter verschoben. Das "
+"ergibt sich aus der Implementierung von nur als Schlüsselwort zulässigen "
+"Parametern in Python: Sie müssen nach den übrigen Parametern stehen."
 
 #: ../../library/dataclasses.rst:722
 msgid ""
@@ -1031,6 +1545,9 @@ msgid ""
 "keyword-only fields, and :attr:`!Base.x` and :attr:`!D.z` are regular "
 "fields::"
 msgstr ""
+"In diesem Beispiel sind :attr:`!Base.y`, :attr:`!Base.w` und :attr:`!D.t` "
+"nur als Schlüsselwort zulässige Felder, und :attr:`!Base.x` und :attr:`!D.z` "
+"sind reguläre Felder::"
 
 #: ../../library/dataclasses.rst:725
 msgid ""
@@ -1046,16 +1563,29 @@ msgid ""
 "    z: int = 10\n"
 "    t: int = field(kw_only=True, default=0)"
 msgstr ""
+"@dataclass\n"
+"class Base:\n"
+"    x: Any = 15.0\n"
+"    _: KW_ONLY\n"
+"    y: int = 0\n"
+"    w: int = 1\n"
+"\n"
+"@dataclass\n"
+"class D(Base):\n"
+"    z: int = 10\n"
+"    t: int = field(kw_only=True, default=0)"
 
 #: ../../library/dataclasses.rst:737
 msgid "The generated :meth:`!__init__` method for :class:`!D` will look like::"
-msgstr ""
+msgstr "Die für :class:`!D` erzeugte Methode :meth:`!__init__` sieht so aus::"
 
 #: ../../library/dataclasses.rst:739
 msgid ""
 "def __init__(self, x: Any = 15.0, z: int = 10, *, y: int = 0, w: int = 1, t: "
 "int = 0):"
 msgstr ""
+"def __init__(self, x: Any = 15.0, z: int = 10, *, y: int = 0, w: int = 1, t: "
+"int = 0):"
 
 #: ../../library/dataclasses.rst:741
 msgid ""
@@ -1063,16 +1593,21 @@ msgid ""
 "list of fields: parameters derived from regular fields are followed by "
 "parameters derived from keyword-only fields."
 msgstr ""
+"Beachte, dass die Parameter gegenüber ihrer Reihenfolge in der Liste der "
+"Felder neu angeordnet wurden: Auf Parameter aus regulären Feldern folgen "
+"Parameter aus nur als Schlüsselwort zulässigen Feldern."
 
 #: ../../library/dataclasses.rst:745
 msgid ""
 "The relative ordering of keyword-only parameters is maintained in the re-"
 "ordered :meth:`!__init__` parameter list."
 msgstr ""
+"Die relative Reihenfolge der nur als Schlüsselwort zulässigen Parameter "
+"bleibt in der neu angeordneten Parameterliste von :meth:`!__init__` erhalten."
 
 #: ../../library/dataclasses.rst:750
 msgid "Default factory functions"
-msgstr ""
+msgstr "Standard-Factory-Funktionen"
 
 #: ../../library/dataclasses.rst:752
 msgid ""
@@ -1080,10 +1615,13 @@ msgid ""
 "arguments when a default value for the field is needed.  For example, to "
 "create a new instance of a list, use::"
 msgstr ""
+"Gibt ein :func:`field` eine *default_factory* an, wird diese ohne Argumente "
+"aufgerufen, wenn ein Standardwert für das Feld benötigt wird. Um zum "
+"Beispiel eine neue Instanz einer Liste zu erzeugen, verwende::"
 
 #: ../../library/dataclasses.rst:756
 msgid "mylist: list = field(default_factory=list)"
-msgstr ""
+msgstr "mylist: list = field(default_factory=list)"
 
 #: ../../library/dataclasses.rst:758
 msgid ""
@@ -1093,16 +1631,23 @@ msgid ""
 "function.  This happens because there is no other way to give the field an "
 "initial value."
 msgstr ""
+"Ist ein Feld von :meth:`~object.__init__` ausgeschlossen (mit "
+"``init=False``) und gibt das Feld außerdem *default_factory* an, wird die "
+"Standard-Factory-Funktion immer aus der erzeugten Funktion :meth:`!__init__` "
+"aufgerufen. Das liegt daran, dass es keine andere Möglichkeit gibt, dem Feld "
+"einen Anfangswert zu geben."
 
 #: ../../library/dataclasses.rst:765
 msgid "Mutable default values"
-msgstr ""
+msgstr "Veränderliche Standardwerte"
 
 #: ../../library/dataclasses.rst:767
 msgid ""
 "Python stores default member variable values in class attributes. Consider "
 "this example, not using dataclasses::"
 msgstr ""
+"Python speichert Standardwerte von Elementvariablen in Klassenattributen. "
+"Betrachte dieses Beispiel ohne Datenklassen::"
 
 #: ../../library/dataclasses.rst:770
 msgid ""
@@ -1118,16 +1663,29 @@ msgid ""
 "assert o1.x == [1, 2]\n"
 "assert o1.x is o2.x"
 msgstr ""
+"class C:\n"
+"    x = []\n"
+"    def add(self, element):\n"
+"        self.x.append(element)\n"
+"\n"
+"o1 = C()\n"
+"o2 = C()\n"
+"o1.add(1)\n"
+"o2.add(2)\n"
+"assert o1.x == [1, 2]\n"
+"assert o1.x is o2.x"
 
 #: ../../library/dataclasses.rst:782
 msgid ""
 "Note that the two instances of class :class:`!C` share the same class "
 "variable :attr:`!x`, as expected."
 msgstr ""
+"Beachte, dass die beiden Instanzen der Klasse :class:`!C` wie erwartet "
+"dieselbe Klassenvariable :attr:`!x` teilen."
 
 #: ../../library/dataclasses.rst:785
 msgid "Using dataclasses, *if* this code was valid::"
-msgstr ""
+msgstr "Wäre mit Datenklassen dieser Code gültig::"
 
 #: ../../library/dataclasses.rst:787
 msgid ""
@@ -1137,10 +1695,15 @@ msgid ""
 "    def add(self, element):\n"
 "        self.x.append(element)"
 msgstr ""
+"@dataclass\n"
+"class D:\n"
+"    x: list = []      # This code raises ValueError\n"
+"    def add(self, element):\n"
+"        self.x.append(element)"
 
 #: ../../library/dataclasses.rst:793
 msgid "it would generate code similar to::"
-msgstr ""
+msgstr "würde er Code ähnlich diesem erzeugen::"
 
 #: ../../library/dataclasses.rst:795
 msgid ""
@@ -1153,6 +1716,14 @@ msgid ""
 "\n"
 "assert D().x is D().x"
 msgstr ""
+"class D:\n"
+"    x = []\n"
+"    def __init__(self, x=x):\n"
+"        self.x = x\n"
+"    def add(self, element):\n"
+"        self.x.append(element)\n"
+"\n"
+"assert D().x is D().x"
 
 #: ../../library/dataclasses.rst:804
 msgid ""
@@ -1166,12 +1737,24 @@ msgid ""
 "assumption is that if a value is unhashable, it is mutable.  This is a "
 "partial solution, but it does protect against many common errors."
 msgstr ""
+"Das hat dasselbe Problem wie das ursprüngliche Beispiel mit der "
+"Klasse :class:`!C`. Zwei Instanzen der Klasse :class:`!D`, die beim Erzeugen "
+"keinen Wert für :attr:`!x` angeben, teilen sich also dieselbe Kopie "
+"von :attr:`!x`. Da Datenklassen einfach die normale Klassenerzeugung von "
+"Python verwenden, haben sie dasselbe Verhalten. Datenklassen haben keine "
+"allgemeine Möglichkeit, diese Situation zu erkennen. Stattdessen löst der "
+"Dekorator :deco:`dataclass` einen :exc:`ValueError` aus, wenn er einen nicht "
+"hashbaren Standardparameter erkennt. Die Annahme ist, dass ein nicht "
+"hashbarer Wert veränderlich ist. Das ist eine Teillösung, schützt aber vor "
+"vielen häufigen Fehlern."
 
 #: ../../library/dataclasses.rst:815
 msgid ""
 "Using default factory functions is a way to create new instances of mutable "
 "types as default values for fields::"
 msgstr ""
+"Mit Standard-Factory-Funktionen lassen sich neue Instanzen veränderlicher "
+"Typen als Standardwerte für Felder erzeugen::"
 
 #: ../../library/dataclasses.rst:818
 msgid ""
@@ -1181,6 +1764,11 @@ msgid ""
 "\n"
 "assert D().x is not D().x"
 msgstr ""
+"@dataclass\n"
+"class D:\n"
+"    x: list = field(default_factory=list)\n"
+"\n"
+"assert D().x is not D().x"
 
 #: ../../library/dataclasses.rst:824
 msgid ""
@@ -1189,16 +1777,22 @@ msgid ""
 "now not allowed as default values.  Unhashability is used to approximate "
 "mutability."
 msgstr ""
+"Statt nach Objekten vom Typ :class:`list`, :class:`dict` oder :class:`set` "
+"zu suchen und diese zu verbieten, sind jetzt nicht hashbare Objekte als "
+"Standardwerte nicht erlaubt. Nicht-Hashbarkeit dient als Näherung für "
+"Veränderlichkeit."
 
 #: ../../library/dataclasses.rst:831
 msgid "Descriptor-typed fields"
-msgstr ""
+msgstr "Felder mit Deskriptortyp"
 
 #: ../../library/dataclasses.rst:833
 msgid ""
 "Fields that are assigned :ref:`descriptor objects <descriptors>` as their "
 "default value have the following special behaviors:"
 msgstr ""
+"Felder, denen :ref:`Deskriptor-Objekte <descriptors>` als Standardwert "
+"zugewiesen sind, haben folgende besondere Verhaltensweisen:"
 
 #: ../../library/dataclasses.rst:836
 msgid ""
@@ -1206,6 +1800,9 @@ msgid ""
 "method is passed to the descriptor's :meth:`~object.__set__` method rather "
 "than overwriting the descriptor object."
 msgstr ""
+"Der an die Methode :meth:`~object.__init__` der Datenklasse übergebene Wert "
+"für das Feld wird an die Methode :meth:`~object.__set__` des Deskriptors "
+"übergeben, statt das Deskriptor-Objekt zu überschreiben."
 
 #: ../../library/dataclasses.rst:840
 msgid ""
@@ -1213,6 +1810,9 @@ msgid ""
 "descriptor's :meth:`~object.__get__` or :meth:`!__set__` method is called "
 "rather than returning or overwriting the descriptor object."
 msgstr ""
+"Ebenso wird beim Lesen oder Setzen des Felds die "
+"Methode :meth:`~object.__get__` bzw. :meth:`!__set__` des Deskriptors "
+"aufgerufen, statt das Deskriptor-Objekt zurückzugeben oder zu überschreiben."
 
 #: ../../library/dataclasses.rst:844
 msgid ""
@@ -1223,6 +1823,12 @@ msgid ""
 "hand, if the descriptor raises :exc:`AttributeError` in this situation, no "
 "default value will be provided for the field."
 msgstr ""
+"Um festzustellen, ob ein Feld einen Standardwert enthält, "
+"ruft :deco:`dataclass` die Methode :meth:`!__get__` des Deskriptors in ihrer "
+"Form für den Klassenzugriff auf: ``descriptor.__get__(obj=None, type=cls)``. "
+"Gibt der Deskriptor in diesem Fall einen Wert zurück, wird dieser als "
+"Standardwert des Felds verwendet. Löst der Deskriptor in dieser Situation "
+"dagegen :exc:`AttributeError` aus, erhält das Feld keinen Standardwert."
 
 #: ../../library/dataclasses.rst:854
 msgid ""
@@ -1252,6 +1858,31 @@ msgid ""
 "i.quantity_on_hand = 2.5    # calls __set__ with 2.5\n"
 "print(i.quantity_on_hand)   # 2"
 msgstr ""
+"class IntConversionDescriptor:\n"
+"    def __init__(self, *, default):\n"
+"        self._default = default\n"
+"\n"
+"    def __set_name__(self, owner, name):\n"
+"        self._name = \"_\" + name\n"
+"\n"
+"    def __get__(self, obj, type):\n"
+"        if obj is None:\n"
+"            return self._default\n"
+"\n"
+"        return getattr(obj, self._name, self._default)\n"
+"\n"
+"    def __set__(self, obj, value):\n"
+"        setattr(obj, self._name, int(value))\n"
+"\n"
+"@dataclass\n"
+"class InventoryItem:\n"
+"    quantity_on_hand: IntConversionDescriptor = "
+"IntConversionDescriptor(default=100)\n"
+"\n"
+"i = InventoryItem()\n"
+"print(i.quantity_on_hand)   # 100\n"
+"i.quantity_on_hand = 2.5    # calls __set__ with 2.5\n"
+"print(i.quantity_on_hand)   # 2"
 
 #: ../../library/dataclasses.rst:879
 msgid ""
@@ -1259,3 +1890,6 @@ msgid ""
 "assigned a descriptor object as its default value, the field will act like a "
 "normal field."
 msgstr ""
+"Beachte: Ist ein Feld mit einem Deskriptortyp annotiert, ihm aber kein "
+"Deskriptor-Objekt als Standardwert zugewiesen, verhält sich das Feld wie ein "
+"normales Feld."
