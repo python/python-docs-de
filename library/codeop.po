@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-12 13:44+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,11 +21,11 @@ msgstr ""
 
 #: ../../library/codeop.rst:2
 msgid ":mod:`!codeop` --- Compile Python code"
-msgstr ""
+msgstr ":mod:`!codeop` --- Python-Code kompilieren"
 
 #: ../../library/codeop.rst:7
 msgid "**Source code:** :source:`Lib/codeop.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/codeop.py`"
 
 #: ../../library/codeop.rst:11
 msgid ""
@@ -33,32 +35,44 @@ msgid ""
 "include such a loop in your program you probably want to use the :mod:`code` "
 "module instead."
 msgstr ""
+"Das Modul :mod:`!codeop` stellt Hilfsmittel bereit, mit denen sich die Read-"
+"Eval-Print-Schleife von Python nachbilden lässt, wie es das "
+"Modul :mod:`code` tut. Daher willst du das Modul wahrscheinlich nicht direkt "
+"verwenden. Möchtest du eine solche Schleife in dein Programm einbauen, "
+"verwendest du wahrscheinlich besser das Modul :mod:`code`."
 
 #: ../../library/codeop.rst:17
 msgid "There are two parts to this job:"
-msgstr ""
+msgstr "Diese Aufgabe besteht aus zwei Teilen:"
 
 #: ../../library/codeop.rst:19
 msgid ""
 "Being able to tell if a line of input completes a Python statement: in "
 "short, telling whether to print '``>>>``' or '``...``' next."
 msgstr ""
+"Erkennen können, ob eine Eingabezeile eine Python-Anweisung vervollständigt: "
+"kurz gesagt, entscheiden, ob als Nächstes „``>>>``“ oder „``...``“ "
+"ausgegeben wird."
 
 #: ../../library/codeop.rst:22
 msgid ""
 "Remembering which future statements the user has entered, so subsequent "
 "input can be compiled with these in effect."
 msgstr ""
+"Sich merken, welche Future-Anweisungen der Benutzer eingegeben hat, damit "
+"nachfolgende Eingaben mit diesen kompiliert werden können."
 
 #: ../../library/codeop.rst:25
 msgid ""
 "The :mod:`!codeop` module provides a way of doing each of these things, and "
 "a way of doing them both."
 msgstr ""
+"Das Modul :mod:`!codeop` bietet eine Möglichkeit für jede dieser Aufgaben "
+"sowie eine Möglichkeit, beide zu erledigen."
 
 #: ../../library/codeop.rst:28
 msgid "To do just the former:"
-msgstr ""
+msgstr "Nur für Ersteres:"
 
 #: ../../library/codeop.rst:32
 msgid ""
@@ -68,6 +82,11 @@ msgid ""
 "``'<input>'``.  Returns ``None`` if *source* is *not* valid Python code, but "
 "is a prefix of valid Python code."
 msgstr ""
+"Versucht, *source* zu kompilieren, das ein String mit Python-Code sein "
+"sollte, und gibt ein Codeobjekt zurück, wenn *source* gültiger Python-Code "
+"ist. In diesem Fall ist das Attribut filename des Codeobjekts *filename*, "
+"standardmäßig ``'<input>'``. Gibt ``None`` zurück, wenn *source* *kein* "
+"gültiger Python-Code, aber ein Präfix gültigen Python-Codes ist."
 
 #: ../../library/codeop.rst:38
 msgid ""
@@ -75,6 +94,9 @@ msgid ""
 "raised. :exc:`SyntaxError` is raised if there is invalid Python syntax, "
 "and :exc:`OverflowError` or :exc:`ValueError` if there is an invalid literal."
 msgstr ""
+"Gibt es ein Problem mit *source*, wird eine Ausnahme ausgelöst. Bei "
+"ungültiger Python-Syntax wird :exc:`SyntaxError` ausgelöst, bei einem "
+"ungültigen Literal :exc:`OverflowError` oder :exc:`ValueError`."
 
 #: ../../library/codeop.rst:42
 msgid ""
@@ -83,6 +105,10 @@ msgid ""
 "or as an :term:`expression` (``'eval'``).  Any other value will "
 "cause :exc:`ValueError` to be raised."
 msgstr ""
+"Das Argument *symbol* bestimmt, ob *source* als Anweisung (``'single'``, "
+"Standard), als Folge von :term:`Anweisungen <statement>` (``'exec'``) oder "
+"als :term:`Ausdruck <expression>` (``'eval'``) kompiliert wird. Jeder andere "
+"Wert führt zu einem :exc:`ValueError`."
 
 #: ../../library/codeop.rst:49
 msgid ""
@@ -92,6 +118,12 @@ msgid ""
 "backslash followed by two newlines may be followed by arbitrary garbage. "
 "This will be fixed once the API for the parser is better."
 msgstr ""
+"Es ist möglich (aber unwahrscheinlich), dass der Parser das Parsen mit einem "
+"erfolgreichen Ergebnis beendet, bevor das Ende des Quelltexts erreicht ist. "
+"In diesem Fall können nachfolgende Symbole ignoriert werden, statt einen "
+"Fehler zu verursachen. Zum Beispiel kann auf einen Backslash mit zwei "
+"Zeilenumbrüchen beliebiger Unsinn folgen. Das wird behoben, sobald die API "
+"des Parsers besser ist."
 
 #: ../../library/codeop.rst:58
 msgid ""
@@ -101,6 +133,11 @@ msgid ""
 "statement, the instance 'remembers' and compiles all subsequent program "
 "texts with the statement in force."
 msgstr ""
+"Instanzen dieser Klasse haben Methoden :meth:`~object.__call__` mit "
+"derselben Signatur wie die integrierte Funktion :func:`compile`, aber mit "
+"dem Unterschied, dass sich die Instanz, wenn sie Programmtext mit "
+"einer :mod:`__future__`-Anweisung kompiliert, diese „merkt“ und alle "
+"nachfolgenden Programmtexte mit dieser Anweisung kompiliert."
 
 #: ../../library/codeop.rst:67
 msgid ""
@@ -110,3 +147,8 @@ msgid ""
 "'remembers' and compiles all subsequent program texts with the statement in "
 "force."
 msgstr ""
+"Instanzen dieser Klasse haben Methoden :meth:`~object.__call__` mit "
+"derselben Signatur wie :func:`compile_command`. Der Unterschied ist, dass "
+"sich die Instanz, wenn sie Programmtext mit einer :mod:`__future__`-"
+"Anweisung kompiliert, diese „merkt“ und alle nachfolgenden Programmtexte mit "
+"dieser Anweisung kompiliert."
