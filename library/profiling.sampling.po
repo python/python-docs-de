@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 03:06+0000\n"
+"POT-Creation-Date: 2026-12-14 03:06+0000\n"
 "PO-Revision-Date: 2026-12-02 23:22+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
@@ -1730,11 +1730,12 @@ msgstr ""
 "algorithmische Verbesserungen oder effizienteren Code konzentrieren."
 
 #: ../../library/profiling.sampling.rst:781
+#, fuzzy
 msgid ""
 "If a function is high in wall-clock mode but low or absent in CPU mode, it "
-"is I/O-bound or waiting. The function spends most of its time waiting for "
-"network, disk, locks, or sleep. CPU optimization won't help here; consider "
-"async I/O, connection pooling, or reducing wait time instead."
+"is :term:`I/O-bound` or waiting. The function spends most of its time "
+"waiting for network, disk, locks, or sleep. CPU optimization won't help "
+"here; consider async I/O, connection pooling, or reducing wait time instead."
 msgstr ""
 "Ist eine Funktion im Wall-Clock-Modus hoch, im CPU-Modus aber niedrig oder "
 "gar nicht vorhanden, ist sie I/O-gebunden oder wartet. Die Funktion "
@@ -1742,7 +1743,7 @@ msgstr ""
 "Schlaf. CPU-Optimierung hilft hier nicht. Erwäge stattdessen asynchrones I/"
 "O, Connection Pooling oder kürzere Wartezeiten."
 
-#: ../../library/profiling.sampling.rst:786
+#: ../../library/profiling.sampling.rst:787
 msgid ""
 "import time\n"
 "\n"
@@ -1768,7 +1769,7 @@ msgstr ""
 "    do_sleep()\n"
 "    do_compute()"
 
-#: ../../library/profiling.sampling.rst:802
+#: ../../library/profiling.sampling.rst:803
 msgid ""
 "python -m profiling.sampling run --mode=wall script.py  # do_sleep ~98%, "
 "do_compute ~1%\n"
@@ -1780,11 +1781,11 @@ msgstr ""
 "python -m profiling.sampling run --mode=cpu script.py   # do_sleep absent, "
 "do_compute dominates"
 
-#: ../../library/profiling.sampling.rst:807
+#: ../../library/profiling.sampling.rst:808
 msgid "GIL mode"
 msgstr "GIL-Modus"
 
-#: ../../library/profiling.sampling.rst:809
+#: ../../library/profiling.sampling.rst:810
 msgid ""
 "GIL mode (:option:`--mode`\\ ``=gil``) records samples only when the thread "
 "holds Python's global interpreter lock::"
@@ -1792,11 +1793,11 @@ msgstr ""
 "Der GIL-Modus (:option:`--mode`\\ ``=gil``) zeichnet Stichproben nur auf, "
 "wenn der Thread die globale Interpretersperre von Python hält::"
 
-#: ../../library/profiling.sampling.rst:812
+#: ../../library/profiling.sampling.rst:813
 msgid "python -m profiling.sampling run --mode=gil script.py"
 msgstr "python -m profiling.sampling run --mode=gil script.py"
 
-#: ../../library/profiling.sampling.rst:814
+#: ../../library/profiling.sampling.rst:815
 msgid ""
 "The GIL is held only while executing Python bytecode. When Python calls into "
 "C extensions, performs I/O operations, or executes native code, the GIL is "
@@ -1809,7 +1810,7 @@ msgstr ""
 "praktisch die Zeit, in der speziell Python-Code läuft, und blendet Zeit in "
 "nativen Bibliotheken aus."
 
-#: ../../library/profiling.sampling.rst:819
+#: ../../library/profiling.sampling.rst:820
 msgid ""
 "In multi-threaded programs, GIL mode reveals which code is preventing other "
 "threads from running Python bytecode. Since only one thread can hold the GIL "
@@ -1821,7 +1822,7 @@ msgstr ""
 "den GIL halten kann, monopolisieren Funktionen, die in GIL-Modus-Profilen "
 "häufig erscheinen, den Interpreter."
 
-#: ../../library/profiling.sampling.rst:824
+#: ../../library/profiling.sampling.rst:825
 msgid ""
 "GIL mode helps answer questions like \"which functions are monopolizing the "
 "GIL?\" and \"why are my other threads starving?\" It can also be useful in "
@@ -1833,7 +1834,7 @@ msgstr ""
 "Thread-Programmen nützlich sein, um Python-Ausführungszeit von Zeit in C-"
 "Erweiterungen oder I/O zu unterscheiden."
 
-#: ../../library/profiling.sampling.rst:829
+#: ../../library/profiling.sampling.rst:830
 msgid ""
 "import hashlib\n"
 "\n"
@@ -1867,7 +1868,7 @@ msgstr ""
 "    hash_work()\n"
 "    python_work()"
 
-#: ../../library/profiling.sampling.rst:849
+#: ../../library/profiling.sampling.rst:850
 msgid ""
 "python -m profiling.sampling run --mode=cpu script.py  # hash_work ~42%, "
 "python_work ~38%\n"
@@ -1879,11 +1880,11 @@ msgstr ""
 "python -m profiling.sampling run --mode=gil script.py  # hash_work ~5%, "
 "python_work ~60%"
 
-#: ../../library/profiling.sampling.rst:854
+#: ../../library/profiling.sampling.rst:855
 msgid "Exception mode"
 msgstr "Ausnahmemodus"
 
-#: ../../library/profiling.sampling.rst:856
+#: ../../library/profiling.sampling.rst:857
 msgid ""
 "Exception mode (``--mode=exception``) records samples only when a thread has "
 "an active exception::"
@@ -1891,11 +1892,11 @@ msgstr ""
 "Der Ausnahmemodus (``--mode=exception``) zeichnet Stichproben nur auf, wenn "
 "ein Thread eine aktive Ausnahme hat::"
 
-#: ../../library/profiling.sampling.rst:859
+#: ../../library/profiling.sampling.rst:860
 msgid "python -m profiling.sampling run --mode=exception script.py"
 msgstr "python -m profiling.sampling run --mode=exception script.py"
 
-#: ../../library/profiling.sampling.rst:861
+#: ../../library/profiling.sampling.rst:862
 msgid ""
 "Samples are recorded in two situations: when an exception is being "
 "propagated up the call stack (after ``raise`` but before being caught), or "
@@ -1907,11 +1908,11 @@ msgstr ""
 "abgefangen wird) oder wenn Code in einem ``except``-Block läuft, in dem die "
 "Ausnahmeinformationen noch im Thread-Zustand vorhanden sind."
 
-#: ../../library/profiling.sampling.rst:866
+#: ../../library/profiling.sampling.rst:867
 msgid "The following example illustrates which code regions are captured:"
 msgstr "Das folgende Beispiel zeigt, welche Codebereiche erfasst werden:"
 
-#: ../../library/profiling.sampling.rst:868
+#: ../../library/profiling.sampling.rst:869
 msgid ""
 "def example():\n"
 "    try:\n"
@@ -1963,7 +1964,7 @@ msgstr ""
 "    finally:\n"
 "        cleanup()                    # NOT captured: no exception involved"
 
-#: ../../library/profiling.sampling.rst:893
+#: ../../library/profiling.sampling.rst:894
 msgid ""
 "Note that ``finally`` blocks are only captured when an exception is actively "
 "propagating through them. Once an ``except`` block finishes executing, "
@@ -1979,7 +1980,7 @@ msgstr ""
 "Ausführung laufen (wenn keine Ausnahme ausgelöst wurde), nicht erfasst, weil "
 "kein Ausnahmezustand vorhanden ist."
 
-#: ../../library/profiling.sampling.rst:899
+#: ../../library/profiling.sampling.rst:900
 msgid ""
 "This mode is useful for understanding where your program spends time "
 "handling errors. Exception handling can be a significant source of overhead "
@@ -1994,7 +1995,7 @@ msgstr ""
 "Fehlerzustände verarbeiten (etwa Netzwerkserver, die Verbindungsfehler "
 "behandeln)."
 
-#: ../../library/profiling.sampling.rst:905
+#: ../../library/profiling.sampling.rst:906
 msgid ""
 "Exception mode helps answer questions like \"how much time is spent handling "
 "exceptions?\" and \"which exception handlers are the most expensive?\" It "
@@ -2012,11 +2013,11 @@ msgstr ""
 "Formatfehler zu signalisieren, erfasst dieser Modus die Zeit in diesen "
 "Handlern, auch wenn der aufrufende Code die Ausnahmen nie zu sehen bekommt."
 
-#: ../../library/profiling.sampling.rst:915
+#: ../../library/profiling.sampling.rst:916
 msgid "Output formats"
 msgstr "Ausgabeformate"
 
-#: ../../library/profiling.sampling.rst:917
+#: ../../library/profiling.sampling.rst:918
 msgid ""
 "The profiler produces output in several formats, each suited to different "
 "analysis workflows. The format is selected with a command-line flag, and "
@@ -2027,11 +2028,11 @@ msgstr ""
 "Befehlszeilen-Flag gewählt, und die Ausgabe geht je nach Format nach stdout, "
 "in eine Datei oder in ein Verzeichnis."
 
-#: ../../library/profiling.sampling.rst:923
+#: ../../library/profiling.sampling.rst:924
 msgid "pstats format"
 msgstr "pstats-Format"
 
-#: ../../library/profiling.sampling.rst:925
+#: ../../library/profiling.sampling.rst:926
 msgid ""
 "The pstats format (:option:`--pstats`) produces a text table similar to what "
 "deterministic profilers generate. This is the default output format::"
@@ -2039,7 +2040,7 @@ msgstr ""
 "Das pstats-Format (:option:`--pstats`) erzeugt eine Texttabelle, ähnlich der "
 "deterministischer Profiler. Das ist das Standard-Ausgabeformat::"
 
-#: ../../library/profiling.sampling.rst:928
+#: ../../library/profiling.sampling.rst:929
 msgid ""
 "python -m profiling.sampling run script.py\n"
 "python -m profiling.sampling run --pstats script.py"
@@ -2047,11 +2048,11 @@ msgstr ""
 "python -m profiling.sampling run script.py\n"
 "python -m profiling.sampling run --pstats script.py"
 
-#: ../../library/profiling.sampling.rst:931
+#: ../../library/profiling.sampling.rst:932
 msgid "Tachyon pstats terminal output"
 msgstr "Terminalausgabe von Tachyon im pstats-Format"
 
-#: ../../library/profiling.sampling.rst:936
+#: ../../library/profiling.sampling.rst:937
 msgid ""
 "The pstats format displays profiling results in a color-coded table showing "
 "function hotspots, sample counts, and timing estimates."
@@ -2059,11 +2060,11 @@ msgstr ""
 "Das pstats-Format zeigt die Profiling-Ergebnisse in einer farbcodierten "
 "Tabelle mit Funktions-Hotspots, Stichprobenzahlen und Zeitschätzungen."
 
-#: ../../library/profiling.sampling.rst:939
+#: ../../library/profiling.sampling.rst:940
 msgid "Output appears on stdout by default::"
 msgstr "Die Ausgabe erscheint standardmäßig auf stdout::"
 
-#: ../../library/profiling.sampling.rst:941
+#: ../../library/profiling.sampling.rst:942
 msgid ""
 "Profile Stats (Mode: wall):\n"
 "     nsamples  sample%    tottime (ms)  cumul%   cumtime (ms)  "
@@ -2085,11 +2086,11 @@ msgstr ""
 "        98/421     4.9%        98.00     21.1%       421.00    "
 "parser.py:67(parse_message)"
 
-#: ../../library/profiling.sampling.rst:947
+#: ../../library/profiling.sampling.rst:948
 msgid "The columns show sampling counts and estimated times:"
 msgstr "Die Spalten zeigen Stichprobenzahlen und geschätzte Zeiten:"
 
-#: ../../library/profiling.sampling.rst:949
+#: ../../library/profiling.sampling.rst:950
 msgid ""
 "**nsamples**: Displayed as ``direct/cumulative`` (for example, ``10/50``). "
 "Direct samples are when the function was at the top of the stack, actively "
@@ -2106,7 +2107,7 @@ msgstr ""
 "10 Stichproben direkt ausgeführt und stand in insgesamt 50 Stichproben auf "
 "dem Aufrufstack."
 
-#: ../../library/profiling.sampling.rst:956
+#: ../../library/profiling.sampling.rst:957
 msgid ""
 "**sample%** and **cumul%**: Percentages of total samples for direct and "
 "cumulative counts respectively."
@@ -2114,7 +2115,7 @@ msgstr ""
 "**sample%** und **cumul%**: Prozentanteil an allen Stichproben für die "
 "direkte bzw. kumulative Anzahl."
 
-#: ../../library/profiling.sampling.rst:959
+#: ../../library/profiling.sampling.rst:960
 msgid ""
 "**tottime** and **cumtime**: Estimated wall-clock time based on sample "
 "counts and the profiling duration. Time units are selected automatically "
@@ -2126,7 +2127,7 @@ msgstr ""
 "automatisch nach Größenordnung gewählt: Sekunden für große Werte, "
 "Millisekunden für mittlere und Mikrosekunden für kleine Werte."
 
-#: ../../library/profiling.sampling.rst:964
+#: ../../library/profiling.sampling.rst:965
 msgid ""
 "The output includes a legend explaining each column and a summary of "
 "interesting functions that highlights:"
@@ -2134,7 +2135,7 @@ msgstr ""
 "Die Ausgabe enthält eine Legende zu jeder Spalte und eine Zusammenfassung "
 "interessanter Funktionen, die hervorhebt:"
 
-#: ../../library/profiling.sampling.rst:967
+#: ../../library/profiling.sampling.rst:968
 msgid ""
 "**Hot spots**: Functions with high direct/cumulative sample ratio (ratio "
 "close to 1.0). These functions spend most of their time executing their own "
@@ -2147,7 +2148,7 @@ msgstr ""
 "aufgerufene Funktionen. Hohe Verhältnisse zeigen, wo tatsächlich CPU-Zeit "
 "verbraucht wird."
 
-#: ../../library/profiling.sampling.rst:972
+#: ../../library/profiling.sampling.rst:973
 msgid ""
 "**Indirect calls**: Functions with large differences between cumulative and "
 "direct samples. These are orchestration functions that delegate work to "
@@ -2158,7 +2159,7 @@ msgstr ""
 "andere Funktionen delegieren. Sie erscheinen häufig auf dem Stack, aber "
 "selten ganz oben."
 
-#: ../../library/profiling.sampling.rst:976
+#: ../../library/profiling.sampling.rst:977
 msgid ""
 "**Call magnification**: Functions where cumulative samples far exceed direct "
 "samples (high cumulative/direct multiplier). These are frequently-nested "
@@ -2169,23 +2170,23 @@ msgstr ""
 "sind häufig verschachtelte Funktionen, die tief in vielen Aufrufketten "
 "vorkommen."
 
-#: ../../library/profiling.sampling.rst:980
+#: ../../library/profiling.sampling.rst:981
 msgid ""
 "Use :option:`--no-summary` to suppress both the legend and summary sections."
 msgstr ""
 "Mit :option:`--no-summary` unterdrückst du sowohl die Legende als auch die "
 "Zusammenfassung."
 
-#: ../../library/profiling.sampling.rst:982
+#: ../../library/profiling.sampling.rst:983
 msgid "To save pstats output to a binary file instead of stdout::"
 msgstr ""
 "Um die pstats-Ausgabe statt nach stdout in eine Binärdatei zu speichern::"
 
-#: ../../library/profiling.sampling.rst:984
+#: ../../library/profiling.sampling.rst:985
 msgid "python -m profiling.sampling run -o profile.pstats script.py"
 msgstr "python -m profiling.sampling run -o profile.pstats script.py"
 
-#: ../../library/profiling.sampling.rst:986
+#: ../../library/profiling.sampling.rst:987
 msgid ""
 "The pstats format supports several options for controlling the display. "
 "The :option:`--sort` option determines the column used for ordering results::"
@@ -2194,7 +2195,7 @@ msgstr ""
 "Die Option :option:`--sort` bestimmt die Spalte, nach der die Ergebnisse "
 "sortiert werden::"
 
-#: ../../library/profiling.sampling.rst:989
+#: ../../library/profiling.sampling.rst:990
 msgid ""
 "python -m profiling.sampling run --sort=tottime script.py\n"
 "python -m profiling.sampling run --sort=cumtime script.py\n"
@@ -2204,17 +2205,17 @@ msgstr ""
 "python -m profiling.sampling run --sort=cumtime script.py\n"
 "python -m profiling.sampling run --sort=nsamples script.py"
 
-#: ../../library/profiling.sampling.rst:993
+#: ../../library/profiling.sampling.rst:994
 msgid "The :option:`--limit` option restricts output to the top N entries::"
 msgstr ""
 "Die Option :option:`--limit` beschränkt die Ausgabe auf die obersten N "
 "Einträge::"
 
-#: ../../library/profiling.sampling.rst:995
+#: ../../library/profiling.sampling.rst:996
 msgid "python -m profiling.sampling run --limit=30 script.py"
 msgstr "python -m profiling.sampling run --limit=30 script.py"
 
-#: ../../library/profiling.sampling.rst:997
+#: ../../library/profiling.sampling.rst:998
 msgid ""
 "The :option:`--no-summary` option suppresses the header summary that "
 "precedes the statistics table."
@@ -2222,11 +2223,11 @@ msgstr ""
 "Die Option :option:`--no-summary` unterdrückt die Zusammenfassung im Kopf, "
 "die der Statistiktabelle vorangeht."
 
-#: ../../library/profiling.sampling.rst:1002
+#: ../../library/profiling.sampling.rst:1003
 msgid "Collapsed stacks format"
 msgstr "Format der zusammengefassten Stacks"
 
-#: ../../library/profiling.sampling.rst:1004
+#: ../../library/profiling.sampling.rst:1005
 msgid ""
 "Collapsed stacks format (:option:`--collapsed`) produces one line per unique "
 "call stack, with a count of how many times that stack was sampled::"
@@ -2235,15 +2236,15 @@ msgstr ""
 "Zeile pro eindeutigem Aufrufstack mit der Anzahl, wie oft dieser Stack "
 "abgetastet wurde::"
 
-#: ../../library/profiling.sampling.rst:1007
+#: ../../library/profiling.sampling.rst:1008
 msgid "python -m profiling.sampling run --collapsed script.py"
 msgstr "python -m profiling.sampling run --collapsed script.py"
 
-#: ../../library/profiling.sampling.rst:1009
+#: ../../library/profiling.sampling.rst:1010
 msgid "The output looks like:"
 msgstr "Die Ausgabe sieht so aus:"
 
-#: ../../library/profiling.sampling.rst:1011
+#: ../../library/profiling.sampling.rst:1012
 msgid ""
 "main;process_data;parse_json;decode_utf8 42\n"
 "main;process_data;parse_json 156\n"
@@ -2253,7 +2254,7 @@ msgstr ""
 "main;process_data;parse_json 156\n"
 "main;handle_request;send_response 89"
 
-#: ../../library/profiling.sampling.rst:1017
+#: ../../library/profiling.sampling.rst:1018
 msgid ""
 "Each line contains semicolon-separated function names representing the call "
 "stack from bottom to top, followed by a space and the sample count. This "
@@ -2266,11 +2267,11 @@ msgstr ""
 "Flame-Graph-Werkzeugen ausgelegt, insbesondere mit dem Skript "
 "``flamegraph.pl`` von Brendan Gregg."
 
-#: ../../library/profiling.sampling.rst:1022
+#: ../../library/profiling.sampling.rst:1023
 msgid "To generate a flame graph from collapsed stacks::"
 msgstr "Um aus zusammengefassten Stacks einen Flame Graph zu erzeugen::"
 
-#: ../../library/profiling.sampling.rst:1024
+#: ../../library/profiling.sampling.rst:1025
 msgid ""
 "python -m profiling.sampling run --collapsed script.py > stacks.txt\n"
 "flamegraph.pl stacks.txt > profile.svg"
@@ -2278,7 +2279,7 @@ msgstr ""
 "python -m profiling.sampling run --collapsed script.py > stacks.txt\n"
 "flamegraph.pl stacks.txt > profile.svg"
 
-#: ../../library/profiling.sampling.rst:1027
+#: ../../library/profiling.sampling.rst:1028
 msgid ""
 "The resulting SVG can be viewed in any web browser and provides an "
 "interactive visualization where you can click to zoom into specific call "
@@ -2288,11 +2289,11 @@ msgstr ""
 "interaktive Visualisierung, in der du per Klick in bestimmte Aufrufpfade "
 "hineinzoomen kannst."
 
-#: ../../library/profiling.sampling.rst:1032
+#: ../../library/profiling.sampling.rst:1033
 msgid "Flame graph format"
 msgstr "Flame-Graph-Format"
 
-#: ../../library/profiling.sampling.rst:1034
+#: ../../library/profiling.sampling.rst:1035
 msgid ""
 "Flame graph format (:option:`--flamegraph`) produces a self-contained HTML "
 "file with an interactive flame graph visualization::"
@@ -2300,7 +2301,7 @@ msgstr ""
 "Das Flame-Graph-Format (:option:`--flamegraph`) erzeugt eine eigenständige "
 "HTML-Datei mit einer interaktiven Flame-Graph-Visualisierung::"
 
-#: ../../library/profiling.sampling.rst:1037
+#: ../../library/profiling.sampling.rst:1038
 msgid ""
 "python -m profiling.sampling run --flamegraph script.py\n"
 "python -m profiling.sampling run --flamegraph -o profile.html script.py"
@@ -2308,11 +2309,11 @@ msgstr ""
 "python -m profiling.sampling run --flamegraph script.py\n"
 "python -m profiling.sampling run --flamegraph -o profile.html script.py"
 
-#: ../../library/profiling.sampling.rst:1040
+#: ../../library/profiling.sampling.rst:1041
 msgid "Tachyon interactive flame graph"
 msgstr "Interaktiver Flame Graph von Tachyon"
 
-#: ../../library/profiling.sampling.rst:1045
+#: ../../library/profiling.sampling.rst:1046
 msgid ""
 "The flame graph visualization shows call stacks as nested rectangles, with "
 "width proportional to time spent. The sidebar displays runtime statistics, "
@@ -2323,14 +2324,14 @@ msgstr ""
 "Seitenleiste zeigt Laufzeitstatistiken, GIL-Kennzahlen und Hotspot-"
 "Funktionen."
 
-#: ../../library/profiling.sampling.rst:1051
+#: ../../library/profiling.sampling.rst:1052
 msgid ""
 "`Try the interactive example <../_static/tachyon-example-flamegraph.html>`__!"
 msgstr ""
 "`Probiere das interaktive Beispiel aus <../_static/tachyon-example-"
 "flamegraph.html>`__!"
 
-#: ../../library/profiling.sampling.rst:1053
+#: ../../library/profiling.sampling.rst:1054
 msgid ""
 "If no output file is specified, the profiler generates a filename based on "
 "the process ID (for example, ``flamegraph_12345.html``)."
@@ -2338,7 +2339,7 @@ msgstr ""
 "Wird keine Ausgabedatei angegeben, erzeugt der Profiler einen Dateinamen auf "
 "Basis der Prozess-ID (zum Beispiel ``flamegraph_12345.html``)."
 
-#: ../../library/profiling.sampling.rst:1056
+#: ../../library/profiling.sampling.rst:1057
 msgid ""
 "The generated HTML file requires no external dependencies and can be opened "
 "directly in a web browser. The visualization displays call stacks as nested "
@@ -2353,11 +2354,11 @@ msgstr ""
 "Funktion samt Quellcode-Kontext, und ein Klick zoomt in diesen Teil des "
 "Aufrufbaums."
 
-#: ../../library/profiling.sampling.rst:1062
+#: ../../library/profiling.sampling.rst:1063
 msgid "The flame graph interface includes:"
 msgstr "Die Flame-Graph-Oberfläche umfasst:"
 
-#: ../../library/profiling.sampling.rst:1064
+#: ../../library/profiling.sampling.rst:1065
 msgid ""
 "A sidebar showing profile summary, thread statistics, sampling efficiency "
 "metrics (see :ref:`sampling-efficiency`), and top hotspot functions"
@@ -2366,7 +2367,7 @@ msgstr ""
 "zur Abtasteffizienz (siehe :ref:`sampling-efficiency`) und den wichtigsten "
 "Hotspot-Funktionen"
 
-#: ../../library/profiling.sampling.rst:1066
+#: ../../library/profiling.sampling.rst:1067
 msgid ""
 "Search functionality supporting both function name matching and "
 "``file.py:42`` line patterns"
@@ -2374,27 +2375,27 @@ msgstr ""
 "Suchfunktion, die sowohl Funktionsnamen als auch Zeilenmuster der Form "
 "``file.py:42`` unterstützt"
 
-#: ../../library/profiling.sampling.rst:1068
+#: ../../library/profiling.sampling.rst:1069
 msgid "Per-thread filtering via dropdown"
 msgstr "Filtern pro Thread über eine Auswahlliste"
 
-#: ../../library/profiling.sampling.rst:1069
+#: ../../library/profiling.sampling.rst:1070
 msgid "Dark/light theme toggle (preference saved across sessions)"
 msgstr ""
 "Umschalten zwischen dunklem und hellem Design (Einstellung bleibt über "
 "Sitzungen hinweg erhalten)"
 
-#: ../../library/profiling.sampling.rst:1070
+#: ../../library/profiling.sampling.rst:1071
 msgid "SVG export for saving the current view"
 msgstr "SVG-Export zum Speichern der aktuellen Ansicht"
 
-#: ../../library/profiling.sampling.rst:1072
+#: ../../library/profiling.sampling.rst:1073
 msgid "The thread statistics section shows runtime behavior metrics:"
 msgstr ""
 "Der Abschnitt mit den Thread-Statistiken zeigt Kennzahlen zum "
 "Laufzeitverhalten:"
 
-#: ../../library/profiling.sampling.rst:1074
+#: ../../library/profiling.sampling.rst:1075
 msgid ""
 "**GIL Held**: percentage of samples where a thread held the global "
 "interpreter lock (actively running Python code)"
@@ -2402,13 +2403,13 @@ msgstr ""
 "**GIL Held**: Prozentsatz der Stichproben, in denen ein Thread die globale "
 "Interpretersperre hielt (aktiv Python-Code ausführte)"
 
-#: ../../library/profiling.sampling.rst:1076
+#: ../../library/profiling.sampling.rst:1077
 msgid "**GIL Released**: percentage of samples where no thread held the GIL"
 msgstr ""
 "**GIL Released**: Prozentsatz der Stichproben, in denen kein Thread den GIL "
 "hielt"
 
-#: ../../library/profiling.sampling.rst:1077
+#: ../../library/profiling.sampling.rst:1078
 msgid ""
 "**Waiting GIL**: percentage of samples where a thread was waiting to acquire "
 "the GIL"
@@ -2416,11 +2417,11 @@ msgstr ""
 "**Waiting GIL**: Prozentsatz der Stichproben, in denen ein Thread darauf "
 "wartete, den GIL zu erhalten"
 
-#: ../../library/profiling.sampling.rst:1079
+#: ../../library/profiling.sampling.rst:1080
 msgid "**GC**: percentage of samples during garbage collection"
 msgstr "**GC**: Prozentsatz der Stichproben während der Garbage Collection"
 
-#: ../../library/profiling.sampling.rst:1081
+#: ../../library/profiling.sampling.rst:1082
 msgid ""
 "These statistics help identify GIL contention and understand how time is "
 "distributed between Python execution, native code, and waiting."
@@ -2429,7 +2430,7 @@ msgstr ""
 "verstehen, wie sich die Zeit auf Python-Ausführung, nativen Code und Warten "
 "verteilt."
 
-#: ../../library/profiling.sampling.rst:1084
+#: ../../library/profiling.sampling.rst:1085
 msgid ""
 "Flame graphs are particularly effective for identifying deep call stacks and "
 "understanding the hierarchical structure of time consumption. Wide "
@@ -2441,11 +2442,11 @@ msgstr ""
 "oben stehen für Funktionen, die direkt oder über die von ihnen aufgerufenen "
 "Funktionen viel Zeit verbrauchen."
 
-#: ../../library/profiling.sampling.rst:1091
+#: ../../library/profiling.sampling.rst:1092
 msgid "Differential flame graphs"
 msgstr "Differenzielle Flame Graphs"
 
-#: ../../library/profiling.sampling.rst:1093
+#: ../../library/profiling.sampling.rst:1094
 msgid ""
 "Differential flame graphs compare two profiling runs to highlight where "
 "performance changed. This helps identify regressions introduced by code "
@@ -2456,7 +2457,7 @@ msgstr ""
 "Codeänderungen eingeführte Regressionen zu finden und zu bestätigen, dass "
 "Optimierungen die beabsichtigte Wirkung hatten::"
 
-#: ../../library/profiling.sampling.rst:1097
+#: ../../library/profiling.sampling.rst:1098
 msgid ""
 "# Capture baseline profile\n"
 "python -m profiling.sampling run --binary -o baseline.bin script.py\n"
@@ -2472,7 +2473,7 @@ msgstr ""
 "python -m profiling.sampling run --diff-flamegraph baseline.bin -o diff.html "
 "script.py"
 
-#: ../../library/profiling.sampling.rst:1103
+#: ../../library/profiling.sampling.rst:1104
 msgid ""
 "The visualization draws the current profile with frame widths showing "
 "current time consumption, then applies color to indicate how each function "
@@ -2482,11 +2483,11 @@ msgstr ""
 "aktuellen Zeitverbrauch zeigen, und färbt dann ein, wie sich jede Funktion "
 "gegenüber der Baseline verändert hat."
 
-#: ../../library/profiling.sampling.rst:1107
+#: ../../library/profiling.sampling.rst:1108
 msgid "**Color coding**:"
 msgstr "**Farbcodierung**:"
 
-#: ../../library/profiling.sampling.rst:1109
+#: ../../library/profiling.sampling.rst:1110
 msgid ""
 "**Red**: Functions consuming more time (regressions). Lighter shades "
 "indicate modest increases, while darker shades show severe regressions."
@@ -2494,7 +2495,7 @@ msgstr ""
 "**Rot**: Funktionen, die mehr Zeit verbrauchen (Regressionen). Hellere Töne "
 "zeigen moderate Zunahmen, dunklere Töne starke Regressionen."
 
-#: ../../library/profiling.sampling.rst:1112
+#: ../../library/profiling.sampling.rst:1113
 msgid ""
 "**Blue**: Functions consuming less time (improvements). Lighter shades for "
 "modest reductions, darker shades for significant speedups."
@@ -2502,15 +2503,15 @@ msgstr ""
 "**Blau**: Funktionen, die weniger Zeit verbrauchen (Verbesserungen). Hellere "
 "Töne für moderate Rückgänge, dunklere Töne für deutliche Beschleunigungen."
 
-#: ../../library/profiling.sampling.rst:1115
+#: ../../library/profiling.sampling.rst:1116
 msgid "**Gray**: Minimal or no change."
 msgstr "**Grau**: Minimale oder keine Veränderung."
 
-#: ../../library/profiling.sampling.rst:1117
+#: ../../library/profiling.sampling.rst:1118
 msgid "**Purple**: New functions not present in the baseline."
 msgstr "**Lila**: Neue Funktionen, die in der Baseline nicht vorkamen."
 
-#: ../../library/profiling.sampling.rst:1119
+#: ../../library/profiling.sampling.rst:1120
 msgid ""
 "Frame colors indicate changes in **direct time** (time when the function was "
 "at the top of the stack, actively executing), not cumulative time including "
@@ -2523,7 +2524,7 @@ msgstr ""
 "Maus über einen Frame, siehst du Vergleichsdetails einschließlich Baseline-"
 "Zeit, aktueller Zeit und prozentualer Veränderung."
 
-#: ../../library/profiling.sampling.rst:1124
+#: ../../library/profiling.sampling.rst:1125
 msgid ""
 "Some call paths may disappear entirely between profiles. These are called "
 "**elided stacks** and occur when optimizations eliminate code paths or "
@@ -2538,11 +2539,11 @@ msgstr ""
 "und einer Ansicht wechseln kannst, die nur die entfernten Pfade zeigt (lila "
 "eingefärbt)."
 
-#: ../../library/profiling.sampling.rst:1132
+#: ../../library/profiling.sampling.rst:1133
 msgid "Gecko format"
 msgstr "Gecko-Format"
 
-#: ../../library/profiling.sampling.rst:1134
+#: ../../library/profiling.sampling.rst:1135
 msgid ""
 "Gecko format (:option:`--gecko`) produces JSON output compatible with the "
 "Firefox Profiler::"
@@ -2550,7 +2551,7 @@ msgstr ""
 "Das Gecko-Format (:option:`--gecko`) erzeugt eine JSON-Ausgabe, die mit dem "
 "Firefox Profiler kompatibel ist::"
 
-#: ../../library/profiling.sampling.rst:1137
+#: ../../library/profiling.sampling.rst:1138
 msgid ""
 "python -m profiling.sampling run --gecko script.py\n"
 "python -m profiling.sampling run --gecko -o profile.json script.py"
@@ -2558,7 +2559,7 @@ msgstr ""
 "python -m profiling.sampling run --gecko script.py\n"
 "python -m profiling.sampling run --gecko -o profile.json script.py"
 
-#: ../../library/profiling.sampling.rst:1140
+#: ../../library/profiling.sampling.rst:1141
 msgid ""
 "The `Firefox Profiler <https://profiler.firefox.com>`__ is a sophisticated "
 "web-based tool originally built for profiling Firefox itself. It provides "
@@ -2575,7 +2576,7 @@ msgstr ""
 "findest du in der `Dokumentation des Firefox Profilers <https://"
 "profiler.firefox.com/docs/#/>`__."
 
-#: ../../library/profiling.sampling.rst:1147
+#: ../../library/profiling.sampling.rst:1148
 msgid ""
 "To use the output, open the Firefox Profiler in your browser and load the "
 "JSON file. The profiler runs entirely client-side, so your profiling data "
@@ -2585,7 +2586,7 @@ msgstr ""
 "und lade die JSON-Datei. Der Profiler läuft vollständig clientseitig, deine "
 "Profiling-Daten verlassen also nie deinen Rechner."
 
-#: ../../library/profiling.sampling.rst:1151
+#: ../../library/profiling.sampling.rst:1152
 msgid ""
 "Gecko format automatically collects additional metadata about GIL state and "
 "CPU activity, enabling analysis features specific to Python's threading "
@@ -2598,7 +2599,7 @@ msgstr ""
 "aus, die in der Zeitleiste des Firefox Profilers als farbige Bänder "
 "erscheinen:"
 
-#: ../../library/profiling.sampling.rst:1156
+#: ../../library/profiling.sampling.rst:1157
 msgid ""
 "**GIL markers**: show when threads hold or release the global interpreter "
 "lock"
@@ -2606,24 +2607,24 @@ msgstr ""
 "**GIL-Markierungen**: zeigen, wann Threads die globale Interpretersperre "
 "halten oder freigeben"
 
-#: ../../library/profiling.sampling.rst:1157
+#: ../../library/profiling.sampling.rst:1158
 msgid "**CPU markers**: show when threads are executing on CPU versus idle"
 msgstr ""
 "**CPU-Markierungen**: zeigen, wann Threads auf der CPU laufen und wann sie "
 "untätig sind"
 
-#: ../../library/profiling.sampling.rst:1158
+#: ../../library/profiling.sampling.rst:1159
 msgid ""
 "**Code type markers**: distinguish Python code from native (C extension) code"
 msgstr ""
 "**Code-Typ-Markierungen**: unterscheiden Python-Code von nativem Code (C-"
 "Erweiterungen)"
 
-#: ../../library/profiling.sampling.rst:1159
+#: ../../library/profiling.sampling.rst:1160
 msgid "**GC markers**: indicate garbage collection activity"
 msgstr "**GC-Markierungen**: zeigen Aktivität der Garbage Collection an"
 
-#: ../../library/profiling.sampling.rst:1161
+#: ../../library/profiling.sampling.rst:1162
 msgid ""
 "For this reason, the :option:`--mode` option is not available with Gecko "
 "format; all relevant data is captured automatically."
@@ -2631,11 +2632,11 @@ msgstr ""
 "Aus diesem Grund ist die Option :option:`--mode` mit dem Gecko-Format nicht "
 "verfügbar. Alle relevanten Daten werden automatisch erfasst."
 
-#: ../../library/profiling.sampling.rst:1164
+#: ../../library/profiling.sampling.rst:1165
 msgid "Firefox Profiler Call Tree view"
 msgstr "Aufrufbaumansicht des Firefox Profilers"
 
-#: ../../library/profiling.sampling.rst:1169
+#: ../../library/profiling.sampling.rst:1170
 msgid ""
 "The Call Tree view shows the complete call hierarchy with sample counts and "
 "percentages. The sidebar displays detailed statistics for the selected "
@@ -2646,11 +2647,11 @@ msgstr ""
 "Statistiken zur ausgewählten Funktion, einschließlich Laufzeit und "
 "Verteilung der Stichproben."
 
-#: ../../library/profiling.sampling.rst:1173
+#: ../../library/profiling.sampling.rst:1174
 msgid "Firefox Profiler Flame Graph view"
 msgstr "Flame-Graph-Ansicht des Firefox Profilers"
 
-#: ../../library/profiling.sampling.rst:1178
+#: ../../library/profiling.sampling.rst:1179
 msgid ""
 "The Flame Graph visualization shows call stacks as nested rectangles. "
 "Functions names are visible in the call hierarchy."
@@ -2658,11 +2659,11 @@ msgstr ""
 "Die Flame-Graph-Visualisierung zeigt Aufrufstacks als verschachtelte "
 "Rechtecke. Funktionsnamen sind in der Aufrufhierarchie sichtbar."
 
-#: ../../library/profiling.sampling.rst:1181
+#: ../../library/profiling.sampling.rst:1182
 msgid "Firefox Profiler Marker Chart with opcodes"
 msgstr "Markierungsdiagramm des Firefox Profilers mit Opcodes"
 
-#: ../../library/profiling.sampling.rst:1186
+#: ../../library/profiling.sampling.rst:1187
 msgid ""
 "The Marker Chart displays interval markers including CPU state, GIL status, "
 "and opcodes. With ``--opcodes`` enabled, bytecode instructions like "
@@ -2675,11 +2676,11 @@ msgstr ""
 "``CALL_LIST_APPEND`` als Markierungen, die die Ausführung über die Zeit "
 "zeigen."
 
-#: ../../library/profiling.sampling.rst:1193
+#: ../../library/profiling.sampling.rst:1194
 msgid "Heatmap format"
 msgstr "Heatmap-Format"
 
-#: ../../library/profiling.sampling.rst:1195
+#: ../../library/profiling.sampling.rst:1196
 msgid ""
 "Heatmap format (:option:`--heatmap`) generates an interactive HTML "
 "visualization showing sample counts at the source line level::"
@@ -2687,7 +2688,7 @@ msgstr ""
 "Das Heatmap-Format (:option:`--heatmap`) erzeugt eine interaktive HTML-"
 "Visualisierung mit Stichprobenzahlen auf Ebene der Quellzeilen::"
 
-#: ../../library/profiling.sampling.rst:1198
+#: ../../library/profiling.sampling.rst:1199
 msgid ""
 "python -m profiling.sampling run --heatmap script.py\n"
 "python -m profiling.sampling run --heatmap -o my_heatmap script.py"
@@ -2695,11 +2696,11 @@ msgstr ""
 "python -m profiling.sampling run --heatmap script.py\n"
 "python -m profiling.sampling run --heatmap -o my_heatmap script.py"
 
-#: ../../library/profiling.sampling.rst:1201
+#: ../../library/profiling.sampling.rst:1202
 msgid "Tachyon heatmap visualization"
 msgstr "Heatmap-Visualisierung von Tachyon"
 
-#: ../../library/profiling.sampling.rst:1206
+#: ../../library/profiling.sampling.rst:1207
 msgid ""
 "The heatmap overlays sample counts directly on your source code. Lines are "
 "color-coded from cool (few samples) to hot (many samples). Navigation "
@@ -2710,7 +2711,7 @@ msgstr ""
 "Mit Navigationsschaltflächen (▲▼) springst du zwischen aufrufenden und "
 "aufgerufenen Funktionen."
 
-#: ../../library/profiling.sampling.rst:1210
+#: ../../library/profiling.sampling.rst:1211
 msgid ""
 "Unlike other formats that produce a single file, heatmap output creates a "
 "directory containing HTML files for each profiled source file. If no output "
@@ -2721,7 +2722,7 @@ msgstr ""
 "Quelldatei an. Wird kein Ausgabepfad angegeben, heißt das Verzeichnis "
 "``heatmap_PID``."
 
-#: ../../library/profiling.sampling.rst:1214
+#: ../../library/profiling.sampling.rst:1215
 msgid ""
 "The heatmap visualization displays your source code with a color gradient "
 "indicating how many samples were collected at each line. Hot lines (many "
@@ -2735,11 +2736,11 @@ msgstr ""
 "keine Stichproben) in kühlen Farben. Diese Ansicht hilft, genau die "
 "Codezeilen zu finden, die für den Zeitverbrauch verantwortlich sind."
 
-#: ../../library/profiling.sampling.rst:1220
+#: ../../library/profiling.sampling.rst:1221
 msgid "The heatmap interface provides several interactive features:"
 msgstr "Die Heatmap-Oberfläche bietet mehrere interaktive Funktionen:"
 
-#: ../../library/profiling.sampling.rst:1222
+#: ../../library/profiling.sampling.rst:1223
 msgid ""
 "**Coloring modes**: toggle between \"Self Time\" (direct execution) and "
 "\"Total Time\" (cumulative, including time in called functions)"
@@ -2747,13 +2748,13 @@ msgstr ""
 "**Färbungsmodi**: Umschalten zwischen „Self Time“ (direkte Ausführung) und "
 "„Total Time“ (kumulativ, einschließlich der Zeit in aufgerufenen Funktionen)"
 
-#: ../../library/profiling.sampling.rst:1224
+#: ../../library/profiling.sampling.rst:1225
 msgid "**Cold code filtering**: show all lines or only lines with samples"
 msgstr ""
 "**Filtern kalten Codes**: alle Zeilen oder nur Zeilen mit Stichproben "
 "anzeigen"
 
-#: ../../library/profiling.sampling.rst:1225
+#: ../../library/profiling.sampling.rst:1226
 msgid ""
 "**Call graph navigation**: each line shows navigation buttons (▲ for "
 "callers, ▼ for callees) that let you trace execution paths through your "
@@ -2766,7 +2767,7 @@ msgstr ""
 "aufgerufen oder wurden von ihr aufgerufen, erscheint ein Menü mit allen "
 "Möglichkeiten und ihren Stichprobenzahlen."
 
-#: ../../library/profiling.sampling.rst:1229
+#: ../../library/profiling.sampling.rst:1230
 msgid ""
 "**Scroll minimap**: a vertical overview showing the heat distribution across "
 "the entire file"
@@ -2774,7 +2775,7 @@ msgstr ""
 "**Scroll-Minimap**: eine vertikale Übersicht, die die Wärmeverteilung über "
 "die ganze Datei zeigt"
 
-#: ../../library/profiling.sampling.rst:1231
+#: ../../library/profiling.sampling.rst:1232
 msgid ""
 "**Hierarchical index**: files organized by type (stdlib, site-packages, "
 "project) with aggregate sample counts per folder"
@@ -2782,17 +2783,17 @@ msgstr ""
 "**Hierarchischer Index**: Dateien nach Art geordnet (stdlib, site-packages, "
 "Projekt) mit aufsummierten Stichprobenzahlen pro Ordner"
 
-#: ../../library/profiling.sampling.rst:1233
+#: ../../library/profiling.sampling.rst:1234
 msgid "**Dark/light theme**: toggle with preference saved across sessions"
 msgstr ""
 "**Dunkles/helles Design**: Umschalten, wobei die Einstellung über Sitzungen "
 "hinweg erhalten bleibt"
 
-#: ../../library/profiling.sampling.rst:1234
+#: ../../library/profiling.sampling.rst:1235
 msgid "**Line linking**: click line numbers to create shareable URLs"
 msgstr "**Zeilenverweise**: Ein Klick auf Zeilennummern erzeugt teilbare URLs"
 
-#: ../../library/profiling.sampling.rst:1236
+#: ../../library/profiling.sampling.rst:1237
 msgid ""
 "When opcode-level profiling is enabled with :option:`--opcodes`, each hot "
 "line can be expanded to show which bytecode instructions consumed time:"
@@ -2801,11 +2802,11 @@ msgstr ""
 "jede heiße Zeile aufklappen, um zu zeigen, welche Bytecode-Anweisungen Zeit "
 "verbraucht haben:"
 
-#: ../../library/profiling.sampling.rst:1239
+#: ../../library/profiling.sampling.rst:1240
 msgid "Heatmap with expanded bytecode panel"
 msgstr "Heatmap mit aufgeklapptem Bytecode-Bereich"
 
-#: ../../library/profiling.sampling.rst:1244
+#: ../../library/profiling.sampling.rst:1245
 msgid ""
 "Expanding a hot line reveals the bytecode instructions executed, including "
 "specialized variants. The panel shows sample counts per instruction and the "
@@ -2816,14 +2817,14 @@ msgstr ""
 "Stichprobenzahlen pro Anweisung und den gesamten Spezialisierungsanteil der "
 "Zeile."
 
-#: ../../library/profiling.sampling.rst:1250
+#: ../../library/profiling.sampling.rst:1251
 msgid ""
 "`Try the interactive example <../_static/tachyon-example-heatmap.html>`__!"
 msgstr ""
 "`Probiere das interaktive Beispiel aus <../_static/tachyon-example-"
 "heatmap.html>`__!"
 
-#: ../../library/profiling.sampling.rst:1252
+#: ../../library/profiling.sampling.rst:1253
 msgid ""
 "Heatmaps are especially useful when you know which file contains a "
 "performance issue but need to identify the specific lines. Many developers "
@@ -2840,11 +2841,11 @@ msgstr ""
 "genau zeigt, wo Zeit verbraucht wird, ohne dass hierarchische "
 "Visualisierungen interpretiert werden müssen."
 
-#: ../../library/profiling.sampling.rst:1261
+#: ../../library/profiling.sampling.rst:1262
 msgid "Binary format"
 msgstr "Binärformat"
 
-#: ../../library/profiling.sampling.rst:1263
+#: ../../library/profiling.sampling.rst:1264
 msgid ""
 "Binary format (:option:`--binary`) produces a compact binary file for "
 "efficient storage of profiling data::"
@@ -2852,7 +2853,7 @@ msgstr ""
 "Das Binärformat (:option:`--binary`) erzeugt eine kompakte Binärdatei zur "
 "effizienten Speicherung von Profiling-Daten::"
 
-#: ../../library/profiling.sampling.rst:1266
+#: ../../library/profiling.sampling.rst:1267
 msgid ""
 "python -m profiling.sampling run --binary -o profile.bin script.py\n"
 "python -m profiling.sampling attach --binary -o profile.bin 12345"
@@ -2860,11 +2861,11 @@ msgstr ""
 "python -m profiling.sampling run --binary -o profile.bin script.py\n"
 "python -m profiling.sampling attach --binary -o profile.bin 12345"
 
-#: ../../library/profiling.sampling.rst:1269
+#: ../../library/profiling.sampling.rst:1270
 msgid "The :option:`--compression` option controls data compression:"
 msgstr "Die Option :option:`--compression` steuert die Datenkompression:"
 
-#: ../../library/profiling.sampling.rst:1271
+#: ../../library/profiling.sampling.rst:1272
 msgid ""
 "``auto`` (default): Use zstd compression if available, otherwise no "
 "compression"
@@ -2872,18 +2873,18 @@ msgstr ""
 "``auto`` (Standard): zstd-Kompression verwenden, wenn verfügbar, sonst keine "
 "Kompression"
 
-#: ../../library/profiling.sampling.rst:1273
+#: ../../library/profiling.sampling.rst:1274
 msgid ""
 "``zstd``: Force zstd compression (requires :mod:`compression.zstd` support)"
 msgstr ""
 "``zstd``: zstd-Kompression erzwingen (erfordert Unterstützung "
 "für :mod:`compression.zstd`)"
 
-#: ../../library/profiling.sampling.rst:1274
+#: ../../library/profiling.sampling.rst:1275
 msgid "``none``: Disable compression"
 msgstr "``none``: Kompression deaktivieren"
 
-#: ../../library/profiling.sampling.rst:1278
+#: ../../library/profiling.sampling.rst:1279
 msgid ""
 "python -m profiling.sampling run --binary --compression=zstd -o profile.bin "
 "script.py"
@@ -2891,7 +2892,7 @@ msgstr ""
 "python -m profiling.sampling run --binary --compression=zstd -o profile.bin "
 "script.py"
 
-#: ../../library/profiling.sampling.rst:1280
+#: ../../library/profiling.sampling.rst:1281
 msgid ""
 "To analyze binary profiles, use the :ref:`replay command <replay-command>` "
 "to convert them to other formats like flame graphs or pstats output."
@@ -2900,11 +2901,11 @@ msgstr ""
 "command>`, um sie in andere Formate wie Flame Graphs oder die pstats-Ausgabe "
 "umzuwandeln."
 
-#: ../../library/profiling.sampling.rst:1285
+#: ../../library/profiling.sampling.rst:1286
 msgid "Record and replay workflow"
 msgstr "Arbeitsablauf mit Aufzeichnen und Wiedergeben"
 
-#: ../../library/profiling.sampling.rst:1287
+#: ../../library/profiling.sampling.rst:1288
 msgid ""
 "The binary format combined with the replay command enables a record-and-"
 "replay workflow that separates data capture from analysis. Rather than "
@@ -2917,11 +2918,11 @@ msgstr ""
 "erzeugen, erfasst du Rohdaten in einer kompakten Binärdatei und wandelst sie "
 "später in verschiedene Formate um."
 
-#: ../../library/profiling.sampling.rst:1292
+#: ../../library/profiling.sampling.rst:1293
 msgid "This approach has three main benefits:"
 msgstr "Dieser Ansatz hat drei Hauptvorteile:"
 
-#: ../../library/profiling.sampling.rst:1294
+#: ../../library/profiling.sampling.rst:1295
 msgid ""
 "Sampling runs faster because the work of building data structures for "
 "visualization is deferred until replay."
@@ -2929,7 +2930,7 @@ msgstr ""
 "Das Abtasten läuft schneller, weil der Aufbau der Datenstrukturen für die "
 "Visualisierung bis zur Wiedergabe aufgeschoben wird."
 
-#: ../../library/profiling.sampling.rst:1296
+#: ../../library/profiling.sampling.rst:1297
 msgid ""
 "A single binary capture can be converted to multiple output formats without "
 "re-profiling: pstats for a quick overview, flame graph for visual "
@@ -2939,7 +2940,7 @@ msgstr ""
 "mehrere Ausgabeformate umwandeln: pstats für einen schnellen Überblick, "
 "Flame Graph für die visuelle Erkundung, Heatmap für Details auf Zeilenebene."
 
-#: ../../library/profiling.sampling.rst:1299
+#: ../../library/profiling.sampling.rst:1300
 msgid ""
 "Binary files are compact and easy to share with colleagues who can convert "
 "them to their preferred format."
@@ -2947,11 +2948,11 @@ msgstr ""
 "Binärdateien sind kompakt und lassen sich leicht mit Kollegen teilen, die "
 "sie in ihr bevorzugtes Format umwandeln können."
 
-#: ../../library/profiling.sampling.rst:1302
+#: ../../library/profiling.sampling.rst:1303
 msgid "A typical workflow::"
 msgstr "Ein typischer Arbeitsablauf::"
 
-#: ../../library/profiling.sampling.rst:1304
+#: ../../library/profiling.sampling.rst:1305
 msgid ""
 "# Capture profile in production or during tests\n"
 "python -m profiling.sampling attach --binary -o profile.bin 12345\n"
@@ -2971,11 +2972,11 @@ msgstr ""
 "profile.bin\n"
 "python -m profiling.sampling replay --heatmap -o heatmap profile.bin"
 
-#: ../../library/profiling.sampling.rst:1314
+#: ../../library/profiling.sampling.rst:1315
 msgid "Live mode"
 msgstr "Live-Modus"
 
-#: ../../library/profiling.sampling.rst:1316
+#: ../../library/profiling.sampling.rst:1317
 msgid ""
 "Live mode (:option:`--live`) provides a terminal-based real-time view of "
 "profiling data, similar to the ``top`` command for system processes::"
@@ -2984,7 +2985,7 @@ msgstr ""
 "Echtzeitansicht der Profiling-Daten, ähnlich dem Befehl ``top`` für "
 "Systemprozesse::"
 
-#: ../../library/profiling.sampling.rst:1319
+#: ../../library/profiling.sampling.rst:1320
 msgid ""
 "python -m profiling.sampling run --live script.py\n"
 "python -m profiling.sampling attach --live 12345"
@@ -2992,11 +2993,11 @@ msgstr ""
 "python -m profiling.sampling run --live script.py\n"
 "python -m profiling.sampling attach --live 12345"
 
-#: ../../library/profiling.sampling.rst:1324
+#: ../../library/profiling.sampling.rst:1325
 msgid "Tachyon live mode showing all threads"
 msgstr "Live-Modus von Tachyon mit allen Threads"
 
-#: ../../library/profiling.sampling.rst:1332
+#: ../../library/profiling.sampling.rst:1333
 msgid ""
 "Live mode displays real-time profiling statistics, showing combined data "
 "from multiple threads in a multi-threaded application."
@@ -3004,7 +3005,7 @@ msgstr ""
 "Der Live-Modus zeigt Profiling-Statistiken in Echtzeit, hier mit "
 "zusammengefassten Daten mehrerer Threads einer Multi-Thread-Anwendung."
 
-#: ../../library/profiling.sampling.rst:1335
+#: ../../library/profiling.sampling.rst:1336
 msgid ""
 "The display updates continuously as new samples arrive, showing the current "
 "hottest functions. This mode requires the :mod:`curses` module, which is "
@@ -3018,7 +3019,7 @@ msgstr ""
 "nicht unter Windows. Das Terminal muss mindestens 60 Spalten breit und 12 "
 "Zeilen hoch sein. Größere Terminals zeigen mehr Spalten an."
 
-#: ../../library/profiling.sampling.rst:1340
+#: ../../library/profiling.sampling.rst:1341
 msgid ""
 "The header displays the top 3 hottest functions, sampling efficiency "
 "metrics, and thread status statistics (GIL held percentage, CPU usage, GC "
@@ -3030,7 +3031,7 @@ msgstr ""
 "GIL, CPU-Nutzung, GC-Zeit). Die Haupttabelle zeigt Funktionsstatistiken, "
 "wobei die aktuelle Sortierspalte durch einen Pfeil (▼) gekennzeichnet ist."
 
-#: ../../library/profiling.sampling.rst:1345
+#: ../../library/profiling.sampling.rst:1346
 msgid ""
 "When :option:`--opcodes` is enabled, an additional opcode panel appears "
 "below the main table, showing instruction-level statistics for the currently "
@@ -3044,11 +3045,11 @@ msgstr ""
 "Anweisungen am häufigsten ausgeführt werden, einschließlich spezialisierter "
 "Varianten und ihrer Basis-Opcodes."
 
-#: ../../library/profiling.sampling.rst:1352
+#: ../../library/profiling.sampling.rst:1353
 msgid "Tachyon live mode with opcode panel"
 msgstr "Live-Modus von Tachyon mit Opcode-Bereich"
 
-#: ../../library/profiling.sampling.rst:1360
+#: ../../library/profiling.sampling.rst:1361
 msgid ""
 "Live mode with ``--opcodes`` enabled shows an opcode panel with a bytecode "
 "instruction breakdown for the selected function."
@@ -3056,27 +3057,27 @@ msgstr ""
 "Der Live-Modus mit aktiviertem ``--opcodes`` zeigt einen Opcode-Bereich mit "
 "einer Aufschlüsselung der Bytecode-Anweisungen für die ausgewählte Funktion."
 
-#: ../../library/profiling.sampling.rst:1365
+#: ../../library/profiling.sampling.rst:1366
 msgid "Keyboard commands"
 msgstr "Tastaturbefehle"
 
-#: ../../library/profiling.sampling.rst:1367
+#: ../../library/profiling.sampling.rst:1368
 msgid "Within live mode, keyboard commands control the display:"
 msgstr "Im Live-Modus steuern Tastaturbefehle die Anzeige:"
 
-#: ../../library/profiling.sampling.rst:1369
+#: ../../library/profiling.sampling.rst:1370
 msgid ":kbd:`q`"
 msgstr ":kbd:`q`"
 
-#: ../../library/profiling.sampling.rst:1370
+#: ../../library/profiling.sampling.rst:1371
 msgid "Quit the profiler and return to the shell."
 msgstr "Profiler beenden und zur Shell zurückkehren."
 
-#: ../../library/profiling.sampling.rst:1372
+#: ../../library/profiling.sampling.rst:1373
 msgid ":kbd:`s` / :kbd:`S`"
 msgstr ":kbd:`s` / :kbd:`S`"
 
-#: ../../library/profiling.sampling.rst:1373
+#: ../../library/profiling.sampling.rst:1374
 msgid ""
 "Cycle through sort orders forward/backward (sample count, percentage, total "
 "time, cumulative percentage, cumulative time)."
@@ -3084,11 +3085,11 @@ msgstr ""
 "Sortierreihenfolgen vorwärts/rückwärts durchlaufen (Stichprobenzahl, "
 "Prozentsatz, Gesamtzeit, kumulativer Prozentsatz, kumulative Zeit)."
 
-#: ../../library/profiling.sampling.rst:1376
+#: ../../library/profiling.sampling.rst:1377
 msgid ":kbd:`p`"
 msgstr ":kbd:`p`"
 
-#: ../../library/profiling.sampling.rst:1377
+#: ../../library/profiling.sampling.rst:1378
 msgid ""
 "Pause or resume display updates. Sampling continues in the background while "
 "the display is paused, so you can freeze the view to examine results without "
@@ -3099,11 +3100,11 @@ msgstr ""
 "Ansicht einfrieren, um Ergebnisse zu untersuchen, ohne die Datenerfassung zu "
 "stoppen."
 
-#: ../../library/profiling.sampling.rst:1381
+#: ../../library/profiling.sampling.rst:1382
 msgid ":kbd:`r`"
 msgstr ":kbd:`r`"
 
-#: ../../library/profiling.sampling.rst:1382
+#: ../../library/profiling.sampling.rst:1383
 msgid ""
 "Reset all statistics and start fresh. This is disabled after profiling "
 "finishes to prevent accidental data loss."
@@ -3112,11 +3113,11 @@ msgstr ""
 "Profilings ist das deaktiviert, um versehentlichen Datenverlust zu "
 "verhindern."
 
-#: ../../library/profiling.sampling.rst:1385
+#: ../../library/profiling.sampling.rst:1386
 msgid ":kbd:`/`"
 msgstr ":kbd:`/`"
 
-#: ../../library/profiling.sampling.rst:1386
+#: ../../library/profiling.sampling.rst:1387
 msgid ""
 "Enter filter mode to search for functions by name. The filter uses case-"
 "insensitive substring matching against the filename and function name. Type "
@@ -3129,19 +3130,19 @@ msgstr ""
 "Escape zum Abbrechen. Glob-Muster und reguläre Ausdrücke werden nicht "
 "unterstützt."
 
-#: ../../library/profiling.sampling.rst:1391
+#: ../../library/profiling.sampling.rst:1392
 msgid ":kbd:`c`"
 msgstr ":kbd:`c`"
 
-#: ../../library/profiling.sampling.rst:1392
+#: ../../library/profiling.sampling.rst:1393
 msgid "Clear the current filter and show all functions again."
 msgstr "Den aktuellen Filter löschen und wieder alle Funktionen anzeigen."
 
-#: ../../library/profiling.sampling.rst:1394
+#: ../../library/profiling.sampling.rst:1395
 msgid ":kbd:`t`"
 msgstr ":kbd:`t`"
 
-#: ../../library/profiling.sampling.rst:1395
+#: ../../library/profiling.sampling.rst:1396
 msgid ""
 "Toggle between viewing all threads combined or per-thread statistics. In per-"
 "thread mode, a thread counter (for example, ``1/4``) appears showing your "
@@ -3151,11 +3152,11 @@ msgstr ""
 "umschalten. In der Ansicht pro Thread erscheint ein Thread-Zähler (zum "
 "Beispiel ``1/4``), der deine Position unter den verfügbaren Threads zeigt."
 
-#: ../../library/profiling.sampling.rst:1399
+#: ../../library/profiling.sampling.rst:1400
 msgid ":kbd:`←` :kbd:`→` or :kbd:`↑` :kbd:`↓`"
 msgstr ":kbd:`←` :kbd:`→` oder :kbd:`↑` :kbd:`↓`"
 
-#: ../../library/profiling.sampling.rst:1400
+#: ../../library/profiling.sampling.rst:1401
 msgid ""
 "In per-thread view, navigate between threads. Navigation wraps around from "
 "the last thread to the first and vice versa."
@@ -3163,11 +3164,11 @@ msgstr ""
 "In der Ansicht pro Thread zwischen Threads wechseln. Die Navigation springt "
 "vom letzten Thread zum ersten und umgekehrt."
 
-#: ../../library/profiling.sampling.rst:1403
+#: ../../library/profiling.sampling.rst:1404
 msgid ":kbd:`+` / :kbd:`-`"
 msgstr ":kbd:`+` / :kbd:`-`"
 
-#: ../../library/profiling.sampling.rst:1404
+#: ../../library/profiling.sampling.rst:1405
 msgid ""
 "Increase or decrease the display refresh rate. The range is 0.05 seconds (20 "
 "Hz, very responsive) to 1.0 second (1 Hz, lower overhead). Faster refresh "
@@ -3178,11 +3179,11 @@ msgstr ""
 "weniger Overhead). Schnellere Aktualisierung verbraucht mehr CPU. Standard "
 "ist 0,1 Sekunden (10 Hz)."
 
-#: ../../library/profiling.sampling.rst:1408
+#: ../../library/profiling.sampling.rst:1409
 msgid ":kbd:`x`"
 msgstr ":kbd:`x`"
 
-#: ../../library/profiling.sampling.rst:1409
+#: ../../library/profiling.sampling.rst:1410
 msgid ""
 "Toggle trend indicators that show whether functions are becoming hotter or "
 "cooler over time. When enabled, increasing metrics appear in green and "
@@ -3192,19 +3193,19 @@ msgstr ""
 "kälter werden. Sind sie aktiviert, erscheinen steigende Werte grün und "
 "fallende rot, jeweils im Vergleich zur vorherigen Aktualisierung."
 
-#: ../../library/profiling.sampling.rst:1413
+#: ../../library/profiling.sampling.rst:1414
 msgid ":kbd:`h` or :kbd:`?`"
 msgstr ":kbd:`h` oder :kbd:`?`"
 
-#: ../../library/profiling.sampling.rst:1414
+#: ../../library/profiling.sampling.rst:1415
 msgid "Show the help screen with all available commands."
 msgstr "Hilfebildschirm mit allen verfügbaren Befehlen anzeigen."
 
-#: ../../library/profiling.sampling.rst:1416
+#: ../../library/profiling.sampling.rst:1417
 msgid ":kbd:`j` / :kbd:`k` (or :kbd:`Up` / :kbd:`Down`)"
 msgstr ":kbd:`j` / :kbd:`k` (oder :kbd:`Up` / :kbd:`Down`)"
 
-#: ../../library/profiling.sampling.rst:1417
+#: ../../library/profiling.sampling.rst:1418
 msgid ""
 "Navigate through opcode entries in the opcode panel (when ``--opcodes`` is "
 "enabled). These keys scroll through the instruction-level statistics for the "
@@ -3214,7 +3215,7 @@ msgstr ""
 "aktiviert ist). Diese Tasten blättern durch die Statistiken auf "
 "Anweisungsebene für die aktuell ausgewählte Funktion."
 
-#: ../../library/profiling.sampling.rst:1421
+#: ../../library/profiling.sampling.rst:1422
 msgid ""
 "When profiling finishes (duration expires or target process exits), the "
 "display shows a \"PROFILING COMPLETE\" banner and freezes the final results. "
@@ -3226,7 +3227,7 @@ msgstr ""
 "ein. Du kannst die Ergebnisse weiterhin navigieren, sortieren und filtern, "
 "bevor du mit :kbd:`q` beendest."
 
-#: ../../library/profiling.sampling.rst:1425
+#: ../../library/profiling.sampling.rst:1426
 msgid ""
 "Live mode is incompatible with output format options (:option:`--"
 "collapsed`, :option:`--flamegraph`, and so on) because it uses an "
@@ -3236,11 +3237,11 @@ msgstr ""
 "(:option:`--collapsed`, :option:`--flamegraph` und so weiter), weil er eine "
 "interaktive Terminaloberfläche verwendet, statt Dateiausgaben zu erzeugen."
 
-#: ../../library/profiling.sampling.rst:1431
+#: ../../library/profiling.sampling.rst:1432
 msgid "Async-aware profiling"
 msgstr "Async-bewusstes Profiling"
 
-#: ../../library/profiling.sampling.rst:1433
+#: ../../library/profiling.sampling.rst:1434
 msgid ""
 "For programs using :mod:`asyncio`, the profiler offers async-aware mode "
 "(:option:`--async-aware`) that reconstructs call stacks based on the task "
@@ -3250,11 +3251,11 @@ msgstr ""
 "Modus (:option:`--async-aware`), der Aufrufstacks anhand der Task-Struktur "
 "statt der rohen Python-Frames rekonstruiert::"
 
-#: ../../library/profiling.sampling.rst:1437
+#: ../../library/profiling.sampling.rst:1438
 msgid "python -m profiling.sampling run --async-aware async_script.py"
 msgstr "python -m profiling.sampling run --async-aware async_script.py"
 
-#: ../../library/profiling.sampling.rst:1439
+#: ../../library/profiling.sampling.rst:1440
 msgid ""
 "Standard profiling of async code can be confusing because the physical call "
 "stack often shows event loop internals rather than the logical flow of your "
@@ -3267,7 +3268,7 @@ msgstr ""
 "indem er verfolgt, welche Task läuft, und Stacks darstellt, die die "
 "``await``-Kette widerspiegeln."
 
-#: ../../library/profiling.sampling.rst:1444
+#: ../../library/profiling.sampling.rst:1445
 msgid ""
 "import asyncio\n"
 "\n"
@@ -3295,7 +3296,7 @@ msgstr ""
 "if __name__ == \"__main__\":\n"
 "    asyncio.run(main())"
 
-#: ../../library/profiling.sampling.rst:1461
+#: ../../library/profiling.sampling.rst:1462
 msgid ""
 "python -m profiling.sampling run --async-aware --flamegraph -o out.html "
 "script.py"
@@ -3303,7 +3304,7 @@ msgstr ""
 "python -m profiling.sampling run --async-aware --flamegraph -o out.html "
 "script.py"
 
-#: ../../library/profiling.sampling.rst:1465
+#: ../../library/profiling.sampling.rst:1466
 msgid ""
 "Async-aware profiling requires the target process to have the :mod:`asyncio` "
 "module loaded. If you profile a script before it imports asyncio, async-"
@@ -3314,11 +3315,11 @@ msgstr ""
 "asyncio importiert, kann der async-bewusste Modus keine Task-Informationen "
 "erfassen."
 
-#: ../../library/profiling.sampling.rst:1471
+#: ../../library/profiling.sampling.rst:1472
 msgid "Async modes"
 msgstr "Async-Modi"
 
-#: ../../library/profiling.sampling.rst:1473
+#: ../../library/profiling.sampling.rst:1474
 msgid ""
 "The :option:`--async-mode` option controls which tasks appear in the "
 "profile::"
@@ -3326,7 +3327,7 @@ msgstr ""
 "Die Option :option:`--async-mode` steuert, welche Tasks im Profil "
 "erscheinen::"
 
-#: ../../library/profiling.sampling.rst:1475
+#: ../../library/profiling.sampling.rst:1476
 msgid ""
 "python -m profiling.sampling run --async-aware --async-mode=running "
 "async_script.py\n"
@@ -3338,7 +3339,7 @@ msgstr ""
 "python -m profiling.sampling run --async-aware --async-mode=all "
 "async_script.py"
 
-#: ../../library/profiling.sampling.rst:1478
+#: ../../library/profiling.sampling.rst:1479
 msgid ""
 "With :option:`--async-mode`\\ ``=running`` (the default), only the task "
 "currently executing on the CPU is profiled. This shows where your program is "
@@ -3348,7 +3349,7 @@ msgstr ""
 "profiliert, die gerade auf der CPU läuft. Das zeigt, wo dein Programm aktiv "
 "Zeit verbringt, und ist die typische Wahl für Leistungsanalysen."
 
-#: ../../library/profiling.sampling.rst:1482
+#: ../../library/profiling.sampling.rst:1483
 msgid ""
 "With :option:`--async-mode`\\ ``=all``, tasks that are suspended (awaiting I/"
 "O, locks, or other tasks) are also included. This mode is useful for "
@@ -3360,11 +3361,11 @@ msgstr ""
 "nützlich, um zu verstehen, worauf dein Programm wartet, erzeugt aber größere "
 "Profile, da jede angehaltene Task in jeder Stichprobe erscheint."
 
-#: ../../library/profiling.sampling.rst:1489
+#: ../../library/profiling.sampling.rst:1490
 msgid "Task markers and stack reconstruction"
 msgstr "Task-Markierungen und Stack-Rekonstruktion"
 
-#: ../../library/profiling.sampling.rst:1491
+#: ../../library/profiling.sampling.rst:1492
 msgid ""
 "In async-aware profiles, you will see ``<task>`` frames that mark boundaries "
 "between asyncio tasks. These are synthetic frames inserted by the profiler "
@@ -3376,7 +3377,7 @@ msgstr ""
 "Profiler einfügt, um die Task-Struktur zu zeigen. Der Name der Task "
 "erscheint in diesen Frames als Funktionsname."
 
-#: ../../library/profiling.sampling.rst:1496
+#: ../../library/profiling.sampling.rst:1497
 msgid ""
 "When a task awaits another task, the profiler reconstructs the logical call "
 "chain by following the ``await`` relationships. Only \"leaf\" tasks (tasks "
@@ -3390,7 +3391,7 @@ msgstr ""
 "Einträge. Tasks, auf die andere Tasks warten, erscheinen stattdessen als "
 "Teil des Stacks der wartenden Task."
 
-#: ../../library/profiling.sampling.rst:1501
+#: ../../library/profiling.sampling.rst:1502
 msgid ""
 "If a task has multiple awaiters (a diamond pattern in the task graph), the "
 "profiler deterministically selects one parent and annotates the task marker "
@@ -3404,11 +3405,11 @@ msgstr ""
 "parents)``. Das zeigt an, dass es alternative Ausführungspfade gibt, die in "
 "diesem Stack nicht dargestellt sind."
 
-#: ../../library/profiling.sampling.rst:1508
+#: ../../library/profiling.sampling.rst:1509
 msgid "Option restrictions"
 msgstr "Einschränkungen bei Optionen"
 
-#: ../../library/profiling.sampling.rst:1510
+#: ../../library/profiling.sampling.rst:1511
 msgid ""
 "Async-aware mode uses a different stack reconstruction mechanism and is "
 "incompatible with: :option:`--native`, :option:`--no-gc`, :option:`--all-"
@@ -3419,69 +3420,69 @@ msgstr ""
 "no-gc`, :option:`--all-threads` und :option:`--mode`\\ ``=cpu`` "
 "oder :option:`--mode`\\ ``=gil``."
 
-#: ../../library/profiling.sampling.rst:1516
+#: ../../library/profiling.sampling.rst:1517
 msgid "Command-line interface"
 msgstr "Befehlszeilenschnittstelle"
 
-#: ../../library/profiling.sampling.rst:1520
+#: ../../library/profiling.sampling.rst:1521
 msgid "The complete command-line interface for reference."
 msgstr "Die vollständige Befehlszeilenschnittstelle zum Nachschlagen."
 
-#: ../../library/profiling.sampling.rst:1524
+#: ../../library/profiling.sampling.rst:1525
 msgid "Global options"
 msgstr "Globale Optionen"
 
-#: ../../library/profiling.sampling.rst:1528
+#: ../../library/profiling.sampling.rst:1529
 msgid "Run and profile a Python script or module."
 msgstr "Ein Python-Skript oder -Modul ausführen und profilieren."
 
-#: ../../library/profiling.sampling.rst:1532
+#: ../../library/profiling.sampling.rst:1533
 msgid "Attach to and profile a running process by PID."
 msgstr "Sich per PID an einen laufenden Prozess anhängen und ihn profilieren."
 
-#: ../../library/profiling.sampling.rst:1536
+#: ../../library/profiling.sampling.rst:1537
 msgid "Print a single one-shot snapshot of a running process's Python stack."
 msgstr ""
 "Eine einzelne Momentaufnahme des Python-Stacks eines laufenden Prozesses "
 "ausgeben."
 
-#: ../../library/profiling.sampling.rst:1540
+#: ../../library/profiling.sampling.rst:1541
 msgid "Convert a binary profile file to another output format."
 msgstr "Eine binäre Profildatei in ein anderes Ausgabeformat umwandeln."
 
-#: ../../library/profiling.sampling.rst:1544
+#: ../../library/profiling.sampling.rst:1545
 msgid "Dump options"
 msgstr "Optionen von dump"
 
-#: ../../library/profiling.sampling.rst:1546
+#: ../../library/profiling.sampling.rst:1547
 msgid "The following options apply to the ``dump`` subcommand:"
 msgstr "Die folgenden Optionen gelten für den Unterbefehl ``dump``:"
 
-#: ../../library/profiling.sampling.rst:1550
+#: ../../library/profiling.sampling.rst:1551
 msgid "Dump all threads in the target process instead of just the main thread."
 msgstr "Alle Threads im Zielprozess statt nur des Haupt-Threads ausgeben."
 
-#: ../../library/profiling.sampling.rst:1554
-#: ../../library/profiling.sampling.rst:1601
+#: ../../library/profiling.sampling.rst:1555
+#: ../../library/profiling.sampling.rst:1602
 msgid "Include ``<native>`` frames for non-Python code."
 msgstr "``<native>``-Frames für Nicht-Python-Code einbeziehen."
 
-#: ../../library/profiling.sampling.rst:1558
+#: ../../library/profiling.sampling.rst:1559
 msgid "Exclude ``<GC>`` frames for active garbage collection."
 msgstr "``<GC>``-Frames für aktive Garbage Collection ausschließen."
 
-#: ../../library/profiling.sampling.rst:1562
+#: ../../library/profiling.sampling.rst:1563
 msgid "Show bytecode opcode names when available."
 msgstr "Bytecode-Opcode-Namen anzeigen, wenn verfügbar."
 
-#: ../../library/profiling.sampling.rst:1566
+#: ../../library/profiling.sampling.rst:1567
 msgid ""
 "Reconstruct the stack across ``await`` boundaries for asyncio applications."
 msgstr ""
 "Den Stack für asyncio-Anwendungen über ``await``-Grenzen hinweg "
 "rekonstruieren."
 
-#: ../../library/profiling.sampling.rst:1571
+#: ../../library/profiling.sampling.rst:1572
 msgid ""
 "Async stack mode: ``running`` (only the running task) or ``all`` (all tasks "
 "including waiting). Defaults to ``all`` for ``dump``. Requires :option:`--"
@@ -3491,42 +3492,42 @@ msgstr ""
 "Tasks einschließlich wartender). Standard für ``dump`` ist ``all``. "
 "Erfordert :option:`--async-aware`."
 
-#: ../../library/profiling.sampling.rst:1577
+#: ../../library/profiling.sampling.rst:1578
 msgid "Pause all threads in the target process while reading the stack."
 msgstr "Alle Threads im Zielprozess anhalten, während der Stack gelesen wird."
 
-#: ../../library/profiling.sampling.rst:1581
+#: ../../library/profiling.sampling.rst:1582
 msgid "Sampling options"
 msgstr "Abtastoptionen"
 
-#: ../../library/profiling.sampling.rst:1585
+#: ../../library/profiling.sampling.rst:1586
 msgid ""
 "Sampling rate (for example, ``10000``, ``10khz``, ``10k``). Default: "
 "``1khz``."
 msgstr ""
 "Abtastrate (zum Beispiel ``10000``, ``10khz``, ``10k``). Standard: ``1khz``."
 
-#: ../../library/profiling.sampling.rst:1589
+#: ../../library/profiling.sampling.rst:1590
 msgid "Profiling duration in seconds. Default: run to completion."
 msgstr "Profiling-Dauer in Sekunden. Standard: bis zum Ende laufen."
 
-#: ../../library/profiling.sampling.rst:1593
+#: ../../library/profiling.sampling.rst:1594
 msgid "Sample all threads, not just the main thread."
 msgstr "Alle Threads abtasten, nicht nur den Haupt-Thread."
 
-#: ../../library/profiling.sampling.rst:1597
+#: ../../library/profiling.sampling.rst:1598
 msgid "Display sampling statistics during profiling."
 msgstr "Abtaststatistiken während des Profilings anzeigen."
 
-#: ../../library/profiling.sampling.rst:1605
+#: ../../library/profiling.sampling.rst:1606
 msgid "Exclude ``<GC>`` frames for garbage collection."
 msgstr "``<GC>``-Frames für die Garbage Collection ausschließen."
 
-#: ../../library/profiling.sampling.rst:1609
+#: ../../library/profiling.sampling.rst:1610
 msgid "Enable async-aware profiling for asyncio programs."
 msgstr "Async-bewusstes Profiling für asyncio-Programme aktivieren."
 
-#: ../../library/profiling.sampling.rst:1613
+#: ../../library/profiling.sampling.rst:1614
 msgid ""
 "Gather bytecode opcode information for instruction-level profiling. Shows "
 "which bytecode instructions are executing, including specializations. "
@@ -3538,7 +3539,7 @@ msgstr ""
 "Spezialisierungen. Nur mit den Formaten ``--live``, ``--flamegraph``, ``--"
 "heatmap`` und ``--gecko`` kompatibel."
 
-#: ../../library/profiling.sampling.rst:1620
+#: ../../library/profiling.sampling.rst:1621
 msgid ""
 "Also profile subprocesses. Each subprocess gets its own profiler instance "
 "and output file. Incompatible with ``--live``."
@@ -3546,7 +3547,7 @@ msgstr ""
 "Auch Unterprozesse profilieren. Jeder Unterprozess erhält eine eigene "
 "Profiler-Instanz und Ausgabedatei. Nicht kompatibel mit ``--live``."
 
-#: ../../library/profiling.sampling.rst:1625
+#: ../../library/profiling.sampling.rst:1626
 msgid ""
 "Pause the target process during each sample. This ensures consistent stack "
 "traces at the cost of slowing down the target. Use with longer intervals "
@@ -3557,11 +3558,11 @@ msgstr ""
 "(1000 µs oder mehr), um die Auswirkung gering zu halten. Details "
 "siehe :ref:`blocking-mode`."
 
-#: ../../library/profiling.sampling.rst:1632
+#: ../../library/profiling.sampling.rst:1633
 msgid "Mode options"
 msgstr "Modusoptionen"
 
-#: ../../library/profiling.sampling.rst:1636
+#: ../../library/profiling.sampling.rst:1637
 msgid ""
 "Sampling mode: ``wall`` (default), ``cpu``, ``gil``, or ``exception``. The "
 "``cpu``, ``gil``, and ``exception`` modes are incompatible with ``--async-"
@@ -3571,7 +3572,7 @@ msgstr ""
 "Modi ``cpu``, ``gil`` und ``exception`` sind nicht mit ``--async-aware`` "
 "kompatibel."
 
-#: ../../library/profiling.sampling.rst:1642
+#: ../../library/profiling.sampling.rst:1643
 msgid ""
 "Async profiling mode: ``running`` (default) or ``all``. Requires ``--async-"
 "aware``."
@@ -3579,11 +3580,11 @@ msgstr ""
 "Async-Profiling-Modus: ``running`` (Standard) oder ``all``. Erfordert ``--"
 "async-aware``."
 
-#: ../../library/profiling.sampling.rst:1647
+#: ../../library/profiling.sampling.rst:1648
 msgid "Output options"
 msgstr "Ausgabeoptionen"
 
-#: ../../library/profiling.sampling.rst:1651
+#: ../../library/profiling.sampling.rst:1652
 msgid ""
 "Generate pstats statistics. This is the default. When written to stdout, the "
 "output is a text table; with :option:`-o`, it is a binary pstats file."
@@ -3591,32 +3592,32 @@ msgstr ""
 "pstats-Statistiken erzeugen. Das ist der Standard. Bei Ausgabe nach stdout "
 "ist das Ergebnis eine Texttabelle, mit :option:`-o` eine binäre pstats-Datei."
 
-#: ../../library/profiling.sampling.rst:1657
+#: ../../library/profiling.sampling.rst:1658
 msgid "Generate collapsed stack format for external flame graph tools."
 msgstr ""
 "Format der zusammengefassten Stacks für externe Flame-Graph-Werkzeuge "
 "erzeugen."
 
-#: ../../library/profiling.sampling.rst:1661
+#: ../../library/profiling.sampling.rst:1662
 msgid "Generate self-contained HTML flame graph."
 msgstr "Eigenständigen HTML-Flame-Graph erzeugen."
 
-#: ../../library/profiling.sampling.rst:1665
+#: ../../library/profiling.sampling.rst:1666
 msgid ""
 "Generate differential flamegraph comparing to a baseline binary profile."
 msgstr ""
 "Differenziellen Flame Graph im Vergleich zu einem binären Baseline-Profil "
 "erzeugen."
 
-#: ../../library/profiling.sampling.rst:1669
+#: ../../library/profiling.sampling.rst:1670
 msgid "Generate Gecko JSON format for Firefox Profiler."
 msgstr "Gecko-JSON-Format für den Firefox Profiler erzeugen."
 
-#: ../../library/profiling.sampling.rst:1673
+#: ../../library/profiling.sampling.rst:1674
 msgid "Generate HTML heatmap with line-level sample counts."
 msgstr "HTML-Heatmap mit Stichprobenzahlen auf Zeilenebene erzeugen."
 
-#: ../../library/profiling.sampling.rst:1677
+#: ../../library/profiling.sampling.rst:1678
 msgid ""
 "Generate high-performance binary format for later conversion with the "
 "``replay`` command."
@@ -3624,7 +3625,7 @@ msgstr ""
 "Hochperformantes Binärformat zur späteren Umwandlung mit dem Befehl "
 "``replay`` erzeugen."
 
-#: ../../library/profiling.sampling.rst:1682
+#: ../../library/profiling.sampling.rst:1683
 msgid ""
 "Compression for binary format: ``auto`` (use zstd if available, default), "
 "``zstd``, or ``none``."
@@ -3632,7 +3633,7 @@ msgstr ""
 "Kompression für das Binärformat: ``auto`` (zstd verwenden, wenn verfügbar, "
 "Standard), ``zstd`` oder ``none``."
 
-#: ../../library/profiling.sampling.rst:1687
+#: ../../library/profiling.sampling.rst:1688
 msgid ""
 "Output file or directory path. Default behavior varies by format: :option:`--"
 "pstats` prints a text table to stdout, while ``-o`` writes a binary pstats "
@@ -3647,7 +3648,7 @@ msgstr ""
 "``flamegraph_12345.html``). :option:`--heatmap` erzeugt ein Verzeichnis "
 "namens ``heatmap_<PID>``."
 
-#: ../../library/profiling.sampling.rst:1695
+#: ../../library/profiling.sampling.rst:1696
 msgid ""
 "Automatically open HTML output (:option:`--flamegraph` and :option:`--"
 "heatmap`) in your default web browser after generation. When profiling "
@@ -3659,15 +3660,15 @@ msgstr ""
 "mit :option:`--subprocesses` öffnet nur der Hauptprozess den Browser. "
 "Ausgaben von Unterprozessen werden nie automatisch geöffnet."
 
-#: ../../library/profiling.sampling.rst:1702
+#: ../../library/profiling.sampling.rst:1703
 msgid "pstats display options"
 msgstr "Anzeigeoptionen für pstats"
 
-#: ../../library/profiling.sampling.rst:1704
+#: ../../library/profiling.sampling.rst:1705
 msgid "These options apply only to pstats format output."
 msgstr "Diese Optionen gelten nur für die Ausgabe im pstats-Format."
 
-#: ../../library/profiling.sampling.rst:1708
+#: ../../library/profiling.sampling.rst:1709
 msgid ""
 "Sort order: ``nsamples``, ``tottime``, ``cumtime``, ``sample-pct``, ``cumul-"
 "pct``, ``nsamples-cumul``, or ``name``. Default: ``nsamples``."
@@ -3675,60 +3676,60 @@ msgstr ""
 "Sortierreihenfolge: ``nsamples``, ``tottime``, ``cumtime``, ``sample-pct``, "
 "``cumul-pct``, ``nsamples-cumul`` oder ``name``. Standard: ``nsamples``."
 
-#: ../../library/profiling.sampling.rst:1713
+#: ../../library/profiling.sampling.rst:1714
 msgid "Maximum number of entries to display. Default: 15."
 msgstr "Maximale Anzahl anzuzeigender Einträge. Standard: 15."
 
-#: ../../library/profiling.sampling.rst:1717
+#: ../../library/profiling.sampling.rst:1718
 msgid ""
 "Omit the Legend and Summary of Interesting Functions sections from output."
 msgstr ""
 "Die Abschnitte Legend und Summary of Interesting Functions in der Ausgabe "
 "weglassen."
 
-#: ../../library/profiling.sampling.rst:1721
+#: ../../library/profiling.sampling.rst:1722
 msgid "Run command options"
 msgstr "Optionen des Befehls run"
 
-#: ../../library/profiling.sampling.rst:1725
+#: ../../library/profiling.sampling.rst:1726
 msgid "Treat the target as a module name rather than a script path."
 msgstr "Das Ziel als Modulnamen statt als Skriptpfad behandeln."
 
-#: ../../library/profiling.sampling.rst:1729
+#: ../../library/profiling.sampling.rst:1730
 msgid "Start interactive terminal interface instead of batch profiling."
 msgstr "Interaktive Terminaloberfläche statt Batch-Profiling starten."
 
-#: ../../library/profiling.sampling.rst:1734
+#: ../../library/profiling.sampling.rst:1735
 msgid ":mod:`profiling`"
 msgstr ":mod:`profiling`"
 
-#: ../../library/profiling.sampling.rst:1735
+#: ../../library/profiling.sampling.rst:1736
 msgid "Overview of Python profiling tools and guidance on choosing a profiler."
 msgstr ""
 "Überblick über die Profiling-Werkzeuge von Python und Hinweise zur Wahl "
 "eines Profilers."
 
-#: ../../library/profiling.sampling.rst:1737
+#: ../../library/profiling.sampling.rst:1738
 msgid ":mod:`profiling.tracing`"
 msgstr ":mod:`profiling.tracing`"
 
-#: ../../library/profiling.sampling.rst:1738
+#: ../../library/profiling.sampling.rst:1739
 msgid "Deterministic tracing profiler for exact call counts and timing."
 msgstr "Deterministischer Tracing-Profiler für exakte Aufrufzahlen und Zeiten."
 
-#: ../../library/profiling.sampling.rst:1740
+#: ../../library/profiling.sampling.rst:1741
 msgid ":mod:`pstats`"
 msgstr ":mod:`pstats`"
 
-#: ../../library/profiling.sampling.rst:1741
+#: ../../library/profiling.sampling.rst:1742
 msgid "Statistics analysis for profile data."
 msgstr "Statistische Analyse von Profildaten."
 
-#: ../../library/profiling.sampling.rst:1743
+#: ../../library/profiling.sampling.rst:1744
 msgid "`Firefox Profiler <https://profiler.firefox.com>`__"
 msgstr "`Firefox Profiler <https://profiler.firefox.com>`__"
 
-#: ../../library/profiling.sampling.rst:1744
+#: ../../library/profiling.sampling.rst:1745
 msgid ""
 "Web-based profiler that accepts Gecko format output. See the `documentation "
 "<https://profiler.firefox.com/docs/#/>`__ for usage details."
@@ -3737,11 +3738,11 @@ msgstr ""
 "Verwendung findest du in der `Dokumentation <https://profiler.firefox.com/"
 "docs/#/>`__."
 
-#: ../../library/profiling.sampling.rst:1747
+#: ../../library/profiling.sampling.rst:1748
 msgid "`FlameGraph <https://github.com/brendangregg/FlameGraph>`__"
 msgstr "`FlameGraph <https://github.com/brendangregg/FlameGraph>`__"
 
-#: ../../library/profiling.sampling.rst:1748
+#: ../../library/profiling.sampling.rst:1749
 msgid "Tools for generating flame graphs from collapsed stack format."
 msgstr ""
 "Werkzeuge zum Erzeugen von Flame Graphs aus dem Format der zusammengefassten "
