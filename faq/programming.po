@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2026-10-19 22:30+0200\n"
+"PO-Revision-Date: 2026-12-17 19:22+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
@@ -2213,7 +2213,6 @@ msgstr ""
 "Zeichenkette::"
 
 #: ../../faq/programming.rst:1038
-#, fuzzy
 msgid ""
 ">>> r'C:\\this\\will\\not\\work\\'\n"
 "  File \"<stdin>\", line 1\n"
@@ -2222,11 +2221,14 @@ msgid ""
 "SyntaxError: unterminated string literal (detected at line 1); perhaps you "
 "escaped the end quote?"
 msgstr ""
-">>> r'C:\\this\\will\\not\\work\\'\n"
+">>> r'C:\\this\\will\\n"
+"ot\\work\\'\n"
 "  File \"<stdin>\", line 1\n"
-"    r'C:\\this\\will\\not\\work\\'\n"
+"    r'C:\\this\\will\\n"
+"ot\\work\\'\n"
 "    ^\n"
-"SyntaxError: unterminated string literal (detected at line 1)"
+"SyntaxError: unterminated string literal (detected at line 1); perhaps you "
+"escaped the end quote?"
 
 #: ../../faq/programming.rst:1044
 msgid ""
@@ -3945,7 +3947,6 @@ msgid "Why does the result of ``id()`` appear to be not unique?"
 msgstr "Warum scheint das Ergebnis von ``id()`` nicht eindeutig zu sein?"
 
 #: ../../faq/programming.rst:1838
-#, fuzzy
 msgid ""
 "The :func:`id` builtin returns an integer that is guaranteed to be unique "
 "during the lifetime of the object.  In CPython, this is the object's memory "
@@ -3953,14 +3954,14 @@ msgid ""
 "created, so CPython may reuse its address:"
 msgstr ""
 "Die integrierte Funktion :func:`id` gibt eine ganze Zahl zurück, die während "
-"der Lebensdauer des Objekts garantiert eindeutig ist. Da das in CPython die "
-"Speicheradresse des Objekts ist, kommt es häufig vor, dass nach dem Löschen "
-"eines Objekts aus dem Speicher das nächste neu erzeugte Objekt an derselben "
-"Stelle im Speicher angelegt wird. Dieses Beispiel zeigt das:"
+"der Lebensdauer des Objekts garantiert eindeutig ist. In CPython ist das die "
+"Speicheradresse des Objekts. Die erste temporäre Liste unten kann "
+"freigegeben werden, bevor die zweite erzeugt wird, daher kann CPython ihre "
+"Adresse wiederverwenden:"
 
 #: ../../faq/programming.rst:1846
 msgid "If you keep both lists alive, their IDs must differ:"
-msgstr ""
+msgstr "Hältst du beide Listen am Leben, müssen sich ihre IDs unterscheiden:"
 
 #: ../../faq/programming.rst:1856
 msgid "When can I rely on identity tests with the *is* operator?"

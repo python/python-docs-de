@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2026-12-07 06:35+0100\n"
+"PO-Revision-Date: 2026-12-17 19:22+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
@@ -839,17 +839,16 @@ msgstr ""
 "wird."
 
 #: ../../glossary.rst:327
-#, fuzzy
 msgid ""
 "The collection of key-value bindings associated with a "
 "particular :class:`contextvars.Context` object and accessed "
 "via :class:`~contextvars.ContextVar` objects.  Also see :term:`context "
 "variable`."
 msgstr ""
-"Die Sammlung von Schlüssel-Wert-Zuordnungen, die einem "
-"bestimmten :class:`contextvars.Context`-Objekt zugeordnet sind und "
-"über :class:`~contextvars.ContextVar`-Objekte abgerufen werden. Siehe "
-"auch :term:`Kontextvariable <context variable>`."
+"Die Sammlung von Schlüssel-Wert-Zuordnungen, die einem bestimmten "
+":class:`contextvars.Context`-Objekt zugeordnet sind und über "
+":class:`~contextvars.ContextVar`-Objekte abgerufen werden. Siehe auch "
+":term:`Kontextvariable <context variable>`."
 
 #: ../../glossary.rst:331
 msgid ""
@@ -961,7 +960,7 @@ msgstr ""
 
 #: ../../glossary.rst:374
 msgid "CPU-bound"
-msgstr ""
+msgstr "CPU-gebunden"
 
 #: ../../glossary.rst:376
 msgid ""
@@ -977,6 +976,19 @@ msgid ""
 "in the same interpreter do not speed up CPU-bound Python code.  See "
 "also :term:`I/O-bound`."
 msgstr ""
+"Beschreibt eine Aufgabe, die die meiste Zeit mit Rechnen verbringt und dabei "
+"einen CPU-Kern beschäftigt. Mehrere solcher Aufgaben :term:`gleichzeitig "
+"<concurrency>` auf einem Kern auszuführen, erledigt die Arbeit nicht "
+"schneller, weil sie sich bei der Nutzung dieses Kerns abwechseln. Sie "
+":term:`parallel <parallelism>` auf mehreren Kernen auszuführen, kann das "
+"aber. Angenommen, eine Python-Schleife braucht eine Sekunde, um die Quadrate "
+"der ganzen Zahlen einer Liste zu summieren. Drei solcher Berechnungen dauern "
+"auf einem Kern etwa drei Sekunden, können aber nur eine Sekunde dauern, wenn "
+"jede Schleife parallel auf ihrem eigenen Kern läuft. Bei aktiviertem "
+":term:`Global Interpreter Lock <global interpreter lock>` führt pro "
+"Interpreter immer nur ein Thread Python-Bytecode aus, daher beschleunigen "
+"Threads im selben Interpreter CPU-gebundenen Python-Code nicht. Siehe auch "
+":term:`I/O-gebunden <I/O-bound>`."
 
 #: ../../glossary.rst:388
 msgid "CPython"
@@ -1171,13 +1183,12 @@ msgstr ""
 "Properties, Klassenmethoden, statische Methoden und Verweise auf Oberklassen."
 
 #: ../../glossary.rst:463
-#, fuzzy
 msgid ""
 "For more information about descriptors' methods, see :ref:`descriptors` or "
 "the :ref:`descriptor guide <descriptorhowto>`."
 msgstr ""
-"Weitere Informationen zu den Methoden von Deskriptoren findest du "
-"unter :ref:`descriptors` oder im :ref:`Descriptor How To Guide "
+"Weitere Informationen zu den Methoden von Deskriptoren findest du unter "
+":ref:`descriptors` oder im :ref:`Leitfaden zu Deskriptoren "
 "<descriptorhowto>`."
 
 #: ../../glossary.rst:465
@@ -1683,7 +1694,6 @@ msgstr ""
 "aufgenommen wurde und wann sie zur Standardeinstellung wird (oder wurde)::"
 
 #: ../../glossary.rst:657
-#, fuzzy
 msgid ""
 ">>> import __future__\n"
 ">>> __future__.division\n"
@@ -1691,7 +1701,7 @@ msgid ""
 msgstr ""
 ">>> import __future__\n"
 ">>> __future__.division\n"
-"_Feature((2, 2, 0, 'alpha', 2), (3, 0, 0, 'alpha', 0), 8192)"
+"_Feature((2, 2, 0, 'alpha', 2), (3, 0, 0, 'alpha', 0), 131072)"
 
 #: ../../glossary.rst:660
 msgid "garbage collection"
@@ -2000,7 +2010,7 @@ msgstr ""
 
 #: ../../glossary.rst:783
 msgid "I/O-bound"
-msgstr ""
+msgstr "I/O-gebunden"
 
 #: ../../glossary.rst:785
 msgid ""
@@ -2012,6 +2022,15 @@ msgid ""
 "second can finish in about one second when run concurrently, instead of "
 "three.  See also :term:`CPU-bound`."
 msgstr ""
+"Beschreibt eine Aufgabe, die die meiste Zeit mit dem Warten auf Ein- oder "
+"Ausgabe verbringt, etwa auf eine Netzwerkantwort oder einen Lesevorgang vom "
+"Datenträger, und nur wenig Zeit die CPU nutzt. Während eine I/O-gebundene "
+"Aufgabe wartet, kann das Programm an einer anderen arbeiten. Werden solche "
+"Aufgaben :term:`gleichzeitig <concurrency>` ausgeführt, überlappen sich "
+"daher ihre Wartezeiten, sogar auf einem einzigen CPU-Kern. Drei Downloads, "
+"die jeweils eine Sekunde dauern, können zum Beispiel bei gleichzeitiger "
+"Ausführung in etwa einer Sekunde fertig sein statt in drei. Siehe auch "
+":term:`CPU-gebunden <CPU-bound>`."
 
 #: ../../glossary.rst:792
 msgid "IDLE"
@@ -2381,7 +2400,6 @@ msgstr ""
 "und :func:`itertools.groupby` ."
 
 #: ../../glossary.rst:939
-#, fuzzy
 msgid ""
 "There are several ways to create a key function.  For example. "
 "the :meth:`str.casefold` method can serve as a key function for case "
@@ -2395,13 +2413,13 @@ msgstr ""
 "Es gibt verschiedene Möglichkeiten, eine Schlüsselfunktion zu erstellen. "
 "Beispielsweise kann die Methode :meth:`str.casefold` als Schlüsselfunktion "
 "für die Sortierung ohne Berücksichtigung der Groß-/Kleinschreibung dienen. "
-"Alternativ kann eine Schlüsselfunktion aus einem Ausdruck vom "
-"Typ :keyword:`lambda` erstellt werden, wie beispielsweise ``lambda r: (r[0], "
-"r[2])``. Außerdem "
-"sind :func:`operator.attrgetter`, :func:`operator.itemgetter` "
-"und :func:`operator.methodcaller` drei Konstruktoren für "
-"Schlüsselfunktionen. Beispiele für die Erstellung und Verwendung von "
-"Schlüsselfunktionen findest du im :ref:`Sorting HOW TO <sortinghowto>`."
+"Alternativ kann eine Schlüsselfunktion aus einem Ausdruck vom Typ "
+":keyword:`lambda` erstellt werden, wie beispielsweise ``lambda r: (r[0], "
+"r[2])``. Außerdem sind :func:`operator.attrgetter`, "
+":func:`operator.itemgetter` und :func:`operator.methodcaller` drei "
+"Konstruktoren für Schlüsselfunktionen. Beispiele für die Erstellung und "
+"Verwendung von Schlüsselfunktionen findest du im :ref:`Leitfaden zum "
+"Sortieren <sortinghowto>`."
 
 #: ../../glossary.rst:947
 msgid "keyword argument"

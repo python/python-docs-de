@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2026-12-07 06:31+0100\n"
+"PO-Revision-Date: 2026-12-17 19:22+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
@@ -85,6 +85,9 @@ msgid ""
 "ident\" on NetBSD when libpython is loaded into a program not linked with "
 "libpthread."
 msgstr ""
+":gh:`82827`: Fix :c:func:`Py_Initialize` failing with \"no current thread "
+"ident\" on NetBSD when libpython is loaded into a program not linked with "
+"libpthread."
 
 #: ../NEWS:14
 msgid ""
@@ -92,6 +95,9 @@ msgid ""
 "in type (such as :class:`int` or :class:`tuple`) and from a class supporting "
 "weak references now support weak references too."
 msgstr ""
+":gh:`95710`: Instances of a class that inherits from a variable-size "
+"built-in type (such as :class:`int` or :class:`tuple`) and from a class "
+"supporting weak references now support weak references too."
 
 #: ../NEWS:18
 msgid ""
@@ -99,17 +105,19 @@ msgid ""
 "the garbage collector, so that a reference cycle through it (for example via "
 "the traceback) can be collected."
 msgstr ""
+":gh:`157443`: The argument of :func:`sys.unraisablehook` is now tracked by "
+"the garbage collector, so that a reference cycle through it (for example via "
+"the traceback) can be collected."
 
 #: ../NEWS:22
-#, fuzzy
 msgid ""
 ":gh:`149816`: Fix a race in free-threaded builds where storing an instance "
 "attribute could use a stale borrowed reference to an instance ``__dict__`` "
 "after another thread replaced it."
 msgstr ""
-":gh:`150411`: Fix a data race in the free-threaded build "
-"when :func:`gc.get_count` reads the young generation allocation count while "
-"another thread updates it."
+":gh:`149816`: Fix a race in free-threaded builds where storing an instance "
+"attribute could use a stale borrowed reference to an instance ``__dict__`` "
+"after another thread replaced it."
 
 #: ../NEWS:27 ../NEWS:411 ../NEWS:1323 ../NEWS:1732 ../NEWS:2720 ../NEWS:3009
 #: ../NEWS:3219 ../NEWS:3642 ../NEWS:4238 ../NEWS:4543 ../NEWS:5024
@@ -164,21 +172,25 @@ msgid ""
 "when ``os.sysconf(\"SC_IOV_MAX\")`` returns -1. It falls back to the POSIX "
 "minimum of 16."
 msgstr ""
+":gh:`163474`: :mod:`asyncio` no longer fails to write with :exc:`ValueError` "
+"when ``os.sysconf(\"SC_IOV_MAX\")`` returns -1. It falls back to the POSIX "
+"minimum of 16."
 
 #: ../NEWS:33
-#, fuzzy
 msgid ""
 ":gh:`163419`: Bump the version of :pypi:`pip` bundled in :mod:`ensurepip` to "
 "version 26.3.1."
 msgstr ""
-":gh:`161212`: Bump the version of :pypi:`pip` bundled in :mod:`ensurepip` to "
-"version 26.3."
+":gh:`163419`: Bump the version of :pypi:`pip` bundled in :mod:`ensurepip` to "
+"version 26.3.1."
 
 #: ../NEWS:36
 msgid ""
 ":gh:`163287`: Fix a memory leak "
 "in :class:`io.FileIO` :meth:`~io.RawIOBase.readall` on allocation failure."
 msgstr ""
+":gh:`163287`: Fix a memory leak in :class:`io.FileIO` "
+":meth:`~io.RawIOBase.readall` on allocation failure."
 
 #: ../NEWS:39
 msgid ""
@@ -186,6 +198,9 @@ msgid ""
 "from methods. The names of the example turtle and screen are now only "
 "removed from the example code, and no longer from the prose."
 msgstr ""
+":gh:`156360`: Fix the docstrings of the :mod:`turtle` functions generated "
+"from methods. The names of the example turtle and screen are now only "
+"removed from the example code, and no longer from the prose."
 
 #: ../NEWS:43
 msgid ""
@@ -194,6 +209,10 @@ msgid ""
 "or :func:`contextlib.asynccontextmanager` now raises the "
 "documented :exc:`RuntimeError` instead of an :exc:`AttributeError`."
 msgstr ""
+":gh:`163064`: Reusing a single-use context manager created by "
+":func:`contextlib.contextmanager` or :func:`contextlib.asynccontextmanager` "
+"now raises the documented :exc:`RuntimeError` instead of an "
+":exc:`AttributeError`."
 
 #: ../NEWS:48
 msgid ""
@@ -201,6 +220,9 @@ msgid ""
 "``227`` reply to a ``PASV`` command. Parsing is now linear in the length of "
 "the reply, while the result for valid replies is unchanged."
 msgstr ""
+":gh:`162867`: Fixed quadratic parsing time in :mod:`ftplib` when parsing the "
+"``227`` reply to a ``PASV`` command. Parsing is now linear in the length of "
+"the reply, while the result for valid replies is unchanged."
 
 #: ../NEWS:52
 msgid ""
@@ -209,6 +231,10 @@ msgid ""
 "broken copy which shares internal state with the original. Use the :meth:`!"
 "copy` method instead."
 msgstr ""
+":gh:`162802`: :func:`copy.copy` and :func:`copy.deepcopy` of "
+":class:`weakref.WeakSet` now raise :exc:`TypeError` instead of creating a "
+"broken copy which shares internal state with the original. Use the "
+":meth:`!copy` method instead."
 
 #: ../NEWS:57
 msgid ""
@@ -218,6 +244,11 @@ msgid ""
 "``read()`` method returns an instance of a :class:`bytes` subclass or less "
 "data than requested."
 msgstr ""
+":gh:`158841`: Fix a crash and reading of uninitialized memory in "
+":func:`pickle.load` and :class:`pickle.Unpickler` when reading a large "
+"amount of data from a file object without the ``readinto()`` method, if its "
+"``read()`` method returns an instance of a :class:`bytes` subclass or less "
+"data than requested."
 
 #: ../NEWS:63
 msgid ""
@@ -227,15 +258,19 @@ msgid ""
 "raise :exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and "
 "skip part of its cleanup."
 msgstr ""
+":gh:`158406`: Fix :meth:`asyncio.loop.run_until_complete` raising "
+":exc:`RuntimeError` when the previous call was interrupted or stopped just "
+"as its future completed. This could make :func:`asyncio.run` raise "
+":exc:`RuntimeError` instead of :exc:`KeyboardInterrupt` on Ctrl-C and skip "
+"part of its cleanup."
 
 #: ../NEWS:69
-#, fuzzy
 msgid ""
 ":gh:`151627`: Fix a crash in :class:`collections.OrderedDict` iterators in "
 "free-threaded builds when the dictionary is concurrently cleared or updated."
 msgstr ""
-":gh:`145142`: Fix a crash in the free-threaded build when the dictionary "
-"argument to :meth:`str.maketrans` is concurrently modified."
+":gh:`151627`: Fix a crash in :class:`collections.OrderedDict` iterators in "
+"free-threaded builds when the dictionary is concurrently cleared or updated."
 
 #: ../NEWS:73
 msgid ""
@@ -249,10 +284,19 @@ msgid ""
 "buffering), and avoids failures when ``stdin`` is replaced by doctest "
 "helpers without ``fileno()``."
 msgstr ""
+":gh:`150544`: Fix ``pdb._pyrepl_available()`` to check whether the given "
+"stdin/stdout streams support pyrepl at call time, instead of relying only on "
+"the import-time ``_pyrepl.main.CAN_USE_PYREPL`` flag.  :class:`pdb.Pdb` now "
+"passes its streams to ``pdb._pyrepl_available()``.  This prevents "
+":exc:`AttributeError` when ``pyrepl_input`` is ``None`` because "
+"``sys.stdout`` has been replaced by a stream without "
+":meth:`~io.IOBase.fileno` (for example by :mod:`unittest` output buffering), "
+"and avoids failures when ``stdin`` is replaced by doctest helpers without "
+"``fileno()``."
 
 #: ../NEWS:83
 msgid ":gh:`67407`: Improve IDLE Find, Replace and Find in Files dialogs."
-msgstr ""
+msgstr ":gh:`67407`: Improve IDLE Find, Replace and Find in Files dialogs."
 
 #: ../NEWS:86 ../NEWS:982 ../NEWS:2299 ../NEWS:2828 ../NEWS:3437 ../NEWS:4012
 #: ../NEWS:4379 ../NEWS:4697 ../NEWS:5488 ../NEWS:6147 ../NEWS:6264
@@ -284,12 +328,18 @@ msgid ""
 "the :const:`~signal.SIGINT` sent by the parent if the signal arrived just "
 "before :func:`time.sleep` started to wait."
 msgstr ""
+":gh:`162859`: Fix a race condition in ``test_interrupt`` of the "
+":mod:`multiprocessing` tests: the child process could miss the "
+":const:`~signal.SIGINT` sent by the parent if the signal arrived just before "
+":func:`time.sleep` started to wait."
 
 #: ../NEWS:93
 msgid ""
 ":gh:`160688`: Add tests for the C API functions :c:func:`PyObject_CopyData` "
 "and :c:func:`PyBuffer_FillContiguousStrides`."
 msgstr ""
+":gh:`160688`: Add tests for the C API functions :c:func:`PyObject_CopyData` "
+"and :c:func:`PyBuffer_FillContiguousStrides`."
 
 #: ../NEWS:97 ../NEWS:1035 ../NEWS:1497 ../NEWS:2339 ../NEWS:2834 ../NEWS:3115
 #: ../NEWS:3456 ../NEWS:4024 ../NEWS:4390 ../NEWS:4709 ../NEWS:5496
@@ -322,6 +372,9 @@ msgid ""
 "allow Linux distributions that co-install multiple versions of Python in the "
 "same tree to avoid ``build-details.json`` clashes."
 msgstr ""
+":gh:`131372`: Add a :option:`--with-build-details-suffix` configure flag to "
+"allow Linux distributions that co-install multiple versions of Python in the "
+"same tree to avoid ``build-details.json`` clashes."
 
 #: ../NEWS:104 ../NEWS:1158 ../NEWS:2400 ../NEWS:2869 ../NEWS:4066 ../NEWS:4410
 #: ../NEWS:5570 ../NEWS:6954 ../NEWS:10391 ../NEWS:11711 ../NEWS:13339
@@ -345,6 +398,8 @@ msgid ""
 ":gh:`67804`: Undo in the IDLE Shell no longer deletes the output and the "
 "executed statement while the statement is running."
 msgstr ""
+":gh:`67804`: Undo in the IDLE Shell no longer deletes the output and the "
+"executed statement while the statement is running."
 
 #: ../NEWS:109
 msgid ""
@@ -353,6 +408,10 @@ msgid ""
 "function. The Path Browser keeps icons, which now tell a directory, a "
 "package and a module apart, so a package row no longer says \": package\"."
 msgstr ""
+":gh:`69277`: IDLE's Module Browser no longer puts a Python or folder icon on "
+"every line; the text of a row already says whether it is a class or a "
+"function. The Path Browser keeps icons, which now tell a directory, a "
+"package and a module apart, so a package row no longer says \": package\"."
 
 #: ../NEWS:114
 msgid ""
@@ -360,6 +419,9 @@ msgid ""
 "longer show values in entries that look editable. Editing them never had any "
 "effect, as the objects live in the user process."
 msgstr ""
+":gh:`69184`: The Locals and Globals panes of IDLE's Debug Control window no "
+"longer show values in entries that look editable. Editing them never had any "
+"effect, as the objects live in the user process."
 
 #: ../NEWS:118
 msgid ""
@@ -373,6 +435,15 @@ msgid ""
 "frame that it stopped in with an arrow instead of a \"> \" in front of the "
 "text."
 msgstr ""
+":gh:`75733`: IDLE's trees are now ``ttk.Treeview`` widgets instead of trees "
+"drawn on a canvas: the Module and Path browsers, Debug => Stack Viewer, the "
+"object browsers, and the stack and namespace panes of the Debug Control "
+"window. Rows are as high as the configured font needs, so they are no longer "
+"clipped on high-resolution monitors, and the trees are navigated with the "
+"keyboard. The stack views show the module, the function, the line number and "
+"the source of a frame in columns of their own, and the debugger marks the "
+"frame that it stopped in with an arrow instead of a \"> \" in front of the "
+"text."
 
 #: ../NEWS:128
 msgid ""
@@ -381,6 +452,10 @@ msgid ""
 "Previously they were left unset because IDLE catches the error in its GUI "
 "process."
 msgstr ""
+":gh:`89723`: Set ``sys.last_exc`` and friends in the user process for a "
+"``SyntaxError`` entered in the Shell, as the standard interpreter does. "
+"Previously they were left unset because IDLE catches the error in its GUI "
+"process."
 
 #: ../NEWS:134 ../NEWS:1171 ../NEWS:1533 ../NEWS:2513 ../NEWS:2898 ../NEWS:3142
 #: ../NEWS:3487 ../NEWS:4109 ../NEWS:4415 ../NEWS:4750 ../NEWS:5582
@@ -411,6 +486,11 @@ msgid ""
 "instead of creating a type that leads to invalid memory accesses. "
 "Set :c:macro:`Py_TPFLAGS_MANAGED_DICT` explicitly in this case."
 msgstr ""
+":gh:`108595`: :c:func:`PyType_FromMetaclass` and related functions now raise "
+":exc:`TypeError` if the type would inherit a managed "
+":attr:`~object.__dict__` from a base other than the best base, instead of "
+"creating a type that leads to invalid memory accesses. Set "
+":c:macro:`Py_TPFLAGS_MANAGED_DICT` explicitly in this case."
 
 #: ../NEWS:142
 msgid ""
@@ -421,16 +501,20 @@ msgid ""
 "``'S'``, and the simple uppercase of ``'ᾀ'`` (U+1F80) is ``'ᾈ'`` (U+1F88) "
 "instead of ``'Ἀ'`` (U+1F08)."
 msgstr ""
+":gh:`156518`: :c:func:`Py_UNICODE_TOUPPER`, :c:func:`Py_UNICODE_TOLOWER` and "
+":c:func:`Py_UNICODE_TOTITLE` now return the simple case mapping defined by "
+"the Unicode database instead of the first character of the full case "
+"mapping.  The simple uppercase of ``'ß'`` (U+00DF) is now ``'ß'`` instead of "
+"``'S'``, and the simple uppercase of ``'ᾀ'`` (U+1F80) is ``'ᾈ'`` (U+1F88) "
+"instead of ``'Ἀ'`` (U+1F08)."
 
 #: ../NEWS:151
-#, fuzzy
 msgid "Python 3.15.3 final"
-msgstr "Python 3.5.3 final"
+msgstr "Python 3.15.3 final"
 
 #: ../NEWS:153
-#, fuzzy
 msgid "*Release date: 2026-12-08*"
-msgstr "*Veröffentlichungsdatum: 2021-12-08*"
+msgstr "*Veröffentlichungsdatum: 2026-12-08*"
 
 #: ../NEWS:156 ../NEWS:1209 ../NEWS:1545 ../NEWS:2571 ../NEWS:2918 ../NEWS:3156
 #: ../NEWS:3499 ../NEWS:4129 ../NEWS:4440 ../NEWS:4767 ../NEWS:5632
@@ -1050,14 +1134,14 @@ msgstr ""
 "invocation could free the current HAMT during traverse."
 
 #: ../NEWS:413
-#, fuzzy
 msgid ""
 ":gh:`163231`: Fix :exc:`AttributeError` when concurrently "
 "importing :mod:`ctypes` from multiple interpreters or on the :term:`free-"
 "threaded build`."
 msgstr ""
-":gh:`153062`: Fix a crash when concurrently iterating "
-"an :func:`itertools.tee` iterator on the free-threaded build."
+":gh:`163231`: Fix :exc:`AttributeError` when concurrently importing "
+":mod:`ctypes` from multiple interpreters or on the :term:`free-threaded "
+"build`."
 
 #: ../NEWS:417
 msgid ""
@@ -2422,6 +2506,8 @@ msgid ""
 ":gh:`110941`: Fix ``json.dump`` and ``json.dumps`` encoding certain dict "
 "subclasses as empty."
 msgstr ""
+":gh:`110941`: Fix ``json.dump`` and ``json.dumps`` encoding certain dict "
+"subclasses as empty."
 
 #: ../NEWS:972
 msgid ""
@@ -2466,6 +2552,9 @@ msgid ""
 "handler. Previously, test_signal failed when run after test_pdb in the same "
 "process. Patch by Victor Stinner."
 msgstr ""
+":gh:`162300`: test_pdb now saves/restores :const:`~signal.SIGINT` signal "
+"handler. Previously, test_signal failed when run after test_pdb in the same "
+"process. Patch by Victor Stinner."
 
 #: ../NEWS:988
 msgid ""
@@ -2759,11 +2848,12 @@ msgid "Windows"
 msgstr "Windows"
 
 #: ../NEWS:1103
-#, fuzzy
 msgid ""
 ":gh:`163181`: Updated Windows builds to use Tcl/Tk 9.0.5. Patch by Hugo van "
 "Kemenade."
-msgstr ":gh:`124111`: Updated Windows builds to use Tcl/Tk 9.0.4."
+msgstr ""
+":gh:`163181`: Updated Windows builds to use Tcl/Tk 9.0.5. Patch by Hugo van "
+"Kemenade."
 
 #: ../NEWS:1106
 msgid ":gh:`162936`: Update Windows builds to use OpenSSL 3.5.10."
@@ -2851,11 +2941,12 @@ msgid "macOS"
 msgstr "macOS"
 
 #: ../NEWS:1140
-#, fuzzy
 msgid ""
 ":gh:`163181`: Update macOS installer to use Tcl/Tk 9.0.5. Patch by Hugo van "
 "Kemenade."
-msgstr ":gh:`124111`: Update macOS installer to use Tcl/Tk 9.0.4."
+msgstr ""
+":gh:`163181`: Update macOS installer to use Tcl/Tk 9.0.5. Patch by Hugo van "
+"Kemenade."
 
 #: ../NEWS:1143
 msgid ":gh:`162936`: Update macOS installer to use OpenSSL 3.5.10."
