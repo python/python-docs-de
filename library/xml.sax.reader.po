@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:02+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:41+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,11 +21,11 @@ msgstr ""
 
 #: ../../library/xml.sax.reader.rst:2
 msgid ":mod:`!xml.sax.xmlreader` --- Interface for XML parsers"
-msgstr ""
+msgstr ":mod:`!xml.sax.xmlreader` --- Schnittstelle für XML-Parser"
 
 #: ../../library/xml.sax.reader.rst:7
 msgid "**Source code:** :source:`Lib/xml/sax/xmlreader.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/xml/sax/xmlreader.py`"
 
 #: ../../library/xml.sax.reader.rst:11
 msgid ""
@@ -32,10 +34,14 @@ msgid ""
 "This function is invoked by  :func:`xml.sax.make_parser` with no arguments "
 "to create a new  parser object."
 msgstr ""
+"SAX-Parser implementieren die Schnittstelle :class:`XMLReader`. Sie werden "
+"in einem Python-Modul implementiert, das eine Funktion :func:`create_parser` "
+"bereitstellen muss. Diese Funktion wird von :func:`xml.sax.make_parser` ohne "
+"Argumente aufgerufen, um ein neues Parser-Objekt zu erzeugen."
 
 #: ../../library/xml.sax.reader.rst:19
 msgid "Base class which can be inherited by SAX parsers."
-msgstr ""
+msgstr "Basisklasse, von der SAX-Parser erben können."
 
 #: ../../library/xml.sax.reader.rst:24
 msgid ""
@@ -46,6 +52,13 @@ msgid ""
 "these interfaces should be used if the blocking behaviour of :meth:`parse` "
 "is not desirable."
 msgstr ""
+"In manchen Fällen ist es wünschenswert, eine Eingabequelle nicht auf einmal "
+"zu parsen, sondern Teile des Dokuments zuzuführen, sobald sie verfügbar "
+"werden. Beachte, dass der Reader normalerweise nicht die gesamte Datei "
+"liest, sondern sie ebenfalls in Teilen liest. Trotzdem kehrt :meth:`parse` "
+"erst zurück, wenn das gesamte Dokument verarbeitet ist. Diese Schnittstellen "
+"sollten also verwendet werden, wenn das blockierende Verhalten von "
+":meth:`parse` nicht erwünscht ist."
 
 #: ../../library/xml.sax.reader.rst:30
 msgid ""
@@ -54,12 +67,18 @@ msgid ""
 "close the reset method must be called to make the parser ready to accept new "
 "data, either from feed or using the parse method."
 msgstr ""
+"Nach der Instanziierung ist der Parser sofort bereit, Daten über die Methode "
+"feed anzunehmen. Nachdem das Parsen mit einem Aufruf von close beendet "
+"wurde, muss die Methode reset aufgerufen werden, damit der Parser bereit "
+"ist, neue Daten anzunehmen, entweder über feed oder über die Methode parse."
 
 #: ../../library/xml.sax.reader.rst:35
 msgid ""
 "Note that these methods must *not* be called during parsing, that is, after "
 "parse has been called and before it returns."
 msgstr ""
+"Beachte, dass diese Methoden *nicht* während des Parsens aufgerufen werden "
+"dürfen, also nach dem Aufruf von parse und bevor es zurückkehrt."
 
 #: ../../library/xml.sax.reader.rst:38
 msgid ""
@@ -67,6 +86,9 @@ msgid ""
 "interface using the feed, close and reset methods of the IncrementalParser "
 "interface as a convenience to SAX 2.0 driver writers."
 msgstr ""
+"Standardmäßig implementiert die Klasse als Erleichterung für Autoren von "
+"SAX-2.0-Treibern auch die Methode parse der Schnittstelle XMLReader mithilfe "
+"der Methoden feed, close und reset der Schnittstelle IncrementalParser."
 
 #: ../../library/xml.sax.reader.rst:45
 msgid ""
@@ -75,12 +97,19 @@ msgid ""
 "methods; at any other time, the results are unpredictable. If information is "
 "not available, methods may return ``None``."
 msgstr ""
+"Schnittstelle, um ein SAX-Ereignis mit einer Position im Dokument zu "
+"verknüpfen. Ein Locator-Objekt liefert nur während Aufrufen von "
+"DocumentHandler-Methoden gültige Ergebnisse. Zu jeder anderen Zeit sind die "
+"Ergebnisse unvorhersehbar. Sind keine Informationen verfügbar, können "
+"Methoden ``None`` zurückgeben."
 
 #: ../../library/xml.sax.reader.rst:53
 msgid ""
 "Encapsulation of the information needed by the :class:`XMLReader` to read "
 "entities."
 msgstr ""
+"Kapselung der Informationen, die der :class:`XMLReader` zum Lesen von "
+"Entitäten benötigt."
 
 #: ../../library/xml.sax.reader.rst:56
 msgid ""
@@ -88,6 +117,9 @@ msgid ""
 "identifier, byte stream (possibly with character encoding information) and/"
 "or the character stream of an entity."
 msgstr ""
+"Diese Klasse kann Informationen über den Public Identifier, den "
+"System-Identifier, einen Byte-Strom (eventuell mit Informationen zur "
+"Zeichenkodierung) und/oder den Zeichenstrom einer Entität enthalten."
 
 #: ../../library/xml.sax.reader.rst:60
 msgid ""
@@ -95,6 +127,8 @@ msgid ""
 "the :meth:`XMLReader.parse` method and for returning from "
 "EntityResolver.resolveEntity."
 msgstr ""
+"Anwendungen erzeugen Objekte dieser Klasse zur Verwendung in der Methode "
+":meth:`XMLReader.parse` und zur Rückgabe aus EntityResolver.resolveEntity."
 
 #: ../../library/xml.sax.reader.rst:64
 msgid ""
@@ -102,6 +136,9 @@ msgid ""
 "is not allowed to modify :class:`InputSource` objects passed to it from the "
 "application, although it may make copies and modify those."
 msgstr ""
+"Eine :class:`InputSource` gehört der Anwendung. Der :class:`XMLReader` darf "
+":class:`InputSource`-Objekte, die ihm von der Anwendung übergeben werden, "
+"nicht verändern, er darf aber Kopien davon anlegen und diese verändern."
 
 #: ../../library/xml.sax.reader.rst:71
 msgid ""
@@ -113,6 +150,14 @@ msgid ""
 "instantiated by readers; *attrs* must be a dictionary-like object containing "
 "a mapping from attribute names to attribute values."
 msgstr ""
+"Das ist eine Implementierung der Schnittstelle :class:`Attributes` (siehe "
+"Abschnitt :ref:`attributes-objects`). Es ist ein Dictionary-ähnliches "
+"Objekt, das die Elementattribute in einem Aufruf von :meth:`startElement` "
+"darstellt. Neben den nützlichsten Dictionary-Operationen unterstützt es eine "
+"Reihe weiterer Methoden, wie von der Schnittstelle beschrieben. Objekte "
+"dieser Klasse sollten von Readern instanziiert werden. *attrs* muss ein "
+"Dictionary-ähnliches Objekt sein, das Attributnamen auf Attributwerte "
+"abbildet."
 
 #: ../../library/xml.sax.reader.rst:82
 msgid ""
@@ -124,14 +169,22 @@ msgid ""
 "the :class:`AttributesNS` interface (see section :ref:`attributes-ns-"
 "objects`)."
 msgstr ""
+"Namensraumfähige Variante von :class:`AttributesImpl`, die an "
+":meth:`startElementNS` übergeben wird. Sie ist von :class:`AttributesImpl` "
+"abgeleitet, versteht Attributnamen aber als Zweiertupel aus *namespaceURI* "
+"und *localname*. Außerdem stellt sie eine Reihe von Methoden bereit, die "
+"qualifizierte Namen erwarten, wie sie im ursprünglichen Dokument stehen. "
+"Diese Klasse implementiert die Schnittstelle :class:`AttributesNS` (siehe "
+"Abschnitt :ref:`attributes-ns-objects`)."
 
 #: ../../library/xml.sax.reader.rst:93
 msgid "XMLReader Objects"
-msgstr ""
+msgstr "XMLReader-Objekte"
 
 #: ../../library/xml.sax.reader.rst:95
 msgid "The :class:`XMLReader` interface supports the following methods:"
 msgstr ""
+"Die Schnittstelle :class:`XMLReader` unterstützt die folgenden Methoden:"
 
 #: ../../library/xml.sax.reader.rst:100
 msgid ""
@@ -142,18 +195,25 @@ msgid ""
 "returns, the input is completely processed, and the parser object can be "
 "discarded or reset."
 msgstr ""
+"Verarbeitet eine Eingabequelle und erzeugt dabei SAX-Ereignisse. Das Objekt "
+"*source* kann ein System-Identifier (ein String, der die Eingabequelle "
+"bezeichnet -- normalerweise ein Dateiname oder eine URL), ein "
+":class:`pathlib.Path`- oder :term:`pfadähnliches <path-like object>` Objekt "
+"oder ein :class:`InputSource`-Objekt sein. Wenn :meth:`parse` zurückkehrt, "
+"ist die Eingabe vollständig verarbeitet, und das Parser-Objekt kann "
+"verworfen oder zurückgesetzt werden."
 
 #: ../../library/xml.sax.reader.rst:107
 msgid "Added support of character streams."
-msgstr ""
+msgstr "Unterstützung für Zeichenströme hinzugefügt."
 
 #: ../../library/xml.sax.reader.rst:110
 msgid "Added support of path-like objects."
-msgstr ""
+msgstr "Unterstützung für pfadähnliche Objekte hinzugefügt."
 
 #: ../../library/xml.sax.reader.rst:116
 msgid "Return the current :class:`~xml.sax.handler.ContentHandler`."
-msgstr ""
+msgstr "Gibt den aktuellen :class:`~xml.sax.handler.ContentHandler` zurück."
 
 #: ../../library/xml.sax.reader.rst:121
 msgid ""
@@ -161,20 +221,26 @@ msgid ""
 "no :class:`~xml.sax.handler.ContentHandler` is set, content events will be "
 "discarded."
 msgstr ""
+"Setzt den aktuellen :class:`~xml.sax.handler.ContentHandler`. Ist kein "
+":class:`~xml.sax.handler.ContentHandler` gesetzt, werden Inhaltsereignisse "
+"verworfen."
 
 #: ../../library/xml.sax.reader.rst:128
 msgid "Return the current :class:`~xml.sax.handler.DTDHandler`."
-msgstr ""
+msgstr "Gibt den aktuellen :class:`~xml.sax.handler.DTDHandler` zurück."
 
 #: ../../library/xml.sax.reader.rst:133
 msgid ""
 "Set the current :class:`~xml.sax.handler.DTDHandler`.  If "
 "no :class:`~xml.sax.handler.DTDHandler` is set, DTD events will be discarded."
 msgstr ""
+"Setzt den aktuellen :class:`~xml.sax.handler.DTDHandler`. Ist kein "
+":class:`~xml.sax.handler.DTDHandler` gesetzt, werden DTD-Ereignisse "
+"verworfen."
 
 #: ../../library/xml.sax.reader.rst:140
 msgid "Return the current :class:`~xml.sax.handler.EntityResolver`."
-msgstr ""
+msgstr "Gibt den aktuellen :class:`~xml.sax.handler.EntityResolver` zurück."
 
 #: ../../library/xml.sax.reader.rst:145
 msgid ""
@@ -183,20 +249,29 @@ msgid ""
 "external entity will result in opening the system identifier for the entity, "
 "and fail if it is not available."
 msgstr ""
+"Setzt den aktuellen :class:`~xml.sax.handler.EntityResolver`. Ist kein "
+":class:`~xml.sax.handler.EntityResolver` gesetzt, führen Versuche, eine "
+"externe Entität aufzulösen, zum Öffnen des System-Identifiers der Entität "
+"und schlagen fehl, wenn dieser nicht verfügbar ist."
 
 #: ../../library/xml.sax.reader.rst:153
 msgid "Return the current :class:`~xml.sax.handler.ErrorHandler`."
-msgstr ""
+msgstr "Gibt den aktuellen :class:`~xml.sax.handler.ErrorHandler` zurück."
 
 #: ../../library/xml.sax.reader.rst:158
 msgid ""
 "Set the current error handler.  If no :class:`~xml.sax.handler.ErrorHandler` "
 "is set, errors will be raised as exceptions, and warnings will be printed."
 msgstr ""
+"Setzt den aktuellen Fehler-Handler. Ist kein "
+":class:`~xml.sax.handler.ErrorHandler` gesetzt, werden Fehler als Ausnahmen "
+"ausgelöst und Warnungen ausgegeben."
 
 #: ../../library/xml.sax.reader.rst:164
 msgid "Allow an application to set the locale for errors and warnings."
 msgstr ""
+"Erlaubt einer Anwendung, das Gebietsschema für Fehler und Warnungen "
+"festzulegen."
 
 #: ../../library/xml.sax.reader.rst:166
 msgid ""
@@ -205,6 +280,10 @@ msgid ""
 "raise a SAX exception.  Applications may request a locale change in the "
 "middle of a parse."
 msgstr ""
+"SAX-Parser müssen keine Lokalisierung für Fehler und Warnungen "
+"bereitstellen. Können sie das angeforderte Gebietsschema aber nicht "
+"unterstützen, müssen sie eine SAX-Ausnahme auslösen. Anwendungen können "
+"mitten im Parsen einen Wechsel des Gebietsschemas anfordern."
 
 #: ../../library/xml.sax.reader.rst:173
 msgid ""
@@ -212,6 +291,9 @@ msgid ""
 "recognized, :exc:`SAXNotRecognizedException` is raised. The well-known "
 "featurenames are listed in the module :mod:`xml.sax.handler`."
 msgstr ""
+"Gibt die aktuelle Einstellung des Features *featurename* zurück. Wird das "
+"Feature nicht erkannt, wird :exc:`SAXNotRecognizedException` ausgelöst. Die "
+"bekannten Feature-Namen sind im Modul :mod:`xml.sax.handler` aufgeführt."
 
 #: ../../library/xml.sax.reader.rst:180
 msgid ""
@@ -220,6 +302,10 @@ msgid ""
 "its setting is not supported by the parser, *SAXNotSupportedException* is "
 "raised."
 msgstr ""
+"Setzt *featurename* auf *value*. Wird das Feature nicht erkannt, wird "
+":exc:`SAXNotRecognizedException` ausgelöst. Unterstützt der Parser das "
+"Feature oder seine Einstellung nicht, wird *SAXNotSupportedException* "
+"ausgelöst."
 
 #: ../../library/xml.sax.reader.rst:187
 msgid ""
@@ -227,6 +313,10 @@ msgid ""
 "not recognized, a :exc:`SAXNotRecognizedException` is raised. The well-known "
 "propertynames are listed in the module :mod:`xml.sax.handler`."
 msgstr ""
+"Gibt die aktuelle Einstellung der Eigenschaft *propertyname* zurück. Wird "
+"die Eigenschaft nicht erkannt, wird eine :exc:`SAXNotRecognizedException` "
+"ausgelöst. Die bekannten Eigenschaftsnamen sind im Modul "
+":mod:`xml.sax.handler` aufgeführt."
 
 #: ../../library/xml.sax.reader.rst:194
 msgid ""
@@ -235,20 +325,26 @@ msgid ""
 "its setting is not supported by the parser, *SAXNotSupportedException* is "
 "raised."
 msgstr ""
+"Setzt *propertyname* auf *value*. Wird die Eigenschaft nicht erkannt, wird "
+":exc:`SAXNotRecognizedException` ausgelöst. Unterstützt der Parser die "
+"Eigenschaft oder ihre Einstellung nicht, wird *SAXNotSupportedException* "
+"ausgelöst."
 
 #: ../../library/xml.sax.reader.rst:202
 msgid "IncrementalParser Objects"
-msgstr ""
+msgstr "IncrementalParser-Objekte"
 
 #: ../../library/xml.sax.reader.rst:204
 msgid ""
 "Instances of :class:`IncrementalParser` offer the following additional "
 "methods:"
 msgstr ""
+"Instanzen von :class:`IncrementalParser` bieten die folgenden zusätzlichen "
+"Methoden:"
 
 #: ../../library/xml.sax.reader.rst:209
 msgid "Process a chunk of *data*."
-msgstr ""
+msgstr "Verarbeitet einen Teil von *data*."
 
 #: ../../library/xml.sax.reader.rst:214
 msgid ""
@@ -256,6 +352,9 @@ msgid ""
 "that can be checked only at the end, invoke handlers, and may clean up "
 "resources allocated during parsing."
 msgstr ""
+"Nimmt das Ende des Dokuments an. Dabei werden Wohlgeformtheitsbedingungen "
+"geprüft, die sich erst am Ende prüfen lassen, Handler aufgerufen und "
+"eventuell während des Parsens zugewiesene Ressourcen freigegeben."
 
 #: ../../library/xml.sax.reader.rst:221
 msgid ""
@@ -264,6 +363,11 @@ msgid ""
 "implementation must override this method; the default implementation "
 "raises :exc:`NotImplementedError`."
 msgstr ""
+"Bereitet den Parser auf das Parsen von *source* vor, einer "
+":class:`InputSource`-Instanz. Wird von :meth:`~XMLReader.parse` vor dem "
+"Zuführen der Daten aufgerufen. Die Parser-Implementierung muss diese Methode "
+"überschreiben. Die Standardimplementierung löst :exc:`NotImplementedError` "
+"aus."
 
 #: ../../library/xml.sax.reader.rst:230
 msgid ""
@@ -271,74 +375,84 @@ msgid ""
 "that it is ready to parse new documents. The results of calling parse or "
 "feed after close without calling reset are undefined."
 msgstr ""
+"Diese Methode wird nach dem Aufruf von close aufgerufen, um den Parser "
+"zurückzusetzen, damit er bereit ist, neue Dokumente zu parsen. Die "
+"Ergebnisse eines Aufrufs von parse oder feed nach close ohne Aufruf von "
+"reset sind undefiniert."
 
 #: ../../library/xml.sax.reader.rst:238
 msgid "Locator Objects"
-msgstr ""
+msgstr "Locator-Objekte"
 
 #: ../../library/xml.sax.reader.rst:240
 msgid "Instances of :class:`Locator` provide these methods:"
-msgstr ""
+msgstr "Instanzen von :class:`Locator` stellen diese Methoden bereit:"
 
 #: ../../library/xml.sax.reader.rst:245
 msgid "Return the column number where the current event begins."
-msgstr ""
+msgstr "Gibt die Spaltennummer zurück, an der das aktuelle Ereignis beginnt."
 
 #: ../../library/xml.sax.reader.rst:250
 msgid "Return the line number where the current event begins."
-msgstr ""
+msgstr "Gibt die Zeilennummer zurück, an der das aktuelle Ereignis beginnt."
 
 #: ../../library/xml.sax.reader.rst:255
 msgid "Return the public identifier for the current event."
-msgstr ""
+msgstr "Gibt den Public Identifier des aktuellen Ereignisses zurück."
 
 #: ../../library/xml.sax.reader.rst:260
 msgid "Return the system identifier for the current event."
-msgstr ""
+msgstr "Gibt den System-Identifier des aktuellen Ereignisses zurück."
 
 #: ../../library/xml.sax.reader.rst:266
 msgid "InputSource Objects"
-msgstr ""
+msgstr "InputSource-Objekte"
 
 #: ../../library/xml.sax.reader.rst:271
 msgid "Sets the public identifier of this :class:`InputSource`."
-msgstr ""
+msgstr "Setzt den Public Identifier dieser :class:`InputSource`."
 
 #: ../../library/xml.sax.reader.rst:276
 msgid "Returns the public identifier of this :class:`InputSource`."
-msgstr ""
+msgstr "Gibt den Public Identifier dieser :class:`InputSource` zurück."
 
 #: ../../library/xml.sax.reader.rst:281
 msgid "Sets the system identifier of this :class:`InputSource`."
-msgstr ""
+msgstr "Setzt den System-Identifier dieser :class:`InputSource`."
 
 #: ../../library/xml.sax.reader.rst:286
 msgid "Returns the system identifier of this :class:`InputSource`."
-msgstr ""
+msgstr "Gibt den System-Identifier dieser :class:`InputSource` zurück."
 
 #: ../../library/xml.sax.reader.rst:291
 msgid "Sets the character encoding of this :class:`InputSource`."
-msgstr ""
+msgstr "Setzt die Zeichenkodierung dieser :class:`InputSource`."
 
 #: ../../library/xml.sax.reader.rst:293
 msgid ""
 "The encoding must be a string acceptable for an XML encoding declaration "
 "(see section 4.3.3 of the XML recommendation)."
 msgstr ""
+"Die Kodierung muss ein String sein, der in einer XML-Kodierungsdeklaration "
+"zulässig ist (siehe Abschnitt 4.3.3 der XML-Empfehlung)."
 
 #: ../../library/xml.sax.reader.rst:296
 msgid ""
 "The encoding attribute of the :class:`InputSource` is ignored if "
 "the :class:`InputSource` also contains a character stream."
 msgstr ""
+"Das Kodierungsattribut der :class:`InputSource` wird ignoriert, wenn die "
+":class:`InputSource` auch einen Zeichenstrom enthält."
 
 #: ../../library/xml.sax.reader.rst:302
 msgid "Get the character encoding of this InputSource."
-msgstr ""
+msgstr "Gibt die Zeichenkodierung dieser InputSource zurück."
 
 #: ../../library/xml.sax.reader.rst:307
 msgid "Set the byte stream (a :term:`binary file`) for this input source."
 msgstr ""
+"Setzt den Byte-Strom (eine :term:`Binärdatei <binary file>`) für diese "
+"Eingabequelle."
 
 #: ../../library/xml.sax.reader.rst:309
 msgid ""
@@ -346,26 +460,35 @@ msgid ""
 "specified, but it will use a byte stream in preference to opening a URI "
 "connection itself."
 msgstr ""
+"Der SAX-Parser ignoriert ihn, wenn auch ein Zeichenstrom angegeben ist, "
+"verwendet einen Byte-Strom aber bevorzugt, statt selbst eine URI-Verbindung "
+"zu öffnen."
 
 #: ../../library/xml.sax.reader.rst:312
 msgid ""
 "If the application knows the character encoding of the byte stream, it "
 "should set it with the setEncoding method."
 msgstr ""
+"Kennt die Anwendung die Zeichenkodierung des Byte-Stroms, sollte sie sie mit "
+"der Methode setEncoding setzen."
 
 #: ../../library/xml.sax.reader.rst:318
 msgid "Get the byte stream for this input source."
-msgstr ""
+msgstr "Gibt den Byte-Strom für diese Eingabequelle zurück."
 
 #: ../../library/xml.sax.reader.rst:320
 msgid ""
 "The getEncoding method will return the character encoding for this byte "
 "stream, or ``None`` if unknown."
 msgstr ""
+"Die Methode getEncoding gibt die Zeichenkodierung dieses Byte-Stroms zurück "
+"oder ``None``, falls sie unbekannt ist."
 
 #: ../../library/xml.sax.reader.rst:326
 msgid "Set the character stream (a :term:`text file`) for this input source."
 msgstr ""
+"Setzt den Zeichenstrom (eine :term:`Textdatei <text file>`) für diese "
+"Eingabequelle."
 
 #: ../../library/xml.sax.reader.rst:328
 msgid ""
@@ -373,14 +496,16 @@ msgid ""
 "byte stream and will not attempt to open a URI connection to the system "
 "identifier."
 msgstr ""
+"Ist ein Zeichenstrom angegeben, ignoriert der SAX-Parser jeden Byte-Strom "
+"und versucht nicht, eine URI-Verbindung zum System-Identifier zu öffnen."
 
 #: ../../library/xml.sax.reader.rst:334
 msgid "Get the character stream for this input source."
-msgstr ""
+msgstr "Gibt den Zeichenstrom für diese Eingabequelle zurück."
 
 #: ../../library/xml.sax.reader.rst:340
 msgid "The :class:`Attributes` Interface"
-msgstr ""
+msgstr "Die Schnittstelle :class:`Attributes`"
 
 #: ../../library/xml.sax.reader.rst:342
 msgid ""
@@ -390,27 +515,34 @@ msgid ""
 "and :meth:`~collections.abc.Mapping.values`.  The following methods are also "
 "provided:"
 msgstr ""
+":class:`Attributes`-Objekte implementieren einen Teil des "
+":term:`Mapping-Protokolls <mapping>`, einschließlich der Methoden "
+":meth:`~collections.abc.Mapping.copy`, :meth:`~collections.abc.Mapping.get`, "
+":meth:`~object.__contains__`, :meth:`~collections.abc.Mapping.items`, "
+":meth:`~collections.abc.Mapping.keys` und "
+":meth:`~collections.abc.Mapping.values`. Außerdem werden die folgenden "
+"Methoden bereitgestellt:"
 
 #: ../../library/xml.sax.reader.rst:352
 msgid "Return the number of attributes."
-msgstr ""
+msgstr "Gibt die Anzahl der Attribute zurück."
 
 #: ../../library/xml.sax.reader.rst:357
 msgid "Return the names of the attributes."
-msgstr ""
+msgstr "Gibt die Namen der Attribute zurück."
 
 #: ../../library/xml.sax.reader.rst:362
 msgid ""
 "Returns the type of the attribute *name*, which is normally ``'CDATA'``."
-msgstr ""
+msgstr "Gibt den Typ des Attributs *name* zurück, normalerweise ``'CDATA'``."
 
 #: ../../library/xml.sax.reader.rst:367
 msgid "Return the value of attribute *name*."
-msgstr ""
+msgstr "Gibt den Wert des Attributs *name* zurück."
 
 #: ../../library/xml.sax.reader.rst:376
 msgid "The :class:`AttributesNS` Interface"
-msgstr ""
+msgstr "Die Schnittstelle :class:`AttributesNS`"
 
 #: ../../library/xml.sax.reader.rst:378
 msgid ""
@@ -418,23 +550,29 @@ msgid ""
 "section :ref:`attributes-objects`).  All methods supported by that interface "
 "are also available on :class:`AttributesNS` objects."
 msgstr ""
+"Diese Schnittstelle ist ein Untertyp der Schnittstelle :class:`Attributes` "
+"(siehe Abschnitt :ref:`attributes-objects`). Alle von dieser Schnittstelle "
+"unterstützten Methoden sind auch für :class:`AttributesNS`-Objekte verfügbar."
 
 #: ../../library/xml.sax.reader.rst:382
 msgid "The following methods are also available:"
-msgstr ""
+msgstr "Außerdem sind die folgenden Methoden verfügbar:"
 
 #: ../../library/xml.sax.reader.rst:387
 msgid "Return the value for a qualified name."
-msgstr ""
+msgstr "Gibt den Wert für einen qualifizierten Namen zurück."
 
 #: ../../library/xml.sax.reader.rst:392
 msgid "Return the ``(namespace, localname)`` pair for a qualified *name*."
 msgstr ""
+"Gibt das Paar ``(namespace, localname)`` für einen qualifizierten *name* "
+"zurück."
 
 #: ../../library/xml.sax.reader.rst:397
 msgid "Return the qualified name for a ``(namespace, localname)`` pair."
 msgstr ""
+"Gibt den qualifizierten Namen für ein Paar ``(namespace, localname)`` zurück."
 
 #: ../../library/xml.sax.reader.rst:402
 msgid "Return the qualified names of all attributes."
-msgstr ""
+msgstr "Gibt die qualifizierten Namen aller Attribute zurück."

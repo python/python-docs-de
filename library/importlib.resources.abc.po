@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:45+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,19 +22,22 @@ msgstr ""
 #: ../../library/importlib.resources.abc.rst:2
 msgid ":mod:`!importlib.resources.abc` -- Abstract base classes for resources"
 msgstr ""
+":mod:`!importlib.resources.abc` -- Abstrakte Basisklassen für Ressourcen"
 
 #: ../../library/importlib.resources.abc.rst:7
 msgid "**Source code:** :source:`Lib/importlib/resources/abc.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/importlib/resources/abc.py`"
 
 #: ../../library/importlib.resources.abc.rst:15
 msgid "*Superseded by TraversableResources*"
-msgstr ""
+msgstr "*Ersetzt durch TraversableResources*"
 
 #: ../../library/importlib.resources.abc.rst:17
 msgid ""
 "An :term:`abstract base class` to provide the ability to read *resources*."
 msgstr ""
+"Eine :term:`abstrakte Basisklasse <abstract base class>`, die die "
+"Möglichkeit bietet, *Ressourcen* zu lesen."
 
 #: ../../library/importlib.resources.abc.rst:20
 msgid ""
@@ -43,6 +48,12 @@ msgid ""
 "does not matter if the package and its data file(s) are stored e.g. in a zip "
 "file versus on the file system."
 msgstr ""
+"Aus Sicht dieser ABC ist eine *Ressource* ein binäres Artefakt, das in einem "
+"Paket mitgeliefert wird. Normalerweise ist das etwa eine Datendatei neben "
+"der Datei ``__init__.py`` des Pakets. Zweck dieser Klasse ist es, den "
+"Zugriff auf solche Datendateien zu abstrahieren, sodass es keine Rolle "
+"spielt, ob das Paket und seine Datendatei(en) z. B. in einer Zip-Datei oder "
+"im Dateisystem gespeichert sind."
 
 #: ../../library/importlib.resources.abc.rst:28
 msgid ""
@@ -55,6 +66,15 @@ msgid ""
 "class are expected to directly correlate to a specific package (instead of "
 "potentially representing multiple packages or a module)."
 msgstr ""
+"Bei allen Methoden dieser Klasse wird als Argument *resource* ein "
+":term:`pfadähnliches Objekt <path-like object>` erwartet, das konzeptionell "
+"nur einen Dateinamen darstellt. Das heißt, das Argument *resource* sollte "
+"keine Pfade zu Unterverzeichnissen enthalten. Der Grund ist, dass der Ort "
+"des Pakets, für das der Reader zuständig ist, als „Verzeichnis“ dient. Die "
+"Metapher für Verzeichnisse und Dateinamen sind also Pakete bzw. Ressourcen. "
+"Deshalb wird auch erwartet, dass Instanzen dieser Klasse direkt einem "
+"bestimmten Paket entsprechen (statt möglicherweise mehrere Pakete oder ein "
+"Modul darzustellen)."
 
 #: ../../library/importlib.resources.abc.rst:39
 msgid ""
@@ -64,40 +84,55 @@ msgid ""
 "not a package, this method should return :const:`None`. An object compatible "
 "with this ABC should only be returned when the specified module is a package."
 msgstr ""
+"Von Ladern, die das Lesen von Ressourcen unterstützen wollen, wird erwartet, "
+"dass sie eine Methode ``get_resource_reader(fullname)`` bereitstellen, die "
+"ein Objekt zurückgibt, das die Schnittstelle dieser ABC implementiert. Ist "
+"das durch fullname angegebene Modul kein Paket, sollte diese Methode "
+":const:`None` zurückgeben. Ein mit dieser ABC kompatibles Objekt sollte nur "
+"zurückgegeben werden, wenn das angegebene Modul ein Paket ist."
 
 #: ../../library/importlib.resources.abc.rst:46
 msgid "Use :class:`importlib.resources.abc.TraversableResources` instead."
 msgstr ""
+"Verwende stattdessen :class:`importlib.resources.abc.TraversableResources`."
 
 #: ../../library/importlib.resources.abc.rst:52
 msgid ""
 "Returns an opened, :term:`file-like object` for binary reading of the "
 "*resource*."
 msgstr ""
+"Gibt ein geöffnetes :term:`dateiähnliches Objekt <file-like object>` zum "
+"binären Lesen der *resource* zurück."
 
 #: ../../library/importlib.resources.abc.rst:55
 msgid "If the resource cannot be found, :exc:`FileNotFoundError` is raised."
 msgstr ""
+"Lässt sich die Ressource nicht finden, wird :exc:`FileNotFoundError` "
+"ausgelöst."
 
 #: ../../library/importlib.resources.abc.rst:61
 msgid "Returns the file system path to the *resource*."
-msgstr ""
+msgstr "Gibt den Dateisystempfad zur *resource* zurück."
 
 #: ../../library/importlib.resources.abc.rst:63
 msgid ""
 "If the resource does not concretely exist on the file system, "
 "raise :exc:`FileNotFoundError`."
 msgstr ""
+"Existiert die Ressource nicht konkret im Dateisystem, wird "
+":exc:`FileNotFoundError` ausgelöst."
 
 #: ../../library/importlib.resources.abc.rst:69
 msgid ""
 "Returns ``True`` if the named *path* is considered a "
 "resource. :exc:`FileNotFoundError` is raised if *path* does not exist."
 msgstr ""
+"Gibt ``True`` zurück, wenn der angegebene *path* als Ressource gilt. "
+"Existiert *path* nicht, wird :exc:`FileNotFoundError` ausgelöst."
 
 #: ../../library/importlib.resources.abc.rst:72
 msgid "The argument *name* was renamed to *path*."
-msgstr ""
+msgstr "Das Argument *name* wurde in *path* umbenannt."
 
 #: ../../library/importlib.resources.abc.rst:78
 msgid ""
@@ -106,6 +141,10 @@ msgid ""
 "actual resources, e.g. it is acceptable to return names for "
 "which :meth:`is_resource` would be false."
 msgstr ""
+"Gibt ein :term:`Iterable <iterable>` von Strings über den Inhalt des Pakets "
+"zurück. Beachte, dass nicht alle vom Iterator zurückgegebenen Namen "
+"tatsächliche Ressourcen sein müssen. Es ist zum Beispiel zulässig, Namen "
+"zurückzugeben, für die :meth:`is_resource` falsch wäre."
 
 #: ../../library/importlib.resources.abc.rst:84
 msgid ""
@@ -115,44 +154,58 @@ msgid ""
 "is allowed so that when it is known that the package and resources are "
 "stored on the file system then those subdirectory names can be used directly."
 msgstr ""
+"Dass auch Namen zurückgegeben werden dürfen, die keine Ressourcen sind, soll "
+"Situationen ermöglichen, in denen von vornherein bekannt ist, wie ein Paket "
+"und seine Ressourcen gespeichert sind, und diese Namen nützlich wären. Das "
+"Zurückgeben von Namen von Unterverzeichnissen ist zum Beispiel erlaubt, "
+"damit diese Namen direkt verwendet werden können, wenn bekannt ist, dass das "
+"Paket und die Ressourcen im Dateisystem gespeichert sind."
 
 #: ../../library/importlib.resources.abc.rst:92
 msgid "The abstract method returns an iterable of no items."
-msgstr ""
+msgstr "Die abstrakte Methode gibt ein leeres Iterable zurück."
 
 #: ../../library/importlib.resources.abc.rst:97
 msgid ""
 "An object with a subset of :class:`pathlib.Path` methods suitable for "
 "traversing directories and opening files."
 msgstr ""
+"Ein Objekt mit einer Teilmenge der Methoden von :class:`pathlib.Path`, das "
+"sich zum Durchlaufen von Verzeichnissen und zum Öffnen von Dateien eignet."
 
 #: ../../library/importlib.resources.abc.rst:100
 msgid ""
 "For a representation of the object on the file-system, "
 "use :meth:`importlib.resources.as_file`."
 msgstr ""
+"Für eine Darstellung des Objekts im Dateisystem verwende "
+":meth:`importlib.resources.as_file`."
 
 #: ../../library/importlib.resources.abc.rst:105
 msgid "Abstract. The base name of this object without any parent references."
 msgstr ""
+"Abstrakt. Der Basisname dieses Objekts ohne Verweise auf übergeordnete "
+"Elemente."
 
 #: ../../library/importlib.resources.abc.rst:110
 msgid "Yield Traversable objects in self."
-msgstr ""
+msgstr "Liefert die Traversable-Objekte in self."
 
 #: ../../library/importlib.resources.abc.rst:115
 msgid "Return ``True`` if self is a directory."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn self ein Verzeichnis ist."
 
 #: ../../library/importlib.resources.abc.rst:120
 msgid "Return ``True`` if self is a file."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn self eine Datei ist."
 
 #: ../../library/importlib.resources.abc.rst:125
 msgid ""
 "Traverse directories according to *pathsegments* and return the result "
 "as :class:`!Traversable`."
 msgstr ""
+"Durchläuft Verzeichnisse gemäß *pathsegments* und gibt das Ergebnis als "
+":class:`!Traversable` zurück."
 
 #: ../../library/importlib.resources.abc.rst:128
 msgid ""
@@ -160,12 +213,17 @@ msgid ""
 "slashes (``/``, ``posixpath.sep`` ). For example, the following are "
 "equivalent::"
 msgstr ""
+"Jedes Argument *pathsegments* kann mehrere durch Schrägstriche (``/``, "
+"``posixpath.sep`` ) getrennte Namen enthalten. Die folgenden Aufrufe sind "
+"zum Beispiel gleichwertig::"
 
 #: ../../library/importlib.resources.abc.rst:132
 msgid ""
 "files.joinpath('subdir', 'subsuddir', 'file.txt')\n"
 "files.joinpath('subdir/subsuddir/file.txt')"
 msgstr ""
+"files.joinpath('subdir', 'subsuddir', 'file.txt')\n"
+"files.joinpath('subdir/subsuddir/file.txt')"
 
 #: ../../library/importlib.resources.abc.rst:135
 msgid ""
@@ -174,10 +232,14 @@ msgid ""
 "implementations, provide a single argument without path separators to each "
 "call to ``joinpath``. For example::"
 msgstr ""
+"Beachte, dass manche :class:`!Traversable`-Implementierungen möglicherweise "
+"nicht auf die neueste Version des Protokolls aktualisiert sind. Für die "
+"Kompatibilität mit solchen Implementierungen übergib jedem Aufruf von "
+"``joinpath`` ein einzelnes Argument ohne Pfadtrenner. Zum Beispiel::"
 
 #: ../../library/importlib.resources.abc.rst:140
 msgid "files.joinpath('subdir').joinpath('subsubdir').joinpath('file.txt')"
-msgstr ""
+msgstr "files.joinpath('subdir').joinpath('subsubdir').joinpath('file.txt')"
 
 #: ../../library/importlib.resources.abc.rst:144
 msgid ""
@@ -185,30 +247,39 @@ msgid ""
 "forward slashes as path separators. Previously, only a single *child* "
 "argument was accepted."
 msgstr ""
+"``joinpath`` akzeptiert mehrere *pathsegments*, und diese Segmente können "
+"Schrägstriche als Pfadtrenner enthalten. Früher wurde nur ein einzelnes "
+"Argument *child* akzeptiert."
 
 #: ../../library/importlib.resources.abc.rst:151
 msgid "Return Traversable child in self. Equivalent to ``joinpath(child)``."
 msgstr ""
+"Gibt das Traversable-Kind *child* in self zurück. Entspricht "
+"``joinpath(child)``."
 
 #: ../../library/importlib.resources.abc.rst:157
 msgid ""
 "*mode* may be 'r' or 'rb' to open as text or binary. Return a handle "
 "suitable for reading (same as :attr:`pathlib.Path.open`)."
 msgstr ""
+"*mode* kann 'r' oder 'rb' sein, um als Text oder binär zu öffnen. Gibt ein "
+"Handle zurück, das sich zum Lesen eignet (wie :attr:`pathlib.Path.open`)."
 
 #: ../../library/importlib.resources.abc.rst:160
 msgid ""
 "When opening as text, accepts encoding parameters such as those accepted "
 "by :class:`io.TextIOWrapper`."
 msgstr ""
+"Beim Öffnen als Text werden Kodierungsparameter akzeptiert, wie sie "
+":class:`io.TextIOWrapper` akzeptiert."
 
 #: ../../library/importlib.resources.abc.rst:165
 msgid "Read contents of self as bytes."
-msgstr ""
+msgstr "Liest den Inhalt von self als Bytes."
 
 #: ../../library/importlib.resources.abc.rst:169
 msgid "Read contents of self as text."
-msgstr ""
+msgstr "Liest den Inhalt von self als Text."
 
 #: ../../library/importlib.resources.abc.rst:174
 msgid ""
@@ -219,15 +290,25 @@ msgid ""
 "supplying :class:`!TraversableResources` also supplies :class:`!"
 "ResourceReader`."
 msgstr ""
+"Eine abstrakte Basisklasse für Ressourcen-Reader, die die Schnittstelle "
+":meth:`importlib.resources.files` bedienen können. Sie ist eine Unterklasse "
+"von :class:`ResourceReader` und stellt konkrete Implementierungen der "
+"abstrakten Methoden von :class:`!ResourceReader` bereit. Jeder Lader, der "
+":class:`!TraversableResources` bereitstellt, stellt daher auch "
+":class:`!ResourceReader` bereit."
 
 #: ../../library/importlib.resources.abc.rst:181
 msgid ""
 "Loaders that wish to support resource reading are expected to implement this "
 "interface."
 msgstr ""
+"Von Ladern, die das Lesen von Ressourcen unterstützen wollen, wird erwartet, "
+"dass sie diese Schnittstelle implementieren."
 
 #: ../../library/importlib.resources.abc.rst:187
 msgid ""
 "Returns a :class:`importlib.resources.abc.Traversable` object for the loaded "
 "package."
 msgstr ""
+"Gibt ein :class:`importlib.resources.abc.Traversable`-Objekt für das "
+"geladene Paket zurück."

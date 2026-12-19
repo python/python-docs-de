@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:34+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,11 +21,11 @@ msgstr ""
 
 #: ../../library/pty.rst:2
 msgid ":mod:`!pty` --- Pseudo-terminal utilities"
-msgstr ""
+msgstr ":mod:`!pty` --- Hilfsmittel für Pseudoterminals"
 
 #: ../../library/pty.rst:7
 msgid "**Source code:** :source:`Lib/pty.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/pty.py`"
 
 #: ../../library/pty.rst:11
 msgid ""
@@ -31,10 +33,13 @@ msgid ""
 "concept: starting another process and being able to write to and read from "
 "its controlling terminal programmatically."
 msgstr ""
+"Das Modul :mod:`!pty` definiert Operationen für das Konzept des "
+"Pseudoterminals: einen anderen Prozess starten und programmgesteuert in sein "
+"steuerndes Terminal schreiben und daraus lesen."
 
 #: ../../library/pty.rst:15
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/pty.rst:17
 msgid ""
@@ -42,10 +47,14 @@ msgid ""
 "tested on Linux, FreeBSD, and macOS (it is supposed to work on other POSIX "
 "platforms but it's not been thoroughly tested)."
 msgstr ""
+"Die Behandlung von Pseudoterminals ist stark plattformabhängig. Dieser Code "
+"wird hauptsächlich unter Linux, FreeBSD und macOS getestet (er soll auch auf "
+"anderen POSIX-Plattformen funktionieren, wurde dort aber nicht gründlich "
+"getestet)."
 
 #: ../../library/pty.rst:21
 msgid "The :mod:`!pty` module defines the following functions:"
-msgstr ""
+msgstr "Das Modul :mod:`!pty` definiert die folgenden Funktionen:"
 
 #: ../../library/pty.rst:26
 msgid ""
@@ -55,21 +64,32 @@ msgid ""
 "a file descriptor connected to the child's controlling terminal (and also to "
 "the child's standard input and output)."
 msgstr ""
+"Fork. Verbindet das steuernde Terminal des Kindprozesses mit einem "
+"Pseudoterminal. Der Rückgabewert ist ``(pid, fd)``. Beachte, dass der "
+"Kindprozess *pid* 0 erhält und *fd* *ungültig* ist. Der Rückgabewert des "
+"Elternprozesses ist die *pid* des Kindprozesses, und *fd* ist ein "
+"Dateideskriptor, der mit dem steuernden Terminal des Kindprozesses verbunden "
+"ist (und auch mit dessen Standardein- und -ausgabe)."
 
 #: ../../library/pty.rst:32
 msgid ""
 "The returned file descriptor *fd* is :ref:`non-inheritable <fd_inheritance>`."
 msgstr ""
+"Der zurückgegebene Dateideskriptor *fd* ist :ref:`nicht vererbbar "
+"<fd_inheritance>`."
 
 #: ../../library/pty.rst:34
 msgid ""
 "On macOS the use of this function is unsafe when mixed with using higher-"
 "level system APIs, and that includes using :mod:`urllib.request`."
 msgstr ""
+"Unter macOS ist die Verwendung dieser Funktion unsicher, wenn sie mit der "
+"Verwendung von System-APIs höherer Ebene gemischt wird, und dazu gehört auch "
+"die Verwendung von :mod:`urllib.request`."
 
 #: ../../library/pty.rst:37
 msgid "The returned file descriptor is now made non-inheritable."
-msgstr ""
+msgstr "Der zurückgegebene Dateideskriptor ist jetzt nicht vererbbar."
 
 #: ../../library/pty.rst:43
 msgid ""
@@ -77,6 +97,10 @@ msgid ""
 "emulation code for generic Unix systems. Return a pair of file descriptors "
 "``(master, slave)``, for the master and the slave end, respectively."
 msgstr ""
+"Öffnet ein neues Pseudoterminal-Paar, wenn möglich mit :func:`os.openpty`, "
+"andernfalls mit Emulationscode für generische Unix-Systeme. Gibt ein Paar "
+"von Dateideskriptoren ``(master, slave)`` für das Master- bzw. das "
+"Slave-Ende zurück."
 
 #: ../../library/pty.rst:50
 msgid ""
@@ -86,6 +110,11 @@ msgid ""
 "spawned behind the pty will eventually terminate, and when it does *spawn* "
 "will return."
 msgstr ""
+"Startet einen Prozess und verbindet sein steuerndes Terminal mit der "
+"Standard-Ein-/Ausgabe des aktuellen Prozesses. Das wird oft verwendet, um "
+"Programme zu überlisten, die darauf bestehen, vom steuernden Terminal zu "
+"lesen. Es wird erwartet, dass sich der hinter dem pty gestartete Prozess "
+"irgendwann beendet. Dann kehrt *spawn* zurück."
 
 #: ../../library/pty.rst:56
 msgid ""
@@ -93,6 +122,10 @@ msgid ""
 "from the child to STDOUT of the current process. It is not signaled to the "
 "child if STDIN of the current process closes down."
 msgstr ""
+"Eine Schleife kopiert STDIN des aktuellen Prozesses zum Kindprozess und die "
+"vom Kindprozess empfangenen Daten nach STDOUT des aktuellen Prozesses. Wird "
+"STDIN des aktuellen Prozesses geschlossen, wird das dem Kindprozess nicht "
+"signalisiert."
 
 #: ../../library/pty.rst:60
 msgid ""
@@ -101,6 +134,11 @@ msgid ""
 "order to force spawn to return before the child process exits an empty byte "
 "array should be returned to signal end of file."
 msgstr ""
+"Den Funktionen *master_read* und *stdin_read* wird ein Dateideskriptor "
+"übergeben, aus dem sie lesen sollen, und sie sollten immer einen Byte-String "
+"zurückgeben. Um zu erzwingen, dass spawn vor dem Ende des Kindprozesses "
+"zurückkehrt, sollte ein leeres Byte-Array zurückgegeben werden, das das "
+"Dateiende signalisiert."
 
 #: ../../library/pty.rst:65
 msgid ""
@@ -110,6 +148,11 @@ msgid ""
 "child process, and *stdin_read* is passed file descriptor 0, to read from "
 "the parent process's standard input."
 msgstr ""
+"Die Standardimplementierung beider Funktionen liest bei jedem Aufruf bis zu "
+"1024 Bytes und gibt sie zurück. Dem Callback *master_read* wird der "
+"Master-Dateideskriptor des Pseudoterminals übergeben, um die Ausgabe des "
+"Kindprozesses zu lesen, und *stdin_read* erhält den Dateideskriptor 0, um "
+"von der Standardeingabe des Elternprozesses zu lesen."
 
 #: ../../library/pty.rst:71
 msgid ""
@@ -120,33 +163,47 @@ msgid ""
 "quit without any input, *spawn* will then loop forever. If *master_read* "
 "signals EOF the same behavior results (on linux at least)."
 msgstr ""
+"Gibt einer der beiden Callbacks einen leeren Byte-String zurück, wird das "
+"als Dateiende (EOF) interpretiert, und dieser Callback wird danach nicht "
+"mehr aufgerufen. Signalisiert *stdin_read* EOF, kann das steuernde Terminal "
+"weder mit dem Elternprozess NOCH mit dem Kindprozess kommunizieren. Sofern "
+"sich der Kindprozess nicht ohne Eingabe beendet, läuft *spawn* dann endlos "
+"weiter. Signalisiert *master_read* EOF, ergibt sich dasselbe Verhalten "
+"(zumindest unter Linux)."
 
 #: ../../library/pty.rst:78
 msgid ""
 "Return the exit status value from :func:`os.waitpid` on the child process."
 msgstr ""
+"Gibt den Exit-Status-Wert von :func:`os.waitpid` für den Kindprozess zurück."
 
 #: ../../library/pty.rst:80
 msgid ""
 ":func:`os.waitstatus_to_exitcode` can be used to convert the exit status "
 "into an exit code."
 msgstr ""
+"Mit :func:`os.waitstatus_to_exitcode` lässt sich der Exit-Status in einen "
+"Exit-Code umwandeln."
 
 #: ../../library/pty.rst:83
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``pty.spawn`` with argument "
 "``argv``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``pty.spawn`` mit dem Argument "
+"``argv`` aus."
 
 #: ../../library/pty.rst:85
 msgid ""
 ":func:`spawn` now returns the status value from :func:`os.waitpid` on the "
 "child process."
 msgstr ""
+":func:`spawn` gibt jetzt den Statuswert von :func:`os.waitpid` für den "
+"Kindprozess zurück."
 
 #: ../../library/pty.rst:90
 msgid "Example"
-msgstr ""
+msgstr "Beispiel"
 
 #: ../../library/pty.rst:92
 msgid ""
@@ -154,6 +211,9 @@ msgid ""
 "a pseudo-terminal to record all input and output of a terminal session in a "
 "\"typescript\". ::"
 msgstr ""
+"Das folgende Programm verhält sich wie der Unix-Befehl :manpage:`script(1)` "
+"und zeichnet mit einem Pseudoterminal alle Ein- und Ausgaben einer "
+"Terminalsitzung in einem „Typescript“ auf. ::"
 
 #: ../../library/pty.rst:96
 msgid ""
@@ -188,3 +248,35 @@ msgid ""
 "    script.write(('Script done on %s\\n' % time.asctime()).encode())\n"
 "    print('Script done, file is', filename)"
 msgstr ""
+"import argparse\n"
+"import os\n"
+"import pty\n"
+"import sys\n"
+"import time\n"
+"\n"
+"parser = argparse.ArgumentParser()\n"
+"parser.add_argument('-a', dest='append', action='store_true')\n"
+"parser.add_argument('-p', dest='use_python', action='store_true')\n"
+"parser.add_argument('filename', nargs='?', default='typescript')\n"
+"options = parser.parse_args()\n"
+"\n"
+"shell = sys.executable if options.use_python else os.environ.get('SHELL', "
+"'sh')\n"
+"filename = options.filename\n"
+"mode = 'ab' if options.append else 'wb'\n"
+"\n"
+"with open(filename, mode) as script:\n"
+"    def read(fd):\n"
+"        data = os.read(fd, 1024)\n"
+"        script.write(data)\n"
+"        return data\n"
+"\n"
+"    print('Script started, file is', filename)\n"
+"    script.write(('Script started on %s\\n"
+"' % time.asctime()).encode())\n"
+"\n"
+"    pty.spawn(shell, read)\n"
+"\n"
+"    script.write(('Script done on %s\\n"
+"' % time.asctime()).encode())\n"
+"    print('Script done, file is', filename)"

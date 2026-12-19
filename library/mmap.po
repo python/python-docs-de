@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:44+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,18 +21,20 @@ msgstr ""
 
 #: ../../library/mmap.rst:2
 msgid ":mod:`!mmap` --- Memory-mapped file support"
-msgstr ""
+msgstr ":mod:`!mmap` --- Unterstützung für speicherabgebildete Dateien"
 
 #: ../../library/mmap.rst:348 ../../library/mmap.rst:434
 #: ../../includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../includes/wasm-notavail.rst:5
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
+"Dieses Modul funktioniert nicht oder ist nicht verfügbar auf WebAssembly. "
+"Siehe :ref:`wasm-availability` für weitere Informationen."
 
 #: ../../library/mmap.rst:11
 msgid ""
@@ -43,6 +47,15 @@ msgid ""
 "write data starting at the current file position, "
 "and :meth:`~mmap.mmap.seek` through the file to different positions."
 msgstr ""
+"Speicherabgebildete Dateiobjekte verhalten sich sowohl wie "
+":class:`bytearray` als auch wie :term:`Dateiobjekte <file object>`. Du "
+"kannst mmap-Objekte an den meisten Stellen verwenden, an denen "
+":class:`bytearray` erwartet wird. Du kannst zum Beispiel mit dem Modul "
+":mod:`re` eine speicherabgebildete Datei durchsuchen. Außerdem kannst du mit "
+"``obj[index] = 97`` ein einzelnes Byte ändern oder durch Zuweisung an einen "
+"Slice eine Teilfolge ändern: ``obj[i1:i2] = b'...'``. Du kannst auch ab der "
+"aktuellen Dateiposition Daten lesen und schreiben und mit "
+":meth:`~mmap.mmap.seek` zu verschiedenen Positionen in der Datei springen."
 
 #: ../../library/mmap.rst:20
 msgid ""
@@ -54,6 +67,14 @@ msgid ""
 "open the file using the :func:`os.open` function, which returns a file "
 "descriptor directly (the file still needs to be closed when done)."
 msgstr ""
+"Eine speicherabgebildete Datei wird mit dem Konstruktor :class:`~mmap.mmap` "
+"erzeugt, der sich unter Unix und Windows unterscheidet. In beiden Fällen "
+"musst du einen Dateideskriptor für eine zum Aktualisieren geöffnete Datei "
+"angeben. Möchtest du ein vorhandenes Python-Dateiobjekt abbilden, ermittle "
+"mit dessen Methode :meth:`~io.IOBase.fileno` den richtigen Wert für den "
+"Parameter *fileno*. Andernfalls kannst du die Datei mit der Funktion "
+":func:`os.open` öffnen, die direkt einen Dateideskriptor zurückgibt (die "
+"Datei muss danach trotzdem geschlossen werden)."
 
 #: ../../library/mmap.rst:29
 msgid ""
@@ -62,6 +83,10 @@ msgid ""
 "that local modifications to the buffers are actually available to the "
 "mapping."
 msgstr ""
+"Möchtest du eine Speicherabbildung für eine beschreibbare, gepufferte Datei "
+"erzeugen, solltest du die Datei zuerst mit :func:`~io.IOBase.flush` leeren. "
+"Das ist nötig, damit lokale Änderungen an den Puffern tatsächlich für die "
+"Abbildung verfügbar sind."
 
 #: ../../library/mmap.rst:34
 msgid ""
@@ -78,16 +103,32 @@ msgid ""
 "file. Assignment to an :const:`ACCESS_COPY` memory map affects memory but "
 "does not update the underlying file."
 msgstr ""
+"Bei der Unix- und der Windows-Version des Konstruktors kann *access* als "
+"optionaler Schlüsselwortparameter angegeben werden. *access* akzeptiert "
+"einen von vier Werten: :const:`ACCESS_READ`, :const:`ACCESS_WRITE` oder "
+":const:`ACCESS_COPY` für schreibgeschützten Speicher, Durchschreib-Speicher "
+"bzw. Copy-on-Write-Speicher, oder :const:`ACCESS_DEFAULT`, um sich nach "
+"*prot* zu richten. *access* kann sowohl unter Unix als auch unter Windows "
+"verwendet werden. Ist *access* nicht angegeben, liefert mmap unter Windows "
+"eine Durchschreib-Abbildung. Die anfänglichen Speicherwerte für alle drei "
+"Zugriffsarten werden der angegebenen Datei entnommen. Eine Zuweisung an eine "
+":const:`ACCESS_READ`-Speicherabbildung löst eine Ausnahme :exc:`TypeError` "
+"aus. Eine Zuweisung an eine :const:`ACCESS_WRITE`-Speicherabbildung wirkt "
+"sich sowohl auf den Speicher als auch auf die zugrunde liegende Datei aus. "
+"Eine Zuweisung an eine :const:`ACCESS_COPY`-Speicherabbildung wirkt sich auf "
+"den Speicher aus, aktualisiert aber die zugrunde liegende Datei nicht."
 
 #: ../../library/mmap.rst:47
 msgid "Added :const:`ACCESS_DEFAULT` constant."
-msgstr ""
+msgstr "Die Konstante :const:`ACCESS_DEFAULT` wurde hinzugefügt."
 
 #: ../../library/mmap.rst:50
 msgid ""
 "To map anonymous memory, -1 should be passed as the fileno along with the "
 "length."
 msgstr ""
+"Um anonymen Speicher abzubilden, sollte als fileno -1 zusammen mit der Länge "
+"übergeben werden."
 
 #: ../../library/mmap.rst:55
 msgid ""
@@ -98,6 +139,13 @@ msgid ""
 "size of the file, except that if the file is empty Windows raises an "
 "exception (you cannot create an empty mapping on Windows)."
 msgstr ""
+"**(Windows-Version)** Bildet *length* Bytes aus der durch den "
+"Dateideskriptor *fileno* angegebenen Datei ab und erzeugt ein mmap-Objekt. "
+"Ist *length* größer als die aktuelle Größe der Datei, wird die Datei auf "
+"*length* Bytes erweitert. Ist *length* ``0``, ist die maximale Länge der "
+"Abbildung die aktuelle Größe der Datei, außer dass Windows bei einer leeren "
+"Datei eine Ausnahme auslöst (unter Windows kannst du keine leere Abbildung "
+"erzeugen)."
 
 #: ../../library/mmap.rst:62
 msgid ""
@@ -109,6 +157,13 @@ msgid ""
 "*tagname* parameter will assist in keeping your code portable between Unix "
 "and Windows."
 msgstr ""
+"Ist *tagname* angegeben und nicht ``None``, ist es ein String mit einem "
+"Tag-Namen für die Abbildung. Unter Windows kannst du viele verschiedene "
+"Abbildungen derselben Datei haben. Gibst du den Namen eines vorhandenen Tags "
+"an, wird dieses Tag geöffnet, andernfalls wird ein neues Tag mit diesem "
+"Namen erzeugt. Wird dieser Parameter weggelassen oder ist er ``None``, wird "
+"die Abbildung ohne Namen erzeugt. Wenn du auf den Parameter *tagname* "
+"verzichtest, bleibt dein Code leichter zwischen Unix und Windows portabel."
 
 #: ../../library/mmap.rst:70
 msgid ""
@@ -117,6 +172,10 @@ msgid ""
 "defaults to 0.  *offset* must be a multiple of "
 "the :const:`ALLOCATIONGRANULARITY`."
 msgstr ""
+"*offset* kann als nicht negativer ganzzahliger Versatz angegeben werden. "
+"mmap-Verweise beziehen sich dann auf den Versatz vom Dateianfang. Standard "
+"für *offset* ist 0. *offset* muss ein Vielfaches von "
+":const:`ALLOCATIONGRANULARITY` sein."
 
 #: ../../library/mmap.rst:74
 msgid ""
@@ -127,16 +186,25 @@ msgid ""
 "This mode is useful to limit the number of open file handles. The original "
 "file can be renamed (but not deleted) after closing *fileno*."
 msgstr ""
+"Ist *trackfd* ``False``, wird das zu *fileno* gehörende Datei-Handle nicht "
+"dupliziert, und das resultierende :class:`!mmap`-Objekt ist nicht mit der "
+"der Abbildung zugrunde liegenden Datei verknüpft. Das heißt, die Methoden "
+":meth:`~mmap.mmap.size` und :meth:`~mmap.mmap.resize` schlagen fehl. Dieser "
+"Modus ist nützlich, um die Anzahl offener Datei-Handles zu begrenzen. Die "
+"ursprüngliche Datei kann nach dem Schließen von *fileno* umbenannt (aber "
+"nicht gelöscht) werden."
 
 #: ../../library/mmap.rst:82 ../../library/mmap.rst:130
 msgid "The *trackfd* parameter was added."
-msgstr ""
+msgstr "Der Parameter *trackfd* wurde hinzugefügt."
 
 #: ../../library/mmap.rst:85 ../../library/mmap.rst:187
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``mmap.__new__`` with arguments "
 "``fileno``, ``length``, ``access``, ``offset``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``mmap.__new__`` mit den "
+"Argumenten ``fileno``, ``length``, ``access``, ``offset`` aus."
 
 #: ../../library/mmap.rst:91
 msgid ""
@@ -145,6 +213,10 @@ msgid ""
 "maximum length of the map will be the current size of the file "
 "when :class:`~mmap.mmap` is called."
 msgstr ""
+"**(Unix-Version)** Bildet *length* Bytes aus der durch den Dateideskriptor "
+"*fileno* angegebenen Datei ab und gibt ein mmap-Objekt zurück. Ist *length* "
+"``0``, ist die maximale Länge der Abbildung die aktuelle Größe der Datei "
+"beim Aufruf von :class:`~mmap.mmap`."
 
 #: ../../library/mmap.rst:96
 msgid ""
@@ -156,6 +228,13 @@ msgid ""
 "possible flags with the full list specified in :ref:`MAP_* constants <map-"
 "constants>`."
 msgstr ""
+"*flags* gibt die Art der Abbildung an. :const:`MAP_PRIVATE` erzeugt eine "
+"private Copy-on-Write-Abbildung, sodass Änderungen am Inhalt des "
+"mmap-Objekts privat für diesen Prozess sind, und :const:`MAP_SHARED` erzeugt "
+"eine Abbildung, die mit allen anderen Prozessen geteilt wird, die dieselben "
+"Bereiche der Datei abbilden. Der Standardwert ist :const:`MAP_SHARED`. "
+"Manche Systeme haben weitere mögliche Flags. Die vollständige Liste steht "
+"unter :ref:`MAP_*-Konstanten <map-constants>`."
 
 #: ../../library/mmap.rst:104
 msgid ""
@@ -164,6 +243,10 @@ msgid ""
 "that the pages may be read or written.  *prot* defaults "
 "to :const:`PROT_READ` \\| :const:`PROT_WRITE`."
 msgstr ""
+"Ist *prot* angegeben, legt es den gewünschten Speicherschutz fest. Die "
+"beiden nützlichsten Werte sind :const:`PROT_READ` und :const:`PROT_WRITE`, "
+"die angeben, dass die Seiten gelesen bzw. geschrieben werden dürfen. "
+"Standard für *prot* ist :const:`PROT_READ` \\| :const:`PROT_WRITE`."
 
 #: ../../library/mmap.rst:109
 msgid ""
@@ -172,6 +255,10 @@ msgid ""
 "*access*.  See the description of *access* above for information on how to "
 "use this parameter."
 msgstr ""
+"*access* kann statt *flags* und *prot* als optionaler Schlüsselwortparameter "
+"angegeben werden. Es ist ein Fehler, sowohl *flags*, *prot* als auch "
+"*access* anzugeben. Wie dieser Parameter verwendet wird, steht in der "
+"Beschreibung von *access* weiter oben."
 
 #: ../../library/mmap.rst:114
 msgid ""
@@ -180,6 +267,11 @@ msgid ""
 "defaults to 0. *offset* must be a multiple of :const:`ALLOCATIONGRANULARITY` "
 "which is equal to :const:`PAGESIZE` on Unix systems."
 msgstr ""
+"*offset* kann als nicht negativer ganzzahliger Versatz angegeben werden. "
+"mmap-Verweise beziehen sich dann auf den Versatz vom Dateianfang. Standard "
+"für *offset* ist 0. *offset* muss ein Vielfaches von "
+":const:`ALLOCATIONGRANULARITY` sein, das auf Unix-Systemen gleich "
+":const:`PAGESIZE` ist."
 
 #: ../../library/mmap.rst:119
 msgid ""
@@ -189,6 +281,12 @@ msgid ""
 "the :meth:`~mmap.mmap.size` and :meth:`~mmap.mmap.resize` methods will fail. "
 "This mode is useful to limit the number of open file descriptors."
 msgstr ""
+"Ist *trackfd* ``False``, wird der durch *fileno* angegebene Dateideskriptor "
+"nicht dupliziert, und das resultierende :class:`!mmap`-Objekt ist nicht mit "
+"der der Abbildung zugrunde liegenden Datei verknüpft. Das heißt, die "
+"Methoden :meth:`~mmap.mmap.size` und :meth:`~mmap.mmap.resize` schlagen "
+"fehl. Dieser Modus ist nützlich, um die Anzahl offener Dateideskriptoren zu "
+"begrenzen."
 
 #: ../../library/mmap.rst:126
 msgid ""
@@ -196,10 +294,14 @@ msgid ""
 "descriptor *fileno* is internally automatically synchronized with the "
 "physical backing store on macOS."
 msgstr ""
+"Um die Gültigkeit der erzeugten Speicherabbildung sicherzustellen, wird die "
+"durch den Deskriptor *fileno* angegebene Datei unter macOS intern "
+"automatisch mit dem physischen Speicher synchronisiert."
 
 #: ../../library/mmap.rst:133
 msgid "This example shows a simple way of using :class:`~mmap.mmap`::"
 msgstr ""
+"Dieses Beispiel zeigt eine einfache Verwendung von :class:`~mmap.mmap`::"
 
 #: ../../library/mmap.rst:135
 msgid ""
@@ -225,12 +327,39 @@ msgid ""
 "    # close the map\n"
 "    mm.close()"
 msgstr ""
+"import mmap\n"
+"\n"
+"# write a simple example file\n"
+"with open(\"hello.txt\", \"wb\") as f:\n"
+"    f.write(b\"Hello Python!\\n"
+"\")\n"
+"\n"
+"with open(\"hello.txt\", \"r+b\") as f:\n"
+"    # memory-map the file, size 0 means whole file\n"
+"    mm = mmap.mmap(f.fileno(), 0)\n"
+"    # read content via standard file methods\n"
+"    print(mm.readline())  # prints b\"Hello Python!\\n"
+"\"\n"
+"    # read content via slice notation\n"
+"    print(mm[:5])  # prints b\"Hello\"\n"
+"    # update content using slice notation;\n"
+"    # note that new content must have same size\n"
+"    mm[6:] = b\" world!\\n"
+"\"\n"
+"    # ... and read again using standard file methods\n"
+"    mm.seek(0)\n"
+"    print(mm.readline())  # prints b\"Hello  world!\\n"
+"\"\n"
+"    # close the map\n"
+"    mm.close()"
 
 #: ../../library/mmap.rst:158
 msgid ""
 ":class:`~mmap.mmap` can also be used as a context manager in "
 "a :keyword:`with` statement::"
 msgstr ""
+":class:`~mmap.mmap` kann auch als Kontextmanager in einer Anweisung "
+":keyword:`with` verwendet werden::"
 
 #: ../../library/mmap.rst:161
 msgid ""
@@ -239,16 +368,22 @@ msgid ""
 "with mmap.mmap(-1, 13) as mm:\n"
 "    mm.write(b\"Hello world!\")"
 msgstr ""
+"import mmap\n"
+"\n"
+"with mmap.mmap(-1, 13) as mm:\n"
+"    mm.write(b\"Hello world!\")"
 
 #: ../../library/mmap.rst:166
 msgid "Context manager support."
-msgstr ""
+msgstr "Unterstützung für Kontextmanager."
 
 #: ../../library/mmap.rst:170
 msgid ""
 "The next example demonstrates how to create an anonymous map and exchange "
 "data between the parent and child processes::"
 msgstr ""
+"Das nächste Beispiel zeigt, wie eine anonyme Abbildung erzeugt und Daten "
+"zwischen Eltern- und Kindprozess ausgetauscht werden::"
 
 #: ../../library/mmap.rst:173
 msgid ""
@@ -266,20 +401,35 @@ msgid ""
 "\n"
 "    mm.close()"
 msgstr ""
+"import mmap\n"
+"import os\n"
+"\n"
+"mm = mmap.mmap(-1, 13)\n"
+"mm.write(b\"Hello world!\")\n"
+"\n"
+"pid = os.fork()\n"
+"\n"
+"if pid == 0:  # In a child process\n"
+"    mm.seek(0)\n"
+"    print(mm.readline())\n"
+"\n"
+"    mm.close()"
 
 #: ../../library/mmap.rst:189
 msgid "Memory-mapped file objects support the following methods:"
-msgstr ""
+msgstr "Speicherabgebildete Dateiobjekte unterstützen die folgenden Methoden:"
 
 #: ../../library/mmap.rst:193
 msgid ""
 "Closes the mmap. Subsequent calls to other methods of the object will result "
 "in a ValueError exception being raised. This will not close the open file."
 msgstr ""
+"Schließt das mmap. Spätere Aufrufe anderer Methoden des Objekts lösen eine "
+"Ausnahme ValueError aus. Die geöffnete Datei wird dabei nicht geschlossen."
 
 #: ../../library/mmap.rst:200
 msgid "``True`` if the file is closed."
-msgstr ""
+msgstr "``True``, wenn die Datei geschlossen ist."
 
 #: ../../library/mmap.rst:207
 msgid ""
@@ -288,11 +438,17 @@ msgid ""
 "arguments *start* and *end* are interpreted as in slice notation. Returns "
 "``-1`` on failure."
 msgstr ""
+"Gibt den niedrigsten Index im Objekt zurück, an dem die Teilfolge *sub* "
+"gefunden wird, sodass *sub* im Bereich [*start*, *end*] enthalten ist. Die "
+"optionalen Argumente *start* und *end* werden wie in der Slice-Notation "
+"interpretiert. Gibt bei einem Fehlschlag ``-1`` zurück."
 
 #: ../../library/mmap.rst:212 ../../library/mmap.rst:321
 #: ../../library/mmap.rst:376
 msgid "Writable :term:`bytes-like object` is now accepted."
 msgstr ""
+"Beschreibbare :term:`bytes-ähnliche Objekte <bytes-like object>` werden "
+"jetzt akzeptiert."
 
 #: ../../library/mmap.rst:218
 msgid ""
@@ -303,22 +459,34 @@ msgid ""
 "extent of the mapping is flushed.  *offset* must be a multiple of "
 "the :const:`PAGESIZE` or :const:`ALLOCATIONGRANULARITY`."
 msgstr ""
+"Schreibt Änderungen an der Kopie einer Datei im Speicher zurück auf den "
+"Datenträger. Ohne diesen Aufruf ist nicht garantiert, dass Änderungen "
+"zurückgeschrieben werden, bevor das Objekt zerstört wird. Sind *offset* und "
+"*size* angegeben, werden nur Änderungen im angegebenen Bytebereich auf den "
+"Datenträger geschrieben, andernfalls die gesamte Abbildung. *offset* muss "
+"ein Vielfaches von :const:`PAGESIZE` oder :const:`ALLOCATIONGRANULARITY` "
+"sein."
 
 #: ../../library/mmap.rst:225
 msgid ""
 "The *flags* parameter specifies the synchronization behavior. *flags* must "
 "be one of the :ref:`MS_* constants <ms-constants>` available on the system."
 msgstr ""
+"Der Parameter *flags* legt das Synchronisationsverhalten fest. *flags* muss "
+"eine der auf dem System verfügbaren :ref:`MS_*-Konstanten <ms-constants>` "
+"sein."
 
 #: ../../library/mmap.rst:229
 msgid "On Windows, the *flags* parameter is ignored."
-msgstr ""
+msgstr "Unter Windows wird der Parameter *flags* ignoriert."
 
 #: ../../library/mmap.rst:231
 msgid ""
 "``None`` is returned to indicate success.  An exception is raised when the "
 "call failed."
 msgstr ""
+"Bei Erfolg wird ``None`` zurückgegeben. Ist der Aufruf fehlgeschlagen, wird "
+"eine Ausnahme ausgelöst."
 
 #: ../../library/mmap.rst:234
 msgid ""
@@ -326,6 +494,9 @@ msgid ""
 "error under Windows.  A zero value was returned on success; an exception was "
 "raised on error under Unix."
 msgstr ""
+"Früher wurde bei Erfolg ein Wert ungleich null zurückgegeben, bei einem "
+"Fehler unter Windows null. Unter Unix wurde bei Erfolg null zurückgegeben "
+"und bei einem Fehler eine Ausnahme ausgelöst."
 
 #: ../../library/mmap.rst:239
 msgid ""
@@ -334,10 +505,16 @@ msgid ""
 "alone, and the flush operation will extend from *offset* to the end of the "
 "mmap."
 msgstr ""
+"*offset* kann jetzt ohne *size* angegeben werden. Früher mussten die "
+"Parameter *offset* und *size* zusammen angegeben werden. Jetzt kann *offset* "
+"allein angegeben werden, und das Zurückschreiben reicht dann von *offset* "
+"bis zum Ende des mmap."
 
 #: ../../library/mmap.rst:245
 msgid "Added *flags* parameter to control synchronization behavior."
 msgstr ""
+"Der Parameter *flags* zur Steuerung des Synchronisationsverhaltens wurde "
+"hinzugefügt."
 
 #: ../../library/mmap.rst:251
 msgid ""
@@ -348,10 +525,16 @@ msgid ""
 "systems (including Linux), *start* must be a multiple of "
 "the :const:`PAGESIZE`."
 msgstr ""
+"Sendet den Hinweis *option* an den Kernel für den Speicherbereich, der bei "
+"*start* beginnt und *length* Bytes umfasst. *option* muss eine der auf dem "
+"System verfügbaren :ref:`MADV_*-Konstanten <madvise-constants>` sein. Werden "
+"*start* und *length* weggelassen, wird die gesamte Abbildung erfasst. Auf "
+"manchen Systemen (darunter Linux) muss *start* ein Vielfaches von "
+":const:`PAGESIZE` sein."
 
 #: ../../library/mmap.rst:258
 msgid "Availability: Systems with the ``madvise()`` system call."
-msgstr ""
+msgstr "Verfügbarkeit: Systeme mit dem Systemaufruf ``madvise()``."
 
 #: ../../library/mmap.rst:265
 msgid ""
@@ -359,6 +542,9 @@ msgid ""
 "*dest*.  If the mmap was created with :const:`ACCESS_READ`, then calls to "
 "move will raise a :exc:`TypeError` exception."
 msgstr ""
+"Kopiert die *count* Bytes ab dem Versatz *src* an den Zielindex *dest*. "
+"Wurde das mmap mit :const:`ACCESS_READ` erzeugt, lösen Aufrufe von move eine "
+"Ausnahme :exc:`TypeError` aus."
 
 #: ../../library/mmap.rst:272
 msgid ""
@@ -367,16 +553,23 @@ msgid ""
 "bytes from the current file position to the end of the mapping. The file "
 "position is updated to point after the bytes that were returned."
 msgstr ""
+"Gibt ein :class:`bytes`-Objekt mit bis zu *n* Bytes ab der aktuellen "
+"Dateiposition zurück. Wird das Argument weggelassen oder ist es ``None`` "
+"oder negativ, werden alle Bytes von der aktuellen Dateiposition bis zum Ende "
+"der Abbildung zurückgegeben. Die Dateiposition wird so aktualisiert, dass "
+"sie hinter die zurückgegebenen Bytes zeigt."
 
 #: ../../library/mmap.rst:278
 msgid "Argument can be omitted or ``None``."
-msgstr ""
+msgstr "Das Argument kann weggelassen werden oder ``None`` sein."
 
 #: ../../library/mmap.rst:283
 msgid ""
 "Returns a byte at the current file position as an integer, and advances the "
 "file position by 1."
 msgstr ""
+"Gibt ein Byte an der aktuellen Dateiposition als ganze Zahl zurück und "
+"erhöht die Dateiposition um 1."
 
 #: ../../library/mmap.rst:289
 msgid ""
@@ -384,10 +577,15 @@ msgid ""
 "next newline. The file position is updated to point after the bytes that "
 "were returned."
 msgstr ""
+"Gibt eine einzelne Zeile zurück, beginnend an der aktuellen Dateiposition "
+"bis zum nächsten Zeilenumbruch. Die Dateiposition wird so aktualisiert, dass "
+"sie hinter die zurückgegebenen Bytes zeigt."
 
 #: ../../library/mmap.rst:296
 msgid "Resizes the map and the underlying file, if any."
 msgstr ""
+"Ändert die Größe der Abbildung und der zugrunde liegenden Datei, falls "
+"vorhanden."
 
 #: ../../library/mmap.rst:298
 msgid ""
@@ -396,6 +594,10 @@ msgid ""
 "map created with *trackfd* set to ``False``, will raise a :exc:`ValueError` "
 "exception."
 msgstr ""
+"Das Ändern der Größe einer Abbildung, die mit *access* :const:`ACCESS_READ` "
+"oder :const:`ACCESS_COPY` erzeugt wurde, löst eine Ausnahme :exc:`TypeError` "
+"aus. Das Ändern der Größe einer Abbildung, die mit *trackfd* gleich "
+"``False`` erzeugt wurde, löst eine Ausnahme :exc:`ValueError` aus."
 
 #: ../../library/mmap.rst:303
 msgid ""
@@ -404,16 +606,24 @@ msgid ""
 "against the pagefile) will silently create a new map with the original data "
 "copied over up to the length of the new size."
 msgstr ""
+"**Unter Windows**: Das Ändern der Größe der Abbildung löst einen "
+":exc:`OSError` aus, wenn es andere Abbildungen derselben benannten Datei "
+"gibt. Das Ändern der Größe einer anonymen Abbildung (also einer Abbildung "
+"der Auslagerungsdatei) erzeugt stillschweigend eine neue Abbildung, in die "
+"die ursprünglichen Daten bis zur Länge der neuen Größe kopiert werden."
 
 #: ../../library/mmap.rst:308
 msgid "Availability: Windows and systems with the ``mremap()`` system call."
-msgstr ""
+msgstr "Verfügbarkeit: Windows und Systeme mit dem Systemaufruf ``mremap()``."
 
 #: ../../library/mmap.rst:310
 msgid ""
 "Correctly fails if attempting to resize when another map is held Allows "
 "resize against an anonymous map on Windows"
 msgstr ""
+"Schlägt korrekt fehl, wenn versucht wird, die Größe zu ändern, während eine "
+"andere Abbildung besteht. Erlaubt unter Windows das Ändern der Größe einer "
+"anonymen Abbildung."
 
 #: ../../library/mmap.rst:316
 msgid ""
@@ -422,6 +632,10 @@ msgid ""
 "arguments *start* and *end* are interpreted as in slice notation. Returns "
 "``-1`` on failure."
 msgstr ""
+"Gibt den höchsten Index im Objekt zurück, an dem die Teilfolge *sub* "
+"gefunden wird, sodass *sub* im Bereich [*start*, *end*] enthalten ist. Die "
+"optionalen Argumente *start* und *end* werden wie in der Slice-Notation "
+"interpretiert. Gibt bei einem Fehlschlag ``-1`` zurück."
 
 #: ../../library/mmap.rst:327
 msgid ""
@@ -430,16 +644,22 @@ msgid ""
 "``os.SEEK_CUR`` or ``1`` (seek relative to the current position) and "
 "``os.SEEK_END`` or ``2`` (seek relative to the file's end)."
 msgstr ""
+"Setzt die aktuelle Position der Datei. Das Argument *whence* ist optional "
+"und standardmäßig ``os.SEEK_SET`` oder ``0`` (absolute Dateipositionierung). "
+"Andere Werte sind ``os.SEEK_CUR`` oder ``1`` (relativ zur aktuellen "
+"Position) und ``os.SEEK_END`` oder ``2`` (relativ zum Dateiende)."
 
 #: ../../library/mmap.rst:332
 msgid "Return the new absolute position instead of ``None``."
-msgstr ""
+msgstr "Gibt die neue absolute Position statt ``None`` zurück."
 
 #: ../../library/mmap.rst:337
 msgid ""
 "Return whether the file supports seeking, and the return value is always "
 "``True``."
 msgstr ""
+"Gibt zurück, ob die Datei Positionieren unterstützt. Der Rückgabewert ist "
+"immer ``True``."
 
 #: ../../library/mmap.rst:343
 msgid ""
@@ -449,20 +669,29 @@ msgid ""
 "<debug-build>`. The length of *name* must not exceed 67 bytes including the "
 "``'\\0'`` terminator."
 msgstr ""
+"Versieht die Speicherabbildung mit dem angegebenen *name*, damit sie sich in "
+"``/proc/<pid>/maps`` leichter erkennen lässt, sofern der Kernel diese "
+"Funktion unterstützt und Python :option:`-X dev <-X>` übergeben wird oder "
+"Python im :ref:`Debug-Modus <debug-build>` gebaut ist. Die Länge von *name* "
+"darf einschließlich des Abschlusszeichens ``'\\0'`` 67 Bytes nicht "
+"überschreiten."
 
 #: ../../library/mmap.rst:354
 msgid ""
 "Return the length of the file, which can be larger than the size of the "
 "memory-mapped area. For an anonymous mapping, return its size."
 msgstr ""
+"Gibt die Länge der Datei zurück, die größer sein kann als der "
+"speicherabgebildete Bereich. Bei einer anonymen Abbildung wird deren Größe "
+"zurückgegeben."
 
 #: ../../library/mmap.rst:358
 msgid "Anonymous mappings are now supported on Unix."
-msgstr ""
+msgstr "Anonyme Abbildungen werden jetzt unter Unix unterstützt."
 
 #: ../../library/mmap.rst:364
 msgid "Returns the current position of the file pointer."
-msgstr ""
+msgstr "Gibt die aktuelle Position des Dateizeigers zurück."
 
 #: ../../library/mmap.rst:369
 msgid ""
@@ -473,10 +702,17 @@ msgid ""
 "written.  If the mmap was created with :const:`ACCESS_READ`, then writing to "
 "it will raise a :exc:`TypeError` exception."
 msgstr ""
+"Schreibt die Bytes in *bytes* an der aktuellen Position des Dateizeigers in "
+"den Speicher und gibt die Anzahl der geschriebenen Bytes zurück (nie weniger "
+"als ``len(bytes)``, denn schlägt das Schreiben fehl, wird ein "
+":exc:`ValueError` ausgelöst). Die Dateiposition wird so aktualisiert, dass "
+"sie hinter die geschriebenen Bytes zeigt. Wurde das mmap mit "
+":const:`ACCESS_READ` erzeugt, löst das Schreiben eine Ausnahme "
+":exc:`TypeError` aus."
 
 #: ../../library/mmap.rst:379
 msgid "The number of bytes written is now returned."
-msgstr ""
+msgstr "Die Anzahl der geschriebenen Bytes wird jetzt zurückgegeben."
 
 #: ../../library/mmap.rst:385
 msgid ""
@@ -485,10 +721,14 @@ msgid ""
 "with :const:`ACCESS_READ`, then writing to it will raise a :exc:`TypeError` "
 "exception."
 msgstr ""
+"Schreibt die ganze Zahl *byte* an der aktuellen Position des Dateizeigers in "
+"den Speicher. Die Dateiposition wird um ``1`` erhöht. Wurde das mmap mit "
+":const:`ACCESS_READ` erzeugt, löst das Schreiben eine Ausnahme "
+":exc:`TypeError` aus."
 
 #: ../../library/mmap.rst:393
 msgid "ACCESS_* constants"
-msgstr ""
+msgstr "ACCESS_*-Konstanten"
 
 #: ../../library/mmap.rst:400
 msgid ""
@@ -499,10 +739,15 @@ msgid ""
 "access. :const:`ACCESS_DEFAULT` defers to the *prot* argument "
 "of :class:`~mmap.mmap`."
 msgstr ""
+"Diese Konstanten geben die Zugriffsart für eine Speicherabbildung an. "
+":const:`ACCESS_READ` bietet schreibgeschützten Zugriff, "
+":const:`ACCESS_WRITE` Durchschreib-Zugriff und :const:`ACCESS_COPY` "
+"Copy-on-Write-Zugriff. :const:`ACCESS_DEFAULT` richtet sich nach dem "
+"Argument *prot* von :class:`~mmap.mmap`."
 
 #: ../../library/mmap.rst:409
 msgid "Page size constants"
-msgstr ""
+msgstr "Konstanten zur Seitengröße"
 
 #: ../../library/mmap.rst:414
 msgid ""
@@ -511,10 +756,14 @@ msgid ""
 "required for the *offset* argument of :class:`~mmap.mmap`. On "
 "Unix, :const:`ALLOCATIONGRANULARITY` is equal to :const:`PAGESIZE`."
 msgstr ""
+":const:`PAGESIZE` ist die Größe einer Speicherseite des Systems in Bytes. "
+":const:`ALLOCATIONGRANULARITY` ist die minimale Ausrichtung in Bytes, die "
+"für das Argument *offset* von :class:`~mmap.mmap` erforderlich ist. Unter "
+"Unix ist :const:`ALLOCATIONGRANULARITY` gleich :const:`PAGESIZE`."
 
 #: ../../library/mmap.rst:422
 msgid "PROT_* constants"
-msgstr ""
+msgstr "PROT_*-Konstanten"
 
 #: ../../library/mmap.rst:428
 msgid ""
@@ -524,24 +773,31 @@ msgid ""
 "allows pages to be executed. Values can be combined using the bitwise OR "
 "operator. Not every option is present on every system."
 msgstr ""
+"Speicherschutz-Flags, die das Argument *prot* von :class:`~mmap.mmap` "
+"akzeptiert. :const:`PROT_READ` erlaubt das Lesen von Seiten, "
+":const:`PROT_WRITE` das Schreiben und :const:`PROT_EXEC` das Ausführen. Die "
+"Werte lassen sich mit dem bitweisen ODER-Operator kombinieren. Nicht jede "
+"Option ist auf jedem System vorhanden."
 
 #: ../../library/mmap.rst:439
 msgid "MADV_* constants"
-msgstr ""
+msgstr "MADV_*-Konstanten"
 
 #: ../../library/mmap.rst:466
 msgid ""
 "These options can be passed to :meth:`mmap.madvise`.  Not every option will "
 "be present on every system."
 msgstr ""
+"Diese Optionen können an :meth:`mmap.madvise` übergeben werden. Nicht jede "
+"Option ist auf jedem System vorhanden."
 
 #: ../../library/mmap.rst:469
 msgid "Availability: Systems with the madvise() system call."
-msgstr ""
+msgstr "Verfügbarkeit: Systeme mit dem Systemaufruf madvise()."
 
 #: ../../library/mmap.rst:476
 msgid "MAP_* constants"
-msgstr ""
+msgstr "MAP_*-Konstanten"
 
 #: ../../library/mmap.rst:500
 msgid ""
@@ -550,48 +806,69 @@ msgid ""
 "FreeBSD and :data:`MAP_CONCEAL` is only available at OpenBSD.  Note that "
 "some options might not be present on some systems."
 msgstr ""
+"Das sind die verschiedenen Flags, die an :meth:`mmap.mmap` übergeben werden "
+"können. :data:`MAP_ALIGNED_SUPER` ist nur unter FreeBSD und "
+":data:`MAP_CONCEAL` nur unter OpenBSD verfügbar. Beachte, dass manche "
+"Optionen auf manchen Systemen möglicherweise nicht vorhanden sind."
 
 #: ../../library/mmap.rst:504
 msgid "Added :data:`MAP_POPULATE` constant."
-msgstr ""
+msgstr "Die Konstante :data:`MAP_POPULATE` wurde hinzugefügt."
 
 #: ../../library/mmap.rst:507
 msgid "Added :data:`MAP_STACK` constant."
-msgstr ""
+msgstr "Die Konstante :data:`MAP_STACK` wurde hinzugefügt."
 
 #: ../../library/mmap.rst:510
 msgid "Added :data:`MAP_ALIGNED_SUPER` and :data:`MAP_CONCEAL` constants."
 msgstr ""
+"Die Konstanten :data:`MAP_ALIGNED_SUPER` und :data:`MAP_CONCEAL` wurden "
+"hinzugefügt."
 
 #: ../../library/mmap.rst:513
 msgid ""
 "Added :data:`MAP_32BIT`, :data:`MAP_HASSEMAPHORE`, :data:`MAP_JIT`, :data:`MAP_NOCACHE`, :data:`MAP_NOEXTEND`, :data:`MAP_NORESERVE`, :data:`MAP_RESILIENT_CODESIGN`, :data:`MAP_RESILIENT_MEDIA`, :data:`MAP_TPRO`, :data:`MAP_TRANSLATED_ALLOW_EXECUTE`, "
 "and :data:`MAP_UNIX03` constants."
 msgstr ""
+"Die Konstanten :data:`MAP_32BIT`, :data:`MAP_HASSEMAPHORE`, :data:`MAP_JIT`, "
+":data:`MAP_NOCACHE`, :data:`MAP_NOEXTEND`, :data:`MAP_NORESERVE`, "
+":data:`MAP_RESILIENT_CODESIGN`, :data:`MAP_RESILIENT_MEDIA`, "
+":data:`MAP_TPRO`, :data:`MAP_TRANSLATED_ALLOW_EXECUTE` und "
+":data:`MAP_UNIX03` wurden hinzugefügt."
 
 #: ../../library/mmap.rst:523
 msgid "MS_* constants"
-msgstr ""
+msgstr "MS_*-Konstanten"
 
 #: ../../library/mmap.rst:529
 msgid ""
 "These flags control the synchronization behavior for :meth:`mmap.flush`:"
 msgstr ""
+"Diese Flags steuern das Synchronisationsverhalten von :meth:`mmap.flush`:"
 
 #: ../../library/mmap.rst:531
 msgid ""
 ":data:`MS_SYNC` - Synchronous flush: writes are scheduled and the call "
 "blocks until they are physically written to storage."
 msgstr ""
+":data:`MS_SYNC` - Synchrones Zurückschreiben: Schreibvorgänge werden "
+"eingeplant, und der Aufruf blockiert, bis sie physisch auf den Speicher "
+"geschrieben sind."
 
 #: ../../library/mmap.rst:533
 msgid ""
 ":data:`MS_ASYNC` - Asynchronous flush: writes are scheduled but the call "
 "returns immediately without waiting for completion."
 msgstr ""
+":data:`MS_ASYNC` - Asynchrones Zurückschreiben: Schreibvorgänge werden "
+"eingeplant, aber der Aufruf kehrt sofort zurück, ohne auf ihren Abschluss zu "
+"warten."
 
 #: ../../library/mmap.rst:535
 msgid ""
 ":data:`MS_INVALIDATE` - Invalidate cached data: invalidates other mappings "
 "of the same file so they can see the changes."
 msgstr ""
+":data:`MS_INVALIDATE` - Zwischengespeicherte Daten ungültig machen: Andere "
+"Abbildungen derselben Datei werden ungültig gemacht, damit sie die "
+"Änderungen sehen."

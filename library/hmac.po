@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:34+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,10 +22,11 @@ msgstr ""
 #: ../../library/hmac.rst:2
 msgid ":mod:`!hmac` --- Keyed-Hashing for Message Authentication"
 msgstr ""
+":mod:`!hmac` --- Schlüsselbasiertes Hashing zur Nachrichtenauthentifizierung"
 
 #: ../../library/hmac.rst:7
 msgid "**Source code:** :source:`Lib/hmac.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/hmac.py`"
 
 #: ../../library/hmac.rst:11
 msgid ""
@@ -32,6 +35,10 @@ msgid ""
 "particular, extendable output functions such as SHAKE-128 or SHAKE-256 "
 "cannot be used with HMAC."
 msgstr ""
+"Dieses Modul implementiert den HMAC-Algorithmus, wie er in :rfc:`2104` "
+"beschrieben ist. Die Schnittstelle erlaubt jede Hash-Funktion mit *fester* "
+"Digest-Größe. Insbesondere lassen sich Funktionen mit erweiterbarer Ausgabe "
+"wie SHAKE-128 oder SHAKE-256 nicht mit HMAC verwenden."
 
 #: ../../library/hmac.rst:19
 msgid ""
@@ -41,6 +48,12 @@ msgid ""
 "object to use.  It may be any name suitable to :func:`hashlib.new`. Despite "
 "its argument position, it is required."
 msgstr ""
+"Gibt ein neues hmac-Objekt zurück. *key* ist ein bytes- oder "
+"bytearray-Objekt mit dem geheimen Schlüssel. Ist *msg* vorhanden, wird der "
+"Methodenaufruf ``update(msg)`` ausgeführt. *digestmod* ist der Digest-Name, "
+"der Digest-Konstruktor oder das Modul, das das HMAC-Objekt verwenden soll. "
+"Es kann jeder Name sein, der für :func:`hashlib.new` geeignet ist. Trotz "
+"seiner Position in der Argumentliste ist es erforderlich."
 
 #: ../../library/hmac.rst:25
 msgid ""
@@ -48,12 +61,18 @@ msgid ""
 "of any type supported by :mod:`hashlib`. Parameter *digestmod* can be the "
 "name of a hash algorithm."
 msgstr ""
+"Der Parameter *key* kann ein bytes- oder bytearray-Objekt sein. Der "
+"Parameter *msg* kann jeden von :mod:`hashlib` unterstützten Typ haben. Der "
+"Parameter *digestmod* kann der Name eines Hash-Algorithmus sein."
 
 #: ../../library/hmac.rst:30
 msgid ""
 "The *digestmod* argument is now required.  Pass it as a keyword argument to "
 "avoid awkwardness when you do not have an initial *msg*."
 msgstr ""
+"Das Argument *digestmod* ist jetzt erforderlich. Übergib es als "
+"Schlüsselwortargument, um Umständlichkeiten zu vermeiden, wenn du kein "
+"anfängliches *msg* hast."
 
 #: ../../library/hmac.rst:37
 msgid ""
@@ -63,6 +82,11 @@ msgid ""
 "The parameters *key*, *msg*, and *digest* have the same meaning as "
 "in :func:`~hmac.new`."
 msgstr ""
+"Gibt den Digest von *msg* für den angegebenen geheimen *key* und *digest* "
+"zurück. Die Funktion entspricht ``HMAC(key, msg, digest).digest()``, "
+"verwendet aber eine optimierte C- oder Inline-Implementierung, die für "
+"Nachrichten, die in den Speicher passen, schneller ist. Die Parameter *key*, "
+"*msg* und *digest* haben dieselbe Bedeutung wie bei :func:`~hmac.new`."
 
 #: ../../library/hmac.rst:43
 msgid ""
@@ -70,10 +94,13 @@ msgid ""
 "when *digest* is a string and name of a digest algorithm, which is supported "
 "by OpenSSL."
 msgstr ""
+"CPython-Implementierungsdetail: Die optimierte C-Implementierung wird nur "
+"verwendet, wenn *digest* ein String und der Name eines Digest-Algorithmus "
+"ist, den OpenSSL unterstützt."
 
 #: ../../library/hmac.rst:52
 msgid "An HMAC object has the following methods:"
-msgstr ""
+msgstr "Ein HMAC-Objekt hat die folgenden Methoden:"
 
 #: ../../library/hmac.rst:56
 msgid ""
@@ -81,10 +108,14 @@ msgid ""
 "single call with the concatenation of all the arguments: ``m.update(a); "
 "m.update(b)`` is equivalent to ``m.update(a + b)``."
 msgstr ""
+"Aktualisiert das hmac-Objekt mit *msg*. Wiederholte Aufrufe entsprechen "
+"einem einzigen Aufruf mit der Verkettung aller Argumente: ``m.update(a); "
+"m.update(b)`` entspricht ``m.update(a + b)``."
 
 #: ../../library/hmac.rst:60
 msgid "Parameter *msg* can be of any type supported by :mod:`hashlib`."
 msgstr ""
+"Der Parameter *msg* kann jeden von :mod:`hashlib` unterstützten Typ haben."
 
 #: ../../library/hmac.rst:66
 msgid ""
@@ -93,6 +124,10 @@ msgid ""
 "given to the constructor.  It may contain non-ASCII bytes, including NUL "
 "bytes."
 msgstr ""
+"Gibt den Digest der bisher an die Methode :meth:`update` übergebenen Bytes "
+"zurück. Dieses bytes-Objekt hat dieselbe Länge wie die *digest_size* des "
+"Digests, der dem Konstruktor übergeben wurde. Es kann Nicht-ASCII-Bytes "
+"enthalten, auch NUL-Bytes."
 
 #: ../../library/hmac.rst:73
 msgid ""
@@ -101,6 +136,10 @@ msgid ""
 "the :func:`compare_digest` function instead of the ``==`` operator to reduce "
 "the vulnerability to timing attacks."
 msgstr ""
+"Bei einem Vergleich der Ausgabe von :meth:`digest` mit einem von außen "
+"gelieferten Digest während einer Prüfroutine wird empfohlen, statt des "
+"Operators ``==`` die Funktion :func:`compare_digest` zu verwenden, um die "
+"Anfälligkeit für Timing-Angriffe zu verringern."
 
 #: ../../library/hmac.rst:81
 msgid ""
@@ -108,6 +147,9 @@ msgid ""
 "length containing only hexadecimal digits.  This may be used to exchange the "
 "value safely in email or other non-binary environments."
 msgstr ""
+"Wie :meth:`digest`, nur dass der Digest als String doppelter Länge "
+"zurückgegeben wird, der nur Hexadezimalziffern enthält. Damit lässt sich der "
+"Wert sicher per E-Mail oder in anderen nicht binären Umgebungen austauschen."
 
 #: ../../library/hmac.rst:87
 msgid ""
@@ -116,6 +158,10 @@ msgid ""
 "the :func:`compare_digest` function instead of the ``==`` operator to reduce "
 "the vulnerability to timing attacks."
 msgstr ""
+"Bei einem Vergleich der Ausgabe von :meth:`hexdigest` mit einem von außen "
+"gelieferten Digest während einer Prüfroutine wird empfohlen, statt des "
+"Operators ``==`` die Funktion :func:`compare_digest` zu verwenden, um die "
+"Anfälligkeit für Timing-Angriffe zu verringern."
 
 #: ../../library/hmac.rst:95
 msgid ""
@@ -123,32 +169,39 @@ msgid ""
 "efficiently compute the digests of strings that share a common initial "
 "substring."
 msgstr ""
+"Gibt eine Kopie („Klon“) des hmac-Objekts zurück. Damit lassen sich "
+"effizient die Digests von Strings berechnen, die einen gemeinsamen "
+"Anfangsteil haben."
 
 #: ../../library/hmac.rst:99
 msgid "A hash object has the following attributes:"
-msgstr ""
+msgstr "Ein Hash-Objekt hat die folgenden Attribute:"
 
 #: ../../library/hmac.rst:103
 msgid "The size of the resulting HMAC digest in bytes."
-msgstr ""
+msgstr "Die Größe des resultierenden HMAC-Digests in Bytes."
 
 #: ../../library/hmac.rst:107
 msgid "The internal block size of the hash algorithm in bytes."
-msgstr ""
+msgstr "Die interne Blockgröße des Hash-Algorithmus in Bytes."
 
 #: ../../library/hmac.rst:113
 msgid "The canonical name of this HMAC, always lowercase, e.g. ``hmac-md5``."
 msgstr ""
+"Der kanonische Name dieses HMAC, immer in Kleinbuchstaben, z. B. "
+"``hmac-md5``."
 
 #: ../../library/hmac.rst:118
 msgid ""
 "Removed the undocumented attributes ``HMAC.digest_cons``, ``HMAC.inner``, "
 "and ``HMAC.outer``."
 msgstr ""
+"Die undokumentierten Attribute ``HMAC.digest_cons``, ``HMAC.inner`` und "
+"``HMAC.outer`` wurden entfernt."
 
 #: ../../library/hmac.rst:122
 msgid "This module also provides the following helper function:"
-msgstr ""
+msgstr "Dieses Modul stellt außerdem die folgende Hilfsfunktion bereit:"
 
 #: ../../library/hmac.rst:126
 msgid ""
@@ -158,6 +211,12 @@ msgid ""
 "either :class:`str` (ASCII only, as e.g. returned "
 "by :meth:`HMAC.hexdigest`), or a :term:`bytes-like object`."
 msgstr ""
+"Gibt ``a == b`` zurück. Diese Funktion verwendet ein Verfahren, das eine "
+"Timing-Analyse verhindern soll, indem es inhaltsabhängiges vorzeitiges "
+"Abbrechen vermeidet. Damit eignet sie sich für die Kryptografie. *a* und *b* "
+"müssen beide denselben Typ haben: entweder :class:`str` (nur ASCII, wie es "
+"z. B. :meth:`HMAC.hexdigest` zurückgibt) oder ein :term:`bytes-ähnliches "
+"Objekt <bytes-like object>`."
 
 #: ../../library/hmac.rst:134
 msgid ""
@@ -165,16 +224,21 @@ msgid ""
 "attack could theoretically reveal information about the types and lengths of "
 "*a* and *b*—but not their values."
 msgstr ""
+"Haben *a* und *b* unterschiedliche Längen oder tritt ein Fehler auf, könnte "
+"ein Timing-Angriff theoretisch Informationen über die Typen und Längen von "
+"*a* und *b* preisgeben, aber nicht über ihre Werte."
 
 #: ../../library/hmac.rst:142
 msgid ""
 "The function uses OpenSSL's ``CRYPTO_memcmp()`` internally when available."
 msgstr ""
+"Die Funktion verwendet intern ``CRYPTO_memcmp()`` von OpenSSL, sofern "
+"verfügbar."
 
 #: ../../library/hmac.rst:148
 msgid "Module :mod:`hashlib`"
-msgstr ""
+msgstr "Modul :mod:`hashlib`"
 
 #: ../../library/hmac.rst:149
 msgid "The Python module providing secure hash functions."
-msgstr ""
+msgstr "Das Python-Modul, das sichere Hash-Funktionen bereitstellt."

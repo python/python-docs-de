@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:38+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../library/faulthandler.rst:2
 msgid ":mod:`!faulthandler` --- Dump the Python traceback"
-msgstr ""
+msgstr ":mod:`!faulthandler` --- Den Python-Traceback ausgeben"
 
 #: ../../library/faulthandler.rst:11
 msgid ""
@@ -31,6 +33,14 @@ msgid ""
 "setting the :envvar:`PYTHONFAULTHANDLER` environment variable or by using "
 "the :option:`-X` ``faulthandler`` command line option."
 msgstr ""
+"Dieses Modul enthält Funktionen, um Python-Tracebacks ausdrücklich, bei "
+"einem Fehler, nach einem Timeout oder bei einem Benutzersignal auszugeben. "
+"Rufe :func:`faulthandler.enable` auf, um Fehler-Handler für die Signale "
+":const:`~signal.SIGSEGV`, :const:`~signal.SIGFPE`, :const:`~signal.SIGABRT`, "
+":const:`~signal.SIGBUS` und :const:`~signal.SIGILL` zu installieren. Du "
+"kannst sie auch beim Start aktivieren, indem du die Umgebungsvariable "
+":envvar:`PYTHONFAULTHANDLER` setzt oder die Kommandozeilenoption "
+":option:`-X` ``faulthandler`` verwendest."
 
 #: ../../library/faulthandler.rst:19
 msgid ""
@@ -39,6 +49,10 @@ msgid ""
 "handlers if the :c:func:`!sigaltstack` function is available. This allows it "
 "to dump the traceback even on a stack overflow."
 msgstr ""
+"Der Fehler-Handler ist mit System-Fehler-Handlern wie Apport oder dem "
+"Windows-Fehler-Handler kompatibel. Ist die Funktion :c:func:`!sigaltstack` "
+"verfügbar, verwendet das Modul einen alternativen Stack für Signal-Handler. "
+"Dadurch kann es den Traceback selbst bei einem Stack-Überlauf ausgeben."
 
 #: ../../library/faulthandler.rst:24
 msgid ""
@@ -47,32 +61,43 @@ msgid ""
 "of this limitation traceback dumping is minimal compared to normal Python "
 "tracebacks:"
 msgstr ""
+"Der Fehler-Handler wird in katastrophalen Fällen aufgerufen und kann deshalb "
+"nur signalsichere Funktionen verwenden (er kann z. B. keinen Speicher auf "
+"dem Heap zuweisen). Wegen dieser Einschränkung ist die Ausgabe des "
+"Tracebacks im Vergleich zu normalen Python-Tracebacks minimal:"
 
 #: ../../library/faulthandler.rst:29
 msgid ""
 "Only ASCII is supported. The ``backslashreplace`` error handler is used on "
 "encoding."
 msgstr ""
+"Nur ASCII wird unterstützt. Beim Kodieren wird die Fehlerbehandlung "
+"``backslashreplace`` verwendet."
 
 #: ../../library/faulthandler.rst:31
 msgid "Each string is limited to 500 characters."
-msgstr ""
+msgstr "Jeder String ist auf 500 Zeichen begrenzt."
 
 #: ../../library/faulthandler.rst:32
 msgid ""
 "Only the filename, the function name and the line number are displayed. (no "
 "source code)"
 msgstr ""
+"Nur Dateiname, Funktionsname und Zeilennummer werden angezeigt (kein "
+"Quellcode)."
 
 #: ../../library/faulthandler.rst:34
 msgid ""
 "It is limited to 100 frames per thread, and 100 threads (configurable via "
 "*max_threads*)."
 msgstr ""
+"Begrenzt auf 100 Frames pro Thread und 100 Threads (über *max_threads* "
+"konfigurierbar)."
 
 #: ../../library/faulthandler.rst:36
 msgid "The order is reversed: the most recent call is shown first."
 msgstr ""
+"Die Reihenfolge ist umgekehrt: Der neueste Aufruf wird zuerst angezeigt."
 
 #: ../../library/faulthandler.rst:38
 msgid ""
@@ -80,40 +105,49 @@ msgid ""
 "tracebacks, applications must be run in the terminal. A log file can "
 "alternatively be passed to :func:`faulthandler.enable`."
 msgstr ""
+"Standardmäßig wird der Python-Traceback nach :data:`sys.stderr` geschrieben. "
+"Um Tracebacks zu sehen, müssen Anwendungen im Terminal ausgeführt werden. "
+"Alternativ kann :func:`faulthandler.enable` eine Logdatei übergeben werden."
 
 #: ../../library/faulthandler.rst:42
 msgid ""
 "The module is implemented in C, so tracebacks can be dumped on a crash or "
 "when Python is deadlocked."
 msgstr ""
+"Das Modul ist in C implementiert, sodass Tracebacks auch bei einem Absturz "
+"oder einem Deadlock von Python ausgegeben werden können."
 
 #: ../../library/faulthandler.rst:45
 msgid ""
 "The :ref:`Python Development Mode <devmode>` "
 "calls :func:`faulthandler.enable` at Python startup."
 msgstr ""
+"Der :ref:`Python-Entwicklungsmodus <devmode>` ruft beim Start von Python "
+":func:`faulthandler.enable` auf."
 
 #: ../../library/faulthandler.rst:50
 msgid "Module :mod:`pdb`"
-msgstr ""
+msgstr "Modul :mod:`pdb`"
 
 #: ../../library/faulthandler.rst:51
 msgid "Interactive source code debugger for Python programs."
-msgstr ""
+msgstr "Interaktiver Quellcode-Debugger für Python-Programme."
 
 #: ../../library/faulthandler.rst:53
 msgid "Module :mod:`traceback`"
-msgstr ""
+msgstr "Modul :mod:`traceback`"
 
 #: ../../library/faulthandler.rst:54
 msgid ""
 "Standard interface to extract, format and print stack traces of Python "
 "programs."
 msgstr ""
+"Standardschnittstelle zum Extrahieren, Formatieren und Ausgeben von "
+"Stack-Traces von Python-Programmen."
 
 #: ../../library/faulthandler.rst:57
 msgid "Dumping the traceback"
-msgstr ""
+msgstr "Den Traceback ausgeben"
 
 #: ../../library/faulthandler.rst:61
 msgid ""
@@ -121,29 +155,35 @@ msgid ""
 "``False``, dump only the current thread. *max_threads* caps the number of "
 "threads dumped."
 msgstr ""
+"Gibt die Tracebacks aller Threads in *file* aus. Ist *all_threads* "
+"``False``, wird nur der aktuelle Thread ausgegeben. *max_threads* begrenzt "
+"die Anzahl der ausgegebenen Threads."
 
 #: ../../library/faulthandler.rst:65
 msgid ""
 ":func:`traceback.print_tb`, which can be used to print a traceback object."
 msgstr ""
+":func:`traceback.print_tb`, mit dem sich ein Traceback-Objekt ausgeben lässt."
 
 #: ../../library/faulthandler.rst:67 ../../library/faulthandler.rst:126
 #: ../../library/faulthandler.rst:175 ../../library/faulthandler.rst:204
 msgid "Added support for passing file descriptor to this function."
 msgstr ""
+"Unterstützung für die Übergabe eines Dateideskriptors an diese Funktion "
+"hinzugefügt."
 
 #: ../../library/faulthandler.rst:70 ../../library/faulthandler.rst:143
 #: ../../library/faulthandler.rst:181 ../../library/faulthandler.rst:207
 msgid "Added the *max_threads* keyword argument."
-msgstr ""
+msgstr "Das Schlüsselwortargument *max_threads* wurde hinzugefügt."
 
 #: ../../library/faulthandler.rst:75
 msgid "Dumping the C stack"
-msgstr ""
+msgstr "Den C-Stack ausgeben"
 
 #: ../../library/faulthandler.rst:81
 msgid "Dump the C stack trace of the current thread into *file*."
-msgstr ""
+msgstr "Gibt den C-Stack-Trace des aktuellen Threads in *file* aus."
 
 #: ../../library/faulthandler.rst:83
 msgid ""
@@ -151,10 +191,13 @@ msgid ""
 "provide a stack trace, then this prints an error in place of a dumped C "
 "stack."
 msgstr ""
+"Unterstützt der Python-Build das nicht oder liefert das Betriebssystem "
+"keinen Stack-Trace, wird statt eines ausgegebenen C-Stacks ein Fehler "
+"ausgegeben."
 
 #: ../../library/faulthandler.rst:90
 msgid "C Stack Compatibility"
-msgstr ""
+msgstr "Kompatibilität des C-Stacks"
 
 #: ../../library/faulthandler.rst:92
 msgid ""
@@ -162,6 +205,9 @@ msgid ""
 "or :manpage:`dladdr1(3)`, then C stack dumps will not work. An error will be "
 "printed instead of the stack."
 msgstr ""
+"Unterstützt das System :manpage:`backtrace(3)` oder :manpage:`dladdr1(3)` "
+"auf C-Ebene nicht, funktioniert die Ausgabe des C-Stacks nicht. Statt des "
+"Stacks wird ein Fehler ausgegeben."
 
 #: ../../library/faulthandler.rst:96
 msgid ""
@@ -170,16 +216,22 @@ msgid ""
 "printed instead of the stack, even if the operating system supports dumping "
 "stacks."
 msgstr ""
+"Außerdem unterstützen manche Compiler die Implementierung der "
+"C-Stack-Ausgabe von :term:`CPython` nicht. Deshalb kann statt des Stacks ein "
+"anderer Fehler ausgegeben werden, selbst wenn das Betriebssystem die Ausgabe "
+"von Stacks unterstützt."
 
 #: ../../library/faulthandler.rst:102
 msgid ""
 "Dumping C stacks can be arbitrarily slow, depending on the DWARF level of "
 "the binaries in the call stack."
 msgstr ""
+"Die Ausgabe von C-Stacks kann beliebig langsam sein, je nach DWARF-Level der "
+"Binärdateien im Aufruf-Stack."
 
 #: ../../library/faulthandler.rst:106
 msgid "Fault handler state"
-msgstr ""
+msgstr "Zustand des Fehler-Handlers"
 
 #: ../../library/faulthandler.rst:110
 msgid ""
@@ -189,12 +241,20 @@ msgid ""
 "*all_threads* is ``True``, produce tracebacks for every running thread. "
 "Otherwise, dump only the current thread."
 msgstr ""
+"Aktiviert den Fehler-Handler: Installiert Handler für die Signale "
+":const:`~signal.SIGSEGV`, :const:`~signal.SIGFPE`, :const:`~signal.SIGABRT`, "
+":const:`~signal.SIGBUS` und :const:`~signal.SIGILL`, die den "
+"Python-Traceback ausgeben. Ist *all_threads* ``True``, werden Tracebacks für "
+"jeden laufenden Thread erzeugt. Andernfalls wird nur der aktuelle Thread "
+"ausgegeben."
 
 #: ../../library/faulthandler.rst:117
 msgid ""
 "The *file* must be kept open until the fault handler is disabled: "
 "see :ref:`issue with file descriptors <faulthandler-fd>`."
 msgstr ""
+"Die *file* muss geöffnet bleiben, bis der Fehler-Handler deaktiviert wird: "
+"siehe :ref:`Problem mit Dateideskriptoren <faulthandler-fd>`."
 
 #: ../../library/faulthandler.rst:120
 msgid ""
@@ -202,45 +262,57 @@ msgid ""
 "traceback, unless the system does not support it. See :func:`dump_c_stack` "
 "for more information on compatibility."
 msgstr ""
+"Ist *c_stack* ``True``, wird nach dem Python-Traceback der C-Stack-Trace "
+"ausgegeben, sofern das System das unterstützt. Weitere Informationen zur "
+"Kompatibilität siehe :func:`dump_c_stack`."
 
 #: ../../library/faulthandler.rst:124
 msgid ""
 "*max_threads* caps the number of threads dumped when a fatal signal fires."
 msgstr ""
+"*max_threads* begrenzt die Anzahl der Threads, die beim Auftreten eines "
+"fatalen Signals ausgegeben werden."
 
 #: ../../library/faulthandler.rst:129
 msgid "On Windows, a handler for Windows exception is also installed."
 msgstr ""
+"Unter Windows wird außerdem ein Handler für Windows-Ausnahmen installiert."
 
 #: ../../library/faulthandler.rst:132
 msgid ""
 "The dump now mentions if a garbage collector collection is running if "
 "*all_threads* is true."
 msgstr ""
+"Ist *all_threads* wahr, erwähnt die Ausgabe jetzt, ob gerade eine "
+"Garbage-Collection läuft."
 
 #: ../../library/faulthandler.rst:136
 msgid ""
 "Only the current thread is dumped if the :term:`GIL` is disabled to prevent "
 "the risk of data races."
 msgstr ""
+"Ist der :term:`GIL` deaktiviert, wird nur der aktuelle Thread ausgegeben, um "
+"das Risiko von Data Races zu vermeiden."
 
 #: ../../library/faulthandler.rst:140
 msgid "The dump now displays the C stack trace if *c_stack* is true."
-msgstr ""
+msgstr "Ist *c_stack* wahr, zeigt die Ausgabe jetzt den C-Stack-Trace an."
 
 #: ../../library/faulthandler.rst:148
 msgid ""
 "Disable the fault handler: uninstall the signal handlers installed "
 "by :func:`enable`."
 msgstr ""
+"Deaktiviert den Fehler-Handler: Deinstalliert die von :func:`enable` "
+"installierten Signal-Handler."
 
 #: ../../library/faulthandler.rst:153
 msgid "Check if the fault handler is enabled."
-msgstr ""
+msgstr "Prüft, ob der Fehler-Handler aktiviert ist."
 
 #: ../../library/faulthandler.rst:157
 msgid "Dumping the tracebacks after a timeout"
-msgstr ""
+msgstr "Die Tracebacks nach einem Timeout ausgeben"
 
 #: ../../library/faulthandler.rst:161
 msgid ""
@@ -252,6 +324,14 @@ msgid ""
 "the new call replaces previous parameters and resets the timeout. The timer "
 "has a sub-second resolution. *max_threads* caps the number of threads dumped."
 msgstr ""
+"Gibt die Tracebacks aller Threads nach einem Timeout von *timeout* Sekunden "
+"aus oder, wenn *repeat* ``True`` ist, alle *timeout* Sekunden. Ist *exit* "
+"``True``, wird nach der Ausgabe der Tracebacks :c:func:`!_exit` mit status=1 "
+"aufgerufen. (Beachte, dass :c:func:`!_exit` den Prozess sofort beendet, also "
+"keine Aufräumarbeiten wie das Leeren von Dateipuffern durchführt.) Wird die "
+"Funktion zweimal aufgerufen, ersetzt der neue Aufruf die vorherigen "
+"Parameter und setzt den Timeout zurück. Der Timer hat eine Auflösung unter "
+"einer Sekunde. *max_threads* begrenzt die Anzahl der ausgegebenen Threads."
 
 #: ../../library/faulthandler.rst:169
 msgid ""
@@ -259,22 +339,25 @@ msgid ""
 "or :func:`cancel_dump_traceback_later` is called: see :ref:`issue with file "
 "descriptors <faulthandler-fd>`."
 msgstr ""
+"Die *file* muss geöffnet bleiben, bis der Traceback ausgegeben oder "
+":func:`cancel_dump_traceback_later` aufgerufen wird: siehe :ref:`Problem mit "
+"Dateideskriptoren <faulthandler-fd>`."
 
 #: ../../library/faulthandler.rst:173
 msgid "This function is implemented using a watchdog thread."
-msgstr ""
+msgstr "Diese Funktion ist mit einem Watchdog-Thread implementiert."
 
 #: ../../library/faulthandler.rst:178
 msgid "This function is now always available."
-msgstr ""
+msgstr "Diese Funktion ist jetzt immer verfügbar."
 
 #: ../../library/faulthandler.rst:186
 msgid "Cancel the last call to :func:`dump_traceback_later`."
-msgstr ""
+msgstr "Bricht den letzten Aufruf von :func:`dump_traceback_later` ab."
 
 #: ../../library/faulthandler.rst:190
 msgid "Dumping the traceback on a user signal"
-msgstr ""
+msgstr "Den Traceback bei einem Benutzersignal ausgeben"
 
 #: ../../library/faulthandler.rst:194
 msgid ""
@@ -283,6 +366,11 @@ msgid ""
 "``False``, into *file*. Call the previous handler if chain is ``True``. "
 "*max_threads* caps the number of threads dumped."
 msgstr ""
+"Registriert ein Benutzersignal: Installiert einen Handler für das Signal "
+"*signum*, der den Traceback aller Threads oder, wenn *all_threads* ``False`` "
+"ist, des aktuellen Threads in *file* ausgibt. Ist chain ``True``, wird der "
+"vorherige Handler aufgerufen. *max_threads* begrenzt die Anzahl der "
+"ausgegebenen Threads."
 
 #: ../../library/faulthandler.rst:199
 msgid ""
@@ -290,10 +378,13 @@ msgid ""
 "by :func:`unregister`: see :ref:`issue with file descriptors <faulthandler-"
 "fd>`."
 msgstr ""
+"Die *file* muss geöffnet bleiben, bis das Signal mit :func:`unregister` "
+"abgemeldet wird: siehe :ref:`Problem mit Dateideskriptoren "
+"<faulthandler-fd>`."
 
 #: ../../library/faulthandler.rst:202 ../../library/faulthandler.rst:216
 msgid "Not available on Windows."
-msgstr ""
+msgstr "Unter Windows nicht verfügbar."
 
 #: ../../library/faulthandler.rst:212
 msgid ""
@@ -301,10 +392,13 @@ msgid ""
 "installed by :func:`register`. Return ``True`` if the signal was registered, "
 "``False`` otherwise."
 msgstr ""
+"Meldet ein Benutzersignal ab: Deinstalliert den von :func:`register` "
+"installierten Handler des Signals *signum*. Gibt ``True`` zurück, wenn das "
+"Signal registriert war, andernfalls ``False``."
 
 #: ../../library/faulthandler.rst:222
 msgid "Issue with file descriptors"
-msgstr ""
+msgstr "Problem mit Dateideskriptoren"
 
 #: ../../library/faulthandler.rst:224
 msgid ""
@@ -314,16 +408,24 @@ msgid ""
 "the file descriptor, the traceback will be written into a different file. "
 "Call these functions again each time that the file is replaced."
 msgstr ""
+":func:`enable`, :func:`dump_traceback_later` und :func:`register` behalten "
+"den Dateideskriptor ihres Arguments *file*. Wird die Datei geschlossen und "
+"ihr Dateideskriptor von einer neuen Datei wiederverwendet oder wird der "
+"Dateideskriptor mit :func:`os.dup2` ersetzt, wird der Traceback in eine "
+"andere Datei geschrieben. Rufe diese Funktionen jedes Mal erneut auf, wenn "
+"die Datei ersetzt wird."
 
 #: ../../library/faulthandler.rst:232
 msgid "Example"
-msgstr ""
+msgstr "Beispiel"
 
 #: ../../library/faulthandler.rst:234
 msgid ""
 "Example of a segmentation fault on Linux with and without enabling the fault "
 "handler:"
 msgstr ""
+"Beispiel für einen Segmentation Fault unter Linux mit und ohne aktivierten "
+"Fehler-Handler:"
 
 #: ../../library/faulthandler.rst:237
 msgid ""
@@ -386,3 +488,65 @@ msgid ""
 "  <truncated rest of calls>\n"
 "Segmentation fault"
 msgstr ""
+"$ python -c \"import ctypes; ctypes.string_at(0)\"\n"
+"Segmentation fault\n"
+"\n"
+"$ python -q -X faulthandler\n"
+">>> import ctypes\n"
+">>> ctypes.string_at(0)\n"
+"Fatal Python error: Segmentation fault\n"
+"\n"
+"Current thread 0x00007fb899f39700 (most recent call first):\n"
+"  File \"/opt/python/Lib/ctypes/__init__.py\", line 486 in string_at\n"
+"  File \"<stdin>\", line 1 in <module>\n"
+"\n"
+"Current thread's C stack trace (most recent call first):\n"
+"  Binary file \"/opt/python/python\", at _Py_DumpStack+0x42 "
+"[0x5b27f7d7147e]\n"
+"  Binary file \"/opt/python/python\", at +0x32dcbd [0x5b27f7d85cbd]\n"
+"  Binary file \"/opt/python/python\", at +0x32df8a [0x5b27f7d85f8a]\n"
+"  Binary file \"/usr/lib/libc.so.6\", at +0x3def0 [0x77b73226bef0]\n"
+"  Binary file \"/usr/lib/libc.so.6\", at +0x17ef9c [0x77b7323acf9c]\n"
+"  Binary file "
+"\"/opt/python/build/lib.linux-x86_64-3.15/_ctypes.cpython-315d-x86_64-linux-gnu.so\", "
+"at +0xcdf6 [0x77b7315dddf6]\n"
+"  Binary file \"/usr/lib/libffi.so.8\", at +0x7976 [0x77b73158f976]\n"
+"  Binary file \"/usr/lib/libffi.so.8\", at +0x413c [0x77b73158c13c]\n"
+"  Binary file \"/usr/lib/libffi.so.8\", at ffi_call+0x12e [0x77b73158ef0e]\n"
+"  Binary file "
+"\"/opt/python/build/lib.linux-x86_64-3.15/_ctypes.cpython-315d-x86_64-linux-gnu.so\", "
+"at +0x15a33 [0x77b7315e6a33]\n"
+"  Binary file "
+"\"/opt/python/build/lib.linux-x86_64-3.15/_ctypes.cpython-315d-x86_64-linux-gnu.so\", "
+"at +0x164fa [0x77b7315e74fa]\n"
+"  Binary file "
+"\"/opt/python/build/lib.linux-x86_64-3.15/_ctypes.cpython-315d-x86_64-linux-gnu.so\", "
+"at +0xc624 [0x77b7315dd624]\n"
+"  Binary file \"/opt/python/python\", at _PyObject_MakeTpCall+0xce "
+"[0x5b27f7b73883]\n"
+"  Binary file \"/opt/python/python\", at +0x11bab6 [0x5b27f7b73ab6]\n"
+"  Binary file \"/opt/python/python\", at PyObject_Vectorcall+0x23 "
+"[0x5b27f7b73b04]\n"
+"  Binary file \"/opt/python/python\", at _PyEval_EvalFrameDefault+0x490c "
+"[0x5b27f7cbb302]\n"
+"  Binary file \"/opt/python/python\", at +0x2818e6 [0x5b27f7cd98e6]\n"
+"  Binary file \"/opt/python/python\", at +0x281aab [0x5b27f7cd9aab]\n"
+"  Binary file \"/opt/python/python\", at PyEval_EvalCode+0xc5 "
+"[0x5b27f7cd9ba3]\n"
+"  Binary file \"/opt/python/python\", at +0x255957 [0x5b27f7cad957]\n"
+"  Binary file \"/opt/python/python\", at +0x255ab4 [0x5b27f7cadab4]\n"
+"  Binary file \"/opt/python/python\", at _PyEval_EvalFrameDefault+0x6c3e "
+"[0x5b27f7cbd634]\n"
+"  Binary file \"/opt/python/python\", at +0x2818e6 [0x5b27f7cd98e6]\n"
+"  Binary file \"/opt/python/python\", at +0x281aab [0x5b27f7cd9aab]\n"
+"  Binary file \"/opt/python/python\", at +0x11b6e1 [0x5b27f7b736e1]\n"
+"  Binary file \"/opt/python/python\", at +0x11d348 [0x5b27f7b75348]\n"
+"  Binary file \"/opt/python/python\", at +0x11d626 [0x5b27f7b75626]\n"
+"  Binary file \"/opt/python/python\", at PyObject_Call+0x20 "
+"[0x5b27f7b7565e]\n"
+"  Binary file \"/opt/python/python\", at +0x32a67a [0x5b27f7d8267a]\n"
+"  Binary file \"/opt/python/python\", at +0x32a7f8 [0x5b27f7d827f8]\n"
+"  Binary file \"/opt/python/python\", at +0x32ac1b [0x5b27f7d82c1b]\n"
+"  Binary file \"/opt/python/python\", at Py_RunMain+0x31 [0x5b27f7d82ebe]\n"
+"  <truncated rest of calls>\n"
+"Segmentation fault"

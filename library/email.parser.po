@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:31+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,11 +21,11 @@ msgstr ""
 
 #: ../../library/email.parser.rst:2
 msgid ":mod:`!email.parser`: Parsing email messages"
-msgstr ""
+msgstr ":mod:`!email.parser`: E-Mail-Nachrichten parsen"
 
 #: ../../library/email.parser.rst:7
 msgid "**Source code:** :source:`Lib/email/parser.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/email/parser.py`"
 
 #: ../../library/email.parser.rst:11
 msgid ""
@@ -34,6 +36,12 @@ msgid ""
 "or they can be created by parsing a serialized representation of the email "
 "message."
 msgstr ""
+"Strukturen von Nachrichtenobjekten lassen sich auf zwei Arten erzeugen: von "
+"Grund auf, indem ein :class:`~email.message.EmailMessage`-Objekt erzeugt, "
+"Header über die Dictionary-Schnittstelle hinzugefügt und Nutzlasten mit "
+":meth:`~email.message.EmailMessage.set_content` und verwandten Methoden "
+"hinzugefügt werden, oder durch Parsen einer serialisierten Darstellung der "
+"E-Mail-Nachricht."
 
 #: ../../library/email.parser.rst:18
 msgid ""
@@ -49,6 +57,18 @@ msgid ""
 "as :meth:`~email.message.EmailMessage.get_body`, :meth:`~email.message.EmailMessage.iter_parts`, "
 "and :meth:`~email.message.EmailMessage.walk`."
 msgstr ""
+"Das Paket :mod:`email` bietet einen Standard-Parser, der die meisten "
+"Strukturen von E-Mail-Dokumenten versteht, einschließlich MIME-Dokumenten. "
+"Du kannst dem Parser Bytes, einen String oder ein Dateiobjekt übergeben, und "
+"er gibt dir die Wurzel-Instanz :class:`~email.message.EmailMessage` der "
+"Objektstruktur zurück. Bei einfachen Nachrichten ohne MIME ist die Nutzlast "
+"dieses Wurzelobjekts wahrscheinlich ein String mit dem Text der Nachricht. "
+"Bei MIME-Nachrichten gibt die Methode "
+":meth:`~email.message.EmailMessage.is_multipart` des Wurzelobjekts ``True`` "
+"zurück, und auf die Unterteile kannst du über die Methoden zum Bearbeiten "
+"der Nutzlast zugreifen, etwa :meth:`~email.message.EmailMessage.get_body`, "
+":meth:`~email.message.EmailMessage.iter_parts` und "
+":meth:`~email.message.EmailMessage.walk`."
 
 #: ../../library/email.parser.rst:30
 msgid ""
@@ -62,6 +82,15 @@ msgid ""
 "consume and parse the message incrementally, and only returns the root "
 "object when you close the parser."
 msgstr ""
+"Es gibt eigentlich zwei Parser-Schnittstellen: die API :class:`Parser` und "
+"die inkrementelle API :class:`FeedParser`. Die API :class:`Parser` ist am "
+"nützlichsten, wenn du den gesamten Text der Nachricht im Speicher hast oder "
+"die gesamte Nachricht in einer Datei im Dateisystem liegt. "
+":class:`FeedParser` ist besser geeignet, wenn du die Nachricht aus einem "
+"Strom liest, der beim Warten auf weitere Eingaben blockieren kann (etwa beim "
+"Lesen einer E-Mail-Nachricht aus einem Socket). Der :class:`FeedParser` kann "
+"die Nachricht inkrementell aufnehmen und parsen und gibt das Wurzelobjekt "
+"erst zurück, wenn du den Parser schließt."
 
 #: ../../library/email.parser.rst:39
 msgid ""
@@ -73,10 +102,17 @@ msgid ""
 "message object trees any way it finds necessary by implementing custom "
 "versions of the appropriate :class:`!Policy` methods."
 msgstr ""
+"Beachte, dass sich der Parser nur begrenzt erweitern lässt, und natürlich "
+"kannst du deinen eigenen Parser komplett von Grund auf implementieren. Die "
+"gesamte Logik, die den mitgelieferten Parser des Pakets :mod:`email` mit der "
+"Klasse :class:`~email.message.EmailMessage` verbindet, steckt in der Klasse "
+":class:`~email.policy.Policy`. Ein eigener Parser kann Bäume von "
+"Nachrichtenobjekten also beliebig erzeugen, indem er eigene Versionen der "
+"passenden Methoden von :class:`!Policy` implementiert."
 
 #: ../../library/email.parser.rst:49
 msgid "FeedParser API"
-msgstr ""
+msgstr "FeedParser-API"
 
 #: ../../library/email.parser.rst:51
 msgid ""
@@ -89,6 +125,15 @@ msgid ""
 "the :class:`BytesParser` API may be more convenient for such use cases.  The "
 "semantics and results of the two parser APIs are identical."
 msgstr ""
+"Der :class:`BytesFeedParser`, der aus dem Modul :mod:`!email.feedparser` "
+"importiert wird, bietet eine API, die sich für das inkrementelle Parsen von "
+"E-Mail-Nachrichten eignet, wie es beim Lesen des Textes einer "
+"E-Mail-Nachricht aus einer blockierenden Quelle (etwa einem Socket) nötig "
+"ist. Der :class:`BytesFeedParser` kann natürlich auch eine E-Mail-Nachricht "
+"parsen, die vollständig in einem :term:`bytes-ähnlichen Objekt <bytes-like "
+"object>`, einem String oder einer Datei enthalten ist, für solche "
+"Anwendungsfälle ist die API :class:`BytesParser` aber möglicherweise "
+"bequemer. Semantik und Ergebnisse der beiden Parser-APIs sind identisch."
 
 #: ../../library/email.parser.rst:60
 msgid ""
@@ -102,10 +147,20 @@ msgid ""
 "of any problems it found in a message.  See the :mod:`email.errors` module "
 "for the list of defects that it can find."
 msgstr ""
+"Die API von :class:`BytesFeedParser` ist einfach: Du erzeugst eine Instanz, "
+"fütterst sie mit Bytes, bis nichts mehr übrig ist, und schließt dann den "
+"Parser, um das Wurzel-Nachrichtenobjekt zu erhalten. Der "
+":class:`BytesFeedParser` ist beim Parsen standardkonformer Nachrichten "
+"äußerst genau und leistet auch beim Parsen nicht konformer Nachrichten sehr "
+"gute Arbeit, wobei er Informationen darüber liefert, warum eine Nachricht "
+"als fehlerhaft eingestuft wurde. Er füllt das Attribut "
+":attr:`~email.message.EmailMessage.defects` eines Nachrichtenobjekts mit "
+"einer Liste aller Probleme, die er in einer Nachricht gefunden hat. Die "
+"Liste der Defekte, die er finden kann, steht im Modul :mod:`email.errors`."
 
 #: ../../library/email.parser.rst:70
 msgid "Here is the API for the :class:`BytesFeedParser`:"
-msgstr ""
+msgstr "Hier ist die API von :class:`BytesFeedParser`:"
 
 #: ../../library/email.parser.rst:75
 msgid ""
@@ -114,6 +169,11 @@ msgid ""
 "the :attr:`~email.policy.Policy.message_factory` from the *policy*.  Call "
 "*_factory* whenever a new message object is needed."
 msgstr ""
+"Erzeugt eine Instanz von :class:`BytesFeedParser`. Das optionale *_factory* "
+"ist ein aufrufbares Objekt ohne Argumente. Wird es nicht angegeben, wird die "
+":attr:`~email.policy.Policy.message_factory` aus *policy* verwendet. "
+"*_factory* wird immer dann aufgerufen, wenn ein neues Nachrichtenobjekt "
+"benötigt wird."
 
 #: ../../library/email.parser.rst:80
 msgid ""
@@ -126,20 +186,31 @@ msgid ""
 "*_factory*. For more information on what else *policy* controls, see "
 "the :mod:`~email.policy` documentation."
 msgstr ""
+"Ist *policy* angegeben, werden die darin festgelegten Regeln verwendet, um "
+"die Darstellung der Nachricht zu aktualisieren. Ist *policy* nicht gesetzt, "
+"wird die Richtlinie :class:`compat32 <email.policy.Compat32>` verwendet, die "
+"die Abwärtskompatibilität mit der Python-3.2-Version des Pakets email wahrt "
+"und :class:`~email.message.Message` als Standard-Factory bereitstellt. Alle "
+"anderen Richtlinien stellen :class:`~email.message.EmailMessage` als "
+"Standard-*_factory* bereit. Was *policy* sonst noch steuert, steht in der "
+"Dokumentation von :mod:`~email.policy`."
 
 #: ../../library/email.parser.rst:89 ../../library/email.parser.rst:145
 msgid ""
 "Note: **The policy keyword should always be specified**. The default will "
 "change to :data:`email.policy.default` in a future version of Python."
 msgstr ""
+"Hinweis: **Das Schlüsselwort policy sollte immer angegeben werden**. Der "
+"Standard wird sich in einer künftigen Python-Version zu "
+":data:`email.policy.default` ändern."
 
 #: ../../library/email.parser.rst:94 ../../library/email.parser.rst:122
 msgid "Added the *policy* keyword."
-msgstr ""
+msgstr "Das Schlüsselwort *policy* wurde hinzugefügt."
 
 #: ../../library/email.parser.rst:95
 msgid "*_factory* defaults to the policy ``message_factory``."
-msgstr ""
+msgstr "*_factory* ist standardmäßig die ``message_factory`` der Richtlinie."
 
 #: ../../library/email.parser.rst:100
 msgid ""
@@ -149,6 +220,12 @@ msgid ""
 "any of the three common line endings: carriage return, newline, or carriage "
 "return and newline (they can even be mixed)."
 msgstr ""
+"Füttert den Parser mit weiteren Daten. *data* sollte ein "
+":term:`bytes-ähnliches Objekt <bytes-like object>` mit einer oder mehreren "
+"Zeilen sein. Die Zeilen können unvollständig sein, der Parser fügt solche "
+"Teilzeilen korrekt zusammen. Die Zeilen können jedes der drei üblichen "
+"Zeilenenden haben: Wagenrücklauf, Zeilenvorschub oder Wagenrücklauf und "
+"Zeilenvorschub (sie können sogar gemischt sein)."
 
 #: ../../library/email.parser.rst:109
 msgid ""
@@ -156,6 +233,9 @@ msgid ""
 "object.  It is undefined what happens if :meth:`~feed` is called after this "
 "method has been called."
 msgstr ""
+"Schließt das Parsen aller bisher zugeführten Daten ab und gibt das "
+"Wurzel-Nachrichtenobjekt zurück. Was passiert, wenn :meth:`~feed` nach dem "
+"Aufruf dieser Methode aufgerufen wird, ist undefiniert."
 
 #: ../../library/email.parser.rst:116
 msgid ""
@@ -165,10 +245,15 @@ msgid ""
 "to contain only ASCII text or, if :attr:`~email.policy.EmailPolicy.utf8` is "
 "``True``, no binary attachments."
 msgstr ""
+"Funktioniert wie :class:`BytesFeedParser`, nur dass die Eingabe der Methode "
+":meth:`~BytesFeedParser.feed` ein String sein muss. Das ist nur begrenzt "
+"nützlich, denn eine solche Nachricht ist nur dann gültig, wenn sie "
+"ausschließlich ASCII-Text enthält oder, falls "
+":attr:`~email.policy.EmailPolicy.utf8` ``True`` ist, keine binären Anhänge."
 
 #: ../../library/email.parser.rst:126
 msgid "Parser API"
-msgstr ""
+msgstr "Parser-API"
 
 #: ../../library/email.parser.rst:128
 msgid ""
@@ -183,6 +268,16 @@ msgid ""
 "faster in these situations, since they do not attempt to parse the message "
 "body, instead setting the payload to the raw body."
 msgstr ""
+"Die Klasse :class:`BytesParser`, die aus dem Modul :mod:`!email.parser` "
+"importiert wird, bietet eine API zum Parsen einer Nachricht, deren "
+"vollständiger Inhalt in einem :term:`bytes-ähnlichen Objekt <bytes-like "
+"object>` oder einer Datei vorliegt. Das Modul :mod:`!email.parser` bietet "
+"außerdem :class:`Parser` zum Parsen von Strings und die reinen Header-Parser "
+":class:`BytesHeaderParser` und :class:`HeaderParser`, die du verwenden "
+"kannst, wenn dich nur die Header der Nachricht interessieren. "
+":class:`BytesHeaderParser` und :class:`HeaderParser` können in solchen "
+"Fällen deutlich schneller sein, weil sie den Rumpf der Nachricht nicht zu "
+"parsen versuchen, sondern die Nutzlast auf den rohen Rumpf setzen."
 
 #: ../../library/email.parser.rst:141
 msgid ""
@@ -190,17 +285,22 @@ msgid ""
 "have the same meaning and semantics as the *_factory* and *policy* arguments "
 "of :class:`BytesFeedParser`."
 msgstr ""
+"Erzeugt eine Instanz von :class:`BytesParser`. Die Argumente *_class* und "
+"*policy* haben dieselbe Bedeutung und Semantik wie die Argumente *_factory* "
+"und *policy* von :class:`BytesFeedParser`."
 
 #: ../../library/email.parser.rst:148
 msgid ""
 "Removed the *strict* argument that was deprecated in 2.4.  Added the "
 "*policy* keyword."
 msgstr ""
+"Das in 2.4 als veraltet markierte Argument *strict* wurde entfernt. Das "
+"Schlüsselwort *policy* wurde hinzugefügt."
 
 #: ../../library/email.parser.rst:151 ../../library/email.parser.rst:200
 #: ../../library/email.parser.rst:280
 msgid "*_class* defaults to the policy ``message_factory``."
-msgstr ""
+msgstr "*_class* ist standardmäßig die ``message_factory`` der Richtlinie."
 
 #: ../../library/email.parser.rst:156
 msgid ""
@@ -209,6 +309,10 @@ msgid ""
 "the :meth:`~io.IOBase.readline` and the :meth:`~io.BufferedIOBase.read` "
 "methods."
 msgstr ""
+"Liest alle Daten aus dem binären dateiähnlichen Objekt *fp*, parst die "
+"resultierenden Bytes und gibt das Nachrichtenobjekt zurück. *fp* muss sowohl "
+"die Methode :meth:`~io.IOBase.readline` als auch die Methode "
+":meth:`~io.BufferedIOBase.read` unterstützen."
 
 #: ../../library/email.parser.rst:161
 msgid ""
@@ -220,6 +324,13 @@ msgid ""
 "may contain MIME-encoded subparts, including subparts with "
 "a :mailheader:`Content-Transfer-Encoding` of ``8bit``)."
 msgstr ""
+"Die Bytes in *fp* müssen als Block von Headern im Stil von :rfc:`5322` "
+"(oder, falls :attr:`~email.policy.EmailPolicy.utf8` ``True`` ist, "
+":rfc:`6532`) und Header-Fortsetzungszeilen formatiert sein, optional mit "
+"einem vorangestellten Envelope-Header. Der Header-Block endet entweder mit "
+"dem Ende der Daten oder mit einer Leerzeile. Auf den Header-Block folgt der "
+"Rumpf der Nachricht (der MIME-kodierte Unterteile enthalten kann, auch "
+"Unterteile mit einer :mailheader:`Content-Transfer-Encoding` von ``8bit``)."
 
 #: ../../library/email.parser.rst:169
 msgid ""
@@ -227,6 +338,9 @@ msgid ""
 "reading the headers or not.  The default is ``False``, meaning it parses the "
 "entire contents of the file."
 msgstr ""
+"Das optionale *headersonly* ist ein Flag, das angibt, ob das Parsen nach dem "
+"Lesen der Header beendet werden soll. Standard ist ``False``, das heißt, der "
+"gesamte Inhalt der Datei wird geparst."
 
 #: ../../library/email.parser.rst:176
 msgid ""
@@ -235,27 +349,39 @@ msgid ""
 "a :term:`bytes-like object` is equivalent to wrapping *bytes* in "
 "a :class:`~io.BytesIO` instance first and calling :meth:`parse`."
 msgstr ""
+"Ähnlich wie die Methode :meth:`parse`, nimmt aber statt eines dateiähnlichen "
+"Objekts ein :term:`bytes-ähnliches Objekt <bytes-like object>` an. Der "
+"Aufruf dieser Methode mit einem :term:`bytes-ähnlichen Objekt <bytes-like "
+"object>` entspricht dem Einpacken von *bytes* in eine Instanz von "
+":class:`~io.BytesIO` und dem anschließenden Aufruf von :meth:`parse`."
 
 #: ../../library/email.parser.rst:181 ../../library/email.parser.rst:221
 msgid "Optional *headersonly* is as with the :meth:`parse` method."
 msgstr ""
+"Das optionale *headersonly* verhält sich wie bei der Methode :meth:`parse`."
 
 #: ../../library/email.parser.rst:188
 msgid ""
 "Exactly like :class:`BytesParser`, except that *headersonly* defaults to "
 "``True``."
 msgstr ""
+"Genau wie :class:`BytesParser`, nur dass *headersonly* standardmäßig "
+"``True`` ist."
 
 #: ../../library/email.parser.rst:196
 msgid ""
 "This class is parallel to :class:`BytesParser`, but handles string input."
 msgstr ""
+"Diese Klasse ist das Gegenstück zu :class:`BytesParser`, verarbeitet aber "
+"String-Eingaben."
 
 #: ../../library/email.parser.rst:198 ../../library/email.parser.rst:245
 #: ../../library/email.parser.rst:258 ../../library/email.parser.rst:268
 #: ../../library/email.parser.rst:278
 msgid "Removed the *strict* argument.  Added the *policy* keyword."
 msgstr ""
+"Das Argument *strict* wurde entfernt. Das Schlüsselwort *policy* wurde "
+"hinzugefügt."
 
 #: ../../library/email.parser.rst:205
 msgid ""
@@ -264,12 +390,18 @@ msgid ""
 "the :meth:`~io.TextIOBase.readline` and the :meth:`~io.TextIOBase.read` "
 "methods on file-like objects."
 msgstr ""
+"Liest alle Daten aus dem dateiähnlichen Objekt *fp* im Textmodus, parst den "
+"resultierenden Text und gibt das Wurzel-Nachrichtenobjekt zurück. *fp* muss "
+"sowohl die Methode :meth:`~io.TextIOBase.readline` als auch die Methode "
+":meth:`~io.TextIOBase.read` dateiähnlicher Objekte unterstützen."
 
 #: ../../library/email.parser.rst:210
 msgid ""
 "Other than the text mode requirement, this method operates "
 "like :meth:`BytesParser.parse`."
 msgstr ""
+"Abgesehen von der Anforderung des Textmodus funktioniert diese Methode wie "
+":meth:`BytesParser.parse`."
 
 #: ../../library/email.parser.rst:216
 msgid ""
@@ -278,11 +410,16 @@ msgid ""
 "wrapping *text* in a :class:`~io.StringIO` instance first and "
 "calling :meth:`parse`."
 msgstr ""
+"Ähnlich wie die Methode :meth:`parse`, nimmt aber statt eines dateiähnlichen "
+"Objekts ein String-Objekt an. Der Aufruf dieser Methode mit einem String "
+"entspricht dem Einpacken von *text* in eine Instanz von "
+":class:`~io.StringIO` und dem anschließenden Aufruf von :meth:`parse`."
 
 #: ../../library/email.parser.rst:226
 msgid ""
 "Exactly like :class:`Parser`, except that *headersonly* defaults to ``True``."
 msgstr ""
+"Genau wie :class:`Parser`, nur dass *headersonly* standardmäßig ``True`` ist."
 
 #: ../../library/email.parser.rst:230
 msgid ""
@@ -290,6 +427,10 @@ msgid ""
 "such a common task, four functions are provided as a convenience.  They are "
 "available in the top-level :mod:`email` package namespace."
 msgstr ""
+"Da das Erzeugen einer Struktur von Nachrichtenobjekten aus einem String oder "
+"einem Dateiobjekt eine so häufige Aufgabe ist, gibt es dafür vier praktische "
+"Funktionen. Sie sind im Namensraum der obersten Ebene des Pakets "
+":mod:`email` verfügbar."
 
 #: ../../library/email.parser.rst:239
 msgid ""
@@ -298,6 +439,11 @@ msgid ""
 "*policy* are interpreted as with the :class:`~email.parser.BytesParser` "
 "class constructor."
 msgstr ""
+"Gibt eine Struktur von Nachrichtenobjekten aus einem :term:`bytes-ähnlichen "
+"Objekt <bytes-like object>` zurück. Das entspricht "
+"``BytesParser().parsebytes(s)``. Die optionalen *_class* und *policy* werden "
+"wie beim Konstruktor der Klasse :class:`~email.parser.BytesParser` "
+"interpretiert."
 
 #: ../../library/email.parser.rst:252
 msgid ""
@@ -306,6 +452,10 @@ msgid ""
 "*policy* are interpreted as with the :class:`~email.parser.BytesParser` "
 "class constructor."
 msgstr ""
+"Gibt einen Strukturbaum von Nachrichtenobjekten aus einem geöffneten binären "
+":term:`Dateiobjekt <file object>` zurück. Das entspricht "
+"``BytesParser().parse(fp)``. *_class* und *policy* werden wie beim "
+"Konstruktor der Klasse :class:`~email.parser.BytesParser` interpretiert."
 
 #: ../../library/email.parser.rst:264
 msgid ""
@@ -313,6 +463,9 @@ msgid ""
 "``Parser().parsestr(s)``.  *_class* and *policy* are interpreted as with "
 "the :class:`~email.parser.Parser` class constructor."
 msgstr ""
+"Gibt eine Struktur von Nachrichtenobjekten aus einem String zurück. Das "
+"entspricht ``Parser().parsestr(s)``. *_class* und *policy* werden wie beim "
+"Konstruktor der Klasse :class:`~email.parser.Parser` interpretiert."
 
 #: ../../library/email.parser.rst:274
 msgid ""
@@ -320,26 +473,34 @@ msgid ""
 "This is equivalent to ``Parser().parse(fp)``.  *_class* and *policy* are "
 "interpreted as with the :class:`~email.parser.Parser` class constructor."
 msgstr ""
+"Gibt einen Strukturbaum von Nachrichtenobjekten aus einem geöffneten "
+":term:`Dateiobjekt <file object>` zurück. Das entspricht "
+"``Parser().parse(fp)``. *_class* und *policy* werden wie beim Konstruktor "
+"der Klasse :class:`~email.parser.Parser` interpretiert."
 
 #: ../../library/email.parser.rst:283
 msgid ""
 "Here's an example of how you might use :func:`message_from_bytes` at an "
 "interactive Python prompt::"
 msgstr ""
+"Hier ein Beispiel, wie du :func:`message_from_bytes` am interaktiven "
+"Python-Prompt verwenden kannst::"
 
 #: ../../library/email.parser.rst:286
 msgid ""
 ">>> import email\n"
 ">>> msg = email.message_from_bytes(myBytes)"
 msgstr ""
+">>> import email\n"
+">>> msg = email.message_from_bytes(myBytes)"
 
 #: ../../library/email.parser.rst:291
 msgid "Additional notes"
-msgstr ""
+msgstr "Zusätzliche Hinweise"
 
 #: ../../library/email.parser.rst:293
 msgid "Here are some notes on the parsing semantics:"
-msgstr ""
+msgstr "Hier einige Hinweise zur Semantik des Parsens:"
 
 #: ../../library/email.parser.rst:295
 msgid ""
@@ -348,6 +509,11 @@ msgid ""
 "for :meth:`~email.message.EmailMessage.is_multipart`, "
 "and :meth:`~email.message.EmailMessage.iter_parts` will yield an empty list."
 msgstr ""
+"Die meisten Nachrichten, die nicht vom Typ :mimetype:`multipart` sind, "
+"werden als einzelnes Nachrichtenobjekt mit einer String-Nutzlast geparst. "
+"Für diese Objekte gibt :meth:`~email.message.EmailMessage.is_multipart` "
+"``False`` zurück, und :meth:`~email.message.EmailMessage.iter_parts` liefert "
+"eine leere Liste."
 
 #: ../../library/email.parser.rst:300
 msgid ""
@@ -358,6 +524,12 @@ msgid ""
 "and :meth:`~email.message.EmailMessage.iter_parts` will yield a list of "
 "subparts."
 msgstr ""
+"Alle Nachrichten vom Typ :mimetype:`multipart` werden als "
+"Container-Nachrichtenobjekt geparst, dessen Nutzlast eine Liste von "
+"Unternachrichtenobjekten ist. Für die äußere Container-Nachricht gibt "
+":meth:`~email.message.EmailMessage.is_multipart` ``True`` zurück, und "
+":meth:`~email.message.EmailMessage.iter_parts` liefert eine Liste von "
+"Unterteilen."
 
 #: ../../library/email.parser.rst:306
 msgid ""
@@ -369,6 +541,13 @@ msgid ""
 "by :meth:`~email.message.EmailMessage.iter_parts` will be a sub-message "
 "object."
 msgstr ""
+"Die meisten Nachrichten mit einem Content-Type :mimetype:`message/\\*` (etwa "
+":mimetype:`message/delivery-status` und :mimetype:`message/rfc822`) werden "
+"ebenfalls als Container-Objekt geparst, dessen Nutzlast eine Liste der Länge "
+"1 ist. Ihre Methode :meth:`~email.message.EmailMessage.is_multipart` gibt "
+"``True`` zurück. Das einzige Element, das "
+":meth:`~email.message.EmailMessage.iter_parts` liefert, ist ein "
+"Unternachrichtenobjekt."
 
 #: ../../library/email.parser.rst:313
 msgid ""
@@ -381,3 +560,12 @@ msgid ""
 "the :class:`~email.errors.MultipartInvariantViolationDefect` class in their "
 "*defects* attribute list.  See :mod:`email.errors` for details."
 msgstr ""
+"Manche nicht standardkonformen Nachrichten sind in Bezug auf ihre "
+":mimetype:`multipart`-Eigenschaft nicht in sich stimmig. Solche Nachrichten "
+"können einen Header :mailheader:`Content-Type` vom Typ :mimetype:`multipart` "
+"haben, ihre Methode :meth:`~email.message.EmailMessage.is_multipart` kann "
+"aber ``False`` zurückgeben. Wurden solche Nachrichten mit dem "
+":class:`~email.parser.FeedParser` geparst, haben sie in ihrer Attributliste "
+"*defects* eine Instanz der Klasse "
+":class:`~email.errors.MultipartInvariantViolationDefect`. Einzelheiten siehe "
+":mod:`email.errors`."

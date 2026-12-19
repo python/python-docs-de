@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:34+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,13 +21,15 @@ msgstr ""
 
 #: ../../library/sys_path_init.rst:4
 msgid "The initialization of the :data:`sys.path` module search path"
-msgstr ""
+msgstr "Die Initialisierung des Modulsuchpfads :data:`sys.path`"
 
 #: ../../library/sys_path_init.rst:6
 msgid ""
 "A module search path is initialized when Python starts. This module search "
 "path may be accessed at :data:`sys.path`."
 msgstr ""
+"Beim Start von Python wird ein Modulsuchpfad initialisiert. Auf diesen "
+"Modulsuchpfad kann über :data:`sys.path` zugegriffen werden."
 
 #: ../../library/sys_path_init.rst:9
 msgid ""
@@ -34,6 +38,10 @@ msgid ""
 "directory, which is the case when executing the interactive shell, "
 "a :option:`-c` command, or :option:`-m` module."
 msgstr ""
+"Der erste Eintrag im Modulsuchpfad ist das Verzeichnis mit dem "
+"Eingabeskript, sofern es eines gibt. Andernfalls ist der erste Eintrag das "
+"aktuelle Verzeichnis. Das ist der Fall, wenn die interaktive Shell, ein "
+"Befehl mit :option:`-c` oder ein Modul mit :option:`-m` ausgeführt wird."
 
 #: ../../library/sys_path_init.rst:14
 msgid ""
@@ -41,6 +49,9 @@ msgid ""
 "directories to the search path. If this environment variable is found then "
 "the contents are added to the module search path."
 msgstr ""
+"Die Umgebungsvariable :envvar:`PYTHONPATH` wird oft verwendet, um dem "
+"Suchpfad Verzeichnisse hinzuzufügen. Ist diese Umgebungsvariable vorhanden, "
+"wird ihr Inhalt dem Modulsuchpfad hinzugefügt."
 
 #: ../../library/sys_path_init.rst:20
 msgid ""
@@ -49,6 +60,10 @@ msgid ""
 "variables. The :mod:`site` module offers more nuanced techniques as "
 "mentioned below."
 msgstr ""
+":envvar:`PYTHONPATH` wirkt sich auf alle installierten "
+"Python-Versionen/-Umgebungen aus. Sei vorsichtig, wenn du sie in deinem "
+"Shell-Profil oder in globalen Umgebungsvariablen setzt. Das Modul "
+":mod:`site` bietet feinere Techniken, wie unten beschrieben."
 
 #: ../../library/sys_path_init.rst:24
 msgid ""
@@ -59,6 +74,12 @@ msgid ""
 "called ``prefix``. The directory with the extension modules is called "
 "``exec_prefix``."
 msgstr ""
+"Als Nächstes werden die Verzeichnisse mit den Standardmodulen von Python "
+"hinzugefügt, ebenso alle :term:`Erweiterungsmodule <extension module>`, von "
+"denen diese Module abhängen. Erweiterungsmodule sind unter Windows "
+"``.pyd``-Dateien und auf anderen Plattformen ``.so``-Dateien. Das "
+"Verzeichnis mit den plattformunabhängigen Python-Modulen heißt ``prefix``. "
+"Das Verzeichnis mit den Erweiterungsmodulen heißt ``exec_prefix``."
 
 #: ../../library/sys_path_init.rst:30
 msgid ""
@@ -69,6 +90,13 @@ msgid ""
 "are followed so the real Python executable location is used as the search "
 "starting point. The Python executable location is called ``home``."
 msgstr ""
+"Mit der Umgebungsvariable :envvar:`PYTHONHOME` lassen sich die Orte "
+"``prefix`` und ``exec_prefix`` festlegen. Andernfalls werden diese "
+"Verzeichnisse gefunden, indem von der ausführbaren Python-Datei ausgegangen "
+"und dann nach verschiedenen „Orientierungsdateien“ und -verzeichnissen "
+"gesucht wird. Beachte, dass symbolischen Links gefolgt wird, sodass der "
+"tatsächliche Ort der ausführbaren Python-Datei als Ausgangspunkt der Suche "
+"dient. Der Ort der ausführbaren Python-Datei heißt ``home``."
 
 #: ../../library/sys_path_init.rst:37
 msgid ""
@@ -87,12 +115,30 @@ msgid ""
 "be :file:`lib64` or another value, see :data:`sys.platlibdir` "
 "and :envvar:`PYTHONPLATLIBDIR`."
 msgstr ""
+"Sobald ``home`` bestimmt ist, wird das Verzeichnis ``prefix`` gefunden, "
+"indem zuerst nach :file:`python{majorversion}{minorversion}.zip` "
+"(``python311.zip``) gesucht wird. Unter Windows wird das Zip-Archiv in "
+"``home`` gesucht, unter Unix wird es in :file:`lib` erwartet. Beachte, dass "
+"der erwartete Ort des Zip-Archivs dem Modulsuchpfad auch dann hinzugefügt "
+"wird, wenn das Archiv nicht existiert. Wurde kein Archiv gefunden, setzt "
+"Python unter Windows die Suche nach ``prefix`` fort, indem es nach "
+":file:`Lib\\\\os.py` sucht. Python unter Unix sucht nach "
+":file:`lib/python{majorversion}.{minorversion}/os.py` "
+"(``lib/python3.11/os.py``). Unter Windows sind ``prefix`` und "
+"``exec_prefix`` gleich, auf anderen Plattformen wird dagegen nach "
+":file:`lib/python{majorversion}.{minorversion}/lib-dynload` "
+"(``lib/python3.11/lib-dynload``) gesucht und dies als Anker für "
+"``exec_prefix`` verwendet. Auf manchen Plattformen kann :file:`lib` auch "
+":file:`lib64` oder ein anderer Wert sein, siehe :data:`sys.platlibdir` und "
+":envvar:`PYTHONPLATLIBDIR`."
 
 #: ../../library/sys_path_init.rst:50
 msgid ""
 "Once found, ``prefix`` and ``exec_prefix`` are available "
 "at :data:`sys.base_prefix` and :data:`sys.base_exec_prefix` respectively."
 msgstr ""
+"Sobald sie gefunden sind, stehen ``prefix`` und ``exec_prefix`` in "
+":data:`sys.base_prefix` bzw. :data:`sys.base_exec_prefix` zur Verfügung."
 
 #: ../../library/sys_path_init.rst:53
 msgid ""
@@ -103,6 +149,13 @@ msgid ""
 "value as :data:`sys.base_prefix` and :data:`sys.base_exec_prefix`, "
 "respectively. This is used by :ref:`sys-path-init-virtual-environments`."
 msgstr ""
+"Ist :envvar:`PYTHONHOME` nicht gesetzt und wird neben der ausführbaren "
+"Hauptdatei oder in deren übergeordnetem Verzeichnis eine Datei "
+"``pyvenv.cfg`` gefunden, werden :data:`sys.prefix` und "
+":data:`sys.exec_prefix` auf das Verzeichnis gesetzt, das ``pyvenv.cfg`` "
+"enthält. Andernfalls werden sie auf denselben Wert wie "
+":data:`sys.base_prefix` bzw. :data:`sys.base_exec_prefix` gesetzt. Das wird "
+"von :ref:`sys-path-init-virtual-environments` genutzt."
 
 #: ../../library/sys_path_init.rst:60
 msgid ""
@@ -115,6 +168,14 @@ msgid ""
 "or :mod:`usercustomize` modules as described in the :mod:`site` module "
 "documentation."
 msgstr ""
+"Schließlich wird das Modul :mod:`site` verarbeitet, und "
+":file:`site-packages`-Verzeichnisse werden dem Modulsuchpfad hinzugefügt. "
+"Die Umgebungsvariable :envvar:`PYTHONUSERBASE` steuert, wo nach "
+"Benutzer-site-packages gesucht wird, und die Umgebungsvariable "
+":envvar:`PYTHONNOUSERSITE` verhindert die Suche nach Benutzer-site-packages "
+"ganz. Ein üblicher Weg, den Suchpfad anzupassen, ist das Anlegen der Module "
+":mod:`sitecustomize` oder :mod:`usercustomize`, wie in der Dokumentation des "
+"Moduls :mod:`site` beschrieben."
 
 #: ../../library/sys_path_init.rst:70
 msgid ""
@@ -122,6 +183,9 @@ msgid ""
 "S` and :option:`-s` further affect path calculations, see their "
 "documentation for details."
 msgstr ""
+"Die Kommandozeilenoptionen :option:`-E`, :option:`-P`, :option:`-I`, "
+":option:`-S` und :option:`-s` beeinflussen die Pfadberechnung zusätzlich. "
+"Einzelheiten stehen in ihrer Dokumentation."
 
 #: ../../library/sys_path_init.rst:76
 msgid ""
@@ -129,10 +193,13 @@ msgid ""
 "``pyvenv.cfg`` directory during the path initialization. This was previously "
 "done by :mod:`site`, therefore affected by :option:`-S`."
 msgstr ""
+":data:`sys.prefix` und :data:`sys.exec_prefix` werden jetzt während der "
+"Pfadinitialisierung auf das Verzeichnis von ``pyvenv.cfg`` gesetzt. Früher "
+"erledigte das :mod:`site`, daher wirkte sich :option:`-S` darauf aus."
 
 #: ../../library/sys_path_init.rst:83
 msgid "Virtual Environments"
-msgstr ""
+msgstr "Virtuelle Umgebungen"
 
 #: ../../library/sys_path_init.rst:85
 msgid ""
@@ -140,12 +207,17 @@ msgid ""
 "causes :data:`sys.prefix` and :data:`sys.exec_prefix` to point to them, "
 "instead of the base installation."
 msgstr ""
+"Virtuelle Umgebungen legen in ihrem Präfix eine Datei ``pyvenv.cfg`` ab. "
+"Dadurch zeigen :data:`sys.prefix` und :data:`sys.exec_prefix` auf sie statt "
+"auf die Basisinstallation."
 
 #: ../../library/sys_path_init.rst:89
 msgid ""
 "The ``prefix`` and ``exec_prefix`` values of the base installation are "
 "available at :data:`sys.base_prefix` and :data:`sys.base_exec_prefix`."
 msgstr ""
+"Die Werte ``prefix`` und ``exec_prefix`` der Basisinstallation stehen in "
+":data:`sys.base_prefix` und :data:`sys.base_exec_prefix` zur Verfügung."
 
 #: ../../library/sys_path_init.rst:92
 msgid ""
@@ -154,10 +226,15 @@ msgid ""
 "Please refer to :mod:`site`'s :ref:`virtual environments documentation <site-"
 "virtual-environments-configuration>`."
 msgstr ""
+"``pyvenv.cfg`` dient nicht nur als Markierung zur Erkennung virtueller "
+"Umgebungen, sondern kann auch zur Konfiguration der Initialisierung von "
+":mod:`site` verwendet werden. Siehe dazu die :ref:`Dokumentation zu "
+"virtuellen Umgebungen <site-virtual-environments-configuration>` von "
+":mod:`site`."
 
 #: ../../library/sys_path_init.rst:99
 msgid ":envvar:`PYTHONHOME` overrides the ``pyvenv.cfg`` detection."
-msgstr ""
+msgstr ":envvar:`PYTHONHOME` hat Vorrang vor der Erkennung von ``pyvenv.cfg``."
 
 #: ../../library/sys_path_init.rst:103
 msgid ""
@@ -166,10 +243,14 @@ msgid ""
 "mechanism, such as :mod:`venv`, that many virtual environment "
 "implementations follow."
 msgstr ""
+"„Virtuelle Umgebungen“ ließen sich auch auf andere Weise implementieren. "
+"Diese Dokumentation bezieht sich auf Implementierungen, die auf dem "
+"``pyvenv.cfg``-Mechanismus beruhen, etwa :mod:`venv`, dem viele "
+"Implementierungen virtueller Umgebungen folgen."
 
 #: ../../library/sys_path_init.rst:111
 msgid "_pth files"
-msgstr ""
+msgstr "_pth-Dateien"
 
 #: ../../library/sys_path_init.rst:113
 msgid ""
@@ -181,6 +262,15 @@ msgid ""
 "the shared library name overrides the one based on the executable, which "
 "allows paths to be restricted for any program loading the runtime if desired."
 msgstr ""
+"Um :data:`sys.path` vollständig zu überschreiben, lege eine ``._pth``-Datei "
+"mit demselben Namen wie die Shared Library oder die ausführbare Datei an "
+"(``python._pth`` oder ``python311._pth``). Der Pfad der Shared Library ist "
+"unter Windows immer bekannt, auf anderen Plattformen aber möglicherweise "
+"nicht verfügbar. Gib in der ``._pth``-Datei pro Pfad, der :data:`sys.path` "
+"hinzugefügt werden soll, eine Zeile an. Die Datei auf Grundlage des Namens "
+"der Shared Library hat Vorrang vor der auf Grundlage der ausführbaren Datei. "
+"So lassen sich die Pfade bei Bedarf für jedes Programm einschränken, das die "
+"Laufzeitumgebung lädt."
 
 #: ../../library/sys_path_init.rst:121
 msgid ""
@@ -191,16 +281,25 @@ msgid ""
 "the file. Import statements other than to ``site`` are not permitted, and "
 "arbitrary code cannot be specified."
 msgstr ""
+"Existiert die Datei, werden alle Registry- und Umgebungsvariablen ignoriert, "
+"der isolierte Modus wird aktiviert, und :mod:`site` wird nicht importiert, "
+"es sei denn, eine Zeile in der Datei gibt ``import site`` an. Leere Pfade "
+"und Zeilen, die mit ``#`` beginnen, werden ignoriert. Jeder Pfad kann "
+"absolut oder relativ zum Ort der Datei sein. Andere Importanweisungen als "
+"die für ``site`` sind nicht erlaubt, und beliebiger Code kann nicht "
+"angegeben werden."
 
 #: ../../library/sys_path_init.rst:128
 msgid ""
 "Note that ``.pth`` files (without leading underscore) will be processed "
 "normally by the :mod:`site` module when ``import site`` has been specified."
 msgstr ""
+"Beachte, dass ``.pth``-Dateien (ohne führenden Unterstrich) vom Modul "
+":mod:`site` normal verarbeitet werden, wenn ``import site`` angegeben wurde."
 
 #: ../../library/sys_path_init.rst:132
 msgid "Embedded Python"
-msgstr ""
+msgstr "Eingebettetes Python"
 
 #: ../../library/sys_path_init.rst:134
 msgid ""
@@ -209,11 +308,15 @@ msgid ""
 "structure can be used to initialize Python. The path specific details are "
 "described at :ref:`init-path-config`."
 msgstr ""
+"Ist Python in eine andere Anwendung eingebettet, können "
+":c:func:`Py_InitializeFromConfig` und die Struktur :c:type:`PyConfig` zum "
+"Initialisieren von Python verwendet werden. Die pfadspezifischen "
+"Einzelheiten sind unter :ref:`init-path-config` beschrieben."
 
 #: ../../library/sys_path_init.rst:140
 msgid ":ref:`windows_finding_modules` for detailed Windows notes."
-msgstr ""
+msgstr ":ref:`windows_finding_modules` für ausführliche Hinweise zu Windows."
 
 #: ../../library/sys_path_init.rst:141
 msgid ":ref:`using-on-unix` for Unix details."
-msgstr ""
+msgstr ":ref:`using-on-unix` für Einzelheiten zu Unix."

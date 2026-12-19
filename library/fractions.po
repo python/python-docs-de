@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:36+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,22 +21,26 @@ msgstr ""
 
 #: ../../library/fractions.rst:2
 msgid ":mod:`!fractions` --- Rational numbers"
-msgstr ""
+msgstr ":mod:`!fractions` --- Rationale Zahlen"
 
 #: ../../library/fractions.rst:7
 msgid "**Source code:** :source:`Lib/fractions.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/fractions.py`"
 
 #: ../../library/fractions.rst:11
 msgid ""
 "The :mod:`!fractions` module provides support for rational number arithmetic."
 msgstr ""
+"Das Modul :mod:`!fractions` bietet Unterstützung für das Rechnen mit "
+"rationalen Zahlen."
 
 #: ../../library/fractions.rst:14
 msgid ""
 "A Fraction instance can be constructed from a pair of rational numbers, from "
 "a single number, or from a string."
 msgstr ""
+"Eine Fraction-Instanz lässt sich aus einem Paar rationaler Zahlen, aus einer "
+"einzelnen Zahl oder aus einem String erzeugen."
 
 #: ../../library/fractions.rst:23
 msgid ""
@@ -43,6 +49,10 @@ msgid ""
 "with a value equal to ``numerator/denominator``. If *denominator* is zero, "
 "it raises a :exc:`ZeroDivisionError`."
 msgstr ""
+"Die erste Variante verlangt, dass *numerator* und *denominator* Instanzen "
+"von :class:`numbers.Rational` sind, und gibt eine neue "
+":class:`Fraction`-Instanz mit dem Wert ``numerator/denominator`` zurück. Ist "
+"*denominator* null, wird ein :exc:`ZeroDivisionError` ausgelöst."
 
 #: ../../library/fractions.rst:28
 msgid ""
@@ -57,16 +67,29 @@ msgid ""
 "10)`` as one might expect. (But see the documentation for "
 "the :meth:`limit_denominator` method below.)"
 msgstr ""
+"Die zweite Variante verlangt, dass *number* eine Instanz von "
+":class:`numbers.Rational` ist oder die Methode :meth:`!as_integer_ratio` hat "
+"(das umfasst :class:`float` und :class:`decimal.Decimal`). Sie gibt eine "
+":class:`Fraction`-Instanz mit genau demselben Wert zurück. Dabei wird "
+"angenommen, dass die Methode :meth:`!as_integer_ratio` ein Paar "
+"teilerfremder ganzer Zahlen zurückgibt, deren letzte positiv ist. Beachte, "
+"dass wegen der üblichen Probleme mit binären Gleitkommazahlen (siehe "
+":ref:`tut-fp-issues`) das Argument von ``Fraction(1.1)`` nicht genau 11/10 "
+"ist und ``Fraction(1.1)`` daher *nicht* wie vielleicht erwartet "
+"``Fraction(11, 10)`` zurückgibt. (Siehe aber die Dokumentation der Methode "
+":meth:`limit_denominator` weiter unten.)"
 
 #: ../../library/fractions.rst:40
 msgid ""
 "The last version of the constructor expects a string. The usual form for "
 "this instance is::"
 msgstr ""
+"Die letzte Variante des Konstruktors erwartet einen String. Die übliche Form "
+"dafür ist::"
 
 #: ../../library/fractions.rst:43
 msgid "[sign] numerator ['/' denominator]"
-msgstr ""
+msgstr "[sign] numerator ['/' denominator]"
 
 #: ../../library/fractions.rst:45
 msgid ""
@@ -78,6 +101,14 @@ msgid ""
 "constructor.  In either form the input string may also have leading and/or "
 "trailing whitespace. Here are some examples::"
 msgstr ""
+"wobei das optionale ``sign`` entweder '+' oder '-' sein kann und "
+"``numerator`` und ``denominator`` (falls vorhanden) Strings aus "
+"Dezimalziffern sind (Unterstriche können wie bei ganzzahligen Literalen im "
+"Code zum Gruppieren der Ziffern verwendet werden). Außerdem akzeptiert der "
+"Konstruktor von :class:`Fraction` auch jeden String, der einen endlichen "
+"Wert darstellt und vom Konstruktor von :class:`float` akzeptiert wird. In "
+"beiden Formen darf der Eingabestring auch führenden und/oder nachfolgenden "
+"Leerraum haben. Hier einige Beispiele::"
 
 #: ../../library/fractions.rst:54
 msgid ""
@@ -106,6 +137,31 @@ msgid ""
 ">>> Fraction(Decimal('1.1'))\n"
 "Fraction(11, 10)"
 msgstr ""
+">>> from fractions import Fraction\n"
+">>> Fraction(16, -10)\n"
+"Fraction(-8, 5)\n"
+">>> Fraction(123)\n"
+"Fraction(123, 1)\n"
+">>> Fraction()\n"
+"Fraction(0, 1)\n"
+">>> Fraction('3/7')\n"
+"Fraction(3, 7)\n"
+">>> Fraction(' -3/7 ')\n"
+"Fraction(-3, 7)\n"
+">>> Fraction('1.414213 \\t\\n"
+"')\n"
+"Fraction(1414213, 1000000)\n"
+">>> Fraction('-.125')\n"
+"Fraction(-1, 8)\n"
+">>> Fraction('7e-6')\n"
+"Fraction(7, 1000000)\n"
+">>> Fraction(2.25)\n"
+"Fraction(9, 4)\n"
+">>> Fraction(1.1)\n"
+"Fraction(2476979795053773, 2251799813685248)\n"
+">>> from decimal import Decimal\n"
+">>> Fraction(Decimal('1.1'))\n"
+"Fraction(11, 10)"
 
 #: ../../library/fractions.rst:80
 msgid ""
@@ -115,12 +171,19 @@ msgid ""
 "are :term:`hashable`, and should be treated as immutable.  In "
 "addition, :class:`Fraction` has the following properties and methods:"
 msgstr ""
+"Die Klasse :class:`Fraction` erbt von der abstrakten Basisklasse "
+":class:`numbers.Rational` und implementiert alle Methoden und Operationen "
+"dieser Klasse. :class:`Fraction`-Instanzen sind :term:`hashbar <hashable>` "
+"und sollten als unveränderlich behandelt werden. Außerdem hat "
+":class:`Fraction` die folgenden Eigenschaften und Methoden:"
 
 #: ../../library/fractions.rst:86
 msgid ""
 "The :class:`Fraction` constructor now accepts :class:`float` "
 "and :class:`decimal.Decimal` instances."
 msgstr ""
+"Der Konstruktor von :class:`Fraction` akzeptiert jetzt Instanzen von "
+":class:`float` und :class:`decimal.Decimal`."
 
 #: ../../library/fractions.rst:90
 msgid ""
@@ -128,23 +191,32 @@ msgid ""
 "*denominator*. :func:`math.gcd` always returns an :class:`int` type. "
 "Previously, the GCD type depended on *numerator* and *denominator*."
 msgstr ""
+"Zum Normalisieren von *numerator* und *denominator* wird jetzt die Funktion "
+":func:`math.gcd` verwendet. :func:`math.gcd` gibt immer den Typ :class:`int` "
+"zurück. Früher hing der Typ des ggT von *numerator* und *denominator* ab."
 
 #: ../../library/fractions.rst:95
 msgid ""
 "Underscores are now permitted when creating a :class:`Fraction` instance "
 "from a string, following :PEP:`515` rules."
 msgstr ""
+"Beim Erzeugen einer :class:`Fraction`-Instanz aus einem String sind jetzt "
+"Unterstriche gemäß den Regeln von :PEP:`515` erlaubt."
 
 #: ../../library/fractions.rst:99
 msgid ""
 ":class:`Fraction` implements ``__int__`` now to satisfy "
 "``typing.SupportsInt`` instance checks."
 msgstr ""
+":class:`Fraction` implementiert jetzt ``__int__``, um Instanzprüfungen auf "
+"``typing.SupportsInt`` zu erfüllen."
 
 #: ../../library/fractions.rst:103
 msgid ""
 "Space is allowed around the slash for string inputs: ``Fraction('2 / 3')``."
 msgstr ""
+"Bei String-Eingaben ist Leerraum um den Schrägstrich erlaubt: ``Fraction('2 "
+"/ 3')``."
 
 #: ../../library/fractions.rst:106
 msgid ""
@@ -152,36 +224,47 @@ msgid ""
 "presentation types ``\"e\"``, ``\"E\"``, ``\"f\"``, ``\"F\"``, ``\"g\"``, "
 "``\"G\"`` and ``\"%\"``."
 msgstr ""
+":class:`Fraction`-Instanzen unterstützen jetzt Formatierung wie bei "
+"Gleitkommazahlen, mit den Darstellungstypen ``\"e\"``, ``\"E\"``, ``\"f\"``, "
+"``\"F\"``, ``\"g\"``, ``\"G\"`` und ``\"%\"``."
 
 #: ../../library/fractions.rst:111
 msgid ""
 "Formatting of :class:`Fraction` instances without a presentation type now "
 "supports fill, alignment, sign handling, minimum width and grouping."
 msgstr ""
+"Die Formatierung von :class:`Fraction`-Instanzen ohne Darstellungstyp "
+"unterstützt jetzt Füllzeichen, Ausrichtung, Vorzeichenbehandlung, "
+"Mindestbreite und Gruppierung."
 
 #: ../../library/fractions.rst:115
 msgid ""
 "The :class:`Fraction` constructor now accepts any objects with the :meth:`!"
 "as_integer_ratio` method."
 msgstr ""
+"Der Konstruktor von :class:`Fraction` akzeptiert jetzt beliebige Objekte mit "
+"der Methode :meth:`!as_integer_ratio`."
 
 #: ../../library/fractions.rst:121
 msgid "Numerator of the Fraction in lowest term."
-msgstr ""
+msgstr "Zähler des Bruchs in gekürzter Form."
 
 #: ../../library/fractions.rst:125
 msgid "Denominator of the Fraction in lowest terms. Guaranteed to be positive."
-msgstr ""
+msgstr "Nenner des Bruchs in gekürzter Form. Ist garantiert positiv."
 
 #: ../../library/fractions.rst:131
 msgid ""
 "Return a tuple of two integers, whose ratio is equal to the original "
 "Fraction.  The ratio is in lowest terms and has a positive denominator."
 msgstr ""
+"Gibt ein Tupel aus zwei ganzen Zahlen zurück, deren Verhältnis dem "
+"ursprünglichen Bruch entspricht. Das Verhältnis ist gekürzt und hat einen "
+"positiven Nenner."
 
 #: ../../library/fractions.rst:139
 msgid "Return ``True`` if the Fraction is an integer."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn der Bruch eine ganze Zahl ist."
 
 #: ../../library/fractions.rst:145
 msgid ""
@@ -189,24 +272,34 @@ msgid ""
 "or :class:`numbers.Integral`. Beware that ``Fraction.from_float(0.3)`` is "
 "not the same value as ``Fraction(3, 10)``."
 msgstr ""
+"Alternativer Konstruktor, der nur Instanzen von :class:`float` oder "
+":class:`numbers.Integral` akzeptiert. Beachte, dass "
+"``Fraction.from_float(0.3)`` nicht denselben Wert hat wie ``Fraction(3, "
+"10)``."
 
 #: ../../library/fractions.rst:151
 msgid ""
 "From Python 3.2 onwards, you can also construct a :class:`Fraction` instance "
 "directly from a :class:`float`."
 msgstr ""
+"Ab Python 3.2 kannst du eine :class:`Fraction`-Instanz auch direkt aus einem "
+":class:`float` erzeugen."
 
 #: ../../library/fractions.rst:157
 msgid ""
 "Alternative constructor which only accepts instances "
 "of :class:`decimal.Decimal` or :class:`numbers.Integral`."
 msgstr ""
+"Alternativer Konstruktor, der nur Instanzen von :class:`decimal.Decimal` "
+"oder :class:`numbers.Integral` akzeptiert."
 
 #: ../../library/fractions.rst:162
 msgid ""
 "From Python 3.2 onwards, you can also construct a :class:`Fraction` instance "
 "directly from a :class:`decimal.Decimal` instance."
 msgstr ""
+"Ab Python 3.2 kannst du eine :class:`Fraction`-Instanz auch direkt aus einer "
+":class:`decimal.Decimal`-Instanz erzeugen."
 
 #: ../../library/fractions.rst:169
 msgid ""
@@ -215,6 +308,10 @@ msgid ""
 "or :class:`decimal.Decimal`, and objects with the :meth:`!as_integer_ratio` "
 "method, but not strings."
 msgstr ""
+"Alternativer Konstruktor, der nur Instanzen von :class:`numbers.Integral`, "
+":class:`numbers.Rational`, :class:`float` oder :class:`decimal.Decimal` "
+"sowie Objekte mit der Methode :meth:`!as_integer_ratio` akzeptiert, aber "
+"keine Strings."
 
 #: ../../library/fractions.rst:179
 msgid ""
@@ -222,22 +319,31 @@ msgid ""
 "denominator at most max_denominator.  This method is useful for finding "
 "rational approximations to a given floating-point number:"
 msgstr ""
+"Sucht die :class:`Fraction`, die ``self`` am nächsten liegt und deren Nenner "
+"höchstens max_denominator ist, und gibt sie zurück. Diese Methode ist "
+"nützlich, um rationale Näherungen einer gegebenen Gleitkommazahl zu finden:"
 
 #: ../../library/fractions.rst:187
 msgid "or for recovering a rational number that's represented as a float:"
 msgstr ""
+"oder um eine rationale Zahl wiederherzustellen, die als Gleitkommazahl "
+"dargestellt ist:"
 
 #: ../../library/fractions.rst:200
 msgid ""
 "Returns the greatest :class:`int` ``<= self``.  This method can also be "
 "accessed through the :func:`math.floor` function:"
 msgstr ""
+"Gibt den größten :class:`int` ``<= self`` zurück. Auf diese Methode kann "
+"auch über die Funktion :func:`math.floor` zugegriffen werden:"
 
 #: ../../library/fractions.rst:210
 msgid ""
 "Returns the least :class:`int` ``>= self``.  This method can also be "
 "accessed through the :func:`math.ceil` function."
 msgstr ""
+"Gibt den kleinsten :class:`int` ``>= self`` zurück. Auf diese Methode kann "
+"auch über die Funktion :func:`math.ceil` zugegriffen werden."
 
 #: ../../library/fractions.rst:217
 msgid ""
@@ -247,6 +353,12 @@ msgid ""
 "rounding half toward even.  This method can also be accessed through "
 "the :func:`round` function."
 msgstr ""
+"Die erste Variante gibt den :class:`int` zurück, der ``self`` am nächsten "
+"liegt, wobei halbe Werte zur geraden Zahl gerundet werden. Die zweite "
+"Variante rundet ``self`` auf das nächste Vielfache von ``Fraction(1, "
+"10**ndigits)`` (logisch, wenn ``ndigits`` negativ ist), wobei halbe Werte "
+"ebenfalls zur geraden Zahl gerundet werden. Auf diese Methode kann auch über "
+"die Funktion :func:`round` zugegriffen werden."
 
 #: ../../library/fractions.rst:225
 msgid ""
@@ -254,6 +366,9 @@ msgid ""
 "the :meth:`str.format` method, the :func:`format` built-in function, "
 "or :ref:`Formatted string literals <f-strings>`."
 msgstr ""
+"Unterstützt die Formatierung von :class:`Fraction`-Instanzen über die "
+"Methode :meth:`str.format`, die integrierte Funktion :func:`format` oder "
+":ref:`formatierte String-Literale <f-strings>`."
 
 #: ../../library/fractions.rst:229
 msgid ""
@@ -266,6 +381,15 @@ msgid ""
 "include an explicit denominator, even when the value being formatted is an "
 "exact integer. The zero-fill flag ``'0'`` is not supported."
 msgstr ""
+"Endet der Formatangabe-String ``format_spec`` nicht mit einem der "
+"Darstellungstypen ``'e'``, ``'E'``, ``'f'``, ``'F'``, ``'g'``, ``'G'`` oder "
+"``'%'``, folgt die Formatierung den allgemeinen Regeln für Füllzeichen, "
+"Ausrichtung, Vorzeichenbehandlung, Mindestbreite und Gruppierung, wie in der "
+":ref:`Mini-Sprache für Formatangaben <formatspec>` beschrieben. Das Flag "
+"``'#'`` für die „alternative Form“ wird unterstützt: Ist es vorhanden, "
+"enthält der Ausgabestring immer einen ausdrücklichen Nenner, auch wenn der "
+"formatierte Wert eine exakte ganze Zahl ist. Das Flag ``'0'`` zum Auffüllen "
+"mit Nullen wird nicht unterstützt."
 
 #: ../../library/fractions.rst:239
 msgid ""
@@ -274,10 +398,14 @@ msgid ""
 "``'%'`` then formatting follows the rules outlined for the :class:`float` "
 "type in the :ref:`formatspec` section."
 msgstr ""
+"Endet der Formatangabe-String ``format_spec`` mit einem der "
+"Darstellungstypen ``'e'``, ``'E'``, ``'f'``, ``'F'``, ``'g'``, ``'G'`` oder "
+"``'%'``, folgt die Formatierung den Regeln für den Typ :class:`float` im "
+"Abschnitt :ref:`formatspec`."
 
 #: ../../library/fractions.rst:244
 msgid "Here are some examples::"
-msgstr ""
+msgstr "Hier einige Beispiele::"
 
 #: ../../library/fractions.rst:246
 msgid ""
@@ -300,15 +428,33 @@ msgid ""
 ">>> \"{:.2%} price increase\".format(Fraction(new_price, old_price) - 1)\n"
 "'34.67% price increase'"
 msgstr ""
+">>> from fractions import Fraction\n"
+">>> format(Fraction(103993, 33102), '_')\n"
+"'103_993/33_102'\n"
+">>> format(Fraction(1, 7), '.^+10')\n"
+"'...+1/7...'\n"
+">>> format(Fraction(3, 1), '')\n"
+"'3'\n"
+">>> format(Fraction(3, 1), '#')\n"
+"'3/1'\n"
+">>> format(Fraction(1, 7), '.40g')\n"
+"'0.1428571428571428571428571428571428571429'\n"
+">>> format(Fraction('1234567.855'), '_.2f')\n"
+"'1_234_567.86'\n"
+">>> f\"{Fraction(355, 113):*>20.6e}\"\n"
+"'********3.141593e+00'\n"
+">>> old_price, new_price = 499, 672\n"
+">>> \"{:.2%} price increase\".format(Fraction(new_price, old_price) - 1)\n"
+"'34.67% price increase'"
 
 #: ../../library/fractions.rst:268
 msgid "Module :mod:`numbers`"
-msgstr ""
+msgstr "Modul :mod:`numbers`"
 
 #: ../../library/fractions.rst:269
 msgid "The abstract base classes making up the numeric tower."
-msgstr ""
+msgstr "Die abstrakten Basisklassen, die den numerischen Turm bilden."
 
 #: ../../library/fractions.rst:17
 msgid "as_integer_ratio()"
-msgstr ""
+msgstr "as_integer_ratio()"

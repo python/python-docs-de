@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:47+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,17 +21,19 @@ msgstr ""
 
 #: ../../library/profile.rst:5
 msgid ":mod:`!profile` --- Pure Python profiler"
-msgstr ""
+msgstr ":mod:`!profile` --- Reiner Python-Profiler"
 
 #: ../../library/profile.rst:11
 msgid "**Source code:** :source:`Lib/profile.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/profile.py`"
 
 #: ../../library/profile.rst:17
 msgid ""
 "The :mod:`!profile` module is deprecated and will be removed in Python 3.17. "
 "Use :mod:`profiling.tracing` instead."
 msgstr ""
+"Das Modul :mod:`!profile` ist veraltet und wird in Python 3.17 entfernt. "
+"Verwende stattdessen :mod:`profiling.tracing`."
 
 #: ../../library/profile.rst:20
 msgid ""
@@ -39,28 +43,36 @@ msgid ""
 "implementation introduces significant overhead compared to the C-"
 "based :mod:`profiling.tracing` module."
 msgstr ""
+"Das Modul :mod:`!profile` bietet eine reine Python-Implementierung eines "
+"deterministischen Profilers. Sie ist zwar nützlich, um die Interna von "
+"Profilern zu verstehen oder das Verhalten des Profilers durch Unterklassen "
+"zu erweitern, verursacht als reine Python-Implementierung aber erheblichen "
+"Mehraufwand im Vergleich zum C-basierten Modul :mod:`profiling.tracing`."
 
 #: ../../library/profile.rst:26
 msgid "For most profiling tasks, use:"
-msgstr ""
+msgstr "Für die meisten Profiling-Aufgaben verwende:"
 
 #: ../../library/profile.rst:28
 msgid ":mod:`profiling.sampling` for production debugging with zero overhead"
 msgstr ""
+":mod:`profiling.sampling` für das Debuggen in der Produktion ohne Mehraufwand"
 
 #: ../../library/profile.rst:29
 msgid ":mod:`profiling.tracing` for development and testing"
-msgstr ""
+msgstr ":mod:`profiling.tracing` für Entwicklung und Tests"
 
 #: ../../library/profile.rst:33
 msgid "Migration"
-msgstr ""
+msgstr "Migration"
 
 #: ../../library/profile.rst:35
 msgid ""
 "Migrating from :mod:`!profile` to :mod:`profiling.tracing` is "
 "straightforward. The APIs are compatible::"
 msgstr ""
+"Die Migration von :mod:`!profile` zu :mod:`profiling.tracing` ist "
+"unkompliziert. Die APIs sind kompatibel::"
 
 #: ../../library/profile.rst:38
 msgid ""
@@ -72,6 +84,13 @@ msgid ""
 "import profiling.tracing\n"
 "profiling.tracing.run('my_function()')"
 msgstr ""
+"# Old (deprecated)\n"
+"import profile\n"
+"profile.run('my_function()')\n"
+"\n"
+"# New (recommended)\n"
+"import profiling.tracing\n"
+"profiling.tracing.run('my_function()')"
 
 #: ../../library/profile.rst:46
 msgid ""
@@ -79,6 +98,9 @@ msgid ""
 "profiling.tracing`` (and using ``profiling.tracing`` instead of ``profile`` "
 "throughout) provides a straightforward migration path."
 msgstr ""
+"Bei den meisten Codes ist die Migration unkompliziert: ``import profile`` "
+"durch ``import profiling.tracing`` ersetzen (und überall "
+"``profiling.tracing`` statt ``profile`` verwenden)."
 
 #: ../../library/profile.rst:52
 msgid ""
@@ -86,26 +108,34 @@ msgid ""
 "to :mod:`profiling.tracing`. Existing code using ``import cProfile`` will "
 "continue to work without modification."
 msgstr ""
+"Das Modul ``cProfile`` bleibt als abwärtskompatibler Alias von "
+":mod:`profiling.tracing` verfügbar. Vorhandener Code mit ``import cProfile`` "
+"funktioniert ohne Änderung weiter."
 
 #: ../../library/profile.rst:58
 msgid ":mod:`!profile` and :mod:`!profiling.tracing` module reference"
-msgstr ""
+msgstr "Referenz der Module :mod:`!profile` und :mod:`!profiling.tracing`"
 
 #: ../../library/profile.rst:60
 msgid ""
 "Both the :mod:`!profile` and :mod:`profiling.tracing` modules provide the "
 "following functions:"
 msgstr ""
+"Die Module :mod:`!profile` und :mod:`profiling.tracing` stellen beide die "
+"folgenden Funktionen bereit:"
 
 #: ../../library/profile.rst:65
 msgid ""
 "This function takes a single argument that can be passed to the :func:`exec` "
 "function, and an optional file name.  In all cases this routine executes::"
 msgstr ""
+"Diese Funktion nimmt ein einzelnes Argument, das an die Funktion "
+":func:`exec` übergeben werden kann, und einen optionalen Dateinamen. In "
+"allen Fällen führt diese Routine Folgendes aus::"
 
 #: ../../library/profile.rst:68
 msgid "exec(command, __main__.__dict__, __main__.__dict__)"
-msgstr ""
+msgstr "exec(command, __main__.__dict__, __main__.__dict__)"
 
 #: ../../library/profile.rst:70
 msgid ""
@@ -115,26 +145,38 @@ msgid ""
 "specified, it is passed to this :class:`~pstats.Stats` instance to control "
 "how the results are sorted."
 msgstr ""
+"und sammelt Profiling-Statistiken über die Ausführung. Ist kein Dateiname "
+"angegeben, erzeugt diese Funktion automatisch eine "
+":class:`~pstats.Stats`-Instanz und gibt einen einfachen Profiling-Bericht "
+"aus. Ist der Sortierwert angegeben, wird er an diese "
+":class:`~pstats.Stats`-Instanz übergeben, um die Sortierung der Ergebnisse "
+"zu steuern."
 
 #: ../../library/profile.rst:78
 msgid ""
 "This function is similar to :func:`run`, with added arguments to supply the "
 "globals and locals mappings for the *command* string. This routine executes::"
 msgstr ""
+"Diese Funktion ähnelt :func:`run`, hat aber zusätzliche Argumente, um die "
+"Mappings globals und locals für den String *command* anzugeben. Diese "
+"Routine führt Folgendes aus::"
 
 #: ../../library/profile.rst:82
 msgid "exec(command, globals, locals)"
-msgstr ""
+msgstr "exec(command, globals, locals)"
 
 #: ../../library/profile.rst:84
 msgid "and gathers profiling statistics as in the :func:`run` function above."
-msgstr ""
+msgstr "und sammelt Profiling-Statistiken wie die Funktion :func:`run` oben."
 
 #: ../../library/profile.rst:88
 msgid ""
 "This class is normally only used if more precise control over profiling is "
 "needed than what the :func:`profiling.tracing.run` function provides."
 msgstr ""
+"Diese Klasse wird normalerweise nur verwendet, wenn eine genauere Kontrolle "
+"über das Profiling nötig ist, als die Funktion :func:`profiling.tracing.run` "
+"bietet."
 
 #: ../../library/profile.rst:91
 msgid ""
@@ -145,12 +187,21 @@ msgid ""
 "example, if the timer returns times measured in thousandths of seconds, the "
 "time unit would be ``.001``."
 msgstr ""
+"Über das Argument *timer* kann ein eigener Timer angegeben werden, der "
+"misst, wie lange Code zur Ausführung braucht. Er muss eine Funktion sein, "
+"die eine einzelne Zahl zurückgibt, die die aktuelle Zeit darstellt. Ist die "
+"Zahl eine ganze Zahl, gibt *timeunit* einen Multiplikator an, der die Dauer "
+"jeder Zeiteinheit festlegt. Gibt der Timer zum Beispiel in "
+"Tausendstelsekunden gemessene Zeiten zurück, wäre die Zeiteinheit ``.001``."
 
 #: ../../library/profile.rst:98
 msgid ""
 "Directly using the :class:`Profile` class allows formatting profile results "
 "without writing the profile data to a file::"
 msgstr ""
+"Mit der direkten Verwendung der Klasse :class:`Profile` lassen sich "
+"Profiling-Ergebnisse formatieren, ohne die Profildaten in eine Datei zu "
+"schreiben::"
 
 #: ../../library/profile.rst:101
 msgid ""
@@ -169,6 +220,20 @@ msgid ""
 "ps.print_stats()\n"
 "print(s.getvalue())"
 msgstr ""
+"import profiling.tracing\n"
+"import pstats\n"
+"import io\n"
+"from pstats import SortKey\n"
+"\n"
+"pr = profiling.tracing.Profile()\n"
+"pr.enable()\n"
+"# ... do something ...\n"
+"pr.disable()\n"
+"s = io.StringIO()\n"
+"sortby = SortKey.CUMULATIVE\n"
+"ps = pstats.Stats(pr, stream=s).sort_stats(sortby)\n"
+"ps.print_stats()\n"
+"print(s.getvalue())"
 
 #: ../../library/profile.rst:116
 msgid ""
@@ -176,6 +241,9 @@ msgid ""
 "only in :mod:`profiling.tracing`, not in the deprecated :mod:`!profile` "
 "module; see :ref:`typecontextmanager`)::"
 msgstr ""
+"Die Klasse :class:`Profile` kann auch als Kontextmanager verwendet werden "
+"(nur in :mod:`profiling.tracing` unterstützt, nicht im veralteten Modul "
+":mod:`!profile`, siehe :ref:`typecontextmanager`)::"
 
 #: ../../library/profile.rst:120
 msgid ""
@@ -186,30 +254,42 @@ msgid ""
 "\n"
 "    pr.print_stats()"
 msgstr ""
+"import profiling.tracing\n"
+"\n"
+"with profiling.tracing.Profile() as pr:\n"
+"    # ... do something ...\n"
+"\n"
+"    pr.print_stats()"
 
 #: ../../library/profile.rst:127
 msgid "Added context manager support."
-msgstr ""
+msgstr "Unterstützung für Kontextmanager hinzugefügt."
 
 #: ../../library/profile.rst:132
 msgid "Start collecting profiling data. Only in :mod:`profiling.tracing`."
 msgstr ""
+"Beginnt mit dem Sammeln von Profiling-Daten. Nur in :mod:`profiling.tracing`."
 
 #: ../../library/profile.rst:136
 msgid "Stop collecting profiling data. Only in :mod:`profiling.tracing`."
 msgstr ""
+"Beendet das Sammeln von Profiling-Daten. Nur in :mod:`profiling.tracing`."
 
 #: ../../library/profile.rst:140
 msgid ""
 "Stop collecting profiling data and record the results internally as the "
 "current profile."
 msgstr ""
+"Beendet das Sammeln von Profiling-Daten und speichert die Ergebnisse intern "
+"als aktuelles Profil."
 
 #: ../../library/profile.rst:145
 msgid ""
 "Create a :class:`~pstats.Stats` object based on the current profile and "
 "print the results to stdout."
 msgstr ""
+"Erzeugt auf Grundlage des aktuellen Profils ein "
+":class:`~pstats.Stats`-Objekt und gibt die Ergebnisse auf stdout aus."
 
 #: ../../library/profile.rst:148
 msgid ""
@@ -217,28 +297,34 @@ msgid ""
 "statistics. It accepts a single key or a tuple of keys to enable multi-level "
 "sorting, as in :meth:`pstats.Stats.sort_stats`."
 msgstr ""
+"Der Parameter *sort* legt die Sortierreihenfolge der angezeigten Statistiken "
+"fest. Er akzeptiert einen einzelnen Schlüssel oder ein Tupel von Schlüsseln "
+"für eine mehrstufige Sortierung, wie bei :meth:`pstats.Stats.sort_stats`."
 
 #: ../../library/profile.rst:152
 msgid ":meth:`~Profile.print_stats` now accepts a tuple of keys."
 msgstr ""
+":meth:`~Profile.print_stats` akzeptiert jetzt ein Tupel von Schlüsseln."
 
 #: ../../library/profile.rst:157
 msgid "Write the results of the current profile to *filename*."
-msgstr ""
+msgstr "Schreibt die Ergebnisse des aktuellen Profils in *filename*."
 
 #: ../../library/profile.rst:161
 msgid "Profile the cmd via :func:`exec`."
-msgstr ""
+msgstr "Profiliert cmd über :func:`exec`."
 
 #: ../../library/profile.rst:165
 msgid ""
 "Profile the cmd via :func:`exec` with the specified global and local "
 "environment."
 msgstr ""
+"Profiliert cmd über :func:`exec` mit den angegebenen globalen und lokalen "
+"Umgebungen."
 
 #: ../../library/profile.rst:170
 msgid "Profile ``func(*args, **kwargs)``"
-msgstr ""
+msgstr "Profiliert ``func(*args, **kwargs)``"
 
 #: ../../library/profile.rst:172
 msgid ""
@@ -247,16 +333,23 @@ msgid ""
 "during the called command/function execution) no profiling results will be "
 "printed."
 msgstr ""
+"Beachte, dass das Profiling nur funktioniert, wenn der aufgerufene Befehl "
+"bzw. die aufgerufene Funktion tatsächlich zurückkehrt. Wird der Interpreter "
+"beendet (z. B. durch einen Aufruf von :func:`sys.exit` während der "
+"Ausführung des Befehls bzw. der Funktion), werden keine Profiling-Ergebnisse "
+"ausgegeben."
 
 #: ../../library/profile.rst:179
 msgid "Differences from :mod:`!profiling.tracing`"
-msgstr ""
+msgstr "Unterschiede zu :mod:`!profiling.tracing`"
 
 #: ../../library/profile.rst:181
 msgid ""
 "The :mod:`!profile` module differs from :mod:`profiling.tracing` in several "
 "ways:"
 msgstr ""
+"Das Modul :mod:`!profile` unterscheidet sich in mehreren Punkten von "
+":mod:`profiling.tracing`:"
 
 #: ../../library/profile.rst:184
 msgid ""
@@ -264,6 +357,9 @@ msgid ""
 "than the C implementation, making it unsuitable for profiling long-running "
 "programs or performance-sensitive code."
 msgstr ""
+"**Höherer Mehraufwand.** Die reine Python-Implementierung ist deutlich "
+"langsamer als die C-Implementierung und eignet sich daher nicht zum "
+"Profiling lang laufender Programme oder leistungskritischen Codes."
 
 #: ../../library/profile.rst:188
 msgid ""
@@ -272,6 +368,10 @@ msgid ""
 "in :mod:`profiling.tracing` because the C implementation has negligible "
 "overhead."
 msgstr ""
+"**Unterstützung für Kalibrierung.** Das Modul :mod:`!profile` unterstützt "
+"eine Kalibrierung, um den Mehraufwand des Profilings auszugleichen. In "
+":mod:`profiling.tracing` ist das nicht nötig, weil die C-Implementierung "
+"einen vernachlässigbaren Mehraufwand hat."
 
 #: ../../library/profile.rst:192
 msgid ""
@@ -279,16 +379,22 @@ msgid ""
 "accepts timer functions that return tuples (like :func:`os.times`), "
 "while :mod:`profiling.tracing` requires a function returning a single number."
 msgstr ""
+"**Eigene Timer.** Beide Module unterstützen eigene Timer, aber "
+":mod:`!profile` akzeptiert Zeitfunktionen, die Tupel zurückgeben (wie "
+":func:`os.times`), während :mod:`profiling.tracing` eine Funktion verlangt, "
+"die eine einzelne Zahl zurückgibt."
 
 #: ../../library/profile.rst:196
 msgid ""
 "**Subclassing.** The pure Python implementation is easier to subclass and "
 "extend for custom profiling behavior."
 msgstr ""
+"**Unterklassen.** Von der reinen Python-Implementierung lassen sich leichter "
+"Unterklassen ableiten, um sie für eigenes Profiling-Verhalten zu erweitern."
 
 #: ../../library/profile.rst:203
 msgid "What is deterministic profiling?"
-msgstr ""
+msgstr "Was ist deterministisches Profiling?"
 
 #: ../../library/profile.rst:205
 msgid ""
@@ -302,6 +408,15 @@ msgid ""
 "overhead (as the code does not need to be instrumented), but provides only "
 "relative indications of where time is being spent."
 msgstr ""
+":dfn:`Deterministisches Profiling` soll ausdrücken, dass alle Ereignisse vom "
+"Typ *Funktionsaufruf*, *Funktionsrückkehr* und *Ausnahme* überwacht und für "
+"die Intervalle zwischen diesen Ereignissen (in denen der Code des Benutzers "
+"ausgeführt wird) genaue Zeiten gemessen werden. Im Gegensatz dazu nimmt "
+":dfn:`statistisches Profiling` (das das Modul :mod:`profiling.sampling` "
+"bietet) periodisch Stichproben des effektiven Befehlszeigers und leitet "
+"daraus ab, wo Zeit verbraucht wird. Die letztere Technik verursacht "
+"traditionell weniger Mehraufwand (da der Code nicht instrumentiert werden "
+"muss), liefert aber nur relative Hinweise darauf, wo Zeit verbraucht wird."
 
 #: ../../library/profile.rst:215
 msgid ""
@@ -314,6 +429,15 @@ msgid ""
 "deterministic profiling is not that expensive, yet provides extensive run "
 "time statistics about the execution of a Python program."
 msgstr ""
+"Da in Python während der Ausführung ein Interpreter aktiv ist, ist für "
+"deterministisches Profiling kein instrumentierter Code nötig. Python stellt "
+"für jedes Ereignis automatisch einen :dfn:`Hook` (optionalen Callback) "
+"bereit. Außerdem verursacht die interpretierte Natur von Python ohnehin so "
+"viel Mehraufwand bei der Ausführung, dass deterministisches Profiling in "
+"typischen Anwendungen meist nur wenig zusätzlichen Verarbeitungsaufwand "
+"verursacht. Deterministisches Profiling ist daher nicht allzu teuer, liefert "
+"aber umfangreiche Laufzeitstatistiken über die Ausführung eines "
+"Python-Programms."
 
 #: ../../library/profile.rst:224
 msgid ""
@@ -326,10 +450,19 @@ msgid ""
 "statistics for recursive implementations of algorithms to be directly "
 "compared to iterative implementations."
 msgstr ""
+"Statistiken über Aufrufzahlen können verwendet werden, um Fehler im Code "
+"(überraschende Zahlen) und mögliche Stellen für eine Inline-Erweiterung "
+"(hohe Aufrufzahlen) zu erkennen. Statistiken über die interne Zeit können "
+"verwendet werden, um „heiße Schleifen“ zu erkennen, die sorgfältig optimiert "
+"werden sollten. Statistiken über die kumulierte Zeit sollten verwendet "
+"werden, um grundlegende Fehler bei der Wahl von Algorithmen zu erkennen. "
+"Beachte, dass die ungewöhnliche Behandlung kumulierter Zeiten in diesem "
+"Profiler einen direkten Vergleich der Statistiken rekursiver "
+"Implementierungen von Algorithmen mit iterativen Implementierungen erlaubt."
 
 #: ../../library/profile.rst:237
 msgid "Limitations"
-msgstr ""
+msgstr "Einschränkungen"
 
 #: ../../library/profile.rst:239
 msgid ""
@@ -341,6 +474,13 @@ msgid ""
 "then the \"error\" will tend to average out. Unfortunately, removing this "
 "first error induces a second source of error."
 msgstr ""
+"Eine Einschränkung betrifft die Genauigkeit der Zeitinformationen. "
+"Deterministische Profiler haben ein grundsätzliches Genauigkeitsproblem. Die "
+"offensichtlichste Einschränkung ist, dass die zugrunde liegende „Uhr“ "
+"(normalerweise) nur mit einer Rate von etwa 0,001 Sekunden tickt. Keine "
+"Messung kann also genauer sein als die zugrunde liegende Uhr. Werden genug "
+"Messungen vorgenommen, gleicht sich der „Fehler“ meist aus. Leider führt das "
+"Beseitigen dieses ersten Fehlers zu einer zweiten Fehlerquelle."
 
 #: ../../library/profile.rst:247
 msgid ""
@@ -354,6 +494,16 @@ msgid ""
 "fashion is typically less than the accuracy of the clock (less than one "
 "clock tick), but it *can* accumulate and become very significant."
 msgstr ""
+"Das zweite Problem ist, dass es „eine Weile dauert“, bis der Aufruf des "
+"Profilers zum Abfragen der Zeit nach dem Verteilen eines Ereignisses den "
+"Zustand der Uhr tatsächlich *erhält*. Ebenso gibt es beim Verlassen des "
+"Ereignis-Handlers des Profilers eine gewisse Verzögerung zwischen dem "
+"Zeitpunkt, an dem der Wert der Uhr ermittelt (und weggespeichert) wurde, und "
+"dem Zeitpunkt, an dem der Code des Benutzers wieder ausgeführt wird. "
+"Funktionen, die sehr oft aufgerufen werden oder viele Funktionen aufrufen, "
+"sammeln diesen Fehler daher normalerweise an. Der so angesammelte Fehler ist "
+"normalerweise kleiner als die Genauigkeit der Uhr (weniger als ein Uhrtakt), "
+"er *kann* sich aber ansammeln und sehr erheblich werden."
 
 #: ../../library/profile.rst:257
 msgid ""
@@ -368,10 +518,21 @@ msgid ""
 "should *only* appear if you have calibrated your profiler, and the results "
 "are actually better than without calibration."
 msgstr ""
+"Das Problem ist beim veralteten Modul :mod:`!profile` wichtiger als beim "
+"Modul :mod:`profiling.tracing` mit seinem geringeren Mehraufwand. Deshalb "
+"bietet :mod:`!profile` eine Möglichkeit, sich für eine bestimmte Plattform "
+"zu kalibrieren, sodass dieser Fehler probabilistisch (im Durchschnitt) "
+"beseitigt werden kann. Nach der Kalibrierung ist der Profiler genauer (im "
+"Sinne der kleinsten Quadrate), erzeugt aber manchmal negative Zahlen (wenn "
+"die Aufrufzahlen außergewöhnlich niedrig sind und die Götter der "
+"Wahrscheinlichkeit gegen dich arbeiten :-). ) Lass dich von negativen Zahlen "
+"im Profil *nicht* beunruhigen. Sie sollten *nur* auftreten, wenn du deinen "
+"Profiler kalibriert hast, und die Ergebnisse sind tatsächlich besser als "
+"ohne Kalibrierung."
 
 #: ../../library/profile.rst:272
 msgid "Calibration"
-msgstr ""
+msgstr "Kalibrierung"
 
 #: ../../library/profile.rst:274
 msgid ""
@@ -381,6 +542,12 @@ msgid ""
 "following procedure can be used to obtain a better constant for a given "
 "platform (see :ref:`profile-limitations`). ::"
 msgstr ""
+"Der Profiler des Moduls :mod:`!profile` zieht von jeder "
+"Ereignisbehandlungszeit eine Konstante ab, um den Mehraufwand für den Aufruf "
+"der Zeitfunktion und das Wegspeichern der Ergebnisse auszugleichen. "
+"Standardmäßig ist die Konstante 0. Mit dem folgenden Verfahren lässt sich "
+"für eine bestimmte Plattform eine bessere Konstante ermitteln (siehe "
+":ref:`profile-limitations`). ::"
 
 #: ../../library/profile.rst:280
 msgid ""
@@ -389,6 +556,10 @@ msgid ""
 "for i in range(5):\n"
 "    print(pr.calibrate(10000))"
 msgstr ""
+"import profile\n"
+"pr = profile.Profile()\n"
+"for i in range(5):\n"
+"    print(pr.calibrate(10000))"
 
 #: ../../library/profile.rst:285
 msgid ""
@@ -399,6 +570,12 @@ msgid ""
 "Python's time.process_time() as the timer, the magical number is about "
 "4.04e-6."
 msgstr ""
+"Die Methode führt die als Argument angegebene Anzahl von Python-Aufrufen "
+"direkt und noch einmal unter dem Profiler aus und misst jeweils die Zeit. "
+"Dann berechnet sie den verborgenen Mehraufwand pro Profiler-Ereignis und "
+"gibt ihn als float zurück. Auf einem Intel Core i5 mit 1,8 GHz unter macOS "
+"mit time.process_time() von Python als Timer liegt die magische Zahl zum "
+"Beispiel bei etwa 4.04e-6."
 
 #: ../../library/profile.rst:291
 msgid ""
@@ -406,11 +583,17 @@ msgid ""
 "computer is *very* fast, or your timer function has poor resolution, you "
 "might have to pass 100000, or even 1000000, to get consistent results."
 msgstr ""
+"Ziel dieser Übung ist ein einigermaßen konsistentes Ergebnis. Ist dein "
+"Computer *sehr* schnell oder hat deine Zeitfunktion eine schlechte "
+"Auflösung, musst du eventuell 100000 oder sogar 1000000 übergeben, um "
+"konsistente Ergebnisse zu erhalten."
 
 #: ../../library/profile.rst:295
 msgid ""
 "When you have a consistent answer, there are three ways you can use it::"
 msgstr ""
+"Hast du ein konsistentes Ergebnis, gibt es drei Möglichkeiten, es zu "
+"verwenden::"
 
 #: ../../library/profile.rst:297
 msgid ""
@@ -426,6 +609,17 @@ msgid ""
 "# 3. Specify computed bias in instance constructor.\n"
 "pr = profile.Profile(bias=your_computed_bias)"
 msgstr ""
+"import profile\n"
+"\n"
+"# 1. Apply computed bias to all Profile instances created hereafter.\n"
+"profile.Profile.bias = your_computed_bias\n"
+"\n"
+"# 2. Apply computed bias to a specific Profile instance.\n"
+"pr = profile.Profile()\n"
+"pr.bias = your_computed_bias\n"
+"\n"
+"# 3. Specify computed bias in instance constructor.\n"
+"pr = profile.Profile(bias=your_computed_bias)"
 
 #: ../../library/profile.rst:309
 msgid ""
@@ -433,10 +627,13 @@ msgid ""
 "then your results will \"less often\" show up as negative in profile "
 "statistics."
 msgstr ""
+"Hast du die Wahl, solltest du lieber eine kleinere Konstante wählen. Dann "
+"tauchen deine Ergebnisse „seltener“ als negative Werte in den "
+"Profilstatistiken auf."
 
 #: ../../library/profile.rst:316
 msgid "Using a custom timer"
-msgstr ""
+msgstr "Einen eigenen Timer verwenden"
 
 #: ../../library/profile.rst:318
 msgid ""
@@ -444,10 +641,14 @@ msgid ""
 "use of wall-clock time or elapsed process time), pass the timing function "
 "you want to the :class:`Profile` class constructor::"
 msgstr ""
+"Möchtest du ändern, wie die aktuelle Zeit ermittelt wird (zum Beispiel, um "
+"die Verwendung der Wall-Clock-Zeit oder der verstrichenen Prozesszeit zu "
+"erzwingen), übergib die gewünschte Zeitfunktion an den Konstruktor der "
+"Klasse :class:`Profile`::"
 
 #: ../../library/profile.rst:322
 msgid "pr = profile.Profile(your_time_func)"
-msgstr ""
+msgstr "pr = profile.Profile(your_time_func)"
 
 #: ../../library/profile.rst:324
 msgid ""
@@ -456,10 +657,14 @@ msgid ""
 "or :class:`profiling.tracing.Profile`, ``your_time_func``'s return value "
 "will be interpreted differently:"
 msgstr ""
+"Der resultierende Profiler ruft dann ``your_time_func`` auf. Je nachdem, ob "
+"du :class:`profile.Profile` oder :class:`profiling.tracing.Profile` "
+"verwendest, wird der Rückgabewert von ``your_time_func`` unterschiedlich "
+"interpretiert:"
 
 #: ../../library/profile.rst:328
 msgid ":class:`profile.Profile`"
-msgstr ""
+msgstr ":class:`profile.Profile`"
 
 #: ../../library/profile.rst:329
 msgid ""
@@ -469,6 +674,11 @@ msgid ""
 "length 2, then you will get an especially fast version of the dispatch "
 "routine."
 msgstr ""
+"``your_time_func`` sollte eine einzelne Zahl zurückgeben oder eine Liste von "
+"Zahlen, deren Summe die aktuelle Zeit ist (wie das, was :func:`os.times` "
+"zurückgibt). Gibt die Funktion eine einzelne Zeitzahl zurück oder hat die "
+"Liste der zurückgegebenen Zahlen die Länge 2, erhältst du eine besonders "
+"schnelle Version der Verteilungsroutine."
 
 #: ../../library/profile.rst:335
 msgid ""
@@ -481,10 +691,19 @@ msgid ""
 "hardwire a replacement dispatch method that best handles your timer call, "
 "along with the appropriate calibration constant."
 msgstr ""
+"Beachte, dass du die Profiler-Klasse für die gewählte Zeitfunktion "
+"kalibrieren solltest (siehe :ref:`profile-calibration`). Auf den meisten "
+"Rechnern liefert ein Timer, der einen einzelnen ganzzahligen Wert "
+"zurückgibt, die besten Ergebnisse in Bezug auf geringen Mehraufwand beim "
+"Profiling. (:func:`os.times` ist *ziemlich* schlecht, da es ein Tupel von "
+"Gleitkommawerten zurückgibt.) Möchtest du einen besseren Timer möglichst "
+"sauber einsetzen, leite eine Klasse ab und verdrahte fest eine "
+"Ersatz-Verteilungsmethode, die deinen Timer-Aufruf am besten behandelt, "
+"zusammen mit der passenden Kalibrierungskonstante."
 
 #: ../../library/profile.rst:344
 msgid ":class:`profiling.tracing.Profile`"
-msgstr ""
+msgstr ":class:`profiling.tracing.Profile`"
 
 #: ../../library/profile.rst:345
 msgid ""
@@ -494,10 +713,15 @@ msgid ""
 "``your_integer_time_func`` returns times measured in thousandths of seconds, "
 "you would construct the :class:`Profile` instance as follows::"
 msgstr ""
+"``your_time_func`` sollte eine einzelne Zahl zurückgeben. Gibt sie ganze "
+"Zahlen zurück, kannst du den Klassenkonstruktor zusätzlich mit einem zweiten "
+"Argument aufrufen, das die tatsächliche Dauer einer Zeiteinheit angibt. Gibt "
+"``your_integer_time_func`` zum Beispiel in Tausendstelsekunden gemessene "
+"Zeiten zurück, würdest du die :class:`Profile`-Instanz so erzeugen::"
 
 #: ../../library/profile.rst:351
 msgid "pr = profiling.tracing.Profile(your_integer_time_func, 0.001)"
-msgstr ""
+msgstr "pr = profiling.tracing.Profile(your_integer_time_func, 0.001)"
 
 #: ../../library/profile.rst:353
 msgid ""
@@ -506,6 +730,11 @@ msgid ""
 "For the best results with a custom timer, it might be necessary to hard-code "
 "it in the C source of the internal :mod:`!_lsprof` module."
 msgstr ""
+"Da sich die Klasse :class:`profiling.tracing.Profile` nicht kalibrieren "
+"lässt, sollten eigene Zeitfunktionen mit Vorsicht verwendet werden und so "
+"schnell wie möglich sein. Für die besten Ergebnisse mit einem eigenen Timer "
+"kann es nötig sein, ihn fest im C-Quellcode des internen Moduls "
+":mod:`!_lsprof` zu verankern."
 
 #: ../../library/profile.rst:358
 msgid ""
@@ -513,27 +742,30 @@ msgid ""
 "make precise measurements of process or wall-clock time. For example, "
 "see :func:`time.perf_counter`."
 msgstr ""
+"Python 3.3 hat in :mod:`time` mehrere neue Funktionen hinzugefügt, mit denen "
+"sich Prozess- oder Wall-Clock-Zeit genau messen lassen. Siehe zum Beispiel "
+":func:`time.perf_counter`."
 
 #: ../../library/profile.rst:365
 msgid ":mod:`profiling`"
-msgstr ""
+msgstr ":mod:`profiling`"
 
 #: ../../library/profile.rst:366
 msgid "Overview of Python profiling tools."
-msgstr ""
+msgstr "Überblick über die Profiling-Werkzeuge von Python."
 
 #: ../../library/profile.rst:368
 msgid ":mod:`profiling.tracing`"
-msgstr ""
+msgstr ":mod:`profiling.tracing`"
 
 #: ../../library/profile.rst:369
 msgid "Recommended replacement for this module."
-msgstr ""
+msgstr "Empfohlener Ersatz für dieses Modul."
 
 #: ../../library/profile.rst:371
 msgid ":mod:`pstats`"
-msgstr ""
+msgstr ":mod:`pstats`"
 
 #: ../../library/profile.rst:372
 msgid "Statistical analysis and formatting for profile data."
-msgstr ""
+msgstr "Statistische Analyse und Formatierung von Profildaten."

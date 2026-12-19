@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:07+0200\n"
-"PO-Revision-Date: 2025-09-16 00:01+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-17 21:36+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,10 +22,11 @@ msgstr ""
 #: ../../library/fileinput.rst:2
 msgid ":mod:`!fileinput` --- Iterate over lines from multiple input streams"
 msgstr ""
+":mod:`!fileinput` --- Über Zeilen aus mehreren Eingabeströmen iterieren"
 
 #: ../../library/fileinput.rst:7
 msgid "**Source code:** :source:`Lib/fileinput.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/fileinput.py`"
 
 #: ../../library/fileinput.rst:11
 msgid ""
@@ -31,10 +34,14 @@ msgid ""
 "over standard input or a list of files. If you just want to read or write "
 "one file see :func:`open`."
 msgstr ""
+"Dieses Modul implementiert eine Hilfsklasse und Funktionen, mit denen sich "
+"schnell eine Schleife über die Standardeingabe oder eine Liste von Dateien "
+"schreiben lässt. Wenn du nur eine Datei lesen oder schreiben willst, siehe "
+":func:`open`."
 
 #: ../../library/fileinput.rst:15
 msgid "The typical use is::"
-msgstr ""
+msgstr "Die typische Verwendung ist::"
 
 #: ../../library/fileinput.rst:17
 msgid ""
@@ -42,6 +49,9 @@ msgid ""
 "for line in fileinput.input(encoding=\"utf-8\"):\n"
 "    process(line)"
 msgstr ""
+"import fileinput\n"
+"for line in fileinput.input(encoding=\"utf-8\"):\n"
+"    process(line)"
 
 #: ../../library/fileinput.rst:21
 msgid ""
@@ -52,6 +62,12 @@ msgid ""
 "it as the first argument to :func:`.input`.  A single file name is also "
 "allowed."
 msgstr ""
+"Damit wird über die Zeilen aller Dateien iteriert, die in ``sys.argv[1:]`` "
+"aufgeführt sind, ersatzweise über ``sys.stdin``, wenn die Liste leer ist. "
+"Ist ein Dateiname ``'-'``, wird er ebenfalls durch ``sys.stdin`` ersetzt, "
+"und die optionalen Argumente *mode* und *openhook* werden ignoriert. Um eine "
+"andere Liste von Dateinamen anzugeben, übergib sie als erstes Argument an "
+":func:`.input`. Ein einzelner Dateiname ist ebenfalls erlaubt."
 
 #: ../../library/fileinput.rst:27
 msgid ""
@@ -60,10 +76,16 @@ msgid ""
 "or :class:`FileInput`.  If an I/O error occurs during opening or reading a "
 "file, :exc:`OSError` is raised."
 msgstr ""
+"Alle Dateien werden standardmäßig im Textmodus geöffnet. Das lässt sich "
+"ändern, indem beim Aufruf von :func:`.input` oder :class:`FileInput` der "
+"Parameter *mode* angegeben wird. Tritt beim Öffnen oder Lesen einer Datei "
+"ein I/O-Fehler auf, wird :exc:`OSError` ausgelöst."
 
 #: ../../library/fileinput.rst:32
 msgid ":exc:`IOError` used to be raised; it is now an alias of :exc:`OSError`."
 msgstr ""
+"Früher wurde :exc:`IOError` ausgelöst, das jetzt ein Alias von "
+":exc:`OSError` ist."
 
 #: ../../library/fileinput.rst:35
 msgid ""
@@ -71,6 +93,10 @@ msgid ""
 "return no lines, except perhaps for interactive use, or if it has been "
 "explicitly reset (e.g. using ``sys.stdin.seek(0)``)."
 msgstr ""
+"Wird ``sys.stdin`` mehr als einmal verwendet, liefert die zweite und jede "
+"weitere Verwendung keine Zeilen mehr, außer eventuell bei interaktiver "
+"Verwendung oder wenn es ausdrücklich zurückgesetzt wurde (z. B. mit "
+"``sys.stdin.seek(0)``)."
 
 #: ../../library/fileinput.rst:39
 msgid ""
@@ -78,12 +104,17 @@ msgid ""
 "in the list of filenames is noticeable at all is when the last file opened "
 "is empty."
 msgstr ""
+"Leere Dateien werden geöffnet und sofort wieder geschlossen. Ihr "
+"Vorhandensein in der Liste der Dateinamen macht sich nur dann bemerkbar, "
+"wenn die zuletzt geöffnete Datei leer ist."
 
 #: ../../library/fileinput.rst:43
 msgid ""
 "Lines are returned with any newlines intact, which means that the last line "
 "in a file may not have one."
 msgstr ""
+"Zeilen werden mit ihren Zeilenumbrüchen zurückgegeben. Die letzte Zeile "
+"einer Datei hat also möglicherweise keinen."
 
 #: ../../library/fileinput.rst:46
 msgid ""
@@ -95,10 +126,18 @@ msgid ""
 "keyword arguments. This module provides a :func:`hook_compressed` to support "
 "compressed files."
 msgstr ""
+"Wie Dateien geöffnet werden, kannst du steuern, indem du über den Parameter "
+"*openhook* von :func:`fileinput.input` oder :func:`FileInput` einen "
+"Öffnungs-Hook angibst. Der Hook muss eine Funktion sein, die zwei Argumente "
+"nimmt, *filename* und *mode*, und ein entsprechend geöffnetes dateiähnliches "
+"Objekt zurückgibt. Sind *encoding* und/oder *errors* angegeben, werden sie "
+"dem Hook als zusätzliche Schlüsselwortargumente übergeben. Dieses Modul "
+"stellt :func:`hook_compressed` zur Unterstützung komprimierter Dateien "
+"bereit."
 
 #: ../../library/fileinput.rst:53
 msgid "The following function is the primary interface of this module:"
-msgstr ""
+msgstr "Die folgende Funktion ist die Hauptschnittstelle dieses Moduls:"
 
 #: ../../library/fileinput.rst:58
 msgid ""
@@ -107,6 +146,10 @@ msgid ""
 "to use during iteration.  The parameters to this function will be passed "
 "along to the constructor of the :class:`FileInput` class."
 msgstr ""
+"Erzeugt eine Instanz der Klasse :class:`FileInput`. Die Instanz dient als "
+"globaler Zustand für die Funktionen dieses Moduls und wird außerdem zur "
+"Verwendung beim Iterieren zurückgegeben. Die Parameter dieser Funktion "
+"werden an den Konstruktor der Klasse :class:`FileInput` weitergereicht."
 
 #: ../../library/fileinput.rst:63
 msgid ""
@@ -114,6 +157,10 @@ msgid ""
 "the :keyword:`with` statement.  In this example, *input* is closed after "
 "the :keyword:`!with` statement is exited, even if an exception occurs::"
 msgstr ""
+"Die Instanz von :class:`FileInput` kann als Kontextmanager in der Anweisung "
+":keyword:`with` verwendet werden. In diesem Beispiel wird *input* nach dem "
+"Verlassen der Anweisung :keyword:`!with` geschlossen, selbst wenn eine "
+"Ausnahme auftritt::"
 
 #: ../../library/fileinput.rst:67
 msgid ""
@@ -122,19 +169,27 @@ msgid ""
 "    for line in f:\n"
 "        process(line)"
 msgstr ""
+"with fileinput.input(files=('spam.txt', 'eggs.txt'), encoding=\"utf-8\") as "
+"f:\n"
+"    for line in f:\n"
+"        process(line)"
 
 #: ../../library/fileinput.rst:71 ../../library/fileinput.rst:167
 msgid "Can be used as a context manager."
-msgstr ""
+msgstr "Kann als Kontextmanager verwendet werden."
 
 #: ../../library/fileinput.rst:74
 msgid "The keyword parameters *mode* and *openhook* are now keyword-only."
 msgstr ""
+"Die Schlüsselwortparameter *mode* und *openhook* sind jetzt nur noch als "
+"Schlüsselwort verwendbar."
 
 #: ../../library/fileinput.rst:77 ../../library/fileinput.rst:173
 #: ../../library/fileinput.rst:207
 msgid "The keyword-only parameter *encoding* and *errors* are added."
 msgstr ""
+"Die nur als Schlüsselwort verwendbaren Parameter *encoding* und *errors* "
+"wurden hinzugefügt."
 
 #: ../../library/fileinput.rst:81
 msgid ""
@@ -142,18 +197,26 @@ msgid ""
 "by :func:`fileinput.input`; if there is no active state, :exc:`RuntimeError` "
 "is raised."
 msgstr ""
+"Die folgenden Funktionen verwenden den globalen Zustand, den "
+":func:`fileinput.input` erzeugt. Gibt es keinen aktiven Zustand, wird "
+":exc:`RuntimeError` ausgelöst."
 
 #: ../../library/fileinput.rst:87
 msgid ""
 "Return the name of the file currently being read.  Before the first line has "
 "been read, returns ``None``."
 msgstr ""
+"Gibt den Namen der Datei zurück, die gerade gelesen wird. Bevor die erste "
+"Zeile gelesen wurde, wird ``None`` zurückgegeben."
 
 #: ../../library/fileinput.rst:93
 msgid ""
 "Return the integer \"file descriptor\" for the current file. When no file is "
 "opened (before the first line and between files), returns ``-1``."
 msgstr ""
+"Gibt den ganzzahligen „Dateideskriptor“ der aktuellen Datei zurück. Ist "
+"keine Datei geöffnet (vor der ersten Zeile und zwischen Dateien), wird "
+"``-1`` zurückgegeben."
 
 #: ../../library/fileinput.rst:99
 msgid ""
@@ -161,6 +224,10 @@ msgid ""
 "Before the first line has been read, returns ``0``.  After the last line of "
 "the last file has been read, returns the line number of that line."
 msgstr ""
+"Gibt die kumulative Zeilennummer der gerade gelesenen Zeile zurück. Bevor "
+"die erste Zeile gelesen wurde, wird ``0`` zurückgegeben. Nachdem die letzte "
+"Zeile der letzten Datei gelesen wurde, wird die Zeilennummer dieser Zeile "
+"zurückgegeben."
 
 #: ../../library/fileinput.rst:106
 msgid ""
@@ -168,18 +235,26 @@ msgid ""
 "read, returns ``0``.  After the last line of the last file has been read, "
 "returns the line number of that line within the file."
 msgstr ""
+"Gibt die Zeilennummer in der aktuellen Datei zurück. Bevor die erste Zeile "
+"gelesen wurde, wird ``0`` zurückgegeben. Nachdem die letzte Zeile der "
+"letzten Datei gelesen wurde, wird die Zeilennummer dieser Zeile innerhalb "
+"der Datei zurückgegeben."
 
 #: ../../library/fileinput.rst:113
 msgid ""
 "Return ``True`` if the line just read is the first line of its file, "
 "otherwise return ``False``."
 msgstr ""
+"Gibt ``True`` zurück, wenn die gerade gelesene Zeile die erste Zeile ihrer "
+"Datei ist, andernfalls ``False``."
 
 #: ../../library/fileinput.rst:119
 msgid ""
 "Return ``True`` if the last line was read from ``sys.stdin``, otherwise "
 "return ``False``."
 msgstr ""
+"Gibt ``True`` zurück, wenn die letzte Zeile aus ``sys.stdin`` gelesen wurde, "
+"andernfalls ``False``."
 
 #: ../../library/fileinput.rst:125
 msgid ""
@@ -191,16 +266,25 @@ msgid ""
 "file.  After the last line of the last file has been read, this function has "
 "no effect."
 msgstr ""
+"Schließt die aktuelle Datei, sodass die nächste Iteration die erste Zeile "
+"der nächsten Datei liest (falls vorhanden). Nicht aus der Datei gelesene "
+"Zeilen zählen nicht zur kumulativen Zeilenzahl. Der Dateiname ändert sich "
+"erst, nachdem die erste Zeile der nächsten Datei gelesen wurde. Bevor die "
+"erste Zeile gelesen wurde, hat diese Funktion keine Wirkung, sie kann also "
+"nicht zum Überspringen der ersten Datei verwendet werden. Nachdem die letzte "
+"Zeile der letzten Datei gelesen wurde, hat diese Funktion keine Wirkung."
 
 #: ../../library/fileinput.rst:135
 msgid "Close the sequence."
-msgstr ""
+msgstr "Schließt die Sequenz."
 
 #: ../../library/fileinput.rst:137
 msgid ""
 "The class which implements the sequence behavior provided by the module is "
 "available for subclassing as well:"
 msgstr ""
+"Die Klasse, die das vom Modul bereitgestellte Sequenzverhalten "
+"implementiert, steht auch zum Ableiten von Unterklassen zur Verfügung:"
 
 #: ../../library/fileinput.rst:143
 msgid ""
@@ -212,12 +296,22 @@ msgid ""
 "The sequence must be accessed in strictly sequential order; random access "
 "and :meth:`~io.TextIOBase.readline` cannot be mixed."
 msgstr ""
+"Die Klasse :class:`FileInput` ist die Implementierung. Ihre Methoden "
+":meth:`filename`, :meth:`fileno`, :meth:`lineno`, :meth:`filelineno`, "
+":meth:`isfirstline`, :meth:`isstdin`, :meth:`nextfile` und :meth:`close` "
+"entsprechen den gleichnamigen Funktionen des Moduls. Außerdem ist sie "
+":term:`iterierbar <iterable>` und hat eine Methode "
+":meth:`~io.TextIOBase.readline`, die die nächste Eingabezeile zurückgibt. "
+"Auf die Sequenz muss streng sequenziell zugegriffen werden. Wahlfreier "
+"Zugriff und :meth:`~io.TextIOBase.readline` lassen sich nicht mischen."
 
 #: ../../library/fileinput.rst:151
 msgid ""
 "With *mode* you can specify which file mode will be passed to :func:`open`. "
 "It must be one of ``'r'`` and ``'rb'``."
 msgstr ""
+"Mit *mode* kannst du angeben, welcher Dateimodus an :func:`open` übergeben "
+"wird. Er muss ``'r'`` oder ``'rb'`` sein."
 
 #: ../../library/fileinput.rst:154
 msgid ""
@@ -225,12 +319,18 @@ msgid ""
 "*filename* and *mode*, and returns an accordingly opened file-like object. "
 "You cannot use *inplace* and *openhook* together."
 msgstr ""
+"Ist *openhook* angegeben, muss es eine Funktion sein, die zwei Argumente "
+"nimmt, *filename* und *mode*, und ein entsprechend geöffnetes dateiähnliches "
+"Objekt zurückgibt. *inplace* und *openhook* lassen sich nicht zusammen "
+"verwenden."
 
 #: ../../library/fileinput.rst:158
 msgid ""
 "You can specify *encoding* and *errors* that is passed to :func:`open` or "
 "*openhook*."
 msgstr ""
+"Du kannst *encoding* und *errors* angeben, die an :func:`open` oder "
+"*openhook* übergeben werden."
 
 #: ../../library/fileinput.rst:160
 msgid ""
@@ -238,22 +338,32 @@ msgid ""
 "the :keyword:`with` statement.  In this example, *input* is closed after "
 "the :keyword:`!with` statement is exited, even if an exception occurs::"
 msgstr ""
+"Eine Instanz von :class:`FileInput` kann als Kontextmanager in der Anweisung "
+":keyword:`with` verwendet werden. In diesem Beispiel wird *input* nach dem "
+"Verlassen der Anweisung :keyword:`!with` geschlossen, selbst wenn eine "
+"Ausnahme auftritt::"
 
 #: ../../library/fileinput.rst:164
 msgid ""
 "with FileInput(files=('spam.txt', 'eggs.txt')) as input:\n"
 "    process(input)"
 msgstr ""
+"with FileInput(files=('spam.txt', 'eggs.txt')) as input:\n"
+"    process(input)"
 
 #: ../../library/fileinput.rst:170
 msgid "The keyword parameter *mode* and *openhook* are now keyword-only."
 msgstr ""
+"Die Schlüsselwortparameter *mode* und *openhook* sind jetzt nur noch als "
+"Schlüsselwort verwendbar."
 
 #: ../../library/fileinput.rst:176
 msgid ""
 "The ``'rU'`` and ``'U'`` modes and the :meth:`!__getitem__` method have been "
 "removed."
 msgstr ""
+"Die Modi ``'rU'`` und ``'U'`` sowie die Methode :meth:`!__getitem__` wurden "
+"entfernt."
 
 #: ../../library/fileinput.rst:181
 msgid ""
@@ -268,10 +378,22 @@ msgid ""
 "extension is ``'.bak'`` and it is deleted when the output file is closed.  "
 "In-place filtering is disabled when standard input is read."
 msgstr ""
+"**Optionales Filtern an Ort und Stelle:** Wird :func:`fileinput.input` oder "
+"dem Konstruktor von :class:`FileInput` das Schlüsselwortargument "
+"``inplace=True`` übergeben, wird die Datei in eine Sicherungsdatei "
+"verschoben und die Standardausgabe in die Eingabedatei umgeleitet (gibt es "
+"bereits eine Datei mit dem Namen der Sicherungsdatei, wird sie "
+"stillschweigend ersetzt). So lässt sich ein Filter schreiben, der seine "
+"Eingabedatei an Ort und Stelle umschreibt. Ist der Parameter *backup* "
+"angegeben (normalerweise als ``backup='.<some extension>'``), legt er die "
+"Dateiendung der Sicherungsdatei fest, und die Sicherungsdatei bleibt "
+"erhalten. Standardmäßig ist die Endung ``'.bak'``, und die Sicherungsdatei "
+"wird gelöscht, wenn die Ausgabedatei geschlossen wird. Das Filtern an Ort "
+"und Stelle ist deaktiviert, wenn die Standardeingabe gelesen wird."
 
 #: ../../library/fileinput.rst:193
 msgid "The two following opening hooks are provided by this module:"
-msgstr ""
+msgstr "Dieses Modul stellt die beiden folgenden Öffnungs-Hooks bereit:"
 
 #: ../../library/fileinput.rst:197
 msgid ""
@@ -280,24 +402,34 @@ msgid ""
 "modules.  If the filename extension is not ``'.gz'`` or ``'.bz2'``, the file "
 "is opened normally (ie, using :func:`open` without any decompression)."
 msgstr ""
+"Öffnet mit gzip und bzip2 komprimierte Dateien (erkannt an den Endungen "
+"``'.gz'`` und ``'.bz2'``) transparent mit den Modulen :mod:`gzip` und "
+":mod:`bz2`. Ist die Dateiendung nicht ``'.gz'`` oder ``'.bz2'``, wird die "
+"Datei normal geöffnet (also mit :func:`open` ohne Dekomprimierung)."
 
 #: ../../library/fileinput.rst:202
 msgid ""
 "The *encoding* and *errors* values are passed to :class:`io.TextIOWrapper` "
 "for compressed files and open for normal files."
 msgstr ""
+"Die Werte *encoding* und *errors* werden bei komprimierten Dateien an "
+":class:`io.TextIOWrapper` und bei normalen Dateien an open übergeben."
 
 #: ../../library/fileinput.rst:205
 msgid ""
 "Usage example:  ``fi = "
 "fileinput.FileInput(openhook=fileinput.hook_compressed, encoding=\"utf-8\")``"
 msgstr ""
+"Anwendungsbeispiel: ``fi = "
+"fileinput.FileInput(openhook=fileinput.hook_compressed, encoding=\"utf-8\")``"
 
 #: ../../library/fileinput.rst:213
 msgid ""
 "Returns a hook which opens each file with :func:`open`, using the given "
 "*encoding* and *errors* to read the file."
 msgstr ""
+"Gibt einen Hook zurück, der jede Datei mit :func:`open` öffnet und dabei die "
+"angegebenen *encoding* und *errors* zum Lesen der Datei verwendet."
 
 #: ../../library/fileinput.rst:216
 msgid ""
@@ -305,13 +437,18 @@ msgid ""
 "fileinput.FileInput(openhook=fileinput.hook_encoded(\"utf-8\", "
 "\"surrogateescape\"))``"
 msgstr ""
+"Anwendungsbeispiel: ``fi = "
+"fileinput.FileInput(openhook=fileinput.hook_encoded(\"utf-8\", "
+"\"surrogateescape\"))``"
 
 #: ../../library/fileinput.rst:220
 msgid "Added the optional *errors* parameter."
-msgstr ""
+msgstr "Der optionale Parameter *errors* wurde hinzugefügt."
 
 #: ../../library/fileinput.rst:223
 msgid ""
 "This function is deprecated since :func:`fileinput.input` "
 "and :class:`FileInput` now have *encoding* and *errors* parameters."
 msgstr ""
+"Diese Funktion ist veraltet, da :func:`fileinput.input` und "
+":class:`FileInput` jetzt die Parameter *encoding* und *errors* haben."
