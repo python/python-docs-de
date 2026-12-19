@@ -1,16 +1,18 @@
-# German translations for Python package.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# Automatically generated, 2026.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-05 06:38+0000\n"
-"PO-Revision-Date: 2026-09-23 06:17+0000\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-19 22:27+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/slots.rst:6
 msgid "Definition slots"
-msgstr ""
+msgstr "Definitions-Slots"
 
 #: ../../c-api/slots.rst:8
 msgid ""
@@ -30,22 +32,34 @@ msgid ""
 "CPython -- and other Python C API implementations -- to update the "
 "structures without breaking backwards compatibility."
 msgstr ""
+"Um :ref:`Modulobjekte <moduleobjects>` und :ref:`Klassen "
+"<creating-heap-types>` mit der C-API zu definieren, kannst du ein Array von "
+"*Slots* verwenden -- im Wesentlichen Schlüssel-Wert-Paare, die Eigenschaften "
+"des zu erzeugenden Objekts beschreiben. Dadurch werden die Daten von den zur "
+"Laufzeit verwendeten Strukturen entkoppelt, sodass CPython -- und andere "
+"Implementierungen der Python-C-API -- die Strukturen aktualisieren können, "
+"ohne die Abwärtskompatibilität zu brechen."
 
 #: ../../c-api/slots.rst:16
 msgid ""
 "This section documents slots in general. For object-specific behavior and "
 "slot values, see documentation for functions that apply slots:"
 msgstr ""
+"Dieser Abschnitt dokumentiert Slots allgemein. Objektspezifisches Verhalten "
+"und Slot-Werte findest du in der Dokumentation der Funktionen, die Slots "
+"anwenden:"
 
 #: ../../c-api/slots.rst:20
 msgid ":c:func:`PyType_FromSlots` for types;"
-msgstr ""
+msgstr ":c:func:`PyType_FromSlots` für Typen,"
 
 #: ../../c-api/slots.rst:21
 msgid ""
 ":c:func:`PyModule_FromSlotsAndSpec` and :ref:`extension-export-hook` for "
 "modules."
 msgstr ""
+":c:func:`PyModule_FromSlotsAndSpec` und :ref:`extension-export-hook` für "
+"Module."
 
 #: ../../c-api/slots.rst:24
 msgid ""
@@ -55,12 +69,19 @@ msgid ""
 "and any data it points to (recursively), except data explicitly marked "
 "with :c:macro:`PySlot_STATIC`."
 msgstr ""
+"Werden Slots an eine Funktion übergeben, die sie anwendet, verändert die "
+"Funktion weder das Slot-Array noch (rekursiv) die Daten, auf die es zeigt. "
+"Ist die Funktion fertig, darf der Aufrufer das Array und (rekursiv) alle "
+"Daten, auf die es zeigt, verändern oder freigeben, außer Daten, die "
+"ausdrücklich mit :c:macro:`PySlot_STATIC` markiert sind."
 
 #: ../../c-api/slots.rst:30
 msgid ""
 "Except when documented otherwise, multiple slots with the same ID "
 "(:c:member:`~PySlot.sl_id`) may not occur in a single slots array."
 msgstr ""
+"Sofern nicht anders dokumentiert, dürfen in einem einzelnen Slot-Array nicht "
+"mehrere Slots mit derselben ID (:c:member:`~PySlot.sl_id`) vorkommen."
 
 #: ../../c-api/slots.rst:35
 msgid ""
@@ -69,14 +90,19 @@ msgid ""
 "and :c:type:`PyModuleDef` with :c:type:`PyModuleDef_Slot` for modules. The "
 "earlier API is :term:`soft deprecated`; there are no plans to remove it."
 msgstr ""
+"Slot-Arrays verallgemeinern eine frühere Art, Objekte zu definieren: mit "
+":c:type:`PyType_Spec` und :c:type:`PyType_Slot` für Typen und mit "
+":c:type:`PyModuleDef` und :c:type:`PyModuleDef_Slot` für Module. Die frühere "
+"API ist :term:`sanft abgekündigt <soft deprecated>`. Es gibt keine Pläne, "
+"sie zu entfernen."
 
 #: ../../c-api/slots.rst:40
 msgid "Entries of the slots array use the following structure:"
-msgstr ""
+msgstr "Die Einträge des Slot-Arrays verwenden die folgende Struktur:"
 
 #: ../../c-api/slots.rst:44
 msgid "An entry in a slots array. Defined as:"
-msgstr ""
+msgstr "Ein Eintrag in einem Slot-Array. Definiert als:"
 
 #: ../../c-api/slots.rst:46
 msgid ""
@@ -95,29 +121,48 @@ msgid ""
 "    };\n"
 "} PySlot;"
 msgstr ""
+"typedef struct {\n"
+"    uint16_t sl_id;\n"
+"    uint16_t sl_flags;\n"
+"    union {\n"
+"        uint32_t sl_reserved;  // must be 0\n"
+"    };\n"
+"    union {\n"
+"        void *sl_ptr;\n"
+"        void (*sl_func)(void);\n"
+"        Py_ssize_t sl_size;\n"
+"        int64_t sl_int64;\n"
+"        uint64_t sl_uint64;\n"
+"    };\n"
+"} PySlot;"
 
 #: ../../c-api/slots.rst:65
 msgid "A slot ID, chosen from:"
-msgstr ""
+msgstr "Eine Slot-ID, ausgewählt aus:"
 
 #: ../../c-api/slots.rst:67
 msgid "``Py_slot_*`` values documented in :ref:`pyslot-common-ids` below;"
 msgstr ""
+"``Py_slot_*``-Werten, die unten unter :ref:`pyslot-common-ids` dokumentiert "
+"sind,"
 
 #: ../../c-api/slots.rst:68
 msgid ""
 "``Py_mod_*`` values for modules, as documented in :ref:`c_module_slots`;"
 msgstr ""
+"``Py_mod_*``-Werten für Module, wie unter :ref:`c_module_slots` dokumentiert,"
 
 #: ../../c-api/slots.rst:69
 msgid "Values for types, as documented in :ref:`pyslot_type_slot_ids`."
-msgstr ""
+msgstr "Werten für Typen, wie unter :ref:`pyslot_type_slot_ids` dokumentiert."
 
 #: ../../c-api/slots.rst:71
 msgid ""
 "A :c:member:`!sl_id` of zero (:c:macro:`Py_slot_end`) marks the end of a "
 "slots array."
 msgstr ""
+"Eine :c:member:`!sl_id` von null (:c:macro:`Py_slot_end`) markiert das Ende "
+"eines Slot-Arrays."
 
 #: ../../c-api/slots.rst:80
 msgid ""
@@ -125,26 +170,34 @@ msgid ""
 "member to use depends on which data type is required by the slot ID: data "
 "pointer, function pointer, size, signed or unsigned integer, respectively."
 msgstr ""
+"Die Daten des Slots. Diese Member gehören zu einer anonymen Union. Welcher "
+"Member zu verwenden ist, hängt davon ab, welchen Datentyp die Slot-ID "
+"verlangt: Datenzeiger, Funktionszeiger, Größe, vorzeichenbehaftete bzw. "
+"vorzeichenlose Ganzzahl."
 
 #: ../../c-api/slots.rst:86
 msgid ""
 "Except when documented otherwise for a specific slot ID, pointers (that "
 "is :c:member:`!sl_ptr` and :c:member:`!sl_func`) may not be NULL."
 msgstr ""
+"Sofern es für eine bestimmte Slot-ID nicht anders dokumentiert ist, dürfen "
+"Zeiger (also :c:member:`!sl_ptr` und :c:member:`!sl_func`) nicht NULL sein."
 
 #: ../../c-api/slots.rst:91
 msgid "Zero or more of the following flags, OR-ed together:"
-msgstr ""
+msgstr "Null oder mehr der folgenden Flags, mit ODER verknüpft:"
 
 #: ../../c-api/slots.rst:97
 msgid ""
 "All data the slot points to is statically allocated and constant. Thus, the "
 "interpreter does not need to copy the information."
 msgstr ""
+"Alle Daten, auf die der Slot zeigt, sind statisch zugewiesen und konstant. "
+"Der Interpreter muss die Informationen daher nicht kopieren."
 
 #: ../../c-api/slots.rst:100
 msgid "This flag is implied for function pointers."
-msgstr ""
+msgstr "Bei Funktionszeigern ist dieses Flag implizit."
 
 #: ../../c-api/slots.rst:102
 msgid ""
@@ -155,24 +208,36 @@ msgid ""
 "of :c:type:`PyMemberDef` structures, then the entire array, as well as the "
 "name and doc strings in its elements, must be static and constant."
 msgstr ""
+"Das Flag gilt auch für Daten, auf die der Slot „indirekt“ zeigt, außer für "
+"über :c:macro:`Py_slot_subslots` verschachtelte Slots, die eigene "
+":c:macro:`!PySlot_STATIC`-Flags haben können. Wird es zum Beispiel auf einen "
+"Slot :c:macro:`Py_tp_members` angewendet, der auf ein Array von "
+":c:type:`PyMemberDef`-Strukturen zeigt, müssen das gesamte Array sowie die "
+"Namen und Docstrings in seinen Elementen statisch und konstant sein."
 
 #: ../../c-api/slots.rst:112
 msgid ""
 "The data is stored in ``sl_ptr``; CPython will cast it to the appropriate "
 "type."
 msgstr ""
+"Die Daten werden in ``sl_ptr`` gespeichert. CPython wandelt sie in den "
+"passenden Typ um."
 
 #: ../../c-api/slots.rst:115
 msgid ""
 "This flag can simplify porting from the older :c:type:`PyType_Slot` "
 "and :c:type:`PyModuleDef_Slot` structures."
 msgstr ""
+"Dieses Flag kann die Portierung von den älteren Strukturen "
+":c:type:`PyType_Slot` und :c:type:`PyModuleDef_Slot` vereinfachen."
 
 #: ../../c-api/slots.rst:120
 msgid ""
 "If the slot ID is unknown, the interpreter should ignore the slot, rather "
 "than fail."
 msgstr ""
+"Ist die Slot-ID unbekannt, sollte der Interpreter den Slot ignorieren, statt "
+"fehlzuschlagen."
 
 #: ../../c-api/slots.rst:123
 msgid ""
@@ -180,28 +245,38 @@ msgid ""
 "corresponding slot may be marked :c:macro:`!PySlot_OPTIONAL` so that Python "
 "3.15 ignores it."
 msgstr ""
+"Fügt Python 3.16 zum Beispiel eine neue Funktion mit einer neuen Slot-ID "
+"hinzu, kann der entsprechende Slot als :c:macro:`!PySlot_OPTIONAL` markiert "
+"werden, damit Python 3.15 ihn ignoriert."
 
 #: ../../c-api/slots.rst:127
 msgid ""
 "Note that the \"optionality\" only applies to unknown slot IDs. This flag "
 "does not make Python skip invalid values of known slots."
 msgstr ""
+"Beachte, dass sich die „Optionalität“ nur auf unbekannte Slot-IDs bezieht. "
+"Dieses Flag bewirkt nicht, dass Python ungültige Werte bekannter Slots "
+"überspringt."
 
 #: ../../c-api/slots.rst:134
 msgid "Convenience macros"
-msgstr ""
+msgstr "Praktische Makros"
 
 #: ../../c-api/slots.rst:143
 msgid ""
 "Convenience macros to define :c:type:`!PySlot` structures "
 "with :c:member:`~PySlot.sl_id` and a particular union member set."
 msgstr ""
+"Praktische Makros, um :c:type:`!PySlot`-Strukturen mit gesetzter "
+":c:member:`~PySlot.sl_id` und einem bestimmten Union-Member zu definieren."
 
 #: ../../c-api/slots.rst:146
 msgid ""
 ":c:macro:`!PySlot_STATIC_DATA` sets the :c:macro:`PySlot_STATIC` flag; "
 "others set no flags."
 msgstr ""
+":c:macro:`!PySlot_STATIC_DATA` setzt das Flag :c:macro:`PySlot_STATIC`, die "
+"anderen setzen keine Flags."
 
 #: ../../c-api/slots.rst:149
 msgid ""
@@ -209,11 +284,15 @@ msgid ""
 "that C++ added in the 2020 version of the standard. If your code needs to be "
 "compatible with C++11 or older, use :c:macro:`PySlot_PTR` instead."
 msgstr ""
+"Beachte, dass diese Makros *Designated Initializers* verwenden, eine "
+"Sprachfunktion von C, die C++ in der Version 2020 des Standards hinzugefügt "
+"hat. Muss dein Code mit C++11 oder älter kompatibel sein, verwende "
+"stattdessen :c:macro:`PySlot_PTR`."
 
 #: ../../c-api/slots.rst:154 ../../c-api/slots.rst:180
 #: ../../c-api/slots.rst:194
 msgid "Defined as::"
-msgstr ""
+msgstr "Definiert als::"
 
 #: ../../c-api/slots.rst:156
 msgid ""
@@ -235,14 +314,32 @@ msgid ""
 "#define PySlot_STATIC_DATA(NAME, VALUE) \\\n"
 "   {.sl_id=NAME, .sl_flags=PySlot_STATIC, .sl_ptr=(VALUE)}"
 msgstr ""
+"#define PySlot_DATA(NAME, VALUE) \\\n"
+"   {.sl_id=NAME, .sl_ptr=(void*)(VALUE)}\n"
+"\n"
+"#define PySlot_FUNC(NAME, VALUE) \\\n"
+"   {.sl_id=NAME, .sl_func=(VALUE)}\n"
+"\n"
+"#define PySlot_SIZE(NAME, VALUE) \\\n"
+"   {.sl_id=NAME, .sl_size=(VALUE)}\n"
+"\n"
+"#define PySlot_INT64(NAME, VALUE) \\\n"
+"   {.sl_id=NAME, .sl_int64=(VALUE)}\n"
+"\n"
+"#define PySlot_UINT64(NAME, VALUE) \\\n"
+"   {.sl_id=NAME, .sl_uint64=(VALUE)}\n"
+"\n"
+"#define PySlot_STATIC_DATA(NAME, VALUE) \\\n"
+"   {.sl_id=NAME, .sl_flags=PySlot_STATIC, .sl_ptr=(VALUE)}"
 
 #: ../../c-api/slots.rst:178
 msgid "Convenience macro to mark the end of a :c:type:`!PySlot` array."
 msgstr ""
+"Praktisches Makro, um das Ende eines :c:type:`!PySlot`-Arrays zu markieren."
 
 #: ../../c-api/slots.rst:182
 msgid "#define PySlot_END {0}"
-msgstr ""
+msgstr "#define PySlot_END {0}"
 
 #: ../../c-api/slots.rst:189
 msgid ""
@@ -251,6 +348,10 @@ msgid ""
 "macros set the :c:macro:`PySlot_INTPTR` flag and cast the value to "
 "``(void*)``."
 msgstr ""
+"Praktische Makros zur Verwendung in Code, der mit C++11 kompatibel ist. "
+"Diese C++-Version erlaubt es nicht, in Literalen beliebige Union-Member zu "
+"setzen. Stattdessen setzen diese Makros das Flag :c:macro:`PySlot_INTPTR` "
+"und wandeln den Wert in ``(void*)`` um."
 
 #: ../../c-api/slots.rst:196
 msgid ""
@@ -260,22 +361,29 @@ msgid ""
 "#define PySlot_PTR_STATIC(NAME, VALUE) \\\n"
 "   {NAME, PySlot_INTPTR|PySlot_STATIC, {0}, {(void*)(VALUE)}}"
 msgstr ""
+"#define PySlot_PTR(NAME, VALUE) \\\n"
+"   {NAME, PySlot_INTPTR, {0}, {(void*)(VALUE)}}\n"
+"\n"
+"#define PySlot_PTR_STATIC(NAME, VALUE) \\\n"
+"   {NAME, PySlot_INTPTR|PySlot_STATIC, {0}, {(void*)(VALUE)}}"
 
 #: ../../c-api/slots.rst:207
 msgid "Common slot IDs"
-msgstr ""
+msgstr "Gemeinsame Slot-IDs"
 
 #: ../../c-api/slots.rst:209
 msgid "The following slot IDs may be used in both type and module definitions."
 msgstr ""
+"Die folgenden Slot-IDs können sowohl in Typ- als auch in Moduldefinitionen "
+"verwendet werden."
 
 #: ../../c-api/slots.rst:213
 msgid "Marks the end of a slots array. Defined as zero."
-msgstr ""
+msgstr "Markiert das Ende eines Slot-Arrays. Definiert als null."
 
 #: ../../c-api/slots.rst:220
 msgid "Nested slots array."
-msgstr ""
+msgstr "Verschachteltes Slot-Array."
 
 #: ../../c-api/slots.rst:222
 msgid ""
@@ -284,21 +392,33 @@ msgid ""
 "including the zero-ID terminator) will be treated as if they were inserted "
 "if the current slot array, at the point :c:macro:`!Py_slot_subslots` appears."
 msgstr ""
+"Der Wert (:c:member:`~PySlot.sl_ptr`) sollte auf ein Array von "
+":c:type:`PySlot`-Strukturen zeigen. Die Slots im Array (bis ausschließlich "
+"zum Endmarker mit der ID null) werden so behandelt, als wären sie an der "
+"Stelle, an der :c:macro:`!Py_slot_subslots` steht, in das aktuelle "
+"Slot-Array eingefügt."
 
 #: ../../c-api/slots.rst:228
 msgid ""
 "Slot nesting depth is limited to 5 levels. This restriction may be lifted in "
 "the future."
 msgstr ""
+"Die Verschachtelungstiefe von Slots ist auf 5 Ebenen begrenzt. Diese "
+"Einschränkung kann künftig aufgehoben werden."
 
 #: ../../c-api/slots.rst:235
 msgid ""
 "Reserved; will always be treated as an unknown slot ID. Defined as "
 "``UINT16_MAX`` (``0xFFFF``)."
 msgstr ""
+"Reserviert. Wird immer als unbekannte Slot-ID behandelt. Definiert als "
+"``UINT16_MAX`` (``0xFFFF``)."
 
 #: ../../c-api/slots.rst:238
 msgid ""
 "When used with the :c:macro:`PySlot_OPTIONAL` flag, defines a slot with no "
 "effect. Without the flag, processing a slot with this ID will fail."
 msgstr ""
+"Zusammen mit dem Flag :c:macro:`PySlot_OPTIONAL` definiert es einen Slot "
+"ohne Wirkung. Ohne das Flag schlägt die Verarbeitung eines Slots mit dieser "
+"ID fehl."

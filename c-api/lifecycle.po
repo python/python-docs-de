@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:33+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/lifecycle.rst:6
 msgid "Object Life Cycle"
-msgstr ""
+msgstr "Lebenszyklus von Objekten"
 
 #: ../../c-api/lifecycle.rst:8
 msgid ""
@@ -28,10 +30,14 @@ msgid ""
 "for the slots; instead, refer to the slot-specific documentation "
 "in :ref:`type-structs` for details about a particular slot."
 msgstr ""
+"Dieser Abschnitt erklärt, wie die Slots eines Typs während der Lebensdauer "
+"eines Objekts zusammenhängen. Er ist nicht als vollständige, maßgebliche "
+"Referenz der Slots gedacht. Einzelheiten zu einem bestimmten Slot findest du "
+"stattdessen in der slotspezifischen Dokumentation unter :ref:`type-structs`."
 
 #: ../../c-api/lifecycle.rst:15
 msgid "Life Events"
-msgstr ""
+msgstr "Ereignisse im Lebenszyklus"
 
 #: ../../c-api/lifecycle.rst:17
 msgid ""
@@ -40,22 +46,31 @@ msgid ""
 "occur after event *A* has occurred, with the arrow's label indicating the "
 "condition that must be true for *B* to occur after *A*."
 msgstr ""
+"Die folgende Abbildung zeigt die Reihenfolge der Ereignisse, die während der "
+"Lebensdauer eines Objekts auftreten können. Ein Pfeil von *A* nach *B* "
+"bedeutet, dass Ereignis *B* eintreten kann, nachdem Ereignis *A* eingetreten "
+"ist. Die Beschriftung des Pfeils gibt die Bedingung an, die erfüllt sein "
+"muss, damit *B* nach *A* eintreten kann."
 
 #: ../../c-api/lifecycle.rst:55
 msgid "Diagram showing events in an object's life.  Explained in detail below."
 msgstr ""
+"Diagramm der Ereignisse im Lebenszyklus eines Objekts. Ausführlich unten "
+"erklärt."
 
 #: ../../c-api/lifecycle.rst:63
 msgid "Explanation:"
-msgstr ""
+msgstr "Erklärung:"
 
 #: ../../c-api/lifecycle.rst:65
 msgid "When a new object is constructed by calling its type:"
-msgstr ""
+msgstr "Wenn ein neues Objekt durch Aufruf seines Typs erzeugt wird:"
 
 #: ../../c-api/lifecycle.rst:67
 msgid ":c:member:`~PyTypeObject.tp_new` is called to create a new object."
 msgstr ""
+":c:member:`~PyTypeObject.tp_new` wird aufgerufen, um ein neues Objekt zu "
+"erzeugen."
 
 #: ../../c-api/lifecycle.rst:68
 msgid ""
@@ -63,6 +78,9 @@ msgid ""
 "by :c:member:`~PyTypeObject.tp_new` to allocate the memory for the new "
 "object."
 msgstr ""
+":c:member:`~PyTypeObject.tp_alloc` wird direkt von "
+":c:member:`~PyTypeObject.tp_new` aufgerufen, um den Speicher für das neue "
+"Objekt zuzuweisen."
 
 #: ../../c-api/lifecycle.rst:71
 msgid ""
@@ -71,14 +89,20 @@ msgid ""
 "if desired. The :c:member:`!tp_init` call can also be skipped entirely, for "
 "example by Python code calling :py:meth:`~object.__new__`."
 msgstr ""
+":c:member:`~PyTypeObject.tp_init` initialisiert das neu erzeugte Objekt. "
+":c:member:`!tp_init` kann bei Bedarf erneut aufgerufen werden, um ein Objekt "
+"neu zu initialisieren. Der Aufruf von :c:member:`!tp_init` kann auch ganz "
+"übersprungen werden, zum Beispiel wenn Python-Code "
+":py:meth:`~object.__new__` aufruft."
 
 #: ../../c-api/lifecycle.rst:76
 msgid "After :c:member:`!tp_init` completes, the object is ready to use."
 msgstr ""
+"Nachdem :c:member:`!tp_init` abgeschlossen ist, ist das Objekt einsatzbereit."
 
 #: ../../c-api/lifecycle.rst:77
 msgid "Some time after the last reference to an object is removed:"
-msgstr ""
+msgstr "Einige Zeit nachdem die letzte Referenz auf ein Objekt entfernt wurde:"
 
 #: ../../c-api/lifecycle.rst:79
 msgid ""
@@ -88,6 +112,12 @@ msgid ""
 "it is deleted; use :c:func:`PyObject_CallFinalizerFromDealloc` to ensure "
 "that :c:member:`~PyTypeObject.tp_finalize` is always called."
 msgstr ""
+"Ist ein Objekt nicht als *finalisiert* markiert, kann es finalisiert werden, "
+"indem es als *finalisiert* markiert und seine Funktion "
+":c:member:`~PyTypeObject.tp_finalize` aufgerufen wird. Python finalisiert "
+"ein Objekt *nicht*, wenn die letzte Referenz darauf gelöscht wird. Verwende "
+":c:func:`PyObject_CallFinalizerFromDealloc`, um sicherzustellen, dass "
+":c:member:`~PyTypeObject.tp_finalize` immer aufgerufen wird."
 
 #: ../../c-api/lifecycle.rst:85
 msgid ""
@@ -95,6 +125,10 @@ msgid ""
 "might be called by the garbage collector to clear references held by the "
 "object.  It is *not* called when the object's reference count reaches zero."
 msgstr ""
+"Ist das Objekt als finalisiert markiert, kann der Garbage Collector "
+":c:member:`~PyTypeObject.tp_clear` aufrufen, um die vom Objekt gehaltenen "
+"Referenzen zu löschen. Es wird *nicht* aufgerufen, wenn der Referenzzähler "
+"des Objekts null erreicht."
 
 #: ../../c-api/lifecycle.rst:89
 msgid ""
@@ -102,6 +136,11 @@ msgid ""
 "avoid code duplication, :c:member:`~PyTypeObject.tp_dealloc` typically calls "
 "into :c:member:`~PyTypeObject.tp_clear` to free up the object's references."
 msgstr ""
+":c:member:`~PyTypeObject.tp_dealloc` wird aufgerufen, um das Objekt zu "
+"zerstören. Um doppelten Code zu vermeiden, ruft "
+":c:member:`~PyTypeObject.tp_dealloc` typischerweise "
+":c:member:`~PyTypeObject.tp_clear` auf, um die Referenzen des Objekts "
+"freizugeben."
 
 #: ../../c-api/lifecycle.rst:93
 msgid ""
@@ -110,6 +149,10 @@ msgid ""
 "to :c:func:`PyObject_Free` or :c:func:`PyObject_GC_Del` automatically as "
 "appropriate for the type) to deallocate the memory."
 msgstr ""
+"Wenn :c:member:`~PyTypeObject.tp_dealloc` die Zerstörung des Objekts "
+"abschließt, ruft es direkt :c:member:`~PyTypeObject.tp_free` auf "
+"(normalerweise automatisch passend zum Typ auf :c:func:`PyObject_Free` oder "
+":c:func:`PyObject_GC_Del` gesetzt), um den Speicher freizugeben."
 
 #: ../../c-api/lifecycle.rst:98
 msgid ""
@@ -126,6 +169,19 @@ msgid ""
 "remove the mark if the object does not support garbage collection; either or "
 "both of these behaviors may change in the future."
 msgstr ""
+"Die Funktion :c:member:`~PyTypeObject.tp_finalize` darf bei Bedarf eine "
+"Referenz auf das Objekt hinzufügen. Tut sie das, wird das Objekt "
+"*wiederbelebt*, wodurch seine anstehende Zerstörung verhindert wird. (Nur "
+":c:member:`!tp_finalize` darf ein Objekt wiederbeleben. "
+":c:member:`~PyTypeObject.tp_clear` und :c:member:`~PyTypeObject.tp_dealloc` "
+"können das nicht, ohne :c:member:`!tp_finalize` aufzurufen.) Das "
+"Wiederbeleben eines Objekts kann dazu führen, dass die Markierung "
+"*finalisiert* des Objekts entfernt wird, muss es aber nicht. Derzeit "
+"entfernt Python die Markierung *finalisiert* nicht von einem wiederbelebten "
+"Objekt, wenn es die Garbage Collection unterstützt (also das Flag "
+":c:macro:`Py_TPFLAGS_HAVE_GC` gesetzt ist), entfernt sie aber, wenn das "
+"Objekt die Garbage Collection nicht unterstützt. Eines oder beide dieser "
+"Verhaltensweisen können sich künftig ändern."
 
 #: ../../c-api/lifecycle.rst:111
 msgid ""
@@ -137,6 +193,13 @@ msgid ""
 "destruction.  See the :c:member:`~PyTypeObject.tp_dealloc` documentation for "
 "example code."
 msgstr ""
+":c:member:`~PyTypeObject.tp_dealloc` kann optional "
+":c:member:`~PyTypeObject.tp_finalize` über "
+":c:func:`PyObject_CallFinalizerFromDealloc` aufrufen, wenn es diesen Code "
+"zur Unterstützung der Objektzerstörung wiederverwenden möchte. Das wird "
+"empfohlen, weil es garantiert, dass :c:member:`!tp_finalize` immer vor der "
+"Zerstörung aufgerufen wird. Beispielcode findest du in der Dokumentation von "
+":c:member:`~PyTypeObject.tp_dealloc`."
 
 #: ../../c-api/lifecycle.rst:118
 msgid ""
@@ -147,6 +210,13 @@ msgid ""
 "one of the involved types), the objects remain indefinitely uncollectable "
 "(they \"leak\").  See :data:`gc.garbage`."
 msgstr ""
+"Ist das Objekt Teil eines :term:`zyklischen Isolats <cyclic isolate>` und "
+"gelingt es :c:member:`~PyTypeObject.tp_clear` entweder nicht, den "
+"Referenzzyklus aufzubrechen, oder wird das zyklische Isolat nicht erkannt "
+"(vielleicht wurde :func:`gc.disable` aufgerufen oder das Flag "
+":c:macro:`Py_TPFLAGS_HAVE_GC` wurde bei einem der beteiligten Typen "
+"fälschlich weggelassen), bleiben die Objekte unbegrenzt nicht einsammelbar "
+"(es entsteht ein „Speicherleck“). Siehe :data:`gc.garbage`."
 
 #: ../../c-api/lifecycle.rst:125
 msgid ""
@@ -155,6 +225,9 @@ msgid ""
 "in :c:member:`~PyTypeObject.tp_flags`), the following events are also "
 "possible:"
 msgstr ""
+"Ist das Objekt als die Garbage Collection unterstützend markiert (das Flag "
+":c:macro:`Py_TPFLAGS_HAVE_GC` ist in :c:member:`~PyTypeObject.tp_flags` "
+"gesetzt), sind außerdem folgende Ereignisse möglich:"
 
 #: ../../c-api/lifecycle.rst:129
 msgid ""
@@ -162,6 +235,9 @@ msgid ""
 "calls :c:member:`~PyTypeObject.tp_traverse` to identify :term:`cyclic "
 "isolates <cyclic isolate>`."
 msgstr ""
+"Der Garbage Collector ruft gelegentlich "
+":c:member:`~PyTypeObject.tp_traverse` auf, um :term:`zyklische Isolate "
+"<cyclic isolate>` zu erkennen."
 
 #: ../../c-api/lifecycle.rst:132
 msgid ""
@@ -171,6 +247,12 @@ msgid ""
 "repeats until the cyclic isolate doesn't exist or all of the objects have "
 "been finalized."
 msgstr ""
+"Entdeckt der Garbage Collector ein :term:`zyklisches Isolat <cyclic "
+"isolate>`, finalisiert er eines der Objekte in der Gruppe, indem er es als "
+"*finalisiert* markiert und seine Funktion "
+":c:member:`~PyTypeObject.tp_finalize` aufruft, falls es eine hat. Das "
+"wiederholt sich, bis das zyklische Isolat nicht mehr existiert oder alle "
+"Objekte finalisiert wurden."
 
 #: ../../c-api/lifecycle.rst:137
 msgid ""
@@ -180,6 +262,11 @@ msgid ""
 "(the reference cycle may still exist, but if it does the objects are no "
 "longer isolated)."
 msgstr ""
+":c:member:`~PyTypeObject.tp_finalize` darf das Objekt wiederbeleben, indem "
+"es eine Referenz von außerhalb des :term:`zyklischen Isolats <cyclic "
+"isolate>` hinzufügt. Durch die neue Referenz bildet die Gruppe von Objekten "
+"kein zyklisches Isolat mehr (der Referenzzyklus kann weiterhin bestehen, "
+"aber dann sind die Objekte nicht mehr isoliert)."
 
 #: ../../c-api/lifecycle.rst:142
 msgid ""
@@ -190,10 +277,17 @@ msgid ""
 "function.  This repeats as long as the cyclic isolate still exists and not "
 "all of the objects have been cleared."
 msgstr ""
+"Entdeckt der Garbage Collector ein :term:`zyklisches Isolat <cyclic "
+"isolate>` und sind alle Objekte in der Gruppe bereits als *finalisiert* "
+"markiert, löscht der Garbage Collector eines oder mehrere der noch nicht "
+"gelöschten Objekte in der Gruppe (möglicherweise nebenläufig), indem er "
+"jeweils deren Funktion :c:member:`~PyTypeObject.tp_clear` aufruft. Das "
+"wiederholt sich, solange das zyklische Isolat noch existiert und nicht alle "
+"Objekte gelöscht wurden."
 
 #: ../../c-api/lifecycle.rst:151
 msgid "Cyclic Isolate Destruction"
-msgstr ""
+msgstr "Zerstörung zyklischer Isolate"
 
 #: ../../c-api/lifecycle.rst:153
 msgid ""
@@ -205,6 +299,14 @@ msgid ""
 "because the objects are no longer isolated due to finalizer resurrection "
 "(see :c:member:`~PyTypeObject.tp_finalize`)."
 msgstr ""
+"Unten sind die Lebensphasen eines hypothetischen :term:`zyklischen Isolats "
+"<cyclic isolate>` aufgeführt, das weiterbesteht, nachdem jedes seiner "
+"Objekte finalisiert oder gelöscht wurde. Durchläuft ein zyklisches Isolat "
+"alle diese Phasen, ist das ein Speicherleck. Es sollte spätestens "
+"verschwinden, wenn alle Objekte gelöscht sind. Ein zyklisches Isolat kann "
+"verschwinden, weil entweder der Referenzzyklus aufgebrochen wird oder die "
+"Objekte durch Wiederbelebung im Finalisierer nicht mehr isoliert sind (siehe "
+":c:member:`~PyTypeObject.tp_finalize`)."
 
 #: ../../c-api/lifecycle.rst:161
 msgid ""
@@ -212,6 +314,9 @@ msgid ""
 "reachable state.  A reference cycle could exist, but an external reference "
 "means the objects are not yet isolated."
 msgstr ""
+"**Erreichbar** (noch kein zyklisches Isolat): Alle Objekte befinden sich in "
+"ihrem normalen, erreichbaren Zustand. Ein Referenzzyklus kann bestehen, aber "
+"eine externe Referenz bedeutet, dass die Objekte noch nicht isoliert sind."
 
 #: ../../c-api/lifecycle.rst:164
 msgid ""
@@ -222,6 +327,12 @@ msgid ""
 "some future run of the garbage collector (not necessarily the next run "
 "because the next run might not scan every object)."
 msgstr ""
+"**Unerreichbar, aber konsistent:** Die letzte Referenz von außerhalb der "
+"zyklischen Objektgruppe wurde entfernt, wodurch die Objekte isoliert werden "
+"(so entsteht ein zyklisches Isolat). Noch keines der Objekte der Gruppe "
+"wurde finalisiert oder gelöscht. Das zyklische Isolat bleibt in dieser Phase "
+"bis zu einem künftigen Lauf des Garbage Collectors (nicht unbedingt dem "
+"nächsten, da der nächste Lauf möglicherweise nicht jedes Objekt prüft)."
 
 #: ../../c-api/lifecycle.rst:170
 msgid ""
@@ -233,12 +344,22 @@ msgid ""
 "it, and a non-finalized object must be able to tolerate the finalization of "
 "an arbitrary subset of its referents."
 msgstr ""
+"**Gemischt finalisiert und nicht finalisiert:** Objekte in einem zyklischen "
+"Isolat werden einzeln nacheinander finalisiert. Es gibt also eine "
+"Zeitspanne, in der das zyklische Isolat aus einer Mischung finalisierter und "
+"nicht finalisierter Objekte besteht. Die Reihenfolge der Finalisierung ist "
+"nicht festgelegt und kann daher zufällig erscheinen. Ein finalisiertes "
+"Objekt muss sich vernünftig verhalten, wenn nicht finalisierte Objekte mit "
+"ihm interagieren, und ein nicht finalisiertes Objekt muss die Finalisierung "
+"einer beliebigen Teilmenge der Objekte vertragen, auf die es verweist."
 
 #: ../../c-api/lifecycle.rst:177
 msgid ""
 "**All finalized:** All objects in a cyclic isolate are finalized before any "
 "of them are cleared."
 msgstr ""
+"**Alle finalisiert:** Alle Objekte in einem zyklischen Isolat werden "
+"finalisiert, bevor eines von ihnen gelöscht wird."
 
 #: ../../c-api/lifecycle.rst:179
 msgid ""
@@ -247,6 +368,11 @@ msgid ""
 "before others.  A finalized object must be able to tolerate the clearing of "
 "a subset of its referents.  :pep:`442` calls this stage \"cyclic trash\"."
 msgstr ""
+"**Gemischt finalisiert und gelöscht:** Die Objekte können nacheinander oder "
+"nebenläufig gelöscht werden (aber mit gehaltenem :term:`GIL`). In beiden "
+"Fällen sind manche früher fertig als andere. Ein finalisiertes Objekt muss "
+"das Löschen einer Teilmenge der Objekte vertragen, auf die es verweist. "
+":pep:`442` nennt diese Phase „zyklischen Müll“ (cyclic trash)."
 
 #: ../../c-api/lifecycle.rst:183
 msgid ""
@@ -257,6 +383,12 @@ msgid ""
 "of the participating objects have failed to break the reference cycle as "
 "required."
 msgstr ""
+"**Speicherleck:** Existiert ein zyklisches Isolat noch, nachdem alle Objekte "
+"der Gruppe finalisiert und gelöscht wurden, bleiben die Objekte unbegrenzt "
+"nicht einsammelbar (siehe :data:`gc.garbage`). Erreicht ein zyklisches "
+"Isolat diese Phase, ist das ein Fehler – es bedeutet, dass es den "
+":c:member:`~PyTypeObject.tp_clear`-Methoden der beteiligten Objekte nicht "
+"wie erforderlich gelungen ist, den Referenzzyklus aufzubrechen."
 
 #: ../../c-api/lifecycle.rst:190
 msgid ""
@@ -270,6 +402,16 @@ msgid ""
 "then :c:member:`~PyTypeObject.tp_dealloc` is called to complete the "
 "destruction."
 msgstr ""
+"Gäbe es :c:member:`~PyTypeObject.tp_clear` nicht, hätte Python keine "
+"Möglichkeit, einen Referenzzyklus sicher aufzubrechen. Das bloße Zerstören "
+"eines Objekts in einem zyklischen Isolat würde einen hängenden Zeiger "
+"hinterlassen und undefiniertes Verhalten auslösen, wenn ein Objekt, das auf "
+"das zerstörte Objekt verweist, selbst zerstört wird. Der Löschschritt macht "
+"die Objektzerstörung zu einem zweiphasigen Vorgang: Zuerst wird "
+":c:member:`~PyTypeObject.tp_clear` aufgerufen, um die Objekte so weit "
+"teilweise zu zerstören, dass sie voneinander gelöst sind, dann wird "
+":c:member:`~PyTypeObject.tp_dealloc` aufgerufen, um die Zerstörung "
+"abzuschließen."
 
 #: ../../c-api/lifecycle.rst:199
 msgid ""
@@ -282,6 +424,14 @@ msgid ""
 "with :c:member:`~PyTypeObject.tp_clear` (if called) and concludes "
 "with :c:member:`~PyTypeObject.tp_dealloc`."
 msgstr ""
+"Anders als das Löschen ist die Finalisierung keine Phase der Zerstörung. Ein "
+"finalisiertes Objekt muss sich weiterhin korrekt verhalten und seine "
+"Entwurfsverträge erfüllen. Der Finalisierer eines Objekts darf beliebigen "
+"Python-Code ausführen und sogar die bevorstehende Zerstörung verhindern, "
+"indem er eine Referenz hinzufügt. Mit der Zerstörung hängt der Finalisierer "
+"nur über die Aufrufreihenfolge zusammen – wenn er läuft, läuft er vor der "
+"Zerstörung, die mit :c:member:`~PyTypeObject.tp_clear` beginnt (falls "
+"aufgerufen) und mit :c:member:`~PyTypeObject.tp_dealloc` endet."
 
 #: ../../c-api/lifecycle.rst:207
 msgid ""
@@ -294,28 +444,45 @@ msgid ""
 "with cleared objects; non-finalized objects are guaranteed to interact with "
 "only non-cleared (but potentially finalized) objects."
 msgstr ""
+"Der Finalisierungsschritt ist nicht nötig, um die Objekte in einem "
+"zyklischen Isolat sicher zurückzugewinnen, aber er erleichtert den Entwurf "
+"von Typen, die sich beim Löschen von Objekten vernünftig verhalten. Das "
+"Löschen eines Objekts kann es zwangsläufig in einem kaputten, teilweise "
+"zerstörten Zustand hinterlassen – es kann unsicher sein, Methoden des "
+"gelöschten Objekts aufzurufen oder auf seine Attribute zuzugreifen. Mit der "
+"Finalisierung können nur finalisierte Objekte mit gelöschten Objekten "
+"interagieren. Nicht finalisierte Objekte interagieren garantiert nur mit "
+"nicht gelöschten (aber möglicherweise finalisierten) Objekten."
 
 #: ../../c-api/lifecycle.rst:216
 msgid "To summarize the possible interactions:"
-msgstr ""
+msgstr "Die möglichen Interaktionen zusammengefasst:"
 
 #: ../../c-api/lifecycle.rst:218
 msgid ""
 "A non-finalized object might have references to or from non-finalized and "
 "finalized objects, but not to or from cleared objects."
 msgstr ""
+"Ein nicht finalisiertes Objekt kann Referenzen auf oder von nicht "
+"finalisierten und finalisierten Objekten haben, aber nicht auf oder von "
+"gelöschten Objekten."
 
 #: ../../c-api/lifecycle.rst:220
 msgid ""
 "A finalized object might have references to or from non-finalized, "
 "finalized, and cleared objects."
 msgstr ""
+"Ein finalisiertes Objekt kann Referenzen auf oder von nicht finalisierten, "
+"finalisierten und gelöschten Objekten haben."
 
 #: ../../c-api/lifecycle.rst:222
 msgid ""
 "A cleared object might have references to or from finalized and cleared "
 "objects, but not to or from non-finalized objects."
 msgstr ""
+"Ein gelöschtes Objekt kann Referenzen auf oder von finalisierten und "
+"gelöschten Objekten haben, aber nicht auf oder von nicht finalisierten "
+"Objekten."
 
 #: ../../c-api/lifecycle.rst:225
 msgid ""
@@ -330,14 +497,26 @@ msgid ""
 "and :c:member:`~PyTypeObject.tp_clear` as needed to destroy a cyclic "
 "isolate; this may change in a future version."
 msgstr ""
+"Ohne Referenzzyklen kann ein Objekt einfach zerstört werden, sobald seine "
+"letzte Referenz gelöscht ist. Die Schritte Finalisierung und Löschen sind "
+"dann nicht nötig, um unbenutzte Objekte sicher zurückzugewinnen. Dennoch "
+"kann es sinnvoll sein, :c:member:`~PyTypeObject.tp_finalize` und "
+":c:member:`~PyTypeObject.tp_clear` vor der Zerstörung automatisch "
+"aufzurufen, weil der Entwurf von Typen einfacher wird, wenn alle Objekte "
+"immer dieselbe Abfolge von Ereignissen durchlaufen, unabhängig davon, ob sie "
+"Teil eines zyklischen Isolats waren. Python ruft "
+":c:member:`~PyTypeObject.tp_finalize` und :c:member:`~PyTypeObject.tp_clear` "
+"derzeit nur bei Bedarf auf, um ein zyklisches Isolat zu zerstören. Das kann "
+"sich in einer künftigen Version ändern."
 
 #: ../../c-api/lifecycle.rst:237
 msgid "Functions"
-msgstr ""
+msgstr "Funktionen"
 
 #: ../../c-api/lifecycle.rst:239
 msgid "To allocate and free memory, see :ref:`allocating-objects`."
 msgstr ""
+"Zum Zuweisen und Freigeben von Speicher siehe :ref:`allocating-objects`."
 
 #: ../../c-api/lifecycle.rst:244
 msgid ""
@@ -349,6 +528,14 @@ msgid ""
 "collection (i.e., the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set); this may "
 "change in the future."
 msgstr ""
+"Finalisiert das Objekt wie in :c:member:`~PyTypeObject.tp_finalize` "
+"beschrieben. Rufe diese Funktion (oder "
+":c:func:`PyObject_CallFinalizerFromDealloc`) auf, statt "
+":c:member:`~PyTypeObject.tp_finalize` direkt aufzurufen, weil diese Funktion "
+"mehrfache Aufrufe von :c:member:`!tp_finalize` zusammenfassen kann. Derzeit "
+"werden Aufrufe nur zusammengefasst, wenn der Typ die Garbage Collection "
+"unterstützt (also das Flag :c:macro:`Py_TPFLAGS_HAVE_GC` gesetzt ist). Das "
+"kann sich künftig ändern."
 
 #: ../../c-api/lifecycle.rst:257
 msgid ""
@@ -359,7 +546,13 @@ msgid ""
 "should happen.  Otherwise, this function returns 0 and destruction can "
 "continue normally."
 msgstr ""
+"Wie :c:func:`PyObject_CallFinalizer`, aber zum Aufruf am Anfang des "
+"Destruktors des Objekts (:c:member:`~PyTypeObject.tp_dealloc`) gedacht. Es "
+"darf keine Referenzen auf das Objekt geben. Belebt der Finalisierer des "
+"Objekts das Objekt wieder, gibt diese Funktion -1 zurück, und es sollte "
+"keine weitere Zerstörung erfolgen. Andernfalls gibt diese Funktion 0 zurück, "
+"und die Zerstörung kann normal fortgesetzt werden."
 
 #: ../../c-api/lifecycle.rst:268
 msgid ":c:member:`~PyTypeObject.tp_dealloc` for example code."
-msgstr ""
+msgstr ":c:member:`~PyTypeObject.tp_dealloc` für Beispielcode."

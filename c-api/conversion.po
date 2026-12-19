@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:31+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,11 +21,13 @@ msgstr ""
 
 #: ../../c-api/conversion.rst:6
 msgid "String conversion and formatting"
-msgstr ""
+msgstr "String-Umwandlung und -Formatierung"
 
 #: ../../c-api/conversion.rst:8
 msgid "Functions for number conversion and formatted string output."
 msgstr ""
+"Funktionen zur Umwandlung von Zahlen und zur formatierten Ausgabe von "
+"Strings."
 
 #: ../../c-api/conversion.rst:13
 msgid ""
@@ -31,6 +35,9 @@ msgid ""
 "*format* and the extra arguments. See the Unix man "
 "page :manpage:`snprintf(3)`."
 msgstr ""
+"Gibt höchstens *size* Bytes gemäß dem Formatstring *format* und den "
+"zusätzlichen Argumenten in *str* aus. Siehe die Unix-Manpage "
+":manpage:`snprintf(3)`."
 
 #: ../../c-api/conversion.rst:19
 msgid ""
@@ -38,6 +45,9 @@ msgid ""
 "*format* and the variable argument list *va*. Unix man "
 "page :manpage:`vsnprintf(3)`."
 msgstr ""
+"Gibt höchstens *size* Bytes gemäß dem Formatstring *format* und der "
+"variablen Argumentliste *va* in *str* aus. Unix-Manpage "
+":manpage:`vsnprintf(3)`."
 
 #: ../../c-api/conversion.rst:23
 msgid ""
@@ -46,6 +56,10 @@ msgid ""
 "is to guarantee consistent behavior in corner cases, which the Standard C "
 "functions do not."
 msgstr ""
+":c:func:`PyOS_snprintf` und :c:func:`PyOS_vsnprintf` umhüllen die Funktionen "
+":c:func:`snprintf` und :c:func:`vsnprintf` der C-Standardbibliothek. Ihr "
+"Zweck ist, in Grenzfällen ein einheitliches Verhalten zu garantieren, was "
+"die Standard-C-Funktionen nicht tun."
 
 #: ../../c-api/conversion.rst:28
 msgid ""
@@ -56,11 +70,18 @@ msgid ""
 "equivalent to the C99 ``n = snprintf(NULL, 0, ...)`` which would determine "
 "the necessary buffer size."
 msgstr ""
+"Die Wrapper stellen sicher, dass ``str[size-1]`` bei der Rückkehr immer "
+"``'\\0'`` ist. Sie schreiben nie mehr als *size* Bytes (einschließlich des "
+"abschließenden ``'\\0'``) in str. Beide Funktionen setzen ``str != NULL``, "
+"``size > 0``, ``format != NULL`` und ``size < INT_MAX`` voraus. Das "
+"bedeutet, dass es keine Entsprechung zu ``n = snprintf(NULL, 0, ...)`` aus "
+"C99 gibt, mit dem sich die nötige Puffergröße ermitteln ließe."
 
 #: ../../c-api/conversion.rst:34
 msgid ""
 "The return value (*rv*) for these functions should be interpreted as follows:"
 msgstr ""
+"Der Rückgabewert (*rv*) dieser Funktionen ist wie folgt zu interpretieren:"
 
 #: ../../c-api/conversion.rst:36
 msgid ""
@@ -68,6 +89,9 @@ msgid ""
 "characters were written to *str* (excluding the trailing ``'\\0'`` byte at "
 "``str[rv]``)."
 msgstr ""
+"Bei ``0 <= rv < size`` war die Ausgabeumwandlung erfolgreich, und es wurden "
+"*rv* Zeichen in *str* geschrieben (ohne das abschließende ``'\\0'``-Byte bei "
+"``str[rv]``)."
 
 #: ../../c-api/conversion.rst:40
 msgid ""
@@ -75,6 +99,9 @@ msgid ""
 "``rv + 1`` bytes would have been needed to succeed. ``str[size-1]`` is "
 "``'\\0'`` in this case."
 msgstr ""
+"Bei ``rv >= size`` wurde die Ausgabeumwandlung abgeschnitten, und für einen "
+"Erfolg wäre ein Puffer mit ``rv + 1`` Bytes nötig gewesen. ``str[size-1]`` "
+"ist in diesem Fall ``'\\0'``."
 
 #: ../../c-api/conversion.rst:44
 msgid ""
@@ -82,12 +109,17 @@ msgid ""
 "``'\\0'`` in this case too, but the rest of *str* is undefined. The exact "
 "cause of the error depends on the underlying platform."
 msgstr ""
+"Bei ``rv < 0`` ist die Ausgabeumwandlung fehlgeschlagen, und ``str[size-1]`` "
+"ist auch in diesem Fall ``'\\0'``, der Rest von *str* ist aber undefiniert. "
+"Die genaue Fehlerursache hängt von der zugrunde liegenden Plattform ab."
 
 #: ../../c-api/conversion.rst:49
 msgid ""
 "The following functions provide locale-independent string to number "
 "conversions."
 msgstr ""
+"Die folgenden Funktionen bieten von der Locale unabhängige Umwandlungen von "
+"Strings in Zahlen."
 
 #: ../../c-api/conversion.rst:53
 msgid ""
@@ -95,6 +127,9 @@ msgid ""
 "long` value according to the given ``base``, which must be between ``2`` and "
 "``36`` inclusive, or be the special value ``0``."
 msgstr ""
+"Wandelt den Anfang des Strings in ``str`` gemäß der angegebenen ``base`` in "
+"einen :c:expr:`unsigned long`-Wert um. ``base`` muss zwischen ``2`` und "
+"``36`` (einschließlich) liegen oder der Sonderwert ``0`` sein."
 
 #: ../../c-api/conversion.rst:57
 msgid ""
@@ -104,6 +139,12 @@ msgid ""
 "(inclusive).  If ``ptr`` is non-``NULL`` it will contain a pointer to the "
 "end of the scan."
 msgstr ""
+"Führende Leerzeichen und Groß-/Kleinschreibung werden ignoriert. Ist "
+"``base`` null, wird nach einem führenden ``0b``, ``0o`` oder ``0x`` gesucht, "
+"um die Basis zu bestimmen. Fehlen diese, wird standardmäßig ``10`` "
+"verwendet. Die Basis muss 0 sein oder zwischen 2 und 36 (einschließlich) "
+"liegen. Ist ``ptr`` nicht ``NULL``, enthält es einen Zeiger auf das Ende des "
+"eingelesenen Bereichs."
 
 #: ../../c-api/conversion.rst:63
 msgid ""
@@ -112,10 +153,14 @@ msgid ""
 "and :c:macro:`!ULONG_MAX` is returned.  If no conversion can be performed, "
 "``0`` is returned."
 msgstr ""
+"Liegt der umgewandelte Wert außerhalb des Bereichs des entsprechenden "
+"Rückgabetyps, tritt ein Bereichsfehler auf (:c:data:`errno` wird auf "
+":c:macro:`!ERANGE` gesetzt), und :c:macro:`!ULONG_MAX` wird zurückgegeben. "
+"Ist keine Umwandlung möglich, wird ``0`` zurückgegeben."
 
 #: ../../c-api/conversion.rst:68
 msgid "See also the Unix man page :manpage:`strtoul(3)`."
-msgstr ""
+msgstr "Siehe auch die Unix-Manpage :manpage:`strtoul(3)`."
 
 #: ../../c-api/conversion.rst:75
 msgid ""
@@ -123,16 +168,21 @@ msgid ""
 "according to the given ``base``, which must be between ``2`` and ``36`` "
 "inclusive, or be the special value ``0``."
 msgstr ""
+"Wandelt den Anfang des Strings in ``str`` gemäß der angegebenen ``base`` in "
+"einen :c:expr:`long`-Wert um. ``base`` muss zwischen ``2`` und ``36`` "
+"(einschließlich) liegen oder der Sonderwert ``0`` sein."
 
 #: ../../c-api/conversion.rst:79
 msgid ""
 "Same as :c:func:`PyOS_strtoul`, but return a :c:expr:`long` value instead "
 "and :c:macro:`LONG_MAX` on overflows."
 msgstr ""
+"Wie :c:func:`PyOS_strtoul`, gibt aber stattdessen einen :c:expr:`long`-Wert "
+"zurück und bei Überläufen :c:macro:`LONG_MAX`."
 
 #: ../../c-api/conversion.rst:82
 msgid "See also the Unix man page :manpage:`strtol(3)`."
-msgstr ""
+msgstr "Siehe auch die Unix-Manpage :manpage:`strtol(3)`."
 
 #: ../../c-api/conversion.rst:89
 msgid ""
@@ -142,6 +192,11 @@ msgid ""
 "have leading or trailing whitespace. The conversion is independent of the "
 "current locale."
 msgstr ""
+"Wandelt einen String ``s`` in ein :c:expr:`double` um und löst bei einem "
+"Fehler eine Python-Ausnahme aus. Die Menge der akzeptierten Strings "
+"entspricht der Menge der Strings, die der Python-Konstruktor :func:`float` "
+"akzeptiert, außer dass ``s`` keine führenden oder nachgestellten Leerzeichen "
+"haben darf. Die Umwandlung ist unabhängig von der aktuellen Locale."
 
 #: ../../c-api/conversion.rst:95
 msgid ""
@@ -149,6 +204,9 @@ msgid ""
 "Raise :exc:`ValueError` and return ``-1.0`` if the string is not a valid "
 "representation of a floating-point number."
 msgstr ""
+"Ist ``endptr`` ``NULL``, wird der ganze String umgewandelt. Löst "
+":exc:`ValueError` aus und gibt ``-1.0`` zurück, wenn der String keine "
+"gültige Darstellung einer Gleitkommazahl ist."
 
 #: ../../c-api/conversion.rst:99
 msgid ""
@@ -158,6 +216,11 @@ msgid ""
 "number, set ``*endptr`` to point to the beginning of the string, raise "
 "ValueError, and return ``-1.0``."
 msgstr ""
+"Ist endptr nicht ``NULL``, wird so viel wie möglich vom String umgewandelt "
+"und ``*endptr`` so gesetzt, dass es auf das erste nicht umgewandelte Zeichen "
+"zeigt. Ist kein Anfangsstück des Strings eine gültige Darstellung einer "
+"Gleitkommazahl, wird ``*endptr`` auf den Anfang des Strings gesetzt, "
+"ValueError ausgelöst und ``-1.0`` zurückgegeben."
 
 #: ../../c-api/conversion.rst:106
 msgid ""
@@ -169,18 +232,31 @@ msgid ""
 "exception and return ``-1.0``.  In both cases, set ``*endptr`` to point to "
 "the first character after the converted value."
 msgstr ""
+"Stellt ``s`` einen Wert dar, der zu groß ist, um in einer Gleitkommazahl "
+"gespeichert zu werden (auf vielen Plattformen ist zum Beispiel ``\"1e500\"`` "
+"ein solcher String), wird bei ``overflow_exception`` gleich ``NULL`` "
+":c:macro:`!INFINITY` (mit passendem Vorzeichen) zurückgegeben, ohne eine "
+"Ausnahme zu setzen. Andernfalls muss ``overflow_exception`` auf ein "
+"Python-Ausnahmeobjekt zeigen. Diese Ausnahme wird dann ausgelöst und "
+"``-1.0`` zurückgegeben. In beiden Fällen wird ``*endptr`` so gesetzt, dass "
+"es auf das erste Zeichen nach dem umgewandelten Wert zeigt."
 
 #: ../../c-api/conversion.rst:114
 msgid ""
 "If any other error occurs during the conversion (for example an out-of-"
 "memory error), set the appropriate Python exception and return ``-1.0``."
 msgstr ""
+"Tritt während der Umwandlung ein anderer Fehler auf (zum Beispiel "
+"Speichermangel), wird die passende Python-Ausnahme gesetzt und ``-1.0`` "
+"zurückgegeben."
 
 #: ../../c-api/conversion.rst:123
 msgid ""
 "Convert a :c:expr:`double` *val* to a string using supplied *format_code*, "
 "*precision*, and *flags*."
 msgstr ""
+"Wandelt ein :c:expr:`double` *val* mit den angegebenen Werten für "
+"*format_code*, *precision* und *flags* in einen String um."
 
 #: ../../c-api/conversion.rst:126
 msgid ""
@@ -188,56 +264,69 @@ msgid ""
 "``'G'`` or ``'r'``.  For ``'r'``, the supplied *precision* must be 0 and is "
 "ignored.  The ``'r'`` format code specifies the standard :func:`repr` format."
 msgstr ""
+"*format_code* muss ``'e'``, ``'E'``, ``'f'``, ``'F'``, ``'g'``, ``'G'`` oder "
+"``'r'`` sein. Bei ``'r'`` muss die angegebene *precision* 0 sein und wird "
+"ignoriert. Der Formatcode ``'r'`` gibt das Standardformat von :func:`repr` "
+"an."
 
 #: ../../c-api/conversion.rst:131
 msgid "*flags* can be zero or more of the following values or-ed together:"
 msgstr ""
+"*flags* kann null oder mehr der folgenden Werte sein, mit ODER verknüpft:"
 
 #: ../../c-api/conversion.rst:137
 msgid ""
 "Always precede the returned string with a sign character, even if *val* is "
 "non-negative."
 msgstr ""
+"Dem zurückgegebenen String immer ein Vorzeichen voranstellen, auch wenn "
+"*val* nicht negativ ist."
 
 #: ../../c-api/conversion.rst:142
 msgid "Ensure that the returned string will not look like an integer."
 msgstr ""
+"Sicherstellen, dass der zurückgegebene String nicht wie eine Ganzzahl "
+"aussieht."
 
 #: ../../c-api/conversion.rst:146
 msgid ""
 "Apply \"alternate\" formatting rules. See the documentation for "
 "the :c:func:`PyOS_snprintf` ``'#'`` specifier for details."
 msgstr ""
+"„Alternative“ Formatierungsregeln anwenden. Einzelheiten findest du in der "
+"Dokumentation des Spezifizierers ``'#'`` von :c:func:`PyOS_snprintf`."
 
 #: ../../c-api/conversion.rst:152
 msgid "Negative zero is converted to positive zero."
-msgstr ""
+msgstr "Negative Null wird in positive Null umgewandelt."
 
 #: ../../c-api/conversion.rst:156
 msgid ""
 "If *ptype* is non-``NULL``, then the value it points to will be set to one "
 "of the following constants depending on the type of *val*:"
 msgstr ""
+"Ist *ptype* nicht ``NULL``, wird der Wert, auf den es zeigt, je nach Typ von "
+"*val* auf eine der folgenden Konstanten gesetzt:"
 
 #: ../../c-api/conversion.rst:163
 msgid "*\\*ptype*"
-msgstr ""
+msgstr "*\\*ptype*"
 
 #: ../../c-api/conversion.rst:164
 msgid "type of *val*"
-msgstr ""
+msgstr "Typ von *val*"
 
 #: ../../c-api/conversion.rst:166
 msgid "finite number"
-msgstr ""
+msgstr "endliche Zahl"
 
 #: ../../c-api/conversion.rst:168
 msgid "infinite number"
-msgstr ""
+msgstr "unendliche Zahl"
 
 #: ../../c-api/conversion.rst:170
 msgid "not a number"
-msgstr ""
+msgstr "keine Zahl (NaN)"
 
 #: ../../c-api/conversion.rst:172
 msgid ""
@@ -245,6 +334,10 @@ msgid ""
 "``NULL`` if the conversion failed. The caller is responsible for freeing the "
 "returned string by calling :c:func:`PyMem_Free`."
 msgstr ""
+"Der Rückgabewert ist ein Zeiger auf *buffer* mit dem umgewandelten String "
+"oder ``NULL``, wenn die Umwandlung fehlgeschlagen ist. Der Aufrufer ist "
+"dafür verantwortlich, den zurückgegebenen String durch Aufruf von "
+":c:func:`PyMem_Free` freizugeben."
 
 #: ../../c-api/conversion.rst:182
 msgid ""
@@ -252,12 +345,19 @@ msgid ""
 "identically to :c:func:`!strcmp` and :c:func:`!strncmp` (respectively), "
 "except that they ignore the case of ASCII characters."
 msgstr ""
+"Vergleich von Strings ohne Berücksichtigung der Groß-/Kleinschreibung. Diese "
+"Funktionen arbeiten fast genauso wie :c:func:`!strcmp` bzw. "
+":c:func:`!strncmp`, ignorieren aber die Groß-/Kleinschreibung von "
+"ASCII-Zeichen."
 
 #: ../../c-api/conversion.rst:186
 msgid ""
 "Return ``0`` if the strings are equal, a negative value if *str1* sorts "
 "lexicographically before *str2*, or a positive value if it sorts after."
 msgstr ""
+"Gibt ``0`` zurück, wenn die Strings gleich sind, einen negativen Wert, wenn "
+"*str1* lexikografisch vor *str2* einsortiert wird, oder einen positiven "
+"Wert, wenn es danach einsortiert wird."
 
 #: ../../c-api/conversion.rst:189
 msgid ""
@@ -265,30 +365,38 @@ msgid ""
 "For :c:func:`!PyOS_mystrnicmp`, the *size* argument gives the maximum size "
 "of the string, as if NUL was present at the index given by *size*."
 msgstr ""
+"In den Argumenten *str1* und *str2* markiert ein NUL-Byte das Ende des "
+"Strings. Bei :c:func:`!PyOS_mystrnicmp` gibt das Argument *size* die "
+"maximale Größe des Strings an, als stünde an dem durch *size* angegebenen "
+"Index ein NUL."
 
 #: ../../c-api/conversion.rst:193
 msgid "These functions do not use the locale."
-msgstr ""
+msgstr "Diese Funktionen verwenden die Locale nicht."
 
 #: ../../c-api/conversion.rst:199
 msgid "Case insensitive comparison of strings."
-msgstr ""
+msgstr "Vergleich von Strings ohne Berücksichtigung der Groß-/Kleinschreibung."
 
 #: ../../c-api/conversion.rst:201
 msgid ""
 "On Windows, these are aliases of :c:func:`!stricmp` and :c:func:`!strnicmp`, "
 "respectively."
 msgstr ""
+"Unter Windows sind sie Aliase für :c:func:`!stricmp` bzw. "
+":c:func:`!strnicmp`."
 
 #: ../../c-api/conversion.rst:204
 msgid ""
 "On other platforms, they are aliases of :c:func:`PyOS_mystricmp` "
 "and :c:func:`PyOS_mystrnicmp`, respectively."
 msgstr ""
+"Auf anderen Plattformen sind sie Aliase für :c:func:`PyOS_mystricmp` bzw. "
+":c:func:`PyOS_mystrnicmp`."
 
 #: ../../c-api/conversion.rst:209
 msgid "Character classification and conversion"
-msgstr ""
+msgstr "Zeichenklassifizierung und -umwandlung"
 
 #: ../../c-api/conversion.rst:211
 msgid ""
@@ -296,62 +404,82 @@ msgid ""
 "library ``ctype.h``) character classification and conversion. The argument "
 "must be a signed or unsigned :c:expr:`char`."
 msgstr ""
+"Die folgenden Makros bieten eine von der Locale unabhängige (anders als "
+"``ctype.h`` der C-Standardbibliothek) Klassifizierung und Umwandlung von "
+"Zeichen. Das Argument muss ein vorzeichenbehaftetes oder vorzeichenloses "
+":c:expr:`char` sein."
 
 #: ../../c-api/conversion.rst:218
 msgid "Return true if the character *c* is an alphanumeric character."
 msgstr ""
+"Gibt wahr zurück, wenn das Zeichen *c* ein alphanumerisches Zeichen ist."
 
 #: ../../c-api/conversion.rst:223
 msgid ""
 "Return true if the character *c* is an alphabetic character (``a-z`` and ``A-"
 "Z``)."
 msgstr ""
+"Gibt wahr zurück, wenn das Zeichen *c* ein Buchstabe ist (``a-z`` und "
+"``A-Z``)."
 
 #: ../../c-api/conversion.rst:228
 msgid "Return true if the character *c* is a decimal digit (``0-9``)."
 msgstr ""
+"Gibt wahr zurück, wenn das Zeichen *c* eine Dezimalziffer ist (``0-9``)."
 
 #: ../../c-api/conversion.rst:233
 msgid "Return true if the character *c* is a lowercase ASCII letter (``a-z``)."
 msgstr ""
+"Gibt wahr zurück, wenn das Zeichen *c* ein ASCII-Kleinbuchstabe ist "
+"(``a-z``)."
 
 #: ../../c-api/conversion.rst:238
 msgid ""
 "Return true if the character *c* is an uppercase ASCII letter (``A-Z``)."
 msgstr ""
+"Gibt wahr zurück, wenn das Zeichen *c* ein ASCII-Großbuchstabe ist (``A-Z``)."
 
 #: ../../c-api/conversion.rst:243
 msgid ""
 "Return true if the character *c* is a whitespace character (space, tab, "
 "carriage return, newline, vertical tab, or form feed)."
 msgstr ""
+"Gibt wahr zurück, wenn das Zeichen *c* ein Leerraumzeichen ist (Leerzeichen, "
+"Tabulator, Wagenrücklauf, Zeilenumbruch, vertikaler Tabulator oder "
+"Seitenvorschub)."
 
 #: ../../c-api/conversion.rst:249
 msgid ""
 "Return true if the character *c* is a hexadecimal digit (``0-9``, ``a-f``, "
 "and ``A-F``)."
 msgstr ""
+"Gibt wahr zurück, wenn das Zeichen *c* eine Hexadezimalziffer ist (``0-9``, "
+"``a-f`` und ``A-F``)."
 
 #: ../../c-api/conversion.rst:255
 msgid "Return the lowercase equivalent of the character *c*."
-msgstr ""
+msgstr "Gibt die Kleinbuchstaben-Entsprechung des Zeichens *c* zurück."
 
 #: ../../c-api/conversion.rst:260
 msgid "Return the uppercase equivalent of the character *c*."
-msgstr ""
+msgstr "Gibt die Großbuchstaben-Entsprechung des Zeichens *c* zurück."
 
 #: ../../c-api/conversion.rst:264
 msgid "Bit masks"
-msgstr ""
+msgstr "Bitmasken"
 
 #: ../../c-api/conversion.rst:266
 msgid ""
 "The following constants are bit masks used by the character classification "
 "macros above:"
 msgstr ""
+"Die folgenden Konstanten sind Bitmasken, die von den obigen Makros zur "
+"Zeichenklassifizierung verwendet werden:"
 
 #: ../../c-api/conversion.rst:277
 msgid ""
 "Values used internally by the ``Py_IS*`` classification macros above. "
 "Exposed for backwards compatibility only."
 msgstr ""
+"Werte, die intern von den obigen Klassifizierungsmakros ``Py_IS*`` verwendet "
+"werden. Nur aus Gründen der Abwärtskompatibilität verfügbar."

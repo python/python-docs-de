@@ -1,16 +1,18 @@
-# German translations for Python package.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# Automatically generated, 2026.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-28 03:11+0000\n"
-"PO-Revision-Date: 2026-09-23 06:17+0000\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-19 22:25+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/tls.rst:6
 msgid "Thread-local storage support"
-msgstr ""
+msgstr "Unterstützung für Thread-lokalen Speicher"
 
 #: ../../c-api/tls.rst:8
 msgid ""
@@ -30,18 +32,30 @@ msgid ""
 "use a thread key and functions to associate a :c:expr:`void*` value per "
 "thread."
 msgstr ""
+"Der Python-Interpreter bietet Unterstützung auf niedriger Ebene für "
+"Thread-lokalen Speicher (TLS), die die zugrunde liegende native "
+"TLS-Implementierung umhüllt, um die Python-API für Thread-lokalen Speicher "
+"(:class:`threading.local`) zu unterstützen. Die C-APIs von CPython ähneln "
+"denen von pthreads und Windows: Mit einem Thread-Schlüssel und Funktionen "
+"wird jedem Thread ein :c:expr:`void*`-Wert zugeordnet."
 
 #: ../../c-api/tls.rst:15
 msgid ""
 "A :term:`thread state` does *not* need to be :term:`attached <attached "
 "thread state>` when calling these functions; they supply their own locking."
 msgstr ""
+"Beim Aufruf dieser Funktionen muss *kein* :term:`Thread-Zustand <thread "
+"state>` :term:`angehängt <attached thread state>` sein. Sie bringen ihre "
+"eigene Sperrung mit."
 
 #: ../../c-api/tls.rst:18
 msgid ""
 "Note that :file:`Python.h` does not include the declaration of the TLS APIs, "
 "you need to include :file:`pythread.h` to use thread-local storage."
 msgstr ""
+"Beachte, dass :file:`Python.h` die Deklaration der TLS-APIs nicht enthält. "
+"Um Thread-lokalen Speicher zu verwenden, musst du :file:`pythread.h` "
+"einbinden."
 
 #: ../../c-api/tls.rst:22
 msgid ""
@@ -50,10 +64,14 @@ msgid ""
 "yourself. If the :c:expr:`void*` values happen to be :c:expr:`PyObject*`, "
 "these functions don't do refcount operations on them either."
 msgstr ""
+"Keine dieser API-Funktionen übernimmt die Speicherverwaltung für die "
+":c:expr:`void*`-Werte. Du musst sie selbst zuweisen und freigeben. Sind die "
+":c:expr:`void*`-Werte zufällig :c:expr:`PyObject*`, führen diese Funktionen "
+"auch keine Referenzzähler-Operationen auf ihnen aus."
 
 #: ../../c-api/tls.rst:30
 msgid "Thread-specific storage API"
-msgstr ""
+msgstr "API für Thread-spezifischen Speicher"
 
 #: ../../c-api/tls.rst:32
 msgid ""
@@ -61,10 +79,14 @@ msgid ""
 "the existing TLS API within the CPython interpreter.  This API uses a new "
 "type :c:type:`Py_tss_t` instead of :c:expr:`int` to represent thread keys."
 msgstr ""
+"Die API für Thread-spezifischen Speicher (TSS) wurde eingeführt, um die "
+"Verwendung der bisherigen TLS-API im CPython-Interpreter abzulösen. Diese "
+"API verwendet einen neuen Typ :c:type:`Py_tss_t` statt :c:expr:`int`, um "
+"Thread-Schlüssel darzustellen."
 
 #: ../../c-api/tls.rst:38
 msgid "\"A New C-API for Thread-Local Storage in CPython\" (:pep:`539`)"
-msgstr ""
+msgstr "„A New C-API for Thread-Local Storage in CPython“ (:pep:`539`)"
 
 #: ../../c-api/tls.rst:43
 msgid ""
@@ -73,22 +95,31 @@ msgid ""
 "internal field representing the key's initialization state.  There are no "
 "public members in this structure."
 msgstr ""
+"Diese Datenstruktur stellt den Zustand eines Thread-Schlüssels dar. Ihre "
+"Definition kann von der zugrunde liegenden TLS-Implementierung abhängen, und "
+"sie hat ein internes Feld, das den Initialisierungszustand des Schlüssels "
+"darstellt. Diese Struktur hat keine öffentlichen Member."
 
 #: ../../c-api/tls.rst:48
 msgid ""
 "When :ref:`Py_LIMITED_API <stable>` is not defined, static allocation of "
 "this type by :c:macro:`Py_tss_NEEDS_INIT` is allowed."
 msgstr ""
+"Ist :ref:`Py_LIMITED_API <stable>` nicht definiert, ist die statische "
+"Zuweisung dieses Typs durch :c:macro:`Py_tss_NEEDS_INIT` erlaubt."
 
 #: ../../c-api/tls.rst:54
 msgid ""
 "This macro expands to the initializer for :c:type:`Py_tss_t` variables. Note "
 "that this macro won't be defined with :ref:`Py_LIMITED_API <stable>`."
 msgstr ""
+"Dieses Makro expandiert zum Initialisierer für :c:type:`Py_tss_t`-Variablen. "
+"Beachte, dass dieses Makro mit :ref:`Py_LIMITED_API <stable>` nicht "
+"definiert ist."
 
 #: ../../c-api/tls.rst:59
 msgid "Dynamic allocation"
-msgstr ""
+msgstr "Dynamische Zuweisung"
 
 #: ../../c-api/tls.rst:61
 msgid ""
@@ -96,6 +127,10 @@ msgid ""
 "built with :ref:`Py_LIMITED_API <stable>`, where static allocation of this "
 "type is not possible due to its implementation being opaque at build time."
 msgstr ""
+"Dynamische Zuweisung von :c:type:`Py_tss_t`, erforderlich in "
+"Erweiterungsmodulen, die mit :ref:`Py_LIMITED_API <stable>` gebaut werden, "
+"wo eine statische Zuweisung dieses Typs nicht möglich ist, weil seine "
+"Implementierung zur Build-Zeit undurchsichtig ist."
 
 #: ../../c-api/tls.rst:68
 msgid ""
@@ -103,6 +138,9 @@ msgid ""
 "with :c:macro:`Py_tss_NEEDS_INIT`, or ``NULL`` in the case of dynamic "
 "allocation failure."
 msgstr ""
+"Gibt einen Wert zurück, der denselben Zustand hat wie ein mit "
+":c:macro:`Py_tss_NEEDS_INIT` initialisierter Wert, oder ``NULL``, wenn die "
+"dynamische Zuweisung fehlschlägt."
 
 #: ../../c-api/tls.rst:75
 msgid ""
@@ -110,15 +148,21 @@ msgid ""
 "calling :c:func:`PyThread_tss_delete` to ensure any associated thread locals "
 "have been unassigned. This is a no-op if the *key* argument is ``NULL``."
 msgstr ""
+"Gibt den angegebenen, von :c:func:`PyThread_tss_alloc` zugewiesenen *key* "
+"frei, nachdem zuerst :c:func:`PyThread_tss_delete` aufgerufen wurde, um "
+"sicherzustellen, dass alle zugehörigen Thread-lokalen Werte aufgehoben sind. "
+"Ist das Argument *key* ``NULL``, geschieht nichts."
 
 #: ../../c-api/tls.rst:81
 msgid ""
 "A freed key becomes a dangling pointer. You should reset the key to ``NULL``."
 msgstr ""
+"Ein freigegebener Schlüssel wird zu einem hängenden Zeiger. Du solltest den "
+"Schlüssel auf ``NULL`` zurücksetzen."
 
 #: ../../c-api/tls.rst:86
 msgid "Methods"
-msgstr ""
+msgstr "Methoden"
 
 #: ../../c-api/tls.rst:88
 msgid ""
@@ -127,12 +171,18 @@ msgid ""
 "undefined if the given :c:type:`Py_tss_t` has not been initialized "
 "by :c:func:`PyThread_tss_create`."
 msgstr ""
+"Der Parameter *key* dieser Funktionen darf nicht ``NULL`` sein. Außerdem ist "
+"das Verhalten von :c:func:`PyThread_tss_set` und :c:func:`PyThread_tss_get` "
+"undefiniert, wenn das angegebene :c:type:`Py_tss_t` nicht von "
+":c:func:`PyThread_tss_create` initialisiert wurde."
 
 #: ../../c-api/tls.rst:96
 msgid ""
 "Return a non-zero value if the given :c:type:`Py_tss_t` has been initialized "
 "by :c:func:`PyThread_tss_create`."
 msgstr ""
+"Gibt einen Wert ungleich null zurück, wenn das angegebene :c:type:`Py_tss_t` "
+"von :c:func:`PyThread_tss_create` initialisiert wurde."
 
 #: ../../c-api/tls.rst:102
 msgid ""
@@ -142,6 +192,12 @@ msgid ""
 "repeatedly on the same key -- calling it on an already initialized key is a "
 "no-op and immediately returns success."
 msgstr ""
+"Gibt bei erfolgreicher Initialisierung eines TSS-Schlüssels null zurück. Das "
+"Verhalten ist undefiniert, wenn der Wert, auf den das Argument *key* zeigt, "
+"nicht mit :c:macro:`Py_tss_NEEDS_INIT` initialisiert wurde. Diese Funktion "
+"kann wiederholt mit demselben Schlüssel aufgerufen werden -- der Aufruf mit "
+"einem bereits initialisierten Schlüssel bewirkt nichts und meldet sofort "
+"Erfolg."
 
 #: ../../c-api/tls.rst:111
 msgid ""
@@ -151,6 +207,12 @@ msgid ""
 "by :c:func:`PyThread_tss_create`. This function can be called repeatedly on "
 "the same key -- calling it on an already destroyed key is a no-op."
 msgstr ""
+"Zerstört einen TSS-Schlüssel, sodass die dem Schlüssel zugeordneten Werte in "
+"allen Threads vergessen werden, und setzt den Initialisierungszustand des "
+"Schlüssels auf nicht initialisiert. Ein zerstörter Schlüssel kann mit "
+":c:func:`PyThread_tss_create` erneut initialisiert werden. Diese Funktion "
+"kann wiederholt mit demselben Schlüssel aufgerufen werden -- der Aufruf mit "
+"einem bereits zerstörten Schlüssel bewirkt nichts."
 
 #: ../../c-api/tls.rst:120
 msgid ""
@@ -158,6 +220,9 @@ msgid ""
 "value with a TSS key in the current thread.  Each thread has a distinct "
 "mapping of the key to a :c:expr:`void*` value."
 msgstr ""
+"Gibt null zurück, um anzuzeigen, dass einem TSS-Schlüssel im aktuellen "
+"Thread erfolgreich ein :c:expr:`void*`-Wert zugeordnet wurde. Jeder Thread "
+"hat eine eigene Zuordnung des Schlüssels zu einem :c:expr:`void*`-Wert."
 
 #: ../../c-api/tls.rst:127
 msgid ""
@@ -165,16 +230,21 @@ msgid ""
 "thread.  This returns ``NULL`` if no value is associated with the key in the "
 "current thread."
 msgstr ""
+"Gibt den :c:expr:`void*`-Wert zurück, der einem TSS-Schlüssel im aktuellen "
+"Thread zugeordnet ist. Ist dem Schlüssel im aktuellen Thread kein Wert "
+"zugeordnet, wird ``NULL`` zurückgegeben."
 
 #: ../../c-api/tls.rst:135
 msgid "Legacy APIs"
-msgstr ""
+msgstr "Veraltete APIs"
 
 #: ../../c-api/tls.rst:137
 msgid ""
 "This API is superseded by the :ref:`thread-specific storage (TSS) API "
 "<thread-specific-storage-api>`."
 msgstr ""
+"Diese API wird durch die :ref:`API für Thread-spezifischen Speicher (TSS) "
+"<thread-specific-storage-api>` abgelöst."
 
 #: ../../c-api/tls.rst:142
 msgid ""
@@ -184,9 +254,16 @@ msgid ""
 "failure status, and the other TLS functions will all be no-ops on such "
 "platforms."
 msgstr ""
+"Diese Version der API unterstützt keine Plattformen, auf denen der native "
+"TLS-Schlüssel so definiert ist, dass er sich nicht sicher in ``int`` "
+"umwandeln lässt. Auf solchen Plattformen kehrt :c:func:`PyThread_create_key` "
+"sofort mit einem Fehlerstatus zurück, und die anderen TLS-Funktionen "
+"bewirken dort alle nichts."
 
 #: ../../c-api/tls.rst:147
 msgid ""
 "Due to the compatibility problem noted above, this version of the API should "
 "not be used in new code."
 msgstr ""
+"Wegen des oben genannten Kompatibilitätsproblems sollte diese Version der "
+"API in neuem Code nicht verwendet werden."

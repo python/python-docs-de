@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:41+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/sys.rst:6
 msgid "Operating System Utilities"
-msgstr ""
+msgstr "Betriebssystem-Hilfsfunktionen"
 
 #: ../../c-api/sys.rst:11
 msgid ""
@@ -30,6 +32,12 @@ msgid ""
 "a :class:`str` or :class:`bytes` object. Otherwise :exc:`TypeError` is "
 "raised and ``NULL`` is returned."
 msgstr ""
+"Gibt die Dateisystemdarstellung von *path* zurück. Ist das Objekt ein "
+":class:`str`- oder :class:`bytes`-Objekt, wird eine neue :term:`starke "
+"Referenz <strong reference>` zurückgegeben. Implementiert das Objekt die "
+"Schnittstelle :class:`os.PathLike`, wird :meth:`~os.PathLike.__fspath__` "
+"zurückgegeben, sofern es ein :class:`str`- oder :class:`bytes`-Objekt ist. "
+"Andernfalls wird :exc:`TypeError` ausgelöst und ``NULL`` zurückgegeben."
 
 #: ../../c-api/sys.rst:24
 msgid ""
@@ -40,10 +48,17 @@ msgid ""
 "``NULL`` or if the name is equal to one of the strings ``'<stdin>'`` or "
 "``'???'``."
 msgstr ""
+"Gibt wahr (ungleich null) zurück, wenn die Standard-I/O-Datei *fp* mit dem "
+"Namen *filename* als interaktiv gilt. Das ist bei Dateien der Fall, für die "
+"``isatty(fileno(fp))`` wahr ist. Ist :c:member:`PyConfig.interactive` "
+"ungleich null, gibt diese Funktion auch dann wahr zurück, wenn der Zeiger "
+"*filename* ``NULL`` ist oder der Name einem der Strings ``'<stdin>'`` oder "
+"``'???'`` entspricht."
 
 #: ../../c-api/sys.rst:30
 msgid "This function must not be called before Python is initialized."
 msgstr ""
+"Diese Funktion darf nicht aufgerufen werden, bevor Python initialisiert ist."
 
 #: ../../c-api/sys.rst:35
 msgid ""
@@ -52,6 +67,10 @@ msgid ""
 "the current process. Only available on systems where :c:func:`fork` is "
 "defined."
 msgstr ""
+"Funktion, die vor einem Prozess-Fork einen Teil des internen Zustands "
+"vorbereitet. Sie sollte vor dem Aufruf von :c:func:`fork` oder einer "
+"ähnlichen Funktion aufgerufen werden, die den aktuellen Prozess klont. Nur "
+"auf Systemen verfügbar, auf denen :c:func:`fork` definiert ist."
 
 #: ../../c-api/sys.rst:41
 msgid ""
@@ -59,6 +78,10 @@ msgid ""
 "<fork-and-threads>` (of the :ref:`\"main\" interpreter <sub-interpreter-"
 "support>`).  The same is true for ``PyOS_BeforeFork()``."
 msgstr ""
+"Der C-Aufruf :c:func:`fork` sollte nur aus dem :ref:`„Haupt“-Thread "
+"<fork-and-threads>` (des :ref:`„Haupt“-Interpreters "
+"<sub-interpreter-support>`) erfolgen. Dasselbe gilt für "
+"``PyOS_BeforeFork()``."
 
 #: ../../c-api/sys.rst:51
 msgid ""
@@ -68,6 +91,11 @@ msgid ""
 "cloning was successful. Only available on systems where :c:func:`fork` is "
 "defined."
 msgstr ""
+"Funktion, die nach einem Prozess-Fork einen Teil des internen Zustands "
+"aktualisiert. Sie sollte im Elternprozess nach dem Aufruf von :c:func:`fork` "
+"oder einer ähnlichen Funktion aufgerufen werden, die den aktuellen Prozess "
+"klont, unabhängig davon, ob das Klonen erfolgreich war. Nur auf Systemen "
+"verfügbar, auf denen :c:func:`fork` definiert ist."
 
 #: ../../c-api/sys.rst:58
 msgid ""
@@ -75,6 +103,10 @@ msgid ""
 "<fork-and-threads>` (of the :ref:`\"main\" interpreter <sub-interpreter-"
 "support>`).  The same is true for ``PyOS_AfterFork_Parent()``."
 msgstr ""
+"Der C-Aufruf :c:func:`fork` sollte nur aus dem :ref:`„Haupt“-Thread "
+"<fork-and-threads>` (des :ref:`„Haupt“-Interpreters "
+"<sub-interpreter-support>`) erfolgen. Dasselbe gilt für "
+"``PyOS_AfterFork_Parent()``."
 
 #: ../../c-api/sys.rst:68
 msgid ""
@@ -84,6 +116,12 @@ msgid ""
 "process will call back into the Python interpreter. Only available on "
 "systems where :c:func:`fork` is defined."
 msgstr ""
+"Funktion, die nach einem Prozess-Fork den internen Zustand des Interpreters "
+"aktualisiert. Sie muss im Kindprozess nach dem Aufruf von :c:func:`fork` "
+"oder einer ähnlichen Funktion aufgerufen werden, die den aktuellen Prozess "
+"klont, wenn die Möglichkeit besteht, dass der Prozess wieder den "
+"Python-Interpreter aufruft. Nur auf Systemen verfügbar, auf denen "
+":c:func:`fork` definiert ist."
 
 #: ../../c-api/sys.rst:75
 msgid ""
@@ -91,6 +129,10 @@ msgid ""
 "<fork-and-threads>` (of the :ref:`\"main\" interpreter <sub-interpreter-"
 "support>`).  The same is true for ``PyOS_AfterFork_Child()``."
 msgstr ""
+"Der C-Aufruf :c:func:`fork` sollte nur aus dem :ref:`„Haupt“-Thread "
+"<fork-and-threads>` (des :ref:`„Haupt“-Interpreters "
+"<sub-interpreter-support>`) erfolgen. Dasselbe gilt für "
+"``PyOS_AfterFork_Child()``."
 
 #: ../../c-api/sys.rst:83
 msgid ""
@@ -98,6 +140,10 @@ msgid ""
 "called by :c:func:`PyOS_BeforeFork()`, :c:func:`PyOS_AfterFork_Parent` "
 "and  :c:func:`PyOS_AfterFork_Child`."
 msgstr ""
+"Mit :func:`os.register_at_fork` lassen sich eigene Python-Funktionen "
+"registrieren, die von :c:func:`PyOS_BeforeFork()`, "
+":c:func:`PyOS_AfterFork_Parent` und :c:func:`PyOS_AfterFork_Child` "
+"aufgerufen werden."
 
 #: ../../c-api/sys.rst:90
 msgid ""
@@ -106,10 +152,14 @@ msgid ""
 "used. If a new executable is loaded into the new process, this function does "
 "not need to be called."
 msgstr ""
+"Funktion, die nach einem Prozess-Fork einen Teil des internen Zustands "
+"aktualisiert. Sie sollte im neuen Prozess aufgerufen werden, wenn der "
+"Python-Interpreter weiter verwendet wird. Wird ein neues Programm in den "
+"neuen Prozess geladen, muss diese Funktion nicht aufgerufen werden."
 
 #: ../../c-api/sys.rst:95
 msgid "This function is superseded by :c:func:`PyOS_AfterFork_Child()`."
-msgstr ""
+msgstr "Diese Funktion wurde durch :c:func:`PyOS_AfterFork_Child()` ersetzt."
 
 #: ../../c-api/sys.rst:103
 msgid ""
@@ -119,6 +169,12 @@ msgid ""
 "C++ compiler). :c:macro:`!USE_STACKCHECK` will be defined automatically; you "
 "should never change the definition in your own code."
 msgstr ""
+"Gibt wahr zurück, wenn dem Interpreter der Stack-Speicher ausgeht. Das ist "
+"eine zuverlässige Prüfung, aber nur verfügbar, wenn "
+":c:macro:`!USE_STACKCHECK` definiert ist (derzeit auf bestimmten "
+"Windows-Versionen mit dem Microsoft-Visual-C++-Compiler). "
+":c:macro:`!USE_STACKCHECK` wird automatisch definiert. Du solltest die "
+"Definition in deinem eigenen Code nie ändern."
 
 #: ../../c-api/sys.rst:115
 msgid ""
@@ -126,6 +182,9 @@ msgid ""
 "around either :c:func:`!sigaction` or :c:func:`!signal`.  Do not call those "
 "functions directly!"
 msgstr ""
+"Gibt den aktuellen Signal-Handler für das Signal *i* zurück. Dies ist ein "
+"dünner Wrapper um :c:func:`!sigaction` oder :c:func:`!signal`. Rufe diese "
+"Funktionen nicht direkt auf!"
 
 #: ../../c-api/sys.rst:122
 msgid ""
@@ -133,16 +192,21 @@ msgid ""
 "handler. This is a thin wrapper around either :c:func:`!sigaction` "
 "or :c:func:`!signal`.  Do not call those functions directly!"
 msgstr ""
+"Setzt den Signal-Handler für das Signal *i* auf *h* und gibt den alten "
+"Signal-Handler zurück. Dies ist ein dünner Wrapper um :c:func:`!sigaction` "
+"oder :c:func:`!signal`. Rufe diese Funktionen nicht direkt auf!"
 
 #: ../../c-api/sys.rst:129
 msgid "Check if a :c:macro:`!SIGINT` signal has been received."
-msgstr ""
+msgstr "Prüft, ob ein :c:macro:`!SIGINT`-Signal empfangen wurde."
 
 #: ../../c-api/sys.rst:131
 msgid ""
 "Returns ``1`` if a :c:macro:`!SIGINT` has occurred and clears the signal "
 "flag, or ``0`` otherwise."
 msgstr ""
+"Gibt ``1`` zurück, wenn ein :c:macro:`!SIGINT` aufgetreten ist, und löscht "
+"das Signal-Flag, andernfalls ``0``."
 
 #: ../../c-api/sys.rst:134
 msgid ""
@@ -152,12 +216,20 @@ msgid ""
 "properly. This function only detects :c:macro:`!SIGINT` and does not invoke "
 "any Python signal handlers."
 msgstr ""
+"In den meisten Fällen solltest du :c:func:`PyErr_CheckSignals` dieser "
+"Funktion vorziehen. :c:func:`!PyErr_CheckSignals` ruft für alle ausstehenden "
+"Signale die passenden Signal-Handler auf, sodass Python-Code das Signal "
+"richtig behandeln kann. Diese Funktion erkennt nur :c:macro:`!SIGINT` und "
+"ruft keine Python-Signal-Handler auf."
 
 #: ../../c-api/sys.rst:140
 msgid ""
 "This function is async-signal-safe and this function cannot fail. The caller "
 "must hold an :term:`attached thread state`."
 msgstr ""
+"Diese Funktion ist async-signal-safe und kann nicht fehlschlagen. Der "
+"Aufrufer muss einen :term:`angehängten Thread-Zustand <attached thread "
+"state>` halten."
 
 #: ../../c-api/sys.rst:147
 msgid ""
@@ -165,6 +237,9 @@ msgid ""
 "with the :c:func:`PyConfig_SetBytesString` function which ensures "
 "that :ref:`Python is preinitialized <c-preinit>`."
 msgstr ""
+"Diese Funktion sollte nicht direkt aufgerufen werden: Verwende die API "
+":c:type:`PyConfig` mit der Funktion :c:func:`PyConfig_SetBytesString`, die "
+"sicherstellt, dass :ref:`Python vorinitialisiert ist <c-preinit>`."
 
 #: ../../c-api/sys.rst:151 ../../c-api/sys.rst:218
 msgid ""
@@ -172,6 +247,9 @@ msgid ""
 "preinit>` and so that the LC_CTYPE locale is properly configured: see "
 "the :c:func:`Py_PreInitialize` function."
 msgstr ""
+"Diese Funktion darf nicht aufgerufen werden, bevor :ref:`Python "
+"vorinitialisiert ist <c-preinit>` und die Locale LC_CTYPE richtig "
+"konfiguriert ist: siehe die Funktion :c:func:`Py_PreInitialize`."
 
 #: ../../c-api/sys.rst:155
 msgid ""
@@ -182,6 +260,13 @@ msgid ""
 "character, the bytes are escaped using the surrogateescape error handler "
 "instead of decoding them."
 msgstr ""
+"Dekodiert einen Byte-String mit der :term:`Dateisystemkodierung und "
+"Fehlerbehandler <filesystem encoding and error handler>`. Ist der "
+"Fehlerbehandler der :ref:`Fehlerbehandler surrogateescape "
+"<surrogateescape>`, werden nicht dekodierbare Bytes als Zeichen im Bereich "
+"U+DC80..U+DCFF dekodiert. Lässt sich eine Bytefolge als Surrogatzeichen "
+"dekodieren, werden die Bytes mit dem Fehlerbehandler surrogateescape "
+"maskiert, statt sie zu dekodieren."
 
 #: ../../c-api/sys.rst:162
 msgid ""
@@ -190,6 +275,10 @@ msgid ""
 "write the number of wide characters excluding the null character into "
 "``*size``"
 msgstr ""
+"Gibt einen Zeiger auf einen neu zugewiesenen Wide-Character-String zurück. "
+"Verwende :c:func:`PyMem_RawFree`, um den Speicher freizugeben. Ist size "
+"nicht ``NULL``, wird die Anzahl der Wide Characters ohne das Nullzeichen in "
+"``*size`` geschrieben."
 
 #: ../../c-api/sys.rst:166
 msgid ""
@@ -197,6 +286,10 @@ msgid ""
 "not ``NULL``, ``*size`` is set to ``(size_t)-1`` on memory error or set to "
 "``(size_t)-2`` on decoding error."
 msgstr ""
+"Gibt bei einem Dekodierfehler oder einem Fehler bei der Speicherzuweisung "
+"``NULL`` zurück. Ist *size* nicht ``NULL``, wird ``*size`` bei einem "
+"Speicherfehler auf ``(size_t)-1`` und bei einem Dekodierfehler auf "
+"``(size_t)-2`` gesetzt."
 
 #: ../../c-api/sys.rst:170 ../../c-api/sys.rst:210
 msgid ""
@@ -204,35 +297,49 @@ msgid ""
 "by :c:func:`PyConfig_Read`: see :c:member:`~PyConfig.filesystem_encoding` "
 "and :c:member:`~PyConfig.filesystem_errors` members of :c:type:`PyConfig`."
 msgstr ""
+"Die :term:`Dateisystemkodierung und Fehlerbehandler <filesystem encoding and "
+"error handler>` werden von :c:func:`PyConfig_Read` ausgewählt: siehe die "
+"Member :c:member:`~PyConfig.filesystem_encoding` und "
+":c:member:`~PyConfig.filesystem_errors` von :c:type:`PyConfig`."
 
 #: ../../c-api/sys.rst:174
 msgid ""
 "Decoding errors should never happen, unless there is a bug in the C library."
 msgstr ""
+"Dekodierfehler sollten nie auftreten, es sei denn, es gibt einen Fehler in "
+"der C-Bibliothek."
 
 #: ../../c-api/sys.rst:177
 msgid ""
 "Use the :c:func:`Py_EncodeLocale` function to encode the character string "
 "back to a byte string."
 msgstr ""
+"Verwende die Funktion :c:func:`Py_EncodeLocale`, um den Zeichenstring wieder "
+"in einen Byte-String zu kodieren."
 
 #: ../../c-api/sys.rst:182
 msgid ""
 "The :c:func:`PyUnicode_DecodeFSDefaultAndSize` "
 "and :c:func:`PyUnicode_DecodeLocaleAndSize` functions."
 msgstr ""
+"Die Funktionen :c:func:`PyUnicode_DecodeFSDefaultAndSize` und "
+":c:func:`PyUnicode_DecodeLocaleAndSize`."
 
 #: ../../c-api/sys.rst:187 ../../c-api/sys.rst:229
 msgid ""
 "The function now uses the UTF-8 encoding in the :ref:`Python UTF-8 Mode "
 "<utf8-mode>`."
 msgstr ""
+"Die Funktion verwendet jetzt im :ref:`UTF-8-Modus von Python <utf8-mode>` "
+"die Kodierung UTF-8."
 
 #: ../../c-api/sys.rst:191
 msgid ""
 "The function now uses the UTF-8 encoding on Windows "
 "if :c:member:`PyPreConfig.legacy_windows_fs_encoding` is zero;"
 msgstr ""
+"Die Funktion verwendet jetzt unter Windows die Kodierung UTF-8, wenn "
+":c:member:`PyPreConfig.legacy_windows_fs_encoding` null ist."
 
 #: ../../c-api/sys.rst:198
 msgid ""
@@ -241,6 +348,11 @@ msgid ""
 "<surrogateescape>`, surrogate characters in the range U+DC80..U+DCFF are "
 "converted to bytes 0x80..0xFF."
 msgstr ""
+"Kodiert einen Wide-Character-String mit der :term:`Dateisystemkodierung und "
+"Fehlerbehandler <filesystem encoding and error handler>`. Ist der "
+"Fehlerbehandler der :ref:`Fehlerbehandler surrogateescape "
+"<surrogateescape>`, werden Surrogatzeichen im Bereich U+DC80..U+DCFF in die "
+"Bytes 0x80..0xFF umgewandelt."
 
 #: ../../c-api/sys.rst:203
 msgid ""
@@ -248,66 +360,88 @@ msgid ""
 "to free the memory. Return ``NULL`` on encoding error or memory allocation "
 "error."
 msgstr ""
+"Gibt einen Zeiger auf einen neu zugewiesenen Byte-String zurück. Verwende "
+":c:func:`PyMem_Free`, um den Speicher freizugeben. Gibt bei einem "
+"Kodierfehler oder einem Fehler bei der Speicherzuweisung ``NULL`` zurück."
 
 #: ../../c-api/sys.rst:207
 msgid ""
 "If error_pos is not ``NULL``, ``*error_pos`` is set to ``(size_t)-1`` on "
 "success,  or set to the index of the invalid character on encoding error."
 msgstr ""
+"Ist error_pos nicht ``NULL``, wird ``*error_pos`` bei Erfolg auf "
+"``(size_t)-1`` gesetzt oder bei einem Kodierfehler auf den Index des "
+"ungültigen Zeichens."
 
 #: ../../c-api/sys.rst:214
 msgid ""
 "Use the :c:func:`Py_DecodeLocale` function to decode the bytes string back "
 "to a wide character string."
 msgstr ""
+"Verwende die Funktion :c:func:`Py_DecodeLocale`, um den Byte-String wieder "
+"in einen Wide-Character-String zu dekodieren."
 
 #: ../../c-api/sys.rst:224
 msgid ""
 "The :c:func:`PyUnicode_EncodeFSDefault` and :c:func:`PyUnicode_EncodeLocale` "
 "functions."
 msgstr ""
+"Die Funktionen :c:func:`PyUnicode_EncodeFSDefault` und "
+":c:func:`PyUnicode_EncodeLocale`."
 
 #: ../../c-api/sys.rst:233
 msgid ""
 "The function now uses the UTF-8 encoding on Windows "
 "if :c:member:`PyPreConfig.legacy_windows_fs_encoding` is zero."
 msgstr ""
+"Die Funktion verwendet jetzt unter Windows die Kodierung UTF-8, wenn "
+":c:member:`PyPreConfig.legacy_windows_fs_encoding` null ist."
 
 #: ../../c-api/sys.rst:239
 msgid ""
 "Similar to :c:func:`!fopen`, but *path* is a Python object and an exception "
 "is set on error."
 msgstr ""
+"Ähnlich wie :c:func:`!fopen`, aber *path* ist ein Python-Objekt, und bei "
+"einem Fehler wird eine Ausnahme gesetzt."
 
 #: ../../c-api/sys.rst:242
 msgid ""
 "*path* must be a :class:`str` object, a :class:`bytes` object, or "
 "a :term:`path-like object`."
 msgstr ""
+"*path* muss ein :class:`str`-Objekt, ein :class:`bytes`-Objekt oder ein "
+":term:`pfadähnliches Objekt <path-like object>` sein."
 
 #: ../../c-api/sys.rst:245
 msgid ""
 "On success, return the new file pointer. On error, set an exception and "
 "return ``NULL``."
 msgstr ""
+"Gibt bei Erfolg den neuen Dateizeiger zurück. Setzt bei einem Fehler eine "
+"Ausnahme und gibt ``NULL`` zurück."
 
 #: ../../c-api/sys.rst:248
 msgid ""
 "The file must be closed by :c:func:`Py_fclose` rather than calling "
 "directly :c:func:`!fclose`."
 msgstr ""
+"Die Datei muss mit :c:func:`Py_fclose` geschlossen werden, statt direkt "
+":c:func:`!fclose` aufzurufen."
 
 #: ../../c-api/sys.rst:251
 msgid "The file descriptor is created non-inheritable (:pep:`446`)."
-msgstr ""
+msgstr "Der Dateideskriptor wird nicht vererbbar erzeugt (:pep:`446`)."
 
 #: ../../c-api/sys.rst:253
 msgid "The caller must have an :term:`attached thread state`."
 msgstr ""
+"Der Aufrufer muss einen :term:`angehängten Thread-Zustand <attached thread "
+"state>` haben."
 
 #: ../../c-api/sys.rst:260
 msgid "Close a file that was opened by :c:func:`Py_fopen`."
-msgstr ""
+msgstr "Schließt eine Datei, die mit :c:func:`Py_fopen` geöffnet wurde."
 
 #: ../../c-api/sys.rst:262
 msgid ""
@@ -315,10 +449,14 @@ msgid ""
 "indicate the error. In either case, any further access (including another "
 "call to :c:func:`Py_fclose`) to the stream results in undefined behavior."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück. Gibt bei einem Fehler ``EOF`` zurück, und "
+"``errno`` wird gesetzt, um den Fehler anzuzeigen. In beiden Fällen führt "
+"jeder weitere Zugriff auf den Strom (einschließlich eines weiteren Aufrufs "
+"von :c:func:`Py_fclose`) zu undefiniertem Verhalten."
 
 #: ../../c-api/sys.rst:273
 msgid "System Functions"
-msgstr ""
+msgstr "Systemfunktionen"
 
 #: ../../c-api/sys.rst:275
 msgid ""
@@ -327,6 +465,10 @@ msgid ""
 "thread's :mod:`sys` module's dict, which is contained in the internal thread "
 "state structure."
 msgstr ""
+"Dies sind Hilfsfunktionen, die Funktionalität des Moduls :mod:`sys` für "
+"C-Code zugänglich machen. Sie arbeiten alle mit dem Dictionary des Moduls "
+":mod:`sys` des aktuellen Interpreter-Threads, das in der internen "
+"Thread-Zustandsstruktur enthalten ist."
 
 #: ../../c-api/sys.rst:281
 msgid ""
@@ -334,12 +476,18 @@ msgid ""
 "reference`. Raise :exc:`RuntimeError` and return ``NULL`` if it does not "
 "exist or if the :mod:`sys` module cannot be found."
 msgstr ""
+"Holt das Attribut *name* des Moduls :mod:`sys`. Gibt eine :term:`starke "
+"Referenz <strong reference>` zurück. Löst :exc:`RuntimeError` aus und gibt "
+"``NULL`` zurück, wenn es nicht existiert oder das Modul :mod:`sys` nicht "
+"gefunden werden kann."
 
 #: ../../c-api/sys.rst:286
 msgid ""
 "If the non-existing object should not be treated as a failure, you can "
 "use :c:func:`PySys_GetOptionalAttr` instead."
 msgstr ""
+"Soll ein nicht existierendes Objekt nicht als Fehler behandelt werden, "
+"kannst du stattdessen :c:func:`PySys_GetOptionalAttr` verwenden."
 
 #: ../../c-api/sys.rst:293
 msgid ""
@@ -347,36 +495,49 @@ msgid ""
 "a :c:expr:`const char*` UTF-8 encoded bytes string, rather than "
 "a :c:expr:`PyObject*`."
 msgstr ""
+"Dasselbe wie :c:func:`PySys_GetAttr`, aber *name* wird als UTF-8-kodierter "
+"Byte-String vom Typ :c:expr:`const char*` angegeben statt als "
+":c:expr:`PyObject*`."
 
 #: ../../c-api/sys.rst:297
 msgid ""
 "If the non-existing object should not be treated as a failure, you can "
 "use :c:func:`PySys_GetOptionalAttrString` instead."
 msgstr ""
+"Soll ein nicht existierendes Objekt nicht als Fehler behandelt werden, "
+"kannst du stattdessen :c:func:`PySys_GetOptionalAttrString` verwenden."
 
 #: ../../c-api/sys.rst:304
 msgid ""
 "Variant of :c:func:`PySys_GetAttr` which doesn't raise exception if the "
 "object does not exist."
 msgstr ""
+"Variante von :c:func:`PySys_GetAttr`, die keine Ausnahme auslöst, wenn das "
+"Objekt nicht existiert."
 
 #: ../../c-api/sys.rst:307
 msgid ""
 "Set *\\*result* to a new :term:`strong reference` to the object and return "
 "``1`` if the object exists."
 msgstr ""
+"Setzt *\\*result* auf eine neue :term:`starke Referenz <strong reference>` "
+"auf das Objekt und gibt ``1`` zurück, wenn das Objekt existiert."
 
 #: ../../c-api/sys.rst:309
 msgid ""
 "Set *\\*result* to ``NULL`` and return ``0`` without setting an exception if "
 "the object does not exist."
 msgstr ""
+"Setzt *\\*result* auf ``NULL`` und gibt ``0`` zurück, ohne eine Ausnahme zu "
+"setzen, wenn das Objekt nicht existiert."
 
 #: ../../c-api/sys.rst:311
 msgid ""
 "Set an exception, set *\\*result* to ``NULL``, and return ``-1``, if an "
 "error occurred."
 msgstr ""
+"Setzt eine Ausnahme, setzt *\\*result* auf ``NULL`` und gibt ``-1`` zurück, "
+"wenn ein Fehler aufgetreten ist."
 
 #: ../../c-api/sys.rst:318
 msgid ""
@@ -384,16 +545,22 @@ msgid ""
 "as a :c:expr:`const char*` UTF-8 encoded bytes string, rather than "
 "a :c:expr:`PyObject*`."
 msgstr ""
+"Dasselbe wie :c:func:`PySys_GetOptionalAttr`, aber *name* wird als "
+"UTF-8-kodierter Byte-String vom Typ :c:expr:`const char*` angegeben statt "
+"als :c:expr:`PyObject*`."
 
 #: ../../c-api/sys.rst:326
 msgid ""
 "Similar to :c:func:`PySys_GetAttrString`, but return a :term:`borrowed "
 "reference` and return ``NULL`` *without* setting exception on failure."
 msgstr ""
+"Ähnlich wie :c:func:`PySys_GetAttrString`, gibt aber eine :term:`geliehene "
+"Referenz <borrowed reference>` zurück und bei einem Fehler ``NULL``, *ohne* "
+"eine Ausnahme zu setzen."
 
 #: ../../c-api/sys.rst:329
 msgid "Preserves exception that was set before the call."
-msgstr ""
+msgstr "Erhält eine vor dem Aufruf gesetzte Ausnahme."
 
 #: ../../c-api/sys.rst:333
 msgid ""
@@ -401,12 +568,18 @@ msgid ""
 "case *name* is deleted from the sys module. Returns ``0`` on success, ``-1`` "
 "on error."
 msgstr ""
+"Setzt *name* im Modul :mod:`sys` auf *v*, außer wenn *v* ``NULL`` ist. In "
+"diesem Fall wird *name* aus dem Modul sys gelöscht. Gibt bei Erfolg ``0`` "
+"zurück, bei einem Fehler ``-1``."
 
 #: ../../c-api/sys.rst:339
 msgid ""
 "Write the output string described by *format* to :data:`sys.stdout`.  No "
 "exceptions are raised, even if truncation occurs (see below)."
 msgstr ""
+"Schreibt den durch *format* beschriebenen Ausgabestring nach "
+":data:`sys.stdout`. Es werden keine Ausnahmen ausgelöst, selbst wenn "
+"abgeschnitten wird (siehe unten)."
 
 #: ../../c-api/sys.rst:342
 msgid ""
@@ -418,18 +591,30 @@ msgid ""
 "not exceed 1000 bytes.  Also watch out for \"%f\", which can print hundreds "
 "of digits for very large numbers."
 msgstr ""
+"*format* sollte die Gesamtgröße des formatierten Ausgabestrings auf "
+"höchstens 1000 Bytes begrenzen -- nach 1000 Bytes wird der Ausgabestring "
+"abgeschnitten. Das bedeutet insbesondere, dass keine unbegrenzten "
+"„%s“-Formate vorkommen sollten. Diese sollten mit „%.<N>s“ begrenzt werden, "
+"wobei <N> eine Dezimalzahl ist, die so berechnet wird, dass <N> plus die "
+"maximale Größe des übrigen formatierten Textes 1000 Bytes nicht "
+"überschreitet. Achte auch auf „%f“, das bei sehr großen Zahlen Hunderte von "
+"Ziffern ausgeben kann."
 
 #: ../../c-api/sys.rst:350
 msgid ""
 "If a problem occurs, or :data:`sys.stdout` is unset, the formatted message "
 "is written to the real (C level) *stdout*."
 msgstr ""
+"Tritt ein Problem auf oder ist :data:`sys.stdout` nicht gesetzt, wird die "
+"formatierte Meldung in das echte *stdout* (auf C-Ebene) geschrieben."
 
 #: ../../c-api/sys.rst:355
 msgid ""
 "As :c:func:`PySys_WriteStdout`, but write to :data:`sys.stderr` or *stderr* "
 "instead."
 msgstr ""
+"Wie :c:func:`PySys_WriteStdout`, schreibt aber stattdessen nach "
+":data:`sys.stderr` bzw. *stderr*."
 
 #: ../../c-api/sys.rst:360
 msgid ""
@@ -437,12 +622,17 @@ msgid ""
 "using :c:func:`PyUnicode_FromFormatV` and don't truncate the message to an "
 "arbitrary length."
 msgstr ""
+"Funktion ähnlich wie PySys_WriteStdout(), formatiert die Meldung aber mit "
+":c:func:`PyUnicode_FromFormatV` und schneidet sie nicht auf eine "
+"willkürliche Länge ab."
 
 #: ../../c-api/sys.rst:368
 msgid ""
 "As :c:func:`PySys_FormatStdout`, but write to :data:`sys.stderr` or *stderr* "
 "instead."
 msgstr ""
+"Wie :c:func:`PySys_FormatStdout`, schreibt aber stattdessen nach "
+":data:`sys.stderr` bzw. *stderr*."
 
 #: ../../c-api/sys.rst:375
 msgid ""
@@ -450,16 +640,21 @@ msgid ""
 "to :data:`sys._xoptions`.  On error, ``NULL`` is returned and an exception "
 "is set."
 msgstr ""
+"Gibt das aktuelle Dictionary der :option:`-X`-Optionen zurück, ähnlich wie "
+":data:`sys._xoptions`. Bei einem Fehler wird ``NULL`` zurückgegeben und eine "
+"Ausnahme gesetzt."
 
 #: ../../c-api/sys.rst:384
 msgid ""
 "Raise an auditing event with any active hooks. Return zero for success and "
 "non-zero with an exception set on failure."
 msgstr ""
+"Löst ein Audit-Ereignis bei allen aktiven Hooks aus. Gibt bei Erfolg null "
+"zurück und bei einem Fehler einen Wert ungleich null mit gesetzter Ausnahme."
 
 #: ../../c-api/sys.rst:387
 msgid "The *event* string argument must not be *NULL*."
-msgstr ""
+msgstr "Das String-Argument *event* darf nicht *NULL* sein."
 
 #: ../../c-api/sys.rst:389
 msgid ""
@@ -468,6 +663,10 @@ msgid ""
 "used in :c:func:`Py_BuildValue` are available. If the built value is not a "
 "tuple, it will be added into a single-element tuple."
 msgstr ""
+"Wurden Hooks hinzugefügt, werden *format* und die weiteren Argumente "
+"verwendet, um ein zu übergebendes Tupel zu erzeugen. Außer ``N`` stehen "
+"dieselben Formatzeichen wie bei :c:func:`Py_BuildValue` zur Verfügung. Ist "
+"der erzeugte Wert kein Tupel, wird er in ein Tupel mit einem Element gepackt."
 
 #: ../../c-api/sys.rst:394
 msgid ""
@@ -475,6 +674,9 @@ msgid ""
 "there is no way to know whether arguments to this function will be consumed, "
 "using it may cause reference leaks."
 msgstr ""
+"Die Formatoption ``N`` darf nicht verwendet werden. Sie verbraucht eine "
+"Referenz, da sich aber nicht feststellen lässt, ob Argumente dieser Funktion "
+"verbraucht werden, kann ihre Verwendung zu Referenzlecks führen."
 
 #: ../../c-api/sys.rst:398
 msgid ""
@@ -482,26 +684,33 @@ msgid ""
 "as :c:type:`Py_ssize_t`, regardless of whether ``PY_SSIZE_T_CLEAN`` was "
 "defined."
 msgstr ""
+"Beachte, dass ``#``-Formatzeichen immer als :c:type:`Py_ssize_t` behandelt "
+"werden sollten, unabhängig davon, ob ``PY_SSIZE_T_CLEAN`` definiert wurde."
 
 #: ../../c-api/sys.rst:401
 msgid ":func:`sys.audit` performs the same function from Python code."
-msgstr ""
+msgstr ":func:`sys.audit` erfüllt dieselbe Funktion aus Python-Code."
 
 #: ../../c-api/sys.rst:403
 msgid "See also :c:func:`PySys_AuditTuple`."
-msgstr ""
+msgstr "Siehe auch :c:func:`PySys_AuditTuple`."
 
 #: ../../c-api/sys.rst:409
 msgid ""
 "Require :c:type:`Py_ssize_t` for ``#`` format characters. Previously, an "
 "unavoidable deprecation warning was raised."
 msgstr ""
+"Für ``#``-Formatzeichen wird :c:type:`Py_ssize_t` verlangt. Früher wurde "
+"eine unvermeidbare Abkündigungswarnung ausgelöst."
 
 #: ../../c-api/sys.rst:415
 msgid ""
 "Similar to :c:func:`PySys_Audit`, but pass arguments as a Python object. "
 "*args* must be a :class:`tuple`. To pass no arguments, *args* can be *NULL*."
 msgstr ""
+"Ähnlich wie :c:func:`PySys_Audit`, übergibt die Argumente aber als "
+"Python-Objekt. *args* muss ein :class:`tuple` sein. Um keine Argumente zu "
+"übergeben, kann *args* *NULL* sein."
 
 #: ../../c-api/sys.rst:423
 msgid ""
@@ -510,6 +719,11 @@ msgid ""
 "also set an error on failure. Hooks added through this API are called for "
 "all interpreters created by the runtime."
 msgstr ""
+"Hängt das aufrufbare Objekt *hook* an die Liste der aktiven Audit-Hooks an. "
+"Gibt bei Erfolg null zurück und bei einem Fehler einen Wert ungleich null. "
+"Wurde die Laufzeitumgebung initialisiert, wird bei einem Fehler außerdem ein "
+"Fehler gesetzt. Über diese API hinzugefügte Hooks werden für alle von der "
+"Laufzeitumgebung erzeugten Interpreter aufgerufen."
 
 #: ../../c-api/sys.rst:429
 msgid ""
@@ -517,6 +731,9 @@ msgid ""
 "functions may be called from different runtimes, this pointer should not "
 "refer directly to Python state."
 msgstr ""
+"Der Zeiger *userData* wird an die Hook-Funktion übergeben. Da "
+"Hook-Funktionen aus verschiedenen Laufzeitumgebungen aufgerufen werden "
+"können, sollte dieser Zeiger nicht direkt auf Python-Zustand verweisen."
 
 #: ../../c-api/sys.rst:433
 msgid ""
@@ -525,12 +742,20 @@ msgid ""
 "silently abort the operation by raising an error subclassed "
 "from :class:`Exception` (other errors will not be silenced)."
 msgstr ""
+"Diese Funktion kann sicher vor :c:func:`Py_Initialize` aufgerufen werden. "
+"Wird sie nach der Initialisierung der Laufzeitumgebung aufgerufen, werden "
+"bestehende Audit-Hooks benachrichtigt und können den Vorgang stillschweigend "
+"abbrechen, indem sie einen von :class:`Exception` abgeleiteten Fehler "
+"auslösen (andere Fehler werden nicht unterdrückt)."
 
 #: ../../c-api/sys.rst:438
 msgid ""
 "The hook function is always called with an :term:`attached thread state` by "
 "the Python interpreter that raised the event."
 msgstr ""
+"Die Hook-Funktion wird vom Python-Interpreter, der das Ereignis ausgelöst "
+"hat, immer mit einem :term:`angehängten Thread-Zustand <attached thread "
+"state>` aufgerufen."
 
 #: ../../c-api/sys.rst:441
 msgid ""
@@ -538,6 +763,10 @@ msgid ""
 "runtime and standard library that raise events are listed in the :ref:`audit "
 "events table <audit-events>`. Details are in each function's documentation."
 msgstr ""
+"Eine ausführliche Beschreibung des Auditings findest du in :pep:`578`. "
+"Funktionen der Laufzeitumgebung und der Standardbibliothek, die Ereignisse "
+"auslösen, sind in der :ref:`Tabelle der Audit-Ereignisse <audit-events>` "
+"aufgeführt. Einzelheiten stehen in der Dokumentation der jeweiligen Funktion."
 
 #: ../../c-api/sys.rst:446 ../../c-api/sys.rst:448
 msgid ""
@@ -547,6 +776,12 @@ msgid ""
 "and the exception is cleared. As a result, callers cannot assume that their "
 "hook has been added unless they control all existing hooks."
 msgstr ""
+"Ist der Interpreter initialisiert, löst diese Funktion ein Audit-Ereignis "
+"``sys.addaudithook`` ohne Argumente aus. Löst einer der bestehenden Hooks "
+"eine von :class:`Exception` abgeleitete Ausnahme aus, wird der neue Hook "
+"nicht hinzugefügt und die Ausnahme gelöscht. Daher können Aufrufer nicht "
+"davon ausgehen, dass ihr Hook hinzugefügt wurde, es sei denn, sie "
+"kontrollieren alle bestehenden Hooks."
 
 #: ../../c-api/sys.rst:457
 msgid ""
@@ -555,10 +790,14 @@ msgid ""
 "to be a :c:type:`PyTupleObject`. *userData* is the argument passed to "
 "PySys_AddAuditHook()."
 msgstr ""
+"Der Typ der Hook-Funktion. *event* ist das C-String-Argument für das "
+"Ereignis, das an :c:func:`PySys_Audit` oder :c:func:`PySys_AuditTuple` "
+"übergeben wurde. *args* ist garantiert ein :c:type:`PyTupleObject`. "
+"*userData* ist das an PySys_AddAuditHook() übergebene Argument."
 
 #: ../../c-api/sys.rst:469
 msgid "Process Control"
-msgstr ""
+msgstr "Prozesssteuerung"
 
 #: ../../c-api/sys.rst:476
 msgid ""
@@ -569,6 +808,13 @@ msgid ""
 "library function :c:func:`!abort` is called which will attempt to produce "
 "a :file:`core` file."
 msgstr ""
+"Gibt eine Meldung über einen fatalen Fehler aus und beendet den Prozess. Es "
+"wird nicht aufgeräumt. Diese Funktion sollte nur aufgerufen werden, wenn ein "
+"Zustand erkannt wird, der die weitere Verwendung des Python-Interpreters "
+"gefährlich machen würde, z. B. wenn die Objektverwaltung beschädigt zu sein "
+"scheint. Unter Unix wird die Funktion :c:func:`!abort` der "
+"C-Standardbibliothek aufgerufen, die versucht, eine :file:`core`-Datei zu "
+"erzeugen."
 
 #: ../../c-api/sys.rst:483
 msgid ""
@@ -576,10 +822,13 @@ msgid ""
 "automatically the name of the current function, unless the "
 "``Py_LIMITED_API`` macro is defined."
 msgstr ""
+"Die Funktion ``Py_FatalError()`` wird durch ein Makro ersetzt, das "
+"automatisch den Namen der aktuellen Funktion protokolliert, sofern das Makro "
+"``Py_LIMITED_API`` nicht definiert ist."
 
 #: ../../c-api/sys.rst:487
 msgid "Log the function name automatically."
-msgstr ""
+msgstr "Protokolliert den Funktionsnamen automatisch."
 
 #: ../../c-api/sys.rst:497
 msgid ""
@@ -587,10 +836,13 @@ msgid ""
 "the standard C library function ``exit(status)``.  "
 "If :c:func:`Py_FinalizeEx` indicates an error, the exit status is set to 120."
 msgstr ""
+"Beendet den aktuellen Prozess. Dies ruft :c:func:`Py_FinalizeEx` und dann "
+"die Funktion ``exit(status)`` der C-Standardbibliothek auf. Meldet "
+":c:func:`Py_FinalizeEx` einen Fehler, wird der Exit-Status auf 120 gesetzt."
 
 #: ../../c-api/sys.rst:501
 msgid "Errors from finalization no longer ignored."
-msgstr ""
+msgstr "Fehler bei der Finalisierung werden nicht mehr ignoriert."
 
 #: ../../c-api/sys.rst:511
 msgid ""
@@ -603,27 +855,36 @@ msgid ""
 "finalization will have completed before the cleanup function, no Python APIs "
 "should be called by *func*."
 msgstr ""
+"Registriert eine Aufräumfunktion, die von :c:func:`Py_FinalizeEx` aufgerufen "
+"wird. Die Aufräumfunktion wird ohne Argumente aufgerufen und sollte keinen "
+"Wert zurückgeben. Es können höchstens 32 Aufräumfunktionen registriert "
+"werden. Ist die Registrierung erfolgreich, gibt :c:func:`Py_AtExit` ``0`` "
+"zurück, bei einem Fehler ``-1``. Die zuletzt registrierte Aufräumfunktion "
+"wird zuerst aufgerufen. Jede Aufräumfunktion wird höchstens einmal "
+"aufgerufen. Da die interne Finalisierung von Python vor der Aufräumfunktion "
+"abgeschlossen ist, sollte *func* keine Python-APIs aufrufen."
 
 #: ../../c-api/sys.rst:521
 msgid ":c:func:`PyUnstable_AtExit` for passing a ``void *data`` argument."
 msgstr ""
+":c:func:`PyUnstable_AtExit` zum Übergeben eines Arguments ``void *data``."
 
 #: ../../c-api/sys.rst:101
 msgid "USE_STACKCHECK (C macro)"
-msgstr ""
+msgstr "USE_STACKCHECK (C-Makro)"
 
 #: ../../c-api/sys.rst:474
 msgid "abort (C function)"
-msgstr ""
+msgstr "abort (C-Funktion)"
 
 #: ../../c-api/sys.rst:493 ../../c-api/sys.rst:507
 msgid "Py_FinalizeEx (C function)"
-msgstr ""
+msgstr "Py_FinalizeEx (C-Funktion)"
 
 #: ../../c-api/sys.rst:493
 msgid "exit (C function)"
-msgstr ""
+msgstr "exit (C-Funktion)"
 
 #: ../../c-api/sys.rst:507
 msgid "cleanup functions"
-msgstr ""
+msgstr "Aufräumfunktionen"

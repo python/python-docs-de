@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-14 20:17+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:22+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/perfmaps.rst:6
 msgid "Support for Perf Maps"
-msgstr ""
+msgstr "Unterstützung für Perf-Maps"
 
 #: ../../c-api/perfmaps.rst:8
 msgid ""
@@ -33,18 +35,33 @@ msgid ""
 "kernel/git/torvalds/linux.git/tree/tools/perf/Documentation/jit-"
 "interface.txt>`_."
 msgstr ""
+"Auf unterstützten Plattformen (Linux und macOS) kann die Laufzeitumgebung "
+"*Perf-Map-Dateien* nutzen, um Python-Funktionen für ein externes "
+"Profiling-Werkzeug (etwa `perf "
+"<https://perf.wiki.kernel.org/index.php/Main_Page>`_ oder `samply "
+"<https://github.com/mstange/samply/>`_) sichtbar zu machen. Ein laufender "
+"Prozess kann im Verzeichnis ``/tmp`` eine Datei anlegen, die Einträge "
+"enthält, mit denen sich ein Abschnitt ausführbaren Codes einem Namen "
+"zuordnen lässt. Diese Schnittstelle ist in der `Dokumentation des "
+"Linux-Werkzeugs Perf <https://git.kernel.org/pub/scm/linux/ "
+"kernel/git/torvalds/linux.git/tree/tools/perf/Documentation/jit-interface.txt>`_ "
+"beschrieben."
 
 #: ../../c-api/perfmaps.rst:17
 msgid ""
 "In Python, these helper APIs can be used by libraries and features that rely "
 "on generating machine code on the fly."
 msgstr ""
+"In Python können diese Hilfs-APIs von Bibliotheken und Funktionen genutzt "
+"werden, die Maschinencode zur Laufzeit erzeugen."
 
 #: ../../c-api/perfmaps.rst:20
 msgid ""
 "Note that holding an :term:`attached thread state` is not required for these "
 "APIs."
 msgstr ""
+"Beachte, dass für diese APIs kein :term:`angehängter Thread-Zustand "
+"<attached thread state>` nötig ist."
 
 #: ../../c-api/perfmaps.rst:24
 msgid ""
@@ -55,6 +72,13 @@ msgid ""
 "use :c:func:`PyUnstable_WritePerfMapEntry` and it will initialize the state "
 "on first call."
 msgstr ""
+"Öffnet die Datei ``/tmp/perf-$pid.map``, sofern sie noch nicht geöffnet ist, "
+"und erzeugt eine Sperre, um threadsichere Schreibvorgänge in die Datei "
+"sicherzustellen (vorausgesetzt, die Schreibvorgänge erfolgen über "
+":c:func:`PyUnstable_WritePerfMapEntry`). Normalerweise ist ein "
+"ausdrücklicher Aufruf nicht nötig. Verwende einfach "
+":c:func:`PyUnstable_WritePerfMapEntry`, das den Zustand beim ersten Aufruf "
+"initialisiert."
 
 #: ../../c-api/perfmaps.rst:30
 msgid ""
@@ -62,18 +86,25 @@ msgid ""
 "file, or ``-2`` on failure to create a lock. Check ``errno`` for more "
 "information about the cause of a failure."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück, ``-1``, wenn die Perf-Map-Datei nicht erzeugt "
+"oder geöffnet werden konnte, oder ``-2``, wenn keine Sperre erzeugt werden "
+"konnte. Weitere Informationen zur Fehlerursache liefert ``errno``."
 
 #: ../../c-api/perfmaps.rst:36
 msgid ""
 "Write one single entry to the ``/tmp/perf-$pid.map`` file. This function is "
 "thread safe. Here is what an example entry looks like::"
 msgstr ""
+"Schreibt einen einzelnen Eintrag in die Datei ``/tmp/perf-$pid.map``. Diese "
+"Funktion ist threadsicher. So sieht ein Beispieleintrag aus::"
 
 #: ../../c-api/perfmaps.rst:39
 msgid ""
 "# address      size  name\n"
 "7f3529fcf759 b     py::bar:/run/t.py"
 msgstr ""
+"# address      size  name\n"
+"7f3529fcf759 b     py::bar:/run/t.py"
 
 #: ../../c-api/perfmaps.rst:42
 msgid ""
@@ -81,6 +112,10 @@ msgid ""
 "if the perf map file is not already opened. Returns ``0`` on success, or the "
 "same error codes as :c:func:`PyUnstable_PerfMapState_Init` on failure."
 msgstr ""
+"Ruft vor dem Schreiben des Eintrags :c:func:`PyUnstable_PerfMapState_Init` "
+"auf, wenn die Perf-Map-Datei noch nicht geöffnet ist. Gibt bei Erfolg ``0`` "
+"zurück, bei einem Fehler dieselben Fehlercodes wie "
+":c:func:`PyUnstable_PerfMapState_Init`."
 
 #: ../../c-api/perfmaps.rst:48
 msgid ""
@@ -89,12 +124,19 @@ msgid ""
 "general, there shouldn't be a reason to explicitly call this, except to "
 "handle specific scenarios such as forking."
 msgstr ""
+"Schließt die von :c:func:`PyUnstable_PerfMapState_Init` geöffnete "
+"Perf-Map-Datei. Das ruft die Laufzeitumgebung beim Herunterfahren des "
+"Interpreters selbst auf. Im Allgemeinen sollte es keinen Grund für einen "
+"ausdrücklichen Aufruf geben, außer zur Behandlung bestimmter Szenarien wie "
+"Forking."
 
 #: ../../c-api/perfmaps.rst:55
 msgid ""
 "Open the ``/tmp/perf-$pid.map`` file and append the content of "
 "*parent_filename* to it."
 msgstr ""
+"Öffnet die Datei ``/tmp/perf-$pid.map`` und hängt den Inhalt von "
+"*parent_filename* daran an."
 
 #: ../../c-api/perfmaps.rst:58
 msgid ""
@@ -102,59 +144,71 @@ msgid ""
 "platforms that support perf maps (currently only Linux). On other platforms, "
 "it does nothing."
 msgstr ""
+"Diese Funktion ist auf allen Plattformen verfügbar, erzeugt aber nur auf "
+"Plattformen, die Perf-Maps unterstützen (derzeit nur Linux), eine Ausgabe. "
+"Auf anderen Plattformen tut sie nichts."
 
 #: ../../c-api/perfmaps.rst:65
 msgid "Compile the given code object using the current perf trampoline."
 msgstr ""
+"Kompiliert das angegebene Code-Objekt mit dem aktuellen Perf-Trampolin."
 
 #: ../../c-api/perfmaps.rst:67
 msgid ""
 "The \"current\" trampoline is the one set by the runtime or the most "
 "recent :c:func:`PyUnstable_PerfTrampoline_SetPersistAfterFork` call."
 msgstr ""
+"Das „aktuelle“ Trampolin ist das von der Laufzeitumgebung oder vom letzten "
+"Aufruf von :c:func:`PyUnstable_PerfTrampoline_SetPersistAfterFork` gesetzte."
 
 #: ../../c-api/perfmaps.rst:70
 msgid ""
 "If no trampoline is set, falls back to normal compilation (no perf map "
 "entry)."
 msgstr ""
+"Ist kein Trampolin gesetzt, wird normal kompiliert (ohne Perf-Map-Eintrag)."
 
 #: ../../c-api/perfmaps.rst:0
 msgid "Parameters"
-msgstr ""
+msgstr "Parameter"
 
 #: ../../c-api/perfmaps.rst:72
 msgid "The code object to compile."
-msgstr ""
+msgstr "Das zu kompilierende Code-Objekt."
 
 #: ../../c-api/perfmaps.rst:0
 msgid "Returns"
-msgstr ""
+msgstr "Rückgabe"
 
 #: ../../c-api/perfmaps.rst:73 ../../c-api/perfmaps.rst:89
 msgid "0 on success, -1 on failure."
-msgstr ""
+msgstr "0 bei Erfolg, -1 bei einem Fehler."
 
 #: ../../c-api/perfmaps.rst:79
 msgid "Set whether the perf trampoline should persist after a fork."
 msgstr ""
+"Legt fest, ob das Perf-Trampolin nach einem Fork bestehen bleiben soll."
 
 #: ../../c-api/perfmaps.rst:81
 msgid ""
 "If ``enable`` is true (non-zero): perf map file remains open/valid post-"
 "fork. Child process inherits all existing perf map entries."
 msgstr ""
+"Ist ``enable`` wahr (ungleich null): Die Perf-Map-Datei bleibt nach dem Fork "
+"geöffnet und gültig. Der Kindprozess erbt alle vorhandenen Perf-Map-Einträge."
 
 #: ../../c-api/perfmaps.rst:83
 msgid ""
 "If ``enable`` is false (zero): perf map closes post-fork. Child process gets "
 "empty perf map."
 msgstr ""
+"Ist ``enable`` falsch (null): Die Perf-Map wird nach dem Fork geschlossen. "
+"Der Kindprozess erhält eine leere Perf-Map."
 
 #: ../../c-api/perfmaps.rst:86
 msgid "Default: false (clears on fork)."
-msgstr ""
+msgstr "Standard: falsch (wird beim Fork geleert)."
 
 #: ../../c-api/perfmaps.rst:88
 msgid "1 to enable, 0 to disable."
-msgstr ""
+msgstr "1 zum Aktivieren, 0 zum Deaktivieren."

@@ -1,16 +1,18 @@
-# German translations for Python package.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# Automatically generated, 2026.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-28 03:11+0000\n"
-"PO-Revision-Date: 2026-09-23 06:17+0000\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-19 22:49+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/threads.rst:6
 msgid "Thread states and the global interpreter lock"
-msgstr ""
+msgstr "Thread-Zustände und der Global Interpreter Lock"
 
 #: ../../c-api/threads.rst:13
 msgid ""
@@ -32,12 +34,24 @@ msgid ""
 "threads simultaneously increment the reference count of the same object, the "
 "reference count could end up being incremented only once instead of twice."
 msgstr ""
+"Außer in einem :term:`Build mit freien Threads <free-threaded build>` von "
+":term:`CPython` ist der Python-Interpreter im Allgemeinen nicht "
+"threadsicher. Um Python-Programme mit mehreren Threads zu unterstützen, gibt "
+"es eine globale Sperre, den :term:`Global Interpreter Lock <global "
+"interpreter lock>` oder :term:`GIL`, die ein Thread halten muss, bevor er "
+"auf Python-Objekte zugreift. Ohne die Sperre könnten selbst die einfachsten "
+"Operationen in einem Programm mit mehreren Threads Probleme verursachen: "
+"Erhöhen zum Beispiel zwei Threads gleichzeitig den Referenzzähler desselben "
+"Objekts, könnte der Referenzzähler am Ende nur einmal statt zweimal erhöht "
+"werden."
 
 #: ../../c-api/threads.rst:22
 msgid ""
 "As such, only a thread that holds the GIL may operate on Python objects or "
 "invoke Python's C API."
 msgstr ""
+"Daher darf nur ein Thread, der den GIL hält, mit Python-Objekten arbeiten "
+"oder die C-API von Python aufrufen."
 
 #: ../../c-api/threads.rst:27
 msgid ""
@@ -45,6 +59,10 @@ msgid ""
 "threads between bytecode instructions (see :func:`sys.setswitchinterval`). "
 "This is why locks are also necessary for thread-safety in pure-Python code."
 msgstr ""
+"Um Nebenläufigkeit nachzubilden, versucht der Interpreter regelmäßig, "
+"zwischen Bytecode-Anweisungen den Thread zu wechseln (siehe "
+":func:`sys.setswitchinterval`). Deshalb sind auch in reinem Python-Code "
+"Sperren für die Threadsicherheit nötig."
 
 #: ../../c-api/threads.rst:31
 msgid ""
@@ -52,6 +70,10 @@ msgid ""
 "operations, such as reading or writing to a file. From the C API, this is "
 "done by :ref:`detaching the thread state <detaching-thread-state>`."
 msgstr ""
+"Außerdem wird der Global Interpreter Lock um blockierende I/O-Operationen "
+"herum freigegeben, etwa beim Lesen oder Schreiben einer Datei. In der C-API "
+"geschieht das durch :ref:`Lösen des Thread-Zustands "
+"<detaching-thread-state>`."
 
 #: ../../c-api/threads.rst:39
 msgid ""
@@ -61,6 +83,11 @@ msgid ""
 "thread state referenced by this pointer is considered to be :term:`attached "
 "<attached thread state>`."
 msgstr ""
+"Der Python-Interpreter speichert einige threadlokale Informationen in einer "
+"Datenstruktur namens :c:type:`PyThreadState`, bekannt als "
+":term:`Thread-Zustand <thread state>`. Jeder Thread hat einen threadlokalen "
+"Zeiger auf ein :c:type:`PyThreadState`. Ein Thread-Zustand, auf den dieser "
+"Zeiger verweist, gilt als :term:`angehängt <attached thread state>`."
 
 #: ../../c-api/threads.rst:44
 msgid ""
@@ -72,6 +99,13 @@ msgid ""
 "the interpreter needs to keep track of which threads may access Python "
 "objects."
 msgstr ""
+"Ein Thread kann jeweils nur einen :term:`angehängten Thread-Zustand "
+"<attached thread state>` haben. Ein angehängter Thread-Zustand entspricht "
+"typischerweise dem Halten des GIL, außer in Builds mit freien Threads. In "
+"Builds mit aktiviertem GIL blockiert das Anhängen eines Thread-Zustands, bis "
+"der GIL erworben werden kann. Aber auch in Builds mit deaktiviertem GIL ist "
+"weiterhin ein angehängter Thread-Zustand nötig, da der Interpreter "
+"nachverfolgen muss, welche Threads auf Python-Objekte zugreifen dürfen."
 
 #: ../../c-api/threads.rst:53
 msgid ""
@@ -79,6 +113,10 @@ msgid ""
 "GIL can be re-enabled or threads might be temporarily suspended (such as "
 "during a garbage collection)."
 msgstr ""
+"Selbst im Build mit freien Threads kann das Anhängen eines Thread-Zustands "
+"blockieren, da der GIL wieder aktiviert werden kann oder Threads "
+"vorübergehend angehalten werden können (etwa während einer Garbage "
+"Collection)."
 
 #: ../../c-api/threads.rst:57
 msgid ""
@@ -89,6 +127,13 @@ msgid ""
 "thread, will the thread not have an attached thread state. If uncertain, "
 "check if :c:func:`PyThreadState_GetUnchecked` returns ``NULL``."
 msgstr ""
+"Im Allgemeinen gibt es bei der Verwendung der C-API von Python immer einen "
+"angehängten Thread-Zustand, auch beim Einbetten und beim Implementieren von "
+"Methoden. Es ist also ungewöhnlich, selbst einen Thread-Zustand einrichten "
+"zu müssen. Nur in bestimmten Fällen, etwa in einem "
+":c:macro:`Py_BEGIN_ALLOW_THREADS`-Block oder in einem frischen Thread, hat "
+"der Thread keinen angehängten Thread-Zustand. Im Zweifel prüfe, ob "
+":c:func:`PyThreadState_GetUnchecked` ``NULL`` zurückgibt."
 
 #: ../../c-api/threads.rst:64
 msgid ""
@@ -97,16 +142,22 @@ msgid ""
 "or :c:func:`PyThreadState_EnsureFromView`, which will manage the thread "
 "state for you."
 msgstr ""
+"Stellt sich heraus, dass du einen Thread-Zustand erzeugen musst, wird "
+"empfohlen, :c:func:`PyThreadState_Ensure` oder "
+":c:func:`PyThreadState_EnsureFromView` zu verwenden, die den Thread-Zustand "
+"für dich verwalten."
 
 #: ../../c-api/threads.rst:72
 msgid "Detaching the thread state from extension code"
-msgstr ""
+msgstr "Den Thread-Zustand in Erweiterungscode lösen"
 
 #: ../../c-api/threads.rst:74
 msgid ""
 "Most extension code manipulating the :term:`thread state` has the following "
 "simple structure::"
 msgstr ""
+"Der meiste Erweiterungscode, der den :term:`Thread-Zustand <thread state>` "
+"bearbeitet, hat folgende einfache Struktur::"
 
 #: ../../c-api/threads.rst:77
 msgid ""
@@ -114,10 +165,14 @@ msgid ""
 "... Do some blocking I/O operation ...\n"
 "Restore the thread state from the local variable."
 msgstr ""
+"Save the thread state in a local variable.\n"
+"... Do some blocking I/O operation ...\n"
+"Restore the thread state from the local variable."
 
 #: ../../c-api/threads.rst:81
 msgid "This is so common that a pair of macros exists to simplify it::"
 msgstr ""
+"Das ist so häufig, dass es ein Paar von Makros gibt, um es zu vereinfachen::"
 
 #: ../../c-api/threads.rst:83
 msgid ""
@@ -125,6 +180,9 @@ msgid ""
 "... Do some blocking I/O operation ...\n"
 "Py_END_ALLOW_THREADS"
 msgstr ""
+"Py_BEGIN_ALLOW_THREADS\n"
+"... Do some blocking I/O operation ...\n"
+"Py_END_ALLOW_THREADS"
 
 #: ../../c-api/threads.rst:91
 msgid ""
@@ -132,10 +190,13 @@ msgid ""
 "hidden local variable; the :c:macro:`Py_END_ALLOW_THREADS` macro closes the "
 "block."
 msgstr ""
+"Das Makro :c:macro:`Py_BEGIN_ALLOW_THREADS` öffnet einen neuen Block und "
+"deklariert eine versteckte lokale Variable. Das Makro "
+":c:macro:`Py_END_ALLOW_THREADS` schließt den Block."
 
 #: ../../c-api/threads.rst:95
 msgid "The block above expands to the following code::"
-msgstr ""
+msgstr "Der obige Block wird zu folgendem Code expandiert::"
 
 #: ../../c-api/threads.rst:97
 msgid ""
@@ -145,10 +206,15 @@ msgid ""
 "... Do some blocking I/O operation ...\n"
 "PyEval_RestoreThread(_save);"
 msgstr ""
+"PyThreadState *_save;\n"
+"\n"
+"_save = PyEval_SaveThread();\n"
+"... Do some blocking I/O operation ...\n"
+"PyEval_RestoreThread(_save);"
 
 #: ../../c-api/threads.rst:107
 msgid "Here is how these functions work:"
-msgstr ""
+msgstr "So funktionieren diese Funktionen:"
 
 #: ../../c-api/threads.rst:109
 msgid ""
@@ -156,6 +222,9 @@ msgid ""
 "To detach it, :c:func:`PyEval_SaveThread` is called and the result is stored "
 "in a local variable."
 msgstr ""
+"Der angehängte Thread-Zustand bedeutet, dass der GIL für den Interpreter "
+"gehalten wird. Um ihn zu lösen, wird :c:func:`PyEval_SaveThread` aufgerufen "
+"und das Ergebnis in einer lokalen Variablen gespeichert."
 
 #: ../../c-api/threads.rst:113
 msgid ""
@@ -165,6 +234,12 @@ msgid ""
 "state is reattached by calling :c:func:`PyEval_RestoreThread`, which will "
 "wait until the GIL can be acquired."
 msgstr ""
+"Durch das Lösen des Thread-Zustands wird der GIL freigegeben, sodass sich "
+"andere Threads an den Interpreter anhängen und ausgeführt werden können, "
+"während der aktuelle Thread blockierende I/O durchführt. Ist die "
+"I/O-Operation abgeschlossen, wird der alte Thread-Zustand durch Aufruf von "
+":c:func:`PyEval_RestoreThread` wieder angehängt, das wartet, bis der GIL "
+"erworben werden kann."
 
 #: ../../c-api/threads.rst:120
 msgid ""
@@ -174,6 +249,12 @@ msgid ""
 "standard :mod:`zlib` and :mod:`hashlib` modules detach the :term:`thread "
 "state <attached thread state>` when compressing or hashing data."
 msgstr ""
+"Blockierende I/O ist der häufigste Anwendungsfall für das Lösen des "
+"Thread-Zustands, es ist aber auch bei lang laufendem nativem Code nützlich, "
+"der keinen Zugriff auf Python-Objekte oder die C-API von Python braucht. Zum "
+"Beispiel lösen die Standardmodule :mod:`zlib` und :mod:`hashlib` den "
+":term:`Thread-Zustand <attached thread state>` beim Komprimieren bzw. Hashen "
+"von Daten."
 
 #: ../../c-api/threads.rst:127
 msgid ""
@@ -184,6 +265,12 @@ msgid ""
 "currently suspends all threads for a short period of time while running the "
 "garbage collector."
 msgstr ""
+"In einem :term:`Build mit freien Threads <free-threaded build>` spielt der "
+":term:`GIL` meist keine Rolle, **das Lösen des Thread-Zustands ist aber "
+"weiterhin nötig**, weil der Interpreter regelmäßig alle Threads blockieren "
+"muss, um eine konsistente Sicht auf Python-Objekte ohne das Risiko von Race "
+"Conditions zu erhalten. Zum Beispiel hält CPython derzeit alle Threads "
+"kurzzeitig an, während der Garbage Collector läuft."
 
 #: ../../c-api/threads.rst:136
 msgid ""
@@ -191,22 +278,30 @@ msgid ""
 "interpreter finalization. See :ref:`cautions-regarding-runtime-finalization` "
 "for more details."
 msgstr ""
+"Das Lösen des Thread-Zustands kann während der Finalisierung des "
+"Interpreters zu unerwartetem Verhalten führen. Weitere Einzelheiten findest "
+"du unter :ref:`cautions-regarding-runtime-finalization`."
 
 #: ../../c-api/threads.rst:142
 msgid "APIs"
-msgstr ""
+msgstr "APIs"
 
 #: ../../c-api/threads.rst:144
 msgid ""
 "The following macros are normally used without a trailing semicolon; look "
 "for example usage in the Python source distribution."
 msgstr ""
+"Die folgenden Makros werden normalerweise ohne abschließendes Semikolon "
+"verwendet. Anwendungsbeispiele findest du in der Quelldistribution von "
+"Python."
 
 #: ../../c-api/threads.rst:149
 msgid ""
 "These macros are still necessary on the :term:`free-threaded build` to "
 "prevent deadlocks."
 msgstr ""
+"Diese Makros sind im :term:`Build mit freien Threads <free-threaded build>` "
+"weiterhin nötig, um Deadlocks zu vermeiden."
 
 #: ../../c-api/threads.rst:154
 msgid ""
@@ -215,6 +310,11 @@ msgid ""
 "matched with a following :c:macro:`Py_END_ALLOW_THREADS` macro.  See above "
 "for further discussion of this macro."
 msgstr ""
+"Dieses Makro wird zu ``{ PyThreadState *_save; _save = "
+"PyEval_SaveThread();`` expandiert. Beachte, dass es eine öffnende "
+"geschweifte Klammer enthält. Ihm muss ein Makro "
+":c:macro:`Py_END_ALLOW_THREADS` folgen. Weitere Erläuterungen zu diesem "
+"Makro findest du oben."
 
 #: ../../c-api/threads.rst:162
 msgid ""
@@ -223,12 +323,19 @@ msgid ""
 "earlier :c:macro:`Py_BEGIN_ALLOW_THREADS` macro.  See above for further "
 "discussion of this macro."
 msgstr ""
+"Dieses Makro wird zu ``PyEval_RestoreThread(_save); }`` expandiert. Beachte, "
+"dass es eine schließende geschweifte Klammer enthält. Ihm muss ein Makro "
+":c:macro:`Py_BEGIN_ALLOW_THREADS` vorausgehen. Weitere Erläuterungen zu "
+"diesem Makro findest du oben."
 
 #: ../../c-api/threads.rst:170
 msgid ""
 "This macro expands to ``PyEval_RestoreThread(_save);``: it is equivalent "
 "to :c:macro:`Py_END_ALLOW_THREADS` without the closing brace."
 msgstr ""
+"Dieses Makro wird zu ``PyEval_RestoreThread(_save);`` expandiert: Es "
+"entspricht :c:macro:`Py_END_ALLOW_THREADS` ohne die schließende geschweifte "
+"Klammer."
 
 #: ../../c-api/threads.rst:176
 msgid ""
@@ -236,10 +343,13 @@ msgid ""
 "to :c:macro:`Py_BEGIN_ALLOW_THREADS` without the opening brace and variable "
 "declaration."
 msgstr ""
+"Dieses Makro wird zu ``_save = PyEval_SaveThread();`` expandiert: Es "
+"entspricht :c:macro:`Py_BEGIN_ALLOW_THREADS` ohne die öffnende geschweifte "
+"Klammer und die Variablendeklaration."
 
 #: ../../c-api/threads.rst:186
 msgid "Using the C API from foreign threads"
-msgstr ""
+msgstr "Die C-API aus fremden Threads verwenden"
 
 #: ../../c-api/threads.rst:188
 msgid ""
@@ -249,6 +359,11 @@ msgid ""
 "by a third-party library with its own thread management), it doesn't hold an "
 "attached thread state."
 msgstr ""
+"Werden Threads mit den dafür vorgesehenen Python-APIs erzeugt (etwa mit dem "
+"Modul :mod:`threading`), wird ihnen automatisch ein Thread-Zustand "
+"zugeordnet. Wird ein Thread dagegen aus nativem Code erzeugt (zum Beispiel "
+"von einer Drittanbieter-Bibliothek mit eigener Thread-Verwaltung), hat er "
+"keinen angehängten Thread-Zustand."
 
 #: ../../c-api/threads.rst:194
 msgid ""
@@ -257,12 +372,18 @@ msgid ""
 "must first register these threads with the interpreter by creating a new "
 "thread state and attaching it."
 msgstr ""
+"Musst du aus solchen Threads Python-Code aufrufen (oft im Rahmen einer "
+"Callback-API der genannten Drittanbieter-Bibliothek), musst du diese Threads "
+"zuerst beim Interpreter registrieren, indem du einen neuen Thread-Zustand "
+"erzeugst und anhängst."
 
 #: ../../c-api/threads.rst:199
 msgid ""
 "The easiest way to do this is through :c:func:`PyThreadState_Ensure` "
 "or :c:func:`PyThreadState_EnsureFromView`."
 msgstr ""
+"Am einfachsten geht das mit :c:func:`PyThreadState_Ensure` oder "
+":c:func:`PyThreadState_EnsureFromView`."
 
 #: ../../c-api/threads.rst:203
 msgid ""
@@ -276,10 +397,19 @@ msgid ""
 "be used to get a view for the main interpreter, but note that this will make "
 "the code incompatible with subinterpreters."
 msgstr ""
+"Diese Funktionen benötigen ein Argument, das auf den gewünschten Interpreter "
+"zeigt. Ein solcher Zeiger lässt sich in der Funktion, die den Thread "
+"erzeugt, durch Aufruf von :c:func:`PyInterpreterGuard_FromCurrent` (für "
+"``PyThreadState_Ensure``) oder :c:func:`PyInterpreterView_FromCurrent` (für "
+"``PyThreadState_EnsureFromView``) erhalten. Ist kein Zeiger verfügbar (etwa "
+"weil die native Thread-Bibliothek kein Datenargument bereitstellt), kann mit "
+":c:func:`PyInterpreterView_FromMain` eine Sicht auf den Hauptinterpreter "
+"geholt werden. Beachte aber, dass der Code dadurch mit Subinterpretern "
+"inkompatibel wird."
 
 #: ../../c-api/threads.rst:214
 msgid "For example::"
-msgstr ""
+msgstr "Zum Beispiel::"
 
 #: ../../c-api/threads.rst:216
 msgid ""
@@ -303,6 +433,25 @@ msgid ""
 "PyThreadState_Release(token);\n"
 "PyInterpreterGuard_Close(guard);"
 msgstr ""
+"// The return value of PyInterpreterGuard_FromCurrent() from the\n"
+"// function that created this thread.\n"
+"PyInterpreterGuard *guard = thread_data->guard;\n"
+"\n"
+"// Create a new thread state for the interpreter.\n"
+"PyThreadStateToken *token = PyThreadState_Ensure(guard);\n"
+"if (token == NULL) {\n"
+"   PyInterpreterGuard_Close(guard);\n"
+"   return;\n"
+"}\n"
+"\n"
+"// We have a valid thread state -- perform Python actions here.\n"
+"result = CallSomeFunction();\n"
+"// Evaluate result or handle exceptions.\n"
+"\n"
+"// Release the thread state. No calls to the C API are allowed beyond this\n"
+"// point.\n"
+"PyThreadState_Release(token);\n"
+"PyInterpreterGuard_Close(guard);"
 
 #: ../../c-api/threads.rst:237
 msgid ""
@@ -312,14 +461,19 @@ msgid ""
 "may re-attach a thread state that was previously attached for the current "
 "thread."
 msgstr ""
+"Beachte, dass der Aufruf von ``PyThreadState_Ensure`` nicht immer einen "
+"neuen Thread-Zustand erzeugt und der Aufruf von ``PyThreadState_Release`` "
+"ihn nicht immer löst. Diese Funktionen können einen bestehenden angehängten "
+"Thread-Zustand wiederverwenden oder einen Thread-Zustand wieder anhängen, "
+"der zuvor für den aktuellen Thread angehängt war."
 
 #: ../../c-api/threads.rst:243
 msgid ":pep:`788`"
-msgstr ""
+msgstr ":pep:`788`"
 
 #: ../../c-api/threads.rst:248
 msgid "Reusing a thread state across repeated calls"
-msgstr ""
+msgstr "Einen Thread-Zustand über wiederholte Aufrufe hinweg wiederverwenden"
 
 #: ../../c-api/threads.rst:250
 msgid ""
@@ -331,6 +485,15 @@ msgid ""
 "thread starts (or lazily on its first call into Python), attach and detach "
 "it around each call, and tear it down once when the thread exits."
 msgstr ""
+"Das Erzeugen und Zerstören eines :c:type:`PyThreadState` ist nicht kostenlos "
+"und in einem :term:`Build mit freien Threads <free-threaded build>` teurer. "
+"Ein fremder Thread, der den Interpreter viele Male aufruft -- zum Beispiel "
+"ein Worker-Thread in einem nativen Thread-Pool --, sollte vermeiden, bei "
+"jedem Eintritt einen frischen Thread-Zustand zu erzeugen und bei jedem "
+"Austritt zu zerstören. Richte stattdessen beim Start des Threads (oder träge "
+"bei seinem ersten Aufruf von Python) einen Thread-Zustand ein, hänge ihn um "
+"jeden Aufruf herum an und löse ihn wieder, und baue ihn einmal ab, wenn der "
+"Thread endet."
 
 #: ../../c-api/threads.rst:258
 msgid ""
@@ -339,6 +502,10 @@ msgid ""
 "and :c:func:`PyEval_SaveThread`.  This happens in three distinct phases, at "
 "different points in the thread's life."
 msgstr ""
+"Verwalte den Thread-Zustand ausdrücklich mit :c:func:`PyThreadState_New` und "
+"hänge ihn mit :c:func:`PyEval_RestoreThread` und :c:func:`PyEval_SaveThread` "
+"an bzw. löse ihn. Das geschieht in drei getrennten Phasen zu verschiedenen "
+"Zeitpunkten im Leben des Threads."
 
 #: ../../c-api/threads.rst:263
 msgid ""
@@ -347,10 +514,14 @@ msgid ""
 "held an attached thread state (for example "
 "via :c:func:`PyInterpreterState_Get`)::"
 msgstr ""
+"Beim Start des Threads erzeugst du einen Thread-Zustand für ihn. ``interp`` "
+"ist der Zielinterpreter, den der Code, der diesen Thread erzeugt hat, "
+"erfasst hat, während er einen angehängten Thread-Zustand hielt (zum Beispiel "
+"über :c:func:`PyInterpreterState_Get`)::"
 
 #: ../../c-api/threads.rst:267
 msgid "PyThreadState *tstate = PyThreadState_New(interp);"
-msgstr ""
+msgstr "PyThreadState *tstate = PyThreadState_New(interp);"
 
 #: ../../c-api/threads.rst:269
 msgid ""
@@ -359,6 +530,10 @@ msgid ""
 "require it, and detach again so the thread does not hold the GIL while off "
 "doing non-Python work::"
 msgstr ""
+"Dann hängst du bei jedem Aufruf von Python -- was im Leben des Threads viele "
+"Male vorkommen kann -- den Thread-Zustand an, führst die Aufrufe der "
+"Python-C-API aus, die ihn benötigen, und löst ihn wieder, damit der Thread "
+"den GIL nicht hält, während er Arbeit außerhalb von Python erledigt::"
 
 #: ../../c-api/threads.rst:274
 msgid ""
@@ -366,12 +541,17 @@ msgid ""
 "result = CallSomeFunction();  /* your Python C API calls go here */\n"
 "PyEval_SaveThread();"
 msgstr ""
+"PyEval_RestoreThread(tstate);\n"
+"result = CallSomeFunction();  /* your Python C API calls go here */\n"
+"PyEval_SaveThread();"
 
 #: ../../c-api/threads.rst:278
 msgid ""
 "When the thread is finished calling into Python, destroy the thread state "
 "once::"
 msgstr ""
+"Ist der Thread mit den Aufrufen von Python fertig, zerstörst du den "
+"Thread-Zustand einmal::"
 
 #: ../../c-api/threads.rst:280
 msgid ""
@@ -379,6 +559,9 @@ msgid ""
 "PyThreadState_Clear(tstate);\n"
 "PyThreadState_DeleteCurrent();"
 msgstr ""
+"PyEval_RestoreThread(tstate);\n"
+"PyThreadState_Clear(tstate);\n"
+"PyThreadState_DeleteCurrent();"
 
 #: ../../c-api/threads.rst:284
 msgid ""
@@ -390,6 +573,14 @@ msgid ""
 "Use :c:func:`PyThreadState_New`, as shown here, whenever you specifically "
 "want to reuse one thread state across calls."
 msgstr ""
+"Die allgemeinen Einstiegspunkte für Aufrufe aus einem fremden Thread -- "
+":c:func:`PyThreadState_Ensure` und das ältere :c:func:`PyGILState_Ensure` -- "
+"garantieren *keinen* dauerhaften Thread-Zustand: Die Lebensdauer ihres "
+"Thread-Zustands ist absichtlich implementierungsabhängig, sodass ein "
+"zusammengehöriges Paar aus Erwerb und Freigabe jedes Mal einen "
+"Thread-Zustand erzeugen und zerstören kann. Verwende "
+":c:func:`PyThreadState_New` wie hier gezeigt, wann immer du ausdrücklich "
+"einen Thread-Zustand über Aufrufe hinweg wiederverwenden willst."
 
 #: ../../c-api/threads.rst:292
 msgid ""
@@ -401,16 +592,27 @@ msgid ""
 "thread exits without running the shutdown sequence, the thread state is "
 "leaked for the remainder of the process."
 msgstr ""
+"Der Code, der den fremden Thread erzeugt hat, muss dafür sorgen, dass die "
+"Abbausequenz ausgeführt wird, bevor der Thread endet und bevor "
+":c:func:`Py_FinalizeEx` aufgerufen wird. Beginnt die Finalisierung des "
+"Interpreters zuerst, lässt der Aufruf von :c:func:`PyEval_RestoreThread` "
+"beim Abbau den Thread hängen, statt zurückzukehren (siehe "
+":ref:`cautions-regarding-runtime-finalization`). Endet der Thread, ohne die "
+"Abbausequenz auszuführen, geht der Thread-Zustand für den Rest des Prozesses "
+"verloren (Speicherleck)."
 
 #: ../../c-api/threads.rst:303
 msgid "Attaching/detaching thread states"
-msgstr ""
+msgstr "Thread-Zustände anhängen und lösen"
 
 #: ../../c-api/threads.rst:307
 msgid ""
 "Ensure that the thread has an attached thread state for the interpreter "
 "protected by *guard*, and thus can safely invoke that interpreter."
 msgstr ""
+"Stellt sicher, dass der Thread einen angehängten Thread-Zustand für den "
+"durch *guard* geschützten Interpreter hat und diesen Interpreter somit "
+"sicher aufrufen kann."
 
 #: ../../c-api/threads.rst:311
 msgid ""
@@ -419,24 +621,34 @@ msgid ""
 "to :c:func:`PyThreadState_Release` that matches this one (meaning that "
 "\"nested\" calls to this function are permitted)."
 msgstr ""
+"Es ist in Ordnung, diese Funktion aufzurufen, wenn der Thread bereits einen "
+"angehängten Thread-Zustand hat, solange später ein dazu passender Aufruf von "
+":c:func:`PyThreadState_Release` folgt (verschachtelte Aufrufe dieser "
+"Funktion sind also erlaubt)."
 
 #: ../../c-api/threads.rst:316
 msgid ""
 "The function's effect (if any) will be reversed by the matching call "
 "to :c:func:`PyThreadState_Release`."
 msgstr ""
+"Die Wirkung der Funktion (falls vorhanden) wird durch den passenden Aufruf "
+"von :c:func:`PyThreadState_Release` rückgängig gemacht."
 
 #: ../../c-api/threads.rst:319
 msgid ""
 "On error, this function returns ``NULL`` *without* an exception set. Do not "
 "call :c:func:`!PyThreadState_Release` in this case."
 msgstr ""
+"Bei einem Fehler gibt diese Funktion ``NULL`` zurück, *ohne* eine Ausnahme "
+"zu setzen. Rufe in diesem Fall :c:func:`!PyThreadState_Release` nicht auf."
 
 #: ../../c-api/threads.rst:322
 msgid ""
 "On success, this function returns a pointer value that must be passed to the "
 "matching call to :c:func:`!PyThreadState_Release`."
 msgstr ""
+"Bei Erfolg gibt diese Funktion einen Zeigerwert zurück, der an den passenden "
+"Aufruf von :c:func:`!PyThreadState_Release` übergeben werden muss."
 
 #: ../../c-api/threads.rst:325
 msgid ""
@@ -450,12 +662,24 @@ msgid ""
 "thread-local variables and similar state will be retained across Python "
 "versions."
 msgstr ""
+"Die Bedingungen, unter denen diese Funktion einen neuen "
+":term:`Thread-Zustand <thread state>` erzeugt, gelten als instabil und "
+"implementierungsabhängig. Musst du die genaue Lebensdauer eines "
+"Thread-Zustands steuern, verwende :c:func:`PyThreadState_New`. Vermeide "
+"diese Funktion aber nicht allein deshalb, weil die Lebensdauer des "
+"Thread-Zustands zwischen Versionen uneinheitlich sein kann. Änderungen an "
+"dieser Funktion werden vorsichtig und abwärtskompatibel vorgenommen. "
+"Insbesondere bleibt das Speichern threadlokaler Variablen und ähnlicher "
+"Zustände über Python-Versionen hinweg erhalten."
 
 #: ../../c-api/threads.rst:336
 msgid ""
 "The exact behavior of whether this function creates a new thread state is "
 "described below, but be aware that this may change in the future."
 msgstr ""
+"Das genaue Verhalten, wann diese Funktion einen neuen Thread-Zustand "
+"erzeugt, ist unten beschrieben. Beachte aber, dass es sich künftig ändern "
+"kann."
 
 #: ../../c-api/threads.rst:339
 msgid ""
@@ -465,6 +689,11 @@ msgid ""
 "function simply marks the thread state as being used by a "
 "``PyThreadState_Ensure`` call and returns."
 msgstr ""
+"Zuerst prüft diese Funktion, ob ein angehängter Thread-Zustand vorhanden "
+"ist. Ist das der Fall, prüft sie, ob der Interpreter dieses Thread-Zustands "
+"dem durch *guard* geschützten Interpreter entspricht. Trifft das zu, "
+"markiert die Funktion den Thread-Zustand einfach als von einem "
+"``PyThreadState_Ensure``-Aufruf verwendet und kehrt zurück."
 
 #: ../../c-api/threads.rst:345
 msgid ""
@@ -474,6 +703,11 @@ msgid ""
 "function checks if that thread state's interpreter matches *guard*. If it "
 "does, it is re-attached and marked as used."
 msgstr ""
+"Gibt es keinen angehängten Thread-Zustand, prüft diese Funktion, ob vom "
+"aktuellen Betriebssystem-Thread ein Thread-Zustand verwendet wurde. (Dieser "
+"wird von :c:func:`PyGILState_GetThisThreadState` zurückgegeben.) Ist das der "
+"Fall, prüft die Funktion, ob der Interpreter dieses Thread-Zustands zu "
+"*guard* passt. Wenn ja, wird er wieder angehängt und als verwendet markiert."
 
 #: ../../c-api/threads.rst:351
 msgid ""
@@ -481,10 +715,15 @@ msgid ""
 "for *guard*. It is then attached and marked as owned by "
 "``PyThreadState_Ensure``."
 msgstr ""
+"Treffen beide Fälle nicht zu, wird für *guard* ein neuer Thread-Zustand "
+"erzeugt. Er wird dann angehängt und als im Besitz von "
+"``PyThreadState_Ensure`` markiert."
 
 #: ../../c-api/threads.rst:359
 msgid "Get an attached thread state for the interpreter referenced by *view*."
 msgstr ""
+"Holt einen angehängten Thread-Zustand für den Interpreter, auf den *view* "
+"verweist."
 
 #: ../../c-api/threads.rst:361
 msgid ""
@@ -493,30 +732,43 @@ msgid ""
 "the interpreter referenced by *view* will be implicitly guarded. The guard "
 "will be released upon the corresponding :c:func:`PyThreadState_Release` call."
 msgstr ""
+"Verhalten und Rückgabewert sind dieselben wie bei "
+":c:func:`PyThreadState_Ensure`. Ist die Funktion erfolgreich, wird der "
+"Interpreter, auf den *view* verweist, zusätzlich implizit bewacht. Der "
+"Wächter wird beim entsprechenden Aufruf von :c:func:`PyThreadState_Release` "
+"freigegeben."
 
 #: ../../c-api/threads.rst:371
 msgid ""
 "Undo a :c:func:`PyThreadState_Ensure` "
 "or :c:func:`PyThreadState_EnsureFromView` call."
 msgstr ""
+"Macht einen Aufruf von :c:func:`PyThreadState_Ensure` oder "
+":c:func:`PyThreadState_EnsureFromView` rückgängig."
 
 #: ../../c-api/threads.rst:374
 msgid ""
 "This must be called exactly once for each successful *Ensure* call, with "
 "*token* set to that call's return value."
 msgstr ""
+"Dies muss für jeden erfolgreichen *Ensure*-Aufruf genau einmal aufgerufen "
+"werden, wobei *token* auf den Rückgabewert dieses Aufrufs gesetzt ist."
 
 #: ../../c-api/threads.rst:377
 msgid ""
 "The state that was attached before the corresponding *Ensure* call (if any) "
 "will be attached when :c:func:`PyThreadState_Release` returns."
 msgstr ""
+"Der Zustand, der vor dem entsprechenden *Ensure*-Aufruf angehängt war (falls "
+"vorhanden), ist angehängt, wenn :c:func:`PyThreadState_Release` zurückkehrt."
 
 #: ../../c-api/threads.rst:380
 msgid ""
 "The exact behavior of whether this function deletes a thread state is "
 "considered unstable and implementation-dependent."
 msgstr ""
+"Das genaue Verhalten, wann diese Funktion einen Thread-Zustand löscht, gilt "
+"als instabil und implementierungsabhängig."
 
 #: ../../c-api/threads.rst:385
 msgid ""
@@ -524,6 +776,9 @@ msgid ""
 "thread state. If this counter ever reaches below zero, this function emits a "
 "fatal error (via :c:func:`Py_FatalError`)."
 msgstr ""
+"Derzeit verringert diese Funktion einen internen Zähler des angehängten "
+"Thread-Zustands. Fällt dieser Zähler jemals unter null, löst die Funktion "
+"einen fatalen Fehler aus (über :c:func:`Py_FatalError`)."
 
 #: ../../c-api/threads.rst:389
 msgid ""
@@ -532,16 +787,22 @@ msgid ""
 "counter reaching zero. Otherwise, nothing happens when the counter reaches "
 "zero."
 msgstr ""
+"Ist der angehängte Thread-Zustand im Besitz von ``PyThreadState_Ensure``, "
+"wird er freigegeben und gelöscht, sobald der interne Zähler null erreicht. "
+"Andernfalls passiert nichts, wenn der Zähler null erreicht."
 
 #: ../../c-api/threads.rst:397
 msgid ""
 "An opaque token retrieved from a :c:func:`PyThreadState_Ensure` call and "
 "passed to a corresponding :c:func:`PyThreadState_Release` call."
 msgstr ""
+"Ein opakes Token, das von einem Aufruf von :c:func:`PyThreadState_Ensure` "
+"geliefert und an einen entsprechenden Aufruf von "
+":c:func:`PyThreadState_Release` übergeben wird."
 
 #: ../../c-api/threads.rst:405
 msgid "GIL-state APIs"
-msgstr ""
+msgstr "GIL-State-APIs"
 
 #: ../../c-api/threads.rst:407
 msgid ""
@@ -551,20 +812,31 @@ msgid ""
 "deprecated` in Python 3.15 in favor of the :ref:`new APIs <c-api-foreign-"
 "threads>`."
 msgstr ""
+"Die folgenden APIs sind im Allgemeinen nicht mit Subinterpretern kompatibel "
+"und lassen den Prozess während der Finalisierung des Interpreters hängen "
+"(siehe :ref:`cautions-regarding-runtime-finalization`). Daher wurden diese "
+"APIs in Python 3.15 zugunsten der :ref:`neuen APIs <c-api-foreign-threads>` "
+":term:`sanft abgekündigt <soft deprecated>`."
 
 #: ../../c-api/threads.rst:416
 msgid ""
 "The type of the value returned by :c:func:`PyGILState_Ensure` and passed "
 "to :c:func:`PyGILState_Release`."
 msgstr ""
+"Der Typ des Werts, der von :c:func:`PyGILState_Ensure` zurückgegeben und an "
+":c:func:`PyGILState_Release` übergeben wird."
 
 #: ../../c-api/threads.rst:421
 msgid "The GIL was already held when :c:func:`PyGILState_Ensure` was called."
 msgstr ""
+"Der GIL wurde bereits gehalten, als :c:func:`PyGILState_Ensure` aufgerufen "
+"wurde."
 
 #: ../../c-api/threads.rst:425
 msgid "The GIL was not held when :c:func:`PyGILState_Ensure` was called."
 msgstr ""
+"Der GIL wurde nicht gehalten, als :c:func:`PyGILState_Ensure` aufgerufen "
+"wurde."
 
 #: ../../c-api/threads.rst:430
 msgid ""
@@ -578,6 +850,17 @@ msgid ""
 "usage of the :c:macro:`Py_BEGIN_ALLOW_THREADS` "
 "and :c:macro:`Py_END_ALLOW_THREADS` macros is acceptable."
 msgstr ""
+"Stellt sicher, dass der aktuelle Thread bereit ist, die Python-C-API "
+"aufzurufen, unabhängig vom aktuellen Zustand von Python oder vom "
+":term:`angehängten Thread-Zustand <attached thread state>`. Ein Thread kann "
+"dies beliebig oft aufrufen, solange jedem Aufruf ein Aufruf von "
+":c:func:`PyGILState_Release` gegenübersteht. Im Allgemeinen können zwischen "
+"den Aufrufen von :c:func:`PyGILState_Ensure` und "
+":c:func:`PyGILState_Release` andere threadbezogene APIs verwendet werden, "
+"solange der Thread-Zustand vor dem Release() wieder in seinen vorherigen "
+"Zustand versetzt wird. Zum Beispiel ist die normale Verwendung der Makros "
+":c:macro:`Py_BEGIN_ALLOW_THREADS` und :c:macro:`Py_END_ALLOW_THREADS` "
+"zulässig."
 
 #: ../../c-api/threads.rst:440
 msgid ""
@@ -588,12 +871,22 @@ msgid ""
 "each unique call to :c:func:`PyGILState_Ensure` must save the handle for its "
 "call to :c:func:`PyGILState_Release`."
 msgstr ""
+"Der Rückgabewert ist ein opakes „Handle“ auf den :term:`angehängten "
+"Thread-Zustand <attached thread state>` zum Zeitpunkt des Aufrufs von "
+":c:func:`PyGILState_Ensure` und muss an :c:func:`PyGILState_Release` "
+"übergeben werden, damit Python im selben Zustand hinterlassen wird. Obwohl "
+"rekursive Aufrufe erlaubt sind, können diese Handles *nicht* geteilt werden "
+"– jeder einzelne Aufruf von :c:func:`PyGILState_Ensure` muss das Handle für "
+"seinen Aufruf von :c:func:`PyGILState_Release` speichern."
 
 #: ../../c-api/threads.rst:447
 msgid ""
 "When the function returns, there will be an :term:`attached thread state` "
 "and the thread will be able to call arbitrary Python code."
 msgstr ""
+"Bei der Rückkehr der Funktion gibt es einen :term:`angehängten "
+"Thread-Zustand <attached thread state>`, und der Thread kann beliebigen "
+"Python-Code aufrufen."
 
 #: ../../c-api/threads.rst:450
 msgid ""
@@ -602,6 +895,10 @@ msgid ""
 "see :c:func:`Py_FatalError`), or the thread will be permanently blocked "
 "(such as during interpreter finalization)."
 msgstr ""
+"Diese Funktion hat keine Möglichkeit, einen Fehler zurückzugeben. Daher sind "
+"Fehler entweder fatal (sie senden also ``SIGABRT`` und bringen den Prozess "
+"zum Absturz, siehe :c:func:`Py_FatalError`), oder der Thread wird dauerhaft "
+"blockiert (etwa während der Finalisierung des Interpreters)."
 
 #: ../../c-api/threads.rst:456
 msgid ""
@@ -609,6 +906,9 @@ msgid ""
 "hang the thread, which may cause deadlocks. :ref:`cautions-regarding-runtime-"
 "finalization` for more details."
 msgstr ""
+"Ein Aufruf dieser Funktion während der Finalisierung des Interpreters lässt "
+"den Thread endlos hängen, was zu Deadlocks führen kann. Weitere Einzelheiten "
+"unter :ref:`cautions-regarding-runtime-finalization`."
 
 #: ../../c-api/threads.rst:460
 msgid ""
@@ -617,6 +917,10 @@ msgid ""
 "interpreter created the thread (and as such, will implicitly pick the main "
 "interpreter)."
 msgstr ""
+"Außerdem funktioniert diese Funktion im Allgemeinen nicht mit "
+"Subinterpretern, wenn sie aus fremden Threads verwendet wird, weil sie nicht "
+"wissen kann, welcher Interpreter den Thread erzeugt hat (und daher implizit "
+"den Hauptinterpreter wählt)."
 
 #: ../../c-api/threads.rst:465 ../../c-api/threads.rst:625
 #: ../../c-api/threads.rst:819
@@ -624,12 +928,16 @@ msgid ""
 "Hangs the current thread, rather than terminating it, if called while the "
 "interpreter is finalizing."
 msgstr ""
+"Lässt den aktuellen Thread hängen, statt ihn zu beenden, wenn sie während "
+"der Finalisierung des Interpreters aufgerufen wird."
 
 #: ../../c-api/threads.rst:469
 msgid ""
 "Use :c:func:`PyThreadState_Ensure` or :c:func:`PyThreadState_EnsureFromView` "
 "instead."
 msgstr ""
+"Verwende stattdessen :c:func:`PyThreadState_Ensure` oder "
+":c:func:`PyThreadState_EnsureFromView`."
 
 #: ../../c-api/threads.rst:476
 msgid ""
@@ -638,16 +946,22 @@ msgid ""
 "corresponding :c:func:`PyGILState_Ensure` call (but generally this state "
 "will be unknown to the caller, hence the use of the GIL-state API)."
 msgstr ""
+"Gibt alle zuvor erworbenen Ressourcen frei. Nach diesem Aufruf ist der "
+"Zustand von Python derselbe wie vor dem entsprechenden Aufruf von "
+":c:func:`PyGILState_Ensure` (dieser Zustand ist dem Aufrufer aber im "
+"Allgemeinen unbekannt, daher die Verwendung der GIL-State-API)."
 
 #: ../../c-api/threads.rst:481
 msgid ""
 "Every call to :c:func:`PyGILState_Ensure` must be matched by a call "
 "to :c:func:`PyGILState_Release` on the same thread."
 msgstr ""
+"Jedem Aufruf von :c:func:`PyGILState_Ensure` muss ein Aufruf von "
+":c:func:`PyGILState_Release` im selben Thread gegenüberstehen."
 
 #: ../../c-api/threads.rst:484
 msgid "Use :c:func:`PyThreadState_Release` instead."
-msgstr ""
+msgstr "Verwende stattdessen :c:func:`PyThreadState_Release`."
 
 #: ../../c-api/threads.rst:490
 msgid ""
@@ -655,10 +969,14 @@ msgid ""
 "<attached thread state>` for this thread. (If the most recent thread state "
 "has been deleted, this returns ``NULL``.)"
 msgstr ""
+"Holt den :term:`Thread-Zustand <thread state>`, der zuletzt für diesen "
+"Thread :term:`angehängt <attached thread state>` war. (Wurde der letzte "
+"Thread-Zustand gelöscht, wird ``NULL`` zurückgegeben.)"
 
 #: ../../c-api/threads.rst:494
 msgid "If the caller has an attached thread state, it is returned."
 msgstr ""
+"Hat der Aufrufer einen angehängten Thread-Zustand, wird dieser zurückgegeben."
 
 #: ../../c-api/threads.rst:496
 msgid ""
@@ -666,16 +984,21 @@ msgid ""
 "by :c:func:`PyGILState_Ensure`. If this returns ``NULL``, then "
 "``PyGILState_Ensure`` will create a new thread state."
 msgstr ""
+"Anders gesagt gibt diese Funktion den Thread-Zustand zurück, den "
+":c:func:`PyGILState_Ensure` verwenden wird. Gibt sie ``NULL`` zurück, "
+"erzeugt ``PyGILState_Ensure`` einen neuen Thread-Zustand."
 
 #: ../../c-api/threads.rst:500
 msgid "This function cannot fail."
-msgstr ""
+msgstr "Diese Funktion kann nicht fehlschlagen."
 
 #: ../../c-api/threads.rst:502
 msgid ""
 "Use :c:func:`PyThreadState_Get` or :c:func:`PyThreadState_GetUnchecked` "
 "instead."
 msgstr ""
+"Verwende stattdessen :c:func:`PyThreadState_Get` oder "
+":c:func:`PyThreadState_GetUnchecked`."
 
 #: ../../c-api/threads.rst:509
 msgid ""
@@ -684,24 +1007,31 @@ msgid ""
 "by :c:func:`PyGILState_GetThisThreadState`. If the caller has no attached "
 "thread state or it otherwise doesn't match, then this returns ``0``."
 msgstr ""
+"Gibt ``1`` zurück, wenn der aktuelle Thread einen :term:`angehängten "
+"Thread-Zustand <attached thread state>` hat, der dem von "
+":c:func:`PyGILState_GetThisThreadState` zurückgegebenen Thread-Zustand "
+"entspricht. Hat der Aufrufer keinen angehängten Thread-Zustand oder passt "
+"dieser anderweitig nicht, wird ``0`` zurückgegeben."
 
 #: ../../c-api/threads.rst:514
 msgid ""
 "If the current Python process has ever created a subinterpreter, this "
 "function will *always* return ``1``."
 msgstr ""
+"Hat der aktuelle Python-Prozess jemals einen Subinterpreter erzeugt, gibt "
+"diese Funktion *immer* ``1`` zurück."
 
 #: ../../c-api/threads.rst:517
 msgid "This is mainly a helper/diagnostic function."
-msgstr ""
+msgstr "Dies ist vor allem eine Hilfs- bzw. Diagnosefunktion."
 
 #: ../../c-api/threads.rst:521
 msgid "Use ``PyThreadState_GetUnchecked() != NULL`` instead."
-msgstr ""
+msgstr "Verwende stattdessen ``PyThreadState_GetUnchecked() != NULL``."
 
 #: ../../c-api/threads.rst:528
 msgid "Cautions about fork()"
-msgstr ""
+msgstr "Vorsicht bei fork()"
 
 #: ../../c-api/threads.rst:530
 msgid ""
@@ -711,6 +1041,11 @@ msgid ""
 "concrete impact both on how locks must be handled and on all stored state in "
 "CPython's runtime."
 msgstr ""
+"Ein weiterer wichtiger Punkt bei Threads ist ihr Verhalten beim C-Aufruf "
+":c:func:`fork`. Auf den meisten Systemen mit :c:func:`fork` existiert nach "
+"dem Forken eines Prozesses nur noch der Thread, der den Fork ausgeführt hat. "
+"Das hat konkrete Auswirkungen sowohl auf den Umgang mit Sperren als auch auf "
+"jeden gespeicherten Zustand in der Laufzeitumgebung von CPython."
 
 #: ../../c-api/threads.rst:536
 msgid ""
@@ -728,6 +1063,20 @@ msgid ""
 "is defunct after the fork. :c:func:`PyOS_AfterFork_Child` tries to reset the "
 "necessary locks, but is not always able to."
 msgstr ""
+"Dass nur der „aktuelle“ Thread übrig bleibt, bedeutet, dass von anderen "
+"Threads gehaltene Sperren nie freigegeben werden. Python löst das für "
+":func:`os.fork`, indem es die intern verwendeten Sperren vor dem Fork "
+"erwirbt und danach freigibt. Außerdem setzt es alle :ref:`lock-objects` im "
+"Kindprozess zurück. Beim Erweitern oder Einbetten von Python gibt es keine "
+"Möglichkeit, Python über zusätzliche (Nicht-Python-)Sperren zu informieren, "
+"die vor einem Fork erworben oder danach zurückgesetzt werden müssen. Dafür "
+"müssten Betriebssystemfunktionen wie :c:func:`!pthread_atfork` verwendet "
+"werden. Außerdem kann beim Erweitern oder Einbetten von Python der direkte "
+"Aufruf von :c:func:`fork` statt über :func:`os.fork` (mit Rückkehr nach oder "
+"Aufruf von Python) zu einem Deadlock führen, weil eine der internen Sperren "
+"von Python von einem Thread gehalten wird, der nach dem Fork nicht mehr "
+"existiert. :c:func:`PyOS_AfterFork_Child` versucht, die nötigen Sperren "
+"zurückzusetzen, schafft das aber nicht immer."
 
 #: ../../c-api/threads.rst:551
 msgid ""
@@ -741,56 +1090,79 @@ msgid ""
 "originally initialized. The only exception is if :c:func:`exec` will be "
 "called immediately after."
 msgstr ""
+"Dass alle anderen Threads verschwinden, bedeutet auch, dass der "
+"Laufzeitzustand von CPython dort ordnungsgemäß aufgeräumt werden muss, was "
+":func:`os.fork` tut. Das bedeutet, alle anderen "
+":c:type:`PyThreadState`-Objekte des aktuellen Interpreters und alle anderen "
+":c:type:`PyInterpreterState`-Objekte zu finalisieren. Deshalb und wegen der "
+"besonderen Natur des :ref:`„Haupt“-Interpreters <sub-interpreter-support>` "
+"sollte :c:func:`fork` nur im „Haupt“-Thread dieses Interpreters aufgerufen "
+"werden, in dem die globale Laufzeitumgebung von CPython ursprünglich "
+"initialisiert wurde. Die einzige Ausnahme ist, wenn unmittelbar danach "
+":c:func:`exec` aufgerufen wird."
 
 #: ../../c-api/threads.rst:564
 msgid "High-level APIs"
-msgstr ""
+msgstr "High-Level-APIs"
 
 #: ../../c-api/threads.rst:566
 msgid ""
 "These are the most commonly used types and functions when writing multi-"
 "threaded C extensions."
 msgstr ""
+"Dies sind die am häufigsten verwendeten Typen und Funktionen beim Schreiben "
+"von C-Erweiterungen mit mehreren Threads."
 
 #: ../../c-api/threads.rst:572
 msgid ""
 "This data structure represents the state of a single thread.  The only "
 "public data member is:"
 msgstr ""
+"Diese Datenstruktur stellt den Zustand eines einzelnen Threads dar. Der "
+"einzige öffentliche Daten-Member ist:"
 
 #: ../../c-api/threads.rst:577
 msgid "This thread's interpreter state."
-msgstr ""
+msgstr "Der Interpreter-Zustand dieses Threads."
 
 #: ../../c-api/threads.rst:588
 msgid "Deprecated function which does nothing."
-msgstr ""
+msgstr "Veraltete Funktion, die nichts tut."
 
 #: ../../c-api/threads.rst:590
 msgid ""
 "In Python 3.6 and older, this function created the GIL if it didn't exist."
 msgstr ""
+"In Python 3.6 und älter erzeugte diese Funktion den GIL, falls er nicht "
+"existierte."
 
 #: ../../c-api/threads.rst:592
 msgid "The function now does nothing."
-msgstr ""
+msgstr "Die Funktion tut jetzt nichts."
 
 #: ../../c-api/threads.rst:595
 msgid ""
 "This function is now called by :c:func:`Py_Initialize()`, so you don't have "
 "to call it yourself anymore."
 msgstr ""
+"Diese Funktion wird jetzt von :c:func:`Py_Initialize()` aufgerufen, du musst "
+"sie also nicht mehr selbst aufrufen."
 
 #: ../../c-api/threads.rst:599
 msgid ""
 "This function cannot be called before :c:func:`Py_Initialize()` anymore."
 msgstr ""
+"Diese Funktion kann nicht mehr vor :c:func:`Py_Initialize()` aufgerufen "
+"werden."
 
 #: ../../c-api/threads.rst:609
 msgid ""
 "Detach the :term:`attached thread state` and return it. The thread will have "
 "no :term:`thread state` upon returning."
 msgstr ""
+"Löst den :term:`angehängten Thread-Zustand <attached thread state>` und gibt "
+"ihn zurück. Bei der Rückkehr hat der Thread keinen :term:`Thread-Zustand "
+"<thread state>`."
 
 #: ../../c-api/threads.rst:615
 msgid ""
@@ -798,6 +1170,10 @@ msgid ""
 "state` **should not** be :term:`attached <attached thread state>`, otherwise "
 "deadlock ensues. *tstate* will be attached upon returning."
 msgstr ""
+"Setzt den :term:`angehängten Thread-Zustand <attached thread state>` auf "
+"*tstate*. Der übergebene :term:`Thread-Zustand <thread state>` **sollte "
+"nicht** :term:`angehängt <attached thread state>` sein, sonst entsteht ein "
+"Deadlock. Bei der Rückkehr ist *tstate* angehängt."
 
 #: ../../c-api/threads.rst:620 ../../c-api/threads.rst:809
 msgid ""
@@ -806,6 +1182,10 @@ msgid ""
 "Python.  Refer to :ref:`cautions-regarding-runtime-finalization` for more "
 "details."
 msgstr ""
+"Wird diese Funktion aus einem Thread aufgerufen, während die "
+"Laufzeitumgebung finalisiert wird, hängt der Thread, bis das Programm endet, "
+"selbst wenn der Thread nicht von Python erzeugt wurde. Weitere Einzelheiten "
+"findest du unter :ref:`cautions-regarding-runtime-finalization`."
 
 #: ../../c-api/threads.rst:631
 msgid ""
@@ -814,10 +1194,14 @@ msgid ""
 "block), then this issues a fatal error (so that the caller needn't check for "
 "``NULL``)."
 msgstr ""
+"Gibt den :term:`angehängten Thread-Zustand <attached thread state>` zurück. "
+"Hat der Thread keinen angehängten Thread-Zustand (etwa innerhalb eines "
+":c:macro:`Py_BEGIN_ALLOW_THREADS`-Blocks), wird ein fataler Fehler ausgelöst "
+"(damit der Aufrufer nicht auf ``NULL`` prüfen muss)."
 
 #: ../../c-api/threads.rst:636
 msgid "See also :c:func:`PyThreadState_GetUnchecked`."
-msgstr ""
+msgstr "Siehe auch :c:func:`PyThreadState_GetUnchecked`."
 
 #: ../../c-api/threads.rst:640
 msgid ""
@@ -825,60 +1209,80 @@ msgid ""
 "fatal error if it is NULL. The caller is responsible to check if the result "
 "is NULL."
 msgstr ""
+"Ähnlich wie :c:func:`PyThreadState_Get`, beendet den Prozess aber nicht mit "
+"einem fatalen Fehler, wenn er NULL ist. Der Aufrufer ist dafür "
+"verantwortlich, zu prüfen, ob das Ergebnis NULL ist."
 
 #: ../../c-api/threads.rst:644
 msgid ""
 "In Python 3.5 to 3.12, the function was private and known as "
 "``_PyThreadState_UncheckedGet()``."
 msgstr ""
+"In Python 3.5 bis 3.12 war die Funktion privat und hieß "
+"``_PyThreadState_UncheckedGet()``."
 
 #: ../../c-api/threads.rst:651
 msgid ""
 "Set the :term:`attached thread state` to *tstate*, and return "
 "the :term:`thread state` that was attached prior to calling."
 msgstr ""
+"Setzt den :term:`angehängten Thread-Zustand <attached thread state>` auf "
+"*tstate* und gibt den :term:`Thread-Zustand <thread state>` zurück, der vor "
+"dem Aufruf angehängt war."
 
 #: ../../c-api/threads.rst:654
 msgid ""
 "This function is safe to call without an :term:`attached thread state`; it "
 "will simply return ``NULL`` indicating that there was no prior thread state."
 msgstr ""
+"Diese Funktion kann sicher ohne :term:`angehängten Thread-Zustand <attached "
+"thread state>` aufgerufen werden. Sie gibt dann einfach ``NULL`` zurück, um "
+"anzuzeigen, dass es keinen vorherigen Thread-Zustand gab."
 
 #: ../../c-api/threads.rst:658
 msgid ":c:func:`PyEval_ReleaseThread`"
-msgstr ""
+msgstr ":c:func:`PyEval_ReleaseThread`"
 
 #: ../../c-api/threads.rst:661
 msgid ""
 "Similar to :c:func:`PyGILState_Ensure`, this function will hang the thread "
 "if the runtime is finalizing."
 msgstr ""
+"Wie :c:func:`PyGILState_Ensure` lässt diese Funktion den Thread hängen, wenn "
+"die Laufzeitumgebung finalisiert wird."
 
 #: ../../c-api/threads.rst:666
 msgid "Low-level APIs"
-msgstr ""
+msgstr "Low-Level-APIs"
 
 #: ../../c-api/threads.rst:670
 msgid ""
 "Create a new thread state object belonging to the given interpreter object. "
 "An :term:`attached thread state` is not needed."
 msgstr ""
+"Erzeugt ein neues Thread-Zustandsobjekt, das zum angegebenen "
+"Interpreter-Objekt gehört. Ein :term:`angehängter Thread-Zustand <attached "
+"thread state>` ist nicht nötig."
 
 #: ../../c-api/threads.rst:675
 msgid ""
 "Reset all information in a :term:`thread state` object.  *tstate* must "
 "be :term:`attached <attached thread state>`"
 msgstr ""
+"Setzt alle Informationen in einem :term:`Thread-Zustandsobjekt <thread "
+"state>` zurück. *tstate* muss :term:`angehängt <attached thread state>` sein"
 
 #: ../../c-api/threads.rst:678
 msgid ""
 "This function now calls the :c:member:`!PyThreadState.on_delete` callback. "
 "Previously, that happened in :c:func:`PyThreadState_Delete`."
 msgstr ""
+"Diese Funktion ruft jetzt den Callback :c:member:`!PyThreadState.on_delete` "
+"auf. Früher geschah das in :c:func:`PyThreadState_Delete`."
 
 #: ../../c-api/threads.rst:682
 msgid "The :c:member:`!PyThreadState.on_delete` callback was removed."
-msgstr ""
+msgstr "Der Callback :c:member:`!PyThreadState.on_delete` wurde entfernt."
 
 #: ../../c-api/threads.rst:688
 msgid ""
@@ -886,32 +1290,43 @@ msgid ""
 "be :term:`attached <attached thread state>` to any thread. *tstate* must "
 "have been reset with a previous call to :c:func:`PyThreadState_Clear`."
 msgstr ""
+"Zerstört ein :term:`Thread-Zustandsobjekt <thread state>`. *tstate* sollte "
+"an keinen Thread :term:`angehängt <attached thread state>` sein. *tstate* "
+"muss zuvor mit einem Aufruf von :c:func:`PyThreadState_Clear` zurückgesetzt "
+"worden sein."
 
 #: ../../c-api/threads.rst:696
 msgid ""
 "Detach the :term:`attached thread state` (which must have been reset with a "
 "previous call to :c:func:`PyThreadState_Clear`) and then destroy it."
 msgstr ""
+"Löst den :term:`angehängten Thread-Zustand <attached thread state>` (der "
+"zuvor mit einem Aufruf von :c:func:`PyThreadState_Clear` zurückgesetzt "
+"worden sein muss) und zerstört ihn dann."
 
 #: ../../c-api/threads.rst:699
 msgid ""
 "No :term:`thread state` will be :term:`attached <attached thread state>` "
 "upon returning."
 msgstr ""
+"Bei der Rückkehr ist kein :term:`Thread-Zustand <thread state>` "
+":term:`angehängt <attached thread state>`."
 
 #: ../../c-api/threads.rst:704
 msgid "Get the current frame of the Python thread state *tstate*."
-msgstr ""
+msgstr "Holt den aktuellen Frame des Python-Thread-Zustands *tstate*."
 
 #: ../../c-api/threads.rst:706
 msgid ""
 "Return a :term:`strong reference`. Return ``NULL`` if no frame is currently "
 "executing."
 msgstr ""
+"Gibt eine :term:`starke Referenz <strong reference>` zurück. Gibt ``NULL`` "
+"zurück, wenn derzeit kein Frame ausgeführt wird."
 
 #: ../../c-api/threads.rst:709
 msgid "See also :c:func:`PyEval_GetFrame`."
-msgstr ""
+msgstr "Siehe auch :c:func:`PyEval_GetFrame`."
 
 #: ../../c-api/threads.rst:711 ../../c-api/threads.rst:720
 #: ../../c-api/threads.rst:729
@@ -919,46 +1334,58 @@ msgid ""
 "*tstate* must not be ``NULL``, and must be :term:`attached <attached thread "
 "state>`."
 msgstr ""
+"*tstate* darf nicht ``NULL`` sein und muss :term:`angehängt <attached thread "
+"state>` sein."
 
 #: ../../c-api/threads.rst:718
 msgid ""
 "Get the unique :term:`thread state` identifier of the Python thread state "
 "*tstate*."
 msgstr ""
+"Holt die eindeutige Kennung des :term:`Thread-Zustands <thread state>` für "
+"den Python-Thread-Zustand *tstate*."
 
 #: ../../c-api/threads.rst:727
 msgid "Get the interpreter of the Python thread state *tstate*."
-msgstr ""
+msgstr "Holt den Interpreter des Python-Thread-Zustands *tstate*."
 
 #: ../../c-api/threads.rst:736
 msgid "Suspend tracing and profiling in the Python thread state *tstate*."
-msgstr ""
+msgstr "Setzt Tracing und Profiling im Python-Thread-Zustand *tstate* aus."
 
 #: ../../c-api/threads.rst:738
 msgid "Resume them using the :c:func:`PyThreadState_LeaveTracing` function."
-msgstr ""
+msgstr "Setze sie mit der Funktion :c:func:`PyThreadState_LeaveTracing` fort."
 
 #: ../../c-api/threads.rst:745
 msgid ""
 "Resume tracing and profiling in the Python thread state *tstate* suspended "
 "by the :c:func:`PyThreadState_EnterTracing` function."
 msgstr ""
+"Setzt Tracing und Profiling im Python-Thread-Zustand *tstate* fort, die mit "
+"der Funktion :c:func:`PyThreadState_EnterTracing` ausgesetzt wurden."
 
 #: ../../c-api/threads.rst:748
 msgid ""
 "See also :c:func:`PyEval_SetTrace` and :c:func:`PyEval_SetProfile` functions."
 msgstr ""
+"Siehe auch die Funktionen :c:func:`PyEval_SetTrace` und "
+":c:func:`PyEval_SetProfile`."
 
 #: ../../c-api/threads.rst:756
 msgid ""
 "Set the stack protection start address and stack protection size of a Python "
 "thread state."
 msgstr ""
+"Setzt die Startadresse und die Größe des Stack-Schutzes eines "
+"Python-Thread-Zustands."
 
 #: ../../c-api/threads.rst:759
 msgid ""
 "On success, return ``0``. On failure, set an exception and return ``-1``."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück. Setzt bei einem Fehler eine Ausnahme und gibt "
+"``-1`` zurück."
 
 #: ../../c-api/threads.rst:762
 msgid ""
@@ -972,6 +1399,15 @@ msgid ""
 "call :c:func:`~PyUnstable_ThreadState_SetStackProtection` to inform CPython "
 "of the change."
 msgstr ""
+"CPython implementiert eine :ref:`Rekursionskontrolle <recursion>` für "
+"C-Code, indem es :py:exc:`RecursionError` auslöst, wenn es bemerkt, dass der "
+"Ausführungsstack der Maschine kurz vor dem Überlauf steht. Siehe zum "
+"Beispiel die Funktion :c:func:`Py_EnterRecursiveCall`. Dafür muss es die "
+"Lage des Stacks des aktuellen Threads kennen, die es normalerweise vom "
+"Betriebssystem erhält. Wird der Stack geändert, zum Beispiel mit "
+"Kontextwechseltechniken wie ``boost::context`` aus der Boost-Bibliothek, "
+"musst du :c:func:`~PyUnstable_ThreadState_SetStackProtection` aufrufen, um "
+"CPython über die Änderung zu informieren."
 
 #: ../../c-api/threads.rst:771
 msgid ""
@@ -979,23 +1415,32 @@ msgid ""
 "after changing the stack. Do not call any other Python C API between the "
 "call and the stack change."
 msgstr ""
+"Rufe :c:func:`~PyUnstable_ThreadState_SetStackProtection` entweder vor oder "
+"nach dem Wechsel des Stacks auf. Rufe zwischen dem Aufruf und dem "
+"Stack-Wechsel keine andere Python-C-API auf."
 
 #: ../../c-api/threads.rst:776
 msgid ""
 "See :c:func:`PyUnstable_ThreadState_ResetStackProtection` for undoing this "
 "operation."
 msgstr ""
+"Um diesen Vorgang rückgängig zu machen, siehe "
+":c:func:`PyUnstable_ThreadState_ResetStackProtection`."
 
 #: ../../c-api/threads.rst:783
 msgid ""
 "Reset the stack protection start address and stack protection size of a "
 "Python thread state to the operating system defaults."
 msgstr ""
+"Setzt die Startadresse und die Größe des Stack-Schutzes eines "
+"Python-Thread-Zustands auf die Standardwerte des Betriebssystems zurück."
 
 #: ../../c-api/threads.rst:786
 msgid ""
 "See :c:func:`PyUnstable_ThreadState_SetStackProtection` for an explanation."
 msgstr ""
+"Eine Erklärung findest du unter "
+":c:func:`PyUnstable_ThreadState_SetStackProtection`."
 
 #: ../../c-api/threads.rst:793
 msgid ""
@@ -1006,17 +1451,29 @@ msgid ""
 "``NULL``, no exception has been raised and the caller should assume no "
 "thread state is attached."
 msgstr ""
+"Gibt ein Dictionary zurück, in dem Erweiterungen threadspezifische "
+"Zustandsinformationen speichern können. Jede Erweiterung sollte einen "
+"eindeutigen Schlüssel verwenden, um Zustand im Dictionary zu speichern. Es "
+"ist in Ordnung, diese Funktion aufzurufen, wenn kein :term:`Thread-Zustand "
+"<thread state>` :term:`angehängt <attached thread state>` ist. Gibt diese "
+"Funktion ``NULL`` zurück, wurde keine Ausnahme ausgelöst, und der Aufrufer "
+"sollte annehmen, dass kein Thread-Zustand angehängt ist."
 
 #: ../../c-api/threads.rst:803
 msgid ""
 ":term:`Attach <attached thread state>` *tstate* to the current thread, which "
 "must not be ``NULL`` or already :term:`attached <attached thread state>`."
 msgstr ""
+":term:`Hängt <attached thread state>` *tstate* an den aktuellen Thread an. "
+"*tstate* darf nicht ``NULL`` oder bereits :term:`angehängt <attached thread "
+"state>` sein."
 
 #: ../../c-api/threads.rst:806
 msgid ""
 "The calling thread must not already have an :term:`attached thread state`."
 msgstr ""
+"Der aufrufende Thread darf noch keinen :term:`angehängten Thread-Zustand "
+"<attached thread state>` haben."
 
 #: ../../c-api/threads.rst:814
 msgid ""
@@ -1025,12 +1482,18 @@ msgid ""
 "and :c:func:`PyGILState_Ensure`, and terminate the current thread if called "
 "while the interpreter is finalizing."
 msgstr ""
+"Aktualisiert, um mit :c:func:`PyEval_RestoreThread`, "
+":c:func:`Py_END_ALLOW_THREADS` und :c:func:`PyGILState_Ensure` "
+"übereinzustimmen, und beendet den aktuellen Thread, wenn sie während der "
+"Finalisierung des Interpreters aufgerufen wird."
 
 #: ../../c-api/threads.rst:823
 msgid ""
 ":c:func:`PyEval_RestoreThread` is a higher-level function which is always "
 "available (even when threads have not been initialized)."
 msgstr ""
+":c:func:`PyEval_RestoreThread` ist eine Funktion auf höherer Ebene, die "
+"immer verfügbar ist (selbst wenn Threads nicht initialisiert wurden)."
 
 #: ../../c-api/threads.rst:829
 msgid ""
@@ -1038,16 +1501,22 @@ msgid ""
 "not be ``NULL``, is only used to check that it represents "
 "the :term:`attached thread state` --- if it isn't, a fatal error is reported."
 msgstr ""
+"Löst den :term:`angehängten Thread-Zustand <attached thread state>`. Das "
+"Argument *tstate*, das nicht ``NULL`` sein darf, wird nur verwendet, um zu "
+"prüfen, dass es den :term:`angehängten Thread-Zustand <attached thread "
+"state>` darstellt – ist das nicht der Fall, wird ein fataler Fehler gemeldet."
 
 #: ../../c-api/threads.rst:834
 msgid ""
 ":c:func:`PyEval_SaveThread` is a higher-level function which is always "
 "available (even when threads have not been initialized)."
 msgstr ""
+":c:func:`PyEval_SaveThread` ist eine Funktion auf höherer Ebene, die immer "
+"verfügbar ist (selbst wenn Threads nicht initialisiert wurden)."
 
 #: ../../c-api/threads.rst:839
 msgid "Asynchronous notifications"
-msgstr ""
+msgstr "Asynchrone Benachrichtigungen"
 
 #: ../../c-api/threads.rst:841
 msgid ""
@@ -1055,6 +1524,9 @@ msgid ""
 "interpreter thread.  These notifications take the form of a function pointer "
 "and a void pointer argument."
 msgstr ""
+"Es gibt einen Mechanismus, um asynchrone Benachrichtigungen an den "
+"Hauptthread des Interpreters zu senden. Diese Benachrichtigungen bestehen "
+"aus einem Funktionszeiger und einem void-Zeiger als Argument."
 
 #: ../../c-api/threads.rst:848
 msgid ""
@@ -1062,6 +1534,10 @@ msgid ""
 "success, ``0`` is returned and *func* is queued for being called in the main "
 "thread.  On failure, ``-1`` is returned without setting any exception."
 msgstr ""
+"Plant den Aufruf einer Funktion aus dem Hauptthread des Interpreters ein. "
+"Bei Erfolg wird ``0`` zurückgegeben und *func* für den Aufruf im Hauptthread "
+"in die Warteschlange gestellt. Bei einem Fehler wird ``-1`` zurückgegeben, "
+"ohne eine Ausnahme zu setzen."
 
 #: ../../c-api/threads.rst:852
 msgid ""
@@ -1070,16 +1546,22 @@ msgid ""
 "asynchronously with respect to normally running Python code, but with both "
 "these conditions met:"
 msgstr ""
+"Ist *func* erfolgreich in die Warteschlange gestellt, wird es *irgendwann* "
+"aus dem Hauptthread des Interpreters mit dem Argument *arg* aufgerufen. Der "
+"Aufruf erfolgt asynchron zum normal laufenden Python-Code, wobei aber beide "
+"folgenden Bedingungen erfüllt sind:"
 
 #: ../../c-api/threads.rst:857
 msgid "on a :term:`bytecode` boundary;"
-msgstr ""
+msgstr "an einer :term:`Bytecode <bytecode>`-Grenze,"
 
 #: ../../c-api/threads.rst:858
 msgid ""
 "with the main thread holding an :term:`attached thread state` (*func* can "
 "therefore use the full C API)."
 msgstr ""
+"während der Hauptthread einen :term:`angehängten Thread-Zustand <attached "
+"thread state>` hält (*func* kann daher die vollständige C-API verwenden)."
 
 #: ../../c-api/threads.rst:861
 msgid ""
@@ -1088,6 +1570,11 @@ msgid ""
 "notification recursively, but it can still be interrupted to switch threads "
 "if the :term:`thread state <attached thread state>` is detached."
 msgstr ""
+"*func* muss bei Erfolg ``0`` zurückgeben oder bei einem Fehler ``-1`` mit "
+"gesetzter Ausnahme. *func* wird nicht unterbrochen, um rekursiv eine weitere "
+"asynchrone Benachrichtigung auszuführen, kann aber trotzdem für einen "
+"Thread-Wechsel unterbrochen werden, wenn der :term:`Thread-Zustand <attached "
+"thread state>` gelöst ist."
 
 #: ../../c-api/threads.rst:866
 msgid ""
@@ -1096,6 +1583,11 @@ msgid ""
 "an :term:`attached thread state`. Otherwise, the function *func* can be "
 "scheduled to be called from the wrong interpreter."
 msgstr ""
+"Diese Funktion braucht keinen :term:`angehängten Thread-Zustand <attached "
+"thread state>`. Um diese Funktion in einem Subinterpreter aufzurufen, muss "
+"der Aufrufer jedoch einen :term:`angehängten Thread-Zustand <attached thread "
+"state>` haben. Andernfalls kann die Funktion *func* für den Aufruf aus dem "
+"falschen Interpreter eingeplant werden."
 
 #: ../../c-api/threads.rst:871
 msgid ""
@@ -1106,6 +1598,13 @@ msgid ""
 "calling Python code from arbitrary C threads.  Instead, "
 "use :c:func:`PyThreadState_EnsureFromView`."
 msgstr ""
+"Dies ist eine Low-Level-Funktion, die nur in ganz besonderen Fällen nützlich "
+"ist. Es gibt keine Garantie, dass *func* so schnell wie möglich aufgerufen "
+"wird. Ist der Hauptthread mit der Ausführung eines Systemaufrufs "
+"beschäftigt, wird *func* nicht aufgerufen, bevor der Systemaufruf "
+"zurückkehrt. Diese Funktion eignet sich im Allgemeinen **nicht**, um "
+"Python-Code aus beliebigen C-Threads aufzurufen. Verwende stattdessen "
+":c:func:`PyThreadState_EnsureFromView`."
 
 #: ../../c-api/threads.rst:880
 msgid ""
@@ -1114,23 +1613,33 @@ msgid ""
 "from the main interpreter. Each subinterpreter now has its own list of "
 "scheduled calls."
 msgstr ""
+"Wird diese Funktion in einem Subinterpreter aufgerufen, wird die Funktion "
+"*func* jetzt für den Aufruf aus dem Subinterpreter eingeplant statt aus dem "
+"Hauptinterpreter. Jeder Subinterpreter hat jetzt seine eigene Liste "
+"eingeplanter Aufrufe."
 
 #: ../../c-api/threads.rst:886
 msgid ""
 "This function now always schedules *func* to be run in the main interpreter."
 msgstr ""
+"Diese Funktion plant *func* jetzt immer zur Ausführung im Hauptinterpreter "
+"ein."
 
 #: ../../c-api/threads.rst:893
 msgid ""
 "Execute all pending calls. This is usually executed automatically by the "
 "interpreter."
 msgstr ""
+"Führt alle ausstehenden Aufrufe aus. Das geschieht normalerweise automatisch "
+"durch den Interpreter."
 
 #: ../../c-api/threads.rst:896
 msgid ""
 "This function returns ``0`` on success, and returns ``-1`` with an exception "
 "set on failure."
 msgstr ""
+"Diese Funktion gibt bei Erfolg ``0`` zurück und bei einem Fehler ``-1`` mit "
+"gesetzter Ausnahme."
 
 #: ../../c-api/threads.rst:899
 msgid ""
@@ -1138,16 +1647,21 @@ msgid ""
 "function does nothing and returns ``0``. The caller must hold "
 "an :term:`attached thread state`."
 msgstr ""
+"Wird dies nicht im Hauptthread des Hauptinterpreters aufgerufen, tut diese "
+"Funktion nichts und gibt ``0`` zurück. Der Aufrufer muss einen "
+":term:`angehängten Thread-Zustand <attached thread state>` halten."
 
 #: ../../c-api/threads.rst:905
 msgid "This function only runs pending calls in the main interpreter."
-msgstr ""
+msgstr "Diese Funktion führt ausstehende Aufrufe nur im Hauptinterpreter aus."
 
 #: ../../c-api/threads.rst:911
 msgid ""
 "Schedule an exception to be raised asynchronously in a thread. If the thread "
 "has a previously scheduled exception, it is overwritten."
 msgstr ""
+"Plant eine Ausnahme ein, die asynchron in einem Thread ausgelöst wird. Hat "
+"der Thread bereits eine zuvor eingeplante Ausnahme, wird sie überschrieben."
 
 #: ../../c-api/threads.rst:914
 msgid ""
@@ -1155,6 +1669,10 @@ msgid ""
 "by :c:func:`PyThread_get_thread_ident`. *exc* is the class of the exception "
 "to be raised, or ``NULL`` to clear the pending exception (if any)."
 msgstr ""
+"Das Argument *id* ist die Thread-ID des Ziel-Threads, wie sie von "
+":c:func:`PyThread_get_thread_ident` zurückgegeben wird. *exc* ist die Klasse "
+"der auszulösenden Ausnahme oder ``NULL``, um die ausstehende Ausnahme (falls "
+"vorhanden) zu löschen."
 
 #: ../../c-api/threads.rst:919
 msgid ""
@@ -1163,6 +1681,11 @@ msgid ""
 "or *exc* is ``NULL`` but no exception is pending). If the thread id isn't "
 "found, return ``0``.  This raises no exceptions."
 msgstr ""
+"Gibt die Anzahl der betroffenen Thread-Zustände zurück. Das ist "
+"normalerweise ``1``, wenn *id* gefunden wird, selbst wenn nichts geändert "
+"wurde (das angegebene *exc* war bereits ausstehend, oder *exc* ist ``NULL``, "
+"aber keine Ausnahme steht aus). Wird die Thread-ID nicht gefunden, wird "
+"``0`` zurückgegeben. Es werden keine Ausnahmen ausgelöst."
 
 #: ../../c-api/threads.rst:925
 msgid ""
@@ -1171,61 +1694,80 @@ msgid ""
 "function does not :term:`steal` any references to *exc*. This function does "
 "not necessarily interrupt system calls such as :py:func:`~time.sleep`."
 msgstr ""
+"Um naiven Missbrauch zu verhindern, musst du eine eigene C-Erweiterung "
+"schreiben, um dies aufzurufen. Diese Funktion muss mit einem "
+":term:`angehängten Thread-Zustand <attached thread state>` aufgerufen "
+"werden. Diese Funktion :term:`stiehlt <steal>` keine Referenzen auf *exc*. "
+"Diese Funktion unterbricht Systemaufrufe wie :py:func:`~time.sleep` nicht "
+"unbedingt."
 
 #: ../../c-api/threads.rst:931
 msgid ""
 "The type of the *id* parameter changed from :c:expr:`long` "
 "to :c:expr:`unsigned long`."
 msgstr ""
+"Der Typ des Parameters *id* wurde von :c:expr:`long` in :c:expr:`unsigned "
+"long` geändert."
 
 #: ../../c-api/threads.rst:937
 msgid "Operating system thread APIs"
-msgstr ""
+msgstr "Thread-APIs des Betriebssystems"
 
 #: ../../c-api/threads.rst:941
 msgid "Sentinel value for an invalid thread ID."
-msgstr ""
+msgstr "Endmarker-Wert für eine ungültige Thread-ID."
 
 #: ../../c-api/threads.rst:943
 msgid "This is currently equivalent to ``(unsigned long)-1``."
-msgstr ""
+msgstr "Derzeit entspricht er ``(unsigned long)-1``."
 
 #: ../../c-api/threads.rst:948
 msgid ""
 "Start function *func* in a new thread with argument *arg*. The resulting "
 "thread is not intended to be joined."
 msgstr ""
+"Startet die Funktion *func* in einem neuen Thread mit dem Argument *arg*. "
+"Der resultierende Thread ist nicht dafür gedacht, mit join abgewartet zu "
+"werden."
 
 #: ../../c-api/threads.rst:951
 msgid "*func* must not be ``NULL``, but *arg* may be ``NULL``."
-msgstr ""
+msgstr "*func* darf nicht ``NULL`` sein, *arg* darf aber ``NULL`` sein."
 
 #: ../../c-api/threads.rst:953
 msgid ""
 "On success, this function returns the identifier of the new thread; on "
 "failure, this returns :c:macro:`PYTHREAD_INVALID_THREAD_ID`."
 msgstr ""
+"Bei Erfolg gibt diese Funktion die Kennung des neuen Threads zurück, bei "
+"einem Fehler :c:macro:`PYTHREAD_INVALID_THREAD_ID`."
 
 #: ../../c-api/threads.rst:956 ../../c-api/threads.rst:1041
 #: ../../c-api/threads.rst:1049
 msgid "The caller does not need to hold an :term:`attached thread state`."
 msgstr ""
+"Der Aufrufer muss keinen :term:`angehängten Thread-Zustand <attached thread "
+"state>` halten."
 
 #: ../../c-api/threads.rst:961
 msgid "Return the identifier of the current thread, which will never be zero."
-msgstr ""
+msgstr "Gibt die Kennung des aktuellen Threads zurück, die nie null ist."
 
 #: ../../c-api/threads.rst:963 ../../c-api/threads.rst:996
 msgid ""
 "This function cannot fail, and the caller does not need to hold "
 "an :term:`attached thread state`."
 msgstr ""
+"Diese Funktion kann nicht fehlschlagen, und der Aufrufer muss keinen "
+":term:`angehängten Thread-Zustand <attached thread state>` halten."
 
 #: ../../c-api/threads.rst:967
 msgid ""
 ":py:func:`threading.get_ident` and :py:attr:`threading.Thread.ident` expose "
 "this identifier to Python."
 msgstr ""
+":py:func:`threading.get_ident` und :py:attr:`threading.Thread.ident` stellen "
+"diese Kennung in Python bereit."
 
 #: ../../c-api/threads.rst:973
 msgid ""
@@ -1233,48 +1775,66 @@ msgid ""
 "a :ref:`struct sequence <struct-sequence-objects>` object. This information "
 "is accessible as :py:attr:`sys.thread_info` in Python."
 msgstr ""
+"Holt allgemeine Informationen über den aktuellen Thread in Form eines "
+":ref:`Struct-Sequence <struct-sequence-objects>`-Objekts. Diese "
+"Informationen sind in Python als :py:attr:`sys.thread_info` zugänglich."
 
 #: ../../c-api/threads.rst:977
 msgid ""
 "On success, this returns a new :term:`strong reference` to the thread "
 "information; on failure, this returns ``NULL`` with an exception set."
 msgstr ""
+"Bei Erfolg gibt dies eine neue :term:`starke Referenz <strong reference>` "
+"auf die Thread-Informationen zurück, bei einem Fehler ``NULL`` mit gesetzter "
+"Ausnahme."
 
 #: ../../c-api/threads.rst:980
 msgid "The caller must hold an :term:`attached thread state`."
 msgstr ""
+"Der Aufrufer muss einen :term:`angehängten Thread-Zustand <attached thread "
+"state>` halten."
 
 #: ../../c-api/threads.rst:985
 msgid "This macro is defined when the system supports native thread IDs."
 msgstr ""
+"Dieses Makro ist definiert, wenn das System native Thread-IDs unterstützt."
 
 #: ../../c-api/threads.rst:990
 msgid ""
 "Get the native identifier of the current thread as it was assigned by the "
 "operating system's kernel, which will never be less than zero."
 msgstr ""
+"Holt die native Kennung des aktuellen Threads, wie sie vom Kernel des "
+"Betriebssystems vergeben wurde. Sie ist nie kleiner als null."
 
 #: ../../c-api/threads.rst:993
 msgid ""
 "This function is only available when :c:macro:`PY_HAVE_THREAD_NATIVE_ID` is "
 "defined."
 msgstr ""
+"Diese Funktion ist nur verfügbar, wenn :c:macro:`PY_HAVE_THREAD_NATIVE_ID` "
+"definiert ist."
 
 #: ../../c-api/threads.rst:1000
 msgid ":py:func:`threading.get_native_id`"
-msgstr ""
+msgstr ":py:func:`threading.get_native_id`"
 
 #: ../../c-api/threads.rst:1005
 msgid ""
 "Terminate the current thread. This function is generally considered unsafe "
 "and should be avoided. It is kept solely for backwards compatibility."
 msgstr ""
+"Beendet den aktuellen Thread. Diese Funktion gilt allgemein als unsicher und "
+"sollte vermieden werden. Sie wird nur aus Gründen der Abwärtskompatibilität "
+"beibehalten."
 
 #: ../../c-api/threads.rst:1008
 msgid ""
 "This function is only safe to call if all functions in the full call stack "
 "are written to safely allow it."
 msgstr ""
+"Diese Funktion kann nur dann sicher aufgerufen werden, wenn alle Funktionen "
+"im gesamten Aufrufstack so geschrieben sind, dass sie dies sicher zulassen."
 
 #: ../../c-api/threads.rst:1013
 msgid ""
@@ -1284,26 +1844,36 @@ msgid ""
 "``noexcept`` function is reached, it may terminate the process. Other "
 "systems, such as macOS, do unwinding."
 msgstr ""
+"Verwendet das aktuelle System POSIX-Threads (auch „pthreads“ genannt), wird "
+":manpage:`pthread_exit(3)` aufgerufen, das bei manchen "
+"libc-Implementierungen versucht, den Stack abzubauen und C++-Destruktoren "
+"aufzurufen. Wird dabei aber eine ``noexcept``-Funktion erreicht, kann das "
+"den Prozess beenden. Andere Systeme wie macOS bauen den Stack ab."
 
 #: ../../c-api/threads.rst:1019
 msgid ""
 "On Windows, this function calls ``_endthreadex()``, which kills the thread "
 "without calling C++ destructors."
 msgstr ""
+"Unter Windows ruft diese Funktion ``_endthreadex()`` auf, das den Thread "
+"beendet, ohne C++-Destruktoren aufzurufen."
 
 #: ../../c-api/threads.rst:1022
 msgid "In any case, there is a risk of corruption on the thread's stack."
-msgstr ""
+msgstr "In jedem Fall besteht das Risiko einer Beschädigung des Thread-Stacks."
 
 #: ../../c-api/threads.rst:1029
 msgid ""
 "Initialize ``PyThread*`` APIs. Python executes this function automatically, "
 "so there's little need to call it from an extension module."
 msgstr ""
+"Initialisiert die ``PyThread*``-APIs. Python führt diese Funktion "
+"automatisch aus, daher besteht kaum Bedarf, sie aus einem Erweiterungsmodul "
+"aufzurufen."
 
 #: ../../c-api/threads.rst:1035
 msgid "Set the stack size of the current thread to *size* bytes."
-msgstr ""
+msgstr "Setzt die Stackgröße des aktuellen Threads auf *size* Bytes."
 
 #: ../../c-api/threads.rst:1037
 msgid ""
@@ -1311,69 +1881,74 @@ msgid ""
 "``-2`` if the system does not support changing the stack size. This function "
 "does not set exceptions."
 msgstr ""
+"Diese Funktion gibt bei Erfolg ``0`` zurück, ``-1``, wenn *size* ungültig "
+"ist, oder ``-2``, wenn das System das Ändern der Stackgröße nicht "
+"unterstützt. Diese Funktion setzt keine Ausnahmen."
 
 #: ../../c-api/threads.rst:1046
 msgid ""
 "Return the stack size of the current thread in bytes, or ``0`` if the "
 "system's default stack size is in use."
 msgstr ""
+"Gibt die Stackgröße des aktuellen Threads in Bytes zurück oder ``0``, wenn "
+"die Standard-Stackgröße des Systems verwendet wird."
 
 #: ../../c-api/threads.rst:8
 msgid "global interpreter lock"
-msgstr ""
+msgstr "Global Interpreter Lock"
 
 #: ../../c-api/threads.rst:8
 msgid "interpreter lock"
-msgstr ""
+msgstr "Interpreter-Sperre"
 
 #: ../../c-api/threads.rst:8
 msgid "lock, interpreter"
-msgstr ""
+msgstr "Sperre, Interpreter"
 
 #: ../../c-api/threads.rst:25
 msgid "setswitchinterval (in module sys)"
-msgstr ""
+msgstr "setswitchinterval (im Modul sys)"
 
 #: ../../c-api/threads.rst:36
 msgid "PyThreadState (C type)"
-msgstr ""
+msgstr "PyThreadState (C-Typ)"
 
 #: ../../c-api/threads.rst:87
 msgid "Py_BEGIN_ALLOW_THREADS (C macro)"
-msgstr ""
+msgstr "Py_BEGIN_ALLOW_THREADS (C-Makro)"
 
 #: ../../c-api/threads.rst:87
 msgid "Py_END_ALLOW_THREADS (C macro)"
-msgstr ""
+msgstr "Py_END_ALLOW_THREADS (C-Makro)"
 
 #: ../../c-api/threads.rst:103
 msgid "PyEval_RestoreThread (C function)"
-msgstr ""
+msgstr "PyEval_RestoreThread (C-Funktion)"
 
 #: ../../c-api/threads.rst:103
 msgid "PyEval_SaveThread (C function)"
-msgstr ""
+msgstr "PyEval_SaveThread (C-Funktion)"
 
 #: ../../c-api/threads.rst:582
 msgid "PyEval_AcquireThread()"
-msgstr ""
+msgstr "PyEval_AcquireThread()"
 
 #: ../../c-api/threads.rst:582
 msgid "PyEval_ReleaseThread()"
-msgstr ""
+msgstr "PyEval_ReleaseThread()"
 
 #: ../../c-api/threads.rst:582
 msgid "PyEval_SaveThread()"
-msgstr ""
+msgstr "PyEval_SaveThread()"
 
 #: ../../c-api/threads.rst:582
 msgid "PyEval_RestoreThread()"
-msgstr ""
+msgstr "PyEval_RestoreThread()"
 
 #: ../../c-api/threads.rst:604
 msgid "module"
-msgstr ""
+msgstr "Modul"
 
 #: ../../c-api/threads.rst:604
 msgid "_thread"
-msgstr ""
+msgstr "_thread"

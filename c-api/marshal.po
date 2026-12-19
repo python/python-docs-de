@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:22+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/marshal.rst:6
 msgid "Data marshalling support"
-msgstr ""
+msgstr "Unterstützung für Marshalling von Daten"
 
 #: ../../c-api/marshal.rst:8
 msgid ""
@@ -29,20 +31,28 @@ msgid ""
 "read the data back.  Files used to store marshalled data must be opened in "
 "binary mode."
 msgstr ""
+"Mit diesen Routinen kann C-Code mit serialisierten Objekten im selben "
+"Datenformat wie das Modul :mod:`marshal` arbeiten. Es gibt Funktionen, um "
+"Daten im Serialisierungsformat zu schreiben, und weitere Funktionen, mit "
+"denen sich die Daten wieder lesen lassen. Dateien, in denen per Marshalling "
+"gespeicherte Daten liegen, müssen im Binärmodus geöffnet werden."
 
 #: ../../c-api/marshal.rst:14
 msgid "Numeric values are stored with the least significant byte first."
 msgstr ""
+"Numerische Werte werden mit dem niedrigstwertigen Byte zuerst gespeichert."
 
 #: ../../c-api/marshal.rst:16
 msgid ""
 "The module supports several versions of the data format; see "
 "the :py:mod:`Python module documentation <marshal>` for details."
 msgstr ""
+"Das Modul unterstützt mehrere Versionen des Datenformats. Einzelheiten siehe "
+"die :py:mod:`Dokumentation des Python-Moduls <marshal>`."
 
 #: ../../c-api/marshal.rst:21
 msgid "The current format version. See :py:data:`marshal.version`."
-msgstr ""
+msgstr "Die aktuelle Formatversion. Siehe :py:data:`marshal.version`."
 
 #: ../../c-api/marshal.rst:25
 msgid ""
@@ -50,12 +60,18 @@ msgid ""
 "the least-significant 32 bits of *value*; regardless of the size of the "
 "native :c:expr:`long` type.  *version* indicates the file format."
 msgstr ""
+"Schreibt eine :c:expr:`long`-Ganzzahl *value* per Marshalling in *file*. "
+"Dabei werden nur die niedrigstwertigen 32 Bit von *value* geschrieben, "
+"unabhängig von der Größe des nativen Typs :c:expr:`long`. *version* gibt das "
+"Dateiformat an."
 
 #: ../../c-api/marshal.rst:29 ../../c-api/marshal.rst:43
 msgid ""
 "This function can fail, in which case it sets the error indicator. "
 "Use :c:func:`PyErr_Occurred` to check for that."
 msgstr ""
+"Diese Funktion kann fehlschlagen und setzt dann den Fehlerindikator. Prüfe "
+"das mit :c:func:`PyErr_Occurred`."
 
 #: ../../c-api/marshal.rst:34
 msgid ""
@@ -63,12 +79,17 @@ msgid ""
 "if writing to *file* fails. The same caveat applies as "
 "for :c:func:`PyMarshal_WriteObjectToFile`."
 msgstr ""
+"In Python 3.15 und früher setzt diese Funktion den Fehlerindikator nicht, "
+"wenn das Schreiben in *file* fehlschlägt. Es gilt derselbe Vorbehalt wie für "
+":c:func:`PyMarshal_WriteObjectToFile`."
 
 #: ../../c-api/marshal.rst:40
 msgid ""
 "Marshal a Python object, *value*, to *file*. *version* indicates the file "
 "format."
 msgstr ""
+"Schreibt ein Python-Objekt *value* per Marshalling in *file*. *version* gibt "
+"das Dateiformat an."
 
 #: ../../c-api/marshal.rst:48
 msgid ""
@@ -80,16 +101,28 @@ msgid ""
 "written. It can use :c:func:`PyMarshal_WriteObjectToString` and write the "
 "result itself, or validate what was written."
 msgstr ""
+"In Python 3.15 und früher kann diese Funktion nur einen Teil der Daten in "
+"*file* schreiben und zurückkehren, ohne den Fehlerindikator zu setzen, zum "
+"Beispiel wenn *value* ein Objekt enthält, das sich nicht per Marshalling "
+"schreiben lässt, oder wenn das Schreiben in *file* fehlschlägt (siehe "
+":gh:`155907`). Code, der diese Versionen unterstützen muss, kann sich nicht "
+"allein auf :c:func:`PyErr_Occurred` verlassen, um zu wissen, dass alle Daten "
+"geschrieben wurden. Er kann :c:func:`PyMarshal_WriteObjectToString` "
+"verwenden und das Ergebnis selbst schreiben oder das Geschriebene prüfen."
 
 #: ../../c-api/marshal.rst:59
 msgid ""
 "Return a bytes object containing the marshalled representation of *value*. "
 "*version* indicates the file format."
 msgstr ""
+"Gibt ein bytes-Objekt mit der Marshalling-Darstellung von *value* zurück. "
+"*version* gibt das Dateiformat an."
 
 #: ../../c-api/marshal.rst:63
 msgid "The following functions allow marshalled values to be read back in."
 msgstr ""
+"Mit den folgenden Funktionen lassen sich per Marshalling gespeicherte Werte "
+"wieder einlesen."
 
 #: ../../c-api/marshal.rst:68
 msgid ""
@@ -97,12 +130,17 @@ msgid ""
 "for reading.  Only a 32-bit value can be read in using this function, "
 "regardless of the native size of :c:expr:`long`."
 msgstr ""
+"Gibt ein C-:c:expr:`long` aus dem Datenstrom in einem zum Lesen geöffneten "
+":c:expr:`FILE*` zurück. Mit dieser Funktion lässt sich nur ein 32-Bit-Wert "
+"einlesen, unabhängig von der nativen Größe von :c:expr:`long`."
 
 #: ../../c-api/marshal.rst:72 ../../c-api/marshal.rst:82
 msgid ""
 "On error, sets the appropriate exception (:exc:`EOFError`) and returns "
 "``-1``."
 msgstr ""
+"Setzt bei einem Fehler die passende Ausnahme (:exc:`EOFError`) und gibt "
+"``-1`` zurück."
 
 #: ../../c-api/marshal.rst:78
 msgid ""
@@ -110,12 +148,17 @@ msgid ""
 "for reading.  Only a 16-bit value can be read in using this function, "
 "regardless of the native size of :c:expr:`short`."
 msgstr ""
+"Gibt ein C-:c:expr:`short` aus dem Datenstrom in einem zum Lesen geöffneten "
+":c:expr:`FILE*` zurück. Mit dieser Funktion lässt sich nur ein 16-Bit-Wert "
+"einlesen, unabhängig von der nativen Größe von :c:expr:`short`."
 
 #: ../../c-api/marshal.rst:88
 msgid ""
 "Return a Python object from the data stream in a :c:expr:`FILE*` opened for "
 "reading."
 msgstr ""
+"Gibt ein Python-Objekt aus dem Datenstrom in einem zum Lesen geöffneten "
+":c:expr:`FILE*` zurück."
 
 #: ../../c-api/marshal.rst:91 ../../c-api/marshal.rst:105
 #: ../../c-api/marshal.rst:114
@@ -123,6 +166,8 @@ msgid ""
 "On error, sets the appropriate exception (:exc:`EOFError`, :exc:`ValueError` "
 "or :exc:`TypeError`) and returns ``NULL``."
 msgstr ""
+"Setzt bei einem Fehler die passende Ausnahme (:exc:`EOFError`, "
+":exc:`ValueError` oder :exc:`TypeError`) und gibt ``NULL`` zurück."
 
 #: ../../c-api/marshal.rst:97
 msgid ""
@@ -134,9 +179,18 @@ msgid ""
 "file.  Only use this variant if you are certain that you won't be reading "
 "anything else from the file."
 msgstr ""
+"Gibt ein Python-Objekt aus dem Datenstrom in einem zum Lesen geöffneten "
+":c:expr:`FILE*` zurück. Anders als :c:func:`PyMarshal_ReadObjectFromFile` "
+"geht diese Funktion davon aus, dass keine weiteren Objekte aus der Datei "
+"gelesen werden. Dadurch kann sie Dateidaten aggressiv in den Speicher laden, "
+"sodass die Deserialisierung mit Daten im Speicher arbeitet, statt jeweils "
+"ein Byte aus der Datei zu lesen. Verwende diese Variante nur, wenn du sicher "
+"bist, dass du nichts anderes mehr aus der Datei liest."
 
 #: ../../c-api/marshal.rst:111
 msgid ""
 "Return a Python object from the data stream in a byte buffer containing "
 "*len* bytes pointed to by *data*."
 msgstr ""
+"Gibt ein Python-Objekt aus dem Datenstrom in einem Byte-Puffer zurück, der "
+"*len* Bytes enthält, auf die *data* zeigt."

@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:37+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/gcsupport.rst:6
 msgid "Supporting Cyclic Garbage Collection"
-msgstr ""
+msgstr "Unterstützung der zyklischen Garbage Collection"
 
 #: ../../c-api/gcsupport.rst:8
 msgid ""
@@ -30,6 +32,12 @@ msgid ""
 "atomic types (such as numbers or strings), do not need to provide any "
 "explicit support for garbage collection."
 msgstr ""
+"Damit Python Müll mit zirkulären Referenzen erkennen und einsammeln kann, "
+"müssen Objekttypen mithelfen, die „Container“ für andere Objekte sind, die "
+"ihrerseits Container sein können. Typen, die keine Referenzen auf andere "
+"Objekte speichern oder nur Referenzen auf atomare Typen (etwa Zahlen oder "
+"Strings), müssen keine ausdrückliche Unterstützung für die Garbage "
+"Collection bereitstellen."
 
 #: ../../c-api/gcsupport.rst:15
 msgid ""
@@ -39,10 +47,16 @@ msgid ""
 "instances of the type are mutable, a :c:member:`~PyTypeObject.tp_clear` "
 "implementation must also be provided."
 msgstr ""
+"Um einen Containertyp zu erzeugen, muss das Feld "
+":c:member:`~PyTypeObject.tp_flags` des Typobjekts "
+":c:macro:`Py_TPFLAGS_HAVE_GC` enthalten, und es muss eine Implementierung "
+"des Handlers :c:member:`~PyTypeObject.tp_traverse` bereitgestellt werden. "
+"Sind Instanzen des Typs veränderlich, muss außerdem eine Implementierung von "
+":c:member:`~PyTypeObject.tp_clear` bereitgestellt werden."
 
 #: ../../c-api/gcsupport.rst:21
 msgid ":c:macro:`Py_TPFLAGS_HAVE_GC`"
-msgstr ""
+msgstr ":c:macro:`Py_TPFLAGS_HAVE_GC`"
 
 #: ../../c-api/gcsupport.rst:22
 msgid ""
@@ -50,39 +64,51 @@ msgid ""
 "documented here.  For convenience these objects will be referred to as "
 "container objects."
 msgstr ""
+"Objekte, deren Typ dieses Flag gesetzt hat, müssen den hier dokumentierten "
+"Regeln entsprechen. Der Einfachheit halber werden diese Objekte als "
+"Containerobjekte bezeichnet."
 
 #: ../../c-api/gcsupport.rst:26
 msgid "Constructors for container types must conform to two rules:"
-msgstr ""
+msgstr "Konstruktoren für Containertypen müssen zwei Regeln einhalten:"
 
 #: ../../c-api/gcsupport.rst:28
 msgid ""
 "The memory for the object must be allocated using :c:macro:`PyObject_GC_New` "
 "or :c:macro:`PyObject_GC_NewVar`."
 msgstr ""
+"Der Speicher für das Objekt muss mit :c:macro:`PyObject_GC_New` oder "
+":c:macro:`PyObject_GC_NewVar` zugewiesen werden."
 
 #: ../../c-api/gcsupport.rst:31
 msgid ""
 "Once all the fields which may contain references to other containers are "
 "initialized, it must call :c:func:`PyObject_GC_Track`."
 msgstr ""
+"Sobald alle Felder initialisiert sind, die Referenzen auf andere Container "
+"enthalten können, muss :c:func:`PyObject_GC_Track` aufgerufen werden."
 
 #: ../../c-api/gcsupport.rst:34
 msgid ""
 "Similarly, the deallocator for the object must conform to a similar pair of "
 "rules:"
 msgstr ""
+"Ebenso muss die Freigabefunktion des Objekts zwei ähnliche Regeln einhalten:"
 
 #: ../../c-api/gcsupport.rst:37
 msgid ""
 "Before fields which refer to other containers are "
 "invalidated, :c:func:`PyObject_GC_UnTrack` must be called."
 msgstr ""
+"Bevor Felder ungültig werden, die auf andere Container verweisen, muss "
+":c:func:`PyObject_GC_UnTrack` aufgerufen werden."
 
 #: ../../c-api/gcsupport.rst:40
 msgid ""
 "The object's memory must be deallocated using :c:func:`PyObject_GC_Del`."
 msgstr ""
+"Der Speicher des Objekts muss mit :c:func:`PyObject_GC_Del` freigegeben "
+"werden."
 
 #: ../../c-api/gcsupport.rst:43
 msgid ""
@@ -90,6 +116,9 @@ msgid ""
 "a :c:member:`~PyTypeObject.tp_traverse` handler or explicitly use one from a "
 "base class."
 msgstr ""
+"Fügt ein Typ Py_TPFLAGS_HAVE_GC hinzu, *muss* er mindestens einen Handler "
+":c:member:`~PyTypeObject.tp_traverse` implementieren oder ausdrücklich einen "
+"aus einer Basisklasse verwenden."
 
 #: ../../c-api/gcsupport.rst:47
 msgid ""
@@ -101,18 +130,29 @@ msgid ""
 "class that implements the garbage collector protocol and the child class "
 "does *not* include the :c:macro:`Py_TPFLAGS_HAVE_GC` flag."
 msgstr ""
+"Beim Aufruf von :c:func:`PyType_Ready` oder einer der APIs, die es indirekt "
+"aufrufen, wie :c:func:`PyType_FromSpecWithBases` oder "
+":c:func:`PyType_FromSpec`, belegt der Interpreter automatisch die Felder "
+":c:member:`~PyTypeObject.tp_flags`, :c:member:`~PyTypeObject.tp_traverse` "
+"und :c:member:`~PyTypeObject.tp_clear`, wenn der Typ von einer Klasse erbt, "
+"die das Garbage-Collector-Protokoll implementiert, und die abgeleitete "
+"Klasse das Flag :c:macro:`Py_TPFLAGS_HAVE_GC` *nicht* enthält."
 
 #: ../../c-api/gcsupport.rst:57
 msgid ""
 "Analogous to :c:macro:`PyObject_New` but for container objects with "
 "the :c:macro:`Py_TPFLAGS_HAVE_GC` flag set."
 msgstr ""
+"Analog zu :c:macro:`PyObject_New`, aber für Containerobjekte mit gesetztem "
+"Flag :c:macro:`Py_TPFLAGS_HAVE_GC`."
 
 #: ../../c-api/gcsupport.rst:60 ../../c-api/gcsupport.rst:84
 msgid ""
 "Do not call this directly to allocate memory for an object; call the "
 "type's :c:member:`~PyTypeObject.tp_alloc` slot instead."
 msgstr ""
+"Rufe dies nicht direkt auf, um Speicher für ein Objekt zuzuweisen. Rufe "
+"stattdessen den Slot :c:member:`~PyTypeObject.tp_alloc` des Typs auf."
 
 #: ../../c-api/gcsupport.rst:63 ../../c-api/gcsupport.rst:87
 msgid ""
@@ -120,39 +160,47 @@ msgid ""
 "slot, :c:func:`PyType_GenericAlloc` is preferred over a custom function that "
 "simply calls this macro."
 msgstr ""
+"Beim Belegen des Slots :c:member:`~PyTypeObject.tp_alloc` eines Typs ist "
+":c:func:`PyType_GenericAlloc` einer eigenen Funktion vorzuziehen, die "
+"einfach dieses Makro aufruft."
 
 #: ../../c-api/gcsupport.rst:67 ../../c-api/gcsupport.rst:91
 msgid ""
 "Memory allocated by this macro must be freed with :c:func:`PyObject_GC_Del` "
 "(usually called via the object's :c:member:`~PyTypeObject.tp_free` slot)."
 msgstr ""
+"Mit diesem Makro zugewiesener Speicher muss mit :c:func:`PyObject_GC_Del` "
+"freigegeben werden (normalerweise über den Slot "
+":c:member:`~PyTypeObject.tp_free` des Objekts aufgerufen)."
 
 #: ../../c-api/gcsupport.rst:73 ../../c-api/gcsupport.rst:97
 msgid ":c:func:`PyObject_GC_Del`"
-msgstr ""
+msgstr ":c:func:`PyObject_GC_Del`"
 
 #: ../../c-api/gcsupport.rst:74
 msgid ":c:macro:`PyObject_New`"
-msgstr ""
+msgstr ":c:macro:`PyObject_New`"
 
 #: ../../c-api/gcsupport.rst:75 ../../c-api/gcsupport.rst:99
 #: ../../c-api/gcsupport.rst:193
 msgid ":c:func:`PyType_GenericAlloc`"
-msgstr ""
+msgstr ":c:func:`PyType_GenericAlloc`"
 
 #: ../../c-api/gcsupport.rst:76 ../../c-api/gcsupport.rst:100
 msgid ":c:member:`~PyTypeObject.tp_alloc`"
-msgstr ""
+msgstr ":c:member:`~PyTypeObject.tp_alloc`"
 
 #: ../../c-api/gcsupport.rst:81
 msgid ""
 "Analogous to :c:macro:`PyObject_NewVar` but for container objects with "
 "the :c:macro:`Py_TPFLAGS_HAVE_GC` flag set."
 msgstr ""
+"Analog zu :c:macro:`PyObject_NewVar`, aber für Containerobjekte mit "
+"gesetztem Flag :c:macro:`Py_TPFLAGS_HAVE_GC`."
 
 #: ../../c-api/gcsupport.rst:98
 msgid ":c:macro:`PyObject_NewVar`"
-msgstr ""
+msgstr ":c:macro:`PyObject_NewVar`"
 
 #: ../../c-api/gcsupport.rst:105
 msgid ""
@@ -161,12 +209,18 @@ msgid ""
 "The allocated memory is initialized to zeros, except for the :c:type:`Python "
 "object header <PyObject>`."
 msgstr ""
+"Analog zu :c:macro:`PyObject_GC_New`, weist aber am Ende des Objekts (bei "
+"Offset :c:member:`~PyTypeObject.tp_basicsize`) *extra_size* Bytes zu. Der "
+"zugewiesene Speicher wird mit Nullen initialisiert, außer dem "
+":c:type:`Python-Objekt-Header <PyObject>`."
 
 #: ../../c-api/gcsupport.rst:111
 msgid ""
 "The extra data will be deallocated with the object, but otherwise it is not "
 "managed by Python."
 msgstr ""
+"Die Zusatzdaten werden mit dem Objekt freigegeben, ansonsten aber nicht von "
+"Python verwaltet."
 
 #: ../../c-api/gcsupport.rst:114
 msgid ""
@@ -174,6 +228,9 @@ msgid ""
 "with :c:func:`PyObject_GC_Del` (usually called via the "
 "object's :c:member:`~PyTypeObject.tp_free` slot)."
 msgstr ""
+"Mit dieser Funktion zugewiesener Speicher muss mit :c:func:`PyObject_GC_Del` "
+"freigegeben werden (normalerweise über den Slot "
+":c:member:`~PyTypeObject.tp_free` des Objekts aufgerufen)."
 
 #: ../../c-api/gcsupport.rst:119
 msgid ""
@@ -182,6 +239,10 @@ msgid ""
 "number of fields, prefer using :c:type:`PyVarObject` "
 "and :c:member:`~PyTypeObject.tp_itemsize` instead."
 msgstr ""
+"Die Funktion ist als instabil markiert, weil der endgültige Mechanismus zum "
+"Reservieren von Zusatzdaten hinter einer Instanz noch nicht feststeht. Um "
+"eine variable Anzahl von Feldern zuzuweisen, verwende stattdessen bevorzugt "
+":c:type:`PyVarObject` und :c:member:`~PyTypeObject.tp_itemsize`."
 
 #: ../../c-api/gcsupport.rst:130
 msgid ""
@@ -189,12 +250,17 @@ msgid ""
 "resized object of type ``TYPE*`` (refers to any C type) or ``NULL`` on "
 "failure."
 msgstr ""
+"Ändert die Größe eines mit :c:macro:`PyObject_GC_NewVar` zugewiesenen "
+"Objekts. Gibt das Objekt mit geänderter Größe vom Typ ``TYPE*`` (steht für "
+"einen beliebigen C-Typ) zurück oder bei einem Fehler ``NULL``."
 
 #: ../../c-api/gcsupport.rst:134
 msgid ""
 "*op* must be of type :c:expr:`PyVarObject *` and must not be tracked by the "
 "collector yet. *newsize* must be of type :c:type:`Py_ssize_t`."
 msgstr ""
+"*op* muss vom Typ :c:expr:`PyVarObject *` sein und darf noch nicht vom "
+"Collector verfolgt werden. *newsize* muss vom Typ :c:type:`Py_ssize_t` sein."
 
 #: ../../c-api/gcsupport.rst:141
 msgid ""
@@ -204,50 +270,68 @@ msgid ""
 "followed by the :c:member:`~PyTypeObject.tp_traverse` handler become valid, "
 "usually near the end of the constructor."
 msgstr ""
+"Fügt das Objekt *op* zur Menge der vom Collector verfolgten Containerobjekte "
+"hinzu. Der Collector kann zu unerwarteten Zeitpunkten laufen, daher müssen "
+"Objekte gültig sein, während sie verfolgt werden. Dies sollte aufgerufen "
+"werden, sobald alle Felder gültig sind, denen der Handler "
+":c:member:`~PyTypeObject.tp_traverse` folgt, normalerweise gegen Ende des "
+"Konstruktors."
 
 #: ../../c-api/gcsupport.rst:150
 msgid ""
 "Returns non-zero if the object implements the garbage collector protocol, "
 "otherwise returns 0."
 msgstr ""
+"Gibt einen Wert ungleich null zurück, wenn das Objekt das "
+"Garbage-Collector-Protokoll implementiert, andernfalls 0."
 
 #: ../../c-api/gcsupport.rst:153
 msgid ""
 "The object cannot be tracked by the garbage collector if this function "
 "returns 0."
 msgstr ""
+"Gibt diese Funktion 0 zurück, kann das Objekt nicht vom Garbage Collector "
+"verfolgt werden."
 
 #: ../../c-api/gcsupport.rst:158
 msgid ""
 "Returns 1 if the object type of *op* implements the GC protocol and *op* is "
 "being currently tracked by the garbage collector and 0 otherwise."
 msgstr ""
+"Gibt 1 zurück, wenn der Objekttyp von *op* das GC-Protokoll implementiert "
+"und *op* derzeit vom Garbage Collector verfolgt wird, andernfalls 0."
 
 #: ../../c-api/gcsupport.rst:161
 msgid "This is analogous to the Python function :func:`gc.is_tracked`."
-msgstr ""
+msgstr "Das entspricht der Python-Funktion :func:`gc.is_tracked`."
 
 #: ../../c-api/gcsupport.rst:168
 msgid ""
 "Returns 1 if the object type of *op* implements the GC protocol and *op* has "
 "been already finalized by the garbage collector and 0 otherwise."
 msgstr ""
+"Gibt 1 zurück, wenn der Objekttyp von *op* das GC-Protokoll implementiert "
+"und *op* bereits vom Garbage Collector finalisiert wurde, andernfalls 0."
 
 #: ../../c-api/gcsupport.rst:171
 msgid "This is analogous to the Python function :func:`gc.is_finalized`."
-msgstr ""
+msgstr "Das entspricht der Python-Funktion :func:`gc.is_finalized`."
 
 #: ../../c-api/gcsupport.rst:178
 msgid ""
 "Releases memory allocated to an object using :c:macro:`PyObject_GC_New` "
 "or :c:macro:`PyObject_GC_NewVar`."
 msgstr ""
+"Gibt Speicher frei, der einem Objekt mit :c:macro:`PyObject_GC_New` oder "
+":c:macro:`PyObject_GC_NewVar` zugewiesen wurde."
 
 #: ../../c-api/gcsupport.rst:181
 msgid ""
 "Do not call this directly to free an object's memory; call the "
 "type's :c:member:`~PyTypeObject.tp_free` slot instead."
 msgstr ""
+"Rufe dies nicht direkt auf, um den Speicher eines Objekts freizugeben. Rufe "
+"stattdessen den Slot :c:member:`~PyTypeObject.tp_free` des Typs auf."
 
 #: ../../c-api/gcsupport.rst:184
 msgid ""
@@ -255,22 +339,25 @@ msgid ""
 "by :c:macro:`PyObject_New`, :c:macro:`PyObject_NewVar`, or related "
 "allocation functions; use :c:func:`PyObject_Free` instead."
 msgstr ""
+"Verwende dies nicht für Speicher, der mit :c:macro:`PyObject_New`, "
+":c:macro:`PyObject_NewVar` oder verwandten Zuweisungsfunktionen zugewiesen "
+"wurde. Verwende stattdessen :c:func:`PyObject_Free`."
 
 #: ../../c-api/gcsupport.rst:190
 msgid ":c:func:`PyObject_Free` is the non-GC equivalent of this function."
-msgstr ""
+msgstr ":c:func:`PyObject_Free` ist das Gegenstück dieser Funktion ohne GC."
 
 #: ../../c-api/gcsupport.rst:191
 msgid ":c:macro:`PyObject_GC_New`"
-msgstr ""
+msgstr ":c:macro:`PyObject_GC_New`"
 
 #: ../../c-api/gcsupport.rst:192
 msgid ":c:macro:`PyObject_GC_NewVar`"
-msgstr ""
+msgstr ":c:macro:`PyObject_GC_NewVar`"
 
 #: ../../c-api/gcsupport.rst:194
 msgid ":c:member:`~PyTypeObject.tp_free`"
-msgstr ""
+msgstr ":c:member:`~PyTypeObject.tp_free`"
 
 #: ../../c-api/gcsupport.rst:199
 msgid ""
@@ -281,18 +368,29 @@ msgid ""
 "object before any of the fields used by "
 "the :c:member:`~PyTypeObject.tp_traverse` handler become invalid."
 msgstr ""
+"Entfernt das Objekt *op* aus der Menge der vom Collector verfolgten "
+"Containerobjekte. Beachte, dass :c:func:`PyObject_GC_Track` erneut für "
+"dieses Objekt aufgerufen werden kann, um es wieder zur Menge der verfolgten "
+"Objekte hinzuzufügen. Die Freigabefunktion (Handler "
+":c:member:`~PyTypeObject.tp_dealloc`) sollte dies für das Objekt aufrufen, "
+"bevor eines der vom Handler :c:member:`~PyTypeObject.tp_traverse` "
+"verwendeten Felder ungültig wird."
 
 #: ../../c-api/gcsupport.rst:208
 msgid ""
 "The :c:func:`!_PyObject_GC_TRACK` and :c:func:`!_PyObject_GC_UNTRACK` macros "
 "have been removed from the public C API."
 msgstr ""
+"Die Makros :c:func:`!_PyObject_GC_TRACK` und :c:func:`!_PyObject_GC_UNTRACK` "
+"wurden aus der öffentlichen C-API entfernt."
 
 #: ../../c-api/gcsupport.rst:211
 msgid ""
 "The :c:member:`~PyTypeObject.tp_traverse` handler accepts a function "
 "parameter of this type:"
 msgstr ""
+"Der Handler :c:member:`~PyTypeObject.tp_traverse` akzeptiert einen "
+"Funktionsparameter dieses Typs:"
 
 #: ../../c-api/gcsupport.rst:216
 msgid ""
@@ -303,12 +401,21 @@ msgid ""
 "uses several visitor functions to implement cyclic garbage detection; it's "
 "not expected that users will need to write their own visitor functions."
 msgstr ""
+"Typ der Besucherfunktion, die an den Handler "
+":c:member:`~PyTypeObject.tp_traverse` übergeben wird. Die Funktion sollte "
+"mit einem zu durchlaufenden Objekt als *object* und dem dritten Parameter "
+"des Handlers :c:member:`~PyTypeObject.tp_traverse` als *arg* aufgerufen "
+"werden. Der Python-Kern verwendet mehrere Besucherfunktionen, um die "
+"zyklische Müllerkennung zu implementieren. Es wird nicht erwartet, dass "
+"Nutzer eigene Besucherfunktionen schreiben müssen."
 
 #: ../../c-api/gcsupport.rst:223
 msgid ""
 "The :c:member:`~PyTypeObject.tp_clear` handler must be of "
 "the :c:type:`inquiry` type, or ``NULL`` if the object is immutable."
 msgstr ""
+"Der Handler :c:member:`~PyTypeObject.tp_clear` muss vom Typ "
+":c:type:`inquiry` sein oder ``NULL``, wenn das Objekt unveränderlich ist."
 
 #: ../../c-api/gcsupport.rst:229
 msgid ""
@@ -319,16 +426,24 @@ msgid ""
 "collector will call this method if it detects that this object is involved "
 "in a reference cycle."
 msgstr ""
+"Verwirft Referenzen, die Referenzzyklen erzeugt haben könnten. "
+"Unveränderliche Objekte müssen diese Methode nicht definieren, da sie nie "
+"direkt Referenzzyklen erzeugen können. Beachte, dass das Objekt nach dem "
+"Aufruf dieser Methode weiterhin gültig sein muss (rufe nicht einfach "
+":c:func:`Py_DECREF` für eine Referenz auf). Der Collector ruft diese Methode "
+"auf, wenn er feststellt, dass dieses Objekt an einem Referenzzyklus "
+"beteiligt ist."
 
 #: ../../c-api/gcsupport.rst:240
 msgid "Traversal"
-msgstr ""
+msgstr "Durchlaufen"
 
 #: ../../c-api/gcsupport.rst:242
 msgid ""
 "The :c:member:`~PyTypeObject.tp_traverse` handler must have the following "
 "type:"
 msgstr ""
+"Der Handler :c:member:`~PyTypeObject.tp_traverse` muss folgenden Typ haben:"
 
 #: ../../c-api/gcsupport.rst:246
 msgid ""
@@ -340,6 +455,14 @@ msgid ""
 "argument.  If *visit* returns a non-zero value, that value should be "
 "returned immediately. Otherwise, return zero."
 msgstr ""
+"Durchlauffunktion für ein von der Garbage Collection verwaltetes Objekt, mit "
+"der der Garbage Collector Referenzzyklen erkennt. Implementierungen müssen "
+"die Funktion *visit* für jedes direkt in *self* enthaltene Objekt aufrufen, "
+"wobei die Parameter von *visit* das enthaltene Objekt und der an den Handler "
+"übergebene Wert *arg* sind. Die Funktion *visit* darf nicht mit einem "
+"``NULL``-Objekt als Argument aufgerufen werden. Gibt *visit* einen Wert "
+"ungleich null zurück, sollte dieser Wert sofort zurückgegeben werden. "
+"Andernfalls wird null zurückgegeben."
 
 #: ../../c-api/gcsupport.rst:256
 msgid ""
@@ -350,6 +473,13 @@ msgid ""
 "visits a reference and a later traversal skips it, the collector can clear "
 "an object that is still reachable."
 msgstr ""
+"Der Garbage Collector kann :c:member:`~PyTypeObject.tp_traverse` während "
+"eines Sammellaufs mehrmals für dasselbe Objekt aufrufen. Ändern sich die "
+"Referenzen des Objekts nicht, muss jeder Durchlauf dieselben Referenzen "
+"besuchen. Überspringe insbesondere keine Referenz, weil eine Sperre belegt "
+"ist. Besucht ein Durchlauf eine Referenz und ein späterer Durchlauf "
+"überspringt sie, kann der Collector ein Objekt löschen, das noch erreichbar "
+"ist."
 
 #: ../../c-api/gcsupport.rst:263
 msgid ""
@@ -358,6 +488,10 @@ msgid ""
 "that the instance owns. For example, this is a (slightly outdated) traversal "
 "function for the :py:class:`threading.local` class::"
 msgstr ""
+"Eine typische :c:member:`!tp_traverse`-Funktion ruft das praktische Makro "
+":c:func:`Py_VISIT` für jeden Member der Instanz auf, der ein Python-Objekt "
+"ist, das der Instanz gehört. Dies ist zum Beispiel eine (leicht veraltete) "
+"Durchlauffunktion für die Klasse :py:class:`threading.local`::"
 
 #: ../../c-api/gcsupport.rst:269
 msgid ""
@@ -372,22 +506,38 @@ msgid ""
 "    return 0;\n"
 "}"
 msgstr ""
+"static int\n"
+"local_traverse(PyObject *op, visitproc visit, void *arg)\n"
+"{\n"
+"    localobject *self = (localobject *) op;\n"
+"    Py_VISIT(Py_TYPE(self));\n"
+"    Py_VISIT(self->args);\n"
+"    Py_VISIT(self->kw);\n"
+"    Py_VISIT(self->dict);\n"
+"    return 0;\n"
+"}"
 
 #: ../../c-api/gcsupport.rst:281
 msgid ""
 ":c:func:`Py_VISIT` requires the *visit* and *arg* parameters to :c:func:`!"
 "local_traverse` to have these specific names; don't name them just anything."
 msgstr ""
+":c:func:`Py_VISIT` setzt voraus, dass die Parameter *visit* und *arg* von "
+":c:func:`!local_traverse` genau diese Namen haben. Benenne sie nicht "
+"beliebig."
 
 #: ../../c-api/gcsupport.rst:285
 msgid ""
 "Instances of :ref:`heap-allocated types <heap-types>` hold a reference to "
 "their type. Their traversal function must therefore visit the type::"
 msgstr ""
+"Instanzen von :ref:`auf dem Heap zugewiesenen Typen <heap-types>` halten "
+"eine Referenz auf ihren Typ. Ihre Durchlauffunktion muss daher den Typ "
+"besuchen::"
 
 #: ../../c-api/gcsupport.rst:288
 msgid "Py_VISIT(Py_TYPE(self));"
-msgstr ""
+msgstr "Py_VISIT(Py_TYPE(self));"
 
 #: ../../c-api/gcsupport.rst:290
 msgid ""
@@ -396,6 +546,11 @@ msgid ""
 "type, if applicable). If they do not, the type object may not be garbage-"
 "collected."
 msgstr ""
+"Alternativ kann der Typ diese Verantwortung delegieren, indem er "
+"``tp_traverse`` einer auf dem Heap zugewiesenen Oberklasse (oder "
+"gegebenenfalls eines anderen auf dem Heap zugewiesenen Typs) aufruft. Tut er "
+"das nicht, wird das Typobjekt möglicherweise nicht von der Garbage "
+"Collection eingesammelt."
 
 #: ../../c-api/gcsupport.rst:295
 msgid ""
@@ -403,6 +558,9 @@ msgid ""
 "the :c:member:`~PyTypeObject.tp_flags` field, the traverse function must "
 "call :c:func:`PyObject_VisitManagedDict` like this::"
 msgstr ""
+"Ist das Bit :c:macro:`Py_TPFLAGS_MANAGED_DICT` im Feld "
+":c:member:`~PyTypeObject.tp_flags` gesetzt, muss die Durchlauffunktion "
+":c:func:`PyObject_VisitManagedDict` so aufrufen::"
 
 #: ../../c-api/gcsupport.rst:299
 msgid ""
@@ -411,6 +569,10 @@ msgid ""
 "    return err;\n"
 "}"
 msgstr ""
+"int err = PyObject_VisitManagedDict((PyObject*)self, visit, arg);\n"
+"if (err) {\n"
+"    return err;\n"
+"}"
 
 #: ../../c-api/gcsupport.rst:304
 msgid ""
@@ -421,10 +583,16 @@ msgid ""
 "linked list (what *tp_weaklist* points to) must **not** be visited as the "
 "instance does not directly own the weak references to itself."
 msgstr ""
+"Nur die Member, die der Instanz *gehören* (weil sie :term:`starke Referenzen "
+"<strong reference>` auf sie hält), dürfen besucht werden. Unterstützt ein "
+"Objekt zum Beispiel schwache Referenzen über den Slot "
+":c:member:`~PyTypeObject.tp_weaklist`, darf der Zeiger, der die verkettete "
+"Liste trägt (worauf *tp_weaklist* zeigt), **nicht** besucht werden, da die "
+"Instanz die schwachen Referenzen auf sich selbst nicht direkt besitzt."
 
 #: ../../c-api/gcsupport.rst:311
 msgid "The traversal function has a limitation:"
-msgstr ""
+msgstr "Die Durchlauffunktion unterliegt einer Einschränkung:"
 
 #: ../../c-api/gcsupport.rst:315
 msgid ""
@@ -432,6 +600,9 @@ msgid ""
 "not modify the reference counts of any Python objects nor create or destroy "
 "any Python objects, directly or indirectly."
 msgstr ""
+"Die Durchlauffunktion darf keine Seiteneffekte haben. Implementierungen "
+"dürfen weder die Referenzzähler von Python-Objekten verändern noch direkt "
+"oder indirekt Python-Objekte erzeugen oder zerstören."
 
 #: ../../c-api/gcsupport.rst:319
 msgid ""
@@ -441,12 +612,20 @@ msgid ""
 "functions that happen to not have side effects may start having them in "
 "future versions, without warning."
 msgstr ""
+"Das bedeutet, dass die *meisten* Funktionen der Python-C-API nicht verwendet "
+"werden dürfen, da sie eine neue Ausnahme auslösen, eine neue Referenz auf "
+"ein Ergebnisobjekt zurückgeben oder eine interne Logik mit Seiteneffekten "
+"haben können. Außerdem können Funktionen, die zufällig keine Seiteneffekte "
+"haben, sofern nicht anders dokumentiert, in künftigen Versionen ohne "
+"Vorwarnung welche bekommen."
 
 #: ../../c-api/gcsupport.rst:325
 msgid ""
 "For a list of safe functions, see a :ref:`separate section <duringgc-"
 "functions>` below."
 msgstr ""
+"Eine Liste sicherer Funktionen findest du in einem :ref:`eigenen Abschnitt "
+"<duringgc-functions>` weiter unten."
 
 #: ../../c-api/gcsupport.rst:330
 msgid ""
@@ -455,6 +634,11 @@ msgid ""
 "above, there is also a ``self->key`` member, but it can only be ``NULL`` or "
 "a Python string and therefore cannot be part of a reference cycle."
 msgstr ""
+"Der Aufruf von :c:func:`Py_VISIT` kann für Member entfallen, die "
+"nachweislich nicht an Referenzzyklen beteiligt sein können. Im obigen "
+"Beispiel ``local_traverse`` gibt es außerdem einen Member ``self->key``, der "
+"aber nur ``NULL`` oder ein Python-String sein kann und daher nicht Teil "
+"eines Referenzzyklus sein kann."
 
 #: ../../c-api/gcsupport.rst:336
 msgid ""
@@ -462,12 +646,17 @@ msgid ""
 "as a debugging aid you may want to visit it anyway just so the :mod:`gc` "
 "module's :func:`~gc.get_referents` function will include it."
 msgstr ""
+"Andererseits kannst du einen Member, auch wenn du weißt, dass er nie Teil "
+"eines Zyklus sein kann, als Hilfe beim Debugging trotzdem besuchen, damit "
+"die Funktion :func:`~gc.get_referents` des Moduls :mod:`gc` ihn einschließt."
 
 #: ../../c-api/gcsupport.rst:342
 msgid ""
 "The :c:member:`~PyTypeObject.tp_traverse` function can be called from any "
 "thread."
 msgstr ""
+"Die Funktion :c:member:`~PyTypeObject.tp_traverse` kann aus jedem Thread "
+"aufgerufen werden."
 
 #: ../../c-api/gcsupport.rst:347
 msgid ""
@@ -475,6 +664,10 @@ msgid ""
 "threading` builds, only one thread state is :term:`attached <attached thread "
 "state>` when :c:member:`!tp_traverse` handlers run."
 msgstr ""
+"Die Garbage Collection ist eine „Stop-the-World“-Operation: Selbst in Builds "
+"mit :term:`freien Threads <free threading>` ist nur ein Thread-Zustand "
+":term:`angehängt <attached thread state>`, während "
+":c:member:`!tp_traverse`-Handler laufen."
 
 #: ../../c-api/gcsupport.rst:354
 msgid ""
@@ -482,6 +675,10 @@ msgid ""
 "``tp_traverse``.  In earlier versions of Python, due to `bug 40217 <https://"
 "bugs.python.org/issue40217>`_, doing this may lead to crashes in subclasses."
 msgstr ""
+"Von auf dem Heap zugewiesenen Typen wird erwartet, dass sie "
+"``Py_TYPE(self)`` in ``tp_traverse`` besuchen. In früheren Python-Versionen "
+"konnte das wegen `bug 40217 <https://bugs.python.org/issue40217>`_ zu "
+"Abstürzen in Unterklassen führen."
 
 #: ../../c-api/gcsupport.rst:359
 msgid ""
@@ -490,6 +687,11 @@ msgid ""
 "the :c:member:`~PyTypeObject.tp_traverse` implementation must name its "
 "arguments exactly *visit* and *arg*:"
 msgstr ""
+"Um das Schreiben von :c:member:`~PyTypeObject.tp_traverse`-Handlern zu "
+"vereinfachen, gibt es ein Makro :c:func:`Py_VISIT`. Um dieses Makro zu "
+"verwenden, muss die Implementierung von "
+":c:member:`~PyTypeObject.tp_traverse` ihre Argumente genau *visit* und *arg* "
+"nennen:"
 
 #: ../../c-api/gcsupport.rst:366
 msgid ""
@@ -497,10 +699,13 @@ msgid ""
 "with arguments *o* and *arg*. If *visit* returns a non-zero value, then "
 "return it."
 msgstr ""
+"Ist das :c:expr:`PyObject *` *o* nicht ``NULL``, wird der Callback *visit* "
+"mit den Argumenten *o* und *arg* aufgerufen. Gibt *visit* einen Wert "
+"ungleich null zurück, wird dieser zurückgegeben."
 
 #: ../../c-api/gcsupport.rst:370
 msgid "This corresponds roughly to::"
-msgstr ""
+msgstr "Das entspricht in etwa::"
 
 #: ../../c-api/gcsupport.rst:372
 msgid ""
@@ -512,28 +717,37 @@ msgid ""
 "      }                                         \\\n"
 "   }"
 msgstr ""
+"#define Py_VISIT(o)                             \\\n"
+"   if (o) {                                    \\\n"
+"      int visit_result = visit(o, arg);         \\\n"
+"      if (visit_result != 0) {                  \\\n"
+"         return visit_result;                   \\\n"
+"      }                                         \\\n"
+"   }"
 
 #: ../../c-api/gcsupport.rst:382
 msgid "Traversal-safe functions"
-msgstr ""
+msgstr "Beim Durchlaufen sichere Funktionen"
 
 #: ../../c-api/gcsupport.rst:384
 msgid ""
 "The following functions and macros are safe to use in "
 "a :c:member:`~PyTypeObject.tp_traverse` handler:"
 msgstr ""
+"Die folgenden Funktionen und Makros können sicher in einem "
+":c:member:`~PyTypeObject.tp_traverse`-Handler verwendet werden:"
 
 #: ../../c-api/gcsupport.rst:387
 msgid "the *visit* function passed to ``tp_traverse``"
-msgstr ""
+msgstr "die an ``tp_traverse`` übergebene Funktion *visit*"
 
 #: ../../c-api/gcsupport.rst:388
 msgid ":c:func:`Py_VISIT`"
-msgstr ""
+msgstr ":c:func:`Py_VISIT`"
 
 #: ../../c-api/gcsupport.rst:389
 msgid ":c:func:`Py_SIZE`"
-msgstr ""
+msgstr ":c:func:`Py_SIZE`"
 
 #: ../../c-api/gcsupport.rst:390
 msgid ""
@@ -541,28 +755,35 @@ msgid ""
 "handler, :c:func:`!Py_TYPE`'s result will be valid for the duration of the "
 "handler call"
 msgstr ""
+":c:func:`Py_TYPE`: Wird es aus einem :c:member:`!tp_traverse`-Handler "
+"aufgerufen, ist das Ergebnis von :c:func:`!Py_TYPE` für die Dauer des "
+"Handler-Aufrufs gültig"
 
 #: ../../c-api/gcsupport.rst:392
 msgid ":c:func:`PyObject_VisitManagedDict`"
-msgstr ""
+msgstr ":c:func:`PyObject_VisitManagedDict`"
 
 #: ../../c-api/gcsupport.rst:393
 msgid ":c:func:`PyObject_TypeCheck`, :c:func:`PyType_IsSubtype`, :c:func:`PyType_HasFeature`"
 msgstr ""
+":c:func:`PyObject_TypeCheck`, :c:func:`PyType_IsSubtype`, "
+":c:func:`PyType_HasFeature`"
 
 #: ../../c-api/gcsupport.rst:395
 msgid ""
 ":samp:`Py{<type>}_Check` and :samp:`Py{<type>}_CheckExact` -- for "
 "example, :c:func:`PyTuple_Check`"
 msgstr ""
+":samp:`Py{<type>}_Check` und :samp:`Py{<type>}_CheckExact` -- zum Beispiel "
+":c:func:`PyTuple_Check`"
 
 #: ../../c-api/gcsupport.rst:397
 msgid ":ref:`duringgc-functions`"
-msgstr ""
+msgstr ":ref:`duringgc-functions`"
 
 #: ../../c-api/gcsupport.rst:402
 msgid "\"DuringGC\" functions"
-msgstr ""
+msgstr "„DuringGC“-Funktionen"
 
 #: ../../c-api/gcsupport.rst:404
 msgid ""
@@ -570,6 +791,9 @@ msgid ""
 "a :c:member:`~PyTypeObject.tp_traverse` handler; calling them in other "
 "contexts may have unintended consequences."
 msgstr ""
+"Die folgenden Funktionen sollten *nur* in einem "
+":c:member:`~PyTypeObject.tp_traverse`-Handler verwendet werden. Ihr Aufruf "
+"in anderen Kontexten kann unbeabsichtigte Folgen haben."
 
 #: ../../c-api/gcsupport.rst:408
 msgid ""
@@ -578,6 +802,11 @@ msgid ""
 "exception on failure, and they return/set :term:`borrowed references "
 "<borrowed reference>` as detailed in the individual documentation."
 msgstr ""
+"Diese Funktionen verhalten sich wie ihre Gegenstücke ohne das Suffix "
+"``_DuringGC``, haben aber garantiert keine Seiteneffekte, setzen bei einem "
+"Fehler keine Ausnahme und geben :term:`geliehene Referenzen <borrowed "
+"reference>` zurück bzw. setzen sie, wie in der jeweiligen Dokumentation "
+"beschrieben."
 
 #: ../../c-api/gcsupport.rst:413
 msgid ""
@@ -585,15 +814,22 @@ msgid ""
 "do not set an exception, no error information is available. In some cases, "
 "failure is not distinguishable from a successful ``NULL`` result."
 msgstr ""
+"Beachte, dass diese Funktionen fehlschlagen können (``NULL`` oder ``-1`` "
+"zurückgeben), da sie aber keine Ausnahme setzen, sind keine "
+"Fehlerinformationen verfügbar. In manchen Fällen lässt sich ein Fehler nicht "
+"von einem erfolgreichen ``NULL``-Ergebnis unterscheiden."
 
 #: ../../c-api/gcsupport.rst:423 ../../c-api/gcsupport.rst:438
 #: ../../c-api/gcsupport.rst:451
 msgid "See :ref:`duringgc-functions` for common information."
-msgstr ""
+msgstr "Allgemeine Informationen findest du unter :ref:`duringgc-functions`."
 
 #: ../../c-api/gcsupport.rst:429
 msgid ":c:func:`PyObject_GetTypeData`, :c:func:`PyObject_GetItemData`, :c:func:`PyType_GetModuleState`, :c:func:`PyModule_GetState`, :c:func:`PyModule_GetToken`, :c:func:`PyType_GetBaseByToken`"
 msgstr ""
+":c:func:`PyObject_GetTypeData`, :c:func:`PyObject_GetItemData`, "
+":c:func:`PyType_GetModuleState`, :c:func:`PyModule_GetState`, "
+":c:func:`PyModule_GetToken`, :c:func:`PyType_GetBaseByToken`"
 
 #: ../../c-api/gcsupport.rst:440
 msgid ""
@@ -601,36 +837,46 @@ msgid ""
 "The reference is valid for the duration of the :c:member:`!tp_traverse` "
 "handler call."
 msgstr ""
+"Setzt *\\*result* auf eine :term:`geliehene Referenz <borrowed reference>` "
+"statt auf eine starke. Die Referenz ist für die Dauer des Aufrufs des "
+":c:member:`!tp_traverse`-Handlers gültig."
 
 #: ../../c-api/gcsupport.rst:446
 msgid ":c:func:`PyType_GetBaseByToken`"
-msgstr ""
+msgstr ":c:func:`PyType_GetBaseByToken`"
 
 #: ../../c-api/gcsupport.rst:453
 msgid ""
 "These functions return a :term:`borrowed reference`, which is valid for the "
 "duration of the :c:member:`!tp_traverse` handler call."
 msgstr ""
+"Diese Funktionen geben eine :term:`geliehene Referenz <borrowed reference>` "
+"zurück, die für die Dauer des Aufrufs des :c:member:`!tp_traverse`-Handlers "
+"gültig ist."
 
 #: ../../c-api/gcsupport.rst:460
 msgid ":c:func:`PyType_GetModule`, :c:func:`PyType_GetModuleByToken`"
-msgstr ""
+msgstr ":c:func:`PyType_GetModule`, :c:func:`PyType_GetModuleByToken`"
 
 #: ../../c-api/gcsupport.rst:465
 msgid "Controlling the Garbage Collector State"
-msgstr ""
+msgstr "Den Zustand des Garbage Collectors steuern"
 
 #: ../../c-api/gcsupport.rst:467
 msgid ""
 "The C-API provides the following functions for controlling garbage "
 "collection runs."
 msgstr ""
+"Die C-API stellt die folgenden Funktionen zur Steuerung von "
+"Garbage-Collection-Läufen bereit."
 
 #: ../../c-api/gcsupport.rst:472
 msgid ""
 "Perform a full garbage collection, if the garbage collector is enabled. "
 "(Note that :func:`gc.collect` runs it unconditionally.)"
 msgstr ""
+"Führt eine vollständige Garbage Collection durch, wenn der Garbage Collector "
+"aktiviert ist. (Beachte, dass :func:`gc.collect` sie bedingungslos ausführt.)"
 
 #: ../../c-api/gcsupport.rst:475
 msgid ""
@@ -639,46 +885,64 @@ msgid ""
 "returns ``0`` immediately. Errors during garbage collection are passed "
 "to :data:`sys.unraisablehook`. This function does not raise exceptions."
 msgstr ""
+"Gibt die Anzahl der eingesammelten plus der unerreichbaren Objekte zurück, "
+"die nicht eingesammelt werden können. Ist der Garbage Collector deaktiviert "
+"oder sammelt er bereits, wird sofort ``0`` zurückgegeben. Fehler während der "
+"Garbage Collection werden an :data:`sys.unraisablehook` übergeben. Diese "
+"Funktion löst keine Ausnahmen aus."
 
 #: ../../c-api/gcsupport.rst:485
 msgid ""
 "Enable the garbage collector: similar to :func:`gc.enable`. Returns the "
 "previous state, 0 for disabled and 1 for enabled."
 msgstr ""
+"Aktiviert den Garbage Collector: ähnlich wie :func:`gc.enable`. Gibt den "
+"vorherigen Zustand zurück, 0 für deaktiviert und 1 für aktiviert."
 
 #: ../../c-api/gcsupport.rst:493
 msgid ""
 "Disable the garbage collector: similar to :func:`gc.disable`. Returns the "
 "previous state, 0 for disabled and 1 for enabled."
 msgstr ""
+"Deaktiviert den Garbage Collector: ähnlich wie :func:`gc.disable`. Gibt den "
+"vorherigen Zustand zurück, 0 für deaktiviert und 1 für aktiviert."
 
 #: ../../c-api/gcsupport.rst:501
 msgid ""
 "Query the state of the garbage collector: similar to :func:`gc.isenabled`. "
 "Returns the current state, 0 for disabled and 1 for enabled."
 msgstr ""
+"Fragt den Zustand des Garbage Collectors ab: ähnlich wie "
+":func:`gc.isenabled`. Gibt den aktuellen Zustand zurück, 0 für deaktiviert "
+"und 1 für aktiviert."
 
 #: ../../c-api/gcsupport.rst:508
 msgid "Querying Garbage Collector State"
-msgstr ""
+msgstr "Den Zustand des Garbage Collectors abfragen"
 
 #: ../../c-api/gcsupport.rst:510
 msgid ""
 "The C-API provides the following interface for querying information about "
 "the garbage collector."
 msgstr ""
+"Die C-API stellt die folgende Schnittstelle bereit, um Informationen über "
+"den Garbage Collector abzufragen."
 
 #: ../../c-api/gcsupport.rst:515
 msgid ""
 "Run supplied *callback* on all live GC-capable objects. *arg* is passed "
 "through to all invocations of *callback*."
 msgstr ""
+"Führt den angegebenen *callback* für alle lebenden GC-fähigen Objekte aus. "
+"*arg* wird an alle Aufrufe von *callback* durchgereicht."
 
 #: ../../c-api/gcsupport.rst:519
 msgid ""
 "If new objects are (de)allocated by the callback it is undefined if they "
 "will be visited."
 msgstr ""
+"Werden vom Callback neue Objekte zugewiesen oder freigegeben, ist "
+"undefiniert, ob sie besucht werden."
 
 #: ../../c-api/gcsupport.rst:522
 msgid ""
@@ -686,6 +950,10 @@ msgid ""
 "collection in the callback may lead to undefined behaviour e.g. visiting the "
 "same objects multiple times or not at all."
 msgstr ""
+"Die Garbage Collection ist während des Vorgangs deaktiviert. Das "
+"ausdrückliche Ausführen eines Sammellaufs im Callback kann zu undefiniertem "
+"Verhalten führen, z. B. dazu, dass dieselben Objekte mehrfach oder gar nicht "
+"besucht werden."
 
 #: ../../c-api/gcsupport.rst:530
 msgid ""
@@ -695,3 +963,9 @@ msgid ""
 "iteration, return ``0`` to stop iteration. Other return values are reserved "
 "for now so behavior on returning anything else is undefined."
 msgstr ""
+"Typ der Besucherfunktion, die an :c:func:`PyUnstable_GC_VisitObjects` "
+"übergeben wird. *arg* ist dasselbe *arg*, das an "
+"``PyUnstable_GC_VisitObjects`` übergeben wurde. Gib ``1`` zurück, um die "
+"Iteration fortzusetzen, und ``0``, um sie zu beenden. Andere Rückgabewerte "
+"sind vorerst reserviert, das Verhalten bei anderen Rückgabewerten ist also "
+"undefiniert."

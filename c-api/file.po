@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:27+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/file.rst:6
 msgid "File objects"
-msgstr ""
+msgstr "Dateiobjekte"
 
 #: ../../c-api/file.rst:10
 msgid ""
@@ -32,6 +34,14 @@ msgid ""
 "error reporting in the interpreter; third-party code is advised to access "
 "the :mod:`io` APIs instead."
 msgstr ""
+"Diese APIs sind eine minimale Nachbildung der C-API von Python 2 für "
+"integrierte Dateiobjekte, die auf der gepufferten I/O-Unterstützung "
+"(:c:expr:`FILE*`) der C-Standardbibliothek beruhte. In Python 3 verwenden "
+"Dateien und Ströme das neue Modul :mod:`io`, das mehrere Schichten über der "
+"ungepufferten Low-Level-I/O des Betriebssystems definiert. Die unten "
+"beschriebenen Funktionen sind praktische C-Wrapper über diese neuen APIs und "
+"vor allem für die interne Fehlermeldung im Interpreter gedacht. Code von "
+"Drittanbietern sollte stattdessen auf die APIs von :mod:`io` zugreifen."
 
 #: ../../c-api/file.rst:22
 msgid ""
@@ -42,6 +52,13 @@ msgid ""
 "failure. For a more comprehensive description of the arguments, please refer "
 "to the :func:`io.open` function documentation."
 msgstr ""
+"Erzeugt ein Python-Dateiobjekt aus dem Dateideskriptor *fd* einer bereits "
+"geöffneten Datei. Die Argumente *name*, *encoding*, *errors* und *newline* "
+"können ``NULL`` sein, um die Standardwerte zu verwenden. *buffering* kann "
+"*-1* sein, um den Standardwert zu verwenden. *name* wird ignoriert und aus "
+"Gründen der Abwärtskompatibilität beibehalten. Gibt bei einem Fehler "
+"``NULL`` zurück. Eine ausführlichere Beschreibung der Argumente findest du "
+"in der Dokumentation der Funktion :func:`io.open`."
 
 #: ../../c-api/file.rst:31
 msgid ""
@@ -49,10 +66,13 @@ msgid ""
 "level file descriptors can produce various issues (such as unexpected "
 "ordering of data)."
 msgstr ""
+"Da Python-Ströme eine eigene Pufferschicht haben, kann ihre Vermischung mit "
+"Dateideskriptoren auf Betriebssystemebene verschiedene Probleme verursachen "
+"(etwa eine unerwartete Reihenfolge der Daten)."
 
 #: ../../c-api/file.rst:35
 msgid "Ignore *name* attribute."
-msgstr ""
+msgstr "Das Attribut *name* wird ignoriert."
 
 #: ../../c-api/file.rst:41
 msgid ""
@@ -62,6 +82,12 @@ msgid ""
 "must return an integer, which is returned as the file descriptor value.  "
 "Sets an exception and returns ``-1`` on failure."
 msgstr ""
+"Gibt den zu *p* gehörenden Dateideskriptor als :c:expr:`int` zurück. Ist das "
+"Objekt eine Ganzzahl, wird ihr Wert zurückgegeben. Andernfalls wird die "
+"Methode :meth:`~io.IOBase.fileno` des Objekts aufgerufen, falls vorhanden. "
+"Die Methode muss eine Ganzzahl zurückgeben, die als Wert des "
+"Dateideskriptors zurückgegeben wird. Setzt bei einem Fehler eine Ausnahme "
+"und gibt ``-1`` zurück."
 
 #: ../../c-api/file.rst:52
 msgid ""
@@ -75,6 +101,15 @@ msgid ""
 "read regardless of length, but :exc:`EOFError` is raised if the end of the "
 "file is reached immediately."
 msgstr ""
+"Entspricht ``p.readline([n])``. Diese Funktion liest eine Zeile aus dem "
+"Objekt *p*. *p* kann ein Dateiobjekt oder ein beliebiges Objekt mit einer "
+"Methode :meth:`~io.IOBase.readline` sein. Ist *n* ``0``, wird genau eine "
+"Zeile gelesen, unabhängig von ihrer Länge. Ist *n* größer als ``0``, werden "
+"höchstens *n* Bytes aus der Datei gelesen, es kann also eine unvollständige "
+"Zeile zurückgegeben werden. In beiden Fällen wird ein leerer String "
+"zurückgegeben, wenn sofort das Dateiende erreicht wird. Ist *n* aber kleiner "
+"als ``0``, wird eine Zeile unabhängig von ihrer Länge gelesen, und es wird "
+":exc:`EOFError` ausgelöst, wenn sofort das Dateiende erreicht wird."
 
 #: ../../c-api/file.rst:65
 msgid ""
@@ -84,6 +119,13 @@ msgid ""
 "``\\r`` or ``\\r\\n`` read from the stream is stored in *buf* as a single "
 "``\\n``."
 msgstr ""
+"Liest eine Zeile aus dem C-Strom *stream* in den Puffer *buf*, wie die "
+"Funktion :c:func:`!fgets` der C-Standardbibliothek, behandelt aber ``\\n"
+"``, ``\\r`` und ``\\r\\n"
+"`` alle als Zeilenenden (siehe :term:`universelle Zeilenumbrüche <universal "
+"newlines>`). Jedes aus dem Strom gelesene ``\\r`` oder ``\\r\\n"
+"`` wird in *buf* als einzelnes ``\\n"
+"`` gespeichert."
 
 #: ../../c-api/file.rst:71
 msgid ""
@@ -92,6 +134,11 @@ msgid ""
 "is always null-terminated. *stream* should be opened in binary mode, so that "
 "the C library does not perform its own newline translation."
 msgstr ""
+"In *buf* werden höchstens ``n - 1`` Zeichen gespeichert. Das Lesen endet, "
+"nachdem ein Zeilenumbruch gespeichert oder das Dateiende erreicht wurde. Das "
+"Ergebnis ist immer nullterminiert. *stream* sollte im Binärmodus geöffnet "
+"sein, damit die C-Bibliothek keine eigene Umwandlung von Zeilenumbrüchen "
+"vornimmt."
 
 #: ../../c-api/file.rst:77
 msgid ""
@@ -100,26 +147,37 @@ msgid ""
 "than 2. Like :c:func:`!fgets`, this function does not distinguish between "
 "end of file and a read error, and it does not set an exception."
 msgstr ""
+"Gibt bei Erfolg *buf* zurück. Gibt ``NULL`` zurück, wenn keine Zeichen "
+"gelesen werden konnten, weil *stream* am Dateiende ist, ein Lesefehler "
+"aufgetreten ist oder *n* kleiner als 2 ist. Wie :c:func:`!fgets` "
+"unterscheidet diese Funktion nicht zwischen Dateiende und Lesefehler und "
+"setzt keine Ausnahme."
 
 #: ../../c-api/file.rst:83
 msgid "*fobj* exists only for backward compatibility and must be ``NULL``."
 msgstr ""
+"*fobj* existiert nur aus Gründen der Abwärtskompatibilität und muss ``NULL`` "
+"sein."
 
 #: ../../c-api/file.rst:88
 msgid ""
 "Overrides the normal behavior of :func:`io.open_code` to pass its parameter "
 "through the provided handler."
 msgstr ""
+"Überschreibt das normale Verhalten von :func:`io.open_code`, sodass dessen "
+"Parameter durch den angegebenen Handler geleitet wird."
 
 #: ../../c-api/file.rst:91
 msgid "The *handler* is a function of type:"
-msgstr ""
+msgstr "Der *handler* ist eine Funktion des Typs:"
 
 #: ../../c-api/file.rst:96
 msgid ""
 "Equivalent of :c:expr:`PyObject *(\\*)(PyObject *path, void *userData)`, "
 "where *path* is guaranteed to be :c:type:`PyUnicodeObject`."
 msgstr ""
+"Entspricht :c:expr:`PyObject *(\\*)(PyObject *path, void *userData)`, wobei "
+"*path* garantiert ein :c:type:`PyUnicodeObject` ist."
 
 #: ../../c-api/file.rst:100
 msgid ""
@@ -127,6 +185,9 @@ msgid ""
 "functions may be called from different runtimes, this pointer should not "
 "refer directly to Python state."
 msgstr ""
+"Der Zeiger *userData* wird an die Hook-Funktion übergeben. Da "
+"Hook-Funktionen aus verschiedenen Laufzeitumgebungen aufgerufen werden "
+"können, sollte dieser Zeiger nicht direkt auf Python-Zustand verweisen."
 
 #: ../../c-api/file.rst:104
 msgid ""
@@ -134,6 +195,9 @@ msgid ""
 "modules during its execution unless they are known to be frozen or available "
 "in ``sys.modules``."
 msgstr ""
+"Da dieser Hook absichtlich während des Imports verwendet wird, vermeide es, "
+"während seiner Ausführung neue Module zu importieren, sofern nicht bekannt "
+"ist, dass sie eingefroren oder in ``sys.modules`` verfügbar sind."
 
 #: ../../c-api/file.rst:108
 msgid ""
@@ -141,16 +205,23 @@ msgid ""
 "to :c:func:`PyFile_SetOpenCodeHook` will fail. On failure, the function "
 "returns -1 and sets an exception if the interpreter has been initialized."
 msgstr ""
+"Ist ein Hook gesetzt, kann er weder entfernt noch ersetzt werden, und "
+"spätere Aufrufe von :c:func:`PyFile_SetOpenCodeHook` schlagen fehl. Bei "
+"einem Fehler gibt die Funktion -1 zurück und setzt eine Ausnahme, falls der "
+"Interpreter initialisiert wurde."
 
 #: ../../c-api/file.rst:112
 msgid "This function is safe to call before :c:func:`Py_Initialize`."
 msgstr ""
+"Diese Funktion kann sicher vor :c:func:`Py_Initialize` aufgerufen werden."
 
 #: ../../c-api/file.rst:114
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``setopencodehook`` with no "
 "arguments."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``setopencodehook`` ohne Argumente "
+"aus."
 
 #: ../../c-api/file.rst:121
 msgid ""
@@ -159,10 +230,14 @@ msgid ""
 "by :c:func:`PyFile_SetOpenCodeHook` to allow for some preprocessing of the "
 "text."
 msgstr ""
+"Öffnet *path* im Modus ``'rb'``. *path* muss ein Python-:class:`str`-Objekt "
+"sein. Das Verhalten dieser Funktion kann mit "
+":c:func:`PyFile_SetOpenCodeHook` überschrieben werden, um eine "
+"Vorverarbeitung des Textes zu ermöglichen."
 
 #: ../../c-api/file.rst:126
 msgid "This is analogous to :func:`io.open_code` in Python."
-msgstr ""
+msgstr "Das entspricht :func:`io.open_code` in Python."
 
 #: ../../c-api/file.rst:128
 msgid ""
@@ -170,12 +245,17 @@ msgid ""
 "file object. On failure, this function returns ``NULL`` with an exception "
 "set."
 msgstr ""
+"Bei Erfolg gibt diese Funktion eine :term:`starke Referenz <strong "
+"reference>` auf ein Python-Dateiobjekt zurück. Bei einem Fehler gibt sie "
+"``NULL`` mit gesetzter Ausnahme zurück."
 
 #: ../../c-api/file.rst:137
 msgid ""
 "Similar to :c:func:`PyFile_OpenCodeObject`, but *path* is a UTF-8 "
 "encoded :c:expr:`const char*`."
 msgstr ""
+"Ähnlich wie :c:func:`PyFile_OpenCodeObject`, aber *path* ist ein "
+"UTF-8-kodiertes :c:expr:`const char*`."
 
 #: ../../c-api/file.rst:147
 msgid ""
@@ -183,38 +263,50 @@ msgid ""
 "is :c:macro:`Py_PRINT_RAW`; if given, the :func:`str` of the object is "
 "written instead of the :func:`repr`."
 msgstr ""
+"Schreibt das Objekt *obj* in das Dateiobjekt *p*. Das einzige unterstützte "
+"Flag für *flags* ist :c:macro:`Py_PRINT_RAW`. Ist es angegeben, wird "
+":func:`str` des Objekts statt :func:`repr` geschrieben."
 
 #: ../../c-api/file.rst:151
 msgid "If *obj* is ``NULL``, write the string ``\"<NULL>\"``."
-msgstr ""
+msgstr "Ist *obj* ``NULL``, wird der String ``\"<NULL>\"`` geschrieben."
 
 #: ../../c-api/file.rst:153
 msgid ""
 "Return ``0`` on success or ``-1`` on failure; the appropriate exception will "
 "be set."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück oder bei einem Fehler ``-1``. Dann ist die "
+"passende Ausnahme gesetzt."
 
 #: ../../c-api/file.rst:158
 msgid ""
 "Write string *s* to file object *p*.  Return ``0`` on success or ``-1`` on "
 "failure; the appropriate exception will be set."
 msgstr ""
+"Schreibt den String *s* in das Dateiobjekt *p*. Gibt bei Erfolg ``0`` zurück "
+"oder bei einem Fehler ``-1``. Dann ist die passende Ausnahme gesetzt."
 
 #: ../../c-api/file.rst:163
 msgid "Soft-deprecated API"
-msgstr ""
+msgstr "Sanft abgekündigte API"
 
 #: ../../c-api/file.rst:165
 msgid ""
 "These are APIs that were included in Python's C API by mistake. They are "
 "documented solely for completeness; use other ``PyFile*`` APIs instead."
 msgstr ""
+"Diese APIs wurden versehentlich in die C-API von Python aufgenommen. Sie "
+"sind nur der Vollständigkeit halber dokumentiert. Verwende stattdessen "
+"andere ``PyFile*``-APIs."
 
 #: ../../c-api/file.rst:172
 msgid ""
 "Use :c:func:`PyFile_FromFd` with defaults (``fd, NULL, \"w\", -1, NULL, "
 "NULL, NULL, 0``) instead."
 msgstr ""
+"Verwende stattdessen :c:func:`PyFile_FromFd` mit Standardwerten (``fd, NULL, "
+"\"w\", -1, NULL, NULL, NULL, 0``)."
 
 #: ../../c-api/file.rst:179
 msgid ""
@@ -222,25 +314,31 @@ msgid ""
 "when :py:mod:`io` is not yet available. Use Python :py:func:`open` "
 "or :c:func:`PyFile_FromFd` to create file objects instead."
 msgstr ""
+"Typ dateiähnlicher Objekte, die intern beim Start von Python verwendet "
+"werden, wenn :py:mod:`io` noch nicht verfügbar ist. Verwende stattdessen das "
+"Python-:py:func:`open` oder :c:func:`PyFile_FromFd`, um Dateiobjekte zu "
+"erzeugen."
 
 #: ../../c-api/file.rst:188
 msgid ""
 "The string literal ``\"b\"``, used to open files in binary mode. Exposed for "
 "backwards compatibility only."
 msgstr ""
+"Das String-Literal ``\"b\"``, mit dem Dateien im Binärmodus geöffnet werden. "
+"Nur aus Gründen der Abwärtskompatibilität verfügbar."
 
 #: ../../c-api/file.rst:8
 msgid "object"
-msgstr ""
+msgstr "Objekt"
 
 #: ../../c-api/file.rst:8
 msgid "file"
-msgstr ""
+msgstr "Datei"
 
 #: ../../c-api/file.rst:50
 msgid "EOFError (built-in exception)"
-msgstr ""
+msgstr "EOFError (integrierte Ausnahme)"
 
 #: ../../c-api/file.rst:145
 msgid "Py_PRINT_RAW (C macro)"
-msgstr ""
+msgstr "Py_PRINT_RAW (C-Makro)"

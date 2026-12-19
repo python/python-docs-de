@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:29+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,15 +21,16 @@ msgstr ""
 
 #: ../../c-api/function.rst:6
 msgid "Function Objects"
-msgstr ""
+msgstr "Funktionsobjekte"
 
 #: ../../c-api/function.rst:10
 msgid "There are a few functions specific to Python functions."
 msgstr ""
+"Es gibt einige Funktionen, die speziell für Python-Funktionen gedacht sind."
 
 #: ../../c-api/function.rst:15
 msgid "The C structure used for functions."
-msgstr ""
+msgstr "Die C-Struktur, die für Funktionen verwendet wird."
 
 #: ../../c-api/function.rst:17
 msgid ""
@@ -35,6 +38,9 @@ msgid ""
 "synchronization if another thread may modify the function. "
 "See :ref:`freethreading-extensions-howto`."
 msgstr ""
+"Im Build mit freien Threads erfordert der direkte Zugriff auf veränderliche "
+"Felder eine Synchronisierung, wenn ein anderer Thread die Funktion verändern "
+"könnte. Siehe :ref:`freethreading-extensions-howto`."
 
 #: ../../c-api/function.rst:26
 msgid ""
@@ -42,6 +48,9 @@ msgid ""
 "function type.  It is exposed to Python programmers as "
 "``types.FunctionType``."
 msgstr ""
+"Dies ist eine Instanz von :c:type:`PyTypeObject` und stellt den "
+"Python-Funktionstyp dar. Python-Programmierern steht er als "
+"``types.FunctionType`` zur Verfügung."
 
 #: ../../c-api/function.rst:32
 msgid ""
@@ -49,6 +58,9 @@ msgid ""
 "type :c:data:`PyFunction_Type`). The parameter must not be ``NULL``.  This "
 "function always succeeds."
 msgstr ""
+"Gibt wahr zurück, wenn *o* ein Funktionsobjekt ist (den Typ "
+":c:data:`PyFunction_Type` hat). Der Parameter darf nicht ``NULL`` sein. "
+"Diese Funktion ist immer erfolgreich."
 
 #: ../../c-api/function.rst:38
 msgid ""
@@ -56,6 +68,9 @@ msgid ""
 "*globals* must be a dictionary with the global variables accessible to the "
 "function."
 msgstr ""
+"Gibt ein neues Funktionsobjekt zurück, das dem Code-Objekt *code* zugeordnet "
+"ist. *globals* muss ein Dictionary mit den globalen Variablen sein, auf die "
+"die Funktion zugreifen kann."
 
 #: ../../c-api/function.rst:41
 msgid ""
@@ -65,6 +80,11 @@ msgid ""
 "``NULL``. :attr:`~function.__qualname__` is set to the same value as the "
 "code object's :attr:`~codeobject.co_qualname` field."
 msgstr ""
+"Docstring und Name der Funktion werden aus dem Code-Objekt übernommen. "
+":attr:`~function.__module__` wird aus *globals* übernommen. Standardwerte "
+"der Argumente, Annotationen und Closure werden auf ``NULL`` gesetzt. "
+":attr:`~function.__qualname__` wird auf denselben Wert gesetzt wie das Feld "
+":attr:`~codeobject.co_qualname` des Code-Objekts."
 
 #: ../../c-api/function.rst:50
 msgid ""
@@ -74,14 +94,21 @@ msgid ""
 "is set to the same value as the code "
 "object's :attr:`~codeobject.co_qualname` field."
 msgstr ""
+"Wie :c:func:`PyFunction_New`, erlaubt aber zusätzlich, das Attribut "
+":attr:`~function.__qualname__` des Funktionsobjekts zu setzen. *qualname* "
+"sollte ein Unicode-Objekt oder ``NULL`` sein. Bei ``NULL`` wird das Attribut "
+":attr:`!__qualname__` auf denselben Wert gesetzt wie das Feld "
+":attr:`~codeobject.co_qualname` des Code-Objekts."
 
 #: ../../c-api/function.rst:61
 msgid "Return the code object associated with the function object *op*."
-msgstr ""
+msgstr "Gibt das dem Funktionsobjekt *op* zugeordnete Code-Objekt zurück."
 
 #: ../../c-api/function.rst:66
 msgid "Return the globals dictionary associated with the function object *op*."
 msgstr ""
+"Gibt das dem Funktionsobjekt *op* zugeordnete Dictionary der globalen "
+"Variablen zurück."
 
 #: ../../c-api/function.rst:71
 msgid ""
@@ -89,12 +116,17 @@ msgid ""
 "attribute of the :ref:`function object <user-defined-funcs>` *op*. It can be "
 "*NULL*."
 msgstr ""
+"Gibt eine :term:`geliehene Referenz <borrowed reference>` auf das Attribut "
+":attr:`~function.__module__` des :ref:`Funktionsobjekts "
+"<user-defined-funcs>` *op* zurück. Sie kann *NULL* sein."
 
 #: ../../c-api/function.rst:75
 msgid ""
 "This is normally a :class:`string <str>` containing the module name, but can "
 "be set to any other object by Python code."
 msgstr ""
+"Normalerweise ist das ein :class:`String <str>` mit dem Modulnamen, "
+"Python-Code kann es aber auf ein beliebiges anderes Objekt setzen."
 
 #: ../../c-api/function.rst:78
 msgid ""
@@ -103,75 +135,100 @@ msgid ""
 "with :c:func:`Py_XNewRef` immediately, before calling any other Python API. "
 "The same applies to :c:func:`PyFunction_GET_MODULE`."
 msgstr ""
+"Kann das Attribut im Build mit freien Threads nebenläufig verändert werden, "
+"wandle die geliehene Referenz sofort mit :c:func:`Py_XNewRef` in eine starke "
+"Referenz um, bevor du eine andere Python-API aufrufst. Dasselbe gilt für "
+":c:func:`PyFunction_GET_MODULE`."
 
 #: ../../c-api/function.rst:86
 msgid ""
 "Return the argument default values of the function object *op*. This can be "
 "a tuple of arguments or ``NULL``."
 msgstr ""
+"Gibt die Standardwerte der Argumente des Funktionsobjekts *op* zurück. Das "
+"kann ein Tupel von Argumenten oder ``NULL`` sein."
 
 #: ../../c-api/function.rst:92
 msgid ""
 "Set the argument default values for the function object *op*. *defaults* "
 "must be ``Py_None`` or a tuple."
 msgstr ""
+"Setzt die Standardwerte der Argumente des Funktionsobjekts *op*. *defaults* "
+"muss ``Py_None`` oder ein Tupel sein."
 
 #: ../../c-api/function.rst:95 ../../c-api/function.rst:134
 #: ../../c-api/function.rst:148
 msgid "Raises :exc:`SystemError` and returns ``-1`` on failure."
-msgstr ""
+msgstr "Löst bei einem Fehler :exc:`SystemError` aus und gibt ``-1`` zurück."
 
 #: ../../c-api/function.rst:100
 msgid "Set the vectorcall field of a given function object *func*."
-msgstr ""
+msgstr "Setzt das Vectorcall-Feld des angegebenen Funktionsobjekts *func*."
 
 #: ../../c-api/function.rst:102
 msgid ""
 "Warning: extensions using this API must preserve the behavior of the "
 "unaltered (default) vectorcall function!"
 msgstr ""
+"Warnung: Erweiterungen, die diese API verwenden, müssen das Verhalten der "
+"unveränderten (Standard-)Vectorcall-Funktion beibehalten!"
 
 #: ../../c-api/function.rst:110
 msgid ""
 "Return the keyword-only argument default values of the function object *op*. "
 "This can be a dictionary of arguments or ``NULL``."
 msgstr ""
+"Gibt die Standardwerte der Nur-Schlüsselwort-Argumente des Funktionsobjekts "
+"*op* zurück. Das kann ein Dictionary von Argumenten oder ``NULL`` sein."
 
 #: ../../c-api/function.rst:116
 msgid ""
 "Set the keyword-only argument default values of the function object *op*. "
 "*defaults* must be a dictionary of keyword-only arguments or ``Py_None``."
 msgstr ""
+"Setzt die Standardwerte der Nur-Schlüsselwort-Argumente des Funktionsobjekts "
+"*op*. *defaults* muss ein Dictionary von Nur-Schlüsselwort-Argumenten oder "
+"``Py_None`` sein."
 
 #: ../../c-api/function.rst:119
 msgid ""
 "This function returns ``0`` on success, and returns ``-1`` with an exception "
 "set on failure."
 msgstr ""
+"Diese Funktion gibt bei Erfolg ``0`` zurück und bei einem Fehler ``-1`` mit "
+"gesetzter Ausnahme."
 
 #: ../../c-api/function.rst:125
 msgid ""
 "Return the closure associated with the function object *op*. This can be "
 "``NULL`` or a tuple of cell objects."
 msgstr ""
+"Gibt die dem Funktionsobjekt *op* zugeordnete Closure zurück. Das kann "
+"``NULL`` oder ein Tupel von Zellobjekten sein."
 
 #: ../../c-api/function.rst:131
 msgid ""
 "Set the closure associated with the function object *op*. *closure* must be "
 "``Py_None`` or a tuple of cell objects."
 msgstr ""
+"Setzt die dem Funktionsobjekt *op* zugeordnete Closure. *closure* muss "
+"``Py_None`` oder ein Tupel von Zellobjekten sein."
 
 #: ../../c-api/function.rst:139
 msgid ""
 "Return the annotations of the function object *op*. This can be a mutable "
 "dictionary or ``NULL``."
 msgstr ""
+"Gibt die Annotationen des Funktionsobjekts *op* zurück. Das kann ein "
+"veränderliches Dictionary oder ``NULL`` sein."
 
 #: ../../c-api/function.rst:145
 msgid ""
 "Set the annotations for the function object *op*. *annotations* must be a "
 "dictionary or ``Py_None``."
 msgstr ""
+"Setzt die Annotationen des Funktionsobjekts *op*. *annotations* muss ein "
+"Dictionary oder ``Py_None`` sein."
 
 #: ../../c-api/function.rst:159
 msgid ""
@@ -179,6 +236,9 @@ msgid ""
 "do not do type checking. Passing anything other than an instance "
 "of :c:data:`PyFunction_Type` is undefined behavior."
 msgstr ""
+"Diese Funktionen ähneln ihren Gegenstücken ``PyFunction_Get*``, führen aber "
+"keine Typprüfung durch. Die Übergabe von etwas anderem als einer Instanz von "
+":c:data:`PyFunction_Type` führt zu undefiniertem Verhalten."
 
 #: ../../c-api/function.rst:166
 msgid ""
@@ -187,6 +247,10 @@ msgid ""
 "case of error (e.g. no more watcher IDs available), return ``-1`` and set an "
 "exception."
 msgstr ""
+"Registriert *callback* als Funktions-Watcher für den aktuellen Interpreter. "
+"Gibt eine ID zurück, die an :c:func:`PyFunction_ClearWatcher` übergeben "
+"werden kann. Im Fehlerfall (z. B. wenn keine Watcher-IDs mehr verfügbar "
+"sind) wird ``-1`` zurückgegeben und eine Ausnahme gesetzt."
 
 #: ../../c-api/function.rst:176
 msgid ""
@@ -195,34 +259,38 @@ msgid ""
 "``0`` on success, or ``-1`` and set an exception on error (e.g.  if the "
 "given *watcher_id* was never registered.)"
 msgstr ""
+"Entfernt den durch *watcher_id* bezeichneten Watcher, der zuvor von "
+":c:func:`PyFunction_AddWatcher` für den aktuellen Interpreter zurückgegeben "
+"wurde. Gibt bei Erfolg ``0`` zurück, bei einem Fehler ``-1`` mit gesetzter "
+"Ausnahme (z. B. wenn die angegebene *watcher_id* nie registriert wurde)."
 
 #: ../../c-api/function.rst:186
 msgid "Enumeration of possible function watcher events:"
-msgstr ""
+msgstr "Aufzählung der möglichen Ereignisse von Funktions-Watchern:"
 
 #: ../../c-api/function.rst:188
 msgid "``PyFunction_EVENT_CREATE``"
-msgstr ""
+msgstr "``PyFunction_EVENT_CREATE``"
 
 #: ../../c-api/function.rst:189
 msgid "``PyFunction_EVENT_DESTROY``"
-msgstr ""
+msgstr "``PyFunction_EVENT_DESTROY``"
 
 #: ../../c-api/function.rst:190
 msgid "``PyFunction_EVENT_MODIFY_CODE``"
-msgstr ""
+msgstr "``PyFunction_EVENT_MODIFY_CODE``"
 
 #: ../../c-api/function.rst:191
 msgid "``PyFunction_EVENT_MODIFY_DEFAULTS``"
-msgstr ""
+msgstr "``PyFunction_EVENT_MODIFY_DEFAULTS``"
 
 #: ../../c-api/function.rst:192
 msgid "``PyFunction_EVENT_MODIFY_KWDEFAULTS``"
-msgstr ""
+msgstr "``PyFunction_EVENT_MODIFY_KWDEFAULTS``"
 
 #: ../../c-api/function.rst:196
 msgid "``PyFunction_EVENT_MODIFY_QUALNAME``"
-msgstr ""
+msgstr "``PyFunction_EVENT_MODIFY_QUALNAME``"
 
 #: ../../c-api/function.rst:202
 msgid ""
@@ -232,10 +300,15 @@ msgid ""
 "must accept one event name and supply any punctuation needed between "
 "expansions."
 msgstr ""
+"Wendet das Makro *V* auf jedes Suffix der Konstanten von "
+":c:type:`PyFunction_WatchEvent` an. Wird derzeit zu ``V(CREATE) V(DESTROY) "
+"V(MODIFY_CODE) V(MODIFY_DEFAULTS) V(MODIFY_KWDEFAULTS) V(MODIFY_QUALNAME)`` "
+"expandiert. Das Makro *V* muss einen Ereignisnamen akzeptieren und alle "
+"zwischen den Expansionen nötigen Satzzeichen selbst liefern."
 
 #: ../../c-api/function.rst:211
 msgid "Type of a function watcher callback function."
-msgstr ""
+msgstr "Typ einer Callback-Funktion für Funktions-Watcher."
 
 #: ../../c-api/function.rst:213
 msgid ""
@@ -244,12 +317,18 @@ msgid ""
 "a :term:`borrowed reference` to the new value that is about to be stored in "
 "*func* for the attribute that is being modified."
 msgstr ""
+"Ist *event* ``PyFunction_EVENT_CREATE`` oder ``PyFunction_EVENT_DESTROY``, "
+"ist *new_value* ``NULL``. Andernfalls enthält *new_value* eine "
+":term:`geliehene Referenz <borrowed reference>` auf den neuen Wert, der "
+"gleich in *func* für das zu ändernde Attribut gespeichert wird."
 
 #: ../../c-api/function.rst:218
 msgid ""
 "The callback may inspect but must not modify *func*; doing so could have "
 "unpredictable effects, including infinite recursion."
 msgstr ""
+"Der Callback darf *func* untersuchen, aber nicht verändern. Andernfalls kann "
+"es zu unvorhersehbaren Effekten kommen, einschließlich endloser Rekursion."
 
 #: ../../c-api/function.rst:221
 msgid ""
@@ -262,6 +341,15 @@ msgid ""
 "behavior depending on optimization decisions, it does not change the "
 "semantics of the Python code being executed."
 msgstr ""
+"Ist *event* ``PyFunction_EVENT_CREATE``, wird der Callback aufgerufen, "
+"nachdem *func* vollständig initialisiert wurde. Andernfalls wird der "
+"Callback aufgerufen, bevor die Änderung an *func* erfolgt, sodass sich der "
+"vorherige Zustand von *func* untersuchen lässt. Die Laufzeitumgebung darf "
+"die Erzeugung von Funktionsobjekten wegoptimieren, wenn möglich. In solchen "
+"Fällen wird kein Ereignis ausgelöst. Dadurch kann es zwar je nach "
+"Optimierungsentscheidungen zu beobachtbaren Unterschieden im "
+"Laufzeitverhalten kommen, die Semantik des ausgeführten Python-Codes ändert "
+"sich aber nicht."
 
 #: ../../c-api/function.rst:230
 msgid ""
@@ -270,6 +358,11 @@ msgid ""
 "it from being freed at this time. When the resurrected object is destroyed "
 "later, any watcher callbacks active at that time will be called again."
 msgstr ""
+"Ist *event* ``PyFunction_EVENT_DESTROY``, wird die gleich zu zerstörende "
+"Funktion wiederbelebt, wenn der Callback eine Referenz auf sie nimmt, sodass "
+"sie zu diesem Zeitpunkt nicht freigegeben wird. Wird das wiederbelebte "
+"Objekt später zerstört, werden alle zu diesem Zeitpunkt aktiven "
+"Watcher-Callbacks erneut aufgerufen."
 
 #: ../../c-api/function.rst:235
 msgid ""
@@ -277,6 +370,9 @@ msgid ""
 "will be printed as an unraisable exception "
 "using :c:func:`PyErr_WriteUnraisable`. Otherwise it should return ``0``."
 msgstr ""
+"Setzt der Callback eine Ausnahme, muss er ``-1`` zurückgeben. Diese Ausnahme "
+"wird mit :c:func:`PyErr_WriteUnraisable` als nicht auslösbare Ausnahme "
+"ausgegeben. Andernfalls sollte er ``0`` zurückgeben."
 
 #: ../../c-api/function.rst:239
 msgid ""
@@ -286,15 +382,21 @@ msgid ""
 "exception unless it saves and clears the exception state first, and restores "
 "it before returning."
 msgstr ""
+"Beim Eintritt in den Callback kann bereits eine ausstehende Ausnahme gesetzt "
+"sein. In diesem Fall sollte der Callback ``0`` zurückgeben, wobei dieselbe "
+"Ausnahme weiterhin gesetzt ist. Das bedeutet, dass der Callback keine andere "
+"API aufrufen darf, die eine Ausnahme setzen kann, es sei denn, er speichert "
+"und löscht zuvor den Ausnahmezustand und stellt ihn vor der Rückkehr wieder "
+"her."
 
 #: ../../c-api/function.rst:8
 msgid "object"
-msgstr ""
+msgstr "Objekt"
 
 #: ../../c-api/function.rst:8
 msgid "function"
-msgstr ""
+msgstr "Funktion"
 
 #: ../../c-api/function.rst:24
 msgid "MethodType (in module types)"
-msgstr ""
+msgstr "MethodType (im Modul types)"

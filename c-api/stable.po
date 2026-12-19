@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:39+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/stable.rst:7
 msgid "C API and ABI Stability"
-msgstr ""
+msgstr "Stabilität von C-API und ABI"
 
 #: ../../c-api/stable.rst:9
 msgid ""
@@ -28,6 +30,11 @@ msgid ""
 "(typically by only adding new API). Changing existing API or removing API is "
 "only done after a deprecation period or to fix serious issues."
 msgstr ""
+"Sofern nicht anders dokumentiert, unterliegt die C-API von Python der "
+"Richtlinie zur Abwärtskompatibilität, :pep:`387`. Die meisten Änderungen "
+"daran sind quelltextkompatibel (typischerweise, weil nur neue API "
+"hinzugefügt wird). Bestehende API wird nur nach einer Abkündigungsfrist oder "
+"zur Behebung schwerwiegender Probleme geändert oder entfernt."
 
 #: ../../c-api/stable.rst:15
 msgid ""
@@ -37,16 +44,25 @@ msgid ""
 "will work on 3.10.8 and vice versa, but will need to be compiled separately "
 "for 3.9.x and 3.11.x."
 msgstr ""
+"Die binäre Anwendungsschnittstelle (Application Binary Interface, ABI) von "
+"CPython ist innerhalb eines Minor-Releases vorwärts- und abwärtskompatibel "
+"(sofern auf dieselbe Weise kompiliert wird, siehe :ref:`stable-abi-platform` "
+"unten). Für Python 3.10.0 kompilierter Code funktioniert also unter 3.10.8 "
+"und umgekehrt, muss aber für 3.9.x und 3.11.x separat kompiliert werden."
 
 #: ../../c-api/stable.rst:21
 msgid "There are two tiers of C API with different stability expectations:"
 msgstr ""
+"Es gibt zwei Ebenen der C-API mit unterschiedlichen Stabilitätserwartungen:"
 
 #: ../../c-api/stable.rst:23
 msgid ""
 ":ref:`Unstable API <unstable-c-api>`, may change in minor versions without a "
 "deprecation period. It is marked by the ``PyUnstable`` prefix in names."
 msgstr ""
+":ref:`Instabile API <unstable-c-api>`: kann sich in Minor-Versionen ohne "
+"Abkündigungsfrist ändern. Sie ist am Präfix ``PyUnstable`` in den Namen "
+"erkennbar."
 
 #: ../../c-api/stable.rst:25
 msgid ""
@@ -54,10 +70,13 @@ msgid ""
 "releases. When :c:macro:`Py_LIMITED_API` is defined, only this subset is "
 "exposed from ``Python.h``."
 msgstr ""
+":ref:`Limited API <limited-c-api>`: ist über mehrere Minor-Releases hinweg "
+"kompatibel. Ist :c:macro:`Py_LIMITED_API` definiert, wird von ``Python.h`` "
+"nur diese Teilmenge bereitgestellt."
 
 #: ../../c-api/stable.rst:29
 msgid "These are discussed in more detail below."
-msgstr ""
+msgstr "Sie werden unten ausführlicher besprochen."
 
 #: ../../c-api/stable.rst:31
 msgid ""
@@ -67,10 +86,15 @@ msgid ""
 "discuss.python.org/c/core-dev/c-api/30>`_ to discuss adding public API for "
 "your use case."
 msgstr ""
+"Namen mit vorangestelltem Unterstrich, wie ``_Py_InternalState``, sind "
+"private API, die sich ohne Ankündigung ändern kann, selbst in "
+"Patch-Releases. Musst du diese API verwenden, wende dich an die `CPython "
+"developers <https://discuss.python.org/c/core-dev/c-api/30>`_, um das "
+"Hinzufügen einer öffentlichen API für deinen Anwendungsfall zu besprechen."
 
 #: ../../c-api/stable.rst:40
 msgid "Unstable C API"
-msgstr ""
+msgstr "Instabile C-API"
 
 #: ../../c-api/stable.rst:44
 msgid ""
@@ -79,27 +103,39 @@ msgid ""
 "without any deprecation warnings. However, it will not change in a bugfix "
 "release (e.g. from 3.10.0 to 3.10.1)."
 msgstr ""
+"Jede API mit dem Präfix ``PyUnstable`` legt Implementierungsdetails von "
+"CPython offen und kann sich in jedem Minor-Release (z. B. von 3.9 auf 3.10) "
+"ohne Abkündigungswarnungen ändern. In einem Bugfix-Release (z. B. von 3.10.0 "
+"auf 3.10.1) ändert sie sich jedoch nicht."
 
 #: ../../c-api/stable.rst:49
 msgid ""
 "It is generally intended for specialized, low-level tools like debuggers."
 msgstr ""
+"Sie ist im Allgemeinen für spezialisierte Low-Level-Werkzeuge wie Debugger "
+"gedacht."
 
 #: ../../c-api/stable.rst:51
 msgid ""
 "Projects that use this API are expected to follow CPython development and "
 "spend extra effort adjusting to changes."
 msgstr ""
+"Von Projekten, die diese API verwenden, wird erwartet, dass sie die "
+"Entwicklung von CPython verfolgen und zusätzlichen Aufwand für die Anpassung "
+"an Änderungen betreiben."
 
 #: ../../c-api/stable.rst:58
 msgid "Stable Application Binary Interfaces"
-msgstr ""
+msgstr "Stabile binäre Anwendungsschnittstellen"
 
 #: ../../c-api/stable.rst:60
 msgid ""
 "Python's :dfn:`Stable ABI` allows extensions to be compatible with multiple "
 "versions of Python, without recompilation."
 msgstr ""
+"Das :dfn:`Stable ABI` (stabiles ABI) von Python ermöglicht es, dass "
+"Erweiterungen ohne Neukompilierung mit mehreren Python-Versionen kompatibel "
+"sind."
 
 #: ../../c-api/stable.rst:65
 msgid ""
@@ -108,16 +144,23 @@ msgid ""
 "embedding Python on Linux, see :ref:`embedding-python-versions` for how to "
 "link the application and for limitations."
 msgstr ""
+"Der Einfachheit halber spricht dieses Dokument von *Erweiterungen*, das "
+"stabile ABI funktioniert aber für alle Verwendungen der API auf dieselbe "
+"Weise – zum Beispiel beim Einbetten von Python. Wie du beim Einbetten von "
+"Python unter Linux die Anwendung linkst und welche Einschränkungen gelten, "
+"findest du unter :ref:`embedding-python-versions`."
 
 #: ../../c-api/stable.rst:70
 msgid "There are two Stable ABIs:"
-msgstr ""
+msgstr "Es gibt zwei stabile ABIs:"
 
 #: ../../c-api/stable.rst:72
 msgid ""
 "``abi3``, introduced in Python 3.2, is compatible with **non**-:term:`free-"
 "threaded <free-threaded build>` builds of CPython."
 msgstr ""
+"``abi3``, eingeführt in Python 3.2, ist mit CPython-Builds **ohne** "
+":term:`freie Threads <free-threaded build>` kompatibel."
 
 #: ../../c-api/stable.rst:75
 msgid ""
@@ -125,10 +168,13 @@ msgid ""
 "threaded <free-threaded build>` builds of CPython. It has stricter API "
 "limitations than ``abi3``."
 msgstr ""
+"``abi3t``, eingeführt in Python 3.15, ist mit CPython-Builds mit "
+":term:`freien Threads <free-threaded build>` kompatibel. Es hat strengere "
+"API-Einschränkungen als ``abi3``."
 
 #: ../../c-api/stable.rst:81
 msgid "``abi3t`` was added in :pep:`803`"
-msgstr ""
+msgstr "``abi3t`` wurde in :pep:`803` hinzugefügt"
 
 #: ../../c-api/stable.rst:83
 msgid ""
@@ -137,6 +183,10 @@ msgid ""
 "threaded and non-free-threaded builds of Python. Currently, this has no "
 "downsides compared to compiling for ``abi3t`` only."
 msgstr ""
+"Eine Erweiterung kann gleichzeitig für ``abi3`` *und* ``abi3t`` kompiliert "
+"werden. Das Ergebnis ist dann sowohl mit Python-Builds mit als auch ohne "
+"freie Threads kompatibel. Derzeit hat das gegenüber dem Kompilieren nur für "
+"``abi3t`` keine Nachteile."
 
 #: ../../c-api/stable.rst:88
 msgid ""
@@ -145,6 +195,10 @@ msgid ""
 "extension compiled for Stable ABI 3.x is ABI-compatible with Python 3.x and "
 "above."
 msgstr ""
+"Jedes stabile ABI wird mit den ersten beiden Zahlen der Python-Version "
+"versioniert. Zum Beispiel entspricht das stabile ABI 3.14 Python 3.14. Eine "
+"für das stabile ABI 3.x kompilierte Erweiterung ist mit Python 3.x und höher "
+"ABI-kompatibel."
 
 #: ../../c-api/stable.rst:93
 msgid ""
@@ -152,6 +206,10 @@ msgid ""
 "API. This subset is known as the :dfn:`Limited API`; its contents "
 "are :ref:`listed below <limited-api-list>`."
 msgstr ""
+"Erweiterungen, die ein stabiles ABI anstreben, dürfen nur eine "
+"eingeschränkte Teilmenge der C-API verwenden. Diese Teilmenge heißt "
+":dfn:`Limited API` (eingeschränkte API). Ihr Inhalt ist :ref:`unten "
+"aufgeführt <limited-api-list>`."
 
 #: ../../c-api/stable.rst:97
 msgid ""
@@ -159,6 +217,10 @@ msgid ""
 "``python3.dll`` rather than a version-specific library such as "
 "``python39.dll``. This library only exposes the relevant symbols."
 msgstr ""
+"Unter Windows sollten Erweiterungen, die ein stabiles ABI verwenden, gegen "
+"``python3.dll`` gelinkt werden statt gegen eine versionsspezifische "
+"Bibliothek wie ``python39.dll``. Diese Bibliothek stellt nur die relevanten "
+"Symbole bereit."
 
 #: ../../c-api/stable.rst:102
 msgid ""
@@ -169,6 +231,12 @@ msgid ""
 "will prefer ``abi3`` but fall back to ``abi3t``. Thus, extensions compatible "
 "with both ABIs should use the ``abi3t`` tag."
 msgstr ""
+"Auf manchen Plattformen sucht und lädt Python Shared-Library-Dateien, deren "
+"Name das Tag ``abi3`` oder ``abi3t`` enthält (zum Beispiel "
+"``mymodule.abi3.so``). Interpreter mit :term:`freien Threads <free-threaded "
+"build>` erkennen nur das Tag ``abi3t``, während solche ohne freie Threads "
+"``abi3`` bevorzugen, aber auf ``abi3t`` zurückgreifen. Erweiterungen, die "
+"mit beiden ABIs kompatibel sind, sollten daher das Tag ``abi3t`` verwenden."
 
 #: ../../c-api/stable.rst:109
 msgid ""
@@ -179,6 +247,12 @@ msgid ""
 "ensuring that, for example, extensions built for Stable ABI 3.10 are not "
 "installed for lower versions of Python."
 msgstr ""
+"Python prüft nicht unbedingt, ob geladene Erweiterungen ein kompatibles ABI "
+"haben. Autoren von Erweiterungen wird empfohlen, eine Prüfung mit dem Slot "
+":c:macro:`Py_mod_abi` oder der Funktion :c:func:`PyABIInfo_Check` "
+"hinzuzufügen, letztlich ist aber der Nutzer (oder sein Paketierungswerkzeug) "
+"dafür verantwortlich, dass zum Beispiel für das stabile ABI 3.10 gebaute "
+"Erweiterungen nicht für ältere Python-Versionen installiert werden."
 
 #: ../../c-api/stable.rst:117
 msgid ""
@@ -186,10 +260,14 @@ msgid ""
 "library, not solely as macros. This makes them usable in languages that "
 "don't use the C preprocessor, including Python's :py:mod:`ctypes`."
 msgstr ""
+"Alle Funktionen des stabilen ABI sind als Funktionen in der Shared Library "
+"von Python vorhanden, nicht nur als Makros. Dadurch lassen sie sich in "
+"Sprachen verwenden, die den C-Präprozessor nicht nutzen, einschließlich "
+":py:mod:`ctypes` von Python."
 
 #: ../../c-api/stable.rst:126
 msgid "Compiling for Stable ABI"
-msgstr ""
+msgstr "Kompilieren für das stabile ABI"
 
 #: ../../c-api/stable.rst:130
 msgid ""
@@ -198,16 +276,23 @@ msgid ""
 "with extension filenames and other metadata. Prefer using such a mechanism, "
 "if it exists, over defining the macros manually."
 msgstr ""
+"Build-Werkzeuge (wie zum Beispiel meson-python, scikit-build-core oder "
+"Setuptools) haben oft einen Mechanismus, um Makros zu setzen und mit "
+"Dateinamen und anderen Metadaten der Erweiterung abzugleichen. Verwende "
+"einen solchen Mechanismus, falls vorhanden, statt die Makros von Hand zu "
+"definieren."
 
 #: ../../c-api/stable.rst:136
 msgid ""
 "The rest of this section is mainly relevant for tool authors, and for people "
 "who compile extensions manually."
 msgstr ""
+"Der Rest dieses Abschnitts ist vor allem für Autoren von Werkzeugen relevant "
+"und für alle, die Erweiterungen von Hand kompilieren."
 
 #: ../../c-api/stable.rst:139
 msgid "`list of recommended tools`_ in the Python Packaging User Guide"
-msgstr ""
+msgstr "`list of recommended tools`_ im Python Packaging User Guide"
 
 #: ../../c-api/stable.rst:143
 msgid ""
@@ -217,6 +302,11 @@ msgid ""
 "specific value rather than the version of the Python headers you are "
 "compiling against."
 msgstr ""
+"Um für ein stabiles ABI zu kompilieren, definiere eines oder beide der "
+"folgenden Makros als die niedrigste Python-Version, die deine Erweiterung "
+"unterstützen soll, im Format von :c:macro:`Py_PACK_VERSION`. Typischerweise "
+"solltest du einen bestimmten Wert wählen statt der Version der "
+"Python-Header, gegen die du kompilierst."
 
 #: ../../c-api/stable.rst:149
 msgid ""
@@ -225,6 +315,10 @@ msgid ""
 "need to use the numeric value directly. For reference, the values for a few "
 "recent Python versions are:"
 msgstr ""
+"Die Makros müssen definiert werden, bevor ``Python.h`` eingebunden wird. Da "
+":c:macro:`Py_PACK_VERSION` an dieser Stelle nicht verfügbar ist, musst du "
+"direkt den Zahlenwert verwenden. Zur Orientierung hier die Werte für einige "
+"aktuelle Python-Versionen:"
 
 #: ../../c-api/stable.rst:1
 msgid ""
@@ -235,6 +329,12 @@ msgid ""
 "0x30e0000  /* Py_PACK_VERSION(3,14) */\n"
 "0x30f0000  /* Py_PACK_VERSION(3,15) */"
 msgstr ""
+"0x30a0000  /* Py_PACK_VERSION(3,10) */\n"
+"0x30b0000  /* Py_PACK_VERSION(3,11) */\n"
+"0x30c0000  /* Py_PACK_VERSION(3,12) */\n"
+"0x30d0000  /* Py_PACK_VERSION(3,13) */\n"
+"0x30e0000  /* Py_PACK_VERSION(3,14) */\n"
+"0x30f0000  /* Py_PACK_VERSION(3,15) */"
 
 #: ../../c-api/stable.rst:156
 msgid ""
@@ -244,40 +344,60 @@ msgid ""
 "compiler but should not be used directly. When both are defined, "
 "``Python.h`` will only expose API compatible with both Stable ABIs."
 msgstr ""
+"Ist eines der Makros definiert, stellt ``Python.h`` nur API bereit, die mit "
+"dem angegebenen stabilen ABI kompatibel ist -- also die :ref:`Limited API "
+"<limited-api-list>` plus einige Definitionen, die für den Compiler sichtbar "
+"sein müssen, aber nicht direkt verwendet werden sollten. Sind beide "
+"definiert, stellt ``Python.h`` nur API bereit, die mit beiden stabilen ABIs "
+"kompatibel ist."
 
 #: ../../c-api/stable.rst:165
 msgid ""
 "Target ``abi3``, that is, non-:term:`free-threaded builds <free-threaded "
 "build>` of CPython. See :ref:`above <abi3-compiling>` for common information."
 msgstr ""
+"Zielt auf ``abi3``, also CPython-Builds ohne :term:`freie Threads "
+"<free-threaded build>`. Allgemeine Informationen findest du :ref:`oben "
+"<abi3-compiling>`."
 
 #: ../../c-api/stable.rst:171
 msgid ""
 "Target ``abi3t``, that is, :term:`free-threaded builds <free-threaded "
 "build>` of CPython. See :ref:`above <abi3-compiling>` for common information."
 msgstr ""
+"Zielt auf ``abi3t``, also :term:`Builds mit freien Threads <free-threaded "
+"build>` von CPython. Allgemeine Informationen findest du :ref:`oben "
+"<abi3-compiling>`."
 
 #: ../../c-api/stable.rst:177
 msgid ""
 "Both macros specify a target ABI; the different naming style is due to "
 "backwards compatibility."
 msgstr ""
+"Beide Makros geben ein Ziel-ABI an. Die unterschiedliche Benennung ist der "
+"Abwärtskompatibilität geschuldet."
 
 #: ../../c-api/stable.rst:180
 msgid "Historical note"
-msgstr ""
+msgstr "Historischer Hinweis"
 
 #: ../../c-api/stable.rst:182
 msgid ""
 "You can also define ``Py_LIMITED_API`` as ``3``. This works the same as "
 "``0x03020000`` (Python 3.2, the version that introduced Stable ABI)."
 msgstr ""
+"Du kannst ``Py_LIMITED_API`` auch als ``3`` definieren. Das wirkt genauso "
+"wie ``0x03020000`` (Python 3.2, die Version, die das stabile ABI eingeführt "
+"hat)."
 
 #: ../../c-api/stable.rst:185
 msgid ""
 "When both are defined, ``Python.h`` may, or may not, redefine :c:macro:`!"
 "Py_LIMITED_API` to match :c:macro:`!Py_TARGET_ABI3T`."
 msgstr ""
+"Sind beide definiert, kann ``Python.h`` :c:macro:`!Py_LIMITED_API` so "
+"umdefinieren, dass es zu :c:macro:`!Py_TARGET_ABI3T` passt, muss es aber "
+"nicht."
 
 #: ../../c-api/stable.rst:188
 msgid ""
@@ -286,27 +406,35 @@ msgid ""
 "of :c:macro:`!Py_LIMITED_API`. This means that there are two ways to build "
 "for both ``abi3`` and ``abi3t``:"
 msgstr ""
+"In einem :term:`Build mit freien Threads <free-threaded build>` -- also wenn "
+":c:macro:`Py_GIL_DISABLED` definiert ist -- hat :c:macro:`!Py_TARGET_ABI3T` "
+"standardmäßig den Wert von :c:macro:`!Py_LIMITED_API`. Es gibt also zwei "
+"Wege, für ``abi3`` und ``abi3t`` zugleich zu bauen:"
 
 #: ../../c-api/stable.rst:193
 msgid ""
 "define both :c:macro:`!Py_LIMITED_API` and :c:macro:`!Py_TARGET_ABI3T`, or"
 msgstr ""
+"definiere sowohl :c:macro:`!Py_LIMITED_API` als auch "
+":c:macro:`!Py_TARGET_ABI3T`, oder"
 
 #: ../../c-api/stable.rst:194
 msgid "define only :c:macro:`!Py_LIMITED_API` and:"
-msgstr ""
+msgstr "definiere nur :c:macro:`!Py_LIMITED_API` und:"
 
 #: ../../c-api/stable.rst:196
 msgid "on Windows, define :c:macro:`!Py_GIL_DISABLED`;"
-msgstr ""
+msgstr "unter Windows definiere :c:macro:`!Py_GIL_DISABLED`,"
 
 #: ../../c-api/stable.rst:197
 msgid "on other systems, use the headers of free-threaded build of Python."
 msgstr ""
+"auf anderen Systemen verwende die Header eines Python-Builds mit freien "
+"Threads."
 
 #: ../../c-api/stable.rst:203
 msgid "Stable ABI Scope and Performance"
-msgstr ""
+msgstr "Umfang und Leistung des stabilen ABI"
 
 #: ../../c-api/stable.rst:205
 msgid ""
@@ -315,6 +443,10 @@ msgid ""
 "compatibility with Stable ABI will require some changes to an extension's "
 "source code."
 msgstr ""
+"Ziel des stabilen ABI ist es, alles zu ermöglichen, was mit der "
+"vollständigen C-API möglich ist, möglicherweise aber mit Leistungseinbußen. "
+"Im Allgemeinen erfordert die Kompatibilität mit dem stabilen ABI einige "
+"Änderungen am Quelltext einer Erweiterung."
 
 #: ../../c-api/stable.rst:210
 msgid ""
@@ -323,6 +455,10 @@ msgid ""
 "because it can rely on version-specific implementation details of the list "
 "object."
 msgstr ""
+"Während zum Beispiel :c:func:`PyList_GetItem` verfügbar ist, ist seine "
+"„unsichere“ Makrovariante :c:func:`PyList_GET_ITEM` es nicht. Das Makro kann "
+"schneller sein, weil es sich auf versionsspezifische Implementierungsdetails "
+"des Listenobjekts verlassen kann."
 
 #: ../../c-api/stable.rst:215
 msgid ""
@@ -331,6 +467,11 @@ msgid ""
 "disables this inlining, allowing stability as Python's data structures are "
 "improved, but possibly reducing performance."
 msgstr ""
+"Ein weiteres Beispiel: Wird *nicht* für das stabile ABI kompiliert, sind "
+"manche C-API-Funktionen inline eingebettet oder durch Makros ersetzt. Das "
+"Kompilieren für das stabile ABI schaltet dieses Inlining ab, was Stabilität "
+"ermöglicht, während die Datenstrukturen von Python verbessert werden, aber "
+"möglicherweise die Leistung verringert."
 
 #: ../../c-api/stable.rst:220
 msgid ""
@@ -340,10 +481,16 @@ msgid ""
 "then be distributed alongside a version compiled for Stable ABI -- a slower "
 "but more compatible fallback."
 msgstr ""
+"Lässt man die Definition von :c:macro:`!Py_LIMITED_API` oder "
+":c:macro:`!Py_TARGET_ABI3T` weg, lässt sich mit dem stabilen ABI kompatibler "
+"Quelltext für ein versionsspezifisches ABI kompilieren. Eine potenziell "
+"schnellere versionsspezifische Erweiterung kann dann neben einer für das "
+"stabile ABI kompilierten Version verteilt werden -- einer langsameren, aber "
+"kompatibleren Ausweichlösung."
 
 #: ../../c-api/stable.rst:231
 msgid "Stable ABI Caveats"
-msgstr ""
+msgstr "Einschränkungen des stabilen ABI"
 
 #: ../../c-api/stable.rst:233
 msgid ""
@@ -353,6 +500,12 @@ msgid ""
 "due to changes in structure layouts or function signatures. However, other "
 "changes in Python can change the *behavior* of extensions."
 msgstr ""
+"Beachte, dass das Kompilieren für das stabile ABI *keine* vollständige "
+"Garantie dafür ist, dass der Code mit den erwarteten Python-Versionen "
+"kompatibel ist. Das stabile ABI verhindert *ABI*-Probleme, etwa "
+"Linker-Fehler durch fehlende Symbole oder Datenbeschädigung durch Änderungen "
+"an Strukturlayouts oder Funktionssignaturen. Andere Änderungen in Python "
+"können aber das *Verhalten* von Erweiterungen ändern."
 
 #: ../../c-api/stable.rst:240
 msgid ""
@@ -364,12 +517,22 @@ msgid ""
 "directly, causing a ``NULL`` dereference and crash. A similar argument works "
 "for fields of structs."
 msgstr ""
+"Ein Problem, vor dem die Makros :c:macro:`Py_TARGET_ABI3T` und "
+":c:macro:`Py_LIMITED_API` nicht schützen, ist der Aufruf einer Funktion mit "
+"Argumenten, die in einer älteren Python-Version ungültig sind. Nimm zum "
+"Beispiel eine Funktion, die beginnt, ``NULL`` für ein Argument zu "
+"akzeptieren. In Python 3.9 wählt ``NULL`` jetzt ein Standardverhalten, in "
+"Python 3.8 wird das Argument aber direkt verwendet, was zu einer "
+"``NULL``-Dereferenzierung und einem Absturz führt. Ähnliches gilt für Felder "
+"von Strukturen."
 
 #: ../../c-api/stable.rst:248
 msgid ""
 "For these reasons, we recommend testing an extension with *all* minor Python "
 "versions it supports."
 msgstr ""
+"Aus diesen Gründen empfehlen wir, eine Erweiterung mit *allen* unterstützten "
+"Minor-Versionen von Python zu testen."
 
 #: ../../c-api/stable.rst:251
 msgid ""
@@ -378,6 +541,10 @@ msgid ""
 "few private declarations are exposed for technical reasons (or even "
 "unintentionally, as bugs)."
 msgstr ""
+"Wir empfehlen außerdem, die Dokumentation aller verwendeten API daraufhin zu "
+"prüfen, ob sie ausdrücklich Teil der Limited API ist. Selbst bei definiertem "
+"``Py_LIMITED_API`` werden aus technischen Gründen (oder sogar "
+"unbeabsichtigt, als Fehler) einige private Deklarationen bereitgestellt."
 
 #: ../../c-api/stable.rst:256
 msgid ""
@@ -387,10 +554,16 @@ msgid ""
 "3.12. In general, parts of the Limited API may be deprecated and removed, "
 "provided that Stable ABI stays stable."
 msgstr ""
+"Beachte außerdem: Das Kompilieren mit ``Py_LIMITED_API`` 3.8 bedeutet zwar, "
+"dass die Erweiterung unter Python 3.12 *geladen* und mit Python 3.12 "
+"*kompiliert* werden sollte, derselbe Quelltext lässt sich aber nicht "
+"unbedingt mit ``Py_LIMITED_API`` auf 3.12 kompilieren. Im Allgemeinen können "
+"Teile der Limited API abgekündigt und entfernt werden, solange das stabile "
+"ABI stabil bleibt."
 
 #: ../../c-api/stable.rst:267
 msgid "Platform Considerations"
-msgstr ""
+msgstr "Plattformaspekte"
 
 #: ../../c-api/stable.rst:269
 msgid ""
@@ -399,6 +572,11 @@ msgid ""
 "the :ref:`Stable ABIs <stable-abi>`, these details define a “platform”. They "
 "usually depend on the OS type and processor architecture"
 msgstr ""
+"Die Stabilität des ABI hängt nicht nur von Python ab, sondern auch vom "
+"verwendeten Compiler, von Bibliotheken auf niedrigerer Ebene und von "
+"Compiler-Optionen. Für die Zwecke der :ref:`stabilen ABIs <stable-abi>` "
+"definieren diese Details eine „Plattform“. Sie hängen normalerweise vom "
+"Betriebssystemtyp und der Prozessorarchitektur ab."
 
 #: ../../c-api/stable.rst:274
 msgid ""
@@ -408,14 +586,19 @@ msgid ""
 "case with Windows and macOS releases from ``python.org`` and many third-"
 "party distributors."
 msgstr ""
+"Es liegt in der Verantwortung jedes einzelnen Distributors von Python, "
+"sicherzustellen, dass alle Python-Versionen auf einer bestimmten Plattform "
+"so gebaut werden, dass weder die stabilen ABIs noch die versionsspezifischen "
+"ABIs verletzt werden. Das ist bei den Windows- und macOS-Releases von "
+"``python.org`` und vielen Distributoren von Drittanbietern der Fall."
 
 #: ../../c-api/stable.rst:282
 msgid "ABI Checking"
-msgstr ""
+msgstr "ABI-Prüfung"
 
 #: ../../c-api/stable.rst:286
 msgid "Python includes a rudimentary check for ABI compatibility."
-msgstr ""
+msgstr "Python enthält eine rudimentäre Prüfung der ABI-Kompatibilität."
 
 #: ../../c-api/stable.rst:288
 msgid ""
@@ -424,6 +607,11 @@ msgid ""
 "not take :ref:`platform incompatibilities <stable-abi-platform>` into "
 "account. It can only be done after an extension is successfully loaded."
 msgstr ""
+"Diese Prüfung ist nicht umfassend. Sie schützt nur vor häufigen Fällen, in "
+"denen inkompatible Module für den falschen Interpreter installiert werden. "
+"Sie berücksichtigt auch keine :ref:`Plattform-Inkompatibilitäten "
+"<stable-abi-platform>`. Sie kann erst erfolgen, nachdem eine Erweiterung "
+"erfolgreich geladen wurde."
 
 #: ../../c-api/stable.rst:295
 msgid ""
@@ -431,12 +619,17 @@ msgid ""
 "mechanism, so that detectable incompatibilities raise exceptions rather than "
 "crash."
 msgstr ""
+"Trotz dieser Einschränkungen wird empfohlen, dass Erweiterungsmodule diesen "
+"Mechanismus verwenden, damit erkennbare Inkompatibilitäten Ausnahmen "
+"auslösen statt Abstürze."
 
 #: ../../c-api/stable.rst:299
 msgid ""
 "Most modules can use this check via the :c:data:`Py_mod_abi` slot and "
 "the :c:macro:`PyABIInfo_VAR` macro, for example like this:"
 msgstr ""
+"Die meisten Module können diese Prüfung über den Slot :c:data:`Py_mod_abi` "
+"und das Makro :c:macro:`PyABIInfo_VAR` nutzen, zum Beispiel so:"
 
 #: ../../c-api/stable.rst:302
 msgid ""
@@ -447,32 +640,48 @@ msgid ""
 "   ...\n"
 "};"
 msgstr ""
+"PyABIInfo_VAR(abi_info);\n"
+"\n"
+"static PyModuleDef_Slot mymodule_slots[] = {\n"
+"   {Py_mod_abi, &abi_info},\n"
+"   ...\n"
+"};"
 
 #: ../../c-api/stable.rst:312
 msgid "The full API is described below for advanced use cases."
 msgstr ""
+"Die vollständige API ist unten für fortgeschrittene Anwendungsfälle "
+"beschrieben."
 
 #: ../../c-api/stable.rst:316
 msgid ""
 "Verify that the given *info* is compatible with the currently running "
 "interpreter."
 msgstr ""
+"Prüft, ob die angegebene *info* mit dem aktuell laufenden Interpreter "
+"kompatibel ist."
 
 #: ../../c-api/stable.rst:319
 msgid "Return 0 on success. On failure, raise an exception and return -1."
 msgstr ""
+"Gibt bei Erfolg 0 zurück. Löst bei einem Fehler eine Ausnahme aus und gibt "
+"-1 zurück."
 
 #: ../../c-api/stable.rst:321
 msgid ""
 "If the ABI is incompatible, the raised exception will "
 "be :py:exc:`ImportError`."
 msgstr ""
+"Ist das ABI inkompatibel, ist die ausgelöste Ausnahme :py:exc:`ImportError`."
 
 #: ../../c-api/stable.rst:323
 msgid ""
 "The *module_name* argument can be ``NULL``, or point to a NUL-terminated "
 "UTF-8-encoded string used for error messages."
 msgstr ""
+"Das Argument *module_name* kann ``NULL`` sein oder auf einen "
+"NUL-terminierten, UTF-8-kodierten String zeigen, der für Fehlermeldungen "
+"verwendet wird."
 
 #: ../../c-api/stable.rst:326
 msgid ""
@@ -481,12 +690,19 @@ msgid ""
 "lead to crashes. In particular, it is not safe to examine the raised "
 "exception."
 msgstr ""
+"Beachte: Beschreibt *info* das ABI, das der aktuelle Code verwendet (wie zum "
+"Beispiel durch :c:macro:`PyABIInfo_VAR` definiert), kann die Verwendung "
+"jeder anderen Python-C-API zu Abstürzen führen. Insbesondere ist es nicht "
+"sicher, die ausgelöste Ausnahme zu untersuchen."
 
 #: ../../c-api/stable.rst:335
 msgid ""
 "Define a static :c:struct:`PyABIInfo` variable with the given *NAME* that "
 "describes the ABI that the current code will use. This macro expands to:"
 msgstr ""
+"Definiert eine statische :c:struct:`PyABIInfo`-Variable mit dem angegebenen "
+"*NAME*, die das ABI beschreibt, das der aktuelle Code verwenden wird. Dieses "
+"Makro wird expandiert zu:"
 
 #: ../../c-api/stable.rst:339
 msgid ""
@@ -497,18 +713,24 @@ msgid ""
 "    PyABIInfo_DEFAULT_ABI_VERSION\n"
 "}"
 msgstr ""
+"static PyABIInfo NAME = {\n"
+"    1, 0,\n"
+"    PyABIInfo_DEFAULT_FLAGS,\n"
+"    PY_VERSION_HEX,\n"
+"    PyABIInfo_DEFAULT_ABI_VERSION\n"
+"}"
 
 #: ../../c-api/stable.rst:354
 msgid "The major version of :c:struct:`PyABIInfo`. Can be set to:"
-msgstr ""
+msgstr "Die Hauptversion von :c:struct:`PyABIInfo`. Kann gesetzt werden auf:"
 
 #: ../../c-api/stable.rst:356
 msgid "``0`` to skip all checking, or"
-msgstr ""
+msgstr "``0``, um alle Prüfungen zu überspringen, oder"
 
 #: ../../c-api/stable.rst:357
 msgid "``1`` to specify this version of :c:struct:`!PyABIInfo`."
-msgstr ""
+msgstr "``1``, um diese Version von :c:struct:`!PyABIInfo` anzugeben."
 
 #: ../../c-api/stable.rst:361
 msgid ""
@@ -516,39 +738,48 @@ msgid ""
 "values are reserved for backwards-compatible future versions of :c:struct:`!"
 "PyABIInfo`."
 msgstr ""
+"Die Nebenversion von :c:struct:`PyABIInfo`. Muss auf ``0`` gesetzt sein. "
+"Größere Werte sind für abwärtskompatible künftige Versionen von "
+":c:struct:`!PyABIInfo` reserviert."
 
 #: ../../c-api/stable.rst:369
 msgid "This field is usually set to the following macro:"
-msgstr ""
+msgstr "Dieses Feld wird normalerweise auf folgendes Makro gesetzt:"
 
 #: ../../c-api/stable.rst:373
 msgid ""
 "Default flags, based on current values of macros such "
 "as :c:macro:`Py_LIMITED_API` and :c:macro:`Py_GIL_DISABLED`."
 msgstr ""
+"Standard-Flags, basierend auf den aktuellen Werten von Makros wie "
+":c:macro:`Py_LIMITED_API` und :c:macro:`Py_GIL_DISABLED`."
 
 #: ../../c-api/stable.rst:376
 msgid ""
 "Alternately, the field can be set to the following flags, combined by "
 "bitwise OR. Unused bits must be set to zero."
 msgstr ""
+"Alternativ kann das Feld auf die folgenden Flags gesetzt werden, kombiniert "
+"mit bitweisem ODER. Nicht verwendete Bits müssen auf null gesetzt sein."
 
 #: ../../c-api/stable.rst:380
 msgid "ABI variant -- one of:"
-msgstr ""
+msgstr "ABI-Variante -- eine von:"
 
 #: ../../c-api/stable.rst:384
 msgid "Specifies that Stable ABI is used."
-msgstr ""
+msgstr "Gibt an, dass das stabile ABI verwendet wird."
 
 #: ../../c-api/stable.rst:388
 msgid ""
 "Specifies ABI specific to a particular build of CPython. Internal use only."
 msgstr ""
+"Gibt ein ABI an, das für einen bestimmten CPython-Build spezifisch ist. Nur "
+"zur internen Verwendung."
 
 #: ../../c-api/stable.rst:391
 msgid "Free-threading compatibility -- one of:"
-msgstr ""
+msgstr "Kompatibilität mit freien Threads -- eine von:"
 
 #: ../../c-api/stable.rst:395
 msgid ""
@@ -556,24 +787,34 @@ msgid ""
 "build>` of CPython. (That is, ones compiled with :option:`--disable-gil`; "
 "with ``t`` in :py:data:`sys.abiflags`)"
 msgstr ""
+"Gibt ein ABI an, das mit :term:`Builds mit freien Threads <free-threaded "
+"build>` von CPython kompatibel ist. (Also solchen, die mit "
+":option:`--disable-gil` kompiliert wurden, mit ``t`` in "
+":py:data:`sys.abiflags`.)"
 
 #: ../../c-api/stable.rst:402
 msgid ""
 "Specifies ABI compatible with non-free-threaded builds of CPython (ones "
 "compiled *without* :option:`--disable-gil`)."
 msgstr ""
+"Gibt ein ABI an, das mit CPython-Builds ohne freie Threads kompatibel ist "
+"(solchen, die *ohne* :option:`--disable-gil` kompiliert wurden)."
 
 #: ../../c-api/stable.rst:407
 msgid ""
 "Specifies ABI compatible with both free-threaded and non-free-threaded "
 "builds of CPython, that is, both ``abi3`` and ``abi3t``."
 msgstr ""
+"Gibt ein ABI an, das sowohl mit CPython-Builds mit als auch ohne freie "
+"Threads kompatibel ist, also mit ``abi3`` und ``abi3t``."
 
 #: ../../c-api/stable.rst:413
 msgid ""
 "The version of the Python headers used to build the code, in the format used "
 "by :c:macro:`PY_VERSION_HEX`."
 msgstr ""
+"Die Version der Python-Header, mit denen der Code gebaut wurde, im Format "
+"von :c:macro:`PY_VERSION_HEX`."
 
 #: ../../c-api/stable.rst:416
 msgid ""
@@ -581,10 +822,14 @@ msgid ""
 "option is meant mainly for projects that do not use the CPython headers "
 "directly, and do not emulate a specific version of them."
 msgstr ""
+"Dies kann auf ``0`` gesetzt werden, um alle Prüfungen zu diesem Feld zu "
+"überspringen. Diese Option ist vor allem für Projekte gedacht, die die "
+"CPython-Header nicht direkt verwenden und keine bestimmte Version davon "
+"nachbilden."
 
 #: ../../c-api/stable.rst:422
 msgid "The ABI version."
-msgstr ""
+msgstr "Die ABI-Version."
 
 #: ../../c-api/stable.rst:424
 msgid ""
@@ -593,14 +838,20 @@ msgid ""
 "(If :c:macro:`Py_LIMITED_API` is ``3``; use :c:expr:`Py_PACK_VERSION(3, 2)` "
 "instead of ``3``.)"
 msgstr ""
+"Beim stabilen ABI sollte dieses Feld den Wert von :c:macro:`Py_LIMITED_API` "
+"oder :c:macro:`Py_TARGET_ABI3T` haben. Sind beide definiert, verwende den "
+"kleineren Wert. (Ist :c:macro:`Py_LIMITED_API` ``3``, verwende "
+":c:expr:`Py_PACK_VERSION(3, 2)` statt ``3``.)"
 
 #: ../../c-api/stable.rst:430
 msgid "Otherwise, it should be set to :c:macro:`PY_VERSION_HEX`."
-msgstr ""
+msgstr "Andernfalls sollte es auf :c:macro:`PY_VERSION_HEX` gesetzt sein."
 
 #: ../../c-api/stable.rst:432
 msgid "It can also be set to ``0`` to skip any checks related to this field."
 msgstr ""
+"Es kann auch auf ``0`` gesetzt werden, um alle Prüfungen zu diesem Feld zu "
+"überspringen."
 
 #: ../../c-api/stable.rst:438
 msgid ""
@@ -608,17 +859,22 @@ msgid ""
 "macros such as :c:macro:`Py_LIMITED_API`, :c:macro:`PY_VERSION_HEX` "
 "and :c:macro:`Py_GIL_DISABLED`."
 msgstr ""
+"Der Wert, der für dieses Feld verwendet werden sollte, basierend auf den "
+"aktuellen Werten von Makros wie :c:macro:`Py_LIMITED_API`, "
+":c:macro:`PY_VERSION_HEX` und :c:macro:`Py_GIL_DISABLED`."
 
 #: ../../c-api/stable.rst:449
 msgid "Contents of Limited API"
-msgstr ""
+msgstr "Inhalt der Limited API"
 
 #: ../../c-api/stable.rst:451
 msgid ""
 "This is the definitive list of :ref:`Limited API <limited-c-api>` for Python "
 "|version|:"
 msgstr ""
+"Dies ist die maßgebliche Liste der :ref:`Limited API <limited-c-api>` für "
+"Python |version|:"
 
 #: ../../c-api/stable.rst:42
 msgid "PyUnstable"
-msgstr ""
+msgstr "PyUnstable"

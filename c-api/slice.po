@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-19 22:23+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,19 +21,23 @@ msgstr ""
 
 #: ../../c-api/slice.rst:6
 msgid "Slice Objects"
-msgstr ""
+msgstr "Slice-Objekte"
 
 #: ../../c-api/slice.rst:11
 msgid ""
 "The type object for slice objects.  This is the same as :class:`slice` in "
 "the Python layer."
 msgstr ""
+"Das Typobjekt für Slice-Objekte. Es ist dasselbe wie :class:`slice` in der "
+"Python-Schicht."
 
 #: ../../c-api/slice.rst:17
 msgid ""
 "Return true if *ob* is a slice object; *ob* must not be ``NULL``.  This "
 "function always succeeds."
 msgstr ""
+"Gibt wahr zurück, wenn *ob* ein Slice-Objekt ist. *ob* darf nicht ``NULL`` "
+"sein. Diese Funktion ist immer erfolgreich."
 
 #: ../../c-api/slice.rst:23
 msgid ""
@@ -40,12 +46,18 @@ msgid ""
 "the same names.  Any of the values may be ``NULL``, in which case the "
 "``None`` will be used for the corresponding attribute."
 msgstr ""
+"Gibt ein neues Slice-Objekt mit den angegebenen Werten zurück. Die Parameter "
+"*start*, *stop* und *step* werden als Werte der gleichnamigen Attribute des "
+"Slice-Objekts verwendet. Jeder der Werte darf ``NULL`` sein. Dann wird für "
+"das entsprechende Attribut ``None`` verwendet."
 
 #: ../../c-api/slice.rst:28
 msgid ""
 "Return ``NULL`` with an exception set if the new object could not be "
 "allocated."
 msgstr ""
+"Gibt ``NULL`` mit gesetzter Ausnahme zurück, wenn das neue Objekt nicht "
+"zugewiesen werden konnte."
 
 #: ../../c-api/slice.rst:34
 msgid ""
@@ -53,6 +65,9 @@ msgid ""
 "assuming a sequence of length *length*. Treats indices greater than *length* "
 "as errors."
 msgstr ""
+"Ermittelt die Indizes start, stop und step aus dem Slice-Objekt *slice*, "
+"wobei eine Sequenz der Länge *length* angenommen wird. Indizes größer als "
+"*length* werden als Fehler behandelt."
 
 #: ../../c-api/slice.rst:38
 msgid ""
@@ -60,15 +75,20 @@ msgid ""
 "one of the indices was not ``None`` and failed to be converted to an "
 "integer, in which case ``-1`` is returned with an exception set)."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück und bei einem Fehler ``-1`` ohne gesetzte "
+"Ausnahme (es sei denn, einer der Indizes war nicht ``None`` und ließ sich "
+"nicht in eine Ganzzahl umwandeln. Dann wird ``-1`` mit gesetzter Ausnahme "
+"zurückgegeben)."
 
 #: ../../c-api/slice.rst:42
 msgid "You probably do not want to use this function."
-msgstr ""
+msgstr "Diese Funktion willst du wahrscheinlich nicht verwenden."
 
 #: ../../c-api/slice.rst:44 ../../c-api/slice.rst:76
 msgid ""
 "The parameter type for the *slice* parameter was ``PySliceObject*`` before."
 msgstr ""
+"Der Parametertyp für den Parameter *slice* war früher ``PySliceObject*``."
 
 #: ../../c-api/slice.rst:51
 msgid ""
@@ -78,10 +98,18 @@ msgid ""
 "bounds indices are clipped in a manner consistent with the handling of "
 "normal slices. *length* must not be negative."
 msgstr ""
+"Brauchbarer Ersatz für :c:func:`PySlice_GetIndices`. Ermittelt die Indizes "
+"start, stop und step aus dem Slice-Objekt *slice*, wobei eine Sequenz der "
+"Länge *length* angenommen wird, und speichert die Länge des Slices in "
+"*slicelength*. Indizes außerhalb des Bereichs werden auf eine Weise "
+"begrenzt, die der Behandlung normaler Slices entspricht. *length* darf nicht "
+"negativ sein."
 
 #: ../../c-api/slice.rst:58
 msgid "Return ``0`` on success and ``-1`` on error with an exception set."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück und bei einem Fehler ``-1`` mit gesetzter "
+"Ausnahme."
 
 #: ../../c-api/slice.rst:61
 msgid ""
@@ -89,6 +117,9 @@ msgid ""
 "should be replaced by a combination of :c:func:`PySlice_Unpack` "
 "and :c:func:`PySlice_AdjustIndices` where ::"
 msgstr ""
+"Diese Funktion gilt bei Sequenzen mit veränderlicher Größe als unsicher. Ihr "
+"Aufruf sollte durch eine Kombination aus :c:func:`PySlice_Unpack` und "
+":c:func:`PySlice_AdjustIndices` ersetzt werden, wobei ::"
 
 #: ../../c-api/slice.rst:65
 msgid ""
@@ -97,10 +128,14 @@ msgid ""
 "    // return error\n"
 "}"
 msgstr ""
+"if (PySlice_GetIndicesEx(slice, length, &start, &stop, &step, &slicelength) "
+"< 0) {\n"
+"    // return error\n"
+"}"
 
 #: ../../c-api/slice.rst:69
 msgid "is replaced by ::"
-msgstr ""
+msgstr "ersetzt wird durch ::"
 
 #: ../../c-api/slice.rst:71
 msgid ""
@@ -109,6 +144,10 @@ msgid ""
 "}\n"
 "slicelength = PySlice_AdjustIndices(length, &start, &stop, step);"
 msgstr ""
+"if (PySlice_Unpack(slice, &start, &stop, &step) < 0) {\n"
+"    // return error\n"
+"}\n"
+"slicelength = PySlice_AdjustIndices(length, &start, &stop, step);"
 
 #: ../../c-api/slice.rst:80
 msgid ""
@@ -118,6 +157,12 @@ msgid ""
 "PySlice_Unpack` and :c:func:`!PySlice_AdjustIndices`. Arguments *start*, "
 "*stop* and *step* are evaluated more than once."
 msgstr ""
+"Ist ``Py_LIMITED_API`` nicht gesetzt oder auf einen Wert zwischen "
+"``0x03050400`` und ``0x03060000`` (ausschließlich) oder auf ``0x03060100`` "
+"oder höher gesetzt, ist :c:func:`!PySlice_GetIndicesEx` als Makro mit "
+":c:func:`!PySlice_Unpack` und :c:func:`!PySlice_AdjustIndices` "
+"implementiert. Die Argumente *start*, *stop* und *step* werden mehr als "
+"einmal ausgewertet."
 
 #: ../../c-api/slice.rst:87
 msgid ""
@@ -125,6 +170,9 @@ msgid ""
 "between ``0x03060000`` and ``0x03060100`` (not including) :c:func:`!"
 "PySlice_GetIndicesEx` is a deprecated function."
 msgstr ""
+"Ist ``Py_LIMITED_API`` auf einen Wert kleiner als ``0x03050400`` oder "
+"zwischen ``0x03060000`` und ``0x03060100`` (ausschließlich) gesetzt, ist "
+":c:func:`!PySlice_GetIndicesEx` eine veraltete Funktion."
 
 #: ../../c-api/slice.rst:95
 msgid ""
@@ -134,10 +182,17 @@ msgid ""
 "``PY_SSIZE_T_MIN`` to ``PY_SSIZE_T_MIN``, and silently boost the step values "
 "less than ``-PY_SSIZE_T_MAX`` to ``-PY_SSIZE_T_MAX``."
 msgstr ""
+"Liest die Datenmember start, stop und step eines Slice-Objekts als "
+"C-Ganzzahlen aus. Werte größer als ``PY_SSIZE_T_MAX`` werden stillschweigend "
+"auf ``PY_SSIZE_T_MAX`` verringert, start- und stop-Werte kleiner als "
+"``PY_SSIZE_T_MIN`` stillschweigend auf ``PY_SSIZE_T_MIN`` angehoben und "
+"step-Werte kleiner als ``-PY_SSIZE_T_MAX`` stillschweigend auf "
+"``-PY_SSIZE_T_MAX`` angehoben."
 
 #: ../../c-api/slice.rst:101
 msgid "Return ``-1`` with an exception set on error, ``0`` on success."
 msgstr ""
+"Gibt bei einem Fehler ``-1`` mit gesetzter Ausnahme zurück, bei Erfolg ``0``."
 
 #: ../../c-api/slice.rst:108
 msgid ""
@@ -145,35 +200,47 @@ msgid ""
 "Out of bounds indices are clipped in a manner consistent with the handling "
 "of normal slices."
 msgstr ""
+"Passt die Slice-Indizes start/end an, wobei eine Sequenz der angegebenen "
+"Länge angenommen wird. Indizes außerhalb des Bereichs werden auf eine Weise "
+"begrenzt, die der Behandlung normaler Slices entspricht."
 
 #: ../../c-api/slice.rst:112
 msgid ""
 "*length* must not be negative. *step* must not be zero and must not be less "
 "than ``-PY_SSIZE_T_MAX``, as guaranteed by :c:func:`PySlice_Unpack`."
 msgstr ""
+"*length* darf nicht negativ sein. *step* darf nicht null und nicht kleiner "
+"als ``-PY_SSIZE_T_MAX`` sein, wie es :c:func:`PySlice_Unpack` garantiert."
 
 #: ../../c-api/slice.rst:116
 msgid ""
 "Return the length of the slice.  Always successful.  Doesn't call Python "
 "code."
 msgstr ""
+"Gibt die Länge des Slices zurück. Immer erfolgreich. Ruft keinen Python-Code "
+"auf."
 
 #: ../../c-api/slice.rst:123
 msgid "Ellipsis Object"
-msgstr ""
+msgstr "Ellipsis-Objekt"
 
 #: ../../c-api/slice.rst:128
 msgid ""
 "The type of Python :const:`Ellipsis` object.  Same "
 "as :class:`types.EllipsisType` in the Python layer."
 msgstr ""
+"Der Typ des Python-Objekts :const:`Ellipsis`. Dasselbe wie "
+":class:`types.EllipsisType` in der Python-Schicht."
 
 #: ../../c-api/slice.rst:134
 msgid ""
 "The Python ``Ellipsis`` object.  This object has no methods.  "
 "Like :c:data:`Py_None`, it is an :term:`immortal` singleton object."
 msgstr ""
+"Das Python-Objekt ``Ellipsis``. Dieses Objekt hat keine Methoden. Wie "
+":c:data:`Py_None` ist es ein :term:`unsterbliches <immortal>` "
+"Singleton-Objekt."
 
 #: ../../c-api/slice.rst:137
 msgid ":c:data:`Py_Ellipsis` is immortal."
-msgstr ""
+msgstr ":c:data:`Py_Ellipsis` ist unsterblich."
