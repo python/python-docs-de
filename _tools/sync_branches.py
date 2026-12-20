@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gleicht Uebersetzungen zwischen zwei Branches ab -- Eintrag fuer Eintrag.
 
-Unser Arbeitsmodell: gearbeitet wird in 3.15, von dort wird nach 3.14
-zurueckgespiegelt. Dieses Skript macht den Abgleich nachvollziehbar, statt
+Arbeitsmodell: von 3.15 wird nach 3.14 zurueckgespiegelt.
+Dieses Skript macht den Abgleich nachvollziehbar, statt
 eine Datei pauschal zu ueberschreiben.
 
 Warum nicht einfach pomerge? pomerge kennt nur Quelle und Ziel. Es sieht
@@ -21,11 +21,11 @@ aus der Quelle wieder gefuellt.
 
 Aufruf (im Repo, das ZIEL muss ausgecheckt sein):
 
-    python tools/sync_branches.py --von 3.15            # Trockenlauf
-    python tools/sync_branches.py --von 3.15 --apply
-    python tools/sync_branches.py --von 3.15 --leere-ziele --apply
-    python tools/sync_branches.py --von 3.15 --nur reference,library
-    python tools/sync_branches.py --von 3.15 -o konflikte.md
+    python _tools/sync_branches.py --von 3.15            # Trockenlauf
+    python _tools/sync_branches.py --von 3.15 --apply
+    python _tools/sync_branches.py --von 3.15 --leere-ziele --apply
+    python _tools/sync_branches.py --von 3.15 --nur reference,library
+    python _tools/sync_branches.py --von 3.15 -o konflikte.md
 
 Ohne --apply wird nichts geschrieben. Konflikte werden nie automatisch
 entschieden -- sie landen im Bericht und gehoeren von Hand geprueft.
@@ -79,6 +79,9 @@ def main() -> None:
                    help="auch Eintraege fuellen, die im Ziel leer sind, "
                         "obwohl sich die Quelle nicht bewegt hat")
     p.add_argument("--nur", help="nur diese Pfadanfaenge, kommagetrennt")
+    p.add_argument("--streng", action="store_true",
+                   help="mit Rueckgabewert 1 enden, wenn Konflikte gefunden wurden "
+                        "(fuer die CI; Luecken allein gelten nicht als Fehler)")
     p.add_argument("-o", "--ausgabe", metavar="DATEI",
                    help="Konfliktbericht als Markdown schreiben")
     args = p.parse_args()
@@ -173,6 +176,9 @@ def main() -> None:
 
     if args.apply:
         print("\nJetzt noch: powrap -m  und  ./pre_push_check.sh --quick")
+
+    if args.streng and konflikte:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ als Gettext-Dateien (`.po`). Übersetzt wird ausschließlich der `msgstr`.
     powrap <datei>
     msgfmt --check -o /dev/null <datei>
     sphinx-lint <datei>
-    python3 check_roles.py <datei>
+    python3 _tools/check_roles.py <datei>
 
 Gemeldete Fehler beheben und die Prüfungen erneut ausführen –
 höchstens drei Versuche. Bleiben danach Fehler bestehen: nicht
