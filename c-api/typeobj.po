@@ -1,20 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 03:05+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:36+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3287,10 +3286,13 @@ msgid ""
 "is only used if the :c:macro:`Py_TPFLAGS_HAVE_GC` flag bit is set.  The "
 "signature is::"
 msgstr ""
+"Ein optionaler Zeiger auf eine Durchlauffunktion für den Garbage Collector. "
+"Er wird nur verwendet, wenn das Flag-Bit :c:macro:`Py_TPFLAGS_HAVE_GC` "
+"gesetzt ist. Die Signatur ist::"
 
 #: ../../c-api/typeobj.rst:1556
 msgid "int tp_traverse(PyObject *self, visitproc visit, void *arg);"
-msgstr ""
+msgstr "int tp_traverse(PyObject *self, visitproc visit, void *arg);"
 
 #: ../../c-api/typeobj.rst:1558 ../../c-api/typeobj.rst:1785
 msgid ""
@@ -3309,6 +3311,12 @@ msgid ""
 "objects that the instance owns. For example, this is function :c:func:`!"
 "local_traverse` from the :mod:`!_thread` extension module::"
 msgstr ""
+"Der Zeiger :c:member:`~PyTypeObject.tp_traverse` wird vom Garbage Collector "
+"verwendet, um Referenzzyklen zu erkennen. Eine typische Implementierung "
+"einer :c:member:`~PyTypeObject.tp_traverse`-Funktion ruft einfach :c:func:"
+"`Py_VISIT` für jedes Mitglied der Instanz auf, das ein Python-Objekt ist, "
+"das der Instanz gehört. Das hier ist zum Beispiel die Funktion :c:func:`!"
+"local_traverse` aus dem Erweiterungsmodul :mod:`!_thread`::"
 
 #: ../../c-api/typeobj.rst:1567
 msgid ""
@@ -3322,6 +3330,15 @@ msgid ""
 "    return 0;\n"
 "}"
 msgstr ""
+"static int\n"
+"local_traverse(PyObject *op, visitproc visit, void *arg)\n"
+"{\n"
+"    localobject *self = (localobject *) op;\n"
+"    Py_VISIT(self->args);\n"
+"    Py_VISIT(self->kw);\n"
+"    Py_VISIT(self->dict);\n"
+"    return 0;\n"
+"}"
 
 #: ../../c-api/typeobj.rst:1577
 msgid ""
@@ -3330,6 +3347,10 @@ msgid ""
 "member, it can only be ``NULL`` or a Python string and therefore cannot be "
 "part of a reference cycle."
 msgstr ""
+"Beachte, dass :c:func:`Py_VISIT` nur für die Mitglieder aufgerufen wird, die "
+"an Referenzzyklen beteiligt sein können. Es gibt zwar auch ein Mitglied "
+"``self->key``, das kann aber nur ``NULL`` oder ein Python-String sein und "
+"daher nicht Teil eines Referenzzyklus werden."
 
 #: ../../c-api/typeobj.rst:1581
 msgid ""
@@ -3345,6 +3366,7 @@ msgstr ""
 msgid ""
 "Heap types (:c:macro:`Py_TPFLAGS_HEAPTYPE`) must visit their type with::"
 msgstr ""
+"Heap-Typen (:c:macro:`Py_TPFLAGS_HEAPTYPE`) müssen ihren Typ besuchen mit::"
 
 #: ../../c-api/typeobj.rst:1587
 msgid "Py_VISIT(Py_TYPE(self));"
@@ -3355,6 +3377,8 @@ msgid ""
 "It is only needed since Python 3.9. To support Python 3.8 and older, this "
 "line must be conditional::"
 msgstr ""
+"Das ist erst seit Python 3.9 nötig. Um Python 3.8 und älter zu unterstützen, "
+"muss diese Zeile bedingt sein::"
 
 #: ../../c-api/typeobj.rst:1592
 msgid ""
@@ -3362,6 +3386,9 @@ msgid ""
 "    Py_VISIT(Py_TYPE(self));\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX >= 0x03090000\n"
+"    Py_VISIT(Py_TYPE(self));\n"
+"#endif"
 
 #: ../../c-api/typeobj.rst:1596
 msgid ""
@@ -3375,7 +3402,7 @@ msgstr ""
 
 #: ../../c-api/typeobj.rst:1600
 msgid "PyObject_VisitManagedDict((PyObject*)self, visit, arg);"
-msgstr ""
+msgstr "PyObject_VisitManagedDict((PyObject*)self, visit, arg);"
 
 #: ../../c-api/typeobj.rst:1603
 msgid ""
@@ -3389,6 +3416,16 @@ msgid ""
 "machinery, but the instance has no strong reference to the elements inside "
 "it, as they are allowed to be removed even if the instance is still alive)."
 msgstr ""
+"Bei der Implementierung von :c:member:`~PyTypeObject.tp_traverse` dürfen nur "
+"die Mitglieder besucht werden, die der Instanz *gehören* (weil sie :term:"
+"`starke Referenzen <strong reference>` auf sie hat). Unterstützt ein Objekt "
+"zum Beispiel schwache Referenzen über den Slot :c:member:`~PyTypeObject."
+"tp_weaklist`, darf der Zeiger, der die verkettete Liste trägt (worauf "
+"*tp_weaklist* zeigt), **nicht** besucht werden, da die Instanz die schwachen "
+"Referenzen auf sich selbst nicht direkt besitzt (die Liste der schwachen "
+"Referenzen dient dem Mechanismus für schwache Referenzen, aber die Instanz "
+"hat keine starke Referenz auf die darin enthaltenen Elemente, da diese "
+"entfernt werden dürfen, auch wenn die Instanz noch lebt)."
 
 #: ../../c-api/typeobj.rst:1615
 msgid ""
@@ -3396,6 +3433,9 @@ msgid ""
 "the reference counts of any Python objects nor create or destroy any Python "
 "objects."
 msgstr ""
+"Die Durchlauffunktion darf keine Seiteneffekte haben. Sie darf weder die "
+"Referenzzähler von Python-Objekten verändern noch Python-Objekte erzeugen "
+"oder zerstören."
 
 #: ../../c-api/typeobj.rst:1619
 msgid ""
@@ -3403,6 +3443,9 @@ msgid ""
 "to :c:func:`!local_traverse` to have these specific names; don't name them "
 "just anything."
 msgstr ""
+"Beachte, dass :c:func:`Py_VISIT` verlangt, dass die Parameter *visit* und "
+"*arg* von :c:func:`!local_traverse` genau diese Namen haben. Benenne sie "
+"nicht beliebig."
 
 #: ../../c-api/typeobj.rst:1623
 msgid ""
@@ -3413,6 +3456,12 @@ msgid ""
 "allocated superclass). If they do not, the type object may not be garbage-"
 "collected."
 msgstr ""
+"Instanzen :ref:`auf dem Heap allozierter Typen <heap-types>` halten eine "
+"Referenz auf ihren Typ. Ihre Durchlauffunktion muss daher entweder :c:func:"
+"`Py_TYPE(self) <Py_TYPE>` besuchen oder diese Aufgabe delegieren, indem sie "
+"``tp_traverse`` eines anderen auf dem Heap allozierten Typs (etwa einer auf "
+"dem Heap allozierten Oberklasse) aufruft. Tun sie das nicht, wird das "
+"Typobjekt möglicherweise nicht von der Garbage Collection erfasst."
 
 #: ../../c-api/typeobj.rst:1632
 msgid ""
@@ -4654,6 +4703,9 @@ msgid ""
 "<PyType_Slot>` can be used instead of the *bases* argument "
 "of :c:func:`PyType_FromSpecWithBases`. The argument form is preferred."
 msgstr ""
+"Bei dynamisch erzeugten Klassen kann der :c:type:`Slot <PyType_Slot>` :c:"
+"data:`Py_tp_bases` anstelle des Arguments *bases* von :c:func:"
+"`PyType_FromSpecWithBases` verwendet werden. Die Argumentform wird bevorzugt."
 
 #: ../../c-api/typeobj.rst:2331
 msgid ""

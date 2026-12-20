@@ -1,22 +1,20 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # Rafael Fontenelle <rffontenelle@gmail.com>, 2026
 # Jyst Breisgau, 2026
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2026-05-08 17:17+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:40+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -278,6 +276,8 @@ msgid ""
 "suggest_on_error_ - Enables suggestions for mistyped argument choices and "
 "subparser names (default: ``False``)"
 msgstr ""
+"suggest_on_error_ - Aktiviert Vorschläge bei falsch geschriebenen "
+"Argumentauswahlen und Subparser-Namen (Standard: ``False``)"
 
 #: ../../library/argparse.rst:122
 msgid "color_ - Allow color output (default: ``True``)"
@@ -1282,6 +1282,10 @@ msgid ""
 "permissible argument choices (if specified) or subparser names as part of "
 "the error message."
 msgstr ""
+"Übergibt ein Benutzer eine ungültige Argumentauswahl oder einen ungültigen "
+"Subparser-Namen, beendet sich :class:`ArgumentParser` standardmäßig mit "
+"Fehlerinformationen und listet in der Fehlermeldung die zulässigen "
+"Argumentauswahlen (falls angegeben) oder Subparser-Namen auf."
 
 #: ../../library/argparse.rst:601
 msgid ""
@@ -1290,6 +1294,10 @@ msgid ""
 "``suggest_on_error`` to ``True``. Note that this only applies for arguments "
 "when the choices specified are strings::"
 msgstr ""
+"Möchtest du Vorschläge bei falsch geschriebenen Argumentauswahlen und "
+"Subparser-Namen aktivieren, setze ``suggest_on_error`` auf ``True``. "
+"Beachte, dass das nur für Argumente gilt, bei denen die angegebenen "
+"Auswahlmöglichkeiten Strings sind::"
 
 #: ../../library/argparse.rst:606
 msgid ""
@@ -1314,12 +1322,18 @@ msgid ""
 "available, you can set it as an attribute after initializing the parser "
 "instead of using the keyword argument::"
 msgstr ""
+"Schreibst du Code, der mit älteren Python-Versionen kompatibel sein muss, "
+"und willst ``suggest_on_error`` nutzen, wenn es verfügbar ist, kannst du es "
+"nach dem Initialisieren des Parsers als Attribut setzen, statt das "
+"Schlüsselwortargument zu verwenden::"
 
 #: ../../library/argparse.rst:617
 msgid ""
 ">>> parser = argparse.ArgumentParser(description='Process some integers.')\n"
 ">>> parser.suggest_on_error = True"
 msgstr ""
+">>> parser = argparse.ArgumentParser(description='Process some integers.')\n"
+">>> parser.suggest_on_error = True"
 
 #: ../../library/argparse.rst:624
 msgid "``color``"
@@ -1373,6 +1387,10 @@ msgid ""
 "To avoid this, set the |NO_COLOR|_ or :envvar:`PYTHON_COLORS` environment "
 "variable (for example, ``NO_COLOR=1 python script.py 2> errors.txt``)."
 msgstr ""
+"Fehlermeldungen enthalten Farbcodes, wenn stderr in eine Datei umgeleitet "
+"wird. Um das zu vermeiden, setze die Umgebungsvariable |NO_COLOR|_ oder :"
+"envvar:`PYTHON_COLORS` (zum Beispiel ``NO_COLOR=1 python script.py 2> errors."
+"txt``)."
 
 #: ../../library/argparse.rst:655
 msgid "The add_argument() method"
@@ -3001,6 +3019,14 @@ msgid ""
 "characters to make sure the string is a valid attribute name.  The examples "
 "below illustrate this behavior::"
 msgstr ""
+"Bei Aktionen für optionale Argumente wird der Wert von ``dest`` "
+"normalerweise aus den Options-Strings abgeleitet. :class:`ArgumentParser` "
+"erzeugt den Wert von ``dest``, indem er den ersten langen Options-String "
+"nimmt und das führende ``--`` entfernt. Wurden keine langen Options-Strings "
+"angegeben, wird ``dest`` aus dem ersten kurzen Options-String abgeleitet, "
+"indem das führende ``-``-Zeichen entfernt wird. Alle inneren ``-``-Zeichen "
+"werden in ``_``-Zeichen umgewandelt, damit der String ein gültiger "
+"Attributname ist. Die folgenden Beispiele veranschaulichen dieses Verhalten::"
 
 #: ../../library/argparse.rst:1406
 msgid ""
@@ -3012,6 +3038,13 @@ msgid ""
 ">>> parser.parse_args('--foo 1 -y 2'.split())\n"
 "Namespace(foo_bar='1', x='2')"
 msgstr ""
+">>> parser = argparse.ArgumentParser()\n"
+">>> parser.add_argument('-f', '--foo-bar', '--foo')\n"
+">>> parser.add_argument('-x', '-y')\n"
+">>> parser.parse_args('-f 1 -x 2'.split())\n"
+"Namespace(foo_bar='1', x='2')\n"
+">>> parser.parse_args('--foo 1 -y 2'.split())\n"
+"Namespace(foo_bar='1', x='2')"
 
 #: ../../library/argparse.rst:1414
 msgid "``dest`` allows a custom attribute name to be provided::"
@@ -3868,6 +3901,12 @@ msgid ""
 "present, and when the ``b`` command is specified, only the ``foo`` and "
 "``baz`` attributes are present."
 msgstr ""
+"Beachte, dass das von :meth:`parse_args` zurückgegebene Objekt nur Attribute "
+"für den Haupt-Parser und den Subparser enthält, der in der Befehlszeile "
+"ausgewählt wurde (und nicht für andere Subparser). Im obigen Beispiel sind "
+"daher bei Angabe des Befehls ``a`` nur die Attribute ``foo`` und ``bar`` "
+"vorhanden, und bei Angabe des Befehls ``b`` nur die Attribute ``foo`` und "
+"``baz``."
 
 #: ../../library/argparse.rst:1825
 msgid ""
@@ -3960,6 +3999,10 @@ msgid ""
 "``description`` keyword arguments.  When either is present, the subparser's "
 "commands will appear in their own group in the help output.  For example::"
 msgstr ""
+"Die Methode :meth:`add_subparsers` unterstützt auch die "
+"Schlüsselwortargumente ``title`` und ``description``. Ist eines von beiden "
+"vorhanden, erscheinen die Befehle des Subparsers in der Hilfeausgabe in "
+"einer eigenen Gruppe. Zum Beispiel::"
 
 #: ../../library/argparse.rst:1870
 msgid ""
@@ -4004,6 +4047,10 @@ msgid ""
 "subparser. This example, like ``svn``, aliases ``co`` as a shorthand for "
 "``checkout``::"
 msgstr ""
+"Außerdem unterstützt :meth:`~_SubParsersAction.add_parser` ein zusätzliches "
+"Argument *aliases*, mit dem mehrere Strings auf denselben Subparser "
+"verweisen können. Dieses Beispiel legt wie ``svn`` ``co`` als Kurzform für "
+"``checkout`` fest::"
 
 #: ../../library/argparse.rst:1892
 msgid ""
@@ -4026,6 +4073,9 @@ msgid ""
 ":meth:`~_SubParsersAction.add_parser` supports also an additional "
 "*deprecated* argument, which allows to deprecate the subparser."
 msgstr ""
+":meth:`~_SubParsersAction.add_parser` unterstützt außerdem ein zusätzliches "
+"Argument *deprecated*, mit dem sich der Subparser als veraltet markieren "
+"lässt."
 
 #: ../../library/argparse.rst:1913
 msgid ""
@@ -4034,6 +4084,10 @@ msgid ""
 "that each subparser knows which Python function it should execute.  For "
 "example::"
 msgstr ""
+"Eine besonders wirkungsvolle Art, Unterbefehle zu behandeln, ist, die "
+"Methode :meth:`add_subparsers` mit Aufrufen von :meth:`set_defaults` zu "
+"kombinieren, sodass jeder Subparser weiß, welche Python-Funktion er "
+"ausführen soll. Zum Beispiel::"
 
 #: ../../library/argparse.rst:1918
 msgid ""
@@ -4110,6 +4164,12 @@ msgid ""
 "to check the name of the subparser that was invoked, the ``dest`` keyword "
 "argument to the :meth:`add_subparsers` call will work::"
 msgstr ""
+"Auf diese Weise kannst du :meth:`parse_args` die Aufgabe überlassen, nach "
+"Abschluss des Argument-Parsens die passende Funktion aufzurufen. Funktionen "
+"auf diese Art Aktionen zuzuordnen ist typischerweise der einfachste Weg, die "
+"verschiedenen Aktionen jedes deiner Subparser zu behandeln. Muss man jedoch "
+"den Namen des aufgerufenen Subparsers prüfen, funktioniert das "
+"Schlüsselwortargument ``dest`` im Aufruf von :meth:`add_subparsers`::"
 
 #: ../../library/argparse.rst:1957
 msgid ""

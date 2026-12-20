@@ -1,19 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2025
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:02+0000\n"
-"Last-Translator: python-doc bot, 2025\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:51+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -182,6 +182,13 @@ msgid ""
 "now releases the previous callback and file object immediately. File "
 "handlers which were not deleted are now released at thread exit."
 msgstr ""
+":gh:`162654`: Fix use-after-free crashes in :mod:`tkinter` when the callback "
+"or the file object of a file handler is finalized while running Python code "
+"that services the Tcl event loop or deletes other file handlers, and when "
+"file handlers for the same file descriptor are created or deleted in "
+"different threads. Replacing a file handler with :meth:`!createfilehandler` "
+"now releases the previous callback and file object immediately. File "
+"handlers which were not deleted are now released at thread exit."
 
 #: ../NEWS:41
 msgid ""
@@ -319,7 +326,7 @@ msgstr ""
 
 #: ../NEWS:91
 msgid ":gh:`148600`: Add OpenSSL 4.0 support to test configurations."
-msgstr ""
+msgstr ":gh:`148600`: Add OpenSSL 4.0 support to test configurations."
 
 #: ../NEWS:94 ../NEWS:925 ../NEWS:1351 ../NEWS:1764 ../NEWS:2393 ../NEWS:3382
 #: ../NEWS:3769 ../NEWS:4090 ../NEWS:4573 ../NEWS:5082 ../NEWS:5939
@@ -430,6 +437,8 @@ msgid ""
 ":gh:`83637`: Make IDLE tests pass when running with ``-O`` or ``-OO`` or "
 "without docstrings."
 msgstr ""
+":gh:`83637`: Make IDLE tests pass when running with ``-O`` or ``-OO`` or "
+"without docstrings."
 
 #: ../NEWS:128
 msgid ""
@@ -496,7 +505,7 @@ msgstr ""
 
 #: ../NEWS:151
 msgid "Python 3.14.11 final"
-msgstr ""
+msgstr "Python 3.14.11 final"
 
 #: ../NEWS:153
 msgid "*Release date: 2026-12-08*"
@@ -593,6 +602,9 @@ msgid ""
 "``usedforsecurity=True`` in :mod:`hashlib`. This issue only affects Python "
 "3.14.10, and all other Python versions are unaffected."
 msgstr ""
+":cve:`2026-119170`, :gh:`160923`: Fix fetching with ``-fips`` property for "
+"``usedforsecurity=True`` in :mod:`hashlib`. This issue only affects Python "
+"3.14.10, and all other Python versions are unaffected."
 
 #: ../NEWS:189
 msgid ""
@@ -733,6 +745,10 @@ msgid ""
 "around a blocking call) while a pause is pending now notify the requesting "
 "thread. Previously, such pauses could be delayed by about one millisecond."
 msgstr ""
+":gh:`162764`: Reduce the latency of stop-the-world pauses in the :term:`free-"
+"threaded build`. Threads that detach (for example, to block on a lock or "
+"around a blocking call) while a pause is pending now notify the requesting "
+"thread. Previously, such pauses could be delayed by about one millisecond."
 
 #: ../NEWS:253
 msgid ""
@@ -1092,6 +1108,11 @@ msgid ""
 "is full. Only platforms where the transport does not "
 "use :meth:`socket.socket.sendmsg`, such as Windows, were affected."
 msgstr ""
+":gh:`162610`: Fix :mod:`asyncio` socket transports of :class:`~asyncio."
+"SelectorEventLoop` losing data when :meth:`~asyncio.WriteTransport."
+"writelines` is called while the socket is full. Only platforms where the "
+"transport does not use :meth:`socket.socket.sendmsg`, such as Windows, were "
+"affected."
 
 #: ../NEWS:405
 msgid ""
@@ -1786,6 +1807,10 @@ msgid ""
 "reading past the end of the string, when *pos* is greater than *endpos*. "
 "They now return ``None``, as documented."
 msgstr ""
+":gh:`160316`: Fix :meth:`re.Pattern.match`, :meth:`re.Pattern.fullmatch` and "
+"the ``match()`` method of scanner objects returning an empty match, or "
+"reading past the end of the string, when *pos* is greater than *endpos*. "
+"They now return ``None``, as documented."
 
 #: ../NEWS:689
 msgid ""
@@ -1988,6 +2013,8 @@ msgid ""
 ":gh:`159645`: Fix remote inspection of suspended asyncio tasks. Their stacks "
 "could include frames from the event loop. Patch by Timofei Ivankov."
 msgstr ""
+":gh:`159645`: Fix remote inspection of suspended asyncio tasks. Their stacks "
+"could include frames from the event loop. Patch by Timofei Ivankov."
 
 #: ../NEWS:773
 msgid ""
@@ -1995,6 +2022,9 @@ msgid ""
 "line that wraps across several rows, which could raise :exc:`IndexError` "
 "when moving the cursor with the arrow keys."
 msgstr ""
+":gh:`159617`: Fix the :term:`REPL` dropping the last characters of a long "
+"line that wraps across several rows, which could raise :exc:`IndexError` "
+"when moving the cursor with the arrow keys."
 
 #: ../NEWS:777
 msgid ""
@@ -2682,6 +2712,9 @@ msgid ""
 "collection, :c:func:`PyType_GetModuleByDef` can now still retrieve its "
 "module."
 msgstr ""
+":gh:`160840`: When a type's internal :term:`method resolution order` data is "
+"cleared as the type  is being torn down during garbage collection, :c:func:"
+"`PyType_GetModuleByDef` can now still retrieve its module."
 
 #: ../NEWS:1055
 msgid ""
@@ -2729,7 +2762,7 @@ msgstr ""
 
 #: ../NEWS:1077
 msgid "Python 3.14.10 final"
-msgstr ""
+msgstr "Python 3.14.10 final"
 
 #: ../NEWS:1079
 msgid "*Release date: 2026-10-25*"
@@ -2976,6 +3009,8 @@ msgid ""
 ":gh:`154318`: Fix a crash when hashing a deeply nested :class:`tuple`. "
 "A :exc:`RecursionError` is now raised instead of overflowing the C stack."
 msgstr ""
+":gh:`154318`: Fix a crash when hashing a deeply nested :class:`tuple`. A :"
+"exc:`RecursionError` is now raised instead of overflowing the C stack."
 
 #: ../NEWS:1189
 msgid ""
@@ -3066,6 +3101,10 @@ msgid ""
 "allocation fails or releasing an old entry runs a destructor that accesses "
 "the memo."
 msgstr ""
+":gh:`159739`: Fix clearing a :class:`pickle.Unpickler` memo so that the "
+"unpickler can be reused for independent records. Preserve a valid memo if "
+"allocation fails or releasing an old entry runs a destructor that accesses "
+"the memo."
 
 #: ../NEWS:1229
 msgid ""
@@ -3102,6 +3141,10 @@ msgid ""
 "stream state if the replacement callback closes, detaches or reinitializes "
 "the stream."
 msgstr ""
+":gh:`159739`: Raise :exc:`TypeError` if a string subclass returns a non-"
+"string during newline translation in :class:`io.TextIOWrapper`. Recheck the "
+"stream state if the replacement callback closes, detaches or reinitializes "
+"the stream."
 
 #: ../NEWS:1246
 msgid ""
@@ -3451,7 +3494,7 @@ msgstr ""
 
 #: ../NEWS:1394
 msgid "Python 3.14.9 final"
-msgstr ""
+msgstr "Python 3.14.9 final"
 
 #: ../NEWS:1396
 msgid "*Release date: 2026-10-21*"
@@ -3523,7 +3566,7 @@ msgstr ""
 
 #: ../NEWS:1430
 msgid ":gh:`159739`: Propagate errors during generic class construction."
-msgstr ""
+msgstr ":gh:`159739`: Propagate errors during generic class construction."
 
 #: ../NEWS:1432
 msgid ""
@@ -3814,6 +3857,8 @@ msgid ""
 ":gh:`159620`: Fix ``python -m asyncio ps`` and ``pstree`` stacks stopping at "
 "asynchronous generators. Patch by Timofei Ivankov."
 msgstr ""
+":gh:`159620`: Fix ``python -m asyncio ps`` and ``pstree`` stacks stopping at "
+"asynchronous generators. Patch by Timofei Ivankov."
 
 #: ../NEWS:1548
 msgid ""
@@ -4317,6 +4362,11 @@ msgid ""
 "it fragments are released when it ends.  A dummy run stays in the process.  "
 "The separate memory watchdog process is no longer used."
 msgstr ""
+":gh:`75876`: A test decorated with :func:`~test.support.bigmemtest` now runs "
+"in a subprocess if it really allocates the memory it asks for (that is, if "
+"the ``-M`` option is used), so that the memory it uses and the address space "
+"it fragments are released when it ends.  A dummy run stays in the process.  "
+"The separate memory watchdog process is no longer used."
 
 #: ../NEWS:1766
 msgid ""
@@ -4444,11 +4494,11 @@ msgstr ""
 
 #: ../NEWS:1828
 msgid "Python 3.14.8 final"
-msgstr ""
+msgstr "Python 3.14.8 final"
 
 #: ../NEWS:1830
 msgid "*Release date: 2026-09-30*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2026-09-30*"
 
 #: ../NEWS:1835
 msgid ""
@@ -4785,6 +4835,14 @@ msgid ""
 "are now preserved while reconstructing t-string interpolation metadata and f-"
 "string debug text containing comments."
 msgstr ""
+":gh:`154719`: Trailing whitespace in a t-string interpolation expression is "
+"now preserved in :attr:`string.templatelib.Interpolation.expression`, up to "
+"the closing ``}`` or the conversion (``!``), format (``:``), or debug "
+"(``=``) delimiter. Explicit line continuations following a debug ``=`` "
+"remain part of the debug text and are excluded from :attr:`~string."
+"templatelib.Interpolation.expression`. Escaped quotes are now preserved "
+"while reconstructing t-string interpolation metadata and f-string debug text "
+"containing comments."
 
 #: ../NEWS:1980
 msgid ""
@@ -4854,6 +4912,9 @@ msgid ""
 "numbers in free-threaded builds when a thread-local bytecode array grows or "
 "gains entries after being cached."
 msgstr ""
+":gh:`157660`: Fix ``_remote_debugging`` reporting errors or incorrect line "
+"numbers in free-threaded builds when a thread-local bytecode array grows or "
+"gains entries after being cached."
 
 #: ../NEWS:2012
 msgid ""
@@ -5610,6 +5671,8 @@ msgid ""
 ":gh:`151955`: Allow more types to be used in the ``bound`` argument "
 "to :class:`typing.ParamSpec`."
 msgstr ""
+":gh:`151955`: Allow more types to be used in the ``bound`` argument to :"
+"class:`typing.ParamSpec`."
 
 #: ../NEWS:2321
 msgid ""
@@ -5618,6 +5681,10 @@ msgid ""
 "payload using the output charset, so ``str(m)`` no longer "
 "raises :exc:`UnicodeEncodeError`."
 msgstr ""
+":gh:`150771`: Fix serialization of :mod:`email` messages using the "
+"``shift_jis`` or ``euc-jp`` charsets: ``set_content()`` now encodes the "
+"payload using the output charset, so ``str(m)`` no longer raises :exc:"
+"`UnicodeEncodeError`."
 
 #: ../NEWS:2326
 msgid ""
@@ -5760,6 +5827,8 @@ msgid ""
 ":gh:`142414`: Isolate reloading modules in test_interpreters to avoid having "
 "broken references."
 msgstr ""
+":gh:`142414`: Isolate reloading modules in test_interpreters to avoid having "
+"broken references."
 
 #: ../NEWS:2395
 msgid ""
@@ -6183,6 +6252,9 @@ msgid ""
 "returns a single byte singleton if the current thread is different than the "
 "thread which created the object. Patch by Stan Ulbrych."
 msgstr ""
+":gh:`156995`: On Free Threading, ``_PyBytes_Resize(&obj, 1)`` no longer "
+"returns a single byte singleton if the current thread is different than the "
+"thread which created the object. Patch by Stan Ulbrych."
 
 #: ../NEWS:2579
 msgid ""
@@ -6210,11 +6282,11 @@ msgstr ""
 
 #: ../NEWS:2591
 msgid "Python 3.14.7 final"
-msgstr ""
+msgstr "Python 3.14.7 final"
 
 #: ../NEWS:2593
 msgid "*Release date: 2026-08-05*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2026-08-05*"
 
 #: ../NEWS:2598
 msgid ""
@@ -6299,6 +6371,12 @@ msgid ""
 "when a socket timeout was in use. Reported by ``@YLChen-007`` via GHSA-w4q2-"
 "g22w-6fr4."
 msgstr ""
+":gh:`150743`: :mod:`http.client` now limits the number of chunked-response "
+"trailer lines it will read to 100, and the number of interim (1xx) responses "
+"it will skip to 100.  A malicious or broken server could previously stream "
+"trailer lines or ``100 Continue`` responses forever, hanging the client even "
+"when a socket timeout was in use. Reported by ``@YLChen-007`` via GHSA-w4q2-"
+"g22w-6fr4."
 
 #: ../NEWS:2637
 msgid ""
@@ -6313,6 +6391,8 @@ msgid ""
 ":gh:`143921`: Reject NUL, CR and LF characters in IMAP commands. Other "
 "control characters are allowed and sent quoted."
 msgstr ""
+":gh:`143921`: Reject NUL, CR and LF characters in IMAP commands. Other "
+"control characters are allowed and sent quoted."
 
 #: ../NEWS:2646
 msgid ""
@@ -6573,10 +6653,12 @@ msgid ""
 ":gh:`151126`: Fix a crash, when there's no memory left on a device, which "
 "happened in :mod:`!_interpchannels` module."
 msgstr ""
+":gh:`151126`: Fix a crash, when there's no memory left on a device, which "
+"happened in :mod:`!_interpchannels` module."
 
 #: ../NEWS:2749 ../NEWS:3226
 msgid "Now it raises proper :exc:`MemoryError` errors."
-msgstr ""
+msgstr "Now it raises proper :exc:`MemoryError` errors."
 
 #: ../NEWS:2751
 msgid ""
@@ -7794,6 +7876,8 @@ msgid ""
 ":gh:`150484`: Fix :func:`unittest.mock.mock_open` ``__exit__`` raising "
 "``TypeError`` when used with :class:`contextlib.ExitStack`."
 msgstr ""
+":gh:`150484`: Fix :func:`unittest.mock.mock_open` ``__exit__`` raising "
+"``TypeError`` when used with :class:`contextlib.ExitStack`."
 
 #: ../NEWS:3256
 msgid ""
@@ -8177,6 +8261,9 @@ msgid ""
 "and :manpage:`pipe2(2)` system calls introduced in macOS 27 to prevent "
 "problems when running on older systems."
 msgstr ""
+":gh:`153711`: On macOS, do not attempt to use the :manpage:`dup3(2)` and :"
+"manpage:`pipe2(2)` system calls introduced in macOS 27 to prevent problems "
+"when running on older systems."
 
 #: ../NEWS:3427
 msgid ":gh:`124111`: Update macOS installer to use Tcl/Tk 9.0.4."
@@ -8364,11 +8451,11 @@ msgstr ""
 
 #: ../NEWS:3512
 msgid "Python 3.14.6 final"
-msgstr ""
+msgstr "Python 3.14.6 final"
 
 #: ../NEWS:3514
 msgid "*Release date: 2026-06-10*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2026-06-10*"
 
 #: ../NEWS:3519
 msgid ":gh:`151159`: Update Android and iOS installers to use OpenSSL 3.5.7."
@@ -8475,10 +8562,12 @@ msgid ""
 ":gh:`151126`: Fix a crash, when there's no memory left on a device, which "
 "happened in:"
 msgstr ""
+":gh:`151126`: Fix a crash, when there's no memory left on a device, which "
+"happened in:"
 
 #: ../NEWS:3567
 msgid "code compilation - :func:`!_winapi.CreateProcess`"
-msgstr ""
+msgstr "code compilation - :func:`!_winapi.CreateProcess`"
 
 #: ../NEWS:3569
 msgid "Now these places raise proper :exc:`MemoryError` errors."
@@ -8788,6 +8877,10 @@ msgid ""
 "\"plaintext\" is no longer escaped. The \"plaintext\" element no longer have "
 "the closing tag."
 msgstr ""
+":gh:`149489`: Fix :mod:`~xml.etree.ElementTree` serialization to HTML. The "
+"content of elements \"xmp\", \"iframe\", \"noembed\", \"noframes\", and "
+"\"plaintext\" is no longer escaped. The \"plaintext\" element no longer have "
+"the closing tag."
 
 #: ../NEWS:3701
 msgid ""
@@ -8996,11 +9089,11 @@ msgstr ""
 
 #: ../NEWS:3810
 msgid "Python 3.14.5 final"
-msgstr ""
+msgstr "Python 3.14.5 final"
 
 #: ../NEWS:3812
 msgid "*Release date: 2026-05-10*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2026-05-10*"
 
 #: ../NEWS:3817
 msgid ""
@@ -9077,6 +9170,8 @@ msgid ""
 ":gh:`145736`: Fix test_tkinter test_configure_values test case backport miss "
 "for Tk 9."
 msgstr ""
+":gh:`145736`: Fix test_tkinter test_configure_values test case backport miss "
+"for Tk 9."
 
 #: ../NEWS:3860
 msgid ""
@@ -9094,15 +9189,15 @@ msgstr ":gh:`124111`: Update macOS installer to use Tcl/Tk 9.0.3."
 
 #: ../NEWS:3868
 msgid "Python 3.14.5 release candidate 1"
-msgstr ""
+msgstr "Python 3.14.5 release candidate 1"
 
 #: ../NEWS:3870
 msgid "*Release date: 2026-05-04*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2026-05-04*"
 
 #: ../NEWS:3875
 msgid ":gh:`149254`: Update Android and iOS installer to use OpenSSL 3.0.20."
-msgstr ""
+msgstr ":gh:`149254`: Update Android and iOS installer to use OpenSSL 3.0.20."
 
 #: ../NEWS:3877
 msgid ""
@@ -9235,6 +9330,8 @@ msgid ""
 ":gh:`148653`: Forbid :mod:`marshalling <marshal>` recursive code objects "
 "and :class:`slice` objects which cannot be correctly unmarshalled."
 msgstr ""
+":gh:`148653`: Forbid :mod:`marshalling <marshal>` recursive code objects "
+"and :class:`slice` objects which cannot be correctly unmarshalled."
 
 #: ../NEWS:3934
 msgid ""
@@ -9242,6 +9339,9 @@ msgid ""
 "default 3.14 build, replacing the incremental collector while leaving the "
 "free-threaded collector unchanged."
 msgstr ""
+":gh:`142516`: Forward-port the generational cycle garbage collector to the "
+"default 3.14 build, replacing the incremental collector while leaving the "
+"free-threaded collector unchanged."
 
 #: ../NEWS:3938
 msgid ""
@@ -9653,7 +9753,7 @@ msgstr ""
 
 #: ../NEWS:4112
 msgid ":gh:`149254`: Updated bundled version of OpenSSL to 3.0.20."
-msgstr ""
+msgstr ":gh:`149254`: Updated bundled version of OpenSSL to 3.0.20."
 
 #: ../NEWS:4114
 msgid ""
@@ -9665,11 +9765,11 @@ msgstr ""
 
 #: ../NEWS:4120
 msgid ":gh:`149254`: Update macOS installer to use OpenSSL 3.0.20."
-msgstr ""
+msgstr ":gh:`149254`: Update macOS installer to use OpenSSL 3.0.20."
 
 #: ../NEWS:4124
 msgid "Python 3.14.4 final"
-msgstr ""
+msgstr "Python 3.14.4 final"
 
 #: ../NEWS:4126
 msgid "*Release date: 2026-04-07*"
@@ -9763,6 +9863,11 @@ msgid ""
 "avoid leaking or double-freeing metadata on allocation failure. Patch by "
 "Pablo Galindo."
 msgstr ""
+":gh:`146308`: Fixed several error handling issues in the :mod:`!"
+"_remote_debugging` module, including safer validation of remote ``int`` "
+"objects, clearer asyncio task chain failures, and cache cleanup fixes that "
+"avoid leaking or double-freeing metadata on allocation failure. Patch by "
+"Pablo Galindo."
 
 #: ../NEWS:4172
 msgid ""
@@ -9821,6 +9926,8 @@ msgid ""
 ":gh:`146092`: Handle properly memory allocation failures on str and float "
 "opcodes. Patch by Victor Stinner."
 msgstr ""
+":gh:`146092`: Handle properly memory allocation failures on str and float "
+"opcodes. Patch by Victor Stinner."
 
 #: ../NEWS:4195
 msgid ""
@@ -10520,6 +10627,8 @@ msgid ""
 ":gh:`144494`: Fix performance regression in :func:`asyncio.all_tasks` "
 "on :term:`free-threaded builds <free-threaded build>`. Patch by Kumar Aditya."
 msgstr ""
+":gh:`144494`: Fix performance regression in :func:`asyncio.all_tasks` on :"
+"term:`free-threaded builds <free-threaded build>`. Patch by Kumar Aditya."
 
 #: ../NEWS:4478
 msgid ""
@@ -10669,6 +10778,7 @@ msgstr ""
 msgid ""
 ":gh:`80667`: Support lookup for Tangut Ideographs in :mod:`unicodedata`."
 msgstr ""
+":gh:`80667`: Support lookup for Tangut Ideographs in :mod:`unicodedata`."
 
 #: ../NEWS:4537
 msgid ""
@@ -10798,7 +10908,7 @@ msgstr ""
 
 #: ../NEWS:4600
 msgid ":gh:`144551`: Updated bundled version of OpenSSL to 3.0.19."
-msgstr ""
+msgstr ":gh:`144551`: Updated bundled version of OpenSSL to 3.0.19."
 
 #: ../NEWS:4602
 msgid ""
@@ -10810,7 +10920,7 @@ msgstr ""
 
 #: ../NEWS:4608
 msgid ":gh:`144551`: Update macOS installer to use OpenSSL 3.0.19."
-msgstr ""
+msgstr ":gh:`144551`: Update macOS installer to use OpenSSL 3.0.19."
 
 #: ../NEWS:4610
 msgid ""
@@ -10852,11 +10962,11 @@ msgstr ""
 
 #: ../NEWS:4630
 msgid "Python 3.14.3 final"
-msgstr ""
+msgstr "Python 3.14.3 final"
 
 #: ../NEWS:4632
 msgid "*Release date: 2026-02-03*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2026-02-03*"
 
 #: ../NEWS:4637
 msgid ""
@@ -11051,6 +11161,8 @@ msgid ""
 ":gh:`143880`: Fix data race in :func:`functools.partial` in the :term:`free "
 "threading` build."
 msgstr ""
+":gh:`143880`: Fix data race in :func:`functools.partial` in the :term:`free "
+"threading` build."
 
 #: ../NEWS:4727
 msgid ""
@@ -11390,6 +11502,9 @@ msgid ""
 "<hmac.HMAC.block_size>` attribute is correctly copied by :meth:`HMAC.copy "
 "<hmac.HMAC.copy>`. Patch by Bénédikt Tran."
 msgstr ""
+":gh:`142451`: :mod:`hmac`: Ensure that the :attr:`HMAC.block_size <hmac.HMAC."
+"block_size>` attribute is correctly copied by :meth:`HMAC.copy <hmac.HMAC."
+"copy>`. Patch by Bénédikt Tran."
 
 #: ../NEWS:4863
 msgid ""
@@ -11850,6 +11965,8 @@ msgid ""
 ":gh:`133932`: Fix crash in the free threading build when clearing frames "
 "that hold tagged integers."
 msgstr ""
+":gh:`133932`: Fix crash in the free threading build when clearing frames "
+"that hold tagged integers."
 
 #: ../NEWS:5058
 msgid ""
@@ -11939,11 +12056,11 @@ msgstr ""
 
 #: ../NEWS:5099
 msgid "Python 3.14.2 final"
-msgstr ""
+msgstr "Python 3.14.2 final"
 
 #: ../NEWS:5101
 msgid "*Release date: 2025-12-05*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-12-05*"
 
 #: ../NEWS:5106
 msgid ""
@@ -11962,6 +12079,11 @@ msgid ""
 "swapping, out of memory (OOM) killed processes or containers, or even system "
 "crashes."
 msgstr ""
+":gh:`119452`: Fix a potential memory denial of service in the :mod:`http."
+"server` module. When a malicious user is connected to the CGI server on "
+"Windows, it could cause an arbitrary amount of memory to be allocated. This "
+"could have led to symptoms including a :exc:`MemoryError`, swapping, out of "
+"memory (OOM) killed processes or containers, or even system crashes."
 
 #: ../NEWS:5119
 msgid ""
@@ -11970,6 +12092,10 @@ msgid ""
 "using them can lead to incorrect result. They will be forbidden in future "
 "Python versions."
 msgstr ""
+":gh:`140797`: Revert changes to the undocumented :class:`!re.Scanner` class. "
+"Capturing groups are still allowed for backward compatibility, although "
+"using them can lead to incorrect result. They will be forbidden in future "
+"Python versions."
 
 #: ../NEWS:5124
 msgid ""
@@ -11980,6 +12106,12 @@ msgid ""
 "compatible with subprocesses that use new protocol (that is, subprocesses "
 "using Python 3.13.10, 3.14.1 and 3.15)."
 msgstr ""
+":gh:`142206`: The resource tracker in the :mod:`multiprocessing` module now "
+"uses the original communication protocol, as in Python 3.14.0 and below, by "
+"default. This avoids issues with upgrading Python while it is running. (Note "
+"that such 'in-place' upgrades are not tested.) The tracker remains "
+"compatible with subprocesses that use new protocol (that is, subprocesses "
+"using Python 3.13.10, 3.14.1 and 3.15)."
 
 #: ../NEWS:5131
 msgid ""
@@ -12031,11 +12163,11 @@ msgstr ""
 
 #: ../NEWS:5158
 msgid "Python 3.14.1 final"
-msgstr ""
+msgstr "Python 3.14.1 final"
 
 #: ../NEWS:5160
 msgid "*Release date: 2025-12-02*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-12-02*"
 
 #: ../NEWS:5165
 msgid ""
@@ -12946,6 +13078,10 @@ msgid ""
 "may not invoke the correct :meth:`~object.__init_subclass__` method in cases "
 "involving multiple inheritance. Patch by Brian Schubert."
 msgstr ""
+":gh:`138010`: Fix an issue where defining a class with an :func:`@warnings."
+"deprecated <warnings.deprecated>`-decorated base class may not invoke the "
+"correct :meth:`~object.__init_subclass__` method in cases involving multiple "
+"inheritance. Patch by Brian Schubert."
 
 #: ../NEWS:5543
 msgid ""
@@ -13277,6 +13413,9 @@ msgid ""
 "for :mod:`multiprocessing`, that implied "
 "that :class:`concurrent.futures.ThreadPoolExecutor` did not exist."
 msgstr ""
+":gh:`140578`: Remove outdated sencence in the documentation for :mod:"
+"`multiprocessing`, that implied that :class:`concurrent.futures."
+"ThreadPoolExecutor` did not exist."
 
 #: ../NEWS:5685
 msgid ""
@@ -13697,6 +13836,8 @@ msgid ""
 ":gh:`116738`: Make :mod:`cProfile` thread-safe on the :term:`free threaded "
 "<free threading>` build."
 msgstr ""
+":gh:`116738`: Make :mod:`cProfile` thread-safe on the :term:`free threaded "
+"<free threading>` build."
 
 #: ../NEWS:5880
 msgid ""
@@ -13906,15 +14047,15 @@ msgstr ""
 
 #: ../NEWS:5973
 msgid "Python 3.14.0 final"
-msgstr ""
+msgstr "Python 3.14.0 final"
 
 #: ../NEWS:5975
 msgid "*Release date: 2025-10-07*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-10-07*"
 
 #: ../NEWS:5980
 msgid ":gh:`124111`: Update macOS installer to use Tcl/Tk 8.6.17."
-msgstr ""
+msgstr ":gh:`124111`: Update macOS installer to use Tcl/Tk 8.6.17."
 
 #: ../NEWS:5982 ../NEWS:5987
 msgid ":gh:`139573`: Updated bundled version of OpenSSL to 3.0.18."
@@ -13966,11 +14107,11 @@ msgstr ":gh:`139312`: Upgrade bundled libexpat to 2.7.3"
 
 #: ../NEWS:6019
 msgid "Python 3.14.0 release candidate 3"
-msgstr ""
+msgstr "Python 3.14.0 release candidate 3"
 
 #: ../NEWS:6021
 msgid "*Release date: 2025-09-18*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-09-18*"
 
 #: ../NEWS:6026
 msgid ""
@@ -14224,11 +14365,11 @@ msgstr ""
 
 #: ../NEWS:6139
 msgid "Python 3.14.0 release candidate 2"
-msgstr ""
+msgstr "Python 3.14.0 release candidate 2"
 
 #: ../NEWS:6141
 msgid "*Release date: 2025-08-14*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-08-14*"
 
 #: ../NEWS:6146
 msgid ""
@@ -14400,11 +14541,11 @@ msgstr ":gh:`132339`: Add support for OpenSSL 3.5."
 
 #: ../NEWS:6239
 msgid "Python 3.14.0 release candidate 1"
-msgstr ""
+msgstr "Python 3.14.0 release candidate 1"
 
 #: ../NEWS:6241
 msgid "*Release date: 2025-07-22*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-07-22*"
 
 #: ../NEWS:6246
 msgid ""
@@ -14419,6 +14560,8 @@ msgid ""
 ":gh:`135661`: Fix parsing attributes with whitespaces around the ``=`` "
 "separator in :class:`html.parser.HTMLParser` according to the HTML5 standard."
 msgstr ""
+":gh:`135661`: Fix parsing attributes with whitespaces around the ``=`` "
+"separator in :class:`html.parser.HTMLParser` according to the HTML5 standard."
 
 #: ../NEWS:6256
 msgid ""
@@ -14667,11 +14810,11 @@ msgstr ""
 
 #: ../NEWS:6378
 msgid "Python 3.14.0 beta 4"
-msgstr ""
+msgstr "Python 3.14.0 beta 4"
 
 #: ../NEWS:6380
 msgid "*Release date: 2025-07-08*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-07-08*"
 
 #: ../NEWS:6385
 msgid ""
@@ -14681,13 +14824,15 @@ msgstr ""
 
 #: ../NEWS:6387
 msgid ":gh:`133600`: Backport file reorganization for Tools/wasm/wasi."
-msgstr ""
+msgstr ":gh:`133600`: Backport file reorganization for Tools/wasm/wasi."
 
 #: ../NEWS:6389
 msgid ""
 "This should make backporting future code changes easier. It also simplifies "
 "instructions around how to do WASI builds in the devguide."
 msgstr ""
+"This should make backporting future code changes easier. It also simplifies "
+"instructions around how to do WASI builds in the devguide."
 
 #: ../NEWS:6395
 msgid ""
@@ -14775,6 +14920,11 @@ msgid ""
 "foo= bar>`` produces two attributes: \"foo\" with value \"\" and \"bar\" "
 "with value None."
 msgstr ""
+"[Reverted in :gh:`136927`] Whitespaces between the ``=`` separator and "
+"attribute name or value are no longer ignored. E.g. ``<a foo =bar>`` "
+"produces two attributes \"foo\" and \"=bar\", both with value None; ``<a "
+"foo= bar>`` produces two attributes: \"foo\" with value \"\" and \"bar\" "
+"with value None."
 
 #: ../NEWS:6433
 msgid ""
@@ -14793,6 +14943,8 @@ msgid ""
 ":gh:`136286`: Fix pickling failures for protocols 0 and 1 for many objects "
 "realted to subinterpreters."
 msgstr ""
+":gh:`136286`: Fix pickling failures for protocols 0 and 1 for many objects "
+"realted to subinterpreters."
 
 #: ../NEWS:6444
 msgid ""
@@ -14847,6 +14999,10 @@ msgid ""
 "for that logger. Since the reversion, the behaviour should be as it was "
 "before 3.14.0b2."
 msgstr ""
+":gh:`91555`: An earlier change, which was introduced in 3.14.0b2, has been "
+"reverted. It disabled logging for a logger during handling of log messages "
+"for that logger. Since the reversion, the behaviour should be as it was "
+"before 3.14.0b2."
 
 #: ../NEWS:6467
 msgid ""
@@ -15034,6 +15190,7 @@ msgstr ""
 msgid ""
 ":gh:`136155`: EPUB builds are fixed by excluding non-XHTML-compatible tags."
 msgstr ""
+":gh:`136155`: EPUB builds are fixed by excluding non-XHTML-compatible tags."
 
 #: ../NEWS:6546
 msgid ":gh:`109700`: Fix memory error handling in :c:func:`PyDict_SetDefault`."
@@ -15126,11 +15283,11 @@ msgstr ""
 
 #: ../NEWS:6589
 msgid "Python 3.14.0 beta 3"
-msgstr ""
+msgstr "Python 3.14.0 beta 3"
 
 #: ../NEWS:6591
 msgid "*Release date: 2025-06-17*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-06-17*"
 
 #: ../NEWS:6596
 msgid ""
@@ -15246,6 +15403,9 @@ msgid ""
 "``.name``, ``.stem`` and other basename-based properties on Windows when "
 "working with a zipfile on disk."
 msgstr ""
+":gh:`135276`: Backported bugfixes in zipfile.Path from zipp 3.23. Fixed ``."
+"name``, ``.stem`` and other basename-based properties on Windows when "
+"working with a zipfile on disk."
 
 #: ../NEWS:6651
 msgid ""
@@ -15471,6 +15631,9 @@ msgid ""
 "created with object w/o __aiter__ method to the pre-3.13 behavior of raising "
 "a TypeError."
 msgstr ""
+":gh:`135171`: Reverts the behavior of async generator expressions when "
+"created with object w/o __aiter__ method to the pre-3.13 behavior of raising "
+"a TypeError."
 
 #: ../NEWS:6754
 msgid ""
@@ -15491,6 +15654,12 @@ msgid ""
 "``GET_ITER`` instruction back to the creation of the generator expression "
 "and adding an additional check to ``FOR_ITER``."
 msgstr ""
+":gh:`135171`: Reverts the behavior of generator expressions when created "
+"with a non-iterable to the pre-3.13 behavior of raising a TypeError. It is "
+"no longer possible to cause a crash in the debugger by altering the "
+"generator expression's local variables. This is achieved by moving the "
+"``GET_ITER`` instruction back to the creation of the generator expression "
+"and adding an additional check to ``FOR_ITER``."
 
 #: ../NEWS:6768
 msgid ""
@@ -15550,6 +15719,9 @@ msgid ""
 "brings the behavior of list comprehensions in line with other forms of "
 "iteration"
 msgstr ""
+":gh:`127682`: No longer call ``__iter__`` twice in list comprehensions. This "
+"brings the behavior of list comprehensions in line with other forms of "
+"iteration"
 
 #: ../NEWS:6801
 msgid ""
@@ -15624,6 +15796,8 @@ msgid ""
 ":gh:`134774`: Fix :c:macro:`Py_DEBUG` macro redefinition warnings on Windows "
 "debug builds. Patch by Chris Eibl."
 msgstr ""
+":gh:`134774`: Fix :c:macro:`Py_DEBUG` macro redefinition warnings on Windows "
+"debug builds. Patch by Chris Eibl."
 
 #: ../NEWS:6837
 msgid ""
@@ -15639,11 +15813,11 @@ msgstr ""
 
 #: ../NEWS:6844
 msgid "Python 3.14.0 beta 2"
-msgstr ""
+msgstr "Python 3.14.0 beta 2"
 
 #: ../NEWS:6846
 msgid "*Release date: 2025-05-26*"
-msgstr ""
+msgstr "*Veröffentlichungsdatum: 2025-05-26*"
 
 #: ../NEWS:6851
 msgid ""
@@ -16105,6 +16279,9 @@ msgid ""
 "to avoid deadlock or infinite recursion. [NOTE: This change has since been "
 "reverted.]"
 msgstr ""
+":gh:`91555`: Ignore log messages generated during handling of log messages, "
+"to avoid deadlock or infinite recursion. [NOTE: This change has since been "
+"reverted.]"
 
 #: ../NEWS:7046
 msgid ""
@@ -16981,6 +17158,8 @@ msgid ""
 ":gh:`132250`: Fixed the :exc:`SystemError` in :mod:`cProfile` when locating "
 "the actual C function of a method raises an exception."
 msgstr ""
+":gh:`132250`: Fixed the :exc:`SystemError` in :mod:`cProfile` when locating "
+"the actual C function of a method raises an exception."
 
 #: ../NEWS:7419
 msgid ""
@@ -17257,6 +17436,14 @@ msgid ""
 "context_aware_warnings <-X>` command-line option or by "
 "the :envvar:`PYTHON_CONTEXT_AWARE_WARNINGS` environment variable."
 msgstr ""
+":gh:`128384`: Make :class:`warnings.catch_warnings` use a context variable "
+"for holding the warning filtering state if the :data:`sys.flags."
+"context_aware_warnings` flag is set to true.  This makes using the context "
+"manager thread-safe in multi-threaded programs.  The flag is true by default "
+"in free-threaded builds and is otherwise false. The value of the flag can be "
+"overridden by the the :option:`-X context_aware_warnings <-X>` command-line "
+"option or by the :envvar:`PYTHON_CONTEXT_AWARE_WARNINGS` environment "
+"variable."
 
 #: ../NEWS:7535
 msgid ""
@@ -17997,6 +18184,10 @@ msgid ""
 "invocations to be indented in shell scripts without causing indentation "
 "errors. (Patch by Jon Crall and Steven Sun)"
 msgstr ""
+":gh:`103997`: String arguments passed to \"-c\" are now automatically "
+"dedented as if by :func:`textwrap.dedent`. This allows \"python -c\" "
+"invocations to be indented in shell scripts without causing indentation "
+"errors. (Patch by Jon Crall and Steven Sun)"
 
 #: ../NEWS:7855
 msgid ":gh:`89562`: Remove ``hostflags`` member from ``PySSLContext`` struct."
@@ -19595,6 +19786,8 @@ msgid ""
 ":gh:`97850`: Update the deprecation warning "
 "of :meth:`importlib.abc.Loader.load_module`."
 msgstr ""
+":gh:`97850`: Update the deprecation warning of :meth:`importlib.abc.Loader."
+"load_module`."
 
 #: ../NEWS:8561
 msgid ""
@@ -19719,6 +19912,8 @@ msgid ""
 ":gh:`125746`: Delay deprecated :meth:`zipimport.zipimporter.load_module` "
 "removal time to 3.15. Use :meth:`zipimport.zipimporter.exec_module` instead."
 msgstr ""
+":gh:`125746`: Delay deprecated :meth:`zipimport.zipimporter.load_module` "
+"removal time to 3.15. Use :meth:`zipimport.zipimporter.exec_module` instead."
 
 #: ../NEWS:8613
 msgid ""
@@ -24765,6 +24960,11 @@ msgid ""
 "does the same as ``LOAD_CONST`` but is more efficient for immortal objects. "
 "Removes ``RETURN_CONST``  instruction."
 msgstr ""
+":gh:`125837`: Adds :opcode:`LOAD_SMALL_INT` and :opcode:"
+"`LOAD_CONST_IMMORTAL` instructions. ``LOAD_SMALL_INT`` pushes a small "
+"integer equal to the ``oparg`` to the stack. ``LOAD_CONST_IMMORTAL`` does "
+"the same as ``LOAD_CONST`` but is more efficient for immortal objects. "
+"Removes ``RETURN_CONST``  instruction."
 
 #: ../NEWS:10788
 msgid ""
@@ -27376,6 +27576,8 @@ msgid ""
 ":gh:`120289`: Fixed the use-after-free issue in :mod:`cProfile` by "
 "disallowing ``disable()`` and ``clear()`` in external timers."
 msgstr ""
+":gh:`120289`: Fixed the use-after-free issue in :mod:`cProfile` by "
+"disallowing ``disable()`` and ``clear()`` in external timers."
 
 #: ../NEWS:11845
 msgid ""
@@ -35672,7 +35874,7 @@ msgstr ""
 
 #: ../NEWS:15339
 msgid "Deprecate :meth:`pathlib.PurePath.is_reserved`."
-msgstr ""
+msgstr "Deprecate :meth:`pathlib.PurePath.is_reserved`."
 
 #: ../NEWS:15341
 msgid ""
@@ -39790,6 +39992,9 @@ msgid ""
 "HAVE_PTHREAD_STUBS``. This allows for for pydebug builds to work under WASI "
 "which (currently) lacks thread support."
 msgstr ""
+":gh:`110455`: Guard ``assert(tstate->thread_id > 0)`` with ``#ifndef "
+"HAVE_PTHREAD_STUBS``. This allows for for pydebug builds to work under WASI "
+"which (currently) lacks thread support."
 
 #: ../NEWS:17070
 msgid ""
@@ -41694,6 +41899,9 @@ msgid ""
 "for removal in 3.15.  Its design is old and the web world has long since "
 "moved beyond CGI."
 msgstr ""
+":gh:`109096`: :class:`http.server.CGIHTTPRequestHandler` has been deprecated "
+"for removal in 3.15.  Its design is old and the web world has long since "
+"moved beyond CGI."
 
 #: ../NEWS:17839
 msgid ""
@@ -42657,6 +42865,8 @@ msgid ""
 ":gh:`106309`: Deprecate :func:`typing.no_type_check_decorator`. No major "
 "type checker ever added support for this decorator. Patch by Alex Waygood."
 msgstr ""
+":gh:`106309`: Deprecate :func:`typing.no_type_check_decorator`. No major "
+"type checker ever added support for this decorator. Patch by Alex Waygood."
 
 #: ../NEWS:18227
 msgid ""
@@ -42696,6 +42906,7 @@ msgstr ""
 msgid ""
 ":gh:`106152`: Added PY_THROW event hook for :mod:`cProfile` for generators"
 msgstr ""
+":gh:`106152`: Added PY_THROW event hook for :mod:`cProfile` for generators"
 
 #: ../NEWS:18242
 msgid ""
@@ -45409,6 +45620,9 @@ msgid ""
 "and :c:func:`PyWeakref_GET_OBJECT` functions: use the "
 "new :c:func:`PyWeakref_GetRef` function instead. Patch by Victor Stinner."
 msgstr ""
+":gh:`105927`: Deprecate the :c:func:`PyWeakref_GetObject` and :c:func:"
+"`PyWeakref_GET_OBJECT` functions: use the new :c:func:`PyWeakref_GetRef` "
+"function instead. Patch by Victor Stinner."
 
 #: ../NEWS:19355
 msgid ""
@@ -45416,6 +45630,9 @@ msgid ""
 "to :c:func:`PyWeakref_GetObject` but returns a :term:`strong reference`, or "
 "``NULL`` if the referent is no longer live. Patch by Victor Stinner."
 msgstr ""
+":gh:`105927`: Add :c:func:`PyWeakref_GetRef` function: similar to :c:func:"
+"`PyWeakref_GetObject` but returns a :term:`strong reference`, or ``NULL`` if "
+"the referent is no longer live. Patch by Victor Stinner."
 
 #: ../NEWS:19359
 msgid ""
@@ -45479,6 +45696,9 @@ msgid ""
 "which is just an alias to :c:func:`PyImport_ImportModule` since Python 3.3. "
 "Patch by Victor Stinner."
 msgstr ""
+":gh:`105396`: Deprecate the :c:func:`PyImport_ImportModuleNoBlock` function "
+"which is just an alias to :c:func:`PyImport_ImportModule` since Python 3.3. "
+"Patch by Victor Stinner."
 
 #: ../NEWS:19386
 msgid ""
@@ -45522,31 +45742,31 @@ msgstr ":gh:`105145`: Deprecate old Python initialization functions:"
 
 #: ../NEWS:19402
 msgid ":c:func:`PySys_ResetWarnOptions`"
-msgstr ""
+msgstr ":c:func:`PySys_ResetWarnOptions`"
 
 #: ../NEWS:19403
 msgid ":c:func:`Py_GetExecPrefix`"
-msgstr ""
+msgstr ":c:func:`Py_GetExecPrefix`"
 
 #: ../NEWS:19404
 msgid ":c:func:`Py_GetPath`"
-msgstr ""
+msgstr ":c:func:`Py_GetPath`"
 
 #: ../NEWS:19405
 msgid ":c:func:`Py_GetPrefix`"
-msgstr ""
+msgstr ":c:func:`Py_GetPrefix`"
 
 #: ../NEWS:19406
 msgid ":c:func:`Py_GetProgramFullPath`"
-msgstr ""
+msgstr ":c:func:`Py_GetProgramFullPath`"
 
 #: ../NEWS:19407
 msgid ":c:func:`Py_GetProgramName`"
-msgstr ""
+msgstr ":c:func:`Py_GetProgramName`"
 
 #: ../NEWS:19408
 msgid ":c:func:`Py_GetPythonHome`"
-msgstr ""
+msgstr ":c:func:`Py_GetPythonHome`"
 
 #: ../NEWS:19412
 msgid ""
@@ -46889,7 +47109,7 @@ msgstr ""
 
 #: ../NEWS:19975
 msgid ":gh:`103533`: Update :mod:`cProfile` to use PEP 669 API"
-msgstr ""
+msgstr ":gh:`103533`: Update :mod:`cProfile` to use PEP 669 API"
 
 #: ../NEWS:19977
 msgid ""
@@ -49488,6 +49708,10 @@ msgid ""
 "garbage in an output pointer when returning an error. Original patch by "
 "Sergey G. Brester."
 msgstr ""
+":gh:`100795`: Avoid potential unexpected ``freeaddrinfo`` call (double free) "
+"in :mod:`socket` when when a libc ``getaddrinfo()`` implementation leaves "
+"garbage in an output pointer when returning an error. Original patch by "
+"Sergey G. Brester."
 
 #: ../NEWS:21125
 msgid ""
@@ -64273,6 +64497,9 @@ msgid ""
 "with :c:func:`PyImport_ImportModule` in stdlib modules. Patch by Kumar "
 "Aditya."
 msgstr ""
+":issue:`45855`: Replaced deprecated usage of :c:func:"
+"`PyImport_ImportModuleNoBlock` with :c:func:`PyImport_ImportModule` in "
+"stdlib modules. Patch by Kumar Aditya."
 
 #: ../NEWS:27455
 msgid ""
@@ -66533,6 +66760,9 @@ msgid ""
 "API. It never worked since the :c:type:`!PyWeakReference` structure is "
 "opaque in the limited C API."
 msgstr ""
+":issue:`35134`: Exclude :c:func:`PyWeakref_GET_OBJECT` from the limited C "
+"API. It never worked since the :c:type:`!PyWeakReference` structure is "
+"opaque in the limited C API."
 
 #: ../NEWS:28409
 msgid ""
@@ -69349,6 +69579,9 @@ msgid ""
 "greater range of reserved filenames, including those with trailing spaces or "
 "colons."
 msgstr ""
+":issue:`27827`: :meth:`pathlib.PureWindowsPath.is_reserved` now identifies a "
+"greater range of reserved filenames, including those with trailing spaces or "
+"colons."
 
 #: ../NEWS:29573
 msgid ""
@@ -75007,6 +75240,8 @@ msgid ""
 ":issue:`42005`: Fix CLI of :mod:`cProfile` and :mod:`profile` to "
 "catch :exc:`BrokenPipeError`."
 msgstr ""
+":issue:`42005`: Fix CLI of :mod:`cProfile` and :mod:`profile` to catch :exc:"
+"`BrokenPipeError`."
 
 #: ../NEWS:31990
 msgid ""
@@ -76433,6 +76668,11 @@ msgid ""
 "delayed until after Python 2.7 EOL. Existing users should copy whatever "
 "classes they use into their code. Patch by Donghee Na and and Terry J. Reedy."
 msgstr ""
+":issue:`42299`: Removed the ``formatter`` module, which was deprecated in "
+"Python 3.4. It is somewhat obsolete, little used, and not tested. It was "
+"originally scheduled to be removed in Python 3.6, but such removals were "
+"delayed until after Python 2.7 EOL. Existing users should copy whatever "
+"classes they use into their code. Patch by Donghee Na and and Terry J. Reedy."
 
 #: ../NEWS:32653
 msgid ""
@@ -77291,6 +77531,13 @@ msgid ""
 "the :ref:`Python Path Configuration. <init-path-config>`. Patch by Victor "
 "Stinner."
 msgstr ""
+":issue:`42260`: :c:func:`Py_GetPath`, :c:func:`Py_GetPrefix`, :c:func:"
+"`Py_GetExecPrefix`, :c:func:`Py_GetProgramFullPath`, :c:func:"
+"`Py_GetPythonHome` and :c:func:`Py_GetProgramName` functions now return "
+"``NULL`` if called before :c:func:`Py_Initialize` (before Python is "
+"initialized). Use the new :ref:`Python Initialization Configuration API "
+"<init-config>` to get the :ref:`Python Path Configuration. <init-path-"
+"config>`. Patch by Victor Stinner."
 
 #: ../NEWS:33020
 msgid ""
@@ -77929,6 +78176,9 @@ msgid ""
 "writing the output file in the original directory when the program being "
 "profiled changes the working directory.  PR by Anthony Sottile."
 msgstr ""
+":issue:`40492`: Fix ``--outfile`` for :mod:`cProfile` / :mod:`profile` not "
+"writing the output file in the original directory when the program being "
+"profiled changes the working directory.  PR by Anthony Sottile."
 
 #: ../NEWS:33290
 msgid ""
@@ -91387,6 +91637,9 @@ msgid ""
 "program full path (:c:func:`Py_GetProgramFullPath`) rather than to the "
 "program name (:c:func:`Py_GetProgramName`)."
 msgstr ""
+":issue:`38234`: :c:func:`!Py_SetPath` now sets :data:`sys.executable` to the "
+"program full path (:c:func:`Py_GetProgramFullPath`) rather than to the "
+"program name (:c:func:`Py_GetProgramName`)."
 
 #: ../NEWS:38939
 msgid ""
@@ -107873,6 +108126,10 @@ msgid ""
 "``CALL_PROFILE`` special build: use the :func:`sys.setprofile` "
 "function, :mod:`cProfile` or :mod:`profile` to profile function calls."
 msgstr ""
+":issue:`28799`: Remove the ``PyEval_GetCallStats()`` function and deprecate "
+"the untested and undocumented ``sys.callstats()`` function. Remove the "
+"``CALL_PROFILE`` special build: use the :func:`sys.setprofile` function, :"
+"mod:`cProfile` or :mod:`profile` to profile function calls."
 
 #: ../NEWS:46685
 msgid ""

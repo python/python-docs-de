@@ -1,20 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-28 03:11+0000\n"
-"PO-Revision-Date: 2026-05-08 17:18+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:36+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -840,6 +838,9 @@ msgid ""
 "in :attr:`extensions_map`, falling back to :func:`mimetypes.guess_file_type` "
 "and then to ``'application/octet-stream'``."
 msgstr ""
+"Die Standardimplementierung sucht die Dateiendung in :attr:`extensions_map` "
+"und greift andernfalls auf :func:`mimetypes.guess_file_type` und dann auf "
+"``'application/octet-stream'`` zurück."
 
 #: ../../library/http.server.rst:482
 msgid "Add :func:`mimetypes.guess_file_type` as a fallback."
@@ -896,6 +897,10 @@ msgid ""
 "current directory and below. Note that mapping HTTP hierarchic structure to "
 "local directory structure is exactly as in :class:`SimpleHTTPRequestHandler`."
 msgstr ""
+"Diese Klasse dient dazu, entweder Dateien oder die Ausgabe von CGI-Skripten "
+"aus dem aktuellen Verzeichnis und darunter auszuliefern. Beachte, dass die "
+"Abbildung der hierarchischen HTTP-Struktur auf die lokale "
+"Verzeichnisstruktur genau wie bei :class:`SimpleHTTPRequestHandler` erfolgt."
 
 #: ../../library/http.server.rst:514
 msgid ""
@@ -903,6 +908,10 @@ msgid ""
 "redirects (HTTP code 302), because code 200 (script output follows) is sent "
 "prior to execution of the CGI script.  This pre-empts the status code."
 msgstr ""
+"Von der Klasse :class:`CGIHTTPRequestHandler` ausgeführte CGI-Skripte können "
+"keine Weiterleitungen (HTTP-Code 302) ausführen, weil Code 200 "
+"(Skriptausgabe folgt) vor der Ausführung des CGI-Skripts gesendet wird. Das "
+"nimmt den Statuscode vorweg."
 
 #: ../../library/http.server.rst:519
 msgid ""
@@ -911,6 +920,10 @@ msgid ""
 "the other common server configuration is to treat special extensions as "
 "denoting CGI scripts."
 msgstr ""
+"Die Klasse führt das CGI-Skript jedoch aus, statt es als Datei auszuliefern, "
+"wenn sie es für ein CGI-Skript hält. Es werden nur verzeichnisbasierte CGIs "
+"verwendet --- die andere übliche Serverkonfiguration besteht darin, "
+"bestimmte Endungen als Kennzeichen für CGI-Skripte zu behandeln."
 
 #: ../../library/http.server.rst:524
 msgid ""
@@ -919,20 +932,27 @@ msgid ""
 "CGI scripts and serve the output, instead of serving files, if the request "
 "leads to somewhere below the ``cgi_directories`` path."
 msgstr ""
+"Die Funktionen :func:`~SimpleHTTPRequestHandler.do_GET` und :func:"
+"`~SimpleHTTPRequestHandler.do_HEAD` sind so verändert, dass sie CGI-Skripte "
+"ausführen und deren Ausgabe ausliefern, statt Dateien auszuliefern, wenn die "
+"Anfrage zu einer Stelle unterhalb des Pfads ``cgi_directories`` führt."
 
 #: ../../library/http.server.rst:530
 msgid "The :class:`CGIHTTPRequestHandler` defines the following data member:"
 msgstr ""
+"Die Klasse :class:`CGIHTTPRequestHandler` definiert folgendes Datenattribut:"
 
 #: ../../library/http.server.rst:534
 msgid ""
 "This defaults to ``['/cgi-bin', '/htbin']`` and describes directories to "
 "treat as containing CGI scripts."
 msgstr ""
+"Standard ist ``['/cgi-bin', '/htbin']``. Es beschreibt Verzeichnisse, die "
+"als Verzeichnisse mit CGI-Skripten behandelt werden."
 
 #: ../../library/http.server.rst:537
 msgid "The :class:`CGIHTTPRequestHandler` defines the following method:"
-msgstr ""
+msgstr "Die Klasse :class:`CGIHTTPRequestHandler` definiert folgende Methode:"
 
 #: ../../library/http.server.rst:541
 msgid ""
@@ -940,12 +960,18 @@ msgid ""
 "scripts.  Error 501, \"Can only POST to CGI scripts\", is output when trying "
 "to POST to a non-CGI url."
 msgstr ""
+"Diese Methode bedient den Anfragetyp ``'POST'``, der nur für CGI-Skripte "
+"erlaubt ist. Beim Versuch, per POST an eine Nicht-CGI-URL zu senden, wird "
+"der Fehler 501 „Can only POST to CGI scripts“ ausgegeben."
 
 #: ../../library/http.server.rst:545
 msgid ""
 "Note that CGI scripts will be run with UID of user nobody, for security "
 "reasons.  Problems with the CGI script will be translated to error 403."
 msgstr ""
+"Beachte, dass CGI-Skripte aus Sicherheitsgründen mit der UID des Benutzers "
+"nobody ausgeführt werden. Probleme mit dem CGI-Skript werden in den Fehler "
+"403 übersetzt."
 
 #: ../../library/http.server.rst:550
 msgid ""
@@ -955,6 +981,11 @@ msgid ""
 "Retaining it could lead to further :ref:`security considerations "
 "<http.server-security>`."
 msgstr ""
+":class:`CGIHTTPRequestHandler` wird in 3.15 entfernt. CGI gilt seit weit "
+"über einem Jahrzehnt nicht mehr als guter Weg. Dieser Code wird seit einiger "
+"Zeit nicht mehr gepflegt und wird praktisch kaum noch verwendet. Ihn zu "
+"behalten, könnte weitere :ref:`Sicherheitsfragen <http.server-security>` "
+"aufwerfen."
 
 #: ../../library/http.server.rst:560
 msgid "Command-line interface"
@@ -1043,16 +1074,20 @@ msgid ""
 ":class:`CGIHTTPRequestHandler` can be enabled in the command line by passing "
 "the ``--cgi`` option::"
 msgstr ""
+":class:`CGIHTTPRequestHandler` lässt sich auf der Befehlszeile mit der "
+"Option ``--cgi`` aktivieren::"
 
 #: ../../library/http.server.rst:628
 msgid "python -m http.server --cgi"
-msgstr ""
+msgstr "python -m http.server --cgi"
 
 #: ../../library/http.server.rst:632
 msgid ""
 ":mod:`!http.server` command line ``--cgi`` support is being removed "
 "because :class:`CGIHTTPRequestHandler` is being removed."
 msgstr ""
+"Die Unterstützung von ``--cgi`` auf der Befehlszeile von :mod:`!http.server` "
+"wird entfernt, weil :class:`CGIHTTPRequestHandler` entfernt wird."
 
 #: ../../library/http.server.rst:637
 msgid ""
@@ -1060,6 +1095,9 @@ msgid ""
 "intended for use by untrusted clients and may be vulnerable to exploitation. "
 "Always use within a secure environment."
 msgstr ""
+":class:`CGIHTTPRequestHandler` und die Befehlszeilenoption ``--cgi`` sind "
+"nicht für die Verwendung durch nicht vertrauenswürdige Clients gedacht und "
+"können angreifbar sein. Verwende sie immer in einer sicheren Umgebung."
 
 #: ../../library/http.server.rst:643
 msgid "Specifies a TLS certificate chain for HTTPS connections:"

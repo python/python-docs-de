@@ -1,22 +1,20 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # Rafael Fontenelle <rffontenelle@gmail.com>, 2026
 # Jyst Breisgau, 2026
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-26 03:10+0000\n"
-"PO-Revision-Date: 2026-05-08 17:18+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:36+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -124,7 +122,7 @@ msgstr ""
 
 #: ../../library/re.rst:61
 msgid "Regular Expression Syntax"
-msgstr ""
+msgstr "Syntax regulärer Ausdrücke"
 
 #: ../../library/re.rst:63
 msgid ""
@@ -442,6 +440,15 @@ msgid ""
 "backtracking and then the final 2 ``'a'``\\ s are matched by the final "
 "``aa`` in the pattern. ``x{m,n}+`` is equivalent to ``(?>x{m,n})``."
 msgstr ""
+"Der entstehende RE passt auf *m* bis *n* Wiederholungen des vorangehenden "
+"RE, und zwar auf so viele wie möglich, *ohne* Punkte zum Zurückgehen "
+"anzulegen. Das ist die besitzergreifende Fassung des obigen Quantors. Bei "
+"der Zeichenkette ``'aaaaaa'`` aus sechs Zeichen versucht ``a{3,5}+aa`` zum "
+"Beispiel, 5 ``'a'``-Zeichen abzudecken. Da es dann noch 2 weitere ``'a'`` "
+"braucht, bräuchte es mehr Zeichen als vorhanden und scheitert daher. ``a{3,5}"
+"aa`` passt dagegen: ``a{3,5}`` erfasst erst 5, nach dem Zurückgehen 4 "
+"``'a'``, und die beiden letzten ``'a'`` werden vom abschließenden ``aa`` im "
+"Muster erfasst. ``x{m,n}+`` entspricht ``(?>x{m,n})``."
 
 #: ../../library/re.rst:272
 msgid "``\\``"
@@ -1595,6 +1602,8 @@ msgid ""
 "def myfunc(text, flag=re.NOFLAG):\n"
 "    return re.match(text, flag)"
 msgstr ""
+"def myfunc(text, flag=re.NOFLAG):\n"
+"    return re.match(text, flag)"
 
 #: ../../library/re.rst:1016
 msgid ""
@@ -1683,6 +1692,10 @@ msgid ""
 "its :func:`~Pattern.match`, :func:`~Pattern.search` and other methods, "
 "described below."
 msgstr ""
+"Kompiliert ein Muster eines regulären Ausdrucks zu einem :ref:`Objekt eines "
+"regulären Ausdrucks <re-objects>`, mit dem sich über seine Methoden :func:"
+"`~Pattern.match`, :func:`~Pattern.search` und die weiteren unten "
+"beschriebenen Methoden abgleichen lässt."
 
 #: ../../library/re.rst:1068 ../../library/re.rst:1100
 #: ../../library/re.rst:1118 ../../library/re.rst:1129
@@ -1707,6 +1720,8 @@ msgid ""
 "prog = re.compile(pattern)\n"
 "result = prog.match(string)"
 msgstr ""
+"prog = re.compile(pattern)\n"
+"result = prog.match(string)"
 
 #: ../../library/re.rst:1077
 msgid "is equivalent to ::"
@@ -1714,7 +1729,7 @@ msgstr "entspricht ::"
 
 #: ../../library/re.rst:1079
 msgid "result = re.match(pattern, string)"
-msgstr ""
+msgstr "result = re.match(pattern, string)"
 
 #: ../../library/re.rst:1081
 msgid ""
@@ -1769,6 +1784,8 @@ msgid ""
 "Note that even in :const:`MULTILINE` mode, :func:`re.match` will only match "
 "at the beginning of the string and not at the beginning of each line."
 msgstr ""
+"Beachte, dass :func:`re.match` selbst im :const:`MULTILINE`-Modus nur am "
+"Anfang der Zeichenkette passt und nicht am Anfang jeder Zeile."
 
 #: ../../library/re.rst:1115
 msgid ""
@@ -2241,7 +2258,7 @@ msgstr ""
 
 #: ../../library/re.rst:1407
 msgid "Regular Expression Objects"
-msgstr ""
+msgstr "Objekte regulärer Ausdrücke"
 
 #: ../../library/re.rst:1411
 msgid "Compiled regular expression object returned by :func:`re.compile`."
@@ -2352,6 +2369,12 @@ msgid ""
 "\"dog\".\n"
 "<re.Match object; span=(1, 2), match='o'>"
 msgstr ""
+">>> pattern = re.compile(\"o\")\n"
+">>> pattern.match(\"dog\")      # No match as \"o\" is not at the start of "
+"\"dog\".\n"
+">>> pattern.match(\"dog\", 1)   # Match as \"o\" is the 2nd character of "
+"\"dog\".\n"
+"<re.Match object; span=(1, 2), match='o'>"
 
 #: ../../library/re.rst:1461
 msgid ""
@@ -2465,7 +2488,7 @@ msgstr ""
 
 #: ../../library/re.rst:1544
 msgid "Match Objects"
-msgstr ""
+msgstr "Match-Objekte"
 
 #: ../../library/re.rst:1546
 msgid ""
@@ -2485,6 +2508,9 @@ msgid ""
 "if match:\n"
 "    process(match)"
 msgstr ""
+"match = re.search(pattern, string)\n"
+"if match:\n"
+"    process(match)"
 
 #: ../../library/re.rst:1557
 msgid "Match object returned by successful ``match``\\ es and ``search``\\ es."
@@ -2563,6 +2589,15 @@ msgid ""
 ">>> m.group(1, 2)    # Multiple arguments give us a tuple.\n"
 "('Isaac', 'Newton')"
 msgstr ""
+">>> m = re.match(r\"(\\w+) (\\w+)\", \"Isaac Newton, physicist\")\n"
+">>> m.group(0)       # The entire match\n"
+"'Isaac Newton'\n"
+">>> m.group(1)       # The first parenthesized subgroup.\n"
+"'Isaac'\n"
+">>> m.group(2)       # The second parenthesized subgroup.\n"
+"'Newton'\n"
+">>> m.group(1, 2)    # Multiple arguments give us a tuple.\n"
+"('Isaac', 'Newton')"
 
 #: ../../library/re.rst:1603
 msgid ""
@@ -2589,6 +2624,12 @@ msgid ""
 ">>> m.group('last_name')\n"
 "'Reynolds'"
 msgstr ""
+">>> m = re.match(r\"(?P<first_name>\\w+) (?P<last_name>\\w+)\", \"Malcolm "
+"Reynolds\")\n"
+">>> m.group('first_name')\n"
+"'Malcolm'\n"
+">>> m.group('last_name')\n"
+"'Reynolds'"
 
 #: ../../library/re.rst:1616
 msgid "Named groups can also be referred to by their index::"
@@ -2601,6 +2642,10 @@ msgid ""
 ">>> m.group(2)\n"
 "'Reynolds'"
 msgstr ""
+">>> m.group(1)\n"
+"'Malcolm'\n"
+">>> m.group(2)\n"
+"'Reynolds'"
 
 #: ../../library/re.rst:1623
 msgid "If a group matches multiple times, only the last match is accessible::"
@@ -2612,6 +2657,9 @@ msgid ""
 ">>> m.group(1)                        # Returns only the last match.\n"
 "'c3'"
 msgstr ""
+">>> m = re.match(r\"(..)+\", \"a1b2c3\")  # Matches 3 times.\n"
+">>> m.group(1)                        # Returns only the last match.\n"
+"'c3'"
 
 #: ../../library/re.rst:1632
 msgid ""
@@ -2631,6 +2679,13 @@ msgid ""
 ">>> m[2]       # The second parenthesized subgroup.\n"
 "'Newton'"
 msgstr ""
+">>> m = re.match(r\"(\\w+) (\\w+)\", \"Isaac Newton, physicist\")\n"
+">>> m[0]       # The entire match\n"
+"'Isaac Newton'\n"
+">>> m[1]       # The first parenthesized subgroup.\n"
+"'Isaac'\n"
+">>> m[2]       # The second parenthesized subgroup.\n"
+"'Newton'"
 
 #: ../../library/re.rst:1643
 msgid "Named groups are supported as well::"
@@ -2645,6 +2700,12 @@ msgid ""
 ">>> m['last_name']\n"
 "'Newton'"
 msgstr ""
+">>> m = re.match(r\"(?P<first_name>\\w+) (?P<last_name>\\w+)\", \"Isaac "
+"Newton\")\n"
+">>> m['first_name']\n"
+"'Isaac'\n"
+">>> m['last_name']\n"
+"'Newton'"
 
 #: ../../library/re.rst:1656
 msgid ""
@@ -2667,6 +2728,9 @@ msgid ""
 ">>> m.groups()\n"
 "('24', '1632')"
 msgstr ""
+">>> m = re.match(r\"(\\d+)\\.(\\d+)\", \"24.1632\")\n"
+">>> m.groups()\n"
+"('24', '1632')"
 
 #: ../../library/re.rst:1666
 msgid ""
@@ -2686,6 +2750,11 @@ msgid ""
 ">>> m.groups('0')   # Now, the second group defaults to '0'.\n"
 "('24', '0')"
 msgstr ""
+">>> m = re.match(r\"(\\d+)\\.?(\\d+)?\", \"24\")\n"
+">>> m.groups()      # Second group defaults to None.\n"
+"('24', None)\n"
+">>> m.groups('0')   # Now, the second group defaults to '0'.\n"
+"('24', '0')"
 
 #: ../../library/re.rst:1679
 msgid ""
@@ -2705,6 +2774,10 @@ msgid ""
 ">>> m.groupdict()\n"
 "{'first_name': 'Malcolm', 'last_name': 'Reynolds'}"
 msgstr ""
+">>> m = re.match(r\"(?P<first_name>\\w+) (?P<last_name>\\w+)\", \"Malcolm "
+"Reynolds\")\n"
+">>> m.groupdict()\n"
+"{'first_name': 'Malcolm', 'last_name': 'Reynolds'}"
 
 #: ../../library/re.rst:1691
 msgid ""
@@ -2836,11 +2909,11 @@ msgstr ""
 
 #: ../../library/re.rst:1767
 msgid "Regular Expression Examples"
-msgstr ""
+msgstr "Beispiele für reguläre Ausdrücke"
 
 #: ../../library/re.rst:1771
 msgid "Checking for a Pair"
-msgstr ""
+msgstr "Auf ein Paar prüfen"
 
 #: ../../library/re.rst:1773
 msgid ""
@@ -2890,6 +2963,13 @@ msgid ""
 ">>> displaymatch(valid.match(\"727ak\"))  # Valid.\n"
 "\"<Match: '727ak', groups=()>\""
 msgstr ""
+">>> valid = re.compile(r\"^[a2-9tjqk]{5}$\")\n"
+">>> displaymatch(valid.match(\"akt5q\"))  # Valid.\n"
+"\"<Match: 'akt5q', groups=()>\"\n"
+">>> displaymatch(valid.match(\"akt5e\"))  # Invalid.\n"
+">>> displaymatch(valid.match(\"akt\"))    # Invalid.\n"
+">>> displaymatch(valid.match(\"727ak\"))  # Valid.\n"
+"\"<Match: '727ak', groups=()>\""
 
 #: ../../library/re.rst:1796
 msgid ""
@@ -2910,6 +2990,12 @@ msgid ""
 ">>> displaymatch(pair.match(\"354aa\"))     # Pair of aces.\n"
 "\"<Match: '354aa', groups=('a',)>\""
 msgstr ""
+">>> pair = re.compile(r\".*(.).*\\1\")\n"
+">>> displaymatch(pair.match(\"717ak\"))     # Pair of 7s.\n"
+"\"<Match: '717', groups=('7',)>\"\n"
+">>> displaymatch(pair.match(\"718ak\"))     # No pairs.\n"
+">>> displaymatch(pair.match(\"354aa\"))     # Pair of aces.\n"
+"\"<Match: '354aa', groups=('a',)>\""
 
 #: ../../library/re.rst:1806
 msgid ""
@@ -2936,6 +3022,20 @@ msgid ""
 ">>> pair.match(\"354aa\").group(1)\n"
 "'a'"
 msgstr ""
+">>> pair = re.compile(r\".*(.).*\\1\")\n"
+">>> pair.match(\"717ak\").group(1)\n"
+"'7'\n"
+"\n"
+"# Error because re.match() returns None, which doesn't have a group() "
+"method:\n"
+">>> pair.match(\"718ak\").group(1)\n"
+"Traceback (most recent call last):\n"
+"  File \"<pyshell#23>\", line 1, in <module>\n"
+"    re.match(r\".*(.).*\\1\", \"718ak\").group(1)\n"
+"AttributeError: 'NoneType' object has no attribute 'group'\n"
+"\n"
+">>> pair.match(\"354aa\").group(1)\n"
+"'a'"
 
 #: ../../library/re.rst:1825
 msgid "Simulating scanf()"
@@ -3034,6 +3134,7 @@ msgstr "``[-+]?(0[xX])?[\\dA-Fa-f]+``"
 #: ../../library/re.rst:1857
 msgid "To extract the filename and numbers from a string like ::"
 msgstr ""
+"Um Dateinamen und Zahlen aus einer Zeichenkette wie dieser zu gewinnen ::"
 
 #: ../../library/re.rst:1859
 msgid "/usr/sbin/sendmail - 0 errors, 4 warnings"
@@ -3041,7 +3142,7 @@ msgstr "/usr/sbin/sendmail - 0 errors, 4 warnings"
 
 #: ../../library/re.rst:1861
 msgid "you would use a :c:func:`!scanf` format like ::"
-msgstr ""
+msgstr "würdest du ein :c:func:`!scanf`-Format wie dieses verwenden ::"
 
 #: ../../library/re.rst:1863
 msgid "%s - %d errors, %d warnings"
@@ -3049,7 +3150,7 @@ msgstr "%s - %d errors, %d warnings"
 
 #: ../../library/re.rst:1865
 msgid "The equivalent regular expression would be ::"
-msgstr ""
+msgstr "Der entsprechende reguläre Ausdruck wäre ::"
 
 #: ../../library/re.rst:1867
 msgid "(\\S+) - (\\d+) errors, (\\d+) warnings"
@@ -3057,7 +3158,7 @@ msgstr "(\\S+) - (\\d+) errors, (\\d+) warnings"
 
 #: ../../library/re.rst:1873
 msgid "search() vs. match()"
-msgstr ""
+msgstr "search() gegenüber match()"
 
 #: ../../library/re.rst:1877
 msgid ""
@@ -3068,7 +3169,7 @@ msgstr ""
 
 #: ../../library/re.rst:1879
 msgid ":func:`re.match` checks for a match only at the beginning of the string"
-msgstr ""
+msgstr ":func:`re.match` sucht eine Fundstelle nur am Anfang der Zeichenkette"
 
 #: ../../library/re.rst:1880
 msgid ""
@@ -3091,6 +3192,12 @@ msgid ""
 "<re.Match object; span=(0, 6), match='python'>\n"
 ">>> re.fullmatch(\"r.*n\", \"python\") # No match"
 msgstr ""
+">>> re.match(\"c\", \"abcdef\")    # No match\n"
+">>> re.search(\"c\", \"abcdef\")   # Match\n"
+"<re.Match object; span=(2, 3), match='c'>\n"
+">>> re.fullmatch(\"p.*n\", \"python\") # Match\n"
+"<re.Match object; span=(0, 6), match='python'>\n"
+">>> re.fullmatch(\"r.*n\", \"python\") # No match"
 
 #: ../../library/re.rst:1894
 msgid ""
@@ -3107,6 +3214,10 @@ msgid ""
 ">>> re.search(\"^a\", \"abcdef\")  # Match\n"
 "<re.Match object; span=(0, 1), match='a'>"
 msgstr ""
+">>> re.match(\"c\", \"abcdef\")    # No match\n"
+">>> re.search(\"^c\", \"abcdef\")  # No match\n"
+">>> re.search(\"^a\", \"abcdef\")  # Match\n"
+"<re.Match object; span=(0, 1), match='a'>"
 
 #: ../../library/re.rst:1902
 msgid ""
@@ -3115,6 +3226,9 @@ msgid ""
 "expression beginning with ``'^'`` will match at the beginning of each "
 "line. ::"
 msgstr ""
+"Beachte allerdings, dass :func:`match` im :const:`MULTILINE`-Modus nur am "
+"Anfang der Zeichenkette passt, während :func:`search` mit einem regulären "
+"Ausdruck, der mit ``'^'`` beginnt, am Anfang jeder Zeile passt. ::"
 
 #: ../../library/re.rst:1906
 msgid ""
@@ -3122,10 +3236,13 @@ msgid ""
 ">>> re.search(\"^X\", \"A\\nB\\nX\", re.MULTILINE)  # Match\n"
 "<re.Match object; span=(4, 5), match='X'>"
 msgstr ""
+">>> re.match(\"X\", \"A\\nB\\nX\", re.MULTILINE)  # No match\n"
+">>> re.search(\"^X\", \"A\\nB\\nX\", re.MULTILINE)  # Match\n"
+"<re.Match object; span=(4, 5), match='X'>"
 
 #: ../../library/re.rst:1912
 msgid "Making a Phonebook"
-msgstr ""
+msgstr "Ein Telefonbuch erstellen"
 
 #: ../../library/re.rst:1914
 msgid ""
@@ -3241,7 +3358,7 @@ msgstr ""
 
 #: ../../library/re.rst:1973
 msgid "Text Munging"
-msgstr ""
+msgstr "Text verwursten"
 
 #: ../../library/re.rst:1975
 msgid ""
@@ -3282,7 +3399,7 @@ msgstr ""
 
 #: ../../library/re.rst:1993
 msgid "Finding all Adverbs"
-msgstr ""
+msgstr "Alle Adverbien finden"
 
 #: ../../library/re.rst:1995
 msgid ""
@@ -3307,7 +3424,7 @@ msgstr ""
 
 #: ../../library/re.rst:2006
 msgid "Finding all Adverbs and their Positions"
-msgstr ""
+msgstr "Alle Adverbien und ihre Stellen finden"
 
 #: ../../library/re.rst:2008
 msgid ""
@@ -3339,7 +3456,7 @@ msgstr ""
 
 #: ../../library/re.rst:2022
 msgid "Raw String Notation"
-msgstr ""
+msgstr "Raw-String-Schreibweise"
 
 #: ../../library/re.rst:2024
 msgid ""
@@ -3360,6 +3477,10 @@ msgid ""
 ">>> re.match(\"\\\\W(.)\\\\1\\\\W\", \" ff \")\n"
 "<re.Match object; span=(0, 4), match=' ff '>"
 msgstr ""
+">>> re.match(r\"\\W(.)\\1\\W\", \" ff \")\n"
+"<re.Match object; span=(0, 4), match=' ff '>\n"
+">>> re.match(\"\\\\W(.)\\\\1\\\\W\", \" ff \")\n"
+"<re.Match object; span=(0, 4), match=' ff '>"
 
 #: ../../library/re.rst:2034
 msgid ""
@@ -3380,10 +3501,14 @@ msgid ""
 ">>> re.match(\"\\\\\\\\\", r\"\\\\\")\n"
 "<re.Match object; span=(0, 1), match='\\\\'>"
 msgstr ""
+">>> re.match(r\"\\\\\", r\"\\\\\")\n"
+"<re.Match object; span=(0, 1), match='\\\\'>\n"
+">>> re.match(\"\\\\\\\\\", r\"\\\\\")\n"
+"<re.Match object; span=(0, 1), match='\\\\'>"
 
 #: ../../library/re.rst:2046
 msgid "Writing a Tokenizer"
-msgstr ""
+msgstr "Einen Tokenizer schreiben"
 
 #: ../../library/re.rst:2048
 msgid ""

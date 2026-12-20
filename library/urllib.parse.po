@@ -1,21 +1,20 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # Jyst Breisgau, 2026
 # python-doc bot, 2026
+# Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-28 03:11+0000\n"
-"PO-Revision-Date: 2026-05-08 17:18+0000\n"
-"Last-Translator: python-doc bot, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:40+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -116,12 +115,20 @@ msgid ""
 "to the general structure of a URL: ``scheme://netloc/path?query#fragment``. "
 "Each tuple item is a string, possibly empty."
 msgstr ""
+"Zerlegt eine URL in fünf Bestandteile und gibt ein :term:`benanntes Tupel "
+"<named tuple>` mit 5 Elementen zurück, :class:`SplitResult` oder :class:"
+"`SplitResultBytes`. Das entspricht der allgemeinen Struktur einer URL: "
+"``scheme://netloc/path?query#fragment``. Jedes Tupel-Element ist ein String, "
+"der auch leer sein kann."
 
 #: ../../library/urllib.parse.rst:61
 msgid ""
 "The delimiters as shown above are not part of the result, except for a "
 "leading slash in the *path* component, which is retained if present."
 msgstr ""
+"Die oben gezeigten Trennzeichen gehören nicht zum Ergebnis, mit Ausnahme "
+"eines führenden Schrägstrichs im Bestandteil *path*, der erhalten bleibt, "
+"falls vorhanden."
 
 #: ../../library/urllib.parse.rst:64
 msgid ""
@@ -164,6 +171,26 @@ msgid ""
 ">>> o._replace(fragment=\"\").geturl()\n"
 "'http://docs.python.org:80/3/library/urllib.parse.html?highlight=params'"
 msgstr ""
+">>> from urllib.parse import urlsplit\n"
+">>> urlsplit(\"scheme://netloc/path?query#fragment\")\n"
+"SplitResult(scheme='scheme', netloc='netloc', path='/path',\n"
+"            query='query', fragment='fragment')\n"
+">>> o = urlsplit(\"http://docs.python.org:80/3/library/urllib.parse.html?\"\n"
+"...              \"highlight=params#url-parsing\")\n"
+">>> o\n"
+"SplitResult(scheme='http', netloc='docs.python.org:80',\n"
+"            path='/3/library/urllib.parse.html',\n"
+"            query='highlight=params', fragment='url-parsing')\n"
+">>> o.scheme\n"
+"'http'\n"
+">>> o.netloc\n"
+"'docs.python.org:80'\n"
+">>> o.hostname\n"
+"'docs.python.org'\n"
+">>> o.port\n"
+"80\n"
+">>> o._replace(fragment=\"\").geturl()\n"
+"'http://docs.python.org:80/3/library/urllib.parse.html?highlight=params'"
 
 #: ../../library/urllib.parse.rst:96
 msgid ""
@@ -191,6 +218,17 @@ msgid ""
 "SplitResult(scheme='', netloc='', path='help/Python.html',\n"
 "            query='', fragment='')"
 msgstr ""
+">>> from urllib.parse import urlsplit\n"
+">>> urlsplit('//www.cwi.nl:80/%7Eguido/Python.html')\n"
+"SplitResult(scheme='', netloc='www.cwi.nl:80', path='/%7Eguido/Python."
+"html',\n"
+"            query='', fragment='')\n"
+">>> urlsplit('www.cwi.nl/%7Eguido/Python.html')\n"
+"SplitResult(scheme='', netloc='', path='www.cwi.nl/%7Eguido/Python.html',\n"
+"            query='', fragment='')\n"
+">>> urlsplit('help/Python.html')\n"
+"SplitResult(scheme='', netloc='', path='help/Python.html',\n"
+"            query='', fragment='')"
 
 #: ../../library/urllib.parse.rst:115
 msgid ""
@@ -199,6 +237,10 @@ msgid ""
 "as *urlstring*, except that the default value ``''`` is always allowed, and "
 "is automatically converted to ``b''`` if appropriate."
 msgstr ""
+"Das Argument *scheme* gibt das Standard-Adressierungsschema an, das nur "
+"verwendet wird, wenn die URL keines angibt. Es sollte denselben Typ (Text "
+"oder Bytes) wie *urlstring* haben, wobei der Standardwert ``''`` immer "
+"erlaubt ist und bei Bedarf automatisch in ``b''`` umgewandelt wird."
 
 #: ../../library/urllib.parse.rst:120
 msgid ""
@@ -207,6 +249,10 @@ msgid ""
 "query component, and :attr:`fragment` is set to the empty string in the "
 "return value."
 msgstr ""
+"Ist das Argument *allow_fragments* falsch, werden Fragmentbezeichner nicht "
+"erkannt. Stattdessen werden sie als Teil des Pfad-, Parameter- oder Query-"
+"Bestandteils geparst, und :attr:`fragment` wird im Rückgabewert auf den "
+"leeren String gesetzt."
 
 #: ../../library/urllib.parse.rst:125
 msgid ""
@@ -247,7 +293,7 @@ msgstr "Angabe des URL-Schemas"
 
 #: ../../library/urllib.parse.rst:131
 msgid "*scheme* parameter"
-msgstr ""
+msgstr "Parameter *scheme*"
 
 #: ../../library/urllib.parse.rst:133
 msgid ":attr:`netloc`"
@@ -445,6 +491,8 @@ msgid ""
 "Out-of-range port numbers now raise :exc:`ValueError`, instead of "
 "returning :const:`None`."
 msgstr ""
+"Portnummern außerhalb des gültigen Bereichs lösen jetzt :exc:`ValueError` "
+"aus, statt :const:`None` zurückzugeben."
 
 #: ../../library/urllib.parse.rst:201
 msgid ""
@@ -592,6 +640,11 @@ msgid ""
 "unnecessary delimiters (for example, a ``?`` with an empty query; the RFC "
 "states that these are equivalent)."
 msgstr ""
+"Setzt eine URL aus einem Tupel zusammen, wie es ``urlsplit()`` zurückgibt. "
+"Das Argument *parts* kann ein beliebiges Iterable mit fünf Elementen sein. "
+"Das kann zu einer leicht abweichenden, aber gleichwertigen URL führen, wenn "
+"die ursprünglich geparste URL unnötige Trennzeichen hatte (zum Beispiel ein "
+"``?`` mit leerer Query, die RFC besagt, dass diese gleichwertig sind)."
 
 #: ../../library/urllib.parse.rst:318
 msgid ""
@@ -632,6 +685,12 @@ msgid ""
 "was parsed originally had unnecessary delimiters (for example, a ? with an "
 "empty query; the RFC states that these are equivalent)."
 msgstr ""
+"Fügt die Elemente eines Tupels, wie es :func:`urlparse` zurückgibt, zu einer "
+"vollständigen URL als String zusammen. Das Argument *parts* kann ein "
+"beliebiges Iterable mit sechs Elementen sein. Das kann zu einer leicht "
+"abweichenden, aber gleichwertigen URL führen, wenn die ursprünglich geparste "
+"URL unnötige Trennzeichen hatte (zum Beispiel ein ? mit leerer Query, die "
+"RFC besagt, dass diese gleichwertig sind)."
 
 #: ../../library/urllib.parse.rst:343
 msgid ""
@@ -707,6 +766,10 @@ msgid ""
 "string.  If there is no fragment identifier in *url*, return *url* "
 "unmodified and an empty string."
 msgstr ""
+"Enthält *url* einen Fragmentbezeichner, wird eine veränderte Version von "
+"*url* ohne Fragmentbezeichner zurückgegeben und der Fragmentbezeichner als "
+"eigener String. Enthält *url* keinen Fragmentbezeichner, werden *url* "
+"unverändert und ein leerer String zurückgegeben."
 
 #: ../../library/urllib.parse.rst:391
 msgid ""
@@ -773,6 +836,9 @@ msgid ""
 "some component parts as empty strings. Or components may contain more than "
 "perhaps they should."
 msgstr ""
+"Statt bei ungewöhnlichen Eingaben eine Ausnahme auszulösen, geben sie "
+"womöglich einige Bestandteile als leere Strings zurück. Oder Bestandteile "
+"enthalten mehr, als sie vielleicht sollten."
 
 #: ../../library/urllib.parse.rst:430
 msgid ""
@@ -926,6 +992,11 @@ msgid ""
 "case and empty components may be dropped. Specifically, empty parameters, "
 "queries, and fragment identifiers will be removed."
 msgstr ""
+"Gibt die wieder zusammengesetzte Version der ursprünglichen URL als String "
+"zurück. Sie kann sich von der ursprünglichen URL unterscheiden, da das "
+"Schema in Kleinbuchstaben normalisiert und leere Bestandteile weggelassen "
+"werden können. Insbesondere werden leere Parameter, Queries und "
+"Fragmentbezeichner entfernt."
 
 #: ../../library/urllib.parse.rst:506
 msgid ""

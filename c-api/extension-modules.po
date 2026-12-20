@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-15 09:12+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:40+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -28,6 +30,11 @@ msgid ""
 "process (for example, it is compiled with compatible compiler settings), and "
 "which exports an :ref:`initialization function <extension-export-hook>`."
 msgstr ""
+"Eine C-Erweiterung für CPython ist eine Shared Library (zum Beispiel eine ``."
+"so``-Datei unter Linux, eine ``.pyd``-DLL unter Windows), die in den Python-"
+"Prozess geladen werden kann (zum Beispiel, weil sie mit kompatiblen Compiler-"
+"Einstellungen kompiliert ist) und die eine :ref:`Initialisierungsfunktion "
+"<extension-export-hook>` exportiert."
 
 #: ../../c-api/extension-modules.rst:13
 msgid ""
@@ -61,6 +68,9 @@ msgid ""
 "initialized using :c:func:`PyModuleDef_Init`. This allows splitting the "
 "creation process into several phases:"
 msgstr ""
+"Normalerweise gibt die Initialisierungsfunktion eine mit :c:func:"
+"`PyModuleDef_Init` initialisierte Moduldefinition zurück. Dadurch lässt sich "
+"der Erzeugungsvorgang in mehrere Phasen aufteilen:"
 
 #: ../../c-api/extension-modules.rst:30
 msgid ""
@@ -68,6 +78,9 @@ msgid ""
 "capabilities the module supports, and it can adjust the environment or "
 "refuse loading an incompatible extension."
 msgstr ""
+"Bevor nennenswerter Code ausgeführt wird, kann Python feststellen, welche "
+"Fähigkeiten das Modul unterstützt, und die Umgebung anpassen oder das Laden "
+"einer inkompatiblen Erweiterung verweigern."
 
 #: ../../c-api/extension-modules.rst:33
 msgid ""
@@ -75,12 +88,18 @@ msgid ""
 "equivalent of :py:meth:`object.__new__` for classes. It also sets initial "
 "attributes like :attr:`~module.__package__` and :attr:`~module.__loader__`."
 msgstr ""
+"Standardmäßig erzeugt Python selbst das Modulobjekt -- es tut also das "
+"Gegenstück zu :py:meth:`object.__new__` bei Klassen. Es setzt außerdem "
+"anfängliche Attribute wie :attr:`~module.__package__` und :attr:`~module."
+"__loader__`."
 
 #: ../../c-api/extension-modules.rst:37
 msgid ""
 "Afterwards, the module object is initialized using extension-specific code "
 "-- the equivalent of :py:meth:`~object.__init__` on classes."
 msgstr ""
+"Anschließend wird das Modulobjekt mit erweiterungsspezifischem Code "
+"initialisiert -- das Gegenstück zu :py:meth:`~object.__init__` bei Klassen."
 
 #: ../../c-api/extension-modules.rst:40
 msgid ""
@@ -90,6 +109,11 @@ msgid ""
 "the :ref:`single-phase-initialization section below <single-phase-"
 "initialization>` for details."
 msgstr ""
+"Das nennt man *mehrphasige Initialisierung*, um sie von der veralteten (aber "
+"weiterhin unterstützten) *einphasigen Initialisierung* zu unterscheiden, bei "
+"der die Initialisierungsfunktion ein vollständig erzeugtes Modul zurückgibt. "
+"Einzelheiten findest du im :ref:`Abschnitt zur einphasigen Initialisierung "
+"weiter unten <single-phase-initialization>`."
 
 #: ../../c-api/extension-modules.rst:48
 msgid "Added support for multi-phase initialization (:pep:`489`)."
@@ -108,6 +132,11 @@ msgid ""
 "type objects. The old module is subject to normal garbage collection. This "
 "mirrors the behavior of pure-Python modules."
 msgstr ""
+"Standardmäßig sind Erweiterungsmodule keine Singletons. Wird zum Beispiel "
+"der Eintrag in :py:attr:`sys.modules` entfernt und das Modul erneut "
+"importiert, wird ein neues Modulobjekt erzeugt und typischerweise mit neuen "
+"Methoden- und Typobjekten befüllt. Das alte Modul unterliegt der normalen "
+"Garbage Collection. Das entspricht dem Verhalten reiner Python-Module."
 
 #: ../../c-api/extension-modules.rst:61
 msgid ""
@@ -164,19 +193,23 @@ msgstr ""
 
 #: ../../c-api/extension-modules.rst:89
 msgid "Initialization function"
-msgstr ""
+msgstr "Initialisierungsfunktion"
 
 #: ../../c-api/extension-modules.rst:91
 msgid ""
 "The initialization function defined by an extension module has the following "
 "signature:"
 msgstr ""
+"Die von einem Erweiterungsmodul definierte Initialisierungsfunktion hat "
+"folgende Signatur:"
 
 #: ../../c-api/extension-modules.rst:96
 msgid ""
 "Its name should be :samp:`PyInit_{<name>}`, with ``<name>`` replaced by the "
 "name of the module."
 msgstr ""
+"Ihr Name sollte :samp:`PyInit_{<name>}` sein, wobei ``<name>`` durch den "
+"Namen des Moduls ersetzt wird."
 
 #: ../../c-api/extension-modules.rst:99
 msgid ""
@@ -187,6 +220,13 @@ msgid ""
 "is :samp:`PyInitU_{<name>}`, with ``<name>`` encoded using Python's "
 "*punycode* encoding with hyphens replaced by underscores. In Python:"
 msgstr ""
+"Bei Modulen mit reinen ASCII-Namen muss die Funktion stattdessen :samp:"
+"`PyInit_{<name>}` heißen, wobei ``<name>`` durch den Namen des Moduls "
+"ersetzt wird. Bei :ref:`multi-phase-initialization` sind Modulnamen mit "
+"Nicht-ASCII-Zeichen erlaubt. In diesem Fall lautet der Name der "
+"Initialisierungsfunktion :samp:`PyInitU_{<name>}`, wobei ``<name>`` mit der "
+"*Punycode*-Kodierung von Python kodiert und Bindestriche durch Unterstriche "
+"ersetzt werden. In Python:"
 
 #: ../../c-api/extension-modules.rst:106
 msgid ""
@@ -197,11 +237,19 @@ msgid ""
 "        suffix = b'U_' + name.encode('punycode').replace(b'-', b'_')\n"
 "    return b'PyInit' + suffix"
 msgstr ""
+"def initfunc_name(name):\n"
+"    try:\n"
+"        suffix = b'_' + name.encode('ascii')\n"
+"    except UnicodeEncodeError:\n"
+"        suffix = b'U_' + name.encode('punycode').replace(b'-', b'_')\n"
+"    return b'PyInit' + suffix"
 
 #: ../../c-api/extension-modules.rst:115
 msgid ""
 "It is recommended to define the initialization function using a helper macro:"
 msgstr ""
+"Es wird empfohlen, die Initialisierungsfunktion mit einem Hilfsmakro zu "
+"definieren:"
 
 #: ../../c-api/extension-modules.rst:119
 msgid "Declare an extension module initialization function. This macro:"
@@ -262,12 +310,21 @@ msgid ""
 "in one library <https://peps.python.org/pep-0489/#multiple-modules-in-one-"
 "library>`__ section in :pep:`489` for details."
 msgstr ""
+"Es ist möglich, mehrere Module aus einer einzigen Shared Library zu "
+"exportieren, indem man mehrere Initialisierungsfunktionen definiert. Um sie "
+"zu importieren, braucht man aber symbolische Links oder einen eigenen "
+"Importer, weil standardmäßig nur die Funktion gefunden wird, die zum "
+"Dateinamen passt. Einzelheiten findest du im Abschnitt `Multiple modules in "
+"one library <https://peps.python.org/pep-0489/#multiple-modules-in-one-"
+"library>`__ von :pep:`489`."
 
 #: ../../c-api/extension-modules.rst:147
 msgid ""
 "The initialization function is typically the only non-\\ ``static`` item "
 "defined in the module's C source."
 msgstr ""
+"Die Initialisierungsfunktion ist typischerweise das einzige nicht-\\ "
+"``static`` Element, das im C-Quelltext des Moduls definiert ist."
 
 #: ../../c-api/extension-modules.rst:154
 msgid "Multi-phase initialization"
@@ -280,6 +337,11 @@ msgid ""
 "``NULL`` :c:member:`~PyModuleDef.m_slots`. Before it is returned, the "
 "``PyModuleDef`` instance must be initialized using the following function:"
 msgstr ""
+"Normalerweise gibt die :ref:`Initialisierungsfunktion <extension-export-"
+"hook>` (``PyInit_modulename``) eine :c:type:`PyModuleDef`-Instanz zurück, "
+"deren :c:member:`~PyModuleDef.m_slots` nicht ``NULL`` ist. Bevor sie "
+"zurückgegeben wird, muss die ``PyModuleDef``-Instanz mit folgender Funktion "
+"initialisiert werden:"
 
 #: ../../c-api/extension-modules.rst:165
 msgid ""
@@ -300,6 +362,8 @@ msgid ""
 "Calling this function is required for :ref:`multi-phase-initialization`. It "
 "should not be used in other contexts."
 msgstr ""
+"Der Aufruf dieser Funktion ist für die :ref:`multi-phase-initialization` "
+"erforderlich. Sie sollte in anderen Kontexten nicht verwendet werden."
 
 #: ../../c-api/extension-modules.rst:173
 msgid ""
@@ -333,6 +397,11 @@ msgid ""
 "module object. This is typically done using :c:func:`PyModule_Create` and "
 "functions like :c:func:`PyModule_AddObjectRef`."
 msgstr ""
+"Bei der einphasigen Initialisierung sollte die :ref:"
+"`Initialisierungsfunktion <extension-export-hook>` (``PyInit_modulename``) "
+"ein Modulobjekt erzeugen, befüllen und zurückgeben. Das geschieht "
+"typischerweise mit :c:func:`PyModule_Create` und Funktionen wie :c:func:"
+"`PyModule_AddObjectRef`."
 
 #: ../../c-api/extension-modules.rst:197
 msgid ""
@@ -345,12 +414,16 @@ msgstr ""
 #: ../../c-api/extension-modules.rst:200
 msgid "Single-phase modules are, or rather *contain*, “singletons”."
 msgstr ""
+"Einphasige Module sind – oder besser gesagt *enthalten* – „Singletons“."
 
 #: ../../c-api/extension-modules.rst:202
 msgid ""
 "When the module is first initialized, Python saves the contents of the "
 "module's ``__dict__`` (that is, typically, the module's functions and types)."
 msgstr ""
+"Wird das Modul zum ersten Mal initialisiert, speichert Python den Inhalt des "
+"``__dict__`` des Moduls (also typischerweise die Funktionen und Typen des "
+"Moduls)."
 
 #: ../../c-api/extension-modules.rst:206
 msgid ""
@@ -360,6 +433,11 @@ msgid ""
 "``_testsinglephase`` [#testsinglephase]_ that defines a function ``sum`` and "
 "an exception class ``error``:"
 msgstr ""
+"Bei späteren Importen ruft Python die Initialisierungsfunktion nicht erneut "
+"auf. Stattdessen erzeugt es ein neues Modulobjekt mit einem neuen "
+"``__dict__`` und kopiert den gespeicherten Inhalt hinein. Zum Beispiel bei "
+"einem einphasigen Modul ``_testsinglephase`` [#testsinglephase]_, das eine "
+"Funktion ``sum`` und eine Ausnahmeklasse ``error`` definiert:"
 
 #: ../../c-api/extension-modules.rst:214
 msgid ""

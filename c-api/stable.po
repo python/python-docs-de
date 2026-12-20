@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:43+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +21,7 @@ msgstr ""
 
 #: ../../c-api/stable.rst:7
 msgid "C API Stability"
-msgstr ""
+msgstr "Stabilität der C-API"
 
 #: ../../c-api/stable.rst:9
 msgid ""
@@ -124,7 +126,7 @@ msgstr ""
 
 #: ../../c-api/stable.rst:57
 msgid "Stable Application Binary Interface"
-msgstr ""
+msgstr "Stabile binäre Anwendungsschnittstelle"
 
 #: ../../c-api/stable.rst:59
 msgid ""
@@ -133,10 +135,15 @@ msgid ""
 "embedding Python. When embedding Python on Linux, see :ref:`embedding-python-"
 "versions` for how to link the application and for limitations."
 msgstr ""
+"Der Einfachheit halber spricht dieses Dokument von *Erweiterungen*, die "
+"Limited API und das stabile ABI funktionieren aber für alle Verwendungen der "
+"API auf dieselbe Weise – zum Beispiel beim Einbetten von Python. Wie du beim "
+"Einbetten von Python unter Linux die Anwendung linkst und welche "
+"Einschränkungen gelten, findest du unter :ref:`embedding-python-versions`."
 
 #: ../../c-api/stable.rst:68
 msgid "Limited C API"
-msgstr ""
+msgstr "Limited C-API"
 
 #: ../../c-api/stable.rst:70
 msgid ""
@@ -145,12 +152,20 @@ msgid ""
 "on multiple versions of Python. Contents of the Limited API are :ref:`listed "
 "below <limited-api-list>`."
 msgstr ""
+"Mit Python 3.2 wurde die *Limited API* (eingeschränkte API) eingeführt, eine "
+"Teilmenge der C-API von Python. Erweiterungen, die nur die Limited API "
+"verwenden, lassen sich einmal kompilieren und in mehreren Python-Versionen "
+"laden. Der Inhalt der Limited API ist :ref:`unten aufgeführt <limited-api-"
+"list>`."
 
 #: ../../c-api/stable.rst:77
 msgid ""
 "Define this macro before including ``Python.h`` to opt in to only use the "
 "Limited API, and to select the Limited API version."
 msgstr ""
+"Definiere dieses Makro vor dem Einbinden von ``Python.h``, um dich dafür zu "
+"entscheiden, nur die Limited API zu verwenden, und um die Version der "
+"Limited API auszuwählen."
 
 #: ../../c-api/stable.rst:80
 msgid ""
@@ -159,6 +174,11 @@ msgid ""
 "extension will be ABI-compatible with all Python 3 releases from the "
 "specified one onward, and can use Limited API introduced up to that version."
 msgstr ""
+"Definiere ``Py_LIMITED_API`` als den Wert von :c:macro:`PY_VERSION_HEX`, der "
+"der niedrigsten Python-Version entspricht, die deine Erweiterung "
+"unterstützt. Die Erweiterung ist dann ABI-kompatibel mit allen Python-3-"
+"Releases ab der angegebenen und kann die Limited API verwenden, die bis zu "
+"dieser Version eingeführt wurde."
 
 #: ../../c-api/stable.rst:86
 msgid ""
@@ -166,12 +186,18 @@ msgid ""
 "minor version (e.g. ``0x030A0000`` for Python 3.10) for stability when "
 "compiling with future Python versions."
 msgstr ""
+"Statt das Makro ``PY_VERSION_HEX`` direkt zu verwenden, schreibe eine "
+"minimale Minor-Version fest in den Code (z. B. ``0x030A0000`` für Python "
+"3.10), damit das Kompilieren mit künftigen Python-Versionen stabil bleibt."
 
 #: ../../c-api/stable.rst:90
 msgid ""
 "You can also define ``Py_LIMITED_API`` to ``3``. This works the same as "
 "``0x03020000`` (Python 3.2, the version that introduced Limited API)."
 msgstr ""
+"Du kannst ``Py_LIMITED_API`` auch als ``3`` definieren. Das wirkt genauso "
+"wie ``0x03020000`` (Python 3.2, die Version, die die Limited API eingeführt "
+"hat)."
 
 #: ../../c-api/stable.rst:97
 msgid "Stable ABI"
@@ -182,6 +208,8 @@ msgid ""
 "To enable this, Python provides a *Stable ABI*: a set of symbols that will "
 "remain ABI-compatible across Python 3.x versions."
 msgstr ""
+"Um das zu ermöglichen, stellt Python ein *stabiles ABI* bereit: eine Menge "
+"von Symbolen, die über Python-3.x-Versionen hinweg ABI-kompatibel bleiben."
 
 #: ../../c-api/stable.rst:104
 msgid ""
@@ -191,6 +219,11 @@ msgid ""
 "extensions. See Python's Backwards Compatibility Policy (:pep:`387`) for "
 "details."
 msgstr ""
+"Das stabile ABI verhindert ABI-Probleme, etwa Linker-Fehler durch fehlende "
+"Symbole oder Datenbeschädigung durch Änderungen an Strukturlayouts oder "
+"Funktionssignaturen. Andere Änderungen in Python können aber das *Verhalten* "
+"von Erweiterungen ändern. Einzelheiten findest du in der Richtlinie zur "
+"Abwärtskompatibilität von Python (:pep:`387`)."
 
 #: ../../c-api/stable.rst:110
 msgid ""
@@ -198,6 +231,9 @@ msgid ""
 "api>`, but also other ones – for example, functions necessary to support "
 "older versions of the Limited API."
 msgstr ""
+"Das stabile ABI enthält die in der :ref:`Limited API <limited-c-api>` "
+"bereitgestellten Symbole, aber auch andere – zum Beispiel Funktionen, die "
+"zur Unterstützung älterer Versionen der Limited API nötig sind."
 
 #: ../../c-api/stable.rst:114
 msgid ""
@@ -205,6 +241,9 @@ msgid ""
 "``python3.dll`` rather than a version-specific library such as "
 "``python39.dll``."
 msgstr ""
+"Unter Windows sollten Erweiterungen, die das stabile ABI verwenden, gegen "
+"``python3.dll`` gelinkt werden statt gegen eine versionsspezifische "
+"Bibliothek wie ``python39.dll``."
 
 #: ../../c-api/stable.rst:118
 msgid ""
@@ -214,6 +253,12 @@ msgid ""
 "to ensure that, for example, extensions built with the 3.10+ Limited API are "
 "not installed for lower versions of Python."
 msgstr ""
+"Auf manchen Plattformen sucht und lädt Python Shared-Library-Dateien, deren "
+"Name das Tag ``abi3`` trägt (z. B. ``mymodule.abi3.so``). Es prüft nicht, ob "
+"solche Erweiterungen einem stabilen ABI entsprechen. Der Benutzer (oder "
+"seine Paketierungswerkzeuge) muss zum Beispiel sicherstellen, dass mit der "
+"Limited API von 3.10+ gebaute Erweiterungen nicht für ältere Python-"
+"Versionen installiert werden."
 
 #: ../../c-api/stable.rst:125
 msgid ""
@@ -221,16 +266,21 @@ msgid ""
 "library, not solely as macros. This makes them usable from languages that "
 "don't use the C preprocessor."
 msgstr ""
+"Alle Funktionen des stabilen ABI sind als Funktionen in der Shared Library "
+"von Python vorhanden, nicht nur als Makros. Dadurch lassen sie sich in "
+"Sprachen verwenden, die den C-Präprozessor nicht nutzen."
 
 #: ../../c-api/stable.rst:131
 msgid "Limited API Scope and Performance"
-msgstr ""
+msgstr "Umfang und Leistung der Limited API"
 
 #: ../../c-api/stable.rst:133
 msgid ""
 "The goal for the Limited API is to allow everything that is possible with "
 "the full C API, but possibly with a performance penalty."
 msgstr ""
+"Ziel der Limited API ist es, alles zu ermöglichen, was mit der vollständigen "
+"C-API möglich ist, möglicherweise aber mit Leistungseinbußen."
 
 #: ../../c-api/stable.rst:136
 msgid ""
@@ -238,6 +288,10 @@ msgid ""
 "variant :c:func:`PyList_GET_ITEM` is not. The macro can be faster because it "
 "can rely on version-specific implementation details of the list object."
 msgstr ""
+"Während zum Beispiel :c:func:`PyList_GetItem` verfügbar ist, ist seine "
+"„unsichere“ Makrovariante :c:func:`PyList_GET_ITEM` es nicht. Das Makro kann "
+"schneller sein, weil es sich auf versionsspezifische Implementierungsdetails "
+"des Listenobjekts verlassen kann."
 
 #: ../../c-api/stable.rst:141
 msgid ""
@@ -246,6 +300,11 @@ msgid ""
 "allowing stability as Python's data structures are improved, but possibly "
 "reducing performance."
 msgstr ""
+"Ist ``Py_LIMITED_API`` nicht definiert, sind manche C-API-Funktionen inline "
+"eingebettet oder durch Makros ersetzt. Das Definieren von ``Py_LIMITED_API`` "
+"schaltet dieses Inlining ab, was Stabilität ermöglicht, während die "
+"Datenstrukturen von Python verbessert werden, aber möglicherweise die "
+"Leistung verringert."
 
 #: ../../c-api/stable.rst:146
 msgid ""
@@ -256,10 +315,17 @@ msgid ""
 "where a version-specific one is not available – for example, for prereleases "
 "of an upcoming Python version."
 msgstr ""
+"Lässt man die Definition von ``Py_LIMITED_API`` weg, lässt sich eine "
+"Erweiterung für die Limited API mit einem versionsspezifischen ABI "
+"kompilieren. Das kann die Leistung für diese Python-Version verbessern, "
+"schränkt aber die Kompatibilität ein. Das Kompilieren mit ``Py_LIMITED_API`` "
+"ergibt dann eine Erweiterung, die sich dort verteilen lässt, wo keine "
+"versionsspezifische verfügbar ist – zum Beispiel für Vorabversionen einer "
+"kommenden Python-Version."
 
 #: ../../c-api/stable.rst:157
 msgid "Limited API Caveats"
-msgstr ""
+msgstr "Einschränkungen der Limited API"
 
 #: ../../c-api/stable.rst:159
 msgid ""
@@ -269,6 +335,11 @@ msgid ""
 "definitions, but an API also includes other issues, such as expected "
 "semantics."
 msgstr ""
+"Beachte, dass das Kompilieren mit ``Py_LIMITED_API`` *keine* vollständige "
+"Garantie dafür ist, dass der Code der :ref:`Limited API <limited-c-api>` "
+"oder dem :ref:`stabilen ABI <stable-abi>` entspricht. ``Py_LIMITED_API`` "
+"deckt nur Definitionen ab, eine API umfasst aber auch andere Aspekte, etwa "
+"die erwartete Semantik."
 
 #: ../../c-api/stable.rst:164
 msgid ""
@@ -279,18 +350,31 @@ msgid ""
 "the argument will be used directly, causing a ``NULL`` dereference and "
 "crash. A similar argument works for fields of structs."
 msgstr ""
+"Ein Problem, vor dem ``Py_LIMITED_API`` nicht schützt, ist der Aufruf einer "
+"Funktion mit Argumenten, die in einer älteren Python-Version ungültig sind. "
+"Nimm zum Beispiel eine Funktion, die beginnt, ``NULL`` für ein Argument zu "
+"akzeptieren. In Python 3.9 wählt ``NULL`` jetzt ein Standardverhalten, in "
+"Python 3.8 wird das Argument aber direkt verwendet, was zu einer ``NULL``-"
+"Dereferenzierung und einem Absturz führt. Ähnliches gilt für Felder von "
+"Strukturen."
 
 #: ../../c-api/stable.rst:171
 msgid ""
 "Another issue is that some struct fields are currently not hidden when "
 "``Py_LIMITED_API`` is defined, even though they're part of the Limited API."
 msgstr ""
+"Ein weiteres Problem ist, dass manche Strukturfelder derzeit nicht verborgen "
+"werden, wenn ``Py_LIMITED_API`` definiert ist, obwohl sie Teil der Limited "
+"API sind."
 
 #: ../../c-api/stable.rst:174
 msgid ""
 "For these reasons, we recommend testing an extension with *all* minor Python "
 "versions it supports, and preferably to build with the *lowest* such version."
 msgstr ""
+"Aus diesen Gründen empfehlen wir, eine Erweiterung mit *allen* unterstützten "
+"Minor-Versionen von Python zu testen und vorzugsweise mit der *niedrigsten* "
+"dieser Versionen zu bauen."
 
 #: ../../c-api/stable.rst:177
 msgid ""
@@ -312,6 +396,11 @@ msgid ""
 "particular, parts of the Limited API may be deprecated and removed, provided "
 "that the Stable ABI stays stable."
 msgstr ""
+"Beachte außerdem, dass die Limited API nicht unbedingt stabil ist: Das "
+"Kompilieren mit ``Py_LIMITED_API`` unter Python 3.8 bedeutet, dass die "
+"Erweiterung unter Python 3.12 läuft, sie lässt sich aber nicht unbedingt mit "
+"Python 3.12 *kompilieren*. Insbesondere können Teile der Limited API "
+"abgekündigt und entfernt werden, solange das stabile ABI stabil bleibt."
 
 #: ../../c-api/stable.rst:192
 msgid "Platform Considerations"
@@ -324,6 +413,11 @@ msgid ""
 "the :ref:`Stable ABI <stable-abi>`, these details define a “platform”. They "
 "usually depend on the OS type and processor architecture"
 msgstr ""
+"Die Stabilität des ABI hängt nicht nur von Python ab, sondern auch vom "
+"verwendeten Compiler, von Bibliotheken auf niedrigerer Ebene und von "
+"Compiler-Optionen. Für die Zwecke des :ref:`stabilen ABI <stable-abi>` "
+"definieren diese Details eine „Plattform“. Sie hängen normalerweise vom "
+"Betriebssystemtyp und der Prozessorarchitektur ab"
 
 #: ../../c-api/stable.rst:199
 msgid ""
@@ -332,6 +426,11 @@ msgid ""
 "does not break the Stable ABI. This is the case with Windows and macOS "
 "releases from ``python.org`` and many third-party distributors."
 msgstr ""
+"Es liegt in der Verantwortung jedes einzelnen Distributors von Python, "
+"sicherzustellen, dass alle Python-Versionen auf einer bestimmten Plattform "
+"so gebaut werden, dass das stabile ABI nicht verletzt wird. Das ist bei den "
+"Windows- und macOS-Releases von ``python.org`` und vielen Distributoren von "
+"Drittanbietern der Fall."
 
 #: ../../c-api/stable.rst:209
 msgid "Contents of Limited API"
@@ -342,6 +441,7 @@ msgid ""
 "Currently, the :ref:`Limited API <limited-c-api>` includes the following "
 "items:"
 msgstr ""
+"Derzeit umfasst die :ref:`Limited API <limited-c-api>` folgende Elemente:"
 
 #: ../../c-api/stable.rst:42
 msgid "PyUnstable"

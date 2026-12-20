@@ -1,21 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2026
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2026-05-08 17:17+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:36+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -768,6 +766,12 @@ msgid ""
 "in that coroutine). Once the last task has finished and the ``async with`` "
 "block is exited, no new tasks may be added to the group."
 msgstr ""
+"Die ``async with``-Anweisung wartet, bis alle Tasks der Gruppe fertig sind. "
+"Während des Wartens können der Gruppe noch neue Tasks hinzugefügt werden "
+"(zum Beispiel, indem ``tg`` an eine der Coroutinen übergeben und in dieser "
+"Coroutine ``tg.create_task()`` aufgerufen wird). Sobald die letzte Task "
+"fertig ist und der ``async with``-Block verlassen wurde, können der Gruppe "
+"keine neuen Tasks mehr hinzugefügt werden."
 
 #: ../../library/asyncio-task.rst:384
 msgid ""
@@ -828,6 +832,15 @@ msgid ""
 "for :exc:`KeyboardInterrupt` and :exc:`SystemExit` as in the previous "
 "paragraph."
 msgstr ""
+"Wird der Rumpf der ``async with``-Anweisung mit einer Ausnahme verlassen "
+"(sodass :meth:`~object.__aexit__` mit gesetzter Ausnahme aufgerufen wird), "
+"wird das genauso behandelt, als wäre eine der Tasks fehlgeschlagen: Die "
+"übrigen Tasks werden abgebrochen, dann wird auf sie gewartet, und Ausnahmen, "
+"die keine Abbrüche sind, werden in einer Ausnahmegruppe zusammengefasst und "
+"ausgelöst. Die an :meth:`~object.__aexit__` übergebene Ausnahme wird "
+"ebenfalls in die Ausnahmegruppe aufgenommen, sofern sie nicht :exc:`asyncio."
+"CancelledError` ist. Für :exc:`KeyboardInterrupt` und :exc:`SystemExit` gilt "
+"derselbe Sonderfall wie im vorherigen Absatz."
 
 #: ../../library/asyncio-task.rst:419
 msgid ""
@@ -880,7 +893,7 @@ msgstr ""
 
 #: ../../library/asyncio-task.rst:442
 msgid "Terminating a task group"
-msgstr ""
+msgstr "Eine Task-Gruppe beenden"
 
 #: ../../library/asyncio-task.rst:444
 msgid ""
@@ -888,6 +901,10 @@ msgid ""
 "library, termination can be achieved by adding an exception-raising task to "
 "the task group and ignoring the raised exception:"
 msgstr ""
+"Das Beenden einer Task-Gruppe wird von der Standardbibliothek nicht direkt "
+"unterstützt. Es lässt sich aber erreichen, indem man der Task-Gruppe eine "
+"Task hinzufügt, die eine Ausnahme auslöst, und die ausgelöste Ausnahme "
+"ignoriert:"
 
 #: ../../library/asyncio-task.rst:448
 msgid ""
@@ -921,10 +938,39 @@ msgid ""
 "\n"
 "asyncio.run(main())"
 msgstr ""
+"import asyncio\n"
+"from asyncio import TaskGroup\n"
+"\n"
+"class TerminateTaskGroup(Exception):\n"
+"    \"\"\"Exception raised to terminate a task group.\"\"\"\n"
+"\n"
+"async def force_terminate_task_group():\n"
+"    \"\"\"Used to force termination of a task group.\"\"\"\n"
+"    raise TerminateTaskGroup()\n"
+"\n"
+"async def job(task_id, sleep_time):\n"
+"    print(f'Task {task_id}: start')\n"
+"    await asyncio.sleep(sleep_time)\n"
+"    print(f'Task {task_id}: done')\n"
+"\n"
+"async def main():\n"
+"    try:\n"
+"        async with TaskGroup() as group:\n"
+"            # spawn some tasks\n"
+"            group.create_task(job(1, 0.5))\n"
+"            group.create_task(job(2, 1.5))\n"
+"            # sleep for 1 second\n"
+"            await asyncio.sleep(1)\n"
+"            # add an exception-raising task to force the group to terminate\n"
+"            group.create_task(force_terminate_task_group())\n"
+"    except* TerminateTaskGroup:\n"
+"        pass\n"
+"\n"
+"asyncio.run(main())"
 
 #: ../../library/asyncio-task.rst:480
 msgid "Expected output:"
-msgstr ""
+msgstr "Erwartete Ausgabe:"
 
 #: ../../library/asyncio-task.rst:482
 msgid ""
@@ -932,6 +978,9 @@ msgid ""
 "Task 2: start\n"
 "Task 1: done"
 msgstr ""
+"Task 1: start\n"
+"Task 2: start\n"
+"Task 1: done"
 
 #: ../../library/asyncio-task.rst:489
 msgid "Sleeping"
@@ -2370,6 +2419,10 @@ msgid ""
 "coroutine.  If a coroutine is awaiting on a Future object during "
 "cancellation, the Future object will be cancelled."
 msgstr ""
+"Um eine laufende Task abzubrechen, verwende die Methode :meth:`cancel`. Ihr "
+"Aufruf bewirkt, dass die Task eine :exc:`CancelledError`-Ausnahme in die "
+"eingepackte Coroutine wirft. Wartet eine Coroutine beim Abbruch auf ein "
+"Future-Objekt, wird das Future-Objekt abgebrochen."
 
 #: ../../library/asyncio-task.rst:1258
 msgid ""

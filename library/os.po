@@ -1,21 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # Jyst Breisgau, 2026
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2026-05-08 17:18+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:40+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -320,12 +318,17 @@ msgid ""
 "is ``C`` or ``POSIX`` at Python startup (see the :c:func:`PyConfig_Read` "
 "function)."
 msgstr ""
+"Der :ref:`UTF-8-Modus von Python <utf8-mode>` ist aktiviert, wenn die Locale "
+"LC_CTYPE beim Start von Python ``C`` oder ``POSIX`` ist (siehe die Funktion :"
+"c:func:`PyConfig_Read`)."
 
 #: ../../library/os.rst:146
 msgid ""
 "It can be enabled or disabled using the :option:`-X utf8 <-X>` command line "
 "option and the :envvar:`PYTHONUTF8` environment variable."
 msgstr ""
+"Er lässt sich mit der Befehlszeilenoption :option:`-X utf8 <-X>` und der "
+"Umgebungsvariablen :envvar:`PYTHONUTF8` aktivieren oder deaktivieren."
 
 #: ../../library/os.rst:149
 msgid ""
@@ -336,12 +339,21 @@ msgid ""
 "or fails. In such legacy locales, the interpreter will default to enabling "
 "UTF-8 mode unless explicitly instructed not to do so."
 msgstr ""
+"Ist die Umgebungsvariable :envvar:`PYTHONUTF8` gar nicht gesetzt, verwendet "
+"der Interpreter standardmäßig die aktuellen Locale-Einstellungen, *außer* "
+"die aktuelle Locale wird als veraltete ASCII-basierte Locale erkannt (wie "
+"bei :envvar:`PYTHONCOERCECLOCALE` beschrieben) und die Locale-Umwandlung ist "
+"entweder deaktiviert oder schlägt fehl. In solchen veralteten Locales "
+"aktiviert der Interpreter standardmäßig den UTF-8-Modus, sofern er nicht "
+"ausdrücklich angewiesen wird, das nicht zu tun."
 
 #: ../../library/os.rst:156
 msgid ""
 "The Python UTF-8 Mode can only be enabled at the Python startup. Its value "
 "can be read from :data:`sys.flags.utf8_mode <sys.flags>`."
 msgstr ""
+"Der UTF-8-Modus von Python lässt sich nur beim Start von Python aktivieren. "
+"Sein Wert lässt sich aus :data:`sys.flags.utf8_mode <sys.flags>` auslesen."
 
 #: ../../library/os.rst:159
 msgid ""
@@ -358,7 +370,7 @@ msgstr ":pep:`686`"
 
 #: ../../library/os.rst:165
 msgid "Python 3.15 will make :ref:`utf8-mode` default."
-msgstr ""
+msgstr "Python 3.15 wird :ref:`utf8-mode` zum Standard machen."
 
 #: ../../library/os.rst:171
 msgid "Process Parameters"
@@ -556,6 +568,10 @@ msgid ""
 "deleted from :data:`os.environ`, and when one of the :meth:`pop` "
 "or :meth:`clear` methods is called."
 msgstr ""
+"Du kannst Elemente in diesem Mapping löschen, um Umgebungsvariablen zu "
+"entfernen. :func:`unsetenv` wird automatisch aufgerufen, wenn ein Element "
+"aus :data:`os.environ` gelöscht wird oder wenn eine der Methoden :meth:`pop` "
+"oder :meth:`clear` aufgerufen wird."
 
 #: ../../library/os.rst:227
 msgid "The :func:`os.reload_environ` function."
@@ -814,6 +830,20 @@ msgid ""
 "value, :const:`MACOSX_DEPLOYMENT_TARGET`, can be obtained "
 "with :func:`sysconfig.get_config_var`."
 msgstr ""
+"Unter macOS weicht das Verhalten von :func:`getgroups` etwas von anderen "
+"Unix-Plattformen ab. Wurde der Python-Interpreter mit einem Deployment-"
+"Target von ``10.5`` oder früher gebaut, gibt :func:`getgroups` die Liste der "
+"effektiven Gruppen-IDs zurück, die dem aktuellen Benutzerprozess zugeordnet "
+"sind. Diese Liste ist auf eine systemdefinierte Anzahl von Einträgen "
+"begrenzt, typischerweise 16, und kann mit entsprechenden Rechten durch "
+"Aufrufe von :func:`setgroups` geändert werden. Wurde mit einem Deployment-"
+"Target größer als ``10.5`` gebaut, gibt :func:`getgroups` die aktuelle "
+"Gruppenzugriffsliste des Benutzers zurück, der der effektiven Benutzer-ID "
+"des Prozesses zugeordnet ist. Die Gruppenzugriffsliste kann sich während der "
+"Lebensdauer des Prozesses ändern, wird nicht durch Aufrufe von :func:"
+"`setgroups` beeinflusst, und ihre Länge ist nicht auf 16 begrenzt. Den Wert "
+"des Deployment-Targets, :const:`MACOSX_DEPLOYMENT_TARGET`, erhältst du mit :"
+"func:`sysconfig.get_config_var`."
 
 #: ../../library/os.rst:442
 msgid ""
@@ -3887,18 +3917,32 @@ msgid ""
 "*device* defines the newly created device special file (probably "
 "using :func:`os.makedev`), otherwise it is ignored."
 msgstr ""
+"Erzeugt einen Dateisystemknoten (Datei, Gerätedatei oder benannte Pipe) "
+"namens *path*. *mode* gibt sowohl die zu verwendenden Berechtigungen als "
+"auch den Typ des zu erzeugenden Knotens an und wird dazu mit einem von "
+"``stat.S_IFREG``, ``stat.S_IFCHR``, ``stat.S_IFBLK`` und ``stat.S_IFIFO`` "
+"kombiniert (bitweises ODER, diese Konstanten gibt es in :mod:`stat`). Bei "
+"``stat.S_IFCHR`` und ``stat.S_IFBLK`` legt *device* die neu erzeugte "
+"Gerätedatei fest (vermutlich mit :func:`os.makedev`), andernfalls wird es "
+"ignoriert."
 
 #: ../../library/os.rst:2649
 msgid ""
 "Extract the device major number from a raw device number (usually "
 "the :attr:`st_dev` or :attr:`st_rdev` field from :c:struct:`stat`)."
 msgstr ""
+"Extrahiert die Major-Gerätenummer aus einer rohen Gerätenummer "
+"(üblicherweise das Feld :attr:`st_dev` oder :attr:`st_rdev` aus :c:struct:"
+"`stat`)."
 
 #: ../../library/os.rst:2655
 msgid ""
 "Extract the device minor number from a raw device number (usually "
 "the :attr:`st_dev` or :attr:`st_rdev` field from :c:struct:`stat`)."
 msgstr ""
+"Extrahiert die Minor-Gerätenummer aus einer rohen Gerätenummer "
+"(üblicherweise das Feld :attr:`st_dev` oder :attr:`st_rdev` aus :c:struct:"
+"`stat`)."
 
 #: ../../library/os.rst:2661
 msgid "Compose a raw device number from the major and minor device numbers."
@@ -5142,6 +5186,8 @@ msgid ""
 "On Windows, the :attr:`st_mode` member now identifies special files "
 "as :const:`S_IFCHR`, :const:`S_IFIFO` or :const:`S_IFBLK` as appropriate."
 msgstr ""
+"Unter Windows kennzeichnet das Element :attr:`st_mode` spezielle Dateien nun "
+"je nach Fall als :const:`S_IFCHR`, :const:`S_IFIFO` oder :const:`S_IFBLK`."
 
 #: ../../library/os.rst:3383
 msgid ""
@@ -5590,6 +5636,8 @@ msgid ""
 "If *times* is not ``None``, it must be a 2-tuple of the form ``(atime, "
 "mtime)`` where each member is an int or float expressing seconds."
 msgstr ""
+"Ist *times* nicht ``None``, muss es ein 2-Tupel der Form ``(atime, mtime)`` "
+"sein, wobei jedes Element ein int oder float ist, der Sekunden angibt."
 
 #: ../../library/os.rst:3764
 msgid ""
@@ -6347,6 +6395,12 @@ msgid ""
 "than zero, it raises :class:`OSError` with ``errno`` set "
 "to :const:`errno.EINVAL`."
 msgstr ""
+"Das Intervall des Timers wird durch den :py:class:`float` *interval* "
+"festgelegt. Ist *interval* null, löst der Timer nur einmal aus, beim ersten "
+"Ablauf. Ist *interval* größer als null, löst der Timer jedes Mal aus, wenn "
+"seit dem vorherigen Ablauf *interval* Sekunden vergangen sind. Ist "
+"*interval* kleiner als null, wird :class:`OSError` ausgelöst, wobei "
+"``errno`` auf :const:`errno.EINVAL` gesetzt ist."
 
 #: ../../library/os.rst:4202
 msgid ""
@@ -6662,6 +6716,11 @@ msgid ""
 "function will not call the Python signal handler registered "
 "for :const:`SIGABRT` with :func:`signal.signal`."
 msgstr ""
+"Erzeugt ein Signal :const:`SIGABRT` für den aktuellen Prozess. Unter Unix "
+"wird standardmäßig ein Core-Dump erzeugt. Unter Windows gibt der Prozess "
+"sofort den Exit-Code ``3`` zurück. Beachte, dass der Aufruf dieser Funktion "
+"nicht den Python-Signal-Handler aufruft, der mit :func:`signal.signal` für :"
+"const:`SIGABRT` registriert wurde."
 
 #: ../../library/os.rst:4435
 msgid "Add a path to the DLL search path."

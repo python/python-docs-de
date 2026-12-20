@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-16 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:30+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1824,10 +1826,14 @@ msgstr ""
 #: ../../c-api/init_config.rst:990
 msgid "Also set to ``1`` if the ``LC_CTYPE`` locale is ``C`` or ``POSIX``."
 msgstr ""
+"Wird auch auf ``1`` gesetzt, wenn die Locale ``LC_CTYPE`` ``C`` oder "
+"``POSIX`` ist."
 
 #: ../../c-api/init_config.rst:992
 msgid "Default: ``-1`` in Python config and ``0`` in isolated config."
 msgstr ""
+"Standard: ``-1`` in der Python-Konfiguration und ``0`` in der isolierten "
+"Konfiguration."
 
 #: ../../c-api/init_config.rst:998
 msgid "Preinitialize Python with PyPreConfig"
@@ -3254,6 +3260,8 @@ msgid ""
 "``package.module`` path to module that should be imported before ``site.py`` "
 "is run."
 msgstr ""
+"``package.module``-Pfad zu einem Modul, das vor der Ausführung von ``site."
+"py`` importiert werden soll."
 
 #: ../../c-api/init_config.rst:1826
 msgid ""
@@ -3261,6 +3269,9 @@ msgid ""
 "the :envvar:`PYTHON_PRESITE` environment variable. The command-line option "
 "takes precedence."
 msgstr ""
+"Wird durch die Kommandozeilenoption :option:`-X presite=package.module <-X>` "
+"und die Umgebungsvariable :envvar:`PYTHON_PRESITE` gesetzt. Die "
+"Kommandozeilenoption hat Vorrang."
 
 #: ../../c-api/init_config.rst:1837
 msgid ""
@@ -3801,6 +3812,57 @@ msgid ""
 "    return status;\n"
 "}"
 msgstr ""
+"PyStatus init_python(const char *program_name)\n"
+"{\n"
+"    PyStatus status;\n"
+"\n"
+"    PyConfig config;\n"
+"    PyConfig_InitPythonConfig(&config);\n"
+"\n"
+"    /* Set the program name before reading the configuration\n"
+"       (decode byte string from the locale encoding).\n"
+"\n"
+"       Implicitly preinitialize Python. */\n"
+"    status = PyConfig_SetBytesString(&config, &config.program_name,\n"
+"                                     program_name);\n"
+"    if (PyStatus_Exception(status)) {\n"
+"        goto done;\n"
+"    }\n"
+"\n"
+"    /* Read all configuration at once */\n"
+"    status = PyConfig_Read(&config);\n"
+"    if (PyStatus_Exception(status)) {\n"
+"        goto done;\n"
+"    }\n"
+"\n"
+"    /* Specify sys.path explicitly */\n"
+"    /* If you want to modify the default set of paths, finish\n"
+"       initialization first and then use PySys_GetObject(\"path\") */\n"
+"    config.module_search_paths_set = 1;\n"
+"    status = PyWideStringList_Append(&config.module_search_paths,\n"
+"                                     L\"/path/to/stdlib\");\n"
+"    if (PyStatus_Exception(status)) {\n"
+"        goto done;\n"
+"    }\n"
+"    status = PyWideStringList_Append(&config.module_search_paths,\n"
+"                                     L\"/path/to/more/modules\");\n"
+"    if (PyStatus_Exception(status)) {\n"
+"        goto done;\n"
+"    }\n"
+"\n"
+"    /* Override executable computed by PyConfig_Read() */\n"
+"    status = PyConfig_SetString(&config, &config.executable,\n"
+"                                L\"/path/to/my_executable\");\n"
+"    if (PyStatus_Exception(status)) {\n"
+"        goto done;\n"
+"    }\n"
+"\n"
+"    status = Py_InitializeFromConfig(&config);\n"
+"\n"
+"done:\n"
+"    PyConfig_Clear(&config);\n"
+"    return status;\n"
+"}"
 
 #: ../../c-api/init_config.rst:2160
 msgid "Isolated Configuration"
@@ -4164,13 +4226,16 @@ msgstr "Siehe auch den Member :c:member:`PyConfig.orig_argv`."
 
 #: ../../c-api/init_config.rst:2308
 msgid "Delaying main module execution"
-msgstr ""
+msgstr "Ausführung des Hauptmoduls verzögern"
 
 #: ../../c-api/init_config.rst:2310
 msgid ""
 "In some embedding use cases, it may be desirable to separate interpreter "
 "initialization from the execution of the main module."
 msgstr ""
+"In manchen Einbettungsszenarien kann es wünschenswert sein, die "
+"Initialisierung des Interpreters von der Ausführung des Hauptmoduls zu "
+"trennen."
 
 #: ../../c-api/init_config.rst:2313
 msgid ""
@@ -4179,6 +4244,11 @@ msgid ""
 "into the interactive prompt), and then subsequently executing the desired "
 "main module code using ``__main__.__dict__`` as the global namespace."
 msgstr ""
+"Diese Trennung lässt sich erreichen, indem ``PyConfig.run_command`` während "
+"der Initialisierung auf den leeren String gesetzt wird (damit der "
+"Interpreter nicht in die interaktive Eingabeaufforderung wechselt) und der "
+"gewünschte Code des Hauptmoduls anschließend mit ``__main__.__dict__`` als "
+"globalem Namensraum ausgeführt wird."
 
 #: ../../c-api/init_config.rst:1193
 msgid "main()"

@@ -1,20 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-07 03:06+0000\n"
-"PO-Revision-Date: 2026-05-08 17:17+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:30+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -665,6 +663,8 @@ msgid ""
 "The usual dictionary methods are available for :class:`Counter` objects "
 "except for two which work differently for counters."
 msgstr ""
+"Die üblichen Dictionary-Methoden sind für :class:`Counter`-Objekte "
+"verfügbar, mit Ausnahme von zweien, die bei Countern anders funktionieren."
 
 #: ../../library/collections.rst:336
 msgid "This class method is not implemented for :class:`Counter` objects."
@@ -745,6 +745,14 @@ msgid ""
 "corresponding counts.  Each operation can accept inputs with signed counts, "
 "but the output will exclude results with counts of zero or less."
 msgstr ""
+"Mehrere mathematische Operationen kombinieren :class:`Counter`-Objekte zu "
+"Multisets (Countern mit Anzahlen größer als null). Addition und Subtraktion "
+"kombinieren Counter, indem sie die Anzahlen entsprechender Elemente addieren "
+"oder subtrahieren. Schnittmenge und Vereinigung geben das Minimum und das "
+"Maximum der entsprechenden Anzahlen zurück. Gleichheit und Inklusion "
+"vergleichen entsprechende Anzahlen. Jede Operation akzeptiert Eingaben mit "
+"vorzeichenbehafteten Anzahlen, aber die Ausgabe enthält keine Ergebnisse mit "
+"Anzahlen von null oder weniger."
 
 #: ../../library/collections.rst:380
 msgid ""
@@ -763,6 +771,20 @@ msgid ""
 ">>> c <= d                      # inclusion:  c[x] <= d[x]\n"
 "False"
 msgstr ""
+">>> c = Counter(a=3, b=1)\n"
+">>> d = Counter(a=1, b=2)\n"
+">>> c + d                       # add two counters together:  c[x] + d[x]\n"
+"Counter({'a': 4, 'b': 3})\n"
+">>> c - d                       # subtract (keeping only positive counts)\n"
+"Counter({'a': 2})\n"
+">>> c & d                       # intersection:  min(c[x], d[x])\n"
+"Counter({'a': 1, 'b': 1})\n"
+">>> c | d                       # union:  max(c[x], d[x])\n"
+"Counter({'a': 3, 'b': 2})\n"
+">>> c == d                      # equality:  c[x] == d[x]\n"
+"False\n"
+">>> c <= d                      # inclusion:  c[x] <= d[x]\n"
+"False"
 
 #: ../../library/collections.rst:397
 msgid ""
@@ -2299,6 +2321,12 @@ msgid ""
 "        super().__setitem__(key, value)\n"
 "        self.move_to_end(key)"
 msgstr ""
+"class LastUpdatedOrderedDict(OrderedDict):\n"
+"    'Store items in the order the keys were last added'\n"
+"\n"
+"    def __setitem__(self, key, value):\n"
+"        super().__setitem__(key, value)\n"
+"        self.move_to_end(key)"
 
 #: ../../library/collections.rst:1228
 msgid ""

@@ -1,21 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # Rafael Fontenelle <rffontenelle@gmail.com>, 2026
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-01 00:10+0000\n"
-"PO-Revision-Date: 2026-05-08 17:19+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:35+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -753,6 +751,10 @@ msgid ""
 "convert from offset to line number should use the "
 "new :meth:`~codeobject.co_lines` method instead."
 msgstr ""
+"Das Attribut :attr:`~codeobject.co_lnotab` von :ref:`Codeobjekten <code-"
+"objects>` ist als veraltet markiert und wird in 3.12 entfernt. Code, der von "
+"einem Versatz auf eine Zeilennummer umrechnen muss, sollte stattdessen die "
+"neue Methode :meth:`~codeobject.co_lines` verwenden."
 
 #: ../../whatsnew/3.10.rst:412
 msgid "PEP 634: Structural Pattern Matching"
@@ -3448,6 +3450,19 @@ msgid ""
 "will be raised as appropriate to help identify code which needs updating "
 "during this transition."
 msgstr ""
+"Ab dieser Ausgabe wird gezielt daran gearbeitet, die alte Importsemantik "
+"aufzuräumen, die zur Verträglichkeit mit Python 2.7 erhalten blieb. Im "
+"Einzelnen werden :meth:`!find_loader` und :meth:`!find_module` (ersetzt "
+"durch :meth:`~importlib.abc.MetaPathFinder.find_spec`), :meth:`~importlib."
+"abc.Loader.load_module` (ersetzt durch :meth:`~importlib.abc.Loader."
+"exec_module`), :meth:`!module_repr` (das das Importsystem für dich "
+"übernimmt), das Attribut ``__package__`` (ersetzt durch ``__spec__."
+"parent``), das Attribut ``__loader__`` (ersetzt durch ``__spec__.loader``) "
+"und das Attribut ``__cached__`` (ersetzt durch ``__spec__.cached``) "
+"allmählich entfernt (ebenso weitere Klassen und Methoden in :mod:"
+"`importlib`). Dabei werden je nach Lage :exc:`ImportWarning` und :exc:"
+"`DeprecationWarning` ausgelöst, um Code zu finden, der während dieses "
+"Übergangs angepasst werden muss."
 
 #: ../../whatsnew/3.10.rst:1637
 msgid ""
@@ -3500,6 +3515,10 @@ msgid ""
 "as :meth:`~importlib.abc.Loader.exec_module` is preferred. (Contributed by "
 "Brett Cannon in :issue:`26131`.)"
 msgstr ""
+"Verwendet das Importsystem :meth:`~importlib.abc.Loader.load_module`, löst "
+"das jetzt eine :exc:`ImportWarning` aus, denn :meth:`~importlib.abc.Loader."
+"exec_module` ist vorzuziehen. (Beigetragen von Brett Cannon in :issue:"
+"`26131`.)"
 
 #: ../../whatsnew/3.10.rst:1660
 msgid ""
@@ -4667,6 +4686,13 @@ msgid ""
 "new :ref:`init-config` API to get the :ref:`init-path-config`. (Contributed "
 "by Victor Stinner in :issue:`42260`.)"
 msgstr ""
+"Die Funktionen :c:func:`Py_GetPath`, :c:func:`Py_GetPrefix`, :c:func:"
+"`Py_GetExecPrefix`, :c:func:`Py_GetProgramFullPath`, :c:func:"
+"`Py_GetPythonHome` und :c:func:`Py_GetProgramName` geben jetzt ``NULL`` "
+"zurück, wenn sie vor :c:func:`Py_Initialize` aufgerufen werden (also bevor "
+"Python initialisiert ist). Verwende die neue :ref:`init-config`-API, um die :"
+"ref:`init-path-config` zu erhalten. (Beigetragen von Victor Stinner in :"
+"issue:`42260`.)"
 
 #: ../../whatsnew/3.10.rst:2187
 msgid ""

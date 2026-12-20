@@ -1,16 +1,18 @@
-# German translations for Python package.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# Automatically generated, 2026.
+#
+# Translators:
+# Swen Bachmann, 2026
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-05 06:38+0000\n"
-"PO-Revision-Date: 2026-09-23 06:17+0000\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-20 14:43+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1169,7 +1171,7 @@ msgstr ""
 
 #: ../../c-api/interp-lifecycle.rst:619
 msgid "Cautions regarding runtime finalization"
-msgstr ""
+msgstr "Vorsicht bei der Finalisierung der Laufzeitumgebung"
 
 #: ../../c-api/interp-lifecycle.rst:621
 msgid ""
@@ -1181,6 +1183,14 @@ msgid ""
 "*finalization thread* that initiated finalization (typically the main "
 "thread) is allowed to acquire the :term:`GIL`."
 msgstr ""
+"In der späten Phase des :term:`Beendens des Interpreters <interpreter "
+"shutdown>`, nach dem Versuch, auf das Ende der Nicht-Daemon-Threads zu "
+"warten (was durch :class:`KeyboardInterrupt` unterbrochen werden kann), und "
+"nach dem Ausführen der :mod:`atexit`-Funktionen, wird die Laufzeitumgebung "
+"als *in Finalisierung* markiert: :c:func:`Py_IsFinalizing` und :func:`sys."
+"is_finalizing` geben wahr zurück. Ab diesem Punkt darf nur noch der "
+"*Finalisierungs-Thread*, der die Finalisierung eingeleitet hat "
+"(typischerweise der Hauptthread), den :term:`GIL` erwerben."
 
 #: ../../c-api/interp-lifecycle.rst:629
 msgid ""
@@ -1191,6 +1201,13 @@ msgid ""
 "deadlock if a later stage of finalization attempts to acquire a lock owned "
 "by the blocked thread, or otherwise waits on the blocked thread."
 msgstr ""
+"Versucht ein anderer Thread als der Finalisierungs-Thread während der "
+"Finalisierung explizit oder implizit, einen :term:`Thread-Zustand <thread "
+"state>` anzuhängen, gerät der Thread in einen **dauerhaft blockierten "
+"Zustand**, in dem er bis zum Programmende bleibt. In den meisten Fällen ist "
+"das harmlos, es kann aber zu einem Deadlock führen, wenn eine spätere Phase "
+"der Finalisierung versucht, eine Sperre zu erwerben, die der blockierte "
+"Thread hält, oder anderweitig auf den blockierten Thread wartet."
 
 #: ../../c-api/interp-lifecycle.rst:636
 msgid ""
@@ -1203,6 +1220,15 @@ msgid ""
 "rewriting the majority of C code in the CPython ecosystem to use those with "
 "error handling."
 msgstr ""
+"Unschön? Ja. Das verhindert zufällige Abstürze und/oder unerwartet "
+"übersprungene C++-Finalisierungen weiter oben im Aufrufstapel, wenn solche "
+"Threads in CPython 3.13 und früher hier zwangsweise beendet wurden. Die C-"
+"APIs der CPython-Laufzeitumgebung für den :term:`Thread-Zustand <thread "
+"state>` hatten beim Anhängen eines :term:`Thread-Zustands <thread state>` "
+"nie Erwartungen an Fehlermeldung oder Fehlerbehandlung, die einen geordneten "
+"Ausstieg aus dieser Situation erlaubt hätten. Das zu ändern, würde neue "
+"stabile C-APIs erfordern und das Umschreiben des Großteils des C-Codes im "
+"CPython-Ökosystem, damit dieser sie mit Fehlerbehandlung verwendet."
 
 #: ../../c-api/interp-lifecycle.rst:646
 msgid "Process-wide parameters"
@@ -1231,6 +1257,17 @@ msgid ""
 "execution.  No code in the Python interpreter will change the contents of "
 "this storage."
 msgstr ""
+"Diese Funktion sollte vor dem ersten Aufruf von :c:func:`Py_Initialize` "
+"aufgerufen werden, falls sie überhaupt aufgerufen wird. Sie teilt dem "
+"Interpreter den Wert des Arguments ``argv[0]`` der Funktion :c:func:`main` "
+"des Programms mit (in Wide Characters umgewandelt). Dieser wird von :c:func:"
+"`Py_GetPath` und einigen anderen Funktionen weiter unten verwendet, um die "
+"Python-Laufzeitbibliotheken relativ zum ausführbaren Programm des "
+"Interpreters zu finden. Der Standardwert ist ``'python'``. Das Argument "
+"sollte auf einen nullterminierten Wide-Character-String in statischem "
+"Speicher zeigen, dessen Inhalt sich während der Ausführung des Programms "
+"nicht ändert. Kein Code im Python-Interpreter verändert den Inhalt dieses "
+"Speichers."
 
 #: ../../c-api/interp-lifecycle.rst:670 ../../c-api/interp-lifecycle.rst:919
 #: ../../c-api/interp-lifecycle.rst:952 ../../c-api/interp-lifecycle.rst:978
@@ -1247,6 +1284,9 @@ msgid ""
 "default. The returned string points into static storage; the caller should "
 "not modify its value."
 msgstr ""
+"Gibt den mit :c:member:`PyConfig.program_name` gesetzten Programmnamen oder "
+"den Standardwert zurück. Der zurückgegebene String zeigt in statischen "
+"Speicher. Der Aufrufer sollte seinen Wert nicht verändern."
 
 #: ../../c-api/interp-lifecycle.rst:682 ../../c-api/interp-lifecycle.rst:705
 #: ../../c-api/interp-lifecycle.rst:753 ../../c-api/interp-lifecycle.rst:778
@@ -1255,18 +1295,24 @@ msgid ""
 "This function should not be called before :c:func:`Py_Initialize`, otherwise "
 "it returns ``NULL``."
 msgstr ""
+"Diese Funktion sollte nicht vor :c:func:`Py_Initialize` aufgerufen werden, "
+"sonst gibt sie ``NULL`` zurück."
 
 #: ../../c-api/interp-lifecycle.rst:685 ../../c-api/interp-lifecycle.rst:708
 #: ../../c-api/interp-lifecycle.rst:756 ../../c-api/interp-lifecycle.rst:781
 #: ../../c-api/interp-lifecycle.rst:810 ../../c-api/interp-lifecycle.rst:993
 msgid "It now returns ``NULL`` if called before :c:func:`Py_Initialize`."
 msgstr ""
+"Gibt jetzt ``NULL`` zurück, wenn sie vor :c:func:`Py_Initialize` aufgerufen "
+"wird."
 
 #: ../../c-api/interp-lifecycle.rst:688 ../../c-api/interp-lifecycle.rst:784
 msgid ""
 "Use :c:func:`PyConfig_Get(\"executable\") <PyConfig_Get>` "
 "(:data:`sys.executable`) instead."
 msgstr ""
+"Verwende stattdessen :c:func:`PyConfig_Get(\"executable\") <PyConfig_Get>` (:"
+"data:`sys.executable`)."
 
 #: ../../c-api/interp-lifecycle.rst:695
 msgid ""
@@ -1281,6 +1327,16 @@ msgid ""
 "available to Python code as ``sys.base_prefix``. It is only useful on Unix.  "
 "See also the next function."
 msgstr ""
+"Gibt das *Präfix* für installierte plattformunabhängige Dateien zurück. Es "
+"wird über eine Reihe komplizierter Regeln aus dem mit :c:member:`PyConfig."
+"program_name` gesetzten Programmnamen und einigen Umgebungsvariablen "
+"abgeleitet. Ist der Programmname zum Beispiel ``'/usr/local/bin/python'``, "
+"ist das Präfix ``'/usr/local'``. Der zurückgegebene String zeigt in "
+"statischen Speicher. Der Aufrufer sollte seinen Wert nicht verändern. Das "
+"entspricht der Variablen :makevar:`prefix` im :file:`Makefile` der obersten "
+"Ebene und dem Argument :option:`--prefix` des Skripts :program:`configure` "
+"beim Bauen. Der Wert steht Python-Code als ``sys.base_prefix`` zur "
+"Verfügung. Er ist nur unter Unix nützlich. Siehe auch die nächste Funktion."
 
 #: ../../c-api/interp-lifecycle.rst:711
 msgid ""
@@ -1289,6 +1345,10 @@ msgid ""
 "<PyConfig_Get>` (:data:`sys.prefix`) if :ref:`virtual environments <venv-"
 "def>` need to be handled."
 msgstr ""
+"Verwende stattdessen :c:func:`PyConfig_Get(\"base_prefix\") <PyConfig_Get>` "
+"(:data:`sys.base_prefix`). Verwende :c:func:`PyConfig_Get(\"prefix\") "
+"<PyConfig_Get>` (:data:`sys.prefix`), wenn :ref:`virtuelle Umgebungen <venv-"
+"def>` zu berücksichtigen sind."
 
 #: ../../c-api/interp-lifecycle.rst:720
 msgid ""
@@ -1303,6 +1363,16 @@ msgid ""
 "time.  The value is available to Python code as ``sys.base_exec_prefix``.  "
 "It is only useful on Unix."
 msgstr ""
+"Gibt das *Exec-Präfix* für installierte plattform*abhängige* Dateien zurück. "
+"Es wird über eine Reihe komplizierter Regeln aus dem mit :c:member:`PyConfig."
+"program_name` gesetzten Programmnamen und einigen Umgebungsvariablen "
+"abgeleitet. Ist der Programmname zum Beispiel ``'/usr/local/bin/python'``, "
+"ist das Exec-Präfix ``'/usr/local'``. Der zurückgegebene String zeigt in "
+"statischen Speicher. Der Aufrufer sollte seinen Wert nicht verändern. Das "
+"entspricht der Variablen :makevar:`exec_prefix` im :file:`Makefile` der "
+"obersten Ebene und dem Argument ``--exec-prefix`` des Skripts :program:"
+"`configure` beim Bauen. Der Wert steht Python-Code als ``sys."
+"base_exec_prefix`` zur Verfügung. Er ist nur unter Unix nützlich."
 
 #: ../../c-api/interp-lifecycle.rst:731
 msgid ""
@@ -1312,6 +1382,12 @@ msgid ""
 "files may be installed in the :file:`/usr/local/plat` subtree while platform "
 "independent may be installed in :file:`/usr/local`."
 msgstr ""
+"Hintergrund: Das Exec-Präfix unterscheidet sich vom Präfix, wenn "
+"plattformabhängige Dateien (etwa ausführbare Programme und Shared Libraries) "
+"in einem anderen Verzeichnisbaum installiert werden. In einer typischen "
+"Installation werden plattformabhängige Dateien eventuell im Teilbaum :file:`/"
+"usr/local/plat` installiert, plattformunabhängige dagegen in :file:`/usr/"
+"local`."
 
 #: ../../c-api/interp-lifecycle.rst:737
 msgid ""
@@ -1326,6 +1402,17 @@ msgid ""
 "Note that compiled Python bytecode files are platform independent (but not "
 "independent from the Python version by which they were compiled!)."
 msgstr ""
+"Allgemein gesagt ist eine Plattform eine Kombination aus Hardware- und "
+"Software-Familien. Sparc-Maschinen mit dem Betriebssystem Solaris 2.x gelten "
+"zum Beispiel als dieselbe Plattform, Intel-Maschinen mit Solaris 2.x aber "
+"als eine andere Plattform und Intel-Maschinen mit Linux als wieder eine "
+"andere. Verschiedene Hauptversionen desselben Betriebssystems bilden im "
+"Allgemeinen ebenfalls verschiedene Plattformen. Bei Nicht-Unix-"
+"Betriebssystemen sieht es anders aus. Die Installationsstrategien auf diesen "
+"Systemen sind so verschieden, dass Präfix und Exec-Präfix bedeutungslos sind "
+"und auf den leeren String gesetzt werden. Beachte, dass kompilierte Python-"
+"Bytecode-Dateien plattformunabhängig sind (aber nicht unabhängig von der "
+"Python-Version, mit der sie kompiliert wurden!)."
 
 #: ../../c-api/interp-lifecycle.rst:748
 msgid ""
@@ -1334,6 +1421,10 @@ msgid ""
 "platforms while having :file:`/usr/local/plat` be a different filesystem for "
 "each platform."
 msgstr ""
+"Systemadministratoren wissen, wie man die Programme :program:`mount` oder :"
+"program:`automount` so konfiguriert, dass :file:`/usr/local` zwischen "
+"Plattformen geteilt wird, während :file:`/usr/local/plat` für jede Plattform "
+"ein eigenes Dateisystem ist."
 
 #: ../../c-api/interp-lifecycle.rst:759
 msgid ""
@@ -1343,6 +1434,10 @@ msgid ""
 "(:data:`sys.exec_prefix`) if :ref:`virtual environments <venv-def>` need to "
 "be handled."
 msgstr ""
+"Verwende stattdessen :c:func:`PyConfig_Get(\"base_exec_prefix\") "
+"<PyConfig_Get>` (:data:`sys.base_exec_prefix`). Verwende :c:func:"
+"`PyConfig_Get(\"exec_prefix\") <PyConfig_Get>` (:data:`sys.exec_prefix`), "
+"wenn :ref:`virtuelle Umgebungen <venv-def>` zu berücksichtigen sind."
 
 #: ../../c-api/interp-lifecycle.rst:772
 msgid ""
@@ -1352,6 +1447,12 @@ msgid ""
 "into static storage; the caller should not modify its value.  The value is "
 "available to Python code as ``sys.executable``."
 msgstr ""
+"Gibt den vollständigen Programmnamen des ausführbaren Python-Programms "
+"zurück. Er wird als Nebeneffekt bei der Ableitung des Standard-"
+"Modulsuchpfads aus dem Programmnamen (gesetzt mit :c:member:`PyConfig."
+"program_name`) berechnet. Der zurückgegebene String zeigt in statischen "
+"Speicher. Der Aufrufer sollte seinen Wert nicht verändern. Der Wert steht "
+"Python-Code als ``sys.executable`` zur Verfügung."
 
 #: ../../c-api/interp-lifecycle.rst:795
 msgid ""
@@ -1365,12 +1466,24 @@ msgid ""
 "startup; it can be (and usually is) modified later to change the search path "
 "for loading modules."
 msgstr ""
+"Gibt den Standard-Modulsuchpfad zurück. Er wird aus dem Programmnamen "
+"(gesetzt mit :c:member:`PyConfig.program_name`) und einigen "
+"Umgebungsvariablen berechnet. Der zurückgegebene String besteht aus einer "
+"Reihe von Verzeichnisnamen, getrennt durch ein plattformabhängiges "
+"Trennzeichen. Das Trennzeichen ist ``':'`` unter Unix und macOS und ``';'`` "
+"unter Windows. Der zurückgegebene String zeigt in statischen Speicher. Der "
+"Aufrufer sollte seinen Wert nicht verändern. Die Liste :data:`sys.path` wird "
+"beim Start des Interpreters mit diesem Wert initialisiert. Sie kann (und "
+"wird üblicherweise) später geändert werden, um den Suchpfad zum Laden von "
+"Modulen zu ändern."
 
 #: ../../c-api/interp-lifecycle.rst:813
 msgid ""
 "Use :c:func:`PyConfig_Get(\"module_search_paths\") <PyConfig_Get>` "
 "(:data:`sys.path`) instead."
 msgstr ""
+"Verwende stattdessen :c:func:`PyConfig_Get(\"module_search_paths\") "
+"<PyConfig_Get>` (:data:`sys.path`)."
 
 #: ../../c-api/interp-lifecycle.rst:819
 msgid ""
@@ -1637,12 +1750,17 @@ msgid ""
 "by :c:member:`PyConfig.home`, or the value of the :envvar:`PYTHONHOME` "
 "environment variable if it is set."
 msgstr ""
+"Gibt das Standard-„Home“ zurück, also den mit :c:member:`PyConfig.home` "
+"gesetzten Wert oder den Wert der Umgebungsvariablen :envvar:`PYTHONHOME`, "
+"falls sie gesetzt ist."
 
 #: ../../c-api/interp-lifecycle.rst:996
 msgid ""
 "Use :c:func:`PyConfig_Get(\"home\") <PyConfig_Get>` or "
 "the :envvar:`PYTHONHOME` environment variable instead."
 msgstr ""
+"Verwende stattdessen :c:func:`PyConfig_Get(\"home\") <PyConfig_Get>` oder "
+"die Umgebungsvariable :envvar:`PYTHONHOME`."
 
 #: ../../c-api/interp-lifecycle.rst:357
 msgid "PyEval_InitThreads()"
@@ -1698,11 +1816,11 @@ msgstr "main()"
 
 #: ../../c-api/interp-lifecycle.rst:650
 msgid "Py_GetPath()"
-msgstr ""
+msgstr "Py_GetPath()"
 
 #: ../../c-api/interp-lifecycle.rst:769
 msgid "executable (in module sys)"
-msgstr ""
+msgstr "executable (im Modul sys)"
 
 #: ../../c-api/interp-lifecycle.rst:824 ../../c-api/interp-lifecycle.rst:866
 #: ../../c-api/interp-lifecycle.rst:880

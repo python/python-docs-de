@@ -1,16 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
+# Translators:
+# Swen Bachmann, 2026
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-14 03:06+0000\n"
-"PO-Revision-Date: 2025-09-16 00:00+0000\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:35+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -107,6 +109,11 @@ msgid ""
 "the module definition.  If your extension supports older versions of "
 "CPython, you should guard the slot with a :c:data:`PY_VERSION_HEX` check."
 msgstr ""
+"Erweiterungen, die die mehrphasige Initialisierung verwenden (also :c:func:"
+"`PyModuleDef_Init`), sollten in der Moduldefinition einen Slot :c:data:"
+"`Py_mod_gil` ergänzen. Unterstützt deine Erweiterung auch ältere CPython-"
+"Versionen, solltest du den Slot mit einer Prüfung auf :c:data:"
+"`PY_VERSION_HEX` absichern."
 
 #: ../../howto/free-threading-extensions.rst:55
 msgid ""
@@ -124,6 +131,19 @@ msgid ""
 "    ...\n"
 "};"
 msgstr ""
+"static struct PyModuleDef_Slot module_slots[] = {\n"
+"    ...\n"
+"#if PY_VERSION_HEX >= 0x030D0000\n"
+"    {Py_mod_gil, Py_MOD_GIL_NOT_USED},\n"
+"#endif\n"
+"    {0, NULL}\n"
+"};\n"
+"\n"
+"static struct PyModuleDef moduledef = {\n"
+"    PyModuleDef_HEAD_INIT,\n"
+"    .m_slots = module_slots,\n"
+"    ...\n"
+"};"
 
 #: ../../howto/free-threading-extensions.rst:71
 msgid "Single-Phase Initialization"
@@ -138,6 +158,12 @@ msgid ""
 "threaded build, so you should guard the call with ``#ifdef Py_GIL_DISABLED`` "
 "to avoid compilation errors in the regular build."
 msgstr ""
+"Erweiterungen, die die einphasige Initialisierung verwenden (also :c:func:"
+"`PyModule_Create`), sollten :c:func:`PyUnstable_Module_SetGIL` aufrufen, um "
+"anzugeben, dass sie den Betrieb mit abgeschaltetem GIL unterstützen. Die "
+"Funktion ist nur im Free-Threaded-Build definiert. Du solltest den Aufruf "
+"daher mit ``#ifdef Py_GIL_DISABLED`` absichern, um Kompilierfehler im "
+"regulären Build zu vermeiden."
 
 #: ../../howto/free-threading-extensions.rst:81
 msgid ""
@@ -358,7 +384,7 @@ msgstr "keine (siehe :ref:`PyDict_Next`)"
 
 #: ../../howto/free-threading-extensions.rst:176
 msgid ":c:func:`PyWeakref_GetObject`"
-msgstr ""
+msgstr ":c:func:`PyWeakref_GetObject`"
 
 #: ../../howto/free-threading-extensions.rst:176
 #: ../../howto/free-threading-extensions.rst:178
@@ -367,7 +393,7 @@ msgstr ":c:func:`PyWeakref_GetRef`"
 
 #: ../../howto/free-threading-extensions.rst:178
 msgid ":c:func:`PyWeakref_GET_OBJECT`"
-msgstr ""
+msgstr ":c:func:`PyWeakref_GET_OBJECT`"
 
 #: ../../howto/free-threading-extensions.rst:180
 msgid ":c:func:`PyImport_AddModule`"
@@ -480,6 +506,11 @@ msgid ""
 "before calling into the Python API to ensure that the thread has a valid "
 "Python thread state."
 msgstr ""
+"Diese Funktionen sollten auch im Free-Threaded-Build verwendet werden, um "
+"den Thread-Zustand zu verwalten, selbst wenn der :term:`GIL` abgeschaltet "
+"ist. Erzeugst du zum Beispiel einen Thread außerhalb von Python, musst du :c:"
+"func:`PyGILState_Ensure` aufrufen, bevor du in die Python-API hineinrufst, "
+"damit der Thread einen gültigen Python-Thread-Zustand hat."
 
 #: ../../howto/free-threading-extensions.rst:234
 msgid ""

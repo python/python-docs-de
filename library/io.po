@@ -1,21 +1,19 @@
-# SOME DESCRIPTIVE TITLE.
+# German translation of the Python documentation.
 # Copyright (C) 2001 Python Software Foundation
 # This file is distributed under the same license as the Python package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 # Translators:
 # python-doc bot, 2026
 # Swen Bachmann, 2026
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-16 03:06+0000\n"
-"PO-Revision-Date: 2026-05-08 17:18+0000\n"
-"Last-Translator: Swen Bachmann, 2026\n"
-"Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
+"PO-Revision-Date: 2026-12-20 14:35+0100\n"
+"Last-Translator: Swen Bachmann\n"
+"Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -244,13 +242,15 @@ msgstr ""
 
 #: ../../library/io.rst:127
 msgid "Text Encoding"
-msgstr ""
+msgstr "Text-Kodierung"
 
 #: ../../library/io.rst:129
 msgid ""
 "The default encoding of :class:`TextIOWrapper` and :func:`open` is locale-"
 "specific (:func:`locale.getencoding`)."
 msgstr ""
+"Die Standardkodierung von :class:`TextIOWrapper` und :func:`open` ist locale-"
+"spezifisch (:func:`locale.getencoding`)."
 
 #: ../../library/io.rst:132
 msgid ""
@@ -259,6 +259,11 @@ msgid ""
 "platforms use UTF-8 locale by default. This causes bugs because the locale "
 "encoding is not UTF-8 for most Windows users. For example::"
 msgstr ""
+"Viele Entwickler vergessen jedoch, die Kodierung anzugeben, wenn sie in "
+"UTF-8 kodierte Textdateien öffnen (z. B. JSON, TOML, Markdown usw.), da die "
+"meisten Unix-Plattformen standardmäßig eine UTF-8-Locale verwenden. Das "
+"führt zu Fehlern, weil die Locale-Kodierung für die meisten Windows-Benutzer "
+"nicht UTF-8 ist. Zum Beispiel::"
 
 #: ../../library/io.rst:137
 msgid ""
@@ -266,6 +271,9 @@ msgid ""
 "with open(\"README.md\") as f:\n"
 "    long_description = f.read()"
 msgstr ""
+"# May not work on Windows when non-ASCII characters in the file.\n"
+"with open(\"README.md\") as f:\n"
+"    long_description = f.read()"
 
 #: ../../library/io.rst:141
 msgid ""
@@ -274,6 +282,10 @@ msgid ""
 "``encoding=\"utf-8\"``. To use the current locale encoding, "
 "``encoding=\"locale\"`` is supported since Python 3.10."
 msgstr ""
+"Es wird daher dringend empfohlen, die Kodierung beim Öffnen von Textdateien "
+"ausdrücklich anzugeben. Willst du UTF-8 verwenden, übergib "
+"``encoding=\"utf-8\"``. Um die aktuelle Locale-Kodierung zu verwenden, wird "
+"seit Python 3.10 ``encoding=\"locale\"`` unterstützt."
 
 #: ../../library/io.rst:148
 msgid ":ref:`utf8-mode`"
@@ -284,6 +296,8 @@ msgid ""
 "Python UTF-8 Mode can be used to change the default encoding to UTF-8 from "
 "locale-specific encoding."
 msgstr ""
+"Mit dem UTF-8-Modus von Python lässt sich die Standardkodierung von der "
+"locale-spezifischen Kodierung auf UTF-8 umstellen."
 
 #: ../../library/io.rst:152
 msgid ":pep:`686`"
@@ -291,7 +305,7 @@ msgstr ":pep:`686`"
 
 #: ../../library/io.rst:153
 msgid "Python 3.15 will make :ref:`utf8-mode` default."
-msgstr ""
+msgstr "Python 3.15 wird :ref:`utf8-mode` zum Standard machen."
 
 #: ../../library/io.rst:158
 msgid "Opt-in EncodingWarning"
@@ -308,6 +322,11 @@ msgid ""
 "the :envvar:`PYTHONWARNDEFAULTENCODING` environment variable, which will "
 "emit an :exc:`EncodingWarning` when the default encoding is used."
 msgstr ""
+"Um herauszufinden, wo die Standard-Locale-Kodierung verwendet wird, kannst "
+"du die Befehlszeilenoption :option:`-X warn_default_encoding <-X>` "
+"aktivieren oder die Umgebungsvariable :envvar:`PYTHONWARNDEFAULTENCODING` "
+"setzen. Dann wird eine :exc:`EncodingWarning` ausgegeben, wenn die "
+"Standardkodierung verwendet wird."
 
 #: ../../library/io.rst:168
 msgid ""
@@ -327,7 +346,7 @@ msgstr ""
 
 #: ../../library/io.rst:177
 msgid "High-level Module Interface"
-msgstr ""
+msgstr "Modulschnittstelle auf hoher Ebene"
 
 #: ../../library/io.rst:181
 msgid ""
@@ -655,7 +674,7 @@ msgstr ""
 
 #: ../../library/io.rst:327
 msgid "I/O Base Classes"
-msgstr ""
+msgstr "I/O-Basisklassen"
 
 #: ../../library/io.rst:331
 msgid "The abstract base class for all I/O classes."
@@ -1095,7 +1114,7 @@ msgstr ""
 
 #: ../../library/io.rst:552
 msgid "Raw File I/O"
-msgstr ""
+msgstr "Rohe Datei-I/O"
 
 #: ../../library/io.rst:556
 msgid ""
@@ -1233,7 +1252,7 @@ msgstr ""
 
 #: ../../library/io.rst:620
 msgid "Buffered Streams"
-msgstr ""
+msgstr "Gepufferte Streams"
 
 #: ../../library/io.rst:622
 msgid ""
@@ -1934,6 +1953,11 @@ msgid ""
 "``encoding=\"locale\"`` can be used to specify the current locale's encoding "
 "explicitly. See :ref:`io-text-encoding` for more information."
 msgstr ""
+"*encoding* gibt den Namen der Kodierung an, mit der der Stream dekodiert "
+"bzw. kodiert wird. Im :ref:`UTF-8-Modus <utf8-mode>` ist der Standard UTF-8, "
+"andernfalls :func:`locale.getencoding`. Mit ``encoding=\"locale\"`` lässt "
+"sich die Kodierung des aktuellen Locales explizit angeben. Weitere "
+"Informationen siehe :ref:`io-text-encoding`."
 
 #: ../../library/io.rst:1004
 msgid ""
@@ -2277,7 +2301,7 @@ msgstr ""
 
 #: ../../library/io.rst:1183
 msgid "Static Typing"
-msgstr ""
+msgstr "Statische Typisierung"
 
 #: ../../library/io.rst:1185
 msgid ""
