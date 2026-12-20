@@ -19,11 +19,11 @@ msgstr ""
 
 #: ../../library/token.rst:2
 msgid ":mod:`!token` --- Constants used with Python parse trees"
-msgstr ""
+msgstr ":mod:`!token` --- Konstanten für Python-Parsebäume"
 
 #: ../../library/token.rst:9
 msgid "**Source code:** :source:`Lib/token.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/token.py`"
 
 #: ../../library/token.rst:13
 msgid ""
@@ -33,12 +33,20 @@ msgid ""
 "context of the language grammar.  The specific numeric values which the "
 "names map to may change between Python versions."
 msgstr ""
+"Dieses Modul stellt Konstanten bereit, die für die Zahlenwerte der "
+"Blattknoten des Parsebaums stehen (die terminalen Tokens). Wie die Namen im "
+"Zusammenhang der Sprachgrammatik definiert sind, steht in der Datei :file:"
+"`Grammar/Tokens` der Python-Distribution. Welche Zahlenwerte den Namen genau "
+"zugeordnet sind, kann sich von einer Python-Version zur nächsten ändern."
 
 #: ../../library/token.rst:19
 msgid ""
 "The module also provides a mapping from numeric codes to names and some "
 "functions.  The functions mirror definitions in the Python C header files."
 msgstr ""
+"Außerdem enthält das Modul eine Zuordnung von Zahlencodes zu Namen sowie "
+"einige Funktionen. Die Funktionen entsprechen Definitionen in den C-"
+"Headerdateien von Python."
 
 #: ../../library/token.rst:22
 msgid ""
@@ -46,6 +54,10 @@ msgid ""
 "``\"+\"`` token may be reported as either :data:`PLUS` or :data:`OP`, or a "
 "``\"match\"`` token may be either :data:`NAME` or :data:`SOFT_KEYWORD`."
 msgstr ""
+"Beachte, dass der Wert eines Tokens von den Einstellungen des Tokenizers "
+"abhängen kann. So kann ein Token ``\"+\"`` entweder als :data:`PLUS` oder "
+"als :data:`OP` gemeldet werden, und ein Token ``\"match\"`` entweder als :"
+"data:`NAME` oder als :data:`SOFT_KEYWORD`."
 
 #: ../../library/token.rst:29
 msgid ""
@@ -53,31 +65,37 @@ msgid ""
 "module back to name strings, allowing more human-readable representation of "
 "parse trees to be generated."
 msgstr ""
+"Ein Dictionary, das die Zahlenwerte der in diesem Modul definierten "
+"Konstanten wieder auf Namenszeichenketten abbildet. Damit lassen sich "
+"Parsebäume in besser lesbarer Form ausgeben."
 
 #: ../../library/token.rst:36
 msgid "Return ``True`` for terminal token values."
-msgstr ""
+msgstr "Gibt ``True`` für terminale Tokenwerte zurück."
 
 #: ../../library/token.rst:41
 msgid "Return ``True`` for non-terminal token values."
-msgstr ""
+msgstr "Gibt ``True`` für nichtterminale Tokenwerte zurück."
 
 #: ../../library/token.rst:46
 msgid "Return ``True`` if *x* is the marker indicating the end of input."
 msgstr ""
+"Gibt ``True`` zurück, wenn *x* die Markierung für das Ende der Eingabe ist."
 
 #: ../../library/token.rst:49
 msgid "The token constants are:"
-msgstr ""
+msgstr "Die Token-Konstanten sind:"
 
 #: ../../library/token.rst:53
 msgid ""
 "Token value that indicates an :ref:`identifier or keyword <identifiers>`."
 msgstr ""
+"Tokenwert, der einen :ref:`Namen oder ein Schlüsselwort <identifiers>` "
+"kennzeichnet."
 
 #: ../../library/token.rst:57
 msgid "Token value that indicates a :ref:`numeric literal <numbers>`"
-msgstr ""
+msgstr "Tokenwert, der ein :ref:`numerisches Literal <numbers>` kennzeichnet"
 
 #: ../../library/token.rst:61
 msgid ""
@@ -87,29 +105,42 @@ msgid ""
 "(if given); backslashes are included literally, without processing escape "
 "sequences."
 msgstr ""
+"Tokenwert, der ein :ref:`String- oder Byte-Literal <strings>` kennzeichnet, "
+"nicht aber :ref:`formatierte String-Literale <f-strings>`. Die Zeichenkette "
+"des Tokens wird nicht ausgewertet: Sie enthält die umgebenden "
+"Anführungszeichen und, falls angegeben, das Präfix. Backslashes stehen "
+"wörtlich darin, Escape-Sequenzen werden nicht verarbeitet."
 
 #: ../../library/token.rst:69
 msgid ""
-"A generic token value that indicates an :ref:`operator <operators>` "
-"or :ref:`delimiter <delimiters>`."
+"A generic token value that indicates an :ref:`operator <operators>` or :ref:"
+"`delimiter <delimiters>`."
 msgstr ""
+"Ein allgemeiner Tokenwert, der einen :ref:`Operator <operators>` oder ein :"
+"ref:`Trennzeichen <delimiters>` kennzeichnet."
 
 #: ../../library/token.rst:74
 msgid ""
 "This value is only reported by the :mod:`tokenize` module. Internally, the "
 "tokenizer uses :ref:`exact token types <token_operators_delimiters>` instead."
 msgstr ""
+"Dieser Wert wird nur vom Modul :mod:`tokenize` gemeldet. Intern verwendet "
+"der Tokenizer stattdessen die :ref:`genauen Tokentypen "
+"<token_operators_delimiters>`."
 
 #: ../../library/token.rst:80
 msgid ""
 "Token value used to indicate a comment. The parser ignores :data:`!COMMENT` "
 "tokens."
 msgstr ""
+"Tokenwert für einen Kommentar. Der Parser übergeht :data:`!COMMENT`-Tokens."
 
 #: ../../library/token.rst:85
 msgid ""
 "Token value that indicates the end of a :ref:`logical line <logical-lines>`."
 msgstr ""
+"Tokenwert, der das Ende einer :ref:`logischen Zeile <logical-lines>` "
+"kennzeichnet."
 
 #: ../../library/token.rst:89
 msgid ""
@@ -117,81 +148,104 @@ msgid ""
 "are generated when a logical line of code is continued over multiple "
 "physical lines. The parser ignores :data:`!NL` tokens."
 msgstr ""
+"Tokenwert für einen Zeilenumbruch, der die Zeile nicht abschließt. :data:`!"
+"NL`-Tokens entstehen, wenn eine logische Codezeile über mehrere physische "
+"Zeilen fortgeführt wird. Der Parser übergeht :data:`!NL`-Tokens."
 
 #: ../../library/token.rst:95
 msgid ""
 "Token value used at the beginning of a :ref:`logical line <logical-lines>` "
 "to indicate the start of an :ref:`indented block <indentation>`."
 msgstr ""
+"Tokenwert am Anfang einer :ref:`logischen Zeile <logical-lines>`, der den "
+"Beginn eines :ref:`eingerückten Blocks <indentation>` kennzeichnet."
 
 #: ../../library/token.rst:100
 msgid ""
 "Token value used at the beginning of a :ref:`logical line <logical-lines>` "
 "to indicate the end of an :ref:`indented block <indentation>`."
 msgstr ""
+"Tokenwert am Anfang einer :ref:`logischen Zeile <logical-lines>`, der das "
+"Ende eines :ref:`eingerückten Blocks <indentation>` kennzeichnet."
 
 #: ../../library/token.rst:105
 msgid ""
 "Token value used to indicate the beginning of an :ref:`f-string literal <f-"
 "strings>`."
 msgstr ""
+"Tokenwert, der den Beginn eines :ref:`f-String-Literals <f-strings>` "
+"kennzeichnet."
 
 #: ../../library/token.rst:110 ../../library/token.rst:139
 msgid ""
 "The token string includes the prefix and the opening quote(s), but none of "
 "the contents of the literal."
 msgstr ""
+"Die Zeichenkette des Tokens enthält das Präfix und die öffnenden "
+"Anführungszeichen, aber nichts vom Inhalt des Literals."
 
 #: ../../library/token.rst:115
 msgid ""
 "Token value used for literal text inside an :ref:`f-string literal <f-"
 "strings>`, including format specifications."
 msgstr ""
+"Tokenwert für wörtlichen Text innerhalb eines :ref:`f-String-Literals <f-"
+"strings>`, einschließlich der Formatangaben."
 
 #: ../../library/token.rst:120
 msgid ""
 "Replacement fields (that is, the non-literal parts of f-strings) use the "
-"same tokens as other expressions, and are delimited "
-"by :data:`LBRACE`, :data:`RBRACE`, :data:`EXCLAMATION` and :data:`COLON` "
-"tokens."
+"same tokens as other expressions, and are delimited by :data:`LBRACE`, :data:"
+"`RBRACE`, :data:`EXCLAMATION` and :data:`COLON` tokens."
 msgstr ""
+"Ersetzungsfelder, also die nicht wörtlichen Teile von f-Strings, verwenden "
+"dieselben Tokens wie andere Ausdrücke und werden von den Tokens :data:"
+"`LBRACE`, :data:`RBRACE`, :data:`EXCLAMATION` und :data:`COLON` begrenzt."
 
 #: ../../library/token.rst:127
 msgid "Token value used to indicate the end of a :ref:`f-string <f-strings>`."
 msgstr ""
+"Tokenwert, der das Ende eines :ref:`f-Strings <f-strings>` kennzeichnet."
 
 #: ../../library/token.rst:131 ../../library/token.rst:164
 msgid "The token string contains the closing quote(s)."
 msgstr ""
+"Die Zeichenkette des Tokens enthält die schließenden Anführungszeichen."
 
 #: ../../library/token.rst:135
 msgid ""
 "Token value used to indicate the beginning of a template string literal."
-msgstr ""
+msgstr "Tokenwert, der den Beginn eines Template-String-Literals kennzeichnet."
 
 #: ../../library/token.rst:146
 msgid ""
 "Token value used for literal text inside a template string literal including "
 "format specifications."
 msgstr ""
+"Tokenwert für wörtlichen Text innerhalb eines Template-String-Literals, "
+"einschließlich der Formatangaben."
 
 #: ../../library/token.rst:151
 msgid ""
 "Replacement fields (that is, the non-literal parts of t-strings) use the "
-"same tokens as other expressions, and are delimited "
-"by :data:`LBRACE`, :data:`RBRACE`, :data:`EXCLAMATION` and :data:`COLON` "
-"tokens."
+"same tokens as other expressions, and are delimited by :data:`LBRACE`, :data:"
+"`RBRACE`, :data:`EXCLAMATION` and :data:`COLON` tokens."
 msgstr ""
+"Ersetzungsfelder, also die nicht wörtlichen Teile von t-Strings, verwenden "
+"dieselben Tokens wie andere Ausdrücke und werden von den Tokens :data:"
+"`LBRACE`, :data:`RBRACE`, :data:`EXCLAMATION` und :data:`COLON` begrenzt."
 
 #: ../../library/token.rst:160
 msgid "Token value used to indicate the end of a template string literal."
-msgstr ""
+msgstr "Tokenwert, der das Ende eines Template-String-Literals kennzeichnet."
 
 #: ../../library/token.rst:170
 msgid ""
 "Token value that indicates the end of input. Used in :ref:`top-level grammar "
 "rules <top-level>`."
 msgstr ""
+"Tokenwert, der das Ende der Eingabe kennzeichnet. Wird in den :ref:"
+"`Grammatikregeln der obersten Ebene <top-level>` verwendet."
 
 #: ../../library/token.rst:175
 msgid ""
@@ -199,46 +253,63 @@ msgid ""
 "text. The first token returned by :func:`tokenize.tokenize` will always be "
 "an ``ENCODING`` token."
 msgstr ""
+"Tokenwert, der die Kodierung angibt, mit der die Quell-Bytes in Text "
+"dekodiert werden. Das erste Token, das :func:`tokenize.tokenize` zurückgibt, "
+"ist immer ein ``ENCODING``-Token."
 
 #: ../../library/token.rst:181
 msgid ""
-"This token type isn't used by the C tokenizer but is needed for "
-"the :mod:`tokenize` module."
+"This token type isn't used by the C tokenizer but is needed for the :mod:"
+"`tokenize` module."
 msgstr ""
+"Dieser Tokentyp wird vom C-Tokenizer nicht verwendet, ist aber für das "
+"Modul :mod:`tokenize` nötig."
 
 #: ../../library/token.rst:185
 msgid ""
 "The following token types are not produced by the :mod:`tokenize` module, "
 "and are defined for special uses in the tokenizer or parser:"
 msgstr ""
+"Die folgenden Tokentypen erzeugt das Modul :mod:`tokenize` nicht. Sie sind "
+"für besondere Zwecke im Tokenizer oder im Parser definiert:"
 
 #: ../../library/token.rst:190
 msgid ""
 "Token value indicating that a ``type: ignore`` comment was recognized. Such "
-"tokens are produced instead of regular :data:`COMMENT` tokens only with "
-"the :data:`~ast.PyCF_TYPE_COMMENTS` flag."
+"tokens are produced instead of regular :data:`COMMENT` tokens only with the :"
+"data:`~ast.PyCF_TYPE_COMMENTS` flag."
 msgstr ""
+"Tokenwert, der anzeigt, dass ein Kommentar ``type: ignore`` erkannt wurde. "
+"Solche Tokens entstehen nur mit dem Flag :data:`~ast.PyCF_TYPE_COMMENTS` "
+"anstelle gewöhnlicher :data:`COMMENT`-Tokens."
 
 #: ../../library/token.rst:196
 msgid ""
 "Token value indicating that a type comment was recognized. Such tokens are "
-"produced instead of regular :data:`COMMENT` tokens only with "
-"the :data:`~ast.PyCF_TYPE_COMMENTS` flag."
+"produced instead of regular :data:`COMMENT` tokens only with the :data:`~ast."
+"PyCF_TYPE_COMMENTS` flag."
 msgstr ""
+"Tokenwert, der anzeigt, dass ein Typkommentar erkannt wurde. Solche Tokens "
+"entstehen nur mit dem Flag :data:`~ast.PyCF_TYPE_COMMENTS` anstelle "
+"gewöhnlicher :data:`COMMENT`-Tokens."
 
 #: ../../library/token.rst:202
 msgid "Token value indicating a :ref:`soft keyword <soft-keywords>`."
 msgstr ""
+"Tokenwert, der ein :ref:`weiches Schlüsselwort <soft-keywords>` kennzeichnet."
 
 #: ../../library/token.rst:204
 msgid ""
 "The tokenizer never produces this value. To check for a soft keyword, pass "
 "a :data:`NAME` token's string to :func:`keyword.issoftkeyword`."
 msgstr ""
+"Der Tokenizer erzeugt diesen Wert nie. Um auf ein weiches Schlüsselwort zu "
+"prüfen, übergib die Zeichenkette eines :data:`NAME`-Tokens an :func:`keyword."
+"issoftkeyword`."
 
 #: ../../library/token.rst:210
 msgid "Token value used to indicate wrong input."
-msgstr ""
+msgstr "Tokenwert, der fehlerhafte Eingabe kennzeichnet."
 
 #: ../../library/token.rst:212
 msgid ""
@@ -246,255 +317,273 @@ msgid ""
 "instead of emitting this token. It can also emit tokens such as :data:`OP` "
 "or :data:`NAME` with strings that are later rejected by the parser."
 msgstr ""
+"Das Modul :mod:`tokenize` zeigt Fehler in der Regel an, indem es Ausnahmen "
+"auslöst, statt dieses Token auszugeben. Es kann auch Tokens wie :data:`OP` "
+"oder :data:`NAME` mit Zeichenketten ausgeben, die der Parser später "
+"zurückweist."
 
 #: ../../library/token.rst:220
 msgid ""
-"The remaining tokens represent specific :ref:`operators <operators>` "
-"and :ref:`delimiters <delimiters>`. (The :mod:`tokenize` module reports "
-"these as :data:`OP`; see ``exact_type`` in the :mod:`tokenize` documentation "
-"for details.)"
+"The remaining tokens represent specific :ref:`operators <operators>` and :"
+"ref:`delimiters <delimiters>`. (The :mod:`tokenize` module reports these as :"
+"data:`OP`; see ``exact_type`` in the :mod:`tokenize` documentation for "
+"details.)"
 msgstr ""
+"Die übrigen Tokens stehen für bestimmte :ref:`Operatoren <operators>` und :"
+"ref:`Trennzeichen <delimiters>`. Das Modul :mod:`tokenize` meldet sie als :"
+"data:`OP`; Näheres dazu steht unter ``exact_type`` in der Dokumentation von :"
+"mod:`tokenize`."
 
 #: ../../library/token-list.inc:7
 msgid "Token"
-msgstr ""
+msgstr "Token"
 
 #: ../../library/token-list.inc:8
 msgid "Value"
-msgstr ""
+msgstr "Wert"
 
 #: ../../library/token-list.inc:10
 msgid "``\"(\"``"
-msgstr ""
+msgstr "``\"(\"``"
 
 #: ../../library/token-list.inc:12
 msgid "``\")\"``"
-msgstr ""
+msgstr "``\")\"``"
 
 #: ../../library/token-list.inc:14
 msgid "``\"[\"``"
-msgstr ""
+msgstr "``\"[\"``"
 
 #: ../../library/token-list.inc:16
 msgid "``\"]\"``"
-msgstr ""
+msgstr "``\"]\"``"
 
 #: ../../library/token-list.inc:18
 msgid "``\":\"``"
-msgstr ""
+msgstr "``\":\"``"
 
 #: ../../library/token-list.inc:20
 msgid "``\",\"``"
-msgstr ""
+msgstr "``\",\"``"
 
 #: ../../library/token-list.inc:22
 msgid "``\";\"``"
-msgstr ""
+msgstr "``\";\"``"
 
 #: ../../library/token-list.inc:24
 msgid "``\"+\"``"
-msgstr ""
+msgstr "``\"+\"``"
 
 #: ../../library/token-list.inc:26
 msgid "``\"-\"``"
-msgstr ""
+msgstr "``\"-\"``"
 
 #: ../../library/token-list.inc:28
 msgid "``\"*\"``"
-msgstr ""
+msgstr "``\"*\"``"
 
 #: ../../library/token-list.inc:30
 msgid "``\"/\"``"
-msgstr ""
+msgstr "``\"/\"``"
 
 #: ../../library/token-list.inc:32
 msgid "``\"|\"``"
-msgstr ""
+msgstr "``\"|\"``"
 
 #: ../../library/token-list.inc:34
 msgid "``\"&\"``"
-msgstr ""
+msgstr "``\"&\"``"
 
 #: ../../library/token-list.inc:36
 msgid "``\"<\"``"
-msgstr ""
+msgstr "``\"<\"``"
 
 #: ../../library/token-list.inc:38
 msgid "``\">\"``"
-msgstr ""
+msgstr "``\">\"``"
 
 #: ../../library/token-list.inc:40
 msgid "``\"=\"``"
-msgstr ""
+msgstr "``\"=\"``"
 
 #: ../../library/token-list.inc:42
 msgid "``\".\"``"
-msgstr ""
+msgstr "``\".\"``"
 
 #: ../../library/token-list.inc:44
 msgid "``\"%\"``"
-msgstr ""
+msgstr "``\"%\"``"
 
 #: ../../library/token-list.inc:46
 msgid "``\"{\"``"
-msgstr ""
+msgstr "``\"{\"``"
 
 #: ../../library/token-list.inc:48
 msgid "``\"}\"``"
-msgstr ""
+msgstr "``\"}\"``"
 
 #: ../../library/token-list.inc:50
 msgid "``\"==\"``"
-msgstr ""
+msgstr "``\"==\"``"
 
 #: ../../library/token-list.inc:52
 msgid "``\"!=\"``"
-msgstr ""
+msgstr "``\"!=\"``"
 
 #: ../../library/token-list.inc:54
 msgid "``\"<=\"``"
-msgstr ""
+msgstr "``\"<=\"``"
 
 #: ../../library/token-list.inc:56
 msgid "``\">=\"``"
-msgstr ""
+msgstr "``\">=\"``"
 
 #: ../../library/token-list.inc:58
 msgid "``\"~\"``"
-msgstr ""
+msgstr "``\"~\"``"
 
 #: ../../library/token-list.inc:60
 msgid "``\"^\"``"
-msgstr ""
+msgstr "``\"^\"``"
 
 #: ../../library/token-list.inc:62
 msgid "``\"<<\"``"
-msgstr ""
+msgstr "``\"<<\"``"
 
 #: ../../library/token-list.inc:64
 msgid "``\">>\"``"
-msgstr ""
+msgstr "``\">>\"``"
 
 #: ../../library/token-list.inc:66
 msgid "``\"**\"``"
-msgstr ""
+msgstr "``\"**\"``"
 
 #: ../../library/token-list.inc:68
 msgid "``\"+=\"``"
-msgstr ""
+msgstr "``\"+=\"``"
 
 #: ../../library/token-list.inc:70
 msgid "``\"-=\"``"
-msgstr ""
+msgstr "``\"-=\"``"
 
 #: ../../library/token-list.inc:72
 msgid "``\"*=\"``"
-msgstr ""
+msgstr "``\"*=\"``"
 
 #: ../../library/token-list.inc:74
 msgid "``\"/=\"``"
-msgstr ""
+msgstr "``\"/=\"``"
 
 #: ../../library/token-list.inc:76
 msgid "``\"%=\"``"
-msgstr ""
+msgstr "``\"%=\"``"
 
 #: ../../library/token-list.inc:78
 msgid "``\"&=\"``"
-msgstr ""
+msgstr "``\"&=\"``"
 
 #: ../../library/token-list.inc:80
 msgid "``\"|=\"``"
-msgstr ""
+msgstr "``\"|=\"``"
 
 #: ../../library/token-list.inc:82
 msgid "``\"^=\"``"
-msgstr ""
+msgstr "``\"^=\"``"
 
 #: ../../library/token-list.inc:84
 msgid "``\"<<=\"``"
-msgstr ""
+msgstr "``\"<<=\"``"
 
 #: ../../library/token-list.inc:86
 msgid "``\">>=\"``"
-msgstr ""
+msgstr "``\">>=\"``"
 
 #: ../../library/token-list.inc:88
 msgid "``\"**=\"``"
-msgstr ""
+msgstr "``\"**=\"``"
 
 #: ../../library/token-list.inc:90
 msgid "``\"//\"``"
-msgstr ""
+msgstr "``\"//\"``"
 
 #: ../../library/token-list.inc:92
 msgid "``\"//=\"``"
-msgstr ""
+msgstr "``\"//=\"``"
 
 #: ../../library/token-list.inc:94
 msgid "``\"@\"``"
-msgstr ""
+msgstr "``\"@\"``"
 
 #: ../../library/token-list.inc:96
 msgid "``\"@=\"``"
-msgstr ""
+msgstr "``\"@=\"``"
 
 #: ../../library/token-list.inc:98
 msgid "``\"->\"``"
-msgstr ""
+msgstr "``\"->\"``"
 
 #: ../../library/token-list.inc:100
 msgid "``\"...\"``"
-msgstr ""
+msgstr "``\"...\"``"
 
 #: ../../library/token-list.inc:102
 msgid "``\":=\"``"
-msgstr ""
+msgstr "``\":=\"``"
 
 #: ../../library/token-list.inc:104
 msgid "``\"!\"``"
-msgstr ""
+msgstr "``\"!\"``"
 
 #: ../../library/token.rst:228
 msgid "The following non-token constants are provided:"
-msgstr ""
+msgstr "Außerdem gibt es die folgenden Konstanten, die keine Tokens sind:"
 
 #: ../../library/token.rst:232
 msgid "The number of token types defined in this module."
-msgstr ""
+msgstr "Die Anzahl der in diesem Modul definierten Tokentypen."
 
 #: ../../library/token.rst:239
 msgid ""
 "A dictionary mapping the string representation of a token to its numeric "
 "code."
 msgstr ""
+"Ein Dictionary, das die Zeichenkettendarstellung eines Tokens auf seinen "
+"Zahlencode abbildet."
 
 #: ../../library/token.rst:244
 msgid "Added :data:`!AWAIT` and :data:`!ASYNC` tokens."
-msgstr ""
+msgstr "Die Tokens :data:`!AWAIT` und :data:`!ASYNC` wurden hinzugefügt."
 
 #: ../../library/token.rst:247
 msgid "Added :data:`COMMENT`, :data:`NL` and :data:`ENCODING` tokens."
 msgstr ""
+"Die Tokens :data:`COMMENT`, :data:`NL` und :data:`ENCODING` wurden "
+"hinzugefügt."
 
 #: ../../library/token.rst:250
 msgid ""
 "Removed :data:`!AWAIT` and :data:`!ASYNC` tokens. \"async\" and \"await\" "
 "are now tokenized as :data:`NAME` tokens."
 msgstr ""
+"Die Tokens :data:`!AWAIT` und :data:`!ASYNC` wurden entfernt. „async“ und "
+"„await“ werden jetzt als :data:`NAME`-Tokens zerlegt."
 
 #: ../../library/token.rst:254
 msgid ""
-"Added :data:`TYPE_COMMENT`, :data:`TYPE_IGNORE`, :data:`COLONEQUAL`. "
-"Added :data:`!AWAIT` and :data:`!ASYNC` tokens back (they're needed to "
-"support parsing older Python versions for :func:`ast.parse` with "
-"``feature_version`` set to 6 or lower)."
+"Added :data:`TYPE_COMMENT`, :data:`TYPE_IGNORE`, :data:`COLONEQUAL`. Added :"
+"data:`!AWAIT` and :data:`!ASYNC` tokens back (they're needed to support "
+"parsing older Python versions for :func:`ast.parse` with ``feature_version`` "
+"set to 6 or lower)."
 msgstr ""
+":data:`TYPE_COMMENT`, :data:`TYPE_IGNORE` und :data:`COLONEQUAL` wurden "
+"hinzugefügt. Die Tokens :data:`!AWAIT` und :data:`!ASYNC` sind wieder dabei: "
+"Sie werden gebraucht, damit :func:`ast.parse` mit ``feature_version`` 6 oder "
+"kleiner ältere Python-Versionen parsen kann."
 
 #: ../../library/token.rst:260
 msgid "Added :data:`EXCLAMATION`."
-msgstr ""
+msgstr ":data:`EXCLAMATION` wurde hinzugefügt."
 
 #: ../../library/token.rst:263
 msgid "Removed :data:`!AWAIT` and :data:`!ASYNC` tokens again."
-msgstr ""
+msgstr "Die Tokens :data:`!AWAIT` und :data:`!ASYNC` wurden wieder entfernt."

@@ -25,7 +25,7 @@ msgstr ""
 
 #: ../../library/sys.rst:2
 msgid ":mod:`!sys` --- System-specific parameters and functions"
-msgstr ""
+msgstr ":mod:`!sys` --- Systemspezifische Parameter und Funktionen"
 
 #: ../../library/sys.rst:9
 msgid ""
@@ -34,18 +34,26 @@ msgid ""
 "is always available. Unless explicitly noted otherwise, all variables are "
 "read-only."
 msgstr ""
+"Dieses Modul bietet Zugriff auf einige Variablen, die der Interpreter "
+"verwendet oder pflegt, und auf Funktionen, die stark mit dem Interpreter "
+"interagieren. Es ist immer verfügbar. Sofern nicht ausdrücklich anders "
+"angegeben, sind alle Variablen schreibgeschützt."
 
 #: ../../library/sys.rst:16
 msgid ""
 "On POSIX systems where Python was built with the standard ``configure`` "
 "script, this contains the ABI flags as specified by :pep:`3149`."
 msgstr ""
+"Auf POSIX-Systemen, auf denen Python mit dem Standardskript ``configure`` "
+"gebaut wurde, enthält dies die ABI-Flags, wie sie :pep:`3149` angibt."
 
 #: ../../library/sys.rst:21
 msgid ""
 "Default flags became an empty string (``m`` flag for pymalloc has been "
 "removed)."
 msgstr ""
+"Die Standard-Flags wurden zu einer leeren Zeichenkette (das Flag ``m`` für "
+"pymalloc wurde entfernt)."
 
 #: ../../library/sys.rst:25 ../../library/sys.rst:298 ../../library/sys.rst:368
 #: ../../library/sys.rst:789 ../../library/sys.rst:807
@@ -54,13 +62,15 @@ msgstr ""
 #: ../../library/sys.rst:1950 ../../library/sys.rst:1991
 #: ../../library/sys.rst:2008 ../../library/sys.rst:2255
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/sys.rst:30
 msgid ""
 "Append the callable *hook* to the list of active auditing hooks for the "
 "current (sub)interpreter."
 msgstr ""
+"Hängt das Callable *hook* an die Liste der aktiven Auditing-Hooks für den "
+"aktuellen (Sub-)Interpreter an."
 
 #: ../../library/sys.rst:33
 msgid ""
@@ -71,6 +81,13 @@ msgid ""
 "Hooks can then log the event, raise an exception to abort the operation, or "
 "terminate the process entirely."
 msgstr ""
+"Wird ein Auditing-Ereignis über die Funktion :func:`sys.audit` ausgelöst, "
+"wird jeder Hook in der Reihenfolge, in der er hinzugefügt wurde, mit dem "
+"Ereignisnamen und dem Tupel der Argumente aufgerufen. Native Hooks, die :c:"
+"func:`PySys_AddAuditHook` hinzugefügt hat, werden zuerst aufgerufen, danach "
+"die im aktuellen (Sub-)Interpreter hinzugefügten Hooks. Hooks können dann "
+"das Ereignis protokollieren, eine Ausnahme auslösen, um die Operation "
+"abzubrechen, oder den Prozess ganz beenden."
 
 #: ../../library/sys.rst:40
 msgid ""
@@ -80,9 +97,19 @@ msgid ""
 "particular, malicious code can trivially disable or bypass hooks added using "
 "this function. At a minimum, any security-sensitive hooks must be added "
 "using the C API :c:func:`PySys_AddAuditHook` before initialising the "
-"runtime, and any modules allowing arbitrary memory modification (such "
-"as :mod:`ctypes`) should be completely removed or closely monitored."
+"runtime, and any modules allowing arbitrary memory modification (such as :"
+"mod:`ctypes`) should be completely removed or closely monitored."
 msgstr ""
+"Beachte, dass Audit-Hooks hauptsächlich dazu dienen, Informationen über "
+"interne oder anderweitig nicht beobachtbare Aktionen zu sammeln, sei es "
+"durch Python oder durch in Python geschriebene Bibliotheken. Sie eignen sich "
+"nicht dazu, eine „Sandbox“ zu implementieren. Insbesondere kann bösartiger "
+"Code mit dieser Funktion hinzugefügte Hooks trivial deaktivieren oder "
+"umgehen. Mindestens müssen alle sicherheitsrelevanten Hooks mit der C-API :c:"
+"func:`PySys_AddAuditHook` hinzugefügt werden, bevor die Laufzeitumgebung "
+"initialisiert wird, und alle Module, die beliebige Speicheränderungen "
+"erlauben (etwa :mod:`ctypes`), sollten vollständig entfernt oder genau "
+"überwacht werden."
 
 #: ../../library/sys.rst:49 ../../library/sys.rst:51
 msgid ""
@@ -92,18 +119,29 @@ msgid ""
 "and the exception suppressed. As a result, callers cannot assume that their "
 "hook has been added unless they control all existing hooks."
 msgstr ""
+"Der Aufruf von :func:`sys.addaudithook` löst selbst ein Auditing-Ereignis "
+"namens ``sys.addaudithook`` ohne Argumente aus. Löst ein vorhandener Hook "
+"eine von :class:`RuntimeError` abgeleitete Ausnahme aus, wird der neue Hook "
+"nicht hinzugefügt und die Ausnahme unterdrückt. Dadurch können Aufrufer "
+"nicht davon ausgehen, dass ihr Hook hinzugefügt wurde, es sei denn, sie "
+"kontrollieren alle vorhandenen Hooks."
 
 #: ../../library/sys.rst:58
 msgid ""
 "See the :ref:`audit events table <audit-events>` for all events raised by "
 "CPython, and :pep:`578` for the original design discussion."
 msgstr ""
+"Alle von CPython ausgelösten Ereignisse stehen in der :ref:`Tabelle der "
+"Audit-Ereignisse <audit-events>`, und die ursprüngliche Entwurfsdiskussion "
+"steht in :pep:`578`."
 
 #: ../../library/sys.rst:65
 msgid ""
 "Exceptions derived from :class:`Exception` but not :class:`RuntimeError` are "
 "no longer suppressed."
 msgstr ""
+"Von :class:`Exception`, aber nicht von :class:`RuntimeError` abgeleitete "
+"Ausnahmen werden nicht mehr unterdrückt."
 
 #: ../../library/sys.rst:70
 msgid ""
@@ -111,6 +149,9 @@ msgid ""
 "if the callable has a ``__cantrace__`` member that is set to a true value. "
 "Otherwise, trace functions will skip the hook."
 msgstr ""
+"Ist das Tracing aktiviert (siehe :func:`settrace`), werden Python-Hooks nur "
+"verfolgt, wenn das Callable ein Mitglied ``__cantrace__`` hat, das auf einen "
+"wahren Wert gesetzt ist. Andernfalls überspringen Trace-Funktionen den Hook."
 
 #: ../../library/sys.rst:77
 msgid ""
@@ -121,16 +162,25 @@ msgid ""
 "c'``.  If no script name was passed to the Python interpreter, ``argv[0]`` "
 "is the empty string."
 msgstr ""
+"Die Liste der Befehlszeilenargumente, die an ein Python-Skript übergeben "
+"wurden. ``argv[0]`` ist der Skriptname (ob das ein vollständiger Pfadname "
+"ist oder nicht, hängt vom Betriebssystem ab). Wurde der Befehl mit der "
+"Befehlszeilenoption :option:`-c` des Interpreters ausgeführt, ist "
+"``argv[0]`` auf die Zeichenkette ``'-c'`` gesetzt. Wurde dem Python-"
+"Interpreter kein Skriptname übergeben, ist ``argv[0]`` die leere "
+"Zeichenkette."
 
 #: ../../library/sys.rst:83
 msgid ""
 "To loop over the standard input, or the list of files given on the command "
 "line, see the :mod:`fileinput` module."
 msgstr ""
+"Um über die Standardeingabe oder die in der Befehlszeile angegebene Liste "
+"von Dateien zu iterieren, siehe das Modul :mod:`fileinput`."
 
 #: ../../library/sys.rst:86
 msgid "See also :data:`sys.orig_argv`."
-msgstr ""
+msgstr "Siehe auch :data:`sys.orig_argv`."
 
 #: ../../library/sys.rst:89
 msgid ""
@@ -139,6 +189,11 @@ msgid ""
 "you need original bytes, you can get it by ``[os.fsencode(arg) for arg in "
 "sys.argv]``."
 msgstr ""
+"Unter Unix werden Befehlszeilenargumente vom Betriebssystem als Bytes "
+"übergeben. Python dekodiert sie mit der Dateisystemkodierung und dem "
+"Fehlerbehandler „surrogateescape“. Wenn du die ursprünglichen Bytes "
+"brauchst, kannst du sie mit ``[os.fsencode(arg) for arg in sys.argv]`` "
+"erhalten."
 
 #: ../../library/sys.rst:101
 msgid ""
@@ -148,12 +203,21 @@ msgid ""
 "given event are considered a public and stable API and should not be "
 "modified between releases."
 msgstr ""
+"Löst ein Auditing-Ereignis aus und stößt alle aktiven Auditing-Hooks an. "
+"*event* ist eine Zeichenkette, die das Ereignis identifiziert, und *args* "
+"kann optionale Argumente mit weiteren Informationen zum Ereignis enthalten. "
+"Anzahl und Typen der Argumente für ein bestimmtes Ereignis gelten als "
+"öffentliche und stabile API und sollten zwischen Versionen nicht geändert "
+"werden."
 
 #: ../../library/sys.rst:107
 msgid ""
 "For example, one auditing event is named ``os.chdir``. This event has one "
 "argument called *path* that will contain the requested new working directory."
 msgstr ""
+"Ein Auditing-Ereignis heißt zum Beispiel ``os.chdir``. Dieses Ereignis hat "
+"ein Argument namens *path*, das das angeforderte neue Arbeitsverzeichnis "
+"enthält."
 
 #: ../../library/sys.rst:111
 msgid ""
@@ -164,44 +228,66 @@ msgid ""
 "implementations to decide how to respond to particular events: they can "
 "merely log the event or abort the operation by raising an exception."
 msgstr ""
+":func:`sys.audit` ruft die vorhandenen Auditing-Hooks auf, übergibt ihnen "
+"den Ereignisnamen und die Argumente und löst die erste Ausnahme eines Hooks "
+"erneut aus. Wird eine Ausnahme ausgelöst, sollte sie im Allgemeinen nicht "
+"behandelt werden, und der Prozess sollte so schnell wie möglich beendet "
+"werden. Dadurch können Hook-Implementierungen entscheiden, wie sie auf "
+"bestimmte Ereignisse reagieren: Sie können das Ereignis lediglich "
+"protokollieren oder die Operation durch Auslösen einer Ausnahme abbrechen."
 
 #: ../../library/sys.rst:119
 msgid ""
-"Hooks are added using the :func:`sys.addaudithook` "
-"or :c:func:`PySys_AddAuditHook` functions."
+"Hooks are added using the :func:`sys.addaudithook` or :c:func:"
+"`PySys_AddAuditHook` functions."
 msgstr ""
+"Hooks werden mit den Funktionen :func:`sys.addaudithook` oder :c:func:"
+"`PySys_AddAuditHook` hinzugefügt."
 
 #: ../../library/sys.rst:122
 msgid ""
 "The native equivalent of this function is :c:func:`PySys_Audit`. Using the "
 "native function is preferred when possible."
 msgstr ""
+"Das native Äquivalent dieser Funktion ist :c:func:`PySys_Audit`. Die "
+"Verwendung der nativen Funktion wird wenn möglich bevorzugt."
 
 #: ../../library/sys.rst:125
 msgid ""
 "See the :ref:`audit events table <audit-events>` for all events raised by "
 "CPython."
 msgstr ""
+"Alle von CPython ausgelösten Ereignisse stehen in der :ref:`Tabelle der "
+"Audit-Ereignisse <audit-events>`."
 
 #: ../../library/sys.rst:133
 msgid ""
 "Equivalent to :data:`exec_prefix`, but referring to the base Python "
 "installation."
 msgstr ""
+"Äquivalent zu :data:`exec_prefix`, bezieht sich aber auf die "
+"Basisinstallation von Python."
 
 #: ../../library/sys.rst:135
 msgid ""
-"When running under :ref:`sys-path-init-virtual-"
-"environments`, :data:`exec_prefix` gets overwritten to the virtual "
-"environment prefix. :data:`base_exec_prefix`, conversely, does not change, "
-"and always points to the base Python installation. Refer to :ref:`sys-path-"
-"init-virtual-environments` for more information."
+"When running under :ref:`sys-path-init-virtual-environments`, :data:"
+"`exec_prefix` gets overwritten to the virtual environment prefix. :data:"
+"`base_exec_prefix`, conversely, does not change, and always points to the "
+"base Python installation. Refer to :ref:`sys-path-init-virtual-environments` "
+"for more information."
 msgstr ""
+"Läuft Python unter :ref:`sys-path-init-virtual-environments`, wird :data:"
+"`exec_prefix` mit dem Präfix der virtuellen Umgebung überschrieben. :data:"
+"`base_exec_prefix` ändert sich dagegen nicht und zeigt immer auf die "
+"Basisinstallation von Python. Weitere Informationen siehe :ref:`sys-path-"
+"init-virtual-environments`."
 
 #: ../../library/sys.rst:146
 msgid ""
 "Equivalent to :data:`prefix`, but referring to the base Python installation."
 msgstr ""
+"Äquivalent zu :data:`prefix`, bezieht sich aber auf die Basisinstallation "
+"von Python."
 
 #: ../../library/sys.rst:148
 msgid ""
@@ -211,6 +297,11 @@ msgid ""
 "installation. Refer to :ref:`sys-path-init-virtual-environments` for more "
 "information."
 msgstr ""
+"Läuft Python unter einer :ref:`virtuellen Umgebung <venv-def>`, wird :data:"
+"`prefix` mit dem Präfix der virtuellen Umgebung überschrieben. :data:"
+"`base_prefix` ändert sich dagegen nicht und zeigt immer auf die "
+"Basisinstallation von Python. Weitere Informationen siehe :ref:`sys-path-"
+"init-virtual-environments`."
 
 #: ../../library/sys.rst:159
 msgid ""
@@ -218,6 +309,9 @@ msgid ""
 "on big-endian (most-significant byte first) platforms, and ``'little'`` on "
 "little-endian (least-significant byte first) platforms."
 msgstr ""
+"Ein Indikator für die native Byte-Reihenfolge. Er hat den Wert ``'big'`` auf "
+"Big-Endian-Plattformen (höchstwertiges Byte zuerst) und ``'little'`` auf "
+"Little-Endian-Plattformen (niedrigstwertiges Byte zuerst)."
 
 #: ../../library/sys.rst:166
 msgid ""
@@ -225,10 +319,14 @@ msgid ""
 "into this Python interpreter.  (This information is not available in any "
 "other way --- ``modules.keys()`` only lists the imported modules.)"
 msgstr ""
+"Ein Tupel von Zeichenketten mit den Namen aller Module, die in diesen Python-"
+"Interpreter einkompiliert sind. (Diese Information ist auf keine andere "
+"Weise verfügbar --- ``modules.keys()`` listet nur die importierten Module "
+"auf.)"
 
 #: ../../library/sys.rst:170
 msgid "See also the :data:`sys.stdlib_module_names` list."
-msgstr ""
+msgstr "Siehe auch die Liste :data:`sys.stdlib_module_names`."
 
 #: ../../library/sys.rst:175
 msgid ""
@@ -236,18 +334,25 @@ msgid ""
 "and restored afterwards.  This is intended to be called from a debugger from "
 "a checkpoint, to recursively debug or profile some other code."
 msgstr ""
+"Ruft ``func(*args)`` auf, während das Tracing aktiviert ist. Der Tracing-"
+"Zustand wird gespeichert und danach wiederhergestellt. Das ist dafür "
+"gedacht, von einem Debugger aus an einem Haltepunkt aufgerufen zu werden, um "
+"anderen Code rekursiv zu debuggen oder zu profilieren."
 
 #: ../../library/sys.rst:179
 msgid ""
-"Tracing is suspended while calling a tracing function set "
-"by :func:`settrace` or :func:`setprofile` to avoid infinite "
-"recursion. :func:`!call_tracing` enables explicit recursion of the tracing "
-"function."
+"Tracing is suspended while calling a tracing function set by :func:"
+"`settrace` or :func:`setprofile` to avoid infinite recursion. :func:`!"
+"call_tracing` enables explicit recursion of the tracing function."
 msgstr ""
+"Das Tracing wird beim Aufruf einer mit :func:`settrace` oder :func:"
+"`setprofile` gesetzten Trace-Funktion ausgesetzt, um unendliche Rekursion zu "
+"vermeiden. :func:`!call_tracing` ermöglicht ausdrückliche Rekursion der "
+"Trace-Funktion."
 
 #: ../../library/sys.rst:186
 msgid "A string containing the copyright pertaining to the Python interpreter."
-msgstr ""
+msgstr "Eine Zeichenkette mit dem Copyright zum Python-Interpreter."
 
 #: ../../library/sys.rst:191
 msgid ""
@@ -255,22 +360,32 @@ msgid ""
 "and method lookups. Use the function *only* to drop unnecessary references "
 "during reference leak debugging."
 msgstr ""
+"Leert den internen Typ-Cache. Der Typ-Cache wird verwendet, um das "
+"Nachschlagen von Attributen und Methoden zu beschleunigen. Verwende die "
+"Funktion *nur*, um beim Debuggen von Referenzlecks unnötige Referenzen "
+"freizugeben."
 
 #: ../../library/sys.rst:195 ../../library/sys.rst:222
 #: ../../library/sys.rst:235
 msgid ""
 "This function should be used for internal and specialized purposes only."
 msgstr ""
+"Diese Funktion sollte nur für interne und spezielle Zwecke verwendet werden."
 
 #: ../../library/sys.rst:197
 msgid "Use the more general :func:`_clear_internal_caches` function instead."
 msgstr ""
+"Verwende stattdessen die allgemeinere Funktion :func:"
+"`_clear_internal_caches`."
 
 #: ../../library/sys.rst:203
 msgid ""
 "Clear all internal performance-related caches. Use this function *only* to "
 "release unnecessary references and memory blocks when hunting for leaks."
 msgstr ""
+"Leert alle internen leistungsbezogenen Caches. Verwende diese Funktion "
+"*nur*, um bei der Suche nach Lecks unnötige Referenzen und Speicherblöcke "
+"freizugeben."
 
 #: ../../library/sys.rst:211
 msgid ""
@@ -279,6 +394,10 @@ msgid ""
 "Note that functions in the :mod:`traceback` module can build the call stack "
 "given such a frame."
 msgstr ""
+"Gibt ein Dictionary zurück, das den Bezeichner jedes Threads auf den "
+"obersten Stack-Frame abbildet, der zum Zeitpunkt des Funktionsaufrufs in "
+"diesem Thread aktiv ist. Beachte, dass Funktionen im Modul :mod:`traceback` "
+"aus einem solchen Frame den Aufruf-Stack aufbauen können."
 
 #: ../../library/sys.rst:216
 msgid ""
@@ -288,12 +407,20 @@ msgid ""
 "deadlocked thread may bear no relationship to that thread's current activity "
 "by the time calling code examines the frame."
 msgstr ""
+"Das ist am nützlichsten zum Debuggen von Pattsituationen: Diese Funktion "
+"braucht die Mitarbeit der in der Pattsituation befindlichen Threads nicht, "
+"und deren Aufruf-Stacks sind eingefroren, solange sie in der Pattsituation "
+"bleiben. Der für einen Thread ohne Pattsituation zurückgegebene Frame hat "
+"möglicherweise keinen Bezug mehr zur aktuellen Aktivität dieses Threads, "
+"wenn der aufrufende Code den Frame untersucht."
 
 #: ../../library/sys.rst:224
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``sys._current_frames`` with no "
 "arguments."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys._current_frames`` ohne "
+"Argumente aus."
 
 #: ../../library/sys.rst:228
 msgid ""
@@ -302,22 +429,30 @@ msgid ""
 "called. If a thread is not currently handling an exception, it is not "
 "included in the result dictionary."
 msgstr ""
+"Gibt ein Dictionary zurück, das den Bezeichner jedes Threads auf die oberste "
+"Ausnahme abbildet, die zum Zeitpunkt des Funktionsaufrufs in diesem Thread "
+"aktiv ist. Behandelt ein Thread gerade keine Ausnahme, ist er im Ergebnis-"
+"Dictionary nicht enthalten."
 
 #: ../../library/sys.rst:233
 msgid "This is most useful for statistical profiling."
-msgstr ""
+msgstr "Das ist am nützlichsten für statistisches Profiling."
 
 #: ../../library/sys.rst:237
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``sys._current_exceptions`` with "
 "no arguments."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys._current_exceptions`` "
+"ohne Argumente aus."
 
 #: ../../library/sys.rst:239
 msgid ""
 "Each value in the dictionary is now a single exception instance, rather than "
 "a 3-tuple as returned from ``sys.exc_info()``."
 msgstr ""
+"Jeder Wert im Dictionary ist jetzt eine einzelne Ausnahmeinstanz und kein 3-"
+"Tupel wie von ``sys.exc_info()`` zurückgegeben."
 
 #: ../../library/sys.rst:245
 msgid ""
@@ -325,6 +460,10 @@ msgid ""
 "drops you into the :mod:`pdb` debugger, but it can be set to any other "
 "function so that you can choose which debugger gets used."
 msgstr ""
+"Diese Hook-Funktion wird von der integrierten Funktion :func:`breakpoint` "
+"aufgerufen. Standardmäßig bringt sie dich in den Debugger :mod:`pdb`, sie "
+"kann aber auf jede andere Funktion gesetzt werden, damit du wählen kannst, "
+"welcher Debugger verwendet wird."
 
 #: ../../library/sys.rst:249
 msgid ""
@@ -335,40 +474,64 @@ msgid ""
 "``*args`` and ``**kws`` straight through.  Whatever ``breakpointhook()`` "
 "returns is returned from ``breakpoint()``."
 msgstr ""
+"Die Signatur dieser Funktion hängt davon ab, was sie aufruft. Die "
+"Standardbindung (z. B. ``pdb.set_trace()``) erwartet zum Beispiel keine "
+"Argumente, du könntest sie aber an eine Funktion binden, die zusätzliche "
+"Argumente erwartet (positionell und/oder Schlüsselwort). Die integrierte "
+"Funktion ``breakpoint()`` reicht ihre ``*args`` und ``**kws`` direkt durch. "
+"Was auch immer ``breakpointhook()`` zurückgibt, wird von ``breakpoint()`` "
+"zurückgegeben."
 
 #: ../../library/sys.rst:256
 msgid ""
-"The default implementation first consults the environment "
-"variable :envvar:`PYTHONBREAKPOINT`.  If that is set to ``\"0\"`` then this "
-"function returns immediately; i.e. it is a no-op.  If the environment "
-"variable is not set, or is set to the empty string, ``pdb.set_trace()`` is "
-"called. Otherwise this variable should name a function to run, using "
-"Python's dotted-import nomenclature, e.g. "
-"``package.subpackage.module.function``. In this case, "
+"The default implementation first consults the environment variable :envvar:"
+"`PYTHONBREAKPOINT`.  If that is set to ``\"0\"`` then this function returns "
+"immediately; i.e. it is a no-op.  If the environment variable is not set, or "
+"is set to the empty string, ``pdb.set_trace()`` is called. Otherwise this "
+"variable should name a function to run, using Python's dotted-import "
+"nomenclature, e.g. ``package.subpackage.module.function``. In this case, "
 "``package.subpackage.module`` would be imported and the resulting module "
 "must have a callable named ``function()``.  This is run, passing in "
-"``*args`` and ``**kws``, and whatever ``function()`` returns, "
-"``sys.breakpointhook()`` returns to the built-in :func:`breakpoint` function."
+"``*args`` and ``**kws``, and whatever ``function()`` returns, ``sys."
+"breakpointhook()`` returns to the built-in :func:`breakpoint` function."
 msgstr ""
+"Die Standardimplementierung konsultiert zuerst die Umgebungsvariable :envvar:"
+"`PYTHONBREAKPOINT`. Ist sie auf ``\"0\"`` gesetzt, kehrt diese Funktion "
+"sofort zurück, d. h., sie tut nichts. Ist die Umgebungsvariable nicht "
+"gesetzt oder auf die leere Zeichenkette gesetzt, wird ``pdb.set_trace()`` "
+"aufgerufen. Andernfalls sollte diese Variable eine auszuführende Funktion "
+"benennen, in der Punkt-Import-Notation von Python, z. B. ``package."
+"subpackage.module.function``. In diesem Fall würde ``package.subpackage."
+"module`` importiert, und das resultierende Modul muss ein Callable namens "
+"``function()`` haben. Dieses wird ausgeführt, wobei ``*args`` und ``**kws`` "
+"übergeben werden, und was auch immer ``function()`` zurückgibt, gibt ``sys."
+"breakpointhook()`` an die integrierte Funktion :func:`breakpoint` zurück."
 
 #: ../../library/sys.rst:268
 msgid ""
-"Note that if anything goes wrong while importing the callable named "
-"by :envvar:`PYTHONBREAKPOINT`, a :exc:`RuntimeWarning` is reported and the "
+"Note that if anything goes wrong while importing the callable named by :"
+"envvar:`PYTHONBREAKPOINT`, a :exc:`RuntimeWarning` is reported and the "
 "breakpoint is ignored."
 msgstr ""
+"Beachte: Geht beim Importieren des durch :envvar:`PYTHONBREAKPOINT` "
+"benannten Callables etwas schief, wird eine :exc:`RuntimeWarning` gemeldet, "
+"und der Haltepunkt wird ignoriert."
 
 #: ../../library/sys.rst:272
 msgid ""
-"Also note that if ``sys.breakpointhook()`` is overridden "
-"programmatically, :envvar:`PYTHONBREAKPOINT` is *not* consulted."
+"Also note that if ``sys.breakpointhook()`` is overridden programmatically, :"
+"envvar:`PYTHONBREAKPOINT` is *not* consulted."
 msgstr ""
+"Beachte außerdem: Wird ``sys.breakpointhook()`` programmatisch "
+"überschrieben, wird :envvar:`PYTHONBREAKPOINT` *nicht* konsultiert."
 
 #: ../../library/sys.rst:279
 msgid ""
 "Print low-level information to stderr about the state of CPython's memory "
 "allocator."
 msgstr ""
+"Gibt auf stderr Low-Level-Informationen über den Zustand des "
+"Speicherallokators von CPython aus."
 
 #: ../../library/sys.rst:282
 msgid ""
@@ -376,37 +539,52 @@ msgid ""
 "with-pydebug option <--with-pydebug>`), it also performs some expensive "
 "internal consistency checks."
 msgstr ""
+"Ist Python :ref:`im Debug-Modus gebaut <debug-build>` (:option:`Option "
+"configure --with-pydebug <--with-pydebug>`), führt sie außerdem einige "
+"aufwendige interne Konsistenzprüfungen durch."
 
 #: ../../library/sys.rst:290
 msgid ""
 "This function is specific to CPython.  The exact output format is not "
 "defined here, and may change."
 msgstr ""
+"Diese Funktion ist spezifisch für CPython. Das genaue Ausgabeformat ist hier "
+"nicht definiert und kann sich ändern."
 
 #: ../../library/sys.rst:296
 msgid "Integer specifying the handle of the Python DLL."
-msgstr ""
+msgstr "Ganze Zahl, die das Handle der Python-DLL angibt."
 
 #: ../../library/sys.rst:303
 msgid ""
-"If *value* is not ``None``, this function prints ``repr(value)`` to "
-"``sys.stdout``, and saves *value* in ``builtins._``. If ``repr(value)`` is "
-"not encodable to ``sys.stdout.encoding`` with ``sys.stdout.errors`` error "
-"handler (which is probably ``'strict'``), encode it to "
-"``sys.stdout.encoding`` with ``'backslashreplace'`` error handler."
+"If *value* is not ``None``, this function prints ``repr(value)`` to ``sys."
+"stdout``, and saves *value* in ``builtins._``. If ``repr(value)`` is not "
+"encodable to ``sys.stdout.encoding`` with ``sys.stdout.errors`` error "
+"handler (which is probably ``'strict'``), encode it to ``sys.stdout."
+"encoding`` with ``'backslashreplace'`` error handler."
 msgstr ""
+"Ist *value* nicht ``None``, gibt diese Funktion ``repr(value)`` auf ``sys."
+"stdout`` aus und speichert *value* in ``builtins._``. Lässt sich "
+"``repr(value)`` mit dem Fehlerbehandler ``sys.stdout.errors`` "
+"(wahrscheinlich ``'strict'``) nicht nach ``sys.stdout.encoding`` kodieren, "
+"wird es mit dem Fehlerbehandler ``'backslashreplace'`` nach ``sys.stdout."
+"encoding`` kodiert."
 
 #: ../../library/sys.rst:309
 msgid ""
-"``sys.displayhook`` is called on the result of evaluating "
-"an :term:`expression` entered in an interactive Python session.  The display "
-"of these values can be customized by assigning another one-argument function "
-"to ``sys.displayhook``."
+"``sys.displayhook`` is called on the result of evaluating an :term:"
+"`expression` entered in an interactive Python session.  The display of these "
+"values can be customized by assigning another one-argument function to ``sys."
+"displayhook``."
 msgstr ""
+"``sys.displayhook`` wird auf das Ergebnis der Auswertung eines in einer "
+"interaktiven Python-Sitzung eingegebenen :term:`Ausdrucks <expression>` "
+"aufgerufen. Die Anzeige dieser Werte lässt sich anpassen, indem ``sys."
+"displayhook`` eine andere Funktion mit einem Argument zugewiesen wird."
 
 #: ../../library/sys.rst:313
 msgid "Pseudo-code::"
-msgstr ""
+msgstr "Pseudocode::"
 
 #: ../../library/sys.rst:315
 msgid ""
@@ -428,19 +606,43 @@ msgid ""
 "    sys.stdout.write(\"\\n\")\n"
 "    builtins._ = value"
 msgstr ""
+"def displayhook(value):\n"
+"    if value is None:\n"
+"        return\n"
+"    # Set '_' to None to avoid recursion\n"
+"    builtins._ = None\n"
+"    text = repr(value)\n"
+"    try:\n"
+"        sys.stdout.write(text)\n"
+"    except UnicodeEncodeError:\n"
+"        bytes = text.encode(sys.stdout.encoding, 'backslashreplace')\n"
+"        if hasattr(sys.stdout, 'buffer'):\n"
+"            sys.stdout.buffer.write(bytes)\n"
+"        else:\n"
+"            text = bytes.decode(sys.stdout.encoding, 'strict')\n"
+"            sys.stdout.write(text)\n"
+"    sys.stdout.write(\"\\n\")\n"
+"    builtins._ = value"
 
 #: ../../library/sys.rst:333
 msgid "Use ``'backslashreplace'`` error handler on :exc:`UnicodeEncodeError`."
 msgstr ""
+"Verwende den Fehlerbehandler ``'backslashreplace'`` bei :exc:"
+"`UnicodeEncodeError`."
 
 #: ../../library/sys.rst:339
 msgid ""
 "If this is true, Python won't try to write ``.pyc`` files on the import of "
 "source modules.  This value is initially set to ``True`` or ``False`` "
-"depending on the :option:`-B` command line option and "
-"the :envvar:`PYTHONDONTWRITEBYTECODE` environment variable, but you can set "
-"it yourself to control bytecode file generation."
+"depending on the :option:`-B` command line option and the :envvar:"
+"`PYTHONDONTWRITEBYTECODE` environment variable, but you can set it yourself "
+"to control bytecode file generation."
 msgstr ""
+"Ist dies wahr, versucht Python beim Import von Quellmodulen nicht, ``.pyc``-"
+"Dateien zu schreiben. Dieser Wert wird anfangs je nach der "
+"Befehlszeilenoption :option:`-B` und der Umgebungsvariable :envvar:"
+"`PYTHONDONTWRITEBYTECODE` auf ``True`` oder ``False`` gesetzt, du kannst ihn "
+"aber selbst setzen, um die Erzeugung von Bytecode-Dateien zu steuern."
 
 #: ../../library/sys.rst:348
 msgid ""
@@ -448,26 +650,36 @@ msgid ""
 "*wasm32-emscripten* platform. The named tuple is provisional and may change "
 "in the future."
 msgstr ""
+"Ein :term:`benanntes Tupel <named tuple>` mit Informationen über die "
+"Umgebung auf der Plattform *wasm32-emscripten*. Das benannte Tupel ist "
+"vorläufig und kann sich in Zukunft ändern."
 
 #: ../../library/sys.rst:354
 msgid ""
 "Emscripten version as tuple of ints (major, minor, micro), e.g. ``(3, 1, "
 "8)``."
 msgstr ""
+"Emscripten-Version als Tupel von ganzen Zahlen (major, minor, micro), z. B. "
+"``(3, 1, 8)``."
 
 #: ../../library/sys.rst:358
 msgid ""
 "Runtime string, e.g. browser user agent, ``'Node.js v14.18.2'``, or "
 "``'UNKNOWN'``."
 msgstr ""
+"Laufzeit-Zeichenkette, z. B. der User-Agent des Browsers, ``'Node.js "
+"v14.18.2'`` oder ``'UNKNOWN'``."
 
 #: ../../library/sys.rst:362
 msgid "``True`` if Python is compiled with Emscripten pthreads support."
 msgstr ""
+"``True``, wenn Python mit Emscripten-pthreads-Unterstützung kompiliert ist."
 
 #: ../../library/sys.rst:366
 msgid "``True`` if Python is compiled with shared memory support."
 msgstr ""
+"``True``, wenn Python mit Unterstützung für gemeinsam genutzten Speicher "
+"kompiliert ist."
 
 #: ../../library/sys.rst:375
 msgid ""
@@ -479,24 +691,40 @@ msgid ""
 "you use :mod:`compileall` as a pre-build step, you must ensure you run it "
 "with the same pycache prefix (if any) that you will use at runtime."
 msgstr ""
+"Ist dies gesetzt (nicht ``None``), schreibt Python Bytecode-Cache-``.pyc``-"
+"Dateien in einen parallelen Verzeichnisbaum mit diesem Verzeichnis als "
+"Wurzel (und liest sie daraus), statt in ``__pycache__``-Verzeichnisse im "
+"Quellcodebaum. Alle ``__pycache__``-Verzeichnisse im Quellcodebaum werden "
+"ignoriert, und neue ``.pyc``-Dateien werden innerhalb des Pycache-Präfixes "
+"geschrieben. Wenn du :mod:`compileall` als Vorbereitungsschritt vor dem "
+"Build verwendest, musst du es also mit demselben Pycache-Präfix (falls "
+"vorhanden) ausführen, den du zur Laufzeit verwenden wirst."
 
 #: ../../library/sys.rst:383
 msgid ""
 "A relative path is interpreted relative to the current working directory."
 msgstr ""
+"Ein relativer Pfad wird relativ zum aktuellen Arbeitsverzeichnis "
+"interpretiert."
 
 #: ../../library/sys.rst:385
 msgid ""
 "This value is initially set based on the value of the :option:`-X` "
-"``pycache_prefix=PATH`` command-line option or "
-"the :envvar:`PYTHONPYCACHEPREFIX` environment variable (command-line takes "
-"precedence). If neither are set, it is ``None``."
+"``pycache_prefix=PATH`` command-line option or the :envvar:"
+"`PYTHONPYCACHEPREFIX` environment variable (command-line takes precedence). "
+"If neither are set, it is ``None``."
 msgstr ""
+"Dieser Wert wird anfangs anhand des Werts der Befehlszeilenoption :option:`-"
+"X` ``pycache_prefix=PATH`` oder der Umgebungsvariable :envvar:"
+"`PYTHONPYCACHEPREFIX` gesetzt (die Befehlszeile hat Vorrang). Ist keines von "
+"beiden gesetzt, ist er ``None``."
 
 #: ../../library/sys.rst:395
 msgid ""
 "This function prints out a given traceback and exception to ``sys.stderr``."
 msgstr ""
+"Diese Funktion gibt einen angegebenen Traceback und eine Ausnahme auf ``sys."
+"stderr`` aus."
 
 #: ../../library/sys.rst:397
 msgid ""
@@ -508,6 +736,14 @@ msgid ""
 "such top-level exceptions can be customized by assigning another three-"
 "argument function to ``sys.excepthook``."
 msgstr ""
+"Wird eine andere Ausnahme als :exc:`SystemExit` ausgelöst und nicht "
+"abgefangen, ruft der Interpreter ``sys.excepthook`` mit drei Argumenten auf: "
+"der Ausnahmeklasse, der Ausnahmeinstanz und einem Traceback-Objekt. In einer "
+"interaktiven Sitzung geschieht das kurz bevor die Kontrolle an die "
+"Eingabeaufforderung zurückgegeben wird, in einem Python-Programm kurz bevor "
+"das Programm endet. Die Behandlung solcher Ausnahmen auf oberster Ebene "
+"lässt sich anpassen, indem ``sys.excepthook`` eine andere Funktion mit drei "
+"Argumenten zugewiesen wird."
 
 #: ../../library/sys.rst:404 ../../library/sys.rst:406
 msgid ""
@@ -515,16 +751,25 @@ msgid ""
 "``type``, ``value``, ``traceback`` when an uncaught exception occurs. If no "
 "hook has been set, ``hook`` may be ``None``. If any hook raises an exception "
 "derived from :class:`RuntimeError` the call to the hook will be suppressed. "
-"Otherwise, the audit hook exception will be reported as unraisable and "
-"``sys.excepthook`` will be called."
+"Otherwise, the audit hook exception will be reported as unraisable and ``sys."
+"excepthook`` will be called."
 msgstr ""
+"Löst ein Auditing-Ereignis ``sys.excepthook`` mit den Argumenten ``hook``, "
+"``type``, ``value``, ``traceback`` aus, wenn eine nicht abgefangene Ausnahme "
+"auftritt. Wurde kein Hook gesetzt, kann ``hook`` ``None`` sein. Löst ein "
+"Hook eine von :class:`RuntimeError` abgeleitete Ausnahme aus, wird der "
+"Aufruf des Hooks unterdrückt. Andernfalls wird die Ausnahme des Audit-Hooks "
+"als nicht weiterleitbar gemeldet, und ``sys.excepthook`` wird aufgerufen."
 
 #: ../../library/sys.rst:415
 msgid ""
 "The :func:`sys.unraisablehook` function handles unraisable exceptions and "
-"the :func:`threading.excepthook` function handles exception raised "
-"by :func:`threading.Thread.run`."
+"the :func:`threading.excepthook` function handles exception raised by :func:"
+"`threading.Thread.run`."
 msgstr ""
+"Die Funktion :func:`sys.unraisablehook` behandelt nicht weiterleitbare "
+"Ausnahmen, und die Funktion :func:`threading.excepthook` behandelt "
+"Ausnahmen, die :func:`threading.Thread.run` ausgelöst hat."
 
 #: ../../library/sys.rst:425
 msgid ""
@@ -534,14 +779,20 @@ msgid ""
 "``excepthook``, ``unraisablehook`` can be restored in case they happen to "
 "get replaced with broken or alternative objects."
 msgstr ""
+"Diese Objekte enthalten die ursprünglichen Werte von ``breakpointhook``, "
+"``displayhook``, ``excepthook`` und ``unraisablehook`` zu Beginn des "
+"Programms. Sie werden gespeichert, damit ``breakpointhook``, "
+"``displayhook``, ``excepthook`` und ``unraisablehook`` wiederhergestellt "
+"werden können, falls sie durch defekte oder alternative Objekte ersetzt "
+"werden."
 
 #: ../../library/sys.rst:431
 msgid "__breakpointhook__"
-msgstr ""
+msgstr "__breakpointhook__"
 
 #: ../../library/sys.rst:434
 msgid "__unraisablehook__"
-msgstr ""
+msgstr "__unraisablehook__"
 
 #: ../../library/sys.rst:440
 msgid ""
@@ -550,35 +801,54 @@ msgid ""
 "was caught by this handler. When exception handlers are nested within one "
 "another, only the exception handled by the innermost handler is accessible."
 msgstr ""
+"Wird diese Funktion aufgerufen, während ein Ausnahmebehandler ausgeführt "
+"wird (etwa eine ``except``- oder ``except*``-Klausel), gibt sie die "
+"Ausnahmeinstanz zurück, die dieser Behandler abgefangen hat. Sind "
+"Ausnahmebehandler ineinander verschachtelt, ist nur die vom innersten "
+"Behandler behandelte Ausnahme zugänglich."
 
 #: ../../library/sys.rst:445
 msgid "If no exception handler is executing, this function returns ``None``."
 msgstr ""
+"Wird kein Ausnahmebehandler ausgeführt, gibt diese Funktion ``None`` zurück."
 
 #: ../../library/sys.rst:452
 msgid ""
 "This function returns the old-style representation of the handled exception. "
 "If an exception ``e`` is currently handled (so :func:`exception` would "
-"return ``e``), :func:`exc_info` returns the tuple ``(type(e), e, "
-"e.__traceback__)``. That is, a tuple containing the type of the exception (a "
-"subclass of :exc:`BaseException`), the exception itself, and "
-"a :ref:`traceback object <traceback-objects>` which typically encapsulates "
-"the call stack at the point where the exception last occurred."
+"return ``e``), :func:`exc_info` returns the tuple ``(type(e), e, e."
+"__traceback__)``. That is, a tuple containing the type of the exception (a "
+"subclass of :exc:`BaseException`), the exception itself, and a :ref:"
+"`traceback object <traceback-objects>` which typically encapsulates the call "
+"stack at the point where the exception last occurred."
 msgstr ""
+"Diese Funktion gibt die altmodische Darstellung der behandelten Ausnahme "
+"zurück. Wird gerade eine Ausnahme ``e`` behandelt (:func:`exception` würde "
+"also ``e`` zurückgeben), gibt :func:`exc_info` das Tupel ``(type(e), e, e."
+"__traceback__)`` zurück. Das heißt, ein Tupel mit dem Typ der Ausnahme "
+"(einer Unterklasse von :exc:`BaseException`), der Ausnahme selbst und einem :"
+"ref:`Traceback-Objekt <traceback-objects>`, das typischerweise den Aufruf-"
+"Stack an der Stelle kapselt, an der die Ausnahme zuletzt aufgetreten ist."
 
 #: ../../library/sys.rst:463
 msgid ""
 "If no exception is being handled anywhere on the stack, this function return "
 "a tuple containing three ``None`` values."
 msgstr ""
+"Wird auf dem Stack nirgends eine Ausnahme behandelt, gibt diese Funktion ein "
+"Tupel mit drei ``None``-Werten zurück."
 
 #: ../../library/sys.rst:466
 msgid ""
 "The ``type`` and ``traceback`` fields are now derived from the ``value`` "
 "(the exception instance), so when an exception is modified while it is being "
-"handled, the changes are reflected in the results of subsequent calls "
-"to :func:`exc_info`."
+"handled, the changes are reflected in the results of subsequent calls to :"
+"func:`exc_info`."
 msgstr ""
+"Die Felder ``type`` und ``traceback`` werden jetzt aus ``value`` (der "
+"Ausnahmeinstanz) abgeleitet. Wird eine Ausnahme also geändert, während sie "
+"behandelt wird, spiegeln sich die Änderungen in den Ergebnissen späterer "
+"Aufrufe von :func:`exc_info` wider."
 
 #: ../../library/sys.rst:474
 msgid ""
@@ -586,20 +856,32 @@ msgid ""
 "dependent Python files are installed; by default, this is also ``'/usr/"
 "local'``.  This can be set at build time with the ``--exec-prefix`` argument "
 "to the :program:`configure` script.  Specifically, all configuration files "
-"(e.g. the :file:`pyconfig.h` header file) are installed in the "
-"directory :file:`{exec_prefix}/lib/python{X.Y}/config`, and shared library "
-"modules are installed in :file:`{exec_prefix}/lib/python{X.Y}/lib-dynload`, "
-"where *X.Y* is the version number of Python, for example ``3.2``."
+"(e.g. the :file:`pyconfig.h` header file) are installed in the directory :"
+"file:`{exec_prefix}/lib/python{X.Y}/config`, and shared library modules are "
+"installed in :file:`{exec_prefix}/lib/python{X.Y}/lib-dynload`, where *X.Y* "
+"is the version number of Python, for example ``3.2``."
 msgstr ""
+"Eine Zeichenkette mit dem installationsspezifischen Verzeichnispräfix, in "
+"dem die plattformabhängigen Python-Dateien installiert sind. Standardmäßig "
+"ist das ebenfalls ``'/usr/local'``. Das lässt sich beim Build mit dem "
+"Argument ``--exec-prefix`` für das Skript :program:`configure` setzen. "
+"Insbesondere werden alle Konfigurationsdateien (z. B. die Header-Datei :file:"
+"`pyconfig.h`) im Verzeichnis :file:`{exec_prefix}/lib/python{X.Y}/config` "
+"installiert und Module als Shared Libraries in :file:`{exec_prefix}/lib/"
+"python{X.Y}/lib-dynload`, wobei *X.Y* die Versionsnummer von Python ist, zum "
+"Beispiel ``3.2``."
 
 #: ../../library/sys.rst:485
 msgid ""
-"If a :ref:`virtual environment <venv-def>` is in effect, "
-"this :data:`exec_prefix` will point to the virtual environment. The value "
-"for the Python installation will still be available, "
-"via :data:`base_exec_prefix`. Refer to :ref:`sys-path-init-virtual-"
-"environments` for more information."
+"If a :ref:`virtual environment <venv-def>` is in effect, this :data:"
+"`exec_prefix` will point to the virtual environment. The value for the "
+"Python installation will still be available, via :data:`base_exec_prefix`. "
+"Refer to :ref:`sys-path-init-virtual-environments` for more information."
 msgstr ""
+"Ist eine :ref:`virtuelle Umgebung <venv-def>` aktiv, zeigt dieses :data:"
+"`exec_prefix` auf die virtuelle Umgebung. Der Wert für die Python-"
+"Installation ist weiterhin über :data:`base_exec_prefix` verfügbar. Weitere "
+"Informationen siehe :ref:`sys-path-init-virtual-environments`."
 
 #: ../../library/sys.rst:492 ../../library/sys.rst:1649
 msgid ""
@@ -609,6 +891,12 @@ msgid ""
 "means that :data:`prefix` and :data:`exec_prefix` always point to the "
 "virtual environment, even when :mod:`site` is disabled (:option:`-S`)."
 msgstr ""
+"Läuft Python unter einer :ref:`virtuellen Umgebung <venv-def>`, werden :data:"
+"`prefix` und :data:`exec_prefix` jetzt von der :ref:`Pfadinitialisierung "
+"<sys-path-init>` statt von :mod:`site` auf das Präfix der virtuellen "
+"Umgebung gesetzt. Das bedeutet, dass :data:`prefix` und :data:`exec_prefix` "
+"immer auf die virtuelle Umgebung zeigen, auch wenn :mod:`site` deaktiviert "
+"ist (:option:`-S`)."
 
 #: ../../library/sys.rst:501
 msgid ""
@@ -617,12 +905,18 @@ msgid ""
 "retrieve the real path to its executable, :data:`sys.executable` will be an "
 "empty string or ``None``."
 msgstr ""
+"Eine Zeichenkette mit dem absoluten Pfad der ausführbaren Binärdatei des "
+"Python-Interpreters, auf Systemen, auf denen das sinnvoll ist. Kann Python "
+"den echten Pfad zu seiner ausführbaren Datei nicht ermitteln, ist :data:`sys."
+"executable` eine leere Zeichenkette oder ``None``."
 
 #: ../../library/sys.rst:509
 msgid ""
 "Raise a :exc:`SystemExit` exception, signaling an intention to exit the "
 "interpreter."
 msgstr ""
+"Löst eine :exc:`SystemExit`-Ausnahme aus, die die Absicht signalisiert, den "
+"Interpreter zu beenden."
 
 #: ../../library/sys.rst:511
 msgid ""
@@ -639,22 +933,38 @@ msgid ""
 "code of 1.  In particular, ``sys.exit(\"some error message\")`` is a quick "
 "way to exit a program when an error occurs."
 msgstr ""
+"Das optionale Argument *arg* kann eine ganze Zahl sein, die den Exit-Status "
+"angibt (standardmäßig null), oder ein anderer Objekttyp. Ist es eine ganze "
+"Zahl, gilt null für Shells und Ähnliches als „erfolgreiche Beendigung“ und "
+"jeder Wert ungleich null als „abnormale Beendigung“. Die meisten Systeme "
+"verlangen, dass es im Bereich 0--127 liegt, und liefern sonst undefinierte "
+"Ergebnisse. Einige Systeme haben eine Konvention, bestimmten Exit-Codes "
+"bestimmte Bedeutungen zuzuweisen, diese sind aber im Allgemeinen wenig "
+"ausgeprägt. Unix-Programme verwenden im Allgemeinen 2 für Syntaxfehler in "
+"der Befehlszeile und 1 für alle anderen Arten von Fehlern. Wird ein anderer "
+"Objekttyp übergeben, entspricht ``None`` der Übergabe von null, und jedes "
+"andere Objekt wird auf :data:`stderr` ausgegeben und führt zum Exit-Code 1. "
+"Insbesondere ist ``sys.exit(\"some error message\")`` ein schneller Weg, ein "
+"Programm bei einem Fehler zu beenden."
 
 #: ../../library/sys.rst:524
 msgid ""
 "Since :func:`~sys.exit` ultimately \"only\" raises an exception, it will "
 "only exit the process when called from the main thread, and the exception is "
-"not intercepted. Cleanup actions specified by finally clauses "
-"of :keyword:`try` statements are honored, and it is possible to intercept "
-"the exit attempt at an outer level."
+"not intercepted. Cleanup actions specified by finally clauses of :keyword:"
+"`try` statements are honored, and it is possible to intercept the exit "
+"attempt at an outer level."
 msgstr ""
 
 #: ../../library/sys.rst:529
 msgid ""
-"If an error occurs in the cleanup after the Python interpreter has "
-"caught :exc:`SystemExit` (such as an error flushing buffered data in the "
-"standard streams), the exit status is changed to 120."
+"If an error occurs in the cleanup after the Python interpreter has caught :"
+"exc:`SystemExit` (such as an error flushing buffered data in the standard "
+"streams), the exit status is changed to 120."
 msgstr ""
+"Tritt beim Aufräumen, nachdem der Python-Interpreter :exc:`SystemExit` "
+"abgefangen hat, ein Fehler auf (etwa beim Leeren gepufferter Daten in den "
+"Standard-Datenströmen), wird der Exit-Status auf 120 geändert."
 
 #: ../../library/sys.rst:537
 msgid ""
@@ -662,108 +972,120 @@ msgid ""
 "Flags should only be accessed only by name and not by index.  The attributes "
 "are read only."
 msgstr ""
+"Das :term:`benannte Tupel <named tuple>` *flags* stellt den Status der "
+"Befehlszeilen-Flags bereit. Auf Flags sollte nur über den Namen und nicht "
+"über den Index zugegriffen werden. Die Attribute sind schreibgeschützt."
 
 #: ../../library/sys.rst:544
 msgid ":option:`-d`"
-msgstr ""
+msgstr ":option:`-d`"
 
 #: ../../library/sys.rst:547 ../../library/sys.rst:550
 msgid ":option:`-i`"
-msgstr ""
+msgstr ":option:`-i`"
 
 #: ../../library/sys.rst:553
 msgid ":option:`-I`"
-msgstr ""
+msgstr ":option:`-I`"
 
 #: ../../library/sys.rst:556
 msgid ":option:`-O` or :option:`-OO`"
-msgstr ""
+msgstr ":option:`-O` or :option:`-OO`"
 
 #: ../../library/sys.rst:559
 msgid ":option:`-B`"
-msgstr ""
+msgstr ":option:`-B`"
 
 #: ../../library/sys.rst:562
 msgid ":option:`-s`"
-msgstr ""
+msgstr ":option:`-s`"
 
 #: ../../library/sys.rst:565
 msgid ":option:`-S`"
-msgstr ""
+msgstr ":option:`-S`"
 
 #: ../../library/sys.rst:568
 msgid ":option:`-E`"
-msgstr ""
+msgstr ":option:`-E`"
 
 #: ../../library/sys.rst:571
 msgid ":option:`-v`"
-msgstr ""
+msgstr ":option:`-v`"
 
 #: ../../library/sys.rst:574
 msgid ":option:`-b`"
-msgstr ""
+msgstr ":option:`-b`"
 
 #: ../../library/sys.rst:577
 msgid ":option:`-q`"
-msgstr ""
+msgstr ":option:`-q`"
 
 #: ../../library/sys.rst:580
 msgid ":option:`-R`"
-msgstr ""
+msgstr ":option:`-R`"
 
 #: ../../library/sys.rst:583
 msgid ":option:`-X dev <-X>` (:ref:`Python Development Mode <devmode>`)"
-msgstr ""
+msgstr ":option:`-X dev <-X>` (:ref:`Python-Entwicklungsmodus <devmode>`)"
 
 #: ../../library/sys.rst:586
 msgid ":option:`-X utf8 <-X>`"
-msgstr ""
+msgstr ":option:`-X utf8 <-X>`"
 
 #: ../../library/sys.rst:589
 msgid ":option:`-P`"
-msgstr ""
+msgstr ":option:`-P`"
 
 #: ../../library/sys.rst:592
 msgid ""
 ":option:`-X int_max_str_digits <-X>` (:ref:`integer string conversion length "
 "limitation <int_max_str_digits>`)"
 msgstr ""
+":option:`-X int_max_str_digits <-X>` (:ref:`Längenbegrenzung für die "
+"Umwandlung von ganzen Zahlen in Zeichenketten <int_max_str_digits>`)"
 
 #: ../../library/sys.rst:596
 msgid ":option:`-X warn_default_encoding <-X>`"
-msgstr ""
+msgstr ":option:`-X warn_default_encoding <-X>`"
 
 #: ../../library/sys.rst:599
 msgid ":option:`-X gil <-X>` and :envvar:`PYTHON_GIL`"
-msgstr ""
+msgstr ":option:`-X gil <-X>` und :envvar:`PYTHON_GIL`"
 
 #: ../../library/sys.rst:602
 msgid ""
-":option:`-X thread_inherit_context <-X>` "
-"and :envvar:`PYTHON_THREAD_INHERIT_CONTEXT`"
+":option:`-X thread_inherit_context <-X>` and :envvar:"
+"`PYTHON_THREAD_INHERIT_CONTEXT`"
 msgstr ""
+":option:`-X thread_inherit_context <-X>` und :envvar:"
+"`PYTHON_THREAD_INHERIT_CONTEXT`"
 
 #: ../../library/sys.rst:606
 msgid ""
-":option:`-X context_aware_warnings <-X>` "
-"and :envvar:`PYTHON_CONTEXT_AWARE_WARNINGS`"
+":option:`-X context_aware_warnings <-X>` and :envvar:"
+"`PYTHON_CONTEXT_AWARE_WARNINGS`"
 msgstr ""
+":option:`-X context_aware_warnings <-X>` und :envvar:"
+"`PYTHON_CONTEXT_AWARE_WARNINGS`"
 
 #: ../../library/sys.rst:610
 msgid "Added ``quiet`` attribute for the new :option:`-q` flag."
 msgstr ""
+"Das Attribut ``quiet`` für das neue Flag :option:`-q` wurde hinzugefügt."
 
 #: ../../library/sys.rst:613
 msgid "The ``hash_randomization`` attribute."
-msgstr ""
+msgstr "Das Attribut ``hash_randomization``."
 
 #: ../../library/sys.rst:616
 msgid "Removed obsolete ``division_warning`` attribute."
-msgstr ""
+msgstr "Das veraltete Attribut ``division_warning`` wurde entfernt."
 
 #: ../../library/sys.rst:619
 msgid "Added ``isolated`` attribute for :option:`-I` ``isolated`` flag."
 msgstr ""
+"Das Attribut ``isolated`` für das Flag :option:`-I` ``isolated`` wurde "
+"hinzugefügt."
 
 #: ../../library/sys.rst:622
 msgid ""
@@ -771,32 +1093,38 @@ msgid ""
 "<devmode>` and the ``utf8_mode`` attribute for the new  :option:`-X` "
 "``utf8`` flag."
 msgstr ""
+"Das Attribut ``dev_mode`` für den neuen :ref:`Python-Entwicklungsmodus "
+"<devmode>` und das Attribut ``utf8_mode`` für das neue Flag :option:`-X` "
+"``utf8`` wurden hinzugefügt."
 
 #: ../../library/sys.rst:627
 msgid ""
 "Added ``warn_default_encoding`` attribute for :option:`-X` "
 "``warn_default_encoding`` flag."
 msgstr ""
+"Das Attribut ``warn_default_encoding`` für das Flag :option:`-X` "
+"``warn_default_encoding`` wurde hinzugefügt."
 
 #: ../../library/sys.rst:630
 msgid "Added the ``safe_path`` attribute for :option:`-P` option."
 msgstr ""
+"Das Attribut ``safe_path`` für die Option :option:`-P` wurde hinzugefügt."
 
 #: ../../library/sys.rst:633
 msgid "Added the ``int_max_str_digits`` attribute."
-msgstr ""
+msgstr "Das Attribut ``int_max_str_digits`` wurde hinzugefügt."
 
 #: ../../library/sys.rst:636
 msgid "Added the ``gil`` attribute."
-msgstr ""
+msgstr "Das Attribut ``gil`` wurde hinzugefügt."
 
 #: ../../library/sys.rst:639
 msgid "Added the ``thread_inherit_context`` attribute."
-msgstr ""
+msgstr "Das Attribut ``thread_inherit_context`` wurde hinzugefügt."
 
 #: ../../library/sys.rst:642
 msgid "Added the ``context_aware_warnings`` attribute."
-msgstr ""
+msgstr "Das Attribut ``context_aware_warnings`` wurde hinzugefügt."
 
 #: ../../library/sys.rst:648
 msgid ""
@@ -807,10 +1135,17 @@ msgid ""
 "section 5.2.4.2.2 of the 1999 ISO/IEC C standard [C99]_, 'Characteristics of "
 "floating types', for details."
 msgstr ""
+"Ein :term:`benanntes Tupel <named tuple>` mit Informationen über den Typ "
+"float. Es enthält Low-Level-Informationen über die Genauigkeit und die "
+"interne Darstellung. Die Werte entsprechen den verschiedenen Fließkomma-"
+"Konstanten, die in der Standard-Header-Datei :file:`float.h` für die "
+"Programmiersprache C definiert sind. Einzelheiten siehe Abschnitt 5.2.4.2.2 "
+"des ISO/IEC-C-Standards von 1999 [C99]_, „Characteristics of floating types“."
 
 #: ../../library/sys.rst:655
 msgid "Attributes of the :data:`!float_info` :term:`named tuple`"
 msgstr ""
+"Attribute des :term:`benannten Tupels <named tuple>` :data:`!float_info`"
 
 #: ../../library/sys.rst:658
 msgid "attribute"
@@ -818,116 +1153,131 @@ msgstr "Attribut"
 
 #: ../../library/sys.rst:659
 msgid "float.h macro"
-msgstr ""
+msgstr "Makro in float.h"
 
 #: ../../library/sys.rst:660
 msgid "explanation"
-msgstr ""
+msgstr "Erklärung"
 
 #: ../../library/sys.rst:663
 msgid ":c:macro:`!DBL_EPSILON`"
-msgstr ""
+msgstr ":c:macro:`!DBL_EPSILON`"
 
 #: ../../library/sys.rst:664
 msgid ""
 "difference between 1.0 and the least value greater than 1.0 that is "
 "representable as a float."
 msgstr ""
+"Differenz zwischen 1.0 und dem kleinsten Wert größer als 1.0, der als float "
+"darstellbar ist."
 
 #: ../../library/sys.rst:667
 msgid "See also :func:`math.ulp`."
-msgstr ""
+msgstr "Siehe auch :func:`math.ulp`."
 
 #: ../../library/sys.rst:670
 msgid ":c:macro:`!DBL_DIG`"
-msgstr ""
+msgstr ":c:macro:`!DBL_DIG`"
 
 #: ../../library/sys.rst:671
 msgid ""
 "The maximum number of decimal digits that can be faithfully represented in a "
 "float; see below."
 msgstr ""
+"Die maximale Anzahl von Dezimalstellen, die in einem float getreu "
+"dargestellt werden kann, siehe unten."
 
 #: ../../library/sys.rst:675
 msgid ":c:macro:`!DBL_MANT_DIG`"
-msgstr ""
+msgstr ":c:macro:`!DBL_MANT_DIG`"
 
 #: ../../library/sys.rst:676
 msgid ""
 "Float precision: the number of base-``radix`` digits in the significand of a "
 "float."
 msgstr ""
+"Float-Genauigkeit: die Anzahl der Ziffern zur Basis ``radix`` in der "
+"Signifikanz eines float."
 
 #: ../../library/sys.rst:680
 msgid ":c:macro:`!DBL_MAX`"
-msgstr ""
+msgstr ":c:macro:`!DBL_MAX`"
 
 #: ../../library/sys.rst:681
 msgid "The maximum representable positive finite float."
-msgstr ""
+msgstr "Der größte darstellbare positive endliche float."
 
 #: ../../library/sys.rst:684
 msgid ":c:macro:`!DBL_MAX_EXP`"
-msgstr ""
+msgstr ":c:macro:`!DBL_MAX_EXP`"
 
 #: ../../library/sys.rst:685
 msgid ""
 "The maximum integer *e* such that ``radix**(e-1)`` is a representable finite "
 "float."
 msgstr ""
+"Die größte ganze Zahl *e*, sodass ``radix**(e-1)`` ein darstellbarer "
+"endlicher float ist."
 
 #: ../../library/sys.rst:689
 msgid ":c:macro:`!DBL_MAX_10_EXP`"
-msgstr ""
+msgstr ":c:macro:`!DBL_MAX_10_EXP`"
 
 #: ../../library/sys.rst:690
 msgid ""
 "The maximum integer *e* such that ``10**e`` is in the range of representable "
 "finite floats."
 msgstr ""
+"Die größte ganze Zahl *e*, sodass ``10**e`` im Bereich darstellbarer "
+"endlicher floats liegt."
 
 #: ../../library/sys.rst:694
 msgid ":c:macro:`!DBL_MIN`"
-msgstr ""
+msgstr ":c:macro:`!DBL_MIN`"
 
 #: ../../library/sys.rst:695
 msgid "The minimum representable positive *normalized* float."
-msgstr ""
+msgstr "Der kleinste darstellbare positive *normalisierte* float."
 
 #: ../../library/sys.rst:697
 msgid ""
 "Use :func:`math.ulp(0.0) <math.ulp>` to get the smallest positive "
 "*denormalized* representable float."
 msgstr ""
+"Verwende :func:`math.ulp(0.0) <math.ulp>`, um den kleinsten positiven "
+"*denormalisierten* darstellbaren float zu erhalten."
 
 #: ../../library/sys.rst:701
 msgid ":c:macro:`!DBL_MIN_EXP`"
-msgstr ""
+msgstr ":c:macro:`!DBL_MIN_EXP`"
 
 #: ../../library/sys.rst:702
 msgid ""
 "The minimum integer *e* such that ``radix**(e-1)`` is a normalized float."
 msgstr ""
+"Die kleinste ganze Zahl *e*, sodass ``radix**(e-1)`` ein normalisierter "
+"float ist."
 
 #: ../../library/sys.rst:706
 msgid ":c:macro:`!DBL_MIN_10_EXP`"
-msgstr ""
+msgstr ":c:macro:`!DBL_MIN_10_EXP`"
 
 #: ../../library/sys.rst:707
 msgid "The minimum integer *e* such that ``10**e`` is a normalized float."
 msgstr ""
+"Die kleinste ganze Zahl *e*, sodass ``10**e`` ein normalisierter float ist."
 
 #: ../../library/sys.rst:710
 msgid ":c:macro:`!FLT_RADIX`"
-msgstr ""
+msgstr ":c:macro:`!FLT_RADIX`"
 
 #: ../../library/sys.rst:711
 msgid "The radix of exponent representation."
-msgstr ""
+msgstr "Die Basis der Exponentendarstellung."
 
 #: ../../library/sys.rst:714
 msgid ":c:macro:`!FLT_ROUNDS`"
-msgstr ""
+msgstr ":c:macro:`!FLT_ROUNDS`"
 
 #: ../../library/sys.rst:715
 msgid ""
@@ -935,40 +1285,50 @@ msgid ""
 "This reflects the value of the system :c:macro:`!FLT_ROUNDS` macro at "
 "interpreter startup time:"
 msgstr ""
+"Eine ganze Zahl, die den Rundungsmodus für Fließkomma-Arithmetik darstellt. "
+"Das spiegelt beim Start des Interpreters den Wert des System-Makros :c:macro:"
+"`!FLT_ROUNDS` wider:"
 
 #: ../../library/sys.rst:719
 msgid "``-1``: indeterminable"
-msgstr ""
+msgstr "``-1``: indeterminable"
 
 #: ../../library/sys.rst:720
 msgid "``0``: toward zero"
-msgstr ""
+msgstr "``0``: toward zero"
 
 #: ../../library/sys.rst:721
 msgid "``1``: to nearest"
-msgstr ""
+msgstr "``1``: to nearest"
 
 #: ../../library/sys.rst:722
 msgid "``2``: toward positive infinity"
-msgstr ""
+msgstr "``2``: toward positive infinity"
 
 #: ../../library/sys.rst:723
 msgid "``3``: toward negative infinity"
-msgstr ""
+msgstr "``3``: toward negative infinity"
 
 #: ../../library/sys.rst:725
 msgid ""
 "All other values for :c:macro:`!FLT_ROUNDS` characterize implementation-"
 "defined rounding behavior."
 msgstr ""
+"Alle anderen Werte von :c:macro:`!FLT_ROUNDS` kennzeichnen ein "
+"implementierungsdefiniertes Rundungsverhalten."
 
 #: ../../library/sys.rst:728
 msgid ""
 "The attribute :attr:`sys.float_info.dig` needs further explanation.  If "
-"``s`` is any string representing a decimal number with at most :attr:`!"
-"sys.float_info.dig` significant digits, then converting ``s`` to a float and "
+"``s`` is any string representing a decimal number with at most :attr:`!sys."
+"float_info.dig` significant digits, then converting ``s`` to a float and "
 "back again will recover a string representing the same decimal value::"
 msgstr ""
+"Das Attribut :attr:`sys.float_info.dig` braucht weitere Erklärung. Ist ``s`` "
+"eine Zeichenkette, die eine Dezimalzahl mit höchstens :attr:`!sys.float_info."
+"dig` signifikanten Stellen darstellt, dann ergibt das Umwandeln von ``s`` in "
+"einen float und wieder zurück eine Zeichenkette, die denselben Dezimalwert "
+"darstellt::"
 
 #: ../../library/sys.rst:734
 msgid ""
@@ -979,12 +1339,20 @@ msgid ""
 ">>> format(float(s), '.15g')  # convert to float and back -> same value\n"
 "'3.14159265358979'"
 msgstr ""
+">>> import sys\n"
+">>> sys.float_info.dig\n"
+"15\n"
+">>> s = '3.14159265358979'    # decimal string with 15 significant digits\n"
+">>> format(float(s), '.15g')  # convert to float and back -> same value\n"
+"'3.14159265358979'"
 
 #: ../../library/sys.rst:741
 msgid ""
 "But for strings with more than :attr:`sys.float_info.dig` significant "
 "digits, this isn't always true::"
 msgstr ""
+"Bei Zeichenketten mit mehr als :attr:`sys.float_info.dig` signifikanten "
+"Stellen gilt das aber nicht immer::"
 
 #: ../../library/sys.rst:744
 msgid ""
@@ -992,6 +1360,9 @@ msgid ""
 ">>> format(float(s), '.16g')  # conversion changes value\n"
 "'9876543211234568'"
 msgstr ""
+">>> s = '9876543211234567'    # 16 significant digits is too many!\n"
+">>> format(float(s), '.16g')  # conversion changes value\n"
+"'9876543211234568'"
 
 #: ../../library/sys.rst:750
 msgid ""
@@ -1002,39 +1373,60 @@ msgid ""
 "``float_repr_style`` has value ``'legacy'`` and ``repr(x)`` behaves in the "
 "same way as it did in versions of Python prior to 3.1."
 msgstr ""
+"Eine Zeichenkette, die angibt, wie sich die Funktion :func:`repr` bei floats "
+"verhält. Hat die Zeichenkette den Wert ``'short'``, versucht ``repr(x)`` für "
+"einen endlichen float ``x``, eine kurze Zeichenkette mit der Eigenschaft "
+"``float(repr(x)) == x`` zu erzeugen. Das ist das übliche Verhalten in Python "
+"3.1 und später. Andernfalls hat ``float_repr_style`` den Wert ``'legacy'``, "
+"und ``repr(x)`` verhält sich so wie in Python-Versionen vor 3.1."
 
 #: ../../library/sys.rst:763
 msgid ""
 "Return the number of memory blocks currently allocated by the interpreter, "
 "regardless of their size.  This function is mainly useful for tracking and "
 "debugging memory leaks.  Because of the interpreter's internal caches, the "
-"result can vary from call to call; you may have to "
-"call :func:`_clear_internal_caches` and :func:`gc.collect` to get more "
-"predictable results."
+"result can vary from call to call; you may have to call :func:"
+"`_clear_internal_caches` and :func:`gc.collect` to get more predictable "
+"results."
 msgstr ""
+"Gibt die Anzahl der Speicherblöcke zurück, die der Interpreter aktuell "
+"belegt hat, unabhängig von ihrer Größe. Diese Funktion ist hauptsächlich zum "
+"Verfolgen und Debuggen von Speicherlecks nützlich. Wegen der internen Caches "
+"des Interpreters kann das Ergebnis von Aufruf zu Aufruf variieren. "
+"Möglicherweise musst du :func:`_clear_internal_caches` und :func:`gc."
+"collect` aufrufen, um besser vorhersagbare Ergebnisse zu erhalten."
 
 #: ../../library/sys.rst:770
 msgid ""
 "If a Python build or implementation cannot reasonably compute this "
 "information, :func:`getallocatedblocks` is allowed to return 0 instead."
 msgstr ""
+"Kann ein Python-Build oder eine Implementierung diese Information nicht "
+"sinnvoll berechnen, darf :func:`getallocatedblocks` stattdessen 0 "
+"zurückgeben."
 
 #: ../../library/sys.rst:778
 msgid "Return the number of unicode objects that have been interned."
-msgstr ""
+msgstr "Gibt die Anzahl der Unicode-Objekte zurück, die internalisiert wurden."
 
 #: ../../library/sys.rst:785
 msgid ""
 "Return the major component of the Android API level that Python was built "
-"against, as an integer. For runtime version information, "
-"see :func:`platform.android_ver`."
+"against, as an integer. For runtime version information, see :func:`platform."
+"android_ver`."
 msgstr ""
+"Gibt die Hauptkomponente der Android-API-Stufe, gegen die Python gebaut "
+"wurde, als ganze Zahl zurück. Informationen zur Laufzeitversion siehe :func:"
+"`platform.android_ver`."
 
 #: ../../library/sys.rst:796
 msgid ""
 "Return ``'utf-8'``. This is the name of the default string encoding, used in "
 "methods like :meth:`str.encode`."
 msgstr ""
+"Gibt ``'utf-8'`` zurück. Das ist der Name der Standard-"
+"Zeichenkettenkodierung, die in Methoden wie :meth:`str.encode` verwendet "
+"wird."
 
 #: ../../library/sys.rst:802
 msgid ""
@@ -1042,15 +1434,24 @@ msgid ""
 "calls.  Symbolic names for the flag values can be found in the :mod:`os` "
 "module (:samp:`RTLD_{xxx}` constants, e.g. :const:`os.RTLD_LAZY`)."
 msgstr ""
+"Gibt den aktuellen Wert der Flags zurück, die für Aufrufe von :c:func:"
+"`dlopen` verwendet werden. Symbolische Namen für die Flag-Werte stehen im "
+"Modul :mod:`os` (Konstanten :samp:`RTLD_{xxx}`, z. B. :const:`os.RTLD_LAZY`)."
 
 #: ../../library/sys.rst:812
 msgid ""
 "Get the :term:`filesystem encoding <filesystem encoding and error handler>`: "
 "the encoding used with the :term:`filesystem error handler <filesystem "
 "encoding and error handler>` to convert between Unicode filenames and bytes "
-"filenames. The filesystem error handler is returned "
-"from :func:`getfilesystemencodeerrors`."
+"filenames. The filesystem error handler is returned from :func:"
+"`getfilesystemencodeerrors`."
 msgstr ""
+"Gibt die :term:`Dateisystemkodierung <filesystem encoding and error "
+"handler>` zurück: die Kodierung, die zusammen mit dem :term:`Dateisystem-"
+"Fehlerbehandler <filesystem encoding and error handler>` verwendet wird, um "
+"zwischen Unicode-Dateinamen und Bytes-Dateinamen umzuwandeln. Der "
+"Dateisystem-Fehlerbehandler wird von :func:`getfilesystemencodeerrors` "
+"zurückgegeben."
 
 #: ../../library/sys.rst:818
 msgid ""
@@ -1059,50 +1460,76 @@ msgid ""
 "accepting or returning filenames should support either str or bytes and "
 "internally convert to the system's preferred representation."
 msgstr ""
+"Für beste Kompatibilität sollte in allen Fällen str für Dateinamen verwendet "
+"werden, obwohl auch die Darstellung von Dateinamen als Bytes unterstützt "
+"wird. Funktionen, die Dateinamen akzeptieren oder zurückgeben, sollten "
+"entweder str oder bytes unterstützen und intern in die bevorzugte "
+"Darstellung des Systems umwandeln."
 
 #: ../../library/sys.rst:823 ../../library/sys.rst:851
 msgid ""
 ":func:`os.fsencode` and :func:`os.fsdecode` should be used to ensure that "
 "the correct encoding and errors mode are used."
 msgstr ""
+":func:`os.fsencode` und :func:`os.fsdecode` sollten verwendet werden, um "
+"sicherzustellen, dass die richtige Kodierung und der richtige Fehlermodus "
+"verwendet werden."
 
 #: ../../library/sys.rst:826 ../../library/sys.rst:854
 msgid ""
 "The :term:`filesystem encoding and error handler` are configured at Python "
-"startup by the :c:func:`PyConfig_Read` function: "
-"see :c:member:`~PyConfig.filesystem_encoding` "
-"and :c:member:`~PyConfig.filesystem_errors` members of :c:type:`PyConfig`."
+"startup by the :c:func:`PyConfig_Read` function: see :c:member:`~PyConfig."
+"filesystem_encoding` and :c:member:`~PyConfig.filesystem_errors` members of :"
+"c:type:`PyConfig`."
 msgstr ""
+"Die :term:`Dateisystemkodierung und der Fehlerbehandler <filesystem encoding "
+"and error handler>` werden beim Start von Python von der Funktion :c:func:"
+"`PyConfig_Read` konfiguriert: siehe die Mitglieder :c:member:`~PyConfig."
+"filesystem_encoding` und :c:member:`~PyConfig.filesystem_errors` von :c:type:"
+"`PyConfig`."
 
 #: ../../library/sys.rst:831
 msgid ":func:`getfilesystemencoding` result cannot be ``None`` anymore."
 msgstr ""
+"Das Ergebnis von :func:`getfilesystemencoding` kann nicht mehr ``None`` sein."
 
 #: ../../library/sys.rst:834
 msgid ""
-"Windows is no longer guaranteed to return ``'mbcs'``. See :pep:`529` "
-"and :func:`_enablelegacywindowsfsencoding` for more information."
+"Windows is no longer guaranteed to return ``'mbcs'``. See :pep:`529` and :"
+"func:`_enablelegacywindowsfsencoding` for more information."
 msgstr ""
+"Windows gibt nicht mehr garantiert ``'mbcs'`` zurück. Weitere Informationen "
+"siehe :pep:`529` und :func:`_enablelegacywindowsfsencoding`."
 
 #: ../../library/sys.rst:838
 msgid ""
 "Return ``'utf-8'`` if the :ref:`Python UTF-8 Mode <utf8-mode>` is enabled."
 msgstr ""
+"Gibt ``'utf-8'`` zurück, wenn der :ref:`Python-UTF-8-Modus <utf8-mode>` "
+"aktiviert ist."
 
 #: ../../library/sys.rst:845
 msgid ""
 "Get the :term:`filesystem error handler <filesystem encoding and error "
 "handler>`: the error handler used with the :term:`filesystem encoding "
 "<filesystem encoding and error handler>` to convert between Unicode "
-"filenames and bytes filenames. The filesystem encoding is returned "
-"from :func:`getfilesystemencoding`."
+"filenames and bytes filenames. The filesystem encoding is returned from :"
+"func:`getfilesystemencoding`."
 msgstr ""
+"Gibt den :term:`Dateisystem-Fehlerbehandler <filesystem encoding and error "
+"handler>` zurück: den Fehlerbehandler, der zusammen mit der :term:"
+"`Dateisystemkodierung <filesystem encoding and error handler>` verwendet "
+"wird, um zwischen Unicode-Dateinamen und Bytes-Dateinamen umzuwandeln. Die "
+"Dateisystemkodierung wird von :func:`getfilesystemencoding` zurückgegeben."
 
 #: ../../library/sys.rst:863
 msgid ""
 "Returns the current value for the :ref:`integer string conversion length "
 "limitation <int_max_str_digits>`. See also :func:`set_int_max_str_digits`."
 msgstr ""
+"Gibt den aktuellen Wert für die :ref:`Längenbegrenzung für die Umwandlung "
+"von ganzen Zahlen in Zeichenketten <int_max_str_digits>` zurück. Siehe auch :"
+"func:`set_int_max_str_digits`."
 
 #: ../../library/sys.rst:870
 msgid ""
@@ -1110,35 +1537,52 @@ msgid ""
 "one higher than you might expect, because it includes the (temporary) "
 "reference as an argument to :func:`getrefcount`."
 msgstr ""
+"Gibt die Referenzanzahl des *object* zurück. Die zurückgegebene Anzahl ist "
+"im Allgemeinen um eins höher, als du erwarten könntest, weil sie die "
+"(temporäre) Referenz als Argument von :func:`getrefcount` einschließt."
 
 #: ../../library/sys.rst:874
 msgid ""
 "Note that the returned value may not actually reflect how many references to "
-"the object are actually held.  For example, some objects "
-"are :term:`immortal` and have a very high refcount that does not reflect the "
-"actual number of references.  Consequently, do not rely on the returned "
-"value to be accurate, other than a value of 0 or 1."
+"the object are actually held.  For example, some objects are :term:"
+"`immortal` and have a very high refcount that does not reflect the actual "
+"number of references.  Consequently, do not rely on the returned value to be "
+"accurate, other than a value of 0 or 1."
 msgstr ""
+"Beachte, dass der zurückgegebene Wert möglicherweise nicht widerspiegelt, "
+"wie viele Referenzen auf das Objekt tatsächlich gehalten werden. Zum "
+"Beispiel sind einige Objekte :term:`unsterblich <immortal>` und haben eine "
+"sehr hohe Referenzanzahl, die nicht die tatsächliche Anzahl von Referenzen "
+"widerspiegelt. Verlasse dich daher nicht darauf, dass der zurückgegebene "
+"Wert genau ist, abgesehen von einem Wert von 0 oder 1."
 
 #: ../../library/sys.rst:882
 msgid ""
 ":term:`Immortal <immortal>` objects with a large reference count can be "
 "identified via :func:`_is_immortal`."
 msgstr ""
+":term:`Unsterbliche <immortal>` Objekte mit einer großen Referenzanzahl "
+"lassen sich über :func:`_is_immortal` erkennen."
 
 #: ../../library/sys.rst:885
 msgid ""
 "Immortal objects have very large refcounts that do not match the actual "
 "number of references to the object."
 msgstr ""
+"Unsterbliche Objekte haben sehr große Referenzanzahlen, die nicht der "
+"tatsächlichen Anzahl von Referenzen auf das Objekt entsprechen."
 
 #: ../../library/sys.rst:891
 msgid ""
 "Return the current value of the recursion limit, the maximum depth of the "
 "Python interpreter stack.  This limit prevents infinite recursion from "
-"causing an overflow of the C stack and crashing Python.  It can be set "
-"by :func:`setrecursionlimit`."
+"causing an overflow of the C stack and crashing Python.  It can be set by :"
+"func:`setrecursionlimit`."
 msgstr ""
+"Gibt den aktuellen Wert des Rekursionslimits zurück, die maximale Tiefe des "
+"Interpreter-Stacks von Python. Dieses Limit verhindert, dass unendliche "
+"Rekursion einen Überlauf des C-Stacks verursacht und Python zum Absturz "
+"bringt. Es kann mit :func:`setrecursionlimit` gesetzt werden."
 
 #: ../../library/sys.rst:899
 msgid ""
@@ -1146,18 +1590,28 @@ msgid ""
 "All built-in objects will return correct results, but this does not have to "
 "hold true for third-party extensions as it is implementation specific."
 msgstr ""
+"Gibt die Größe eines Objekts in Bytes zurück. Das Objekt kann von beliebigem "
+"Typ sein. Alle integrierten Objekte liefern korrekte Ergebnisse, das muss "
+"bei Erweiterungen von Drittanbietern aber nicht gelten, da es "
+"implementierungsspezifisch ist."
 
 #: ../../library/sys.rst:904
 msgid ""
 "Only the memory consumption directly attributed to the object is accounted "
 "for, not the memory consumption of objects it refers to."
 msgstr ""
+"Berücksichtigt wird nur der Speicherverbrauch, der dem Objekt direkt "
+"zuzurechnen ist, nicht der Speicherverbrauch von Objekten, auf die es "
+"verweist."
 
 #: ../../library/sys.rst:907
 msgid ""
 "If given, *default* will be returned if the object does not provide means to "
 "retrieve the size.  Otherwise a :exc:`TypeError` will be raised."
 msgstr ""
+"Falls angegeben, wird *default* zurückgegeben, wenn das Objekt keine "
+"Möglichkeit bietet, die Größe abzurufen. Andernfalls wird eine :exc:"
+"`TypeError` ausgelöst."
 
 #: ../../library/sys.rst:910
 msgid ""
@@ -1165,6 +1619,9 @@ msgid ""
 "additional garbage collector overhead if the object is managed by the "
 "garbage collector."
 msgstr ""
+":func:`getsizeof` ruft die Methode ``__sizeof__`` des Objekts auf und fügt "
+"einen zusätzlichen Overhead des Garbage Collectors hinzu, wenn das Objekt "
+"vom Garbage Collector verwaltet wird."
 
 #: ../../library/sys.rst:914
 msgid ""
@@ -1173,12 +1630,18 @@ msgid ""
 "using :func:`getsizeof` recursively to find the size of containers and all "
 "their contents."
 msgstr ""
+"Ein Beispiel dafür, :func:`getsizeof` rekursiv zu verwenden, um die Größe "
+"von Containern und all ihren Inhalten zu ermitteln, siehe das `Rezept für "
+"ein rekursives sizeof <https://code.activestate.com/recipes/577504-compute-"
+"memory-footprint-of-an-object-and-its-cont/>`_."
 
 #: ../../library/sys.rst:920
 msgid ""
-"Return the interpreter's \"thread switch interval\" in seconds; "
-"see :func:`setswitchinterval`."
+"Return the interpreter's \"thread switch interval\" in seconds; see :func:"
+"`setswitchinterval`."
 msgstr ""
+"Gibt das „Thread-Wechselintervall“ des Interpreters in Sekunden zurück, "
+"siehe :func:`setswitchinterval`."
 
 #: ../../library/sys.rst:928
 msgid ""
@@ -1188,18 +1651,28 @@ msgid ""
 "default for *depth* is zero, returning the frame at the top of the call "
 "stack."
 msgstr ""
+"Gibt ein Frame-Objekt aus dem Aufruf-Stack zurück. Ist die optionale ganze "
+"Zahl *depth* angegeben, wird das Frame-Objekt zurückgegeben, das so viele "
+"Aufrufe unterhalb der Spitze des Stacks liegt. Ist das tiefer als der Aufruf-"
+"Stack, wird :exc:`ValueError` ausgelöst. Der Standardwert für *depth* ist "
+"null und gibt den Frame an der Spitze des Aufruf-Stacks zurück."
 
 #: ../../library/sys.rst:933
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``sys._getframe`` with argument "
 "``frame``."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys._getframe`` mit dem "
+"Argument ``frame`` aus."
 
 #: ../../library/sys.rst:937 ../../library/sys.rst:953
 msgid ""
 "This function should be used for internal and specialized purposes only. It "
 "is not guaranteed to exist in all implementations of Python."
 msgstr ""
+"Diese Funktion sollte nur für interne und spezielle Zwecke verwendet werden. "
+"Es ist nicht garantiert, dass sie in allen Python-Implementierungen "
+"existiert."
 
 #: ../../library/sys.rst:943
 msgid ""
@@ -1209,12 +1682,20 @@ msgid ""
 "unidentifiable, ``None`` is returned.  The default for *depth* is zero, "
 "returning the module at the top of the call stack."
 msgstr ""
+"Gibt den Namen eines Moduls aus dem Aufruf-Stack zurück. Ist die optionale "
+"ganze Zahl *depth* angegeben, wird das Modul zurückgegeben, das so viele "
+"Aufrufe unterhalb der Spitze des Stacks liegt. Ist das tiefer als der Aufruf-"
+"Stack oder lässt sich das Modul nicht identifizieren, wird ``None`` "
+"zurückgegeben. Der Standardwert für *depth* ist null und gibt das Modul an "
+"der Spitze des Aufruf-Stacks zurück."
 
 #: ../../library/sys.rst:949
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``sys._getframemodulename`` with "
 "argument ``depth``."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys._getframemodulename`` mit "
+"dem Argument ``depth`` aus."
 
 #: ../../library/sys.rst:961
 msgid ""
@@ -1222,41 +1703,55 @@ msgid ""
 "configure option :option:`--with-trace-refs`. It is intended only for "
 "debugging garbage-collection issues."
 msgstr ""
+"Diese Funktion existiert nur, wenn CPython mit der speziellen configure-"
+"Option :option:`--with-trace-refs` gebaut wurde. Sie ist nur zum Debuggen "
+"von Problemen mit der Garbage Collection gedacht."
 
 #: ../../library/sys.rst:965
 msgid ""
 "Return a list of up to *limit* dynamically allocated Python objects. If "
 "*type* is given, only objects of that exact type (not subtypes) are included."
 msgstr ""
+"Gibt eine Liste von bis zu *limit* dynamisch zugewiesenen Python-Objekten "
+"zurück. Ist *type* angegeben, werden nur Objekte genau dieses Typs (nicht "
+"von Untertypen) einbezogen."
 
 #: ../../library/sys.rst:969
 msgid ""
 "Objects from the list are not safe to use. Specifically, the result will "
 "include objects from all interpreters that share their object allocator "
-"state (that is, ones created "
-"with :c:member:`PyInterpreterConfig.use_main_obmalloc` set to 1 or "
-"using :c:func:`Py_NewInterpreter`, and the :ref:`main interpreter <sub-"
-"interpreter-support>`). Mixing objects from different interpreters may lead "
-"to crashes or other unexpected behavior."
+"state (that is, ones created with :c:member:`PyInterpreterConfig."
+"use_main_obmalloc` set to 1 or using :c:func:`Py_NewInterpreter`, and the :"
+"ref:`main interpreter <sub-interpreter-support>`). Mixing objects from "
+"different interpreters may lead to crashes or other unexpected behavior."
 msgstr ""
+"Objekte aus der Liste sind nicht sicher zu verwenden. Insbesondere enthält "
+"das Ergebnis Objekte aller Interpreter, die sich den Zustand ihres "
+"Objektallokators teilen (das heißt solcher, die mit :c:member:"
+"`PyInterpreterConfig.use_main_obmalloc` auf 1 oder mit :c:func:"
+"`Py_NewInterpreter` erzeugt wurden, sowie der :ref:`Haupt-Interpreter <sub-"
+"interpreter-support>`). Das Mischen von Objekten verschiedener Interpreter "
+"kann zu Abstürzen oder anderem unerwartetem Verhalten führen."
 
 #: ../../library/sys.rst:980 ../../library/sys.rst:1388
 msgid ""
 "This function should be used for specialized purposes only. It is not "
 "guaranteed to exist in all implementations of Python."
 msgstr ""
+"Diese Funktion sollte nur für spezielle Zwecke verwendet werden. Es ist "
+"nicht garantiert, dass sie in allen Python-Implementierungen existiert."
 
 #: ../../library/sys.rst:985
 msgid "The result may include objects from other interpreters."
-msgstr ""
+msgstr "Das Ergebnis kann Objekte aus anderen Interpretern enthalten."
 
 #: ../../library/sys.rst:994
 msgid "Get the profiler function as set by :func:`setprofile`."
-msgstr ""
+msgstr "Ruft die Profilfunktion ab, wie sie :func:`setprofile` gesetzt hat."
 
 #: ../../library/sys.rst:1003
 msgid "Get the trace function as set by :func:`settrace`."
-msgstr ""
+msgstr "Ruft die Trace-Funktion ab, wie sie :func:`settrace` gesetzt hat."
 
 #: ../../library/sys.rst:1007
 msgid ""
@@ -1265,6 +1760,10 @@ msgid ""
 "implementation platform, rather than part of the language definition, and "
 "thus may not be available in all Python implementations."
 msgstr ""
+"Die Funktion :func:`gettrace` ist nur zur Implementierung von Debuggern, "
+"Profilern, Coverage-Werkzeugen und Ähnlichem gedacht. Ihr Verhalten ist Teil "
+"der Implementierungsplattform und nicht Teil der Sprachdefinition und "
+"möglicherweise daher nicht in allen Python-Implementierungen verfügbar."
 
 #: ../../library/sys.rst:1015
 msgid ""
@@ -1273,22 +1772,31 @@ msgid ""
 "*service_pack_minor*, *service_pack_major*, *suite_mask*, *product_type* and "
 "*platform_version*. *service_pack* contains a string, *platform_version* a 3-"
 "tuple and all other values are integers. The components can also be accessed "
-"by name, so ``sys.getwindowsversion()[0]`` is equivalent to "
-"``sys.getwindowsversion().major``. For compatibility with prior versions, "
-"only the first 5 elements are retrievable by indexing."
+"by name, so ``sys.getwindowsversion()[0]`` is equivalent to ``sys."
+"getwindowsversion().major``. For compatibility with prior versions, only the "
+"first 5 elements are retrievable by indexing."
 msgstr ""
+"Gibt ein benanntes Tupel zurück, das die aktuell laufende Windows-Version "
+"beschreibt. Die benannten Elemente sind *major*, *minor*, *build*, "
+"*platform*, *service_pack*, *service_pack_minor*, *service_pack_major*, "
+"*suite_mask*, *product_type* und *platform_version*. *service_pack* enthält "
+"eine Zeichenkette, *platform_version* ein 3-Tupel, und alle anderen Werte "
+"sind ganze Zahlen. Auf die Komponenten kann auch über den Namen zugegriffen "
+"werden, ``sys.getwindowsversion()[0]`` ist also äquivalent zu ``sys."
+"getwindowsversion().major``. Aus Kompatibilität mit früheren Versionen "
+"lassen sich nur die ersten 5 Elemente über den Index abrufen."
 
 #: ../../library/sys.rst:1026
 msgid "*platform* will be ``2`` (VER_PLATFORM_WIN32_NT)."
-msgstr ""
+msgstr "*platform* ist ``2`` (VER_PLATFORM_WIN32_NT)."
 
 #: ../../library/sys.rst:1028
 msgid "*product_type* may be one of the following values:"
-msgstr ""
+msgstr "*product_type* kann einer der folgenden Werte sein:"
 
 #: ../../library/sys.rst:1031
 msgid "Constant"
-msgstr ""
+msgstr "Konstante"
 
 #: ../../library/sys.rst:1031
 msgid "Meaning"
@@ -1296,27 +1804,27 @@ msgstr "Bedeutung"
 
 #: ../../library/sys.rst:1033
 msgid "``1`` (VER_NT_WORKSTATION)"
-msgstr ""
+msgstr "``1`` (VER_NT_WORKSTATION)"
 
 #: ../../library/sys.rst:1033
 msgid "The system is a workstation."
-msgstr ""
+msgstr "Das System ist eine Workstation."
 
 #: ../../library/sys.rst:1035
 msgid "``2`` (VER_NT_DOMAIN_CONTROLLER)"
-msgstr ""
+msgstr "``2`` (VER_NT_DOMAIN_CONTROLLER)"
 
 #: ../../library/sys.rst:1035
 msgid "The system is a domain controller."
-msgstr ""
+msgstr "Das System ist ein Domänencontroller."
 
 #: ../../library/sys.rst:1038
 msgid "``3`` (VER_NT_SERVER)"
-msgstr ""
+msgstr "``3`` (VER_NT_SERVER)"
 
 #: ../../library/sys.rst:1038
 msgid "The system is a server, but not a domain controller."
-msgstr ""
+msgstr "Das System ist ein Server, aber kein Domänencontroller."
 
 #: ../../library/sys.rst:1042
 msgid ""
@@ -1324,6 +1832,9 @@ msgid ""
 "Microsoft documentation on :c:func:`!OSVERSIONINFOEX` for more information "
 "about these fields."
 msgstr ""
+"Diese Funktion umhüllt die Win32-Funktion :c:func:`!GetVersionEx`. Weitere "
+"Informationen zu diesen Feldern siehe die Microsoft-Dokumentation zu :c:func:"
+"`!OSVERSIONINFOEX`."
 
 #: ../../library/sys.rst:1046
 msgid ""
@@ -1332,6 +1843,10 @@ msgid ""
 "emulated for the process. It is intended for use in logging rather than for "
 "feature detection."
 msgstr ""
+"*platform_version* gibt die Hauptversion, die Nebenversion und die Build-"
+"Nummer des aktuellen Betriebssystems zurück und nicht die Version, die für "
+"den Prozess emuliert wird. Es ist für die Verwendung beim Logging gedacht "
+"und nicht für die Erkennung von Funktionen."
 
 #: ../../library/sys.rst:1052
 msgid ""
@@ -1339,94 +1854,115 @@ msgid ""
 "different version than the OS version. Please use :mod:`platform` module for "
 "achieving accurate OS version."
 msgstr ""
+"*platform_version* leitet die Version aus kernel32.dll ab, die eine andere "
+"Version als die des Betriebssystems haben kann. Verwende das Modul :mod:"
+"`platform`, um die genaue Betriebssystemversion zu erhalten."
 
 #: ../../library/sys.rst:1058
 msgid ""
 "Changed to a named tuple and added *service_pack_minor*, "
 "*service_pack_major*, *suite_mask*, and *product_type*."
 msgstr ""
+"Zu einem benannten Tupel geändert, und *service_pack_minor*, "
+"*service_pack_major*, *suite_mask* und *product_type* wurden hinzugefügt."
 
 #: ../../library/sys.rst:1062
 msgid "Added *platform_version*"
-msgstr ""
+msgstr "*platform_version* wurde hinzugefügt"
 
 #: ../../library/sys.rst:1068
 msgid ""
-"Returns an *asyncgen_hooks* object, which is similar to "
-"a :class:`~collections.namedtuple` of the form ``(firstiter, finalizer)``, "
-"where *firstiter* and *finalizer* are expected to be either ``None`` or "
-"functions which take an :term:`asynchronous generator iterator` as an "
-"argument, and are used to schedule finalization of an asynchronous generator "
-"by an event loop."
+"Returns an *asyncgen_hooks* object, which is similar to a :class:"
+"`~collections.namedtuple` of the form ``(firstiter, finalizer)``, where "
+"*firstiter* and *finalizer* are expected to be either ``None`` or functions "
+"which take an :term:`asynchronous generator iterator` as an argument, and "
+"are used to schedule finalization of an asynchronous generator by an event "
+"loop."
 msgstr ""
+"Gibt ein Objekt *asyncgen_hooks* zurück, das einem :class:`~collections."
+"namedtuple` der Form ``(firstiter, finalizer)`` ähnelt, wobei *firstiter* "
+"und *finalizer* entweder ``None`` oder Funktionen sein sollen, die einen :"
+"term:`asynchronen Generator-Iterator <asynchronous generator iterator>` als "
+"Argument nehmen und dazu dienen, die Finalisierung eines asynchronen "
+"Generators durch eine Ereignisschleife einzuplanen."
 
 #: ../../library/sys.rst:1075
 msgid "See :pep:`525` for more details."
-msgstr ""
+msgstr "Weitere Einzelheiten siehe :pep:`525`."
 
 #: ../../library/sys.rst:1079 ../../library/sys.rst:1896
 msgid ""
 "This function has been added on a provisional basis (see :pep:`411` for "
 "details.)"
 msgstr ""
+"Diese Funktion wurde vorläufig hinzugefügt (Einzelheiten siehe :pep:`411`)."
 
 #: ../../library/sys.rst:1085
 msgid ""
-"Get the current coroutine origin tracking depth, as set "
-"by :func:`set_coroutine_origin_tracking_depth`."
+"Get the current coroutine origin tracking depth, as set by :func:"
+"`set_coroutine_origin_tracking_depth`."
 msgstr ""
+"Gibt die aktuelle Tiefe der Ursprungsverfolgung von Coroutinen zurück, wie "
+"sie :func:`set_coroutine_origin_tracking_depth` gesetzt hat."
 
 #: ../../library/sys.rst:1091 ../../library/sys.rst:1917
 msgid ""
 "This function has been added on a provisional basis (see :pep:`411` for "
 "details.)  Use it only for debugging purposes."
 msgstr ""
+"Diese Funktion wurde vorläufig hinzugefügt (Einzelheiten siehe :pep:`411`). "
+"Verwende sie nur zu Debugging-Zwecken."
 
 #: ../../library/sys.rst:1097
 msgid ""
 "A :term:`named tuple` giving parameters of the numeric hash implementation.  "
 "For more details about hashing of numeric types, see :ref:`numeric-hash`."
 msgstr ""
+"Ein :term:`benanntes Tupel <named tuple>` mit Parametern der numerischen "
+"Hash-Implementierung. Weitere Einzelheiten zum Hashing numerischer Typen "
+"siehe :ref:`numeric-hash`."
 
 #: ../../library/sys.rst:1103
 msgid "The width in bits used for hash values"
-msgstr ""
+msgstr "Die für Hash-Werte verwendete Breite in Bit"
 
 #: ../../library/sys.rst:1107
 msgid "The prime modulus P used for numeric hash scheme"
-msgstr ""
+msgstr "Der für das numerische Hash-Schema verwendete Primzahl-Modulus P"
 
 #: ../../library/sys.rst:1111
 msgid "The hash value returned for a positive infinity"
-msgstr ""
+msgstr "Der für positiv unendlich zurückgegebene Hash-Wert"
 
 #: ../../library/sys.rst:1115
 msgid "(This attribute is no longer used)"
-msgstr ""
+msgstr "(Dieses Attribut wird nicht mehr verwendet)"
 
 #: ../../library/sys.rst:1119
 msgid "The multiplier used for the imaginary part of a complex number"
-msgstr ""
+msgstr "Der für den Imaginärteil einer komplexen Zahl verwendete Multiplikator"
 
 #: ../../library/sys.rst:1123
 msgid "The name of the algorithm for hashing of str, bytes, and memoryview"
-msgstr ""
+msgstr "Der Name des Algorithmus zum Hashen von str, bytes und memoryview"
 
 #: ../../library/sys.rst:1127
 msgid "The internal output size of the hash algorithm"
-msgstr ""
+msgstr "Die interne Ausgabegröße des Hash-Algorithmus"
 
 #: ../../library/sys.rst:1131
 msgid "The size of the seed key of the hash algorithm"
-msgstr ""
+msgstr "Die Größe des Seed-Schlüssels des Hash-Algorithmus"
 
 #: ../../library/sys.rst:1135
 msgid "Cutoff for small string DJBX33A optimization in range ``[1, cutoff)``."
 msgstr ""
+"Grenzwert für die DJBX33A-Optimierung kleiner Zeichenketten im Bereich ``[1, "
+"cutoff)``."
 
 #: ../../library/sys.rst:1139
 msgid "Added *algorithm*, *hash_bits*, *seed_bits*, and *cutoff*."
-msgstr ""
+msgstr "*algorithm*, *hash_bits*, *seed_bits* und *cutoff* wurden hinzugefügt."
 
 #: ../../library/sys.rst:1145
 msgid ""
@@ -1435,6 +1971,10 @@ msgid ""
 "releases.  For example, to test that the Python interpreter is at least "
 "version 1.5.2, use::"
 msgstr ""
+"Die als einzelne ganze Zahl kodierte Versionsnummer. Sie steigt garantiert "
+"mit jeder Version, einschließlich richtiger Unterstützung für Nicht-"
+"Produktions-Releases. Um zum Beispiel zu testen, dass der Python-Interpreter "
+"mindestens Version 1.5.2 ist, verwende::"
 
 #: ../../library/sys.rst:1149
 msgid ""
@@ -1445,6 +1985,12 @@ msgid ""
 "    # use an alternative implementation or warn the user\n"
 "    ..."
 msgstr ""
+"if sys.hexversion >= 0x010502F0:\n"
+"    # use some advanced feature\n"
+"    ...\n"
+"else:\n"
+"    # use an alternative implementation or warn the user\n"
+"    ..."
 
 #: ../../library/sys.rst:1156
 msgid ""
@@ -1453,10 +1999,16 @@ msgid ""
 "The :term:`named tuple`  :data:`sys.version_info` may be used for a more "
 "human-friendly encoding of the same information."
 msgstr ""
+"Das heißt ``hexversion``, weil es erst dann wirklich sinnvoll aussieht, wenn "
+"man es als Ergebnis der Übergabe an die integrierte Funktion :func:`hex` "
+"betrachtet. Das :term:`benannte Tupel <named tuple>` :data:`sys."
+"version_info` kann für eine menschenfreundlichere Kodierung derselben "
+"Information verwendet werden."
 
 #: ../../library/sys.rst:1161
 msgid "More details of ``hexversion`` can be found at :ref:`apiabiversion`."
 msgstr ""
+"Weitere Einzelheiten zu ``hexversion`` stehen unter :ref:`apiabiversion`."
 
 #: ../../library/sys.rst:1166
 msgid ""
@@ -1464,6 +2016,9 @@ msgid ""
 "running Python interpreter.  The following attributes are required to exist "
 "in all Python implementations."
 msgstr ""
+"Ein Objekt mit Informationen über die Implementierung des aktuell laufenden "
+"Python-Interpreters. Die folgenden Attribute müssen in allen Python-"
+"Implementierungen existieren."
 
 #: ../../library/sys.rst:1170
 msgid ""
@@ -1471,6 +2026,9 @@ msgid ""
 "string is defined by the Python implementation, but it is guaranteed to be "
 "lower case."
 msgstr ""
+"*name* ist der Bezeichner der Implementierung, z. B. ``'cpython'``. Die "
+"tatsächliche Zeichenkette wird von der Python-Implementierung definiert, ist "
+"aber garantiert kleingeschrieben."
 
 #: ../../library/sys.rst:1174
 msgid ""
@@ -1483,12 +2041,22 @@ msgid ""
 "would be ``sys.version_info(2, 7, 2, 'final', 0)``.  For CPython they are "
 "the same value, since it is the reference implementation."
 msgstr ""
+"*version* ist ein benanntes Tupel im selben Format wie :data:`sys."
+"version_info`. Es stellt die Version der Python-*Implementierung* dar. Das "
+"hat eine andere Bedeutung als die konkrete Version der Python-*Sprache*, der "
+"der aktuell laufende Interpreter entspricht und die ``sys.version_info`` "
+"darstellt. Für PyPy 1.8 könnte ``sys.implementation.version`` zum Beispiel "
+"``sys.version_info(1, 8, 0, 'final', 0)`` sein, während ``sys.version_info`` "
+"``sys.version_info(2, 7, 2, 'final', 0)`` wäre. Bei CPython sind es "
+"dieselben Werte, da es die Referenzimplementierung ist."
 
 #: ../../library/sys.rst:1184
 msgid ""
-"*hexversion* is the implementation version in hexadecimal format, "
-"like :data:`sys.hexversion`."
+"*hexversion* is the implementation version in hexadecimal format, like :data:"
+"`sys.hexversion`."
 msgstr ""
+"*hexversion* ist die Implementierungsversion im Hexadezimalformat, wie :data:"
+"`sys.hexversion`."
 
 #: ../../library/sys.rst:1187
 msgid ""
@@ -1498,6 +2066,12 @@ msgid ""
 "implementation may use some other value if appropriate.  If ``cache_tag`` is "
 "set to ``None``, it indicates that module caching should be disabled."
 msgstr ""
+"*cache_tag* ist das Tag, das die Importmaschinerie in den Dateinamen "
+"zwischengespeicherter Module verwendet. Per Konvention wäre es eine "
+"Kombination aus dem Namen und der Version der Implementierung, etwa "
+"``'cpython-33'``. Eine Python-Implementierung kann aber einen anderen Wert "
+"verwenden, wenn angemessen. Ist ``cache_tag`` auf ``None`` gesetzt, zeigt "
+"das an, dass das Zwischenspeichern von Modulen deaktiviert sein soll."
 
 #: ../../library/sys.rst:1194
 msgid ""
@@ -1506,65 +2080,89 @@ msgid ""
 "CPython on most platforms.  Platforms with this support implement the low-"
 "level :mod:`!_interpreters` module."
 msgstr ""
+"*supports_isolated_interpreters* ist ein boolescher Wert: ob diese "
+"Implementierung mehrere isolierte Interpreter unterstützt. Er ist für "
+"CPython auf den meisten Plattformen ``True``. Plattformen mit dieser "
+"Unterstützung implementieren das Low-Level-Modul :mod:`!_interpreters`."
 
 #: ../../library/sys.rst:1201
 msgid ":pep:`684`, :pep:`734`, and :mod:`concurrent.interpreters`."
-msgstr ""
+msgstr ":pep:`684`, :pep:`734` und :mod:`concurrent.interpreters`."
 
 #: ../../library/sys.rst:1203
 msgid ""
 ":data:`sys.implementation` may contain additional attributes specific to the "
 "Python implementation.  These non-standard attributes must start with an "
-"underscore, and are not described here.  Regardless of its "
-"contents, :data:`sys.implementation` will not change during a run of the "
-"interpreter, nor between implementation versions.  (It may change between "
-"Python language versions, however.)  See :pep:`421` for more information."
+"underscore, and are not described here.  Regardless of its contents, :data:"
+"`sys.implementation` will not change during a run of the interpreter, nor "
+"between implementation versions.  (It may change between Python language "
+"versions, however.)  See :pep:`421` for more information."
 msgstr ""
+":data:`sys.implementation` kann zusätzliche, für die Python-Implementierung "
+"spezifische Attribute enthalten. Diese nicht standardisierten Attribute "
+"müssen mit einem Unterstrich beginnen und werden hier nicht beschrieben. "
+"Unabhängig von seinem Inhalt ändert sich :data:`sys.implementation` weder "
+"während eines Laufs des Interpreters noch zwischen "
+"Implementierungsversionen. (Es kann sich aber zwischen Versionen der Python-"
+"Sprache ändern.) Weitere Informationen siehe :pep:`421`."
 
 #: ../../library/sys.rst:1212
 msgid "Added ``supports_isolated_interpreters`` field."
-msgstr ""
+msgstr "Das Feld ``supports_isolated_interpreters`` wurde hinzugefügt."
 
 #: ../../library/sys.rst:1217
 msgid ""
 "The addition of new required attributes must go through the normal PEP "
 "process. See :pep:`421` for more information."
 msgstr ""
+"Das Hinzufügen neuer erforderlicher Attribute muss den normalen PEP-Prozess "
+"durchlaufen. Weitere Informationen siehe :pep:`421`."
 
 #: ../../library/sys.rst:1222
 msgid ""
 "A :term:`named tuple` that holds information about Python's internal "
 "representation of integers.  The attributes are read only."
 msgstr ""
+"Ein :term:`benanntes Tupel <named tuple>` mit Informationen über die interne "
+"Darstellung ganzer Zahlen in Python. Die Attribute sind schreibgeschützt."
 
 #: ../../library/sys.rst:1227
 msgid ""
 "The number of bits held in each digit. Python integers are stored internally "
 "in base ``2**int_info.bits_per_digit``."
 msgstr ""
+"Die Anzahl der Bits in jeder Ziffer. Python-Ganzzahlen werden intern zur "
+"Basis ``2**int_info.bits_per_digit`` gespeichert."
 
 #: ../../library/sys.rst:1232
 msgid "The size in bytes of the C type used to represent a digit."
 msgstr ""
+"Die Größe in Bytes des C-Typs, der zur Darstellung einer Ziffer verwendet "
+"wird."
 
 #: ../../library/sys.rst:1236
 msgid ""
 "The default value for :func:`sys.get_int_max_str_digits` when it is not "
 "otherwise explicitly configured."
 msgstr ""
+"Der Standardwert für :func:`sys.get_int_max_str_digits`, wenn er nicht "
+"anderweitig ausdrücklich konfiguriert ist."
 
 #: ../../library/sys.rst:1241
 msgid ""
-"The minimum non-zero value "
-"for :func:`sys.set_int_max_str_digits`, :envvar:`PYTHONINTMAXSTRDIGITS`, "
-"or :option:`-X int_max_str_digits <-X>`."
+"The minimum non-zero value for :func:`sys.set_int_max_str_digits`, :envvar:"
+"`PYTHONINTMAXSTRDIGITS`, or :option:`-X int_max_str_digits <-X>`."
 msgstr ""
+"Der kleinste Wert ungleich null für :func:`sys.set_int_max_str_digits`, :"
+"envvar:`PYTHONINTMAXSTRDIGITS` oder :option:`-X int_max_str_digits <-X>`."
 
 #: ../../library/sys.rst:1248
 msgid ""
-"Added :attr:`~int_info.default_max_str_digits` "
-"and :attr:`~int_info.str_digits_check_threshold`."
+"Added :attr:`~int_info.default_max_str_digits` and :attr:`~int_info."
+"str_digits_check_threshold`."
 msgstr ""
+":attr:`~int_info.default_max_str_digits` und :attr:`~int_info."
+"str_digits_check_threshold` wurden hinzugefügt."
 
 #: ../../library/sys.rst:1254
 msgid ""
@@ -1574,12 +2172,20 @@ msgid ""
 "so that you can set this hook there.  The :mod:`site` module :ref:`sets this "
 "<rlcompleter-config>`."
 msgstr ""
+"Existiert dieses Attribut, wird sein Wert automatisch (ohne Argumente) "
+"aufgerufen, wenn der Interpreter im :ref:`interaktiven Modus <tut-"
+"interactive>` gestartet wird. Das geschieht, nachdem die Datei :envvar:"
+"`PYTHONSTARTUP` gelesen wurde, sodass du diesen Hook dort setzen kannst. Das "
+"Modul :mod:`site` :ref:`setzt ihn <rlcompleter-config>`."
 
 #: ../../library/sys.rst:1260 ../../library/sys.rst:1262
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``cpython.run_interactivehook`` "
 "with the hook object as the argument when the hook is called on startup."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``cpython.run_interactivehook`` "
+"mit dem Hook-Objekt als Argument aus, wenn der Hook beim Start aufgerufen "
+"wird."
 
 #: ../../library/sys.rst:1271
 msgid ""
@@ -1592,43 +2198,67 @@ msgid ""
 "interned, and the dictionaries used to hold module, class or instance "
 "attributes have interned keys."
 msgstr ""
+"Trägt *string* in die Tabelle „internalisierter“ Zeichenketten ein und gibt "
+"die internalisierte Zeichenkette zurück -- das ist *string* selbst oder eine "
+"Kopie. Das Internalisieren von Zeichenketten ist nützlich, um beim "
+"Nachschlagen in Dictionarys etwas Leistung zu gewinnen -- sind die Schlüssel "
+"in einem Dictionary internalisiert und der Nachschlageschlüssel ist "
+"internalisiert, können die Schlüsselvergleiche (nach dem Hashing) durch "
+"einen Zeigervergleich statt eines Zeichenkettenvergleichs erfolgen. "
+"Normalerweise werden die in Python-Programmen verwendeten Namen automatisch "
+"internalisiert, und die Dictionarys, die Attribute von Modulen, Klassen oder "
+"Instanzen halten, haben internalisierte Schlüssel."
 
 #: ../../library/sys.rst:1279
 msgid ""
 "Interned strings are not :term:`immortal`; you must keep a reference to the "
 "return value of :func:`intern` around to benefit from it."
 msgstr ""
+"Internalisierte Zeichenketten sind nicht :term:`unsterblich <immortal>`. Du "
+"musst eine Referenz auf den Rückgabewert von :func:`intern` behalten, um "
+"davon zu profitieren."
 
 #: ../../library/sys.rst:1285
 msgid ""
 "Return :const:`True` if the :term:`GIL` is enabled and :const:`False` if it "
 "is disabled."
 msgstr ""
+"Gibt :const:`True` zurück, wenn der :term:`GIL` aktiviert ist, und :const:"
+"`False`, wenn er deaktiviert ist."
 
 #: ../../library/sys.rst:1292 ../../library/sys.rst:1400
 msgid "It is not guaranteed to exist in all implementations of Python."
 msgstr ""
+"Es ist nicht garantiert, dass sie in allen Python-Implementierungen "
+"existiert."
 
 #: ../../library/sys.rst:1296
 msgid ""
 "Return :const:`True` if the main Python interpreter is :term:`shutting down "
 "<interpreter shutdown>`. Return :const:`False` otherwise."
 msgstr ""
+"Gibt :const:`True` zurück, wenn der Haupt-Python-Interpreter gerade :term:"
+"`heruntergefahren wird <interpreter shutdown>`. Andernfalls wird :const:"
+"`False` zurückgegeben."
 
 #: ../../library/sys.rst:1299
 msgid "See also the :exc:`PythonFinalizationError` exception."
-msgstr ""
+msgstr "Siehe auch die Ausnahme :exc:`PythonFinalizationError`."
 
 #: ../../library/sys.rst:1305
 msgid "Utilities for observing just-in-time compilation."
-msgstr ""
+msgstr "Hilfsmittel zur Beobachtung der Just-in-Time-Kompilierung."
 
 #: ../../library/sys.rst:1309
 msgid ""
-"JIT compilation is an *experimental implementation detail* of CPython. "
-"``sys._jit`` is not guaranteed to exist or behave the same way in all Python "
+"JIT compilation is an *experimental implementation detail* of CPython. ``sys."
+"_jit`` is not guaranteed to exist or behave the same way in all Python "
 "implementations, versions, or build configurations."
 msgstr ""
+"Die JIT-Kompilierung ist ein *experimentelles Implementierungsdetail* von "
+"CPython. Es ist nicht garantiert, dass ``sys._jit`` in allen Python-"
+"Implementierungen, -Versionen oder Build-Konfigurationen existiert oder sich "
+"gleich verhält."
 
 #: ../../library/sys.rst:1317
 msgid ""
@@ -1637,27 +2267,41 @@ msgid ""
 "the ``--experimental-jit`` option on Windows, and the :option:`--enable-"
 "experimental-jit` option on all other platforms."
 msgstr ""
+"Gibt ``True`` zurück, wenn die aktuelle ausführbare Python-Datei die JIT-"
+"Kompilierung unterstützt, andernfalls ``False``. Das lässt sich steuern, "
+"indem CPython unter Windows mit der Option ``--experimental-jit`` und auf "
+"allen anderen Plattformen mit der Option :option:`--enable-experimental-jit` "
+"gebaut wird."
 
 #: ../../library/sys.rst:1324
 msgid ""
 "Return ``True`` if JIT compilation is enabled for the current Python process "
 "(implies :func:`sys._jit.is_available`), and ``False`` otherwise. If JIT "
-"compilation is available, this can be controlled by setting "
-"the :envvar:`PYTHON_JIT` environment variable to ``0`` (disabled) or ``1`` "
-"(enabled) at interpreter startup."
+"compilation is available, this can be controlled by setting the :envvar:"
+"`PYTHON_JIT` environment variable to ``0`` (disabled) or ``1`` (enabled) at "
+"interpreter startup."
 msgstr ""
+"Gibt ``True`` zurück, wenn die JIT-Kompilierung für den aktuellen Python-"
+"Prozess aktiviert ist (setzt :func:`sys._jit.is_available` voraus), "
+"andernfalls ``False``. Ist die JIT-Kompilierung verfügbar, lässt sie sich "
+"steuern, indem die Umgebungsvariable :envvar:`PYTHON_JIT` beim Start des "
+"Interpreters auf ``0`` (deaktiviert) oder ``1`` (aktiviert) gesetzt wird."
 
 #: ../../library/sys.rst:1332
 msgid ""
 "Return ``True`` if the topmost Python frame is currently executing JIT code "
 "(implies :func:`sys._jit.is_enabled`), and ``False`` otherwise."
 msgstr ""
+"Gibt ``True`` zurück, wenn der oberste Python-Frame gerade JIT-Code ausführt "
+"(setzt :func:`sys._jit.is_enabled` voraus), andernfalls ``False``."
 
 #: ../../library/sys.rst:1337
 msgid ""
 "This function is intended for testing and debugging the JIT itself. It "
 "should be avoided for any other purpose."
 msgstr ""
+"Diese Funktion ist zum Testen und Debuggen des JIT selbst gedacht. Für jeden "
+"anderen Zweck sollte sie vermieden werden."
 
 #: ../../library/sys.rst:1342
 msgid ""
@@ -1666,6 +2310,10 @@ msgid ""
 "likely lead to unexpected behavior (if doing so causes JIT code to be "
 "entered or exited):"
 msgstr ""
+"Wegen der Natur von Tracing-JIT-Compilern können wiederholte Aufrufe dieser "
+"Funktion überraschende Ergebnisse liefern. Zum Beispiel führt eine "
+"Verzweigung anhand ihres Rückgabewerts wahrscheinlich zu unerwartetem "
+"Verhalten (wenn dadurch JIT-Code betreten oder verlassen wird):"
 
 #: ../../library/sys.rst:1347
 msgid ""
@@ -1681,6 +2329,17 @@ msgid ""
 "           ~~~~~~~~~~~~~~~~~~^^\n"
 "AssertionError"
 msgstr ""
+">>> for warmup in range(BIG_NUMBER):\n"
+"...     # This line is \"hot\", and is eventually JIT-compiled:\n"
+"...     if sys._jit.is_active():\n"
+"...         # This line is \"cold\", and is run in the interpreter:\n"
+"...         assert sys._jit.is_active()\n"
+"...\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 5, in <module>\n"
+"    assert sys._jit.is_active()\n"
+"           ~~~~~~~~~~~~~~~~~~^^\n"
+"AssertionError"
 
 #: ../../library/sys.rst:1363
 msgid ""
@@ -1692,12 +2351,22 @@ msgid ""
 "pdb; pdb.pm()`` to enter the post-mortem debugger; see :mod:`pdb` module for "
 "more information.)"
 msgstr ""
+"Diese Variable ist nicht immer definiert. Sie wird auf die Ausnahmeinstanz "
+"gesetzt, wenn eine Ausnahme nicht behandelt wird und der Interpreter eine "
+"Fehlermeldung und einen Stack-Traceback ausgibt. Ihr beabsichtigter Zweck "
+"ist es, einem interaktiven Benutzer zu erlauben, ein Debugger-Modul zu "
+"importieren und Post-Mortem-Debugging zu betreiben, ohne den Befehl, der den "
+"Fehler verursacht hat, erneut ausführen zu müssen. (Typische Verwendung ist "
+"``import pdb; pdb.pm()``, um den Post-Mortem-Debugger zu betreten. Weitere "
+"Informationen siehe das Modul :mod:`pdb`.)"
 
 #: ../../library/sys.rst:1375
 msgid ""
 "Return :const:`True` if the given object is :term:`immortal`, :const:`False` "
 "otherwise."
 msgstr ""
+"Gibt :const:`True` zurück, wenn das angegebene Objekt :term:`unsterblich "
+"<immortal>` ist, andernfalls :const:`False`."
 
 #: ../../library/sys.rst:1380
 msgid ""
@@ -1705,19 +2374,27 @@ msgid ""
 "this function) are not guaranteed to be immortal in future versions, and "
 "vice versa for mortal objects."
 msgstr ""
+"Bei Objekten, die unsterblich sind (und daher ``True`` zurückgeben, wenn sie "
+"dieser Funktion übergeben werden), ist nicht garantiert, dass sie in "
+"künftigen Versionen unsterblich sind, und umgekehrt bei sterblichen Objekten."
 
 #: ../../library/sys.rst:1393
 msgid ""
 "Return :const:`True` if the given string is \"interned\", :const:`False` "
 "otherwise."
 msgstr ""
+"Gibt :const:`True` zurück, wenn die angegebene Zeichenkette „internalisiert“ "
+"ist, andernfalls :const:`False`."
 
 #: ../../library/sys.rst:1407
 msgid ""
 "These three variables are deprecated; use :data:`sys.last_exc` instead. They "
-"hold the legacy representation of ``sys.last_exc``, as returned "
-"from :func:`exc_info` above."
+"hold the legacy representation of ``sys.last_exc``, as returned from :func:"
+"`exc_info` above."
 msgstr ""
+"Diese drei Variablen sind veraltet, verwende stattdessen :data:`sys."
+"last_exc`. Sie enthalten die ältere Darstellung von ``sys.last_exc``, wie "
+"sie oben :func:`exc_info` zurückgibt."
 
 #: ../../library/sys.rst:1413
 msgid ""
@@ -1725,12 +2402,17 @@ msgid ""
 "can take.  It's usually ``2**31 - 1`` on a 32-bit platform and ``2**63 - 1`` "
 "on a 64-bit platform."
 msgstr ""
+"Eine ganze Zahl, die den Maximalwert angibt, den eine Variable vom Typ :c:"
+"type:`Py_ssize_t` annehmen kann. Auf einer 32-Bit-Plattform ist das "
+"üblicherweise ``2**31 - 1`` und auf einer 64-Bit-Plattform ``2**63 - 1``."
 
 #: ../../library/sys.rst:1420
 msgid ""
 "An integer giving the value of the largest Unicode code point, i.e. "
 "``1114111`` (``0x10FFFF`` in hexadecimal)."
 msgstr ""
+"Eine ganze Zahl, die den Wert des größten Unicode-Codepunkts angibt, d. h. "
+"``1114111`` (``0x10FFFF`` hexadezimal)."
 
 #: ../../library/sys.rst:1423
 msgid ""
@@ -1738,53 +2420,75 @@ msgid ""
 "``0x10FFFF``, depending on the configuration option that specified whether "
 "Unicode characters were stored as UCS-2 or UCS-4."
 msgstr ""
+"Vor :pep:`393` war ``sys.maxunicode`` entweder ``0xFFFF`` oder ``0x10FFFF``, "
+"je nach der Konfigurationsoption, die angab, ob Unicode-Zeichen als UCS-2 "
+"oder UCS-4 gespeichert wurden."
 
 #: ../../library/sys.rst:1431
 msgid ""
-"A list of :term:`meta path finder` objects that have "
-"their :meth:`~importlib.abc.MetaPathFinder.find_spec` methods called to see "
-"if one of the objects can find the module to be imported. By default, it "
-"holds entries that implement Python's default import semantics. "
-"The :meth:`~importlib.abc.MetaPathFinder.find_spec` method is called with at "
-"least the absolute name of the module being imported. If the module to be "
-"imported is contained in a package, then the parent "
-"package's :attr:`~module.__path__` attribute is passed in as a second "
-"argument. The method returns a :term:`module spec`, or ``None`` if the "
-"module cannot be found."
+"A list of :term:`meta path finder` objects that have their :meth:`~importlib."
+"abc.MetaPathFinder.find_spec` methods called to see if one of the objects "
+"can find the module to be imported. By default, it holds entries that "
+"implement Python's default import semantics. The :meth:`~importlib.abc."
+"MetaPathFinder.find_spec` method is called with at least the absolute name "
+"of the module being imported. If the module to be imported is contained in a "
+"package, then the parent package's :attr:`~module.__path__` attribute is "
+"passed in as a second argument. The method returns a :term:`module spec`, or "
+"``None`` if the module cannot be found."
 msgstr ""
+"Eine Liste von Objekten des Typs :term:`Meta-Pfadfinder <meta path finder>`, "
+"deren Methoden :meth:`~importlib.abc.MetaPathFinder.find_spec` aufgerufen "
+"werden, um zu sehen, ob eines der Objekte das zu importierende Modul finden "
+"kann. Standardmäßig enthält sie Einträge, die die Standard-Importsemantik "
+"von Python implementieren. Die Methode :meth:`~importlib.abc.MetaPathFinder."
+"find_spec` wird mindestens mit dem absoluten Namen des zu importierenden "
+"Moduls aufgerufen. Ist das zu importierende Modul in einem Paket enthalten, "
+"wird das Attribut :attr:`~module.__path__` des übergeordneten Pakets als "
+"zweites Argument übergeben. Die Methode gibt eine :term:`Modulspezifikation "
+"<module spec>` zurück oder ``None``, wenn das Modul nicht gefunden werden "
+"kann."
 
 #: ../../library/sys.rst:1444
 msgid ":class:`importlib.abc.MetaPathFinder`"
-msgstr ""
+msgstr ":class:`importlib.abc.MetaPathFinder`"
 
 #: ../../library/sys.rst:1445
 msgid ""
-"The abstract base class defining the interface of finder objects "
-"on :data:`meta_path`."
+"The abstract base class defining the interface of finder objects on :data:"
+"`meta_path`."
 msgstr ""
+"Die abstrakte Basisklasse, die die Schnittstelle von Finder-Objekten in :"
+"data:`meta_path` definiert."
 
 #: ../../library/sys.rst:1447
 msgid ":class:`importlib.machinery.ModuleSpec`"
-msgstr ""
+msgstr ":class:`importlib.machinery.ModuleSpec`"
 
 #: ../../library/sys.rst:1448
 msgid ""
 "The concrete class which :meth:`~importlib.abc.MetaPathFinder.find_spec` "
 "should return instances of."
 msgstr ""
+"Die konkrete Klasse, von der :meth:`~importlib.abc.MetaPathFinder.find_spec` "
+"Instanzen zurückgeben soll."
 
 #: ../../library/sys.rst:1454
 msgid ""
-":term:`Module specs <module spec>` were introduced in Python 3.4, "
-"by :pep:`451`."
+":term:`Module specs <module spec>` were introduced in Python 3.4, by :pep:"
+"`451`."
 msgstr ""
+":term:`Modulspezifikationen <module spec>` wurden in Python 3.4 durch :pep:"
+"`451` eingeführt."
 
 #: ../../library/sys.rst:1459
 msgid ""
-"Removed the fallback that looked for a :meth:`!find_module` method if "
-"a :data:`meta_path` entry didn't have "
-"a :meth:`~importlib.abc.MetaPathFinder.find_spec` method."
+"Removed the fallback that looked for a :meth:`!find_module` method if a :"
+"data:`meta_path` entry didn't have a :meth:`~importlib.abc.MetaPathFinder."
+"find_spec` method."
 msgstr ""
+"Der Fallback wurde entfernt, der nach einer Methode :meth:`!find_module` "
+"suchte, wenn ein Eintrag in :data:`meta_path` keine Methode :meth:"
+"`~importlib.abc.MetaPathFinder.find_spec` hatte."
 
 #: ../../library/sys.rst:1465
 msgid ""
@@ -1797,12 +2501,23 @@ msgid ""
 "size may change during iteration as a side effect of code or activity in "
 "other threads."
 msgstr ""
+"Das ist ein Dictionary, das Modulnamen auf Module abbildet, die bereits "
+"geladen wurden. Es kann manipuliert werden, um das Neuladen von Modulen zu "
+"erzwingen, und für andere Tricks. Das Ersetzen des Dictionarys funktioniert "
+"jedoch nicht unbedingt wie erwartet, und das Löschen wesentlicher Elemente "
+"aus dem Dictionary kann dazu führen, dass Python fehlschlägt. Wenn du über "
+"dieses globale Dictionary iterieren willst, verwende immer ``sys.modules."
+"copy()`` oder ``tuple(sys.modules)``, um Ausnahmen zu vermeiden, da sich "
+"seine Größe während der Iteration als Nebeneffekt von Code oder Aktivität in "
+"anderen Threads ändern kann."
 
 #: ../../library/sys.rst:1477
 msgid ""
 "The list of the original command line arguments passed to the Python "
 "executable."
 msgstr ""
+"Die Liste der ursprünglichen Befehlszeilenargumente, die an die ausführbare "
+"Python-Datei übergeben wurden."
 
 #: ../../library/sys.rst:1480
 msgid ""
@@ -1811,6 +2526,10 @@ msgid ""
 "user's program. Arguments consumed by the interpreter itself will be present "
 "in :data:`sys.orig_argv` and missing from :data:`sys.argv`."
 msgstr ""
+"Die Elemente von :data:`sys.orig_argv` sind die Argumente für den Python-"
+"Interpreter, während die Elemente von :data:`sys.argv` die Argumente für das "
+"Programm des Benutzers sind. Vom Interpreter selbst verbrauchte Argumente "
+"sind in :data:`sys.orig_argv` vorhanden und fehlen in :data:`sys.argv`."
 
 #: ../../library/sys.rst:1492
 msgid ""
@@ -1818,6 +2537,9 @@ msgid ""
 "from the environment variable :envvar:`PYTHONPATH`, plus an installation-"
 "dependent default."
 msgstr ""
+"Eine Liste von Zeichenketten, die den Suchpfad für Module angibt. Sie wird "
+"aus der Umgebungsvariable :envvar:`PYTHONPATH` plus einem "
+"installationsabhängigen Standard initialisiert."
 
 #: ../../library/sys.rst:1496
 msgid ""
@@ -1825,29 +2547,41 @@ msgid ""
 "is prepended to :data:`sys.path` (*before* the entries inserted as a result "
 "of :envvar:`PYTHONPATH`):"
 msgstr ""
+"Standardmäßig, wie beim Programmstart initialisiert, wird :data:`sys.path` "
+"ein potenziell unsicherer Pfad vorangestellt (*vor* den Einträgen, die sich "
+"aus :envvar:`PYTHONPATH` ergeben):"
 
 #: ../../library/sys.rst:1500
 msgid ""
 "``python -m module`` command line: prepend the current working directory."
 msgstr ""
+"Befehlszeile ``python -m module``: das aktuelle Arbeitsverzeichnis "
+"voranstellen."
 
 #: ../../library/sys.rst:1502
 msgid ""
 "``python script.py`` command line: prepend the script's directory. If it's a "
 "symbolic link, resolve symbolic links."
 msgstr ""
+"Befehlszeile ``python script.py``: das Verzeichnis des Skripts voranstellen. "
+"Ist es ein symbolischer Link, werden symbolische Links aufgelöst."
 
 #: ../../library/sys.rst:1504
 msgid ""
 "``python -c code`` and ``python`` (REPL) command lines: prepend an empty "
 "string, which means the current working directory."
 msgstr ""
+"Befehlszeilen ``python -c code`` und ``python`` (REPL): eine leere "
+"Zeichenkette voranstellen, was das aktuelle Arbeitsverzeichnis bedeutet."
 
 #: ../../library/sys.rst:1507
 msgid ""
 "To not prepend this potentially unsafe path, use the :option:`-P` command "
 "line option or the :envvar:`PYTHONSAFEPATH` environment variable."
 msgstr ""
+"Um diesen potenziell unsicheren Pfad nicht voranzustellen, verwende die "
+"Befehlszeilenoption :option:`-P` oder die Umgebungsvariable :envvar:"
+"`PYTHONSAFEPATH`."
 
 #: ../../library/sys.rst:1510
 msgid ""
@@ -1855,49 +2589,67 @@ msgid ""
 "should be added to :data:`sys.path`; all other data types are ignored during "
 "import."
 msgstr ""
+"Ein Programm darf diese Liste für seine eigenen Zwecke ändern. Zu :data:`sys."
+"path` sollten nur Zeichenketten hinzugefügt werden, alle anderen Datentypen "
+"werden beim Import ignoriert."
 
 #: ../../library/sys.rst:1516
 msgid ""
-"Module :mod:`site` This describes how to use .pth files to "
-"extend :data:`sys.path`."
+"Module :mod:`site` This describes how to use .pth files to extend :data:`sys."
+"path`."
 msgstr ""
+"Modul :mod:`site`: Es beschreibt, wie sich mit .pth-Dateien :data:`sys.path` "
+"erweitern lässt."
 
 #: ../../library/sys.rst:1521
 msgid "Path prepended to :data:`sys.path` at Python startup:"
-msgstr ""
+msgstr "Pfad, der :data:`sys.path` beim Start von Python vorangestellt wird:"
 
 #: ../../library/sys.rst:1523
 msgid ""
 "Current directory if running a module with ``python -m module`` command line."
 msgstr ""
+"Aktuelles Verzeichnis, wenn ein Modul mit der Befehlszeile ``python -m "
+"module`` ausgeführt wird."
 
 #: ../../library/sys.rst:1525
 msgid "Script's directory if running a script with ``python script.py``."
 msgstr ""
+"Verzeichnis des Skripts, wenn ein Skript mit ``python script.py`` ausgeführt "
+"wird."
 
 #: ../../library/sys.rst:1527
 msgid ""
 "Otherwise an empty string, which means the current working directory, for "
 "``python -c code`` or ``python`` (REPL) command line."
 msgstr ""
+"Andernfalls eine leere Zeichenkette, die das aktuelle Arbeitsverzeichnis "
+"bedeutet, bei der Befehlszeile ``python -c code`` oder ``python`` (REPL)."
 
 #: ../../library/sys.rst:1530
 msgid ""
-"If :option:`-P` or :option:`-I` command line options are used or "
-"if :envvar:`PYTHONSAFEPATH` environment variable is used, :data:`sys._path0` "
-"is ``None`` and :data:`sys.path` is left unchanged."
+"If :option:`-P` or :option:`-I` command line options are used or if :envvar:"
+"`PYTHONSAFEPATH` environment variable is used, :data:`sys._path0` is "
+"``None`` and :data:`sys.path` is left unchanged."
 msgstr ""
+"Werden die Befehlszeilenoptionen :option:`-P` oder :option:`-I` oder die "
+"Umgebungsvariable :envvar:`PYTHONSAFEPATH` verwendet, ist :data:`sys._path0` "
+"gleich ``None``, und :data:`sys.path` bleibt unverändert."
 
 #: ../../library/sys.rst:1539
 msgid ""
-"A list of callables that take a path argument to try to create "
-"a :term:`finder` for the path. If a finder can be created, it is to be "
-"returned by the callable, else raise :exc:`ImportError`."
+"A list of callables that take a path argument to try to create a :term:"
+"`finder` for the path. If a finder can be created, it is to be returned by "
+"the callable, else raise :exc:`ImportError`."
 msgstr ""
+"Eine Liste von Callables, die ein Pfadargument nehmen, um zu versuchen, "
+"einen :term:`Finder <finder>` für den Pfad zu erzeugen. Kann ein Finder "
+"erzeugt werden, soll ihn das Callable zurückgeben, andernfalls eine :exc:"
+"`ImportError` auslösen."
 
 #: ../../library/sys.rst:1543 ../../library/sys.rst:1554
 msgid "Originally specified in :pep:`302`."
-msgstr ""
+msgstr "Ursprünglich in :pep:`302` festgelegt."
 
 #: ../../library/sys.rst:1548
 msgid ""
@@ -1906,98 +2658,103 @@ msgid ""
 "finders that are found. If a path is a valid file system path but no finder "
 "is found on :data:`sys.path_hooks` then ``None`` is stored."
 msgstr ""
+"Ein Dictionary, das als Cache für :term:`Finder <finder>`-Objekte dient. Die "
+"Schlüssel sind Pfade, die an :data:`sys.path_hooks` übergeben wurden, und "
+"die Werte sind die gefundenen Finder. Ist ein Pfad ein gültiger "
+"Dateisystempfad, aber in :data:`sys.path_hooks` wird kein Finder gefunden, "
+"wird ``None`` gespeichert."
 
 #: ../../library/sys.rst:1559
 msgid "A string containing a platform identifier. Known values are:"
-msgstr ""
+msgstr "Eine Zeichenkette mit einer Plattformkennung. Bekannte Werte sind:"
 
 #: ../../library/sys.rst:1562
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: ../../library/sys.rst:1562
 msgid "``platform`` value"
-msgstr ""
+msgstr "Wert von ``platform``"
 
 #: ../../library/sys.rst:1564
 msgid "AIX"
-msgstr ""
+msgstr "AIX"
 
 #: ../../library/sys.rst:1564
 msgid "``'aix'``"
-msgstr ""
+msgstr "``'aix'``"
 
 #: ../../library/sys.rst:1565
 msgid "Android"
-msgstr ""
+msgstr "Android"
 
 #: ../../library/sys.rst:1565
 msgid "``'android'``"
-msgstr ""
+msgstr "``'android'``"
 
 #: ../../library/sys.rst:1566
 msgid "Emscripten"
-msgstr ""
+msgstr "Emscripten"
 
 #: ../../library/sys.rst:1566
 msgid "``'emscripten'``"
-msgstr ""
+msgstr "``'emscripten'``"
 
 #: ../../library/sys.rst:1567
 msgid "FreeBSD"
-msgstr ""
+msgstr "FreeBSD"
 
 #: ../../library/sys.rst:1567
 msgid "``'freebsd'``"
-msgstr ""
+msgstr "``'freebsd'``"
 
 #: ../../library/sys.rst:1568
 msgid "iOS"
-msgstr ""
+msgstr "iOS"
 
 #: ../../library/sys.rst:1568
 msgid "``'ios'``"
-msgstr ""
+msgstr "``'ios'``"
 
 #: ../../library/sys.rst:1569
 msgid "Linux"
-msgstr ""
+msgstr "Linux"
 
 #: ../../library/sys.rst:1569
 msgid "``'linux'``"
-msgstr ""
+msgstr "``'linux'``"
 
 #: ../../library/sys.rst:1570
 msgid "macOS"
-msgstr ""
+msgstr "macOS"
 
 #: ../../library/sys.rst:1570
 msgid "``'darwin'``"
-msgstr ""
+msgstr "``'darwin'``"
 
 #: ../../library/sys.rst:1571
 msgid "Windows"
-msgstr ""
+msgstr "Windows"
 
 #: ../../library/sys.rst:1571
 msgid "``'win32'``"
-msgstr ""
+msgstr "``'win32'``"
 
 #: ../../library/sys.rst:1572
 msgid "Windows/Cygwin"
-msgstr ""
+msgstr "Windows/Cygwin"
 
 #: ../../library/sys.rst:1572
 msgid "``'cygwin'``"
-msgstr ""
+msgstr "``'cygwin'``"
 
 #: ../../library/sys.rst:1573
 msgid "WASI"
-msgstr ""
+msgstr "WASI"
 
 #: ../../library/sys.rst:1573
 msgid "``'wasi'``"
-msgstr ""
+msgstr "``'wasi'``"
 
 #: ../../library/sys.rst:1576
 msgid ""
@@ -2007,67 +2764,96 @@ msgid ""
 "built*. Unless you want to test for a specific system version, it is "
 "therefore recommended to use the following idiom::"
 msgstr ""
+"Auf in der Tabelle nicht aufgeführten Unix-Systemen ist der Wert der "
+"kleingeschriebene Betriebssystemname, wie ihn ``uname -s`` zurückgibt, mit "
+"angehängtem ersten Teil der Version, wie ihn ``uname -r`` zurückgibt, z. B. "
+"``'sunos5'``, *zu dem Zeitpunkt, an dem Python gebaut wurde*. Wenn du nicht "
+"auf eine bestimmte Systemversion testen willst, wird daher empfohlen, die "
+"folgende Redewendung zu verwenden::"
 
 #: ../../library/sys.rst:1582
 msgid ""
 "if sys.platform.startswith('sunos'):\n"
 "    # SunOS-specific code here..."
 msgstr ""
+"if sys.platform.startswith('sunos'):\n"
+"    # SunOS-specific code here..."
 
 #: ../../library/sys.rst:1585
 msgid ""
 "On Linux, :data:`sys.platform` doesn't contain the major version anymore. It "
 "is always ``'linux'``, instead of ``'linux2'`` or ``'linux3'``."
 msgstr ""
+"Unter Linux enthält :data:`sys.platform` nicht mehr die Hauptversion. Es ist "
+"immer ``'linux'`` statt ``'linux2'`` oder ``'linux3'``."
 
 #: ../../library/sys.rst:1589
 msgid ""
 "On AIX, :data:`sys.platform` doesn't contain the major version anymore. It "
 "is always ``'aix'``, instead of ``'aix5'`` or ``'aix7'``."
 msgstr ""
+"Unter AIX enthält :data:`sys.platform` nicht mehr die Hauptversion. Es ist "
+"immer ``'aix'`` statt ``'aix5'`` oder ``'aix7'``."
 
 #: ../../library/sys.rst:1593
 msgid ""
 "On Android, :data:`sys.platform` now returns ``'android'`` rather than "
 "``'linux'``."
 msgstr ""
+"Unter Android gibt :data:`sys.platform` jetzt ``'android'`` statt "
+"``'linux'`` zurück."
 
 #: ../../library/sys.rst:1597
 msgid ""
 "On FreeBSD, :data:`sys.platform` doesn't contain the major version anymore. "
 "It is always ``'freebsd'``, instead of ``'freebsd13'`` or ``'freebsd14'``."
 msgstr ""
+"Unter FreeBSD enthält :data:`sys.platform` nicht mehr die Hauptversion. Es "
+"ist immer ``'freebsd'`` statt ``'freebsd13'`` oder ``'freebsd14'``."
 
 #: ../../library/sys.rst:1603
 msgid ""
 ":data:`os.name` has a coarser granularity.  :func:`os.uname` gives system-"
 "dependent version information."
 msgstr ""
+":data:`os.name` hat eine gröbere Granularität. :func:`os.uname` liefert "
+"systemabhängige Versionsinformationen."
 
 #: ../../library/sys.rst:1606
 msgid ""
 "The :mod:`platform` module provides detailed checks for the system's "
 "identity."
 msgstr ""
+"Das Modul :mod:`platform` bietet detaillierte Prüfungen der Identität des "
+"Systems."
 
 #: ../../library/sys.rst:1612
 msgid ""
 "Name of the platform-specific library directory. It is used to build the "
 "path of standard library and the paths of installed extension modules."
 msgstr ""
+"Name des plattformspezifischen Bibliotheksverzeichnisses. Es wird verwendet, "
+"um den Pfad der Standardbibliothek und die Pfade installierter "
+"Erweiterungsmodule zu bilden."
 
 #: ../../library/sys.rst:1615
 msgid ""
 "It is equal to ``\"lib\"`` on most platforms. On Fedora and SuSE, it is "
-"equal to ``\"lib64\"`` on 64-bit platforms which gives the following "
-"``sys.path`` paths (where ``X.Y`` is the Python ``major.minor`` version):"
+"equal to ``\"lib64\"`` on 64-bit platforms which gives the following ``sys."
+"path`` paths (where ``X.Y`` is the Python ``major.minor`` version):"
 msgstr ""
+"Auf den meisten Plattformen ist es gleich ``\"lib\"``. Unter Fedora und SuSE "
+"ist es auf 64-Bit-Plattformen gleich ``\"lib64\"``, was die folgenden Pfade "
+"in ``sys.path`` ergibt (wobei ``X.Y`` die Version ``major.minor`` von Python "
+"ist):"
 
 #: ../../library/sys.rst:1619
 msgid ""
 "``/usr/lib64/pythonX.Y/``: Standard library (like ``os.py`` of the :mod:`os` "
 "module)"
 msgstr ""
+"``/usr/lib64/pythonX.Y/``: Standardbibliothek (wie ``os.py`` des Moduls :mod:"
+"`os`)"
 
 #: ../../library/sys.rst:1621
 msgid ""
@@ -2075,18 +2861,25 @@ msgid ""
 "library (like the :mod:`errno` module, the exact filename is platform "
 "specific)"
 msgstr ""
+"``/usr/lib64/pythonX.Y/lib-dynload/``: C-Erweiterungsmodule der "
+"Standardbibliothek (wie das Modul :mod:`errno`, der genaue Dateiname ist "
+"plattformspezifisch)"
 
 #: ../../library/sys.rst:1624
 msgid ""
-"``/usr/lib/pythonX.Y/site-packages/`` (always use ``lib``, "
-"not :data:`sys.platlibdir`): Third-party modules"
+"``/usr/lib/pythonX.Y/site-packages/`` (always use ``lib``, not :data:`sys."
+"platlibdir`): Third-party modules"
 msgstr ""
+"``/usr/lib/pythonX.Y/site-packages/`` (verwende immer ``lib``, nicht :data:"
+"`sys.platlibdir`): Module von Drittanbietern"
 
 #: ../../library/sys.rst:1626
 msgid ""
 "``/usr/lib64/pythonX.Y/site-packages/``: C extension modules of third-party "
 "packages"
 msgstr ""
+"``/usr/lib64/pythonX.Y/site-packages/``: C-Erweiterungsmodule von Paketen "
+"von Drittanbietern"
 
 #: ../../library/sys.rst:1634
 msgid ""
@@ -2096,6 +2889,11 @@ msgid ""
 "to the :program:`configure` script.  See :ref:`installation_paths` for "
 "derived paths."
 msgstr ""
+"Eine Zeichenkette mit dem installationsspezifischen Verzeichnispräfix, in "
+"dem die plattformunabhängigen Python-Dateien installiert sind. Unter Unix "
+"ist der Standard :file:`/usr/local`. Das lässt sich beim Build mit dem "
+"Argument :option:`--prefix` für das Skript :program:`configure` setzen. "
+"Abgeleitete Pfade siehe :ref:`installation_paths`."
 
 #: ../../library/sys.rst:1642
 msgid ""
@@ -2104,6 +2902,10 @@ msgid ""
 "will still be available, via :data:`base_prefix`. Refer to :ref:`sys-path-"
 "init-virtual-environments` for more information."
 msgstr ""
+"Ist eine :ref:`virtuelle Umgebung <venv-def>` aktiv, zeigt dieses :data:"
+"`prefix` auf die virtuelle Umgebung. Der Wert für die Python-Installation "
+"ist weiterhin über :data:`base_prefix` verfügbar. Weitere Informationen "
+"siehe :ref:`sys-path-init-virtual-environments`."
 
 #: ../../library/sys.rst:1666
 msgid ""
@@ -2114,6 +2916,13 @@ msgid ""
 "time the interpreter prepares to read a new interactive command; this can be "
 "used to implement a dynamic prompt."
 msgstr ""
+"Zeichenketten, die die primäre und die sekundäre Eingabeaufforderung des "
+"Interpreters angeben. Sie sind nur definiert, wenn sich der Interpreter im "
+"interaktiven Modus befindet. Ihre Anfangswerte sind in diesem Fall ``'>>> "
+"'`` und ``'... '``. Wird einer der beiden Variablen ein Nicht-Zeichenketten-"
+"Objekt zugewiesen, wird sein :func:`str` jedes Mal neu ausgewertet, wenn der "
+"Interpreter einen neuen interaktiven Befehl zu lesen vorbereitet. Das lässt "
+"sich verwenden, um eine dynamische Eingabeaufforderung zu implementieren."
 
 #: ../../library/sys.rst:1676
 msgid ""
@@ -2122,16 +2931,27 @@ msgid ""
 "enable a lazy resolving of symbols when importing a module, if called as "
 "``sys.setdlopenflags(0)``.  To share symbols across extension modules, call "
 "as ``sys.setdlopenflags(os.RTLD_GLOBAL)``.  Symbolic names for the flag "
-"values can be found in the :mod:`os` module (:samp:`RTLD_{xxx}` constants, "
-"e.g. :const:`os.RTLD_LAZY`)."
+"values can be found in the :mod:`os` module (:samp:`RTLD_{xxx}` constants, e."
+"g. :const:`os.RTLD_LAZY`)."
 msgstr ""
+"Setzt die Flags, die der Interpreter für Aufrufe von :c:func:`dlopen` "
+"verwendet, etwa wenn der Interpreter Erweiterungsmodule lädt. Unter anderem "
+"aktiviert das eine verzögerte Auflösung von Symbolen beim Importieren eines "
+"Moduls, wenn es als ``sys.setdlopenflags(0)`` aufgerufen wird. Um Symbole "
+"über Erweiterungsmodule hinweg zu teilen, rufe es als ``sys."
+"setdlopenflags(os.RTLD_GLOBAL)`` auf. Symbolische Namen für die Flag-Werte "
+"stehen im Modul :mod:`os` (Konstanten :samp:`RTLD_{xxx}`, z. B. :const:`os."
+"RTLD_LAZY`)."
 
 #: ../../library/sys.rst:1688
 msgid ""
 "Set the :ref:`integer string conversion length limitation "
-"<int_max_str_digits>` used by this interpreter. See "
-"also :func:`get_int_max_str_digits`."
+"<int_max_str_digits>` used by this interpreter. See also :func:"
+"`get_int_max_str_digits`."
 msgstr ""
+"Setzt die von diesem Interpreter verwendete :ref:`Längenbegrenzung für die "
+"Umwandlung von ganzen Zahlen in Zeichenketten <int_max_str_digits>`. Siehe "
+"auch :func:`get_int_max_str_digits`."
 
 #: ../../library/sys.rst:1700
 msgid ""
@@ -2147,13 +2967,29 @@ msgid ""
 "Also, its return value is not used, so it can simply return ``None``.  Error "
 "in the profile function will cause itself unset."
 msgstr ""
+"Setzt die Profilfunktion des Systems, mit der sich ein Python-Quellcode-"
+"Profiler in Python implementieren lässt. Weitere Informationen zum Python-"
+"Profiler siehe Kapitel :ref:`profile`. Die Profilfunktion des Systems wird "
+"ähnlich aufgerufen wie die Trace-Funktion des Systems (siehe :func:"
+"`settrace`), aber mit anderen Ereignissen. Sie wird zum Beispiel nicht für "
+"jede ausgeführte Codezeile aufgerufen (nur bei Aufruf und Rückkehr, wobei "
+"das Rückkehr-Ereignis auch dann gemeldet wird, wenn eine Ausnahme gesetzt "
+"wurde). Die Funktion ist Thread-spezifisch, aber der Profiler kann "
+"Kontextwechsel zwischen Threads nicht erkennen, daher ist es nicht sinnvoll, "
+"sie bei mehreren Threads zu verwenden. Außerdem wird ihr Rückgabewert nicht "
+"verwendet, sie kann also einfach ``None`` zurückgeben. Ein Fehler in der "
+"Profilfunktion führt dazu, dass sie sich selbst zurücksetzt."
 
 #: ../../library/sys.rst:1712
 msgid ""
-"The same tracing mechanism is used for :func:`!setprofile` "
-"as :func:`settrace`. To trace calls with :func:`!setprofile` inside a "
-"tracing function (e.g. in a debugger breakpoint), see :func:`call_tracing`."
+"The same tracing mechanism is used for :func:`!setprofile` as :func:"
+"`settrace`. To trace calls with :func:`!setprofile` inside a tracing "
+"function (e.g. in a debugger breakpoint), see :func:`call_tracing`."
 msgstr ""
+"Für :func:`!setprofile` wird derselbe Tracing-Mechanismus verwendet wie für :"
+"func:`settrace`. Um Aufrufe mit :func:`!setprofile` innerhalb einer Trace-"
+"Funktion zu verfolgen (z. B. an einem Debugger-Haltepunkt), siehe :func:"
+"`call_tracing`."
 
 #: ../../library/sys.rst:1716
 msgid ""
@@ -2162,24 +2998,30 @@ msgid ""
 "``'return'``, ``'c_call'``, ``'c_return'``, or ``'c_exception'``. *arg* "
 "depends on the event type."
 msgstr ""
+"Profilfunktionen sollten drei Argumente haben: *frame*, *event* und *arg*. "
+"*frame* ist der aktuelle Stack-Frame. *event* ist eine Zeichenkette: "
+"``'call'``, ``'return'``, ``'c_call'``, ``'c_return'`` oder "
+"``'c_exception'``. *arg* hängt vom Ereignistyp ab."
 
 #: ../../library/sys.rst:1721 ../../library/sys.rst:1808
 msgid "The events have the following meaning:"
-msgstr ""
+msgstr "Die Ereignisse haben die folgende Bedeutung:"
 
 #: ../../library/sys.rst:1723 ../../library/sys.rst:1810
 msgid "``'call'``"
-msgstr ""
+msgstr "``'call'``"
 
 #: ../../library/sys.rst:1724
 msgid ""
 "A function is called (or some other code block entered).  The profile "
 "function is called; *arg* is ``None``."
 msgstr ""
+"Eine Funktion wird aufgerufen (oder ein anderer Codeblock betreten). Die "
+"Profilfunktion wird aufgerufen, *arg* ist ``None``."
 
 #: ../../library/sys.rst:1727 ../../library/sys.rst:1825
 msgid "``'return'``"
-msgstr ""
+msgstr "``'return'``"
 
 #: ../../library/sys.rst:1728
 msgid ""
@@ -2187,38 +3029,47 @@ msgid ""
 "is called; *arg* is the value that will be returned, or ``None`` if the "
 "event is caused by an exception being raised."
 msgstr ""
+"Eine Funktion (oder ein anderer Codeblock) kehrt gleich zurück. Die "
+"Profilfunktion wird aufgerufen, *arg* ist der Wert, der zurückgegeben wird, "
+"oder ``None``, wenn das Ereignis durch eine ausgelöste Ausnahme verursacht "
+"wird."
 
 #: ../../library/sys.rst:1732
 msgid "``'c_call'``"
-msgstr ""
+msgstr "``'c_call'``"
 
 #: ../../library/sys.rst:1733
 msgid ""
 "A C function is about to be called.  This may be an extension function or a "
 "built-in.  *arg* is the C function object."
 msgstr ""
+"Eine C-Funktion wird gleich aufgerufen. Das kann eine Erweiterungsfunktion "
+"oder eine integrierte Funktion sein. *arg* ist das C-Funktionsobjekt."
 
 #: ../../library/sys.rst:1736
 msgid "``'c_return'``"
-msgstr ""
+msgstr "``'c_return'``"
 
 #: ../../library/sys.rst:1737
 msgid "A C function has returned. *arg* is the C function object."
-msgstr ""
+msgstr "Eine C-Funktion ist zurückgekehrt. *arg* ist das C-Funktionsobjekt."
 
 #: ../../library/sys.rst:1739
 msgid "``'c_exception'``"
-msgstr ""
+msgstr "``'c_exception'``"
 
 #: ../../library/sys.rst:1740
 msgid "A C function has raised an exception.  *arg* is the C function object."
 msgstr ""
+"Eine C-Funktion hat eine Ausnahme ausgelöst. *arg* ist das C-Funktionsobjekt."
 
 #: ../../library/sys.rst:1742
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``sys.setprofile`` with no "
 "arguments."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys.setprofile`` ohne "
+"Argumente aus."
 
 #: ../../library/sys.rst:1747
 msgid ""
@@ -2226,6 +3077,9 @@ msgid ""
 "limit prevents infinite recursion from causing an overflow of the C stack "
 "and crashing Python."
 msgstr ""
+"Setzt die maximale Tiefe des Interpreter-Stacks von Python auf *limit*. "
+"Dieses Limit verhindert, dass unendliche Rekursion einen Überlauf des C-"
+"Stacks verursacht und Python zum Absturz bringt."
 
 #: ../../library/sys.rst:1751
 msgid ""
@@ -2234,18 +3088,27 @@ msgid ""
 "platform that supports a higher limit.  This should be done with care, "
 "because a too-high limit can lead to a crash."
 msgstr ""
+"Das höchstmögliche Limit hängt von der Plattform ab. Ein Benutzer muss das "
+"Limit möglicherweise höher setzen, wenn er ein Programm hat, das tiefe "
+"Rekursion erfordert, und eine Plattform, die ein höheres Limit unterstützt. "
+"Das sollte mit Vorsicht geschehen, da ein zu hohes Limit zu einem Absturz "
+"führen kann."
 
 #: ../../library/sys.rst:1756
 msgid ""
-"If the new limit is too low at the current recursion depth, "
-"a :exc:`RecursionError` exception is raised."
+"If the new limit is too low at the current recursion depth, a :exc:"
+"`RecursionError` exception is raised."
 msgstr ""
+"Ist das neue Limit bei der aktuellen Rekursionstiefe zu niedrig, wird eine :"
+"exc:`RecursionError`-Ausnahme ausgelöst."
 
 #: ../../library/sys.rst:1759
 msgid ""
 "A :exc:`RecursionError` exception is now raised if the new limit is too low "
 "at the current recursion depth."
 msgstr ""
+"Eine :exc:`RecursionError`-Ausnahme wird jetzt ausgelöst, wenn das neue "
+"Limit bei der aktuellen Rekursionstiefe zu niedrig ist."
 
 #: ../../library/sys.rst:1766
 msgid ""
@@ -2257,15 +3120,27 @@ msgid ""
 "the operating system's decision.  The interpreter doesn't have its own "
 "scheduler."
 msgstr ""
+"Setzt das Thread-Wechselintervall des Interpreters (in Sekunden). Dieser "
+"Fließkommawert bestimmt die ideale Dauer der „Zeitscheiben“, die "
+"gleichzeitig laufenden Python-Threads zugewiesen werden. Beachte, dass der "
+"tatsächliche Wert höher sein kann, besonders wenn lang laufende interne "
+"Funktionen oder Methoden verwendet werden. Außerdem entscheidet das "
+"Betriebssystem, welcher Thread am Ende des Intervalls eingeplant wird. Der "
+"Interpreter hat keinen eigenen Scheduler."
 
 #: ../../library/sys.rst:1783
 msgid ""
 "Set the system's trace function, which allows you to implement a Python "
 "source code debugger in Python.  The function is thread-specific; for a "
 "debugger to support multiple threads, it must register a trace function "
-"using :func:`settrace` for each thread being debugged or "
-"use :func:`threading.settrace`."
+"using :func:`settrace` for each thread being debugged or use :func:"
+"`threading.settrace`."
 msgstr ""
+"Setzt die Trace-Funktion des Systems, mit der sich ein Python-Quellcode-"
+"Debugger in Python implementieren lässt. Die Funktion ist Thread-spezifisch. "
+"Damit ein Debugger mehrere Threads unterstützt, muss er für jeden zu "
+"debuggenden Thread mit :func:`settrace` eine Trace-Funktion registrieren "
+"oder :func:`threading.settrace` verwenden."
 
 #: ../../library/sys.rst:1788
 msgid ""
@@ -2274,6 +3149,10 @@ msgid ""
 "string: ``'call'``, ``'line'``, ``'return'``, ``'exception'`` or "
 "``'opcode'``.  *arg* depends on the event type."
 msgstr ""
+"Trace-Funktionen sollten drei Argumente haben: *frame*, *event* und *arg*. "
+"*frame* ist der :ref:`aktuelle Stack-Frame <frame-objects>`. *event* ist "
+"eine Zeichenkette: ``'call'``, ``'line'``, ``'return'``, ``'exception'`` "
+"oder ``'opcode'``. *arg* hängt vom Ereignistyp ab."
 
 #: ../../library/sys.rst:1793
 msgid ""
@@ -2282,24 +3161,37 @@ msgid ""
 "function to be used for the new scope, or ``None`` if the scope shouldn't be "
 "traced."
 msgstr ""
+"Die Trace-Funktion wird (mit *event* gleich ``'call'``) immer dann "
+"aufgerufen, wenn ein neuer lokaler Geltungsbereich betreten wird. Sie sollte "
+"eine Referenz auf eine lokale Trace-Funktion zurückgeben, die für den neuen "
+"Geltungsbereich verwendet wird, oder ``None``, wenn der Geltungsbereich "
+"nicht verfolgt werden soll."
 
 #: ../../library/sys.rst:1798
 msgid ""
 "The local trace function should return a reference to itself, or to another "
 "function which would then be used as the local trace function for the scope."
 msgstr ""
+"Die lokale Trace-Funktion sollte eine Referenz auf sich selbst oder auf eine "
+"andere Funktion zurückgeben, die dann als lokale Trace-Funktion für den "
+"Geltungsbereich verwendet wird."
 
 #: ../../library/sys.rst:1801
 msgid ""
 "If there is any error occurred in the trace function, it will be unset, just "
 "like ``settrace(None)`` is called."
 msgstr ""
+"Tritt in der Trace-Funktion ein Fehler auf, wird sie zurückgesetzt, als "
+"würde ``settrace(None)`` aufgerufen."
 
 #: ../../library/sys.rst:1805
 msgid ""
 "Tracing is disabled while calling the trace function (e.g. a function set "
 "by :func:`!settrace`). For recursive tracing see :func:`call_tracing`."
 msgstr ""
+"Das Tracing ist deaktiviert, während die Trace-Funktion aufgerufen wird (z. "
+"B. eine mit :func:`!settrace` gesetzte Funktion). Für rekursives Tracing "
+"siehe :func:`call_tracing`."
 
 #: ../../library/sys.rst:1811
 msgid ""
@@ -2307,21 +3199,30 @@ msgid ""
 "function is called; *arg* is ``None``; the return value specifies the local "
 "trace function."
 msgstr ""
+"Eine Funktion wird aufgerufen (oder ein anderer Codeblock betreten). Die "
+"globale Trace-Funktion wird aufgerufen, *arg* ist ``None``, und der "
+"Rückgabewert gibt die lokale Trace-Funktion an."
 
 #: ../../library/sys.rst:1815
 msgid "``'line'``"
-msgstr ""
+msgstr "``'line'``"
 
 #: ../../library/sys.rst:1816
 msgid ""
 "The interpreter is about to execute a new line of code or re-execute the "
 "condition of a loop.  The local trace function is called; *arg* is ``None``; "
-"the return value specifies the new local trace function.  "
-"See :source:`InternalDocs/code_objects.md` for a detailed explanation of how "
-"this works. Per-line events may be disabled for a frame by "
-"setting :attr:`~frame.f_trace_lines` to :const:`False` on that :ref:`frame "
-"<frame-objects>`."
+"the return value specifies the new local trace function.  See :source:"
+"`InternalDocs/code_objects.md` for a detailed explanation of how this works. "
+"Per-line events may be disabled for a frame by setting :attr:`~frame."
+"f_trace_lines` to :const:`False` on that :ref:`frame <frame-objects>`."
 msgstr ""
+"Der Interpreter führt gleich eine neue Codezeile aus oder führt die "
+"Bedingung einer Schleife erneut aus. Die lokale Trace-Funktion wird "
+"aufgerufen, *arg* ist ``None``, und der Rückgabewert gibt die neue lokale "
+"Trace-Funktion an. Eine ausführliche Erklärung, wie das funktioniert, siehe :"
+"source:`InternalDocs/code_objects.md`. Ereignisse pro Zeile lassen sich für "
+"einen Frame deaktivieren, indem :attr:`~frame.f_trace_lines` auf diesem :ref:"
+"`Frame <frame-objects>` auf :const:`False` gesetzt wird."
 
 #: ../../library/sys.rst:1826
 msgid ""
@@ -2330,10 +3231,14 @@ msgid ""
 "the event is caused by an exception being raised.  The trace function's "
 "return value is ignored."
 msgstr ""
+"Eine Funktion (oder ein anderer Codeblock) kehrt gleich zurück. Die lokale "
+"Trace-Funktion wird aufgerufen, *arg* ist der Wert, der zurückgegeben wird, "
+"oder ``None``, wenn das Ereignis durch eine ausgelöste Ausnahme verursacht "
+"wird. Der Rückgabewert der Trace-Funktion wird ignoriert."
 
 #: ../../library/sys.rst:1831
 msgid "``'exception'``"
-msgstr ""
+msgstr "``'exception'``"
 
 #: ../../library/sys.rst:1832
 msgid ""
@@ -2341,26 +3246,37 @@ msgid ""
 "tuple ``(exception, value, traceback)``; the return value specifies the new "
 "local trace function."
 msgstr ""
+"Eine Ausnahme ist aufgetreten. Die lokale Trace-Funktion wird aufgerufen, "
+"*arg* ist ein Tupel ``(exception, value, traceback)``, und der Rückgabewert "
+"gibt die neue lokale Trace-Funktion an."
 
 #: ../../library/sys.rst:1836
 msgid "``'opcode'``"
-msgstr ""
+msgstr "``'opcode'``"
 
 #: ../../library/sys.rst:1837
 msgid ""
 "The interpreter is about to execute a new opcode (see :mod:`dis` for opcode "
 "details).  The local trace function is called; *arg* is ``None``; the return "
 "value specifies the new local trace function. Per-opcode events are not "
-"emitted by default: they must be explicitly requested by "
-"setting :attr:`~frame.f_trace_opcodes` to :const:`True` on the :ref:`frame "
-"<frame-objects>`."
+"emitted by default: they must be explicitly requested by setting :attr:"
+"`~frame.f_trace_opcodes` to :const:`True` on the :ref:`frame <frame-"
+"objects>`."
 msgstr ""
+"Der Interpreter führt gleich einen neuen Opcode aus (Einzelheiten zu Opcodes "
+"siehe :mod:`dis`). Die lokale Trace-Funktion wird aufgerufen, *arg* ist "
+"``None``, und der Rückgabewert gibt die neue lokale Trace-Funktion an. "
+"Ereignisse pro Opcode werden standardmäßig nicht ausgegeben: Sie müssen "
+"ausdrücklich angefordert werden, indem :attr:`~frame.f_trace_opcodes` auf "
+"dem :ref:`Frame <frame-objects>` auf :const:`True` gesetzt wird."
 
 #: ../../library/sys.rst:1844
 msgid ""
 "Note that as an exception is propagated down the chain of callers, an "
 "``'exception'`` event is generated at each level."
 msgstr ""
+"Beachte: Wird eine Ausnahme die Kette der Aufrufer hinunter weitergegeben, "
+"wird auf jeder Ebene ein Ereignis ``'exception'`` erzeugt."
 
 #: ../../library/sys.rst:1847
 msgid ""
@@ -2369,22 +3285,34 @@ msgid ""
 "it being set indirectly via the return value from an already installed trace "
 "function. This is also required for activating the trace function on the "
 "current frame, which :func:`settrace` doesn't do. Note that in order for "
-"this to work, a global tracing function must have been installed "
-"with :func:`settrace` in order to enable the runtime tracing machinery, but "
-"it doesn't need to be the same tracing function (e.g. it could be a low "
-"overhead tracing function that simply returns ``None`` to disable itself "
-"immediately on each frame)."
+"this to work, a global tracing function must have been installed with :func:"
+"`settrace` in order to enable the runtime tracing machinery, but it doesn't "
+"need to be the same tracing function (e.g. it could be a low overhead "
+"tracing function that simply returns ``None`` to disable itself immediately "
+"on each frame)."
 msgstr ""
+"Für eine feiner abgestufte Verwendung ist es möglich, eine Trace-Funktion "
+"durch ausdrückliche Zuweisung ``frame.f_trace = tracefunc`` zu setzen, statt "
+"sich darauf zu verlassen, dass sie indirekt über den Rückgabewert einer "
+"bereits installierten Trace-Funktion gesetzt wird. Das ist auch nötig, um "
+"die Trace-Funktion auf dem aktuellen Frame zu aktivieren, was :func:"
+"`settrace` nicht tut. Beachte, dass dafür eine globale Trace-Funktion mit :"
+"func:`settrace` installiert worden sein muss, um die Tracing-Maschinerie zur "
+"Laufzeit zu aktivieren, es muss aber nicht dieselbe Trace-Funktion sein (z. "
+"B. könnte es eine Trace-Funktion mit geringem Overhead sein, die einfach "
+"``None`` zurückgibt, um sich bei jedem Frame sofort selbst zu deaktivieren)."
 
 #: ../../library/sys.rst:1858
 msgid "For more information on code and frame objects, refer to :ref:`types`."
-msgstr ""
+msgstr "Weitere Informationen zu Code- und Frame-Objekten siehe :ref:`types`."
 
 #: ../../library/sys.rst:1860
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``sys.settrace`` with no "
 "arguments."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys.settrace`` ohne Argumente "
+"aus."
 
 #: ../../library/sys.rst:1864
 msgid ""
@@ -2393,47 +3321,69 @@ msgid ""
 "implementation platform, rather than part of the language definition, and "
 "thus may not be available in all Python implementations."
 msgstr ""
+"Die Funktion :func:`settrace` ist nur zur Implementierung von Debuggern, "
+"Profilern, Coverage-Werkzeugen und Ähnlichem gedacht. Ihr Verhalten ist Teil "
+"der Implementierungsplattform und nicht Teil der Sprachdefinition und "
+"möglicherweise daher nicht in allen Python-Implementierungen verfügbar."
 
 #: ../../library/sys.rst:1871
 msgid ""
-"``'opcode'`` event type added; :attr:`~frame.f_trace_lines` "
-"and :attr:`~frame.f_trace_opcodes` attributes added to frames"
+"``'opcode'`` event type added; :attr:`~frame.f_trace_lines` and :attr:"
+"`~frame.f_trace_opcodes` attributes added to frames"
 msgstr ""
+"Der Ereignistyp ``'opcode'`` wurde hinzugefügt, und die Attribute :attr:"
+"`~frame.f_trace_lines` und :attr:`~frame.f_trace_opcodes` wurden zu Frames "
+"hinzugefügt"
 
 #: ../../library/sys.rst:1876
 msgid ""
-"Accepts two optional keyword arguments which are callables that accept "
-"an :term:`asynchronous generator iterator` as an argument. The *firstiter* "
+"Accepts two optional keyword arguments which are callables that accept an :"
+"term:`asynchronous generator iterator` as an argument. The *firstiter* "
 "callable will be called when an asynchronous generator is iterated for the "
 "first time. The *finalizer* will be called when an asynchronous generator is "
 "about to be garbage collected."
 msgstr ""
+"Akzeptiert zwei optionale Schlüsselwortargumente, die Callables sind, die "
+"einen :term:`asynchronen Generator-Iterator <asynchronous generator "
+"iterator>` als Argument akzeptieren. Das Callable *firstiter* wird "
+"aufgerufen, wenn ein asynchroner Generator zum ersten Mal iteriert wird. Der "
+"*finalizer* wird aufgerufen, wenn ein asynchroner Generator gleich vom "
+"Garbage Collector eingesammelt wird."
 
 #: ../../library/sys.rst:1882
 msgid ""
-"Raises an :ref:`auditing event <auditing>` "
-"``sys.set_asyncgen_hooks_firstiter`` with no arguments."
+"Raises an :ref:`auditing event <auditing>` ``sys."
+"set_asyncgen_hooks_firstiter`` with no arguments."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys."
+"set_asyncgen_hooks_firstiter`` ohne Argumente aus."
 
 #: ../../library/sys.rst:1884
 msgid ""
-"Raises an :ref:`auditing event <auditing>` "
-"``sys.set_asyncgen_hooks_finalizer`` with no arguments."
+"Raises an :ref:`auditing event <auditing>` ``sys."
+"set_asyncgen_hooks_finalizer`` with no arguments."
 msgstr ""
+"Löst ein :ref:`Auditing-Ereignis <auditing>` ``sys."
+"set_asyncgen_hooks_finalizer`` ohne Argumente aus."
 
 #: ../../library/sys.rst:1886
 msgid ""
 "Two auditing events are raised because the underlying API consists of two "
 "calls, each of which must raise its own event."
 msgstr ""
+"Es werden zwei Auditing-Ereignisse ausgelöst, weil die zugrunde liegende API "
+"aus zwei Aufrufen besteht, von denen jeder sein eigenes Ereignis auslösen "
+"muss."
 
 #: ../../library/sys.rst:1889
 msgid ""
 "See :pep:`525` for more details, and for a reference example of a "
-"*finalizer* method see the implementation of "
-"``asyncio.BaseEventLoop._asyncgen_finalizer_hook`` in :source:`Lib/asyncio/"
-"base_events.py`"
+"*finalizer* method see the implementation of ``asyncio.BaseEventLoop."
+"_asyncgen_finalizer_hook`` in :source:`Lib/asyncio/base_events.py`"
 msgstr ""
+"Weitere Einzelheiten siehe :pep:`525`, und ein Referenzbeispiel für eine "
+"*finalizer*-Methode steht in der Implementierung von ``asyncio.BaseEventLoop."
+"_asyncgen_finalizer_hook`` in :source:`Lib/asyncio/base_events.py`"
 
 #: ../../library/sys.rst:1901
 msgid ""
@@ -2443,52 +3393,66 @@ msgid ""
 "the coroutine object was created, with the most recent call first. When "
 "disabled, ``cr_origin`` will be ``None``."
 msgstr ""
+"Erlaubt es, die Ursprungsverfolgung von Coroutinen zu aktivieren oder zu "
+"deaktivieren. Ist sie aktiviert, enthält das Attribut ``cr_origin`` von "
+"Coroutinen-Objekten ein Tupel von Tupeln (Dateiname, Zeilennummer, "
+"Funktionsname), die den Traceback beschreiben, in dem das Coroutinen-Objekt "
+"erzeugt wurde, mit dem jüngsten Aufruf zuerst. Ist sie deaktiviert, ist "
+"``cr_origin`` gleich ``None``."
 
 #: ../../library/sys.rst:1908
 msgid ""
 "To enable, pass a *depth* value greater than zero; this sets the number of "
 "frames whose information will be captured. To disable, set *depth* to zero."
 msgstr ""
+"Um sie zu aktivieren, übergib einen Wert *depth* größer als null. Das legt "
+"die Anzahl der Frames fest, deren Informationen erfasst werden. Um sie zu "
+"deaktivieren, setze *depth* auf null."
 
 #: ../../library/sys.rst:1912
 msgid "This setting is thread-specific."
-msgstr ""
+msgstr "Diese Einstellung ist Thread-spezifisch."
 
 #: ../../library/sys.rst:1922
 msgid ""
 "Activate the stack profiler trampoline *backend*. The only supported backend "
 "is ``\"perf\"``."
 msgstr ""
+"Aktiviert das *backend* des Trampolins des Stack-Profilers. Das einzige "
+"unterstützte Backend ist ``\"perf\"``."
 
 #: ../../library/sys.rst:1925
 msgid "Stack trampolines cannot be activated if the JIT is active."
-msgstr ""
+msgstr "Stack-Trampoline lassen sich nicht aktivieren, wenn der JIT aktiv ist."
 
 #: ../../library/sys.rst:1933
 msgid ":ref:`perf_profiling`"
-msgstr ""
+msgstr ":ref:`perf_profiling`"
 
 #: ../../library/sys.rst:1934
 msgid "https://perf.wiki.kernel.org"
-msgstr ""
+msgstr "https://perf.wiki.kernel.org"
 
 #: ../../library/sys.rst:1938
 msgid "Deactivate the current stack profiler trampoline backend."
-msgstr ""
+msgstr "Deaktiviert das aktuelle Backend des Trampolins des Stack-Profilers."
 
 #: ../../library/sys.rst:1940
 msgid "If no stack profiler is activated, this function has no effect."
-msgstr ""
+msgstr "Ist kein Stack-Profiler aktiviert, hat diese Funktion keine Wirkung."
 
 #: ../../library/sys.rst:1948
 msgid "Return ``True`` if a stack profiler trampoline is active."
 msgstr ""
+"Gibt ``True`` zurück, wenn ein Trampolin des Stack-Profilers aktiv ist."
 
 #: ../../library/sys.rst:1957
 msgid ""
 "Executes *script*, a file containing Python code in the remote process with "
 "the given *pid*."
 msgstr ""
+"Führt *script*, eine Datei mit Python-Code, im entfernten Prozess mit der "
+"angegebenen *pid* aus."
 
 #: ../../library/sys.rst:1960
 msgid ""
@@ -2499,6 +3463,12 @@ msgid ""
 "still exists whenever the remote process tries to read it and that it hasn't "
 "been overwritten."
 msgstr ""
+"Diese Funktion kehrt sofort zurück, und der Code wird beim nächsten "
+"verfügbaren Zeitpunkt vom Haupt-Thread des Zielprozesses ausgeführt, ähnlich "
+"wie Signale behandelt werden. Es gibt keine Schnittstelle, um festzustellen, "
+"wann der Code ausgeführt wurde. Der Aufrufer ist dafür verantwortlich "
+"sicherzustellen, dass die Datei noch existiert, wann immer der entfernte "
+"Prozess versucht, sie zu lesen, und dass sie nicht überschrieben wurde."
 
 #: ../../library/sys.rst:1967
 msgid ""
@@ -2507,20 +3477,31 @@ msgid ""
 "interpreter is pre-release (alpha, beta, or release candidate) then the "
 "local and remote interpreters must be the same exact version."
 msgstr ""
+"Der entfernte Prozess muss einen CPython-Interpreter mit derselben Haupt- "
+"und Nebenversion wie der lokale Prozess ausführen. Ist entweder der lokale "
+"oder der entfernte Interpreter eine Vorabversion (Alpha, Beta oder Release "
+"Candidate), müssen der lokale und der entfernte Interpreter genau dieselbe "
+"Version haben."
 
 #: ../../library/sys.rst:1972
 msgid ""
 "See :ref:`remote-debugging` for more information about the remote debugging "
 "mechanism."
 msgstr ""
+"Weitere Informationen zum Mechanismus des Remote-Debuggings siehe :ref:"
+"`remote-debugging`."
 
 #: ../../library/sys.rst:1975 ../../library/sys.rst:1977
 msgid ""
 "When the code is executed in the remote process, an :ref:`auditing event "
 "<auditing>` ``sys.remote_exec`` is raised with the *pid* and the path to the "
-"script file. This event is raised in the process that "
-"called :func:`sys.remote_exec`."
+"script file. This event is raised in the process that called :func:`sys."
+"remote_exec`."
 msgstr ""
+"Wird der Code im entfernten Prozess ausgeführt, wird ein :ref:`Auditing-"
+"Ereignis <auditing>` ``sys.remote_exec`` mit der *pid* und dem Pfad zur "
+"Skriptdatei ausgelöst. Dieses Ereignis wird in dem Prozess ausgelöst, der :"
+"func:`sys.remote_exec` aufgerufen hat."
 
 #: ../../library/sys.rst:1982 ../../library/sys.rst:1984
 msgid ""
@@ -2529,28 +3510,39 @@ msgid ""
 "the remote process. This event is raised in the remote process, not the one "
 "that called :func:`sys.remote_exec`."
 msgstr ""
+"Wird das Skript im entfernten Prozess ausgeführt, wird ein :ref:`Auditing-"
+"Ereignis <auditing>` ``cpython.remote_debugger_script`` mit dem Pfad im "
+"entfernten Prozess ausgelöst. Dieses Ereignis wird im entfernten Prozess "
+"ausgelöst, nicht in dem, der :func:`sys.remote_exec` aufgerufen hat."
 
 #: ../../library/sys.rst:1992
 msgid "See :pep:`768` for more details."
-msgstr ""
+msgstr "Weitere Einzelheiten siehe :pep:`768`."
 
 #: ../../library/sys.rst:1998
 msgid ""
 "Changes the :term:`filesystem encoding and error handler` to 'mbcs' and "
 "'replace' respectively, for consistency with versions of Python prior to 3.6."
 msgstr ""
+"Ändert die :term:`Dateisystemkodierung und den Fehlerbehandler <filesystem "
+"encoding and error handler>` zu „mbcs“ beziehungsweise „replace“, aus "
+"Konsistenz mit Python-Versionen vor 3.6."
 
 #: ../../library/sys.rst:2002
 msgid ""
 "This is equivalent to defining the :envvar:`PYTHONLEGACYWINDOWSFSENCODING` "
 "environment variable before launching Python."
 msgstr ""
+"Das ist äquivalent dazu, die Umgebungsvariable :envvar:"
+"`PYTHONLEGACYWINDOWSFSENCODING` vor dem Starten von Python zu definieren."
 
 #: ../../library/sys.rst:2005
 msgid ""
-"See also :func:`sys.getfilesystemencoding` "
-"and :func:`sys.getfilesystemencodeerrors`."
+"See also :func:`sys.getfilesystemencoding` and :func:`sys."
+"getfilesystemencodeerrors`."
 msgstr ""
+"Siehe auch :func:`sys.getfilesystemencoding` und :func:`sys."
+"getfilesystemencodeerrors`."
 
 #: ../../library/sys.rst:2011
 msgid ""
@@ -2558,49 +3550,66 @@ msgid ""
 "old fsencoding or paths encoded by the old fsencoding may be cached "
 "somewhere. Use :envvar:`PYTHONLEGACYWINDOWSFSENCODING` instead."
 msgstr ""
+"Das Ändern der Dateisystemkodierung nach dem Start von Python ist riskant, "
+"weil die alte fsencoding oder mit der alten fsencoding kodierte Pfade "
+"möglicherweise irgendwo zwischengespeichert sind. Verwende stattdessen :"
+"envvar:`PYTHONLEGACYWINDOWSFSENCODING`."
 
 #: ../../library/sys.rst:2015
 msgid "See :pep:`529` for more details."
-msgstr ""
+msgstr "Mehr dazu unter :pep:`529`."
 
 #: ../../library/sys.rst:2018
 msgid "Use :envvar:`PYTHONLEGACYWINDOWSFSENCODING` instead."
-msgstr ""
+msgstr "Verwende stattdessen :envvar:`PYTHONLEGACYWINDOWSFSENCODING`."
 
 #: ../../library/sys.rst:2025
 msgid ""
 ":term:`File objects <file object>` used by the interpreter for standard "
 "input, output and errors:"
 msgstr ""
+":term:`Dateiobjekte <file object>`, die der Interpreter für Standardeingabe, "
+"Standardausgabe und Standardfehlerausgabe verwendet:"
 
 #: ../../library/sys.rst:2028
 msgid ""
-"``stdin`` is used for all interactive input (including calls "
-"to :func:`input`);"
+"``stdin`` is used for all interactive input (including calls to :func:"
+"`input`);"
 msgstr ""
+"``stdin`` wird für alle interaktiven Eingaben verwendet (einschließlich "
+"Aufrufen von :func:`input`)."
 
 #: ../../library/sys.rst:2030
 msgid ""
 "``stdout`` is used for the output of :func:`print` and :term:`expression` "
 "statements and for the prompts of :func:`input`;"
 msgstr ""
+"``stdout`` wird für die Ausgabe von :func:`print` und von :term:`Ausdrucks "
+"<expression>`-Anweisungen und für die Eingabeaufforderungen von :func:"
+"`input` verwendet."
 
 #: ../../library/sys.rst:2032
 msgid "The interpreter's own prompts and its error messages go to ``stderr``."
 msgstr ""
+"Die eigenen Eingabeaufforderungen des Interpreters und seine Fehlermeldungen "
+"gehen an ``stderr``."
 
 #: ../../library/sys.rst:2034
 msgid ""
 "These streams are regular :term:`text files <text file>` like those returned "
 "by the :func:`open` function.  Their parameters are chosen as follows:"
 msgstr ""
+"Diese Datenströme sind reguläre :term:`Textdateien <text file>` wie die von "
+"der Funktion :func:`open` zurückgegebenen. Ihre Parameter werden wie folgt "
+"gewählt:"
 
 #: ../../library/sys.rst:2038
 msgid ""
-"The encoding and error handling are initialized "
-"from :c:member:`PyConfig.stdio_encoding` "
-"and :c:member:`PyConfig.stdio_errors`."
+"The encoding and error handling are initialized from :c:member:`PyConfig."
+"stdio_encoding` and :c:member:`PyConfig.stdio_errors`."
 msgstr ""
+"Die Kodierung und die Fehlerbehandlung werden aus :c:member:`PyConfig."
+"stdio_encoding` und :c:member:`PyConfig.stdio_errors` initialisiert."
 
 #: ../../library/sys.rst:2041
 msgid ""
@@ -2612,6 +3621,14 @@ msgid ""
 "defaults to the system :term:`locale encoding` if the process is not "
 "initially attached to a console."
 msgstr ""
+"Unter Windows wird UTF-8 für das Konsolengerät verwendet. Nicht "
+"zeichenorientierte Geräte wie Datenträgerdateien und Pipes verwenden die "
+"Kodierung der Systemlokale (d. h. die ANSI-Codepage). Nicht-Konsolen-"
+"Zeichengeräte wie NUL (d. h. wo ``isatty()`` ``True`` zurückgibt) verwenden "
+"beim Start den Wert der Codepages für Konsoleneingabe und -ausgabe, und zwar "
+"für stdin beziehungsweise stdout/stderr. Das ist standardmäßig die :term:"
+"`Lokalkodierung <locale encoding>` des Systems, wenn der Prozess anfangs "
+"nicht an eine Konsole angebunden ist."
 
 #: ../../library/sys.rst:2050
 msgid ""
@@ -2619,30 +3636,46 @@ msgid ""
 "environment variable PYTHONLEGACYWINDOWSSTDIO before starting Python. In "
 "that case, the console codepages are used as for any other character device."
 msgstr ""
+"Das besondere Verhalten der Konsole lässt sich überschreiben, indem vor dem "
+"Starten von Python die Umgebungsvariable PYTHONLEGACYWINDOWSSTDIO gesetzt "
+"wird. In diesem Fall werden die Codepages der Konsole wie bei jedem anderen "
+"Zeichengerät verwendet."
 
 #: ../../library/sys.rst:2055
 msgid ""
-"Under all platforms, you can override the character encoding by setting "
-"the :envvar:`PYTHONIOENCODING` environment variable before starting Python "
-"or by using the new :option:`-X` ``utf8`` command line option "
-"and :envvar:`PYTHONUTF8` environment variable.  However, for the Windows "
-"console, this only applies when :envvar:`PYTHONLEGACYWINDOWSSTDIO` is also "
-"set."
+"Under all platforms, you can override the character encoding by setting the :"
+"envvar:`PYTHONIOENCODING` environment variable before starting Python or by "
+"using the new :option:`-X` ``utf8`` command line option and :envvar:"
+"`PYTHONUTF8` environment variable.  However, for the Windows console, this "
+"only applies when :envvar:`PYTHONLEGACYWINDOWSSTDIO` is also set."
 msgstr ""
+"Auf allen Plattformen kannst du die Zeichenkodierung überschreiben, indem du "
+"vor dem Starten von Python die Umgebungsvariable :envvar:`PYTHONIOENCODING` "
+"setzt oder die neue Befehlszeilenoption :option:`-X` ``utf8`` und die "
+"Umgebungsvariable :envvar:`PYTHONUTF8` verwendest. Bei der Windows-Konsole "
+"gilt das jedoch nur, wenn auch :envvar:`PYTHONLEGACYWINDOWSSTDIO` gesetzt "
+"ist."
 
 #: ../../library/sys.rst:2062
 msgid ""
 "When interactive, the ``stdout`` stream is line-buffered. Otherwise, it is "
 "block-buffered like regular text files.  The ``stderr`` stream is line-"
 "buffered in both cases.  You can make both streams unbuffered by passing "
-"the :option:`-u` command-line option or setting "
-"the :envvar:`PYTHONUNBUFFERED` environment variable."
+"the :option:`-u` command-line option or setting the :envvar:"
+"`PYTHONUNBUFFERED` environment variable."
 msgstr ""
+"Im interaktiven Betrieb ist der Datenstrom ``stdout`` zeilengepuffert. "
+"Andernfalls ist er wie reguläre Textdateien blockgepuffert. Der Datenstrom "
+"``stderr`` ist in beiden Fällen zeilengepuffert. Du kannst beide Datenströme "
+"ungepuffert machen, indem du die Befehlszeilenoption :option:`-u` übergibst "
+"oder die Umgebungsvariable :envvar:`PYTHONUNBUFFERED` setzt."
 
 #: ../../library/sys.rst:2068
 msgid ""
 "Non-interactive ``stderr`` is now line-buffered instead of fully buffered."
 msgstr ""
+"Nicht interaktives ``stderr`` ist jetzt zeilengepuffert statt vollständig "
+"gepuffert."
 
 #: ../../library/sys.rst:2074
 msgid ""
@@ -2650,6 +3683,10 @@ msgid ""
 "underlying binary :data:`~io.TextIOBase.buffer` object.  For example, to "
 "write bytes to :data:`stdout`, use ``sys.stdout.buffer.write(b'abc')``."
 msgstr ""
+"Um binäre Daten in die Standard-Datenströme zu schreiben oder aus ihnen zu "
+"lesen, verwende das zugrunde liegende binäre Objekt :data:`~io.TextIOBase."
+"buffer`. Um zum Beispiel Bytes nach :data:`stdout` zu schreiben, verwende "
+"``sys.stdout.buffer.write(b'abc')``."
 
 #: ../../library/sys.rst:2078
 msgid ""
@@ -2658,6 +3695,10 @@ msgid ""
 "replaced with file-like objects like :class:`io.StringIO` which do not "
 "support the :attr:`!buffer` attribute."
 msgstr ""
+"Wenn du jedoch eine Bibliothek schreibst (und nicht kontrollierst, in "
+"welchem Kontext ihr Code ausgeführt wird), beachte, dass die Standard-"
+"Datenströme durch dateiähnliche Objekte wie :class:`io.StringIO` ersetzt "
+"werden können, die das Attribut :attr:`!buffer` nicht unterstützen."
 
 #: ../../library/sys.rst:2088
 msgid ""
@@ -2666,6 +3707,10 @@ msgid ""
 "and could be useful to print to the actual standard stream no matter if the "
 "``sys.std*`` object has been redirected."
 msgstr ""
+"Diese Objekte enthalten die ursprünglichen Werte von ``stdin``, ``stderr`` "
+"und ``stdout`` zu Beginn des Programms. Sie werden bei der Finalisierung "
+"verwendet und können nützlich sein, um auf den tatsächlichen Standard-"
+"Datenstrom auszugeben, egal ob das Objekt ``sys.std*`` umgeleitet wurde."
 
 #: ../../library/sys.rst:2093
 msgid ""
@@ -2674,6 +3719,11 @@ msgid ""
 "the preferred way to do this is to explicitly save the previous stream "
 "before replacing it, and restore the saved object."
 msgstr ""
+"Sie können auch verwendet werden, um die tatsächlichen Dateien auf bekannte "
+"funktionierende Dateiobjekte zurückzusetzen, falls sie mit einem defekten "
+"Objekt überschrieben wurden. Der bevorzugte Weg dafür ist jedoch, den "
+"vorherigen Datenstrom vor dem Ersetzen ausdrücklich zu speichern und das "
+"gespeicherte Objekt wiederherzustellen."
 
 #: ../../library/sys.rst:2099
 msgid ""
@@ -2682,11 +3732,18 @@ msgid ""
 "``None``. It is usually the case for Windows GUI apps that aren't connected "
 "to a console and Python apps started with :program:`pythonw`."
 msgstr ""
+"Unter bestimmten Bedingungen können ``stdin``, ``stdout`` und ``stderr`` "
+"sowie die ursprünglichen Werte ``__stdin__``, ``__stdout__`` und "
+"``__stderr__`` ``None`` sein. Das ist üblicherweise bei Windows-GUI-"
+"Anwendungen der Fall, die nicht mit einer Konsole verbunden sind, und bei "
+"mit :program:`pythonw` gestarteten Python-Anwendungen."
 
 #: ../../library/sys.rst:2107
 msgid ""
 "A frozenset of strings containing the names of standard library modules."
 msgstr ""
+"Ein Frozenset von Zeichenketten mit den Namen von Modulen der "
+"Standardbibliothek."
 
 #: ../../library/sys.rst:2109
 msgid ""
@@ -2695,6 +3752,11 @@ msgid ""
 "kinds are listed: pure Python, built-in, frozen and extension modules. Test "
 "modules are excluded."
 msgstr ""
+"Es ist auf allen Plattformen dasselbe. Auch Module, die auf manchen "
+"Plattformen nicht verfügbar sind, und Module, die beim Build von Python "
+"deaktiviert wurden, sind aufgeführt. Alle Modularten sind aufgeführt: reine "
+"Python-Module, integrierte, eingefrorene und Erweiterungsmodule. Testmodule "
+"sind ausgeschlossen."
 
 #: ../../library/sys.rst:2114
 msgid ""
@@ -2703,41 +3765,49 @@ msgid ""
 "``email.mime`` sub-package and the ``email.message`` sub-module are not "
 "listed."
 msgstr ""
+"Bei Paketen wird nur das Hauptpaket aufgeführt: Unterpakete und Untermodule "
+"werden nicht aufgeführt. Zum Beispiel ist das Paket ``email`` aufgeführt, "
+"das Unterpaket ``email.mime`` und das Untermodul ``email.message`` aber "
+"nicht."
 
 #: ../../library/sys.rst:2119
 msgid "See also the :data:`sys.builtin_module_names` list."
-msgstr ""
+msgstr "Siehe auch die Liste :data:`sys.builtin_module_names`."
 
 #: ../../library/sys.rst:2126
 msgid ""
 "A :term:`named tuple` holding information about the thread implementation."
 msgstr ""
+"Ein :term:`benanntes Tupel <named tuple>` mit Informationen über die Thread-"
+"Implementierung."
 
 #: ../../library/sys.rst:2131
 msgid "The name of the thread implementation:"
-msgstr ""
+msgstr "Der Name der Thread-Implementierung:"
 
 #: ../../library/sys.rst:2133
 msgid "``\"nt\"``: Windows threads"
-msgstr ""
+msgstr "``\"nt\"``: Windows-Threads"
 
 #: ../../library/sys.rst:2134
 msgid "``\"pthread\"``: POSIX threads"
-msgstr ""
+msgstr "``\"pthread\"``: POSIX-Threads"
 
 #: ../../library/sys.rst:2135
 msgid ""
 "``\"pthread-stubs\"``: stub POSIX threads (on WebAssembly platforms without "
 "threading support)"
 msgstr ""
+"``\"pthread-stubs\"``: Stub-POSIX-Threads (auf WebAssembly-Plattformen ohne "
+"Threading-Unterstützung)"
 
 #: ../../library/sys.rst:2137
 msgid "``\"solaris\"``: Solaris threads"
-msgstr ""
+msgstr "``\"solaris\"``: Solaris-Threads"
 
 #: ../../library/sys.rst:2141
 msgid "The name of the lock implementation:"
-msgstr ""
+msgstr "Der Name der Sperren-Implementierung:"
 
 #: ../../library/sys.rst:2143
 msgid "``\"semaphore\"``: a lock uses a semaphore"
@@ -2749,13 +3819,15 @@ msgstr ""
 
 #: ../../library/sys.rst:2145
 msgid "``None`` if this information is unknown"
-msgstr ""
+msgstr "``None``, wenn diese Information unbekannt ist"
 
 #: ../../library/sys.rst:2149
 msgid ""
 "The name and version of the thread library. It is a string, or ``None`` if "
 "this information is unknown."
 msgstr ""
+"Der Name und die Version der Thread-Bibliothek. Es ist eine Zeichenkette "
+"oder ``None``, wenn diese Information unbekannt ist."
 
 #: ../../library/sys.rst:2157
 msgid ""
@@ -2765,10 +3837,15 @@ msgid ""
 "traceback information is suppressed and only the exception type and value "
 "are printed."
 msgstr ""
+"Ist diese Variable auf einen ganzzahligen Wert gesetzt, bestimmt sie die "
+"maximale Anzahl von Ebenen an Traceback-Informationen, die ausgegeben "
+"werden, wenn eine nicht behandelte Ausnahme auftritt. Der Standardwert ist "
+"``1000``. Bei ``0`` oder weniger werden alle Traceback-Informationen "
+"unterdrückt, und nur der Ausnahmetyp und der Wert werden ausgegeben."
 
 #: ../../library/sys.rst:2165
 msgid "Handle an unraisable exception."
-msgstr ""
+msgstr "Behandelt eine nicht weiterleitbare Ausnahme."
 
 #: ../../library/sys.rst:2167
 msgid ""
@@ -2776,36 +3853,40 @@ msgid ""
 "handle it. For example, when a destructor raises an exception or during "
 "garbage collection (:func:`gc.collect`)."
 msgstr ""
+"Wird aufgerufen, wenn eine Ausnahme aufgetreten ist, Python sie aber nicht "
+"behandeln kann. Zum Beispiel, wenn ein Destruktor eine Ausnahme auslöst oder "
+"während der Garbage Collection (:func:`gc.collect`)."
 
 #: ../../library/sys.rst:2171
 msgid "The *unraisable* argument has the following attributes:"
-msgstr ""
+msgstr "Das Argument *unraisable* hat die folgenden Attribute:"
 
 #: ../../library/sys.rst:2173
 msgid ":attr:`!exc_type`: Exception type."
-msgstr ""
+msgstr ":attr:`!exc_type`: Ausnahmetyp."
 
 #: ../../library/sys.rst:2174
 msgid ":attr:`!exc_value`: Exception value, can be ``None``."
-msgstr ""
+msgstr ":attr:`!exc_value`: Ausnahmewert, kann ``None`` sein."
 
 #: ../../library/sys.rst:2175
 msgid ":attr:`!exc_traceback`: Exception traceback, can be ``None``."
-msgstr ""
+msgstr ":attr:`!exc_traceback`: Traceback der Ausnahme, kann ``None`` sein."
 
 #: ../../library/sys.rst:2176
 msgid ":attr:`!err_msg`: Error message, can be ``None``."
-msgstr ""
+msgstr ":attr:`!err_msg`: Fehlermeldung, kann ``None`` sein."
 
 #: ../../library/sys.rst:2177
 msgid ":attr:`!object`: Object causing the exception, can be ``None``."
 msgstr ""
+":attr:`!object`: Objekt, das die Ausnahme verursacht, kann ``None`` sein."
 
 #: ../../library/sys.rst:2179
 msgid ""
 "The default hook formats :attr:`!err_msg` and :attr:`!object` as: "
-"``f'{err_msg}: {object!r}'``; use \"Exception ignored in\" error message "
-"if :attr:`!err_msg` is ``None``."
+"``f'{err_msg}: {object!r}'``; use \"Exception ignored in\" error message if :"
+"attr:`!err_msg` is ``None``."
 msgstr ""
 
 #: ../../library/sys.rst:2183
@@ -2813,10 +3894,12 @@ msgid ""
 ":func:`sys.unraisablehook` can be overridden to control how unraisable "
 "exceptions are handled."
 msgstr ""
+":func:`sys.unraisablehook` kann überschrieben werden, um zu steuern, wie "
+"nicht weiterleitbare Ausnahmen behandelt werden."
 
 #: ../../library/sys.rst:2188
 msgid ":func:`excepthook` which handles uncaught exceptions."
-msgstr ""
+msgstr ":func:`excepthook`, das nicht abgefangene Ausnahmen behandelt."
 
 #: ../../library/sys.rst:2192
 msgid ""
@@ -2824,6 +3907,9 @@ msgid ""
 "It should be cleared explicitly to break the reference cycle when the "
 "exception is no longer needed."
 msgstr ""
+"Das Speichern von :attr:`!exc_value` mit einem eigenen Hook kann einen "
+"Referenzzyklus erzeugen. Es sollte ausdrücklich gelöscht werden, um den "
+"Referenzzyklus zu durchbrechen, wenn die Ausnahme nicht mehr gebraucht wird."
 
 #: ../../library/sys.rst:2196
 msgid ""
@@ -2831,6 +3917,10 @@ msgid ""
 "an object which is being finalized. Avoid storing :attr:`!object` after the "
 "custom hook completes to avoid resurrecting objects."
 msgstr ""
+"Das Speichern von :attr:`!object` mit einem eigenen Hook kann es "
+"wiederbeleben, wenn es auf ein Objekt gesetzt wird, das gerade finalisiert "
+"wird. Vermeide es, :attr:`!object` nach Abschluss des eigenen Hooks zu "
+"speichern, um keine Objekte wiederzubeleben."
 
 #: ../../library/sys.rst:2200 ../../library/sys.rst:2202
 msgid ""
@@ -2839,6 +3929,10 @@ msgid ""
 "*unraisable* object is the same as what will be passed to the hook. If no "
 "hook has been set, *hook* may be ``None``."
 msgstr ""
+"Löst ein Auditing-Ereignis ``sys.unraisablehook`` mit den Argumenten *hook*, "
+"*unraisable* aus, wenn eine Ausnahme auftritt, die nicht behandelt werden "
+"kann. Das Objekt *unraisable* ist dasselbe, das an den Hook übergeben wird. "
+"Wurde kein Hook gesetzt, kann *hook* ``None`` sein."
 
 #: ../../library/sys.rst:2211
 msgid ""
@@ -2848,18 +3942,28 @@ msgid ""
 "version information out of it, rather, use :data:`version_info` and the "
 "functions provided by the :mod:`platform` module."
 msgstr ""
+"Eine Zeichenkette mit der Versionsnummer des Python-Interpreters plus "
+"zusätzlichen Informationen zur Build-Nummer und zum verwendeten Compiler. "
+"Diese Zeichenkette wird beim Start des interaktiven Interpreters angezeigt. "
+"Extrahiere keine Versionsinformationen daraus, verwende stattdessen :data:"
+"`version_info` und die vom Modul :mod:`platform` bereitgestellten Funktionen."
 
 #: ../../library/sys.rst:2220
 msgid ""
 "The C API version, equivalent to the C macro :c:macro:`PYTHON_API_VERSION`. "
 "Defined for backwards compatibility."
 msgstr ""
+"Die Version der C-API, äquivalent zum C-Makro :c:macro:`PYTHON_API_VERSION`. "
+"Aus Gründen der Abwärtskompatibilität definiert."
 
 #: ../../library/sys.rst:2223
 msgid ""
 "Currently, this constant is not updated in new Python versions, and is not "
 "useful for versioning. This may change in the future."
 msgstr ""
+"Derzeit wird diese Konstante in neuen Python-Versionen nicht aktualisiert "
+"und ist für die Versionierung nicht nützlich. Das kann sich in Zukunft "
+"ändern."
 
 #: ../../library/sys.rst:2229
 msgid ""
@@ -2868,13 +3972,20 @@ msgid ""
 "*releaselevel* are integers; the release level is ``'alpha'``, ``'beta'``, "
 "``'candidate'``, or ``'final'``.  The ``version_info`` value corresponding "
 "to the Python version 2.0 is ``(2, 0, 0, 'final', 0)``.  The components can "
-"also be accessed by name, so ``sys.version_info[0]`` is equivalent to "
-"``sys.version_info.major`` and so on."
+"also be accessed by name, so ``sys.version_info[0]`` is equivalent to ``sys."
+"version_info.major`` and so on."
 msgstr ""
+"Ein Tupel mit den fünf Komponenten der Versionsnummer: *major*, *minor*, "
+"*micro*, *releaselevel* und *serial*. Alle Werte außer *releaselevel* sind "
+"ganze Zahlen. Der Release-Level ist ``'alpha'``, ``'beta'``, ``'candidate'`` "
+"oder ``'final'``. Der Wert von ``version_info``, der der Python-Version 2.0 "
+"entspricht, ist ``(2, 0, 0, 'final', 0)``. Auf die Komponenten kann auch "
+"über den Namen zugegriffen werden, ``sys.version_info[0]`` ist also "
+"äquivalent zu ``sys.version_info.major`` und so weiter."
 
 #: ../../library/sys.rst:2237
 msgid "Added named component attributes."
-msgstr ""
+msgstr "Benannte Komponentenattribute wurden hinzugefügt."
 
 #: ../../library/sys.rst:2242
 msgid ""
@@ -2882,6 +3993,9 @@ msgid ""
 "this value.  Refer to the :mod:`warnings` module for more information on the "
 "warnings framework."
 msgstr ""
+"Das ist ein Implementierungsdetail des Warnungs-Frameworks, ändere diesen "
+"Wert nicht. Weitere Informationen zum Warnungs-Framework siehe das Modul :"
+"mod:`warnings`."
 
 #: ../../library/sys.rst:2249
 msgid ""
@@ -2891,12 +4005,21 @@ msgid ""
 "in the :mod:`!sys` module for informational purposes; modifying this value "
 "has no effect on the registry keys used by Python."
 msgstr ""
+"Die Versionsnummer, die zur Bildung von Registry-Schlüsseln auf Windows-"
+"Plattformen verwendet wird. Sie ist als Zeichenketten-Ressource 1000 in der "
+"Python-DLL gespeichert. Der Wert ist normalerweise die Haupt- und "
+"Nebenversion des laufenden Python-Interpreters. Sie wird im Modul :mod:`!"
+"sys` zu Informationszwecken bereitgestellt, das Ändern dieses Werts hat "
+"keine Auswirkung auf die von Python verwendeten Registry-Schlüssel."
 
 #: ../../library/sys.rst:2261
 msgid ""
 "Namespace containing functions and constants for register callbacks and "
 "controlling monitoring events. See  :mod:`sys.monitoring` for details."
 msgstr ""
+"Namensraum mit Funktionen und Konstanten zum Registrieren von Callbacks und "
+"zum Steuern von Überwachungsereignissen. Einzelheiten siehe :mod:`sys."
+"monitoring`."
 
 #: ../../library/sys.rst:2267
 msgid ""
@@ -2904,6 +4027,10 @@ msgid ""
 "the :option:`-X` command-line option.  Option names are either mapped to "
 "their values, if given explicitly, or to :const:`True`.  Example:"
 msgstr ""
+"Ein Dictionary der verschiedenen implementierungsspezifischen Flags, die "
+"über die Befehlszeilenoption :option:`-X` übergeben wurden. Optionsnamen "
+"werden auf ihre Werte abgebildet, falls ausdrücklich angegeben, oder auf :"
+"const:`True`. Beispiel:"
 
 #: ../../library/sys.rst:2271
 msgid ""
@@ -2916,6 +4043,14 @@ msgid ""
 ">>> sys._xoptions\n"
 "{'a': 'b', 'c': True}"
 msgstr ""
+"$ ./python -Xa=b -Xc\n"
+"Python 3.2a3+ (py3k, Oct 16 2010, 20:14:50)\n"
+"[GCC 4.4.3] on linux2\n"
+"Type \"help\", \"copyright\", \"credits\" or \"license\" for more "
+"information.\n"
+">>> import sys\n"
+">>> sys._xoptions\n"
+"{'a': 'b', 'c': True}"
 
 #: ../../library/sys.rst:2283
 msgid ""
@@ -2923,10 +4058,13 @@ msgid ""
 "X`.  Other implementations may export them through other means, or not at "
 "all."
 msgstr ""
+"Das ist ein CPython-spezifischer Weg, auf über :option:`-X` übergebene "
+"Optionen zuzugreifen. Andere Implementierungen stellen sie möglicherweise "
+"auf andere Weise bereit oder gar nicht."
 
 #: ../../library/sys.rst:2291
 msgid "Citations"
-msgstr ""
+msgstr "Quellenangaben"
 
 #: ../../library/sys.rst:2292
 msgid ""
@@ -2934,38 +4072,41 @@ msgid ""
 "standard is available at https://www.open-std.org/jtc1/sc22/wg14/www/docs/"
 "n1256.pdf\\ ."
 msgstr ""
+"ISO/IEC 9899:1999. „Programming languages -- C.“ Ein öffentlicher Entwurf "
+"dieses Standards ist verfügbar unter https://www.open-std.org/jtc1/sc22/wg14/"
+"www/docs/n1256.pdf\\ ."
 
 #: ../../library/sys.rst:99
 msgid "auditing"
-msgstr ""
+msgstr "auditing"
 
 #: ../../library/sys.rst:461
 msgid "object"
-msgstr "Objekt"
+msgstr "object"
 
 #: ../../library/sys.rst:461
 msgid "traceback"
-msgstr ""
+msgstr "Traceback"
 
 #: ../../library/sys.rst:990 ../../library/sys.rst:1696
 msgid "profile function"
-msgstr ""
+msgstr "profile function"
 
 #: ../../library/sys.rst:990 ../../library/sys.rst:1696
 msgid "profiler"
-msgstr ""
+msgstr "profiler"
 
 #: ../../library/sys.rst:999 ../../library/sys.rst:1779
 msgid "trace function"
-msgstr ""
+msgstr "trace function"
 
 #: ../../library/sys.rst:999 ../../library/sys.rst:1779
 msgid "debugger"
-msgstr ""
+msgstr "debugger"
 
 #: ../../library/sys.rst:1490
 msgid "module"
-msgstr "Modul"
+msgstr "module"
 
 #: ../../library/sys.rst:1490
 msgid "search"
@@ -2977,19 +4118,19 @@ msgstr "path"
 
 #: ../../library/sys.rst:1660
 msgid "interpreter prompts"
-msgstr ""
+msgstr "interpreter prompts"
 
 #: ../../library/sys.rst:1660
 msgid "prompts, interpreter"
-msgstr ""
+msgstr "prompts, interpreter"
 
 #: ../../library/sys.rst:1660
 msgid ">>>"
-msgstr ""
+msgstr ">>>"
 
 #: ../../library/sys.rst:1660
 msgid "interpreter prompt"
-msgstr ""
+msgstr "interpreter prompt"
 
 #: ../../library/sys.rst:1660
 msgid "..."

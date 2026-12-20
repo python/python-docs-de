@@ -23,17 +23,19 @@ msgstr ""
 
 #: ../../c-api/type.rst:6
 msgid "Type Objects"
-msgstr ""
+msgstr "Typobjekte"
 
 #: ../../c-api/type.rst:13
 msgid "The C structure of the objects used to describe built-in types."
-msgstr ""
+msgstr "Die C-Struktur der Objekte, die integrierte Typen beschreiben."
 
 #: ../../c-api/type.rst:18
 msgid ""
-"This is the type object for type objects; it is the same object "
-"as :class:`type` in the Python layer."
+"This is the type object for type objects; it is the same object as :class:"
+"`type` in the Python layer."
 msgstr ""
+"Dies ist das Typobjekt für Typobjekte. Es ist dasselbe Objekt wie :class:"
+"`type` auf Python-Ebene."
 
 #: ../../c-api/type.rst:24
 msgid ""
@@ -41,6 +43,10 @@ msgid ""
 "types derived from the standard type object.  Return 0 in all other cases. "
 "This function always succeeds."
 msgstr ""
+"Gibt einen Wert ungleich null zurück, wenn das Objekt *o* ein Typobjekt ist, "
+"einschließlich Instanzen von Typen, die vom Standard-Typobjekt abgeleitet "
+"sind. In allen anderen Fällen wird 0 zurückgegeben. Diese Funktion ist immer "
+"erfolgreich."
 
 #: ../../c-api/type.rst:31
 msgid ""
@@ -48,23 +54,32 @@ msgid ""
 "standard type object.  Return 0 in all other cases.  This function always "
 "succeeds."
 msgstr ""
+"Gibt einen Wert ungleich null zurück, wenn das Objekt *o* ein Typobjekt ist, "
+"aber kein Untertyp des Standard-Typobjekts. In allen anderen Fällen wird 0 "
+"zurückgegeben. Diese Funktion ist immer erfolgreich."
 
 #: ../../c-api/type.rst:38
 msgid "Clear the internal lookup cache. Return the current version tag."
 msgstr ""
+"Leert den internen Lookup-Cache. Gibt das aktuelle Versions-Tag zurück."
 
 #: ../../c-api/type.rst:42
 msgid ""
 "Return the :c:member:`~PyTypeObject.tp_flags` member of *type*. This "
 "function is primarily meant for use with ``Py_LIMITED_API``; the individual "
-"flag bits are guaranteed to be stable across Python releases, but access "
-"to :c:member:`~PyTypeObject.tp_flags` itself is not part of "
-"the :ref:`limited API <limited-c-api>`."
+"flag bits are guaranteed to be stable across Python releases, but access to :"
+"c:member:`~PyTypeObject.tp_flags` itself is not part of the :ref:`limited "
+"API <limited-c-api>`."
 msgstr ""
+"Gibt das Mitglied :c:member:`~PyTypeObject.tp_flags` von *type* zurück. "
+"Diese Funktion ist vor allem für die Verwendung mit ``Py_LIMITED_API`` "
+"gedacht. Die einzelnen Flag-Bits sind über Python-Versionen hinweg "
+"garantiert stabil, der Zugriff auf :c:member:`~PyTypeObject.tp_flags` selbst "
+"gehört aber nicht zur :ref:`eingeschränkten API <limited-c-api>`."
 
 #: ../../c-api/type.rst:49
 msgid "The return type is now ``unsigned long`` rather than ``long``."
-msgstr ""
+msgstr "Der Rückgabetyp ist jetzt ``unsigned long`` statt ``long``."
 
 #: ../../c-api/type.rst:55
 msgid ""
@@ -73,6 +88,10 @@ msgid ""
 "replacement for accessing :c:member:`~PyTypeObject.tp_dict` directly. The "
 "returned dictionary must be treated as read-only."
 msgstr ""
+"Gibt den internen Namensraum des Typobjekts zurück, der sonst nur über einen "
+"schreibgeschützten Proxy (:attr:`cls.__dict__ <type.__dict__>`) zugänglich "
+"ist. Das ersetzt den direkten Zugriff auf :c:member:`~PyTypeObject.tp_dict`. "
+"Das zurückgegebene Dictionary muss als schreibgeschützt behandelt werden."
 
 #: ../../c-api/type.rst:61
 msgid ""
@@ -80,12 +99,18 @@ msgid ""
 "where direct access to the dict is necessary and indirect access (e.g. via "
 "the proxy or :c:func:`PyObject_GetAttr`) isn't adequate."
 msgstr ""
+"Diese Funktion ist für bestimmte Fälle beim Einbetten und bei "
+"Sprachanbindungen gedacht, in denen direkter Zugriff auf das Dictionary "
+"nötig ist und indirekter Zugriff (z. B. über den Proxy oder :c:func:"
+"`PyObject_GetAttr`) nicht ausreicht."
 
 #: ../../c-api/type.rst:65
 msgid ""
 "Extension modules should continue to use ``tp_dict``, directly or "
 "indirectly, when setting up their own types."
 msgstr ""
+"Erweiterungsmodule sollten beim Einrichten ihrer eigenen Typen weiterhin "
+"``tp_dict`` direkt oder indirekt verwenden."
 
 #: ../../c-api/type.rst:73
 msgid ""
@@ -93,6 +118,9 @@ msgid ""
 "This function must be called after any manual modification of the attributes "
 "or base classes of the type."
 msgstr ""
+"Macht den internen Lookup-Cache für den Typ und alle seine Untertypen "
+"ungültig. Diese Funktion muss nach jeder manuellen Änderung der Attribute "
+"oder Basisklassen des Typs aufgerufen werden."
 
 #: ../../c-api/type.rst:80
 msgid ""
@@ -101,64 +129,94 @@ msgid ""
 "error (e.g. no more watcher IDs available), return ``-1`` and set an "
 "exception."
 msgstr ""
+"Registriert *callback* als Type-Watcher. Gibt eine nichtnegative Integer-ID "
+"zurück, die künftigen Aufrufen von :c:func:`PyType_Watch` übergeben werden "
+"muss. Im Fehlerfall (z. B. wenn keine Watcher-IDs mehr verfügbar sind) wird "
+"``-1`` zurückgegeben und eine Ausnahme gesetzt."
 
 #: ../../c-api/type.rst:85
 msgid ""
 "In free-threaded builds, :c:func:`PyType_AddWatcher` is not thread-safe, so "
 "it must be called at start up (before spawning the first thread)."
 msgstr ""
+"In Free-Threaded-Builds ist :c:func:`PyType_AddWatcher` nicht threadsicher "
+"und muss daher beim Start aufgerufen werden (bevor der erste Thread "
+"gestartet wird)."
 
 #: ../../c-api/type.rst:93
 msgid ""
-"Clear watcher identified by *watcher_id* (previously returned "
-"from :c:func:`PyType_AddWatcher`). Return ``0`` on success, ``-1`` on error "
-"(e.g. if *watcher_id* was never registered.)"
+"Clear watcher identified by *watcher_id* (previously returned from :c:func:"
+"`PyType_AddWatcher`). Return ``0`` on success, ``-1`` on error (e.g. if "
+"*watcher_id* was never registered.)"
 msgstr ""
+"Entfernt den durch *watcher_id* identifizierten Watcher (zuvor von :c:func:"
+"`PyType_AddWatcher` zurückgegeben). Gibt bei Erfolg ``0`` zurück, bei einem "
+"Fehler ``-1`` (z. B. wenn *watcher_id* nie registriert wurde)."
 
 #: ../../c-api/type.rst:97
 msgid ""
 "An extension should never call ``PyType_ClearWatcher`` with a *watcher_id* "
-"that was not returned to it by a previous call "
-"to :c:func:`PyType_AddWatcher`."
+"that was not returned to it by a previous call to :c:func:"
+"`PyType_AddWatcher`."
 msgstr ""
+"Eine Erweiterung sollte ``PyType_ClearWatcher`` nie mit einer *watcher_id* "
+"aufrufen, die ihr nicht von einem vorherigen Aufruf von :c:func:"
+"`PyType_AddWatcher` zurückgegeben wurde."
 
 #: ../../c-api/type.rst:106
 msgid ""
-"Mark *type* as watched. The callback granted *watcher_id* "
-"by :c:func:`PyType_AddWatcher` will be called "
-"whenever :c:func:`PyType_Modified` reports a change to *type*. (The callback "
-"may be called only once for a series of consecutive modifications to *type*, "
-"if :c:func:`!_PyType_Lookup` is not called on *type* between the "
-"modifications; this is an implementation detail and subject to change.)"
+"Mark *type* as watched. The callback granted *watcher_id* by :c:func:"
+"`PyType_AddWatcher` will be called whenever :c:func:`PyType_Modified` "
+"reports a change to *type*. (The callback may be called only once for a "
+"series of consecutive modifications to *type*, if :c:func:`!_PyType_Lookup` "
+"is not called on *type* between the modifications; this is an implementation "
+"detail and subject to change.)"
 msgstr ""
+"Markiert *type* als überwacht. Der Callback, dem :c:func:`PyType_AddWatcher` "
+"die *watcher_id* zugeteilt hat, wird immer dann aufgerufen, wenn :c:func:"
+"`PyType_Modified` eine Änderung an *type* meldet. (Der Callback wird bei "
+"einer Reihe aufeinanderfolgender Änderungen an *type* möglicherweise nur "
+"einmal aufgerufen, wenn zwischen den Änderungen :c:func:`!_PyType_Lookup` "
+"nicht auf *type* aufgerufen wird. Das ist ein Implementierungsdetail und "
+"kann sich ändern.)"
 
 #: ../../c-api/type.rst:113
 msgid ""
 "An extension should never call ``PyType_Watch`` with a *watcher_id* that was "
 "not returned to it by a previous call to :c:func:`PyType_AddWatcher`."
 msgstr ""
+"Eine Erweiterung sollte ``PyType_Watch`` nie mit einer *watcher_id* "
+"aufrufen, die ihr nicht von einem vorherigen Aufruf von :c:func:"
+"`PyType_AddWatcher` zurückgegeben wurde."
 
 #: ../../c-api/type.rst:121
 msgid ""
-"Mark *type* as not watched. This undoes a previous call "
-"to :c:func:`PyType_Watch`. *type* must not be ``NULL``."
+"Mark *type* as not watched. This undoes a previous call to :c:func:"
+"`PyType_Watch`. *type* must not be ``NULL``."
 msgstr ""
+"Markiert *type* als nicht überwacht. Das macht einen vorherigen Aufruf von :"
+"c:func:`PyType_Watch` rückgängig. *type* darf nicht ``NULL`` sein."
 
 #: ../../c-api/type.rst:124
 msgid ""
 "An extension should never call this function with a *watcher_id* that was "
 "not returned to it by a previous call to :c:func:`PyType_AddWatcher`."
 msgstr ""
+"Eine Erweiterung sollte diese Funktion nie mit einer *watcher_id* aufrufen, "
+"die ihr nicht von einem vorherigen Aufruf von :c:func:`PyType_AddWatcher` "
+"zurückgegeben wurde."
 
 #: ../../c-api/type.rst:127
 msgid ""
 "On success, this function returns ``0``. On failure, this function returns "
 "``-1`` with an exception set."
 msgstr ""
+"Bei Erfolg gibt diese Funktion ``0`` zurück. Bei einem Fehler gibt sie "
+"``-1`` zurück und setzt eine Ausnahme."
 
 #: ../../c-api/type.rst:135
 msgid "Type of a type-watcher callback function."
-msgstr ""
+msgstr "Typ einer Callback-Funktion für Type-Watcher."
 
 #: ../../c-api/type.rst:137
 msgid ""
@@ -166,12 +224,17 @@ msgid ""
 "called on *type* or any type in its MRO; violating this rule could cause "
 "infinite recursion."
 msgstr ""
+"Der Callback darf *type* nicht verändern und nicht bewirken, dass :c:func:"
+"`PyType_Modified` für *type* oder einen Typ in dessen MRO aufgerufen wird. "
+"Ein Verstoß gegen diese Regel kann zu endloser Rekursion führen."
 
 #: ../../c-api/type.rst:146
 msgid ""
 "Return non-zero if the type object *o* sets the feature *feature*. Type "
 "features are denoted by single bit flags."
 msgstr ""
+"Gibt einen Wert ungleich null zurück, wenn das Typobjekt *o* das Feature "
+"*feature* setzt. Typ-Features werden durch einzelne Bit-Flags gekennzeichnet."
 
 #: ../../c-api/type.rst:152
 msgid ""
@@ -180,30 +243,41 @@ msgid ""
 "<Py_TPFLAGS_LONG_SUBCLASS>`. This function is used by many ``_Check`` "
 "functions for common types."
 msgstr ""
+"Gibt einen Wert ungleich null zurück, wenn das Typobjekt *type* das "
+"Unterklassen-Flag *flag* setzt. Unterklassen-Flags werden durch :c:macro:"
+"`Py_TPFLAGS_*_SUBCLASS <Py_TPFLAGS_LONG_SUBCLASS>` gekennzeichnet. Diese "
+"Funktion wird von vielen ``_Check``-Funktionen für gängige Typen verwendet."
 
 #: ../../c-api/type.rst:158
 msgid ""
 ":c:func:`PyObject_TypeCheck`, which is used as a slower alternative in "
 "``_Check`` functions for types that don't come with subclass flags."
 msgstr ""
+":c:func:`PyObject_TypeCheck`, das in ``_Check``-Funktionen als langsamere "
+"Alternative für Typen ohne Unterklassen-Flags verwendet wird."
 
 #: ../../c-api/type.rst:164
 msgid ""
 "Return true if the type object includes support for the cycle detector; this "
 "tests the type flag :c:macro:`Py_TPFLAGS_HAVE_GC`."
 msgstr ""
+"Gibt wahr zurück, wenn das Typobjekt Unterstützung für den Zykluserkenner "
+"enthält. Dabei wird das Typ-Flag :c:macro:`Py_TPFLAGS_HAVE_GC` geprüft."
 
 #: ../../c-api/type.rst:170
 msgid "Return true if *a* is a subtype of *b*."
-msgstr ""
+msgstr "Gibt wahr zurück, wenn *a* ein Untertyp von *b* ist."
 
 #: ../../c-api/type.rst:172
 msgid ""
-"This function only checks for actual subtypes, which means "
-"that :meth:`~type.__subclasscheck__` is not called on *b*.  "
-"Call :c:func:`PyObject_IsSubclass` to do the same check "
-"that :func:`issubclass` would do."
+"This function only checks for actual subtypes, which means that :meth:`~type."
+"__subclasscheck__` is not called on *b*.  Call :c:func:`PyObject_IsSubclass` "
+"to do the same check that :func:`issubclass` would do."
 msgstr ""
+"Diese Funktion prüft nur auf tatsächliche Untertypen, d. h. :meth:`~type."
+"__subclasscheck__` wird auf *b* nicht aufgerufen. Rufe :c:func:"
+"`PyObject_IsSubclass` auf, um dieselbe Prüfung wie :func:`issubclass` "
+"durchzuführen."
 
 #: ../../c-api/type.rst:180
 msgid ""
@@ -212,33 +286,50 @@ msgid ""
 "memory for a new instance, zeros the memory, then initializes the memory as "
 "if by calling :c:func:`PyObject_Init` or :c:func:`PyObject_InitVar`."
 msgstr ""
+"Generischer Handler für den Slot :c:member:`~PyTypeObject.tp_alloc` eines "
+"Typobjekts. Verwendet Pythons Standard-Speicherzuweisung, um Speicher für "
+"eine neue Instanz zu belegen, setzt den Speicher auf null und initialisiert "
+"ihn dann wie durch einen Aufruf von :c:func:`PyObject_Init` oder :c:func:"
+"`PyObject_InitVar`."
 
 #: ../../c-api/type.rst:185
 msgid ""
-"Do not call this directly to allocate memory for an object; call the "
-"type's :c:member:`~PyTypeObject.tp_alloc` slot instead."
+"Do not call this directly to allocate memory for an object; call the type's :"
+"c:member:`~PyTypeObject.tp_alloc` slot instead."
 msgstr ""
+"Rufe diese Funktion nicht direkt auf, um Speicher für ein Objekt zu belegen. "
+"Rufe stattdessen den Slot :c:member:`~PyTypeObject.tp_alloc` des Typs auf."
 
 #: ../../c-api/type.rst:188
 msgid ""
-"For types that support garbage collection (i.e., "
-"the :c:macro:`Py_TPFLAGS_HAVE_GC` flag is set), this function behaves "
-"like :c:macro:`PyObject_GC_New` or :c:macro:`PyObject_GC_NewVar` (except the "
-"memory is guaranteed to be zeroed before initialization), and should be "
-"paired with :c:func:`PyObject_GC_Del` in :c:member:`~PyTypeObject.tp_free`. "
-"Otherwise, it behaves like :c:macro:`PyObject_New` "
-"or :c:macro:`PyObject_NewVar` (except the memory is guaranteed to be zeroed "
-"before initialization) and should be paired with :c:func:`PyObject_Free` "
-"in :c:member:`~PyTypeObject.tp_free`."
+"For types that support garbage collection (i.e., the :c:macro:"
+"`Py_TPFLAGS_HAVE_GC` flag is set), this function behaves like :c:macro:"
+"`PyObject_GC_New` or :c:macro:`PyObject_GC_NewVar` (except the memory is "
+"guaranteed to be zeroed before initialization), and should be paired with :c:"
+"func:`PyObject_GC_Del` in :c:member:`~PyTypeObject.tp_free`. Otherwise, it "
+"behaves like :c:macro:`PyObject_New` or :c:macro:`PyObject_NewVar` (except "
+"the memory is guaranteed to be zeroed before initialization) and should be "
+"paired with :c:func:`PyObject_Free` in :c:member:`~PyTypeObject.tp_free`."
 msgstr ""
+"Für Typen, die Garbage Collection unterstützen (d. h. das Flag :c:macro:"
+"`Py_TPFLAGS_HAVE_GC` ist gesetzt), verhält sich diese Funktion wie :c:macro:"
+"`PyObject_GC_New` oder :c:macro:`PyObject_GC_NewVar` (nur dass der Speicher "
+"vor der Initialisierung garantiert auf null gesetzt ist) und sollte mit :c:"
+"func:`PyObject_GC_Del` in :c:member:`~PyTypeObject.tp_free` kombiniert "
+"werden. Andernfalls verhält sie sich wie :c:macro:`PyObject_New` oder :c:"
+"macro:`PyObject_NewVar` (nur dass der Speicher vor der Initialisierung "
+"garantiert auf null gesetzt ist) und sollte mit :c:func:`PyObject_Free` in :"
+"c:member:`~PyTypeObject.tp_free` kombiniert werden."
 
 #: ../../c-api/type.rst:201
 msgid ""
 "Generic handler for the :c:member:`~PyTypeObject.tp_new` slot of a type "
-"object.  Creates a new instance using the "
-"type's :c:member:`~PyTypeObject.tp_alloc` slot and returns the resulting "
-"object."
+"object.  Creates a new instance using the type's :c:member:`~PyTypeObject."
+"tp_alloc` slot and returns the resulting object."
 msgstr ""
+"Generischer Handler für den Slot :c:member:`~PyTypeObject.tp_new` eines "
+"Typobjekts. Erzeugt mit dem Slot :c:member:`~PyTypeObject.tp_alloc` des Typs "
+"eine neue Instanz und gibt das entstandene Objekt zurück."
 
 #: ../../c-api/type.rst:208
 msgid ""
@@ -247,42 +338,61 @@ msgid ""
 "slots from a type's base class.  Return ``0`` on success, or return ``-1`` "
 "and sets an exception on error."
 msgstr ""
+"Schließt ein Typobjekt ab. Das sollte für alle Typobjekte aufgerufen werden, "
+"um ihre Initialisierung abzuschließen. Diese Funktion ist dafür zuständig, "
+"geerbte Slots aus der Basisklasse eines Typs hinzuzufügen. Gibt bei Erfolg "
+"``0`` zurück oder bei einem Fehler ``-1`` und setzt eine Ausnahme."
 
 #: ../../c-api/type.rst:214
 msgid ""
 "If some of the base classes implements the GC protocol and the provided type "
 "does not include the :c:macro:`Py_TPFLAGS_HAVE_GC` in its flags, then the GC "
 "protocol will be automatically implemented from its parents. On the "
-"contrary, if the type being created does "
-"include :c:macro:`Py_TPFLAGS_HAVE_GC` in its flags then it **must** "
-"implement the GC protocol itself by at least implementing "
-"the :c:member:`~PyTypeObject.tp_traverse` handle."
+"contrary, if the type being created does include :c:macro:"
+"`Py_TPFLAGS_HAVE_GC` in its flags then it **must** implement the GC protocol "
+"itself by at least implementing the :c:member:`~PyTypeObject.tp_traverse` "
+"handle."
 msgstr ""
+"Implementieren einige der Basisklassen das GC-Protokoll und enthält der "
+"angegebene Typ :c:macro:`Py_TPFLAGS_HAVE_GC` nicht in seinen Flags, wird das "
+"GC-Protokoll automatisch von den Eltern übernommen. Enthält der erzeugte Typ "
+"dagegen :c:macro:`Py_TPFLAGS_HAVE_GC` in seinen Flags, **muss** er das GC-"
+"Protokoll selbst implementieren, zumindest durch Implementierung des "
+"Handlers :c:member:`~PyTypeObject.tp_traverse`."
 
 #: ../../c-api/type.rst:225
 msgid ""
-"Return the type's name. Equivalent to getting the "
-"type's :attr:`~type.__name__` attribute."
+"Return the type's name. Equivalent to getting the type's :attr:`~type."
+"__name__` attribute."
 msgstr ""
+"Gibt den Namen des Typs zurück. Entspricht dem Abruf des Attributs :attr:"
+"`~type.__name__` des Typs."
 
 #: ../../c-api/type.rst:233
 msgid ""
-"Return the type's qualified name. Equivalent to getting the "
-"type's :attr:`~type.__qualname__` attribute."
+"Return the type's qualified name. Equivalent to getting the type's :attr:"
+"`~type.__qualname__` attribute."
 msgstr ""
+"Gibt den qualifizierten Namen des Typs zurück. Entspricht dem Abruf des "
+"Attributs :attr:`~type.__qualname__` des Typs."
 
 #: ../../c-api/type.rst:240
 msgid ""
 "Return the type's fully qualified name. Equivalent to ``f\"{type.__module__}."
-"{type.__qualname__}\"``, or :attr:`type.__qualname__` "
-"if :attr:`type.__module__` is not a string or is equal to ``\"builtins\"``."
+"{type.__qualname__}\"``, or :attr:`type.__qualname__` if :attr:`type."
+"__module__` is not a string or is equal to ``\"builtins\"``."
 msgstr ""
+"Gibt den vollqualifizierten Namen des Typs zurück. Entspricht ``f\"{type."
+"__module__}.{type.__qualname__}\"`` oder :attr:`type.__qualname__`, wenn :"
+"attr:`type.__module__` kein String ist oder gleich ``\"builtins\"`` ist."
 
 #: ../../c-api/type.rst:249
 msgid ""
-"Return the type's module name. Equivalent to getting "
-"the :attr:`type.__module__` attribute."
+"Return the type's module name. Equivalent to getting the :attr:`type."
+"__module__` attribute."
 msgstr ""
+"Gibt den Modulnamen des Typs zurück. Entspricht dem Abruf des Attributs :"
+"attr:`type.__module__`."
 
 #: ../../c-api/type.rst:257
 msgid ""
@@ -291,23 +401,32 @@ msgid ""
 "function was called with invalid parameters. Callers will typically cast the "
 "result pointer into the appropriate function type."
 msgstr ""
+"Gibt den im angegebenen Slot gespeicherten Funktionszeiger zurück. Ist das "
+"Ergebnis ``NULL``, ist entweder der Slot ``NULL`` oder die Funktion wurde "
+"mit ungültigen Parametern aufgerufen. Aufrufer wandeln den Ergebniszeiger "
+"typischerweise in den passenden Funktionstyp um."
 
 #: ../../c-api/type.rst:263
 msgid ""
 "See :c:member:`PyType_Slot.slot` for possible values of the *slot* argument."
 msgstr ""
+"Mögliche Werte für das Argument *slot* siehe :c:member:`PyType_Slot.slot`."
 
 #: ../../c-api/type.rst:267
 msgid ""
 ":c:func:`PyType_GetSlot` can now accept all types. Previously, it was "
 "limited to :ref:`heap types <heap-types>`."
 msgstr ""
+":c:func:`PyType_GetSlot` akzeptiert jetzt alle Typen. Früher war es auf :ref:"
+"`Heap-Typen <heap-types>` beschränkt."
 
 #: ../../c-api/type.rst:274
 msgid ""
 "Return the module object associated with the given type when the type was "
 "created using :c:func:`PyType_FromModuleAndSpec`."
 msgstr ""
+"Gibt das Modulobjekt zurück, das dem angegebenen Typ zugeordnet ist, wenn "
+"der Typ mit :c:func:`PyType_FromModuleAndSpec` erzeugt wurde."
 
 #: ../../c-api/type.rst:277 ../../c-api/type.rst:324
 msgid ""
@@ -315,12 +434,17 @@ msgid ""
 "and will be valid as long as you hold a reference to *type*. Do not release "
 "it with :c:func:`Py_DECREF` or similar."
 msgstr ""
+"Die zurückgegebene Referenz ist von *type* :term:`geliehen <borrowed "
+"reference>` und bleibt gültig, solange du eine Referenz auf *type* hältst. "
+"Gib sie nicht mit :c:func:`Py_DECREF` oder Ähnlichem frei."
 
 #: ../../c-api/type.rst:281 ../../c-api/type.rst:302
 msgid ""
 "If no module is associated with the given type, sets :py:class:`TypeError` "
 "and returns ``NULL``."
 msgstr ""
+"Ist dem angegebenen Typ kein Modul zugeordnet, wird :py:class:`TypeError` "
+"gesetzt und ``NULL`` zurückgegeben."
 
 #: ../../c-api/type.rst:284
 msgid ""
@@ -329,48 +453,60 @@ msgid ""
 "not return the intended result. ``Py_TYPE(self)`` may be a *subclass* of the "
 "intended class, and subclasses are not necessarily defined in the same "
 "module as their superclass. See :c:type:`PyCMethod` to get the class that "
-"defines the method. See :c:func:`PyType_GetModuleByDef` for cases "
-"when :c:type:`!PyCMethod` cannot be used."
+"defines the method. See :c:func:`PyType_GetModuleByDef` for cases when :c:"
+"type:`!PyCMethod` cannot be used."
 msgstr ""
 
 #: ../../c-api/type.rst:298
 msgid ""
 "Return the state of the module object associated with the given type. This "
-"is a shortcut for calling :c:func:`PyModule_GetState()` on the result "
-"of :c:func:`PyType_GetModule`."
+"is a shortcut for calling :c:func:`PyModule_GetState()` on the result of :c:"
+"func:`PyType_GetModule`."
 msgstr ""
+"Gibt den Zustand des Modulobjekts zurück, das dem angegebenen Typ zugeordnet "
+"ist. Das ist eine Abkürzung für den Aufruf von :c:func:`PyModule_GetState()` "
+"auf dem Ergebnis von :c:func:`PyType_GetModule`."
 
 #: ../../c-api/type.rst:305
 msgid ""
 "If the *type* has an associated module but its state is ``NULL``, returns "
 "``NULL`` without setting an exception."
 msgstr ""
+"Hat *type* ein zugeordnetes Modul, dessen Zustand aber ``NULL`` ist, wird "
+"``NULL`` zurückgegeben, ohne eine Ausnahme zu setzen."
 
 #: ../../c-api/type.rst:313
 msgid ""
-"Find the first superclass whose module was created from the "
-"given :c:type:`PyModuleDef` *def*, and return that module."
+"Find the first superclass whose module was created from the given :c:type:"
+"`PyModuleDef` *def*, and return that module."
 msgstr ""
 
 #: ../../c-api/type.rst:316
 msgid ""
 "If no module is found, raises a :py:class:`TypeError` and returns ``NULL``."
 msgstr ""
+"Wird kein Modul gefunden, wird ein :py:class:`TypeError` ausgelöst und "
+"``NULL`` zurückgegeben."
 
 #: ../../c-api/type.rst:318
 msgid ""
-"This function is intended to be used together "
-"with :c:func:`PyModule_GetState()` to get module state from slot methods "
-"(such as :c:member:`~PyTypeObject.tp_init` "
-"or :c:member:`~PyNumberMethods.nb_add`) and other places where a method's "
-"defining class cannot be passed using the :c:type:`PyCMethod` calling "
-"convention."
+"This function is intended to be used together with :c:func:"
+"`PyModule_GetState()` to get module state from slot methods (such as :c:"
+"member:`~PyTypeObject.tp_init` or :c:member:`~PyNumberMethods.nb_add`) and "
+"other places where a method's defining class cannot be passed using the :c:"
+"type:`PyCMethod` calling convention."
 msgstr ""
+"Diese Funktion ist für die Verwendung zusammen mit :c:func:"
+"`PyModule_GetState()` gedacht, um den Modulzustand aus Slot-Methoden (etwa :"
+"c:member:`~PyTypeObject.tp_init` oder :c:member:`~PyNumberMethods.nb_add`) "
+"und anderen Stellen zu ermitteln, an denen die definierende Klasse einer "
+"Methode nicht über die Aufrufkonvention :c:type:`PyCMethod` übergeben werden "
+"kann."
 
 #: ../../c-api/type.rst:333
 msgid ""
-"Find the first superclass in *type*'s :term:`method resolution order` "
-"whose :c:macro:`Py_tp_token` token is equal to the given one."
+"Find the first superclass in *type*'s :term:`method resolution order` whose :"
+"c:macro:`Py_tp_token` token is equal to the given one."
 msgstr ""
 
 #: ../../c-api/type.rst:336
@@ -378,22 +514,30 @@ msgid ""
 "If found, set *\\*result* to a new :term:`strong reference` to it and return "
 "``1``."
 msgstr ""
+"Wird sie gefunden, wird *\\*result* auf eine neue :term:`starke Referenz "
+"<strong reference>` darauf gesetzt und ``1`` zurückgegeben."
 
 #: ../../c-api/type.rst:338
 msgid "If not found, set *\\*result* to ``NULL`` and return ``0``."
 msgstr ""
+"Wird sie nicht gefunden, wird *\\*result* auf ``NULL`` gesetzt und ``0`` "
+"zurückgegeben."
 
 #: ../../c-api/type.rst:339
 msgid ""
 "On error, set *\\*result* to ``NULL`` and return ``-1`` with an exception "
 "set."
 msgstr ""
+"Bei einem Fehler wird *\\*result* auf ``NULL`` gesetzt und ``-1`` mit "
+"gesetzter Ausnahme zurückgegeben."
 
 #: ../../c-api/type.rst:342
 msgid ""
 "The *result* argument may be ``NULL``, in which case *\\*result* is not set. "
 "Use this if you need only the return value."
 msgstr ""
+"Das Argument *result* darf ``NULL`` sein. Dann wird *\\*result* nicht "
+"gesetzt. Verwende das, wenn du nur den Rückgabewert brauchst."
 
 #: ../../c-api/type.rst:345
 msgid "The *token* argument may not be ``NULL``."
@@ -401,31 +545,36 @@ msgstr ""
 
 #: ../../c-api/type.rst:352
 msgid "Attempt to assign a version tag to the given type."
-msgstr ""
+msgstr "Versucht, dem angegebenen Typ ein Versions-Tag zuzuweisen."
 
 #: ../../c-api/type.rst:354
 msgid ""
 "Returns 1 if the type already had a valid version tag or a new one was "
 "assigned, or 0 if a new tag could not be assigned."
 msgstr ""
+"Gibt 1 zurück, wenn der Typ bereits ein gültiges Versions-Tag hatte oder ein "
+"neues zugewiesen wurde, oder 0, wenn kein neues Tag zugewiesen werden konnte."
 
 #: ../../c-api/type.rst:362
 msgid ""
 "Return true if instances of *type* support creating weak references, false "
 "otherwise. This function always succeeds. *type* must not be ``NULL``."
 msgstr ""
+"Gibt wahr zurück, wenn Instanzen von *type* das Erzeugen schwacher "
+"Referenzen unterstützen, sonst falsch. Diese Funktion ist immer erfolgreich. "
+"*type* darf nicht ``NULL`` sein."
 
 #: ../../c-api/type.rst:366
 msgid ":ref:`weakrefobjects`"
-msgstr ""
+msgstr ":ref:`weakrefobjects`"
 
 #: ../../c-api/type.rst:367
 msgid ":py:mod:`weakref`"
-msgstr ""
+msgstr ":py:mod:`weakref`"
 
 #: ../../c-api/type.rst:371
 msgid "Creating Heap-Allocated Types"
-msgstr ""
+msgstr "Heap-allokierte Typen erzeugen"
 
 #: ../../c-api/type.rst:373
 msgid ""
@@ -435,9 +584,11 @@ msgstr ""
 
 #: ../../c-api/type.rst:378
 msgid ""
-"Create and return a :ref:`heap type <heap-types>` from the *spec* "
-"(see :c:macro:`Py_TPFLAGS_HEAPTYPE`)."
+"Create and return a :ref:`heap type <heap-types>` from the *spec* (see :c:"
+"macro:`Py_TPFLAGS_HEAPTYPE`)."
 msgstr ""
+"Erzeugt einen :ref:`Heap-Typ <heap-types>` aus *spec* und gibt ihn zurück "
+"(siehe :c:macro:`Py_TPFLAGS_HEAPTYPE`)."
 
 #: ../../c-api/type.rst:381
 msgid ""
@@ -451,71 +602,87 @@ msgid ""
 "Metaclasses that override :c:member:`~PyTypeObject.tp_new` are not "
 "supported, except if ``tp_new`` is ``NULL``."
 msgstr ""
+"Metaklassen, die :c:member:`~PyTypeObject.tp_new` überschreiben, werden "
+"nicht unterstützt, außer ``tp_new`` ist ``NULL``."
 
 #: ../../c-api/type.rst:388
 msgid ""
 "The *bases* argument can be used to specify base classes; it can either be "
-"only one class or a tuple of classes. If *bases* is ``NULL``, "
-"the :c:data:`Py_tp_bases` slot is used instead. If that also is ``NULL``, "
-"the :c:data:`Py_tp_base` slot is used instead. If that also is ``NULL``, the "
-"new type derives from :class:`object`."
+"only one class or a tuple of classes. If *bases* is ``NULL``, the :c:data:"
+"`Py_tp_bases` slot is used instead. If that also is ``NULL``, the :c:data:"
+"`Py_tp_base` slot is used instead. If that also is ``NULL``, the new type "
+"derives from :class:`object`."
 msgstr ""
 
 #: ../../c-api/type.rst:394
 msgid ""
 "The *module* argument can be used to record the module in which the new "
 "class is defined. It must be a module object or ``NULL``. If not ``NULL``, "
-"the module is associated with the new type and can later be retrieved "
-"with :c:func:`PyType_GetModule`. The associated module is not inherited by "
+"the module is associated with the new type and can later be retrieved with :"
+"c:func:`PyType_GetModule`. The associated module is not inherited by "
 "subclasses; it must be specified for each class individually."
 msgstr ""
 
 #: ../../c-api/type.rst:401
 msgid "This function calls :c:func:`PyType_Ready` on the new type."
-msgstr ""
+msgstr "Diese Funktion ruft :c:func:`PyType_Ready` für den neuen Typ auf."
 
 #: ../../c-api/type.rst:403
 msgid ""
-"Note that this function does *not* fully match the behavior of "
-"calling :py:class:`type() <type>` or using the :keyword:`class` statement. "
-"With user-provided base types or metaclasses, prefer :ref:`calling <capi-"
-"call>` :py:class:`type` (or the metaclass) over ``PyType_From*`` functions. "
+"Note that this function does *not* fully match the behavior of calling :py:"
+"class:`type() <type>` or using the :keyword:`class` statement. With user-"
+"provided base types or metaclasses, prefer :ref:`calling <capi-call>` :py:"
+"class:`type` (or the metaclass) over ``PyType_From*`` functions. "
 "Specifically:"
 msgstr ""
+"Beachte, dass diese Funktion *nicht* vollständig dem Verhalten eines Aufrufs "
+"von :py:class:`type() <type>` oder der Anweisung :keyword:`class` "
+"entspricht. Bei vom Benutzer gelieferten Basistypen oder Metaklassen "
+"solltest du :py:class:`type` (oder die Metaklasse) lieber :ref:`aufrufen "
+"<capi-call>`, statt ``PyType_From*``-Funktionen zu verwenden. Insbesondere:"
 
 #: ../../c-api/type.rst:410
 msgid ""
 ":py:meth:`~object.__new__` is not called on the new class (and it must be "
 "set to ``type.__new__``)."
 msgstr ""
+":py:meth:`~object.__new__` wird für die neue Klasse nicht aufgerufen (und "
+"muss auf ``type.__new__`` gesetzt sein)."
 
 #: ../../c-api/type.rst:412
 msgid ":py:meth:`~object.__init__` is not called on the new class."
-msgstr ""
+msgstr ":py:meth:`~object.__init__` wird für die neue Klasse nicht aufgerufen."
 
 #: ../../c-api/type.rst:413
 msgid ":py:meth:`~object.__init_subclass__` is not called on any bases."
 msgstr ""
+":py:meth:`~object.__init_subclass__` wird für keine der Basen aufgerufen."
 
 #: ../../c-api/type.rst:414
 msgid ":py:meth:`~object.__set_name__` is not called on new descriptors."
 msgstr ""
+":py:meth:`~object.__set_name__` wird für neue Deskriptoren nicht aufgerufen."
 
 #: ../../c-api/type.rst:421
 msgid "Equivalent to ``PyType_FromMetaclass(NULL, module, spec, bases)``."
-msgstr ""
+msgstr "Entspricht ``PyType_FromMetaclass(NULL, module, spec, bases)``."
 
 #: ../../c-api/type.rst:427
 msgid ""
 "The function now accepts a single class as the *bases* argument and ``NULL`` "
 "as the ``tp_doc`` slot."
 msgstr ""
+"Die Funktion akzeptiert jetzt eine einzelne Klasse als Argument *bases* und "
+"``NULL`` als Slot ``tp_doc``."
 
 #: ../../c-api/type.rst:432 ../../c-api/type.rst:454
 msgid ""
 "The function now finds and uses a metaclass corresponding to the provided "
 "base classes.  Previously, only :class:`type` instances were returned."
 msgstr ""
+"Die Funktion sucht und verwendet jetzt eine zu den angegebenen Basisklassen "
+"passende Metaklasse. Früher wurden nur Instanzen von :class:`type` "
+"zurückgegeben."
 
 #: ../../c-api/type.rst:435 ../../c-api/type.rst:457 ../../c-api/type.rst:478
 msgid ""
@@ -523,20 +690,25 @@ msgid ""
 "may result in incomplete initialization. Creating classes whose metaclass "
 "overrides :c:member:`~PyTypeObject.tp_new` is deprecated."
 msgstr ""
+"Das :c:member:`~PyTypeObject.tp_new` der Metaklasse wird *ignoriert*, was zu "
+"unvollständiger Initialisierung führen kann. Das Erzeugen von Klassen, deren "
+"Metaklasse :c:member:`~PyTypeObject.tp_new` überschreibt, ist veraltet."
 
 #: ../../c-api/type.rst:442 ../../c-api/type.rst:464 ../../c-api/type.rst:485
 msgid ""
 "Creating classes whose metaclass overrides :c:member:`~PyTypeObject.tp_new` "
 "is no longer allowed."
 msgstr ""
+"Das Erzeugen von Klassen, deren Metaklasse :c:member:`~PyTypeObject.tp_new` "
+"überschreibt, ist nicht mehr erlaubt."
 
 #: ../../c-api/type.rst:448
 msgid "Equivalent to ``PyType_FromMetaclass(NULL, NULL, spec, bases)``."
-msgstr ""
+msgstr "Entspricht ``PyType_FromMetaclass(NULL, NULL, spec, bases)``."
 
 #: ../../c-api/type.rst:470
 msgid "Equivalent to ``PyType_FromMetaclass(NULL, NULL, spec, NULL)``."
-msgstr ""
+msgstr "Entspricht ``PyType_FromMetaclass(NULL, NULL, spec, NULL)``."
 
 #: ../../c-api/type.rst:474
 msgid ""
@@ -544,25 +716,35 @@ msgid ""
 "classes provided in *Py_tp_base[s]* slots. Previously, only :class:`type` "
 "instances were returned."
 msgstr ""
+"Die Funktion sucht und verwendet jetzt eine zu den in den Slots "
+"*Py_tp_base[s]* angegebenen Basisklassen passende Metaklasse. Früher wurden "
+"nur Instanzen von :class:`type` zurückgegeben."
 
 #: ../../c-api/type.rst:491
 msgid ""
 "Make a type immutable: set the :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` flag."
 msgstr ""
+"Macht einen Typ unveränderlich: Setzt das Flag :c:macro:"
+"`Py_TPFLAGS_IMMUTABLETYPE`."
 
 #: ../../c-api/type.rst:493
 msgid "All base classes of *type* must be immutable."
-msgstr ""
+msgstr "Alle Basisklassen von *type* müssen unveränderlich sein."
 
 #: ../../c-api/type.rst:495
 msgid "On success, return ``0``. On error, set an exception and return ``-1``."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück. Bei einem Fehler wird eine Ausnahme gesetzt "
+"und ``-1`` zurückgegeben."
 
 #: ../../c-api/type.rst:498
 msgid ""
 "The type must not be used before it's made immutable. For example, type "
 "instances must not be created before the type is made immutable."
 msgstr ""
+"Der Typ darf nicht verwendet werden, bevor er unveränderlich gemacht wurde. "
+"Zum Beispiel dürfen keine Instanzen des Typs erzeugt werden, bevor er "
+"unveränderlich gemacht wurde."
 
 #: ../../c-api/type.rst:514
 msgid "Structure defining a type's behavior."
@@ -574,8 +756,8 @@ msgstr ""
 
 #: ../../c-api/type.rst:522
 msgid ""
-"If positive, specifies the size of the instance in bytes. It is used to "
-"set :c:member:`PyTypeObject.tp_basicsize`."
+"If positive, specifies the size of the instance in bytes. It is used to set :"
+"c:member:`PyTypeObject.tp_basicsize`."
 msgstr ""
 
 #: ../../c-api/type.rst:525
@@ -587,22 +769,21 @@ msgstr ""
 #: ../../c-api/type.rst:528
 msgid ""
 "If negative, the absolute value specifies how much space instances of the "
-"class need *in addition* to the superclass. "
-"Use :c:func:`PyObject_GetTypeData` to get a pointer to subclass-specific "
-"memory reserved this way. For negative :c:member:`!basicsize`, Python will "
-"insert padding when needed to meet :c:member:`~PyTypeObject.tp_basicsize`'s "
-"alignment requirements."
+"class need *in addition* to the superclass. Use :c:func:"
+"`PyObject_GetTypeData` to get a pointer to subclass-specific memory reserved "
+"this way. For negative :c:member:`!basicsize`, Python will insert padding "
+"when needed to meet :c:member:`~PyTypeObject.tp_basicsize`'s alignment "
+"requirements."
 msgstr ""
 
 #: ../../c-api/type.rst:538
 msgid "Previously, this field could not be negative."
-msgstr ""
+msgstr "Früher durfte dieses Feld nicht negativ sein."
 
 #: ../../c-api/type.rst:542
 msgid ""
-"Size of one element of a variable-size type, in bytes. Used to "
-"set :c:member:`PyTypeObject.tp_itemsize`. See ``tp_itemsize`` documentation "
-"for caveats."
+"Size of one element of a variable-size type, in bytes. Used to set :c:member:"
+"`PyTypeObject.tp_itemsize`. See ``tp_itemsize`` documentation for caveats."
 msgstr ""
 
 #: ../../c-api/type.rst:546
@@ -619,22 +800,29 @@ msgid ""
 "The base is not variable-sized (its :c:member:`~PyTypeObject.tp_itemsize` is "
 "zero)."
 msgstr ""
+"Die Basis hat keine variable Größe (ihr :c:member:`~PyTypeObject."
+"tp_itemsize` ist null)."
 
 #: ../../c-api/type.rst:555
 msgid ""
 "The requested :c:member:`PyType_Spec.basicsize` is positive, suggesting that "
 "the memory layout of the base class is known."
 msgstr ""
+"Das angeforderte :c:member:`PyType_Spec.basicsize` ist positiv, was darauf "
+"hindeutet, dass das Speicherlayout der Basisklasse bekannt ist."
 
 #: ../../c-api/type.rst:557
 msgid ""
 "The requested :c:member:`PyType_Spec.basicsize` is zero, suggesting that the "
 "subclass does not access the instance's memory directly."
 msgstr ""
+"Das angeforderte :c:member:`PyType_Spec.basicsize` ist null, was darauf "
+"hindeutet, dass die Unterklasse nicht direkt auf den Speicher der Instanz "
+"zugreift."
 
 #: ../../c-api/type.rst:560
 msgid "With the :c:macro:`Py_TPFLAGS_ITEMS_AT_END` flag."
-msgstr ""
+msgstr "Mit dem Flag :c:macro:`Py_TPFLAGS_ITEMS_AT_END`."
 
 #: ../../c-api/type.rst:564
 msgid "Type flags, used to set :c:member:`PyTypeObject.tp_flags`."
@@ -642,8 +830,8 @@ msgstr ""
 
 #: ../../c-api/type.rst:566
 msgid ""
-"If the ``Py_TPFLAGS_HEAPTYPE`` flag is not "
-"set, :c:func:`PyType_FromSpecWithBases` sets it automatically."
+"If the ``Py_TPFLAGS_HEAPTYPE`` flag is not set, :c:func:"
+"`PyType_FromSpecWithBases` sets it automatically."
 msgstr ""
 
 #: ../../c-api/type.rst:571
@@ -668,22 +856,25 @@ msgstr ""
 
 #: ../../c-api/type.rst:591
 msgid ""
-"Slot IDs are named like the field names of the "
-"structures :c:type:`PyTypeObject`, :c:type:`PyNumberMethods`, :c:type:`PySequenceMethods`, :c:type:`PyMappingMethods` "
-"and :c:type:`PyAsyncMethods` with an added ``Py_`` prefix. For example, use:"
+"Slot IDs are named like the field names of the structures :c:type:"
+"`PyTypeObject`, :c:type:`PyNumberMethods`, :c:type:`PySequenceMethods`, :c:"
+"type:`PyMappingMethods` and :c:type:`PyAsyncMethods` with an added ``Py_`` "
+"prefix. For example, use:"
 msgstr ""
 
 #: ../../c-api/type.rst:597
 msgid ":c:data:`Py_tp_dealloc` to set :c:member:`PyTypeObject.tp_dealloc`"
 msgstr ""
+":c:data:`Py_tp_dealloc`, um :c:member:`PyTypeObject.tp_dealloc` zu setzen"
 
 #: ../../c-api/type.rst:598
 msgid ":c:data:`Py_nb_add` to set :c:member:`PyNumberMethods.nb_add`"
-msgstr ""
+msgstr ":c:data:`Py_nb_add`, um :c:member:`PyNumberMethods.nb_add` zu setzen"
 
 #: ../../c-api/type.rst:599
 msgid ":c:data:`Py_sq_length` to set :c:member:`PySequenceMethods.sq_length`"
 msgstr ""
+":c:data:`Py_sq_length`, um :c:member:`PySequenceMethods.sq_length` zu setzen"
 
 #: ../../c-api/type.rst:601
 msgid ""
@@ -693,73 +884,98 @@ msgstr ""
 
 #: ../../c-api/type.rst:604
 msgid ":c:data:`Py_tp_token`"
-msgstr ""
+msgstr ":c:data:`Py_tp_token`"
 
 #: ../../c-api/type.rst:606
 msgid ""
 "The following “offset” fields cannot be set using :c:type:`PyType_Slot`:"
 msgstr ""
+"Die folgenden „Offset“-Felder lassen sich nicht mit :c:type:`PyType_Slot` "
+"setzen:"
 
 #: ../../c-api/type.rst:608
 msgid ""
-":c:member:`~PyTypeObject.tp_weaklistoffset` "
-"(use :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF` instead if possible)"
+":c:member:`~PyTypeObject.tp_weaklistoffset` (use :c:macro:"
+"`Py_TPFLAGS_MANAGED_WEAKREF` instead if possible)"
 msgstr ""
+":c:member:`~PyTypeObject.tp_weaklistoffset` (verwende nach Möglichkeit "
+"stattdessen :c:macro:`Py_TPFLAGS_MANAGED_WEAKREF`)"
 
 #: ../../c-api/type.rst:610
 msgid ""
-":c:member:`~PyTypeObject.tp_dictoffset` "
-"(use :c:macro:`Py_TPFLAGS_MANAGED_DICT` instead if possible)"
+":c:member:`~PyTypeObject.tp_dictoffset` (use :c:macro:"
+"`Py_TPFLAGS_MANAGED_DICT` instead if possible)"
 msgstr ""
+":c:member:`~PyTypeObject.tp_dictoffset` (verwende nach Möglichkeit "
+"stattdessen :c:macro:`Py_TPFLAGS_MANAGED_DICT`)"
 
 #: ../../c-api/type.rst:612
 msgid ""
 ":c:member:`~PyTypeObject.tp_vectorcall_offset` (use "
 "``\"__vectorcalloffset__\"`` in :ref:`PyMemberDef <pymemberdef-offsets>`)"
 msgstr ""
+":c:member:`~PyTypeObject.tp_vectorcall_offset` (verwende "
+"``\"__vectorcalloffset__\"`` in :ref:`PyMemberDef <pymemberdef-offsets>`)"
 
 #: ../../c-api/type.rst:616
 msgid ""
 "If it is not possible to switch to a ``MANAGED`` flag (for example, for "
-"vectorcall or to support Python older than 3.12), specify the offset "
-"in :c:data:`Py_tp_members`. See :ref:`PyMemberDef documentation <pymemberdef-"
+"vectorcall or to support Python older than 3.12), specify the offset in :c:"
+"data:`Py_tp_members`. See :ref:`PyMemberDef documentation <pymemberdef-"
 "offsets>` for details."
 msgstr ""
+"Ist ein Wechsel zu einem ``MANAGED``-Flag nicht möglich (zum Beispiel für "
+"Vectorcall oder zur Unterstützung von Python älter als 3.12), gib den Offset "
+"in :c:data:`Py_tp_members` an. Details siehe :ref:`Dokumentation von "
+"PyMemberDef <pymemberdef-offsets>`."
 
 #: ../../c-api/type.rst:622
 msgid ""
 "The following internal fields cannot be set at all when creating a heap type:"
 msgstr ""
+"Die folgenden internen Felder lassen sich beim Erzeugen eines Heap-Typs "
+"überhaupt nicht setzen:"
 
 #: ../../c-api/type.rst:625
 msgid ""
-":c:member:`~PyTypeObject.tp_dict`, :c:member:`~PyTypeObject.tp_mro`, :c:member:`~PyTypeObject.tp_cache`, :c:member:`~PyTypeObject.tp_subclasses`, "
+":c:member:`~PyTypeObject.tp_dict`, :c:member:`~PyTypeObject.tp_mro`, :c:"
+"member:`~PyTypeObject.tp_cache`, :c:member:`~PyTypeObject.tp_subclasses`, "
 "and :c:member:`~PyTypeObject.tp_weaklist`."
 msgstr ""
+":c:member:`~PyTypeObject.tp_dict`, :c:member:`~PyTypeObject.tp_mro`, :c:"
+"member:`~PyTypeObject.tp_cache`, :c:member:`~PyTypeObject.tp_subclasses` "
+"und :c:member:`~PyTypeObject.tp_weaklist`."
 
 #: ../../c-api/type.rst:631
 msgid ""
 "Setting :c:data:`Py_tp_bases` or :c:data:`Py_tp_base` may be problematic on "
-"some platforms. To avoid issues, use the *bases* argument "
-"of :c:func:`PyType_FromSpecWithBases` instead."
+"some platforms. To avoid issues, use the *bases* argument of :c:func:"
+"`PyType_FromSpecWithBases` instead."
 msgstr ""
 
 #: ../../c-api/type.rst:636
 msgid "Slots in :c:type:`PyBufferProcs` may be set in the unlimited API."
 msgstr ""
+"Slots in :c:type:`PyBufferProcs` können in der uneingeschränkten API gesetzt "
+"werden."
 
 #: ../../c-api/type.rst:639
 msgid ""
-":c:member:`~PyBufferProcs.bf_getbuffer` "
-"and :c:member:`~PyBufferProcs.bf_releasebuffer` are now available under "
-"the :ref:`limited API <limited-c-api>`."
+":c:member:`~PyBufferProcs.bf_getbuffer` and :c:member:`~PyBufferProcs."
+"bf_releasebuffer` are now available under the :ref:`limited API <limited-c-"
+"api>`."
 msgstr ""
+":c:member:`~PyBufferProcs.bf_getbuffer` und :c:member:`~PyBufferProcs."
+"bf_releasebuffer` sind jetzt in der :ref:`eingeschränkten API <limited-c-"
+"api>` verfügbar."
 
 #: ../../c-api/type.rst:644
 msgid ""
-"The field :c:member:`~PyTypeObject.tp_vectorcall` can now be set "
-"using :c:data:`Py_tp_vectorcall`.  See the field's documentation for details."
+"The field :c:member:`~PyTypeObject.tp_vectorcall` can now be set using :c:"
+"data:`Py_tp_vectorcall`.  See the field's documentation for details."
 msgstr ""
+"Das Feld :c:member:`~PyTypeObject.tp_vectorcall` lässt sich jetzt mit :c:"
+"data:`Py_tp_vectorcall` setzen. Details siehe die Dokumentation des Felds."
 
 #: ../../c-api/type.rst:651
 msgid ""
@@ -773,13 +989,15 @@ msgstr ""
 
 #: ../../c-api/type.rst:656
 msgid ":c:data:`Py_tp_doc`"
-msgstr ""
+msgstr ":c:data:`Py_tp_doc`"
 
 #: ../../c-api/type.rst:657
 msgid ""
 ":c:data:`Py_tp_token` (for clarity, prefer :c:data:`Py_TP_USE_SPEC` rather "
 "than ``NULL``)"
 msgstr ""
+":c:data:`Py_tp_token` (verwende der Klarheit halber lieber :c:data:"
+"`Py_TP_USE_SPEC` statt ``NULL``)"
 
 #: ../../c-api/type.rst:663
 msgid ""
@@ -798,44 +1016,56 @@ msgid ""
 "static PyType_Slot foo_slots[] = {\n"
 "   {Py_tp_token, Py_TP_USE_SPEC},"
 msgstr ""
+"static PyType_Slot foo_slots[] = {\n"
+"   {Py_tp_token, Py_TP_USE_SPEC},"
 
 #: ../../c-api/type.rst:675
 msgid "It can also be set to an arbitrary pointer, but you must ensure that:"
 msgstr ""
+"Es kann auch auf einen beliebigen Zeiger gesetzt werden, du musst aber "
+"sicherstellen, dass:"
 
 #: ../../c-api/type.rst:677
 msgid ""
 "The pointer outlives the class, so it's not reused for something else while "
 "the class exists."
 msgstr ""
+"der Zeiger die Klasse überdauert, damit er nicht für etwas anderes "
+"wiederverwendet wird, solange die Klasse existiert."
 
 #: ../../c-api/type.rst:679
 msgid ""
 "It \"belongs\" to the extension module where the class lives, so it will not "
 "clash with other extensions."
 msgstr ""
+"er dem Erweiterungsmodul „gehört“, in dem die Klasse lebt, damit er nicht "
+"mit anderen Erweiterungen kollidiert."
 
 #: ../../c-api/type.rst:682
 msgid ""
 "Use :c:func:`PyType_GetBaseByToken` to check if a class's superclass has a "
 "given token -- that is, check whether the memory layout is compatible."
 msgstr ""
+"Mit :c:func:`PyType_GetBaseByToken` prüfst du, ob eine Oberklasse einer "
+"Klasse ein bestimmtes Token hat -- also ob das Speicherlayout kompatibel ist."
 
 #: ../../c-api/type.rst:685
 msgid ""
-"To get the token for a given class (without considering superclasses), "
-"use :c:func:`PyType_GetSlot` with ``Py_tp_token``."
+"To get the token for a given class (without considering superclasses), use :"
+"c:func:`PyType_GetSlot` with ``Py_tp_token``."
 msgstr ""
+"Um das Token einer bestimmten Klasse (ohne Berücksichtigung der Oberklassen) "
+"zu erhalten, verwende :c:func:`PyType_GetSlot` mit ``Py_tp_token``."
 
 #: ../../c-api/type.rst:694
 msgid ""
-"Used as a value with :c:data:`Py_tp_token` to set the token to the "
-"class's :c:type:`PyType_Spec`. Expands to ``NULL``."
+"Used as a value with :c:data:`Py_tp_token` to set the token to the class's :"
+"c:type:`PyType_Spec`. Expands to ``NULL``."
 msgstr ""
 
 #: ../../c-api/type.rst:8
 msgid "object"
-msgstr ""
+msgstr "object"
 
 #: ../../c-api/type.rst:8
 msgid "type"

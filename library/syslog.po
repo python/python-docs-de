@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../../library/syslog.rst:2
 msgid ":mod:`!syslog` --- Unix syslog library routines"
-msgstr ""
+msgstr ":mod:`!syslog` --- Unix-syslog-Bibliotheksroutinen"
 
 #: ../../library/syslog.rst:9
 msgid ""
@@ -31,22 +31,28 @@ msgid ""
 "Refer to the Unix manual pages for a detailed description of the ``syslog`` "
 "facility."
 msgstr ""
+"Dieses Modul bietet eine Schnittstelle zu den Unix-Bibliotheksroutinen "
+"``syslog``. Eine ausführliche Beschreibung der ``syslog``-Funktionalität "
+"findest du in den Unix-Manpages."
 
 #: ../../library/syslog.rst:13
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/syslog.rst:15
 msgid ""
 "This module wraps the system ``syslog`` family of routines.  A pure Python "
-"library that can speak to a syslog server is available in "
-"the :mod:`logging.handlers` module "
-"as :class:`~logging.handlers.SysLogHandler`."
+"library that can speak to a syslog server is available in the :mod:`logging."
+"handlers` module as :class:`~logging.handlers.SysLogHandler`."
 msgstr ""
+"Dieses Modul umhüllt die Familie der System-Routinen ``syslog``. Eine reine "
+"Python-Bibliothek, die mit einem syslog-Server kommunizieren kann, steht im "
+"Modul :mod:`logging.handlers` als :class:`~logging.handlers.SysLogHandler` "
+"zur Verfügung."
 
 #: ../../library/syslog.rst:19
 msgid "The module defines the following functions:"
-msgstr ""
+msgstr "Das Modul legt die folgenden Funktionen fest:"
 
 #: ../../library/syslog.rst:25
 msgid ""
@@ -57,18 +63,29 @@ msgid ""
 "not encoded in *priority* using logical-or (``LOG_INFO | LOG_USER``), the "
 "value given in the :func:`openlog` call is used."
 msgstr ""
+"Sendet den String *message* an den System-Logger. Bei Bedarf wird ein "
+"abschließender Zeilenumbruch angehängt. Jede Meldung wird mit einer "
+"Priorität versehen, die sich aus einer *facility* und einem *level* "
+"zusammensetzt. Das optionale Argument *priority*, standardmäßig :const:"
+"`LOG_INFO`, bestimmt die Priorität der Meldung. Ist die Facility nicht per "
+"logischem ODER in *priority* kodiert (``LOG_INFO | LOG_USER``), wird der im "
+"Aufruf von :func:`openlog` angegebene Wert verwendet."
 
 #: ../../library/syslog.rst:32
 msgid ""
-"If :func:`openlog` has not been called prior to the call "
-"to :func:`~syslog.syslog`, :func:`openlog` will be called with no arguments."
+"If :func:`openlog` has not been called prior to the call to :func:`~syslog."
+"syslog`, :func:`openlog` will be called with no arguments."
 msgstr ""
+"Wurde :func:`openlog` vor dem Aufruf von :func:`~syslog.syslog` nicht "
+"aufgerufen, wird :func:`openlog` ohne Argumente aufgerufen."
 
 #: ../../library/syslog.rst:35
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``syslog.syslog`` with arguments "
 "``priority``, ``message``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``syslog.syslog`` mit den "
+"Argumenten ``priority`` und ``message`` aus."
 
 #: ../../library/syslog.rst:37
 msgid ""
@@ -76,15 +93,24 @@ msgid ""
 "it wasn't called prior to the call to :func:`~syslog.syslog`, deferring to "
 "the syslog implementation to call ``openlog()``."
 msgstr ""
+"In früheren Versionen wurde :func:`openlog` nicht automatisch aufgerufen, "
+"wenn es vor dem Aufruf von :func:`~syslog.syslog` nicht aufgerufen worden "
+"war. Der Aufruf von ``openlog()`` blieb dann der syslog-Implementierung "
+"überlassen."
 
 #: ../../library/syslog.rst:42
 msgid ""
 "This function is restricted in subinterpreters. (Only code that runs in "
 "multiple interpreters is affected and the restriction is not relevant for "
-"most users.) :func:`openlog` must be called in the main interpreter "
-"before :func:`~syslog.syslog` may be used in a subinterpreter.  Otherwise it "
-"will raise :exc:`RuntimeError`."
+"most users.) :func:`openlog` must be called in the main interpreter before :"
+"func:`~syslog.syslog` may be used in a subinterpreter.  Otherwise it will "
+"raise :exc:`RuntimeError`."
 msgstr ""
+"Diese Funktion ist in Subinterpretern eingeschränkt. (Betroffen ist nur "
+"Code, der in mehreren Interpretern läuft, für die meisten Benutzer ist die "
+"Einschränkung nicht relevant.) :func:`openlog` muss im Hauptinterpreter "
+"aufgerufen werden, bevor :func:`~syslog.syslog` in einem Subinterpreter "
+"verwendet werden kann. Andernfalls wird :exc:`RuntimeError` ausgelöst."
 
 #: ../../library/syslog.rst:53
 msgid ""
@@ -92,6 +118,9 @@ msgid ""
 "calling :func:`openlog`.  :func:`~syslog.syslog` will call :func:`openlog` "
 "with no arguments if the log is not currently open."
 msgstr ""
+"Logging-Optionen nachfolgender Aufrufe von :func:`~syslog.syslog` lassen "
+"sich durch Aufruf von :func:`openlog` setzen. :func:`~syslog.syslog` ruft :"
+"func:`openlog` ohne Argumente auf, wenn das Log derzeit nicht offen ist."
 
 #: ../../library/syslog.rst:57
 msgid ""
@@ -102,45 +131,70 @@ msgid ""
 "keyword argument (default is :const:`LOG_USER`) sets the default facility "
 "for messages which do not have a facility explicitly encoded."
 msgstr ""
+"Das optionale Schlüsselwortargument *ident* ist ein String, der jeder "
+"Meldung vorangestellt wird. Standard ist ``sys.argv[0]`` ohne führende "
+"Pfadkomponenten. Das optionale Schlüsselwortargument *logoption* (Standard "
+"0) ist ein Bitfeld -- mögliche Werte zum Kombinieren siehe unten. Das "
+"optionale Schlüsselwortargument *facility* (Standard :const:`LOG_USER`) "
+"setzt die Standard-Facility für Meldungen, bei denen keine Facility explizit "
+"kodiert ist."
 
 #: ../../library/syslog.rst:64
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``syslog.openlog`` with arguments "
 "``ident``, ``logoption``, ``facility``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``syslog.openlog`` mit den "
+"Argumenten ``ident``, ``logoption`` und ``facility`` aus."
 
 #: ../../library/syslog.rst:66
 msgid ""
 "In previous versions, keyword arguments were not allowed, and *ident* was "
 "required."
 msgstr ""
+"In früheren Versionen waren Schlüsselwortargumente nicht erlaubt, und "
+"*ident* war erforderlich."
 
 #: ../../library/syslog.rst:70 ../../library/syslog.rst:89
 msgid ""
 "This function is restricted in subinterpreters. (Only code that runs in "
 "multiple interpreters is affected and the restriction is not relevant for "
-"most users.) This may only be called in the main interpreter. It will "
-"raise :exc:`RuntimeError` if called in a subinterpreter."
+"most users.) This may only be called in the main interpreter. It will raise :"
+"exc:`RuntimeError` if called in a subinterpreter."
 msgstr ""
+"Diese Funktion ist in Subinterpretern eingeschränkt. (Betroffen ist nur "
+"Code, der in mehreren Interpretern läuft, für die meisten Benutzer ist die "
+"Einschränkung nicht relevant.) Sie darf nur im Hauptinterpreter aufgerufen "
+"werden. Bei einem Aufruf in einem Subinterpreter wird :exc:`RuntimeError` "
+"ausgelöst."
 
 #: ../../library/syslog.rst:80
 msgid ""
 "Reset the syslog module values and call the system library ``closelog()``."
 msgstr ""
+"Setzt die Werte des Moduls syslog zurück und ruft die Systemfunktion "
+"``closelog()`` auf."
 
 #: ../../library/syslog.rst:82
 msgid ""
 "This causes the module to behave as it does when initially imported.  For "
 "example, :func:`openlog` will be called on the first :func:`~syslog.syslog` "
-"call (if :func:`openlog` hasn't already been called), and *ident* and "
-"other :func:`openlog` parameters are reset to defaults."
+"call (if :func:`openlog` hasn't already been called), and *ident* and other :"
+"func:`openlog` parameters are reset to defaults."
 msgstr ""
+"Dadurch verhält sich das Modul wie direkt nach dem ersten Import. Zum "
+"Beispiel wird :func:`openlog` beim ersten Aufruf von :func:`~syslog.syslog` "
+"aufgerufen (falls :func:`openlog` noch nicht aufgerufen wurde), und *ident* "
+"sowie andere Parameter von :func:`openlog` werden auf ihre Standardwerte "
+"zurückgesetzt."
 
 #: ../../library/syslog.rst:87
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``syslog.closelog`` with no "
 "arguments."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``syslog.closelog`` ohne Argumente "
+"aus."
 
 #: ../../library/syslog.rst:99
 msgid ""
@@ -151,39 +205,54 @@ msgid ""
 "The function ``LOG_UPTO(pri)`` calculates the mask for all priorities up to "
 "and including *pri*."
 msgstr ""
+"Setzt die Prioritätsmaske auf *maskpri* und gibt den vorherigen Maskenwert "
+"zurück. Aufrufe von :func:`~syslog.syslog` mit einer Prioritätsstufe, die "
+"nicht in *maskpri* gesetzt ist, werden ignoriert. Standardmäßig werden alle "
+"Prioritäten protokolliert. Die Funktion ``LOG_MASK(pri)`` berechnet die "
+"Maske für die einzelne Priorität *pri*. Die Funktion ``LOG_UPTO(pri)`` "
+"berechnet die Maske für alle Prioritäten bis einschließlich *pri*."
 
 #: ../../library/syslog.rst:106
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``syslog.setlogmask`` with "
 "argument ``maskpri``."
 msgstr ""
+"Löst ein :ref:`Audit-Ereignis <auditing>` ``syslog.setlogmask`` mit dem "
+"Argument ``maskpri`` aus."
 
 #: ../../library/syslog.rst:108
 msgid "The module defines the following constants:"
-msgstr ""
+msgstr "Das Modul definiert folgende Konstanten:"
 
 #: ../../library/syslog.rst:120
 msgid "Priority levels (high to low)."
-msgstr ""
+msgstr "Prioritätsstufen (von hoch nach niedrig)."
 
 #: ../../library/syslog.rst:149
 msgid ""
-"Facilities, depending on availability in ``<syslog.h>`` "
-"for :const:`LOG_AUTHPRIV`, :const:`LOG_FTP`, :const:`LOG_NETINFO`, :const:`LOG_REMOTEAUTH`, :const:`LOG_INSTALL` "
-"and :const:`LOG_RAS`."
+"Facilities, depending on availability in ``<syslog.h>`` for :const:"
+"`LOG_AUTHPRIV`, :const:`LOG_FTP`, :const:`LOG_NETINFO`, :const:"
+"`LOG_REMOTEAUTH`, :const:`LOG_INSTALL` and :const:`LOG_RAS`."
 msgstr ""
+"Facilities, wobei :const:`LOG_AUTHPRIV`, :const:`LOG_FTP`, :const:"
+"`LOG_NETINFO`, :const:`LOG_REMOTEAUTH`, :const:`LOG_INSTALL` und :const:"
+"`LOG_RAS` von der Verfügbarkeit in ``<syslog.h>`` abhängen."
 
 #: ../../library/syslog.rst:153
 msgid ""
-"Added :const:`LOG_FTP`, :const:`LOG_NETINFO`, :const:`LOG_REMOTEAUTH`, :const:`LOG_INSTALL`, :const:`LOG_RAS`, "
-"and :const:`LOG_LAUNCHD`."
+"Added :const:`LOG_FTP`, :const:`LOG_NETINFO`, :const:`LOG_REMOTEAUTH`, :"
+"const:`LOG_INSTALL`, :const:`LOG_RAS`, and :const:`LOG_LAUNCHD`."
 msgstr ""
+":const:`LOG_FTP`, :const:`LOG_NETINFO`, :const:`LOG_REMOTEAUTH`, :const:"
+"`LOG_INSTALL`, :const:`LOG_RAS` und :const:`LOG_LAUNCHD` hinzugefügt."
 
 #: ../../library/syslog.rst:164
 msgid ""
-"Log options, depending on availability in ``<syslog.h>`` "
-"for :const:`LOG_ODELAY`, :const:`LOG_NOWAIT` and :const:`LOG_PERROR`."
+"Log options, depending on availability in ``<syslog.h>`` for :const:"
+"`LOG_ODELAY`, :const:`LOG_NOWAIT` and :const:`LOG_PERROR`."
 msgstr ""
+"Log-Optionen, wobei :const:`LOG_ODELAY`, :const:`LOG_NOWAIT` und :const:"
+"`LOG_PERROR` von der Verfügbarkeit in ``<syslog.h>`` abhängen."
 
 #: ../../library/syslog.rst:169
 msgid "Examples"
@@ -191,11 +260,11 @@ msgstr "Beispiele"
 
 #: ../../library/syslog.rst:172
 msgid "Simple example"
-msgstr ""
+msgstr "Einfaches Beispiel"
 
 #: ../../library/syslog.rst:174
 msgid "A simple set of examples::"
-msgstr ""
+msgstr "Einige einfache Beispiele::"
 
 #: ../../library/syslog.rst:176
 msgid ""
@@ -205,6 +274,11 @@ msgid ""
 "if error:\n"
 "    syslog.syslog(syslog.LOG_ERR, 'Processing started')"
 msgstr ""
+"import syslog\n"
+"\n"
+"syslog.syslog('Processing started')\n"
+"if error:\n"
+"    syslog.syslog(syslog.LOG_ERR, 'Processing started')"
 
 #: ../../library/syslog.rst:182
 msgid ""
@@ -212,9 +286,14 @@ msgid ""
 "in logged messages, and write the messages to the destination facility used "
 "for mail logging::"
 msgstr ""
+"Ein Beispiel, das einige Log-Optionen setzt. Damit wird die Prozess-ID in "
+"die protokollierten Meldungen aufgenommen, und die Meldungen werden an die "
+"Facility geschrieben, die für das Mail-Logging verwendet wird::"
 
 #: ../../library/syslog.rst:186
 msgid ""
 "syslog.openlog(logoption=syslog.LOG_PID, facility=syslog.LOG_MAIL)\n"
 "syslog.syslog('E-mail processing initiated...')"
 msgstr ""
+"syslog.openlog(logoption=syslog.LOG_PID, facility=syslog.LOG_MAIL)\n"
+"syslog.syslog('E-mail processing initiated...')"

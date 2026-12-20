@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../../library/binascii.rst:2
 msgid ":mod:`!binascii` --- Convert between binary and ASCII"
-msgstr ""
+msgstr ":mod:`!binascii` --- Umwandlung zwischen Binärdaten und ASCII"
 
 #: ../../library/binascii.rst:13
 msgid ""
@@ -33,6 +33,12 @@ msgid ""
 "instead. The :mod:`!binascii` module contains low-level functions written in "
 "C for greater speed that are used by the higher-level modules."
 msgstr ""
+"Das Modul :mod:`!binascii` enthält eine Reihe von Methoden zur Umwandlung "
+"zwischen Binärdaten und verschiedenen ASCII-kodierten Binärdarstellungen. "
+"Normalerweise verwendest du diese Funktionen nicht direkt, sondern "
+"stattdessen Wrapper-Module wie :mod:`base64`. Das Modul :mod:`!binascii` "
+"enthält in C geschriebene Low-Level-Funktionen für höhere Geschwindigkeit, "
+"die von den High-Level-Modulen verwendet werden."
 
 #: ../../library/binascii.rst:22
 msgid ""
@@ -41,14 +47,20 @@ msgid ""
 "(such as :class:`bytes`, :class:`bytearray` and other objects that support "
 "the buffer protocol)."
 msgstr ""
+"``a2b_*``-Funktionen akzeptieren Unicode-Strings, die nur ASCII-Zeichen "
+"enthalten. Andere Funktionen akzeptieren nur :term:`bytes-ähnliche Objekte "
+"<bytes-like object>` (etwa :class:`bytes`, :class:`bytearray` und andere "
+"Objekte, die das Pufferprotokoll unterstützen)."
 
 #: ../../library/binascii.rst:27
 msgid "ASCII-only unicode strings are now accepted by the ``a2b_*`` functions."
 msgstr ""
+"Die ``a2b_*``-Funktionen akzeptieren jetzt Unicode-Strings, die nur ASCII "
+"enthalten."
 
 #: ../../library/binascii.rst:31
 msgid "The :mod:`!binascii` module defines the following functions:"
-msgstr ""
+msgstr "Das Modul :mod:`!binascii` definiert die folgenden Funktionen:"
 
 #: ../../library/binascii.rst:36
 msgid ""
@@ -56,6 +68,10 @@ msgid ""
 "data. Lines normally contain 45 (binary) bytes, except for the last line. "
 "Line data may be followed by whitespace."
 msgstr ""
+"Wandelt eine einzelne Zeile uu-kodierter Daten zurück in Binärdaten um und "
+"gibt die Binärdaten zurück. Zeilen enthalten normalerweise 45 (binäre) "
+"Bytes, außer der letzten Zeile. Auf die Zeilendaten können Leerraumzeichen "
+"folgen."
 
 #: ../../library/binascii.rst:43
 msgid ""
@@ -64,26 +80,34 @@ msgid ""
 "most 45. If *backtick* is true, zeros are represented by ``'`'`` instead of "
 "spaces."
 msgstr ""
+"Wandelt Binärdaten in eine Zeile aus ASCII-Zeichen um. Der Rückgabewert ist "
+"die umgewandelte Zeile einschließlich eines Zeilenumbruchzeichens. *data* "
+"sollte höchstens 45 lang sein. Ist *backtick* wahr, werden Nullen durch "
+"``'`'`` statt durch Leerzeichen dargestellt."
 
 #: ../../library/binascii.rst:47
 msgid "Added the *backtick* parameter."
-msgstr ""
+msgstr "Der Parameter *backtick* wurde hinzugefügt."
 
 #: ../../library/binascii.rst:53
 msgid ""
 "Convert a block of base64 data back to binary and return the binary data. "
 "More than one line may be passed at a time."
 msgstr ""
+"Wandelt einen Block base64-Daten zurück in Binärdaten um und gibt die "
+"Binärdaten zurück. Es können mehrere Zeilen auf einmal übergeben werden."
 
 #: ../../library/binascii.rst:56
 msgid ""
 "If *strict_mode* is true, only valid base64 data will be converted. Invalid "
 "base64 data will raise :exc:`binascii.Error`."
 msgstr ""
+"Ist *strict_mode* wahr, werden nur gültige base64-Daten umgewandelt. "
+"Ungültige base64-Daten lösen :exc:`binascii.Error` aus."
 
 #: ../../library/binascii.rst:59
 msgid "Valid base64:"
-msgstr ""
+msgstr "Gültiges base64:"
 
 #: ../../library/binascii.rst:61
 msgid "Conforms to :rfc:`3548`."
@@ -91,21 +115,23 @@ msgstr ""
 
 #: ../../library/binascii.rst:62
 msgid "Contains only characters from the base64 alphabet."
-msgstr ""
+msgstr "Enthält nur Zeichen aus dem base64-Alphabet."
 
 #: ../../library/binascii.rst:63
 msgid ""
 "Contains no excess data after padding (including excess padding, newlines, "
 "etc.)."
 msgstr ""
+"Enthält nach dem Padding keine überzähligen Daten (einschließlich "
+"überzähligen Paddings, Zeilenumbrüchen usw.)."
 
 #: ../../library/binascii.rst:64
 msgid "Does not start with a padding."
-msgstr ""
+msgstr "Beginnt nicht mit Padding."
 
 #: ../../library/binascii.rst:66
 msgid "Added the *strict_mode* parameter."
-msgstr ""
+msgstr "Der Parameter *strict_mode* wurde hinzugefügt."
 
 #: ../../library/binascii.rst:72
 msgid ""
@@ -116,7 +142,7 @@ msgstr ""
 
 #: ../../library/binascii.rst:76
 msgid "Added the *newline* parameter."
-msgstr ""
+msgstr "Der Parameter *newline* wurde hinzugefügt."
 
 #: ../../library/binascii.rst:82
 msgid ""
@@ -124,6 +150,10 @@ msgid ""
 "binary data. More than one line may be passed at a time. If the optional "
 "argument *header* is present and true, underscores will be decoded as spaces."
 msgstr ""
+"Wandelt einen Block quoted-printable-Daten zurück in Binärdaten um und gibt "
+"die Binärdaten zurück. Es können mehrere Zeilen auf einmal übergeben werden. "
+"Ist das optionale Argument *header* vorhanden und wahr, werden Unterstriche "
+"als Leerzeichen dekodiert."
 
 #: ../../library/binascii.rst:89
 msgid ""
@@ -137,6 +167,16 @@ msgid ""
 "If the optional argument *header* is present and true, spaces will be "
 "encoded as underscores per :rfc:`1522`."
 msgstr ""
+"Wandelt Binärdaten in eine oder mehrere Zeilen aus ASCII-Zeichen in quoted-"
+"printable-Kodierung um. Der Rückgabewert sind die umgewandelte(n) Zeile(n). "
+"Ist das optionale Argument *quotetabs* vorhanden und wahr, werden alle "
+"Tabulatoren und Leerzeichen kodiert. Ist das optionale Argument *istext* "
+"vorhanden und wahr, werden Zeilenumbrüche nicht kodiert, abschließender "
+"Leerraum aber schon. Ist das optionale Argument *istext* vorhanden und "
+"falsch, werden auch Zeilenumbruchzeichen kodiert, da sonst die Umwandlung "
+"von Zeilenenden den binären Datenstrom beschädigen könnte. Ist das optionale "
+"Argument *header* vorhanden und wahr, werden Leerzeichen gemäß :rfc:`1522` "
+"als Unterstriche kodiert."
 
 #: ../../library/binascii.rst:102
 msgid ""
@@ -145,6 +185,10 @@ msgid ""
 "+ *x*:sup:`12` + *x*:sup:`5` + 1, often represented as 0x1021.  This CRC is "
 "used in the binhex4 format."
 msgstr ""
+"Berechnet einen 16-Bit-CRC-Wert von *data*, beginnend mit *value* als "
+"Anfangs-CRC, und gibt das Ergebnis zurück. Dabei wird das CRC-CCITT-Polynom "
+"*x*:sup:`16` + *x*:sup:`12` + *x*:sup:`5` + 1 verwendet, oft als 0x1021 "
+"dargestellt. Dieser CRC wird im binhex4-Format verwendet."
 
 #: ../../library/binascii.rst:110
 msgid ""
@@ -154,6 +198,11 @@ msgid ""
 "use as a checksum algorithm, it is not suitable for use as a general hash "
 "algorithm.  Use as follows::"
 msgstr ""
+"Berechnet CRC-32, die vorzeichenlose 32-Bit-Prüfsumme von *data*, beginnend "
+"mit einem Anfangs-CRC von *value*. Der Standard-Anfangs-CRC ist null. Der "
+"Algorithmus entspricht der Prüfsumme von ZIP-Dateien. Da der Algorithmus als "
+"Prüfsummenalgorithmus gedacht ist, eignet er sich nicht als allgemeiner Hash-"
+"Algorithmus. Verwendung wie folgt::"
 
 #: ../../library/binascii.rst:116
 msgid ""
@@ -163,10 +212,15 @@ msgid ""
 "crc = binascii.crc32(b\" world\", crc)\n"
 "print('crc32 = {:#010x}'.format(crc))"
 msgstr ""
+"print(binascii.crc32(b\"hello world\"))\n"
+"# Or, in two pieces:\n"
+"crc = binascii.crc32(b\"hello\")\n"
+"crc = binascii.crc32(b\" world\", crc)\n"
+"print('crc32 = {:#010x}'.format(crc))"
 
 #: ../../library/binascii.rst:122
 msgid "The result is always unsigned."
-msgstr ""
+msgstr "Das Ergebnis ist immer vorzeichenlos."
 
 #: ../../library/binascii.rst:128
 msgid ""
@@ -174,12 +228,18 @@ msgid ""
 "*data* is converted into the corresponding 2-digit hex representation.  The "
 "returned bytes object is therefore twice as long as the length of *data*."
 msgstr ""
+"Gibt die hexadezimale Darstellung der Binärdaten *data* zurück. Jedes Byte "
+"von *data* wird in die entsprechende zweistellige Hex-Darstellung "
+"umgewandelt. Das zurückgegebene bytes-Objekt ist daher doppelt so lang wie "
+"*data*."
 
 #: ../../library/binascii.rst:132
 msgid ""
 "Similar functionality (but returning a text string) is also conveniently "
 "accessible using the :meth:`bytes.hex` method."
 msgstr ""
+"Ähnliche Funktionalität (die aber einen Text-String zurückgibt) ist auch "
+"bequem über die Methode :meth:`bytes.hex` verfügbar."
 
 #: ../../library/binascii.rst:135
 msgid ""
@@ -188,10 +248,15 @@ msgid ""
 "Separator placement is counted from the right end of the output by default, "
 "if you wish to count from the left, supply a negative *bytes_per_sep* value."
 msgstr ""
+"Wird *sep* angegeben, muss es ein str- oder bytes-Objekt aus einem einzelnen "
+"Zeichen sein. Es wird in der Ausgabe nach jeweils *bytes_per_sep* "
+"Eingabebytes eingefügt. Die Position der Trennzeichen wird standardmäßig vom "
+"rechten Ende der Ausgabe aus gezählt. Willst du von links zählen, gib einen "
+"negativen Wert für *bytes_per_sep* an."
 
 #: ../../library/binascii.rst:150
 msgid "The *sep* and *bytes_per_sep* parameters were added."
-msgstr ""
+msgstr "Die Parameter *sep* und *bytes_per_sep* wurden hinzugefügt."
 
 #: ../../library/binascii.rst:156
 msgid ""
@@ -200,44 +265,58 @@ msgid ""
 "number of hexadecimal digits (which can be upper or lower case), otherwise "
 "an :exc:`Error` exception is raised."
 msgstr ""
+"Gibt die Binärdaten zurück, die der hexadezimale String *hexstr* darstellt. "
+"Diese Funktion ist die Umkehrung von :func:`b2a_hex`. *hexstr* muss eine "
+"gerade Anzahl von Hexadezimalziffern enthalten (in Groß- oder "
+"Kleinschreibung), andernfalls wird eine Ausnahme :exc:`Error` ausgelöst."
 
 #: ../../library/binascii.rst:161
 msgid ""
 "Similar functionality (but more liberal towards whitespace) is also "
 "accessible using the :meth:`bytes.fromhex` class method."
 msgstr ""
+"Ähnliche Funktionalität (die aber großzügiger mit Leerraum umgeht) ist auch "
+"über die Klassenmethode :meth:`bytes.fromhex` verfügbar."
 
 #: ../../library/binascii.rst:166
 msgid "Exception raised on errors. These are usually programming errors."
 msgstr ""
+"Ausnahme, die bei Fehlern ausgelöst wird. Das sind meist Programmierfehler."
 
 #: ../../library/binascii.rst:171
 msgid ""
 "Exception raised on incomplete data. These are usually not programming "
 "errors, but may be handled by reading a little more data and trying again."
 msgstr ""
+"Ausnahme, die bei unvollständigen Daten ausgelöst wird. Das sind meist keine "
+"Programmierfehler, sondern können behandelt werden, indem etwas mehr Daten "
+"gelesen und es erneut versucht wird."
 
 #: ../../library/binascii.rst:177
 msgid "Module :mod:`base64`"
-msgstr ""
+msgstr "Modul :mod:`base64`"
 
 #: ../../library/binascii.rst:178
 msgid ""
 "Support for RFC compliant base64-style encoding in base 16, 32, 64, and 85."
 msgstr ""
+"Unterstützung für RFC-konforme Kodierung im base64-Stil zur Basis 16, 32, 64 "
+"und 85."
 
 #: ../../library/binascii.rst:181
 msgid "Module :mod:`quopri`"
-msgstr ""
+msgstr "Modul :mod:`quopri`"
 
 #: ../../library/binascii.rst:182
 msgid "Support for quoted-printable encoding used in MIME email messages."
 msgstr ""
+"Unterstützung für die in MIME-E-Mail-Nachrichten verwendete quoted-printable-"
+"Kodierung."
 
 #: ../../library/binascii.rst:8
 msgid "module"
-msgstr "Modul"
+msgstr "module"
 
 #: ../../library/binascii.rst:8
 msgid "base64"
-msgstr ""
+msgstr "base64"

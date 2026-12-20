@@ -19,12 +19,14 @@ msgstr ""
 
 #: ../../c-api/capsule.rst:6
 msgid "Capsules"
-msgstr ""
+msgstr "Capsules"
 
 #: ../../c-api/capsule.rst:10
 msgid ""
 "Refer to :ref:`using-capsules` for more information on using these objects."
 msgstr ""
+"Weitere Informationen zur Verwendung dieser Objekte findest du unter :ref:"
+"`using-capsules`."
 
 #: ../../c-api/capsule.rst:17
 msgid ""
@@ -35,42 +37,57 @@ msgid ""
 "regular import mechanism can be used to access C APIs defined in dynamically "
 "loaded modules."
 msgstr ""
+"Dieser Untertyp von :c:type:`PyObject` stellt einen undurchsichtigen Wert "
+"dar. Er ist nützlich für C-Erweiterungsmodule, die einen undurchsichtigen "
+"Wert (als :c:expr:`void*`-Zeiger) durch Python-Code an anderen C-Code "
+"weitergeben müssen. Oft wird er verwendet, um einen in einem Modul "
+"definierten C-Funktionszeiger anderen Modulen zur Verfügung zu stellen, "
+"sodass sich über den normalen Importmechanismus auf C-APIs zugreifen lässt, "
+"die in dynamisch geladenen Modulen definiert sind."
 
 #: ../../c-api/capsule.rst:27
 msgid ""
 "The type object corresponding to capsule objects. This is the same object "
 "as :class:`types.CapsuleType` in the Python layer."
 msgstr ""
+"Das Typobjekt für Kapselobjekte. Es ist dasselbe Objekt wie :class:`types."
+"CapsuleType` in der Python-Schicht."
 
 #: ../../c-api/capsule.rst:33
 msgid "The type of a destructor callback for a capsule.  Defined as::"
-msgstr ""
+msgstr "Der Typ eines Destruktor-Callbacks für eine Kapsel. Definiert als::"
 
 #: ../../c-api/capsule.rst:35
 msgid "typedef void (*PyCapsule_Destructor)(PyObject *);"
-msgstr ""
+msgstr "typedef void (*PyCapsule_Destructor)(PyObject *);"
 
 #: ../../c-api/capsule.rst:37
 msgid ""
 "See :c:func:`PyCapsule_New` for the semantics of PyCapsule_Destructor "
 "callbacks."
 msgstr ""
+"Die Semantik von PyCapsule_Destructor-Callbacks siehe :c:func:"
+"`PyCapsule_New`."
 
 #: ../../c-api/capsule.rst:43
 msgid ""
 "Return true if its argument is a :c:type:`PyCapsule`.  This function always "
 "succeeds."
 msgstr ""
+"Gibt wahr zurück, wenn das Argument eine :c:type:`PyCapsule` ist. Diese "
+"Funktion ist immer erfolgreich."
 
 #: ../../c-api/capsule.rst:49
 msgid ""
 "Create a :c:type:`PyCapsule` encapsulating the *pointer*.  The *pointer* "
 "argument may not be ``NULL``."
 msgstr ""
+"Erzeugt eine :c:type:`PyCapsule`, die den Zeiger *pointer* kapselt. Das "
+"Argument *pointer* darf nicht ``NULL`` sein."
 
 #: ../../c-api/capsule.rst:52
 msgid "On failure, set an exception and return ``NULL``."
-msgstr ""
+msgstr "Setzt bei einem Fehler eine Ausnahme und gibt ``NULL`` zurück."
 
 #: ../../c-api/capsule.rst:54
 msgid ""
@@ -78,12 +95,17 @@ msgid ""
 "If non-``NULL``, this string must outlive the capsule.  (Though it is "
 "permitted to free it inside the *destructor*.)"
 msgstr ""
+"Der String *name* kann entweder ``NULL`` oder ein Zeiger auf einen gültigen "
+"C-String sein. Ist er nicht ``NULL``, muss dieser String die Kapsel "
+"überdauern. (Er darf aber im *destructor* freigegeben werden.)"
 
 #: ../../c-api/capsule.rst:58
 msgid ""
 "If the *destructor* argument is not ``NULL``, it will be called with the "
 "capsule as its argument when it is destroyed."
 msgstr ""
+"Ist das Argument *destructor* nicht ``NULL``, wird es beim Zerstören der "
+"Kapsel mit der Kapsel als Argument aufgerufen."
 
 #: ../../c-api/capsule.rst:61
 msgid ""
@@ -91,12 +113,17 @@ msgid ""
 "should be specified as ``modulename.attributename``.  This will enable other "
 "modules to import the capsule using :c:func:`PyCapsule_Import`."
 msgstr ""
+"Soll diese Kapsel als Attribut eines Moduls gespeichert werden, sollte "
+"*name* als ``modulename.attributename`` angegeben werden. Dadurch können "
+"andere Module die Kapsel mit :c:func:`PyCapsule_Import` importieren."
 
 #: ../../c-api/capsule.rst:68
 msgid ""
 "Retrieve the *pointer* stored in the capsule.  On failure, set an exception "
 "and return ``NULL``."
 msgstr ""
+"Gibt den in der Kapsel gespeicherten Zeiger *pointer* zurück. Setzt bei "
+"einem Fehler eine Ausnahme und gibt ``NULL`` zurück."
 
 #: ../../c-api/capsule.rst:71
 msgid ""
@@ -105,45 +132,64 @@ msgid ""
 "also be ``NULL``.  Python uses the C function :c:func:`!strcmp` to compare "
 "capsule names."
 msgstr ""
+"Der Parameter *name* muss genau dem in der Kapsel gespeicherten Namen "
+"entsprechen. Ist der in der Kapsel gespeicherte Name ``NULL``, muss auch das "
+"übergebene *name* ``NULL`` sein. Python vergleicht Kapselnamen mit der C-"
+"Funktion :c:func:`!strcmp`."
 
 #: ../../c-api/capsule.rst:79
 msgid ""
 "Return the current destructor stored in the capsule.  On failure, set an "
 "exception and return ``NULL``."
 msgstr ""
+"Gibt den aktuell in der Kapsel gespeicherten Destruktor zurück. Setzt bei "
+"einem Fehler eine Ausnahme und gibt ``NULL`` zurück."
 
 #: ../../c-api/capsule.rst:82
 msgid ""
 "It is legal for a capsule to have a ``NULL`` destructor.  This makes a "
-"``NULL`` return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` "
-"or :c:func:`PyErr_Occurred` to disambiguate."
+"``NULL`` return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` or :"
+"c:func:`PyErr_Occurred` to disambiguate."
 msgstr ""
+"Eine Kapsel darf einen Destruktor ``NULL`` haben. Dadurch ist ein "
+"Rückgabewert ``NULL`` etwas mehrdeutig. Verwende zur Unterscheidung :c:func:"
+"`PyCapsule_IsValid` oder :c:func:`PyErr_Occurred`."
 
 #: ../../c-api/capsule.rst:89
 msgid ""
 "Return the current context stored in the capsule.  On failure, set an "
 "exception and return ``NULL``."
 msgstr ""
+"Gibt den aktuell in der Kapsel gespeicherten Kontext zurück. Setzt bei einem "
+"Fehler eine Ausnahme und gibt ``NULL`` zurück."
 
 #: ../../c-api/capsule.rst:92
 msgid ""
 "It is legal for a capsule to have a ``NULL`` context.  This makes a ``NULL`` "
-"return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` "
-"or :c:func:`PyErr_Occurred` to disambiguate."
+"return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` or :c:func:"
+"`PyErr_Occurred` to disambiguate."
 msgstr ""
+"Eine Kapsel darf einen Kontext ``NULL`` haben. Dadurch ist ein Rückgabewert "
+"``NULL`` etwas mehrdeutig. Verwende zur Unterscheidung :c:func:"
+"`PyCapsule_IsValid` oder :c:func:`PyErr_Occurred`."
 
 #: ../../c-api/capsule.rst:99
 msgid ""
 "Return the current name stored in the capsule.  On failure, set an exception "
 "and return ``NULL``."
 msgstr ""
+"Gibt den aktuell in der Kapsel gespeicherten Namen zurück. Setzt bei einem "
+"Fehler eine Ausnahme und gibt ``NULL`` zurück."
 
 #: ../../c-api/capsule.rst:102
 msgid ""
 "It is legal for a capsule to have a ``NULL`` name.  This makes a ``NULL`` "
-"return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` "
-"or :c:func:`PyErr_Occurred` to disambiguate."
+"return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` or :c:func:"
+"`PyErr_Occurred` to disambiguate."
 msgstr ""
+"Eine Kapsel darf einen Namen ``NULL`` haben. Dadurch ist ein Rückgabewert "
+"``NULL`` etwas mehrdeutig. Verwende zur Unterscheidung :c:func:"
+"`PyCapsule_IsValid` oder :c:func:`PyErr_Occurred`."
 
 #: ../../c-api/capsule.rst:109
 msgid ""
@@ -152,18 +198,26 @@ msgid ""
 "``module.attribute``.  The *name* stored in the capsule must match this "
 "string exactly."
 msgstr ""
+"Importiert einen Zeiger auf ein C-Objekt aus einem Kapselattribut eines "
+"Moduls. Der Parameter *name* sollte den vollständigen Namen des Attributs "
+"angeben, etwa ``module.attribute``. Der in der Kapsel gespeicherte *name* "
+"muss genau diesem String entsprechen."
 
 #: ../../c-api/capsule.rst:114
 msgid ""
 "This function splits *name* on the ``.`` character, and imports the first "
 "element. It then processes further elements using attribute lookups."
 msgstr ""
+"Diese Funktion teilt *name* am Zeichen ``.`` auf und importiert das erste "
+"Element. Die weiteren Elemente werden dann über Attributzugriffe verarbeitet."
 
 #: ../../c-api/capsule.rst:117
 msgid ""
 "Return the capsule's internal *pointer* on success.  On failure, set an "
 "exception and return ``NULL``."
 msgstr ""
+"Gibt bei Erfolg den internen Zeiger *pointer* der Kapsel zurück. Setzt bei "
+"einem Fehler eine Ausnahme und gibt ``NULL`` zurück."
 
 #: ../../c-api/capsule.rst:122
 msgid ""
@@ -172,10 +226,14 @@ msgid ""
 "example, by using :c:func:`PyImport_ImportModule`) for the attribute lookups "
 "to succeed."
 msgstr ""
+"Verweist *name* auf ein Attribut eines Untermoduls oder Unterpakets, muss "
+"dieses Untermodul oder Unterpaket zuvor auf anderem Weg importiert worden "
+"sein (zum Beispiel mit :c:func:`PyImport_ImportModule`), damit die "
+"Attributzugriffe erfolgreich sind."
 
 #: ../../c-api/capsule.rst:127
 msgid "*no_block* has no effect anymore."
-msgstr ""
+msgstr "*no_block* hat keine Wirkung mehr."
 
 #: ../../c-api/capsule.rst:133
 msgid ""
@@ -185,6 +243,11 @@ msgid ""
 "(See :c:func:`PyCapsule_GetPointer` for information on how capsule names are "
 "compared.)"
 msgstr ""
+"Stellt fest, ob *capsule* eine gültige Kapsel ist. Eine gültige Kapsel ist "
+"nicht ``NULL``, besteht :c:func:`PyCapsule_CheckExact`, enthält einen Zeiger "
+"ungleich ``NULL``, und ihr interner Name entspricht dem Parameter *name*. "
+"(Wie Kapselnamen verglichen werden, steht bei :c:func:"
+"`PyCapsule_GetPointer`.)"
 
 #: ../../c-api/capsule.rst:139
 msgid ""
@@ -192,26 +255,34 @@ msgid ""
 "to any of the accessors (any function starting with ``PyCapsule_Get``) are "
 "guaranteed to succeed."
 msgstr ""
+"Gibt :c:func:`PyCapsule_IsValid` also einen wahren Wert zurück, sind Aufrufe "
+"aller Zugriffsfunktionen (aller Funktionen, die mit ``PyCapsule_Get`` "
+"beginnen) garantiert erfolgreich."
 
 #: ../../c-api/capsule.rst:143
 msgid ""
 "Return a nonzero value if the object is valid and matches the name passed "
 "in. Return ``0`` otherwise.  This function will not fail."
 msgstr ""
+"Gibt einen Wert ungleich null zurück, wenn das Objekt gültig ist und dem "
+"übergebenen Namen entspricht. Gibt andernfalls ``0`` zurück. Diese Funktion "
+"schlägt nicht fehl."
 
 #: ../../c-api/capsule.rst:149
 msgid "Set the context pointer inside *capsule* to *context*."
-msgstr ""
+msgstr "Setzt den Kontextzeiger in *capsule* auf *context*."
 
 #: ../../c-api/capsule.rst:151 ../../c-api/capsule.rst:158
 #: ../../c-api/capsule.rst:167 ../../c-api/capsule.rst:175
 msgid ""
 "Return ``0`` on success.  Return nonzero and set an exception on failure."
 msgstr ""
+"Gibt bei Erfolg ``0`` zurück. Gibt bei einem Fehler einen Wert ungleich null "
+"zurück und setzt eine Ausnahme."
 
 #: ../../c-api/capsule.rst:156
 msgid "Set the destructor inside *capsule* to *destructor*."
-msgstr ""
+msgstr "Setzt den Destruktor in *capsule* auf *destructor*."
 
 #: ../../c-api/capsule.rst:163
 msgid ""
@@ -219,17 +290,22 @@ msgid ""
 "outlive the capsule.  If the previous *name* stored in the capsule was not "
 "``NULL``, no attempt is made to free it."
 msgstr ""
+"Setzt den Namen in *capsule* auf *name*. Ist er nicht ``NULL``, muss der "
+"Name die Kapsel überdauern. War der zuvor in der Kapsel gespeicherte *name* "
+"nicht ``NULL``, wird nicht versucht, ihn freizugeben."
 
 #: ../../c-api/capsule.rst:172
 msgid ""
 "Set the void pointer inside *capsule* to *pointer*.  The pointer may not be "
 "``NULL``."
 msgstr ""
+"Setzt den void-Zeiger in *capsule* auf *pointer*. Der Zeiger darf nicht "
+"``NULL`` sein."
 
 #: ../../c-api/capsule.rst:8
 msgid "object"
-msgstr ""
+msgstr "object"
 
 #: ../../c-api/capsule.rst:8
 msgid "Capsule"
-msgstr ""
+msgstr "Kapsel"

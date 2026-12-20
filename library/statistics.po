@@ -25,17 +25,19 @@ msgstr ""
 
 #: ../../library/statistics.rst:2
 msgid ":mod:`!statistics` --- Mathematical statistics functions"
-msgstr ""
+msgstr ":mod:`!statistics` --- Mathematische Statistikfunktionen"
 
 #: ../../library/statistics.rst:12
 msgid "**Source code:** :source:`Lib/statistics.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/statistics.py`"
 
 #: ../../library/statistics.rst:22
 msgid ""
 "This module provides functions for calculating mathematical statistics of "
 "numeric (:class:`~numbers.Real`-valued) data."
 msgstr ""
+"Dieses Modul stellt Funktionen zur Berechnung mathematischer Statistiken "
+"numerischer Daten (mit Werten vom Typ :class:`~numbers.Real`) bereit."
 
 #: ../../library/statistics.rst:25
 msgid ""
@@ -45,17 +47,29 @@ msgid ""
 "statisticians such as Minitab, SAS and Matlab. It is aimed at the level of "
 "graphing and scientific calculators."
 msgstr ""
+"Das Modul soll keine Konkurrenz zu Bibliotheken von Drittanbietern wie "
+"`NumPy <https://numpy.org>`_ und `SciPy <https://scipy.org/>`_ oder zu "
+"proprietären, voll ausgestatteten Statistikpaketen für professionelle "
+"Statistiker wie Minitab, SAS und Matlab sein. Es zielt auf das Niveau "
+"grafikfähiger und wissenschaftlicher Taschenrechner."
 
 #: ../../library/statistics.rst:31
 msgid ""
-"Unless explicitly noted, these functions "
-"support :class:`int`, :class:`float`, :class:`~decimal.Decimal` "
-"and :class:`~fractions.Fraction`. Behaviour with other types (whether in the "
-"numeric tower or not) is currently unsupported.  Collections with a mix of "
-"types are also undefined and implementation-dependent.  If your input data "
-"consists of mixed types, you may be able to use :func:`map` to ensure a "
-"consistent result, for example: ``map(float, input_data)``."
+"Unless explicitly noted, these functions support :class:`int`, :class:"
+"`float`, :class:`~decimal.Decimal` and :class:`~fractions.Fraction`. "
+"Behaviour with other types (whether in the numeric tower or not) is "
+"currently unsupported.  Collections with a mix of types are also undefined "
+"and implementation-dependent.  If your input data consists of mixed types, "
+"you may be able to use :func:`map` to ensure a consistent result, for "
+"example: ``map(float, input_data)``."
 msgstr ""
+"Sofern nicht ausdrücklich angegeben, unterstützen diese Funktionen :class:"
+"`int`, :class:`float`, :class:`~decimal.Decimal` und :class:`~fractions."
+"Fraction`. Das Verhalten mit anderen Typen (ob im numerischen Turm oder "
+"nicht) wird derzeit nicht unterstützt. Auch Sammlungen mit gemischten Typen "
+"sind undefiniert und implementierungsabhängig. Bestehen deine Eingabedaten "
+"aus gemischten Typen, kannst du eventuell mit :func:`map` ein konsistentes "
+"Ergebnis sicherstellen, zum Beispiel: ``map(float, input_data)``."
 
 #: ../../library/statistics.rst:39
 msgid ""
@@ -67,6 +81,13 @@ msgid ""
 "``quantiles()``.  The ``NaN`` values should be stripped before calling these "
 "functions::"
 msgstr ""
+"Manche Datensätze verwenden ``NaN``-Werte (Not a Number), um fehlende Daten "
+"darzustellen. Da NaNs eine ungewöhnliche Vergleichssemantik haben, "
+"verursachen sie überraschendes oder undefiniertes Verhalten in den "
+"Statistikfunktionen, die Daten sortieren oder Vorkommen zählen. Betroffen "
+"sind die Funktionen ``median()``, ``median_low()``, ``median_high()``, "
+"``median_grouped()``, ``mode()``, ``multimode()`` und ``quantiles()``. Die "
+"``NaN``-Werte sollten vor dem Aufruf dieser Funktionen entfernt werden::"
 
 #: ../../library/statistics.rst:47
 msgid ""
@@ -90,96 +111,118 @@ msgid ""
 ">>> median(clean)       # This result is now well defined\n"
 "18.75"
 msgstr ""
+">>> from statistics import median\n"
+">>> from math import isnan\n"
+">>> from itertools import filterfalse\n"
+"\n"
+">>> data = [20.7, float('NaN'),19.2, 18.3, float('NaN'), 14.4]\n"
+">>> sorted(data)  # This has surprising behavior\n"
+"[18.3, nan, 14.4, 20.7, nan, 19.2]\n"
+">>> median(data)  # This result is unexpected\n"
+"17.55\n"
+"\n"
+">>> sum(map(isnan, data))    # Number of missing values\n"
+"2\n"
+">>> clean = list(filterfalse(isnan, data))  # Strip NaN values\n"
+">>> clean\n"
+"[20.7, 19.2, 18.3, 14.4]\n"
+">>> sorted(clean)  # Sorting now works as expected\n"
+"[14.4, 18.3, 19.2, 20.7]\n"
+">>> median(clean)       # This result is now well defined\n"
+"18.75"
 
 #: ../../library/statistics.rst:69
 msgid "Averages and measures of central location"
-msgstr ""
+msgstr "Mittelwerte und Lagemaße"
 
 #: ../../library/statistics.rst:71
 msgid ""
 "These functions calculate an average or typical value from a population or "
 "sample."
 msgstr ""
+"Diese Funktionen berechnen einen Mittelwert oder typischen Wert aus einer "
+"Grundgesamtheit oder Stichprobe."
 
 #: ../../library/statistics.rst:75
 msgid ":func:`mean`"
-msgstr ""
+msgstr ":func:`mean`"
 
 #: ../../library/statistics.rst:75
 msgid "Arithmetic mean (\"average\") of data."
-msgstr ""
+msgstr "Arithmetisches Mittel („Durchschnitt“) der Daten."
 
 #: ../../library/statistics.rst:76
 msgid ":func:`fmean`"
-msgstr ""
+msgstr ":func:`fmean`"
 
 #: ../../library/statistics.rst:76
 msgid "Fast, floating-point arithmetic mean, with optional weighting."
 msgstr ""
+"Schnelles arithmetisches Mittel mit Gleitkommazahlen, optional gewichtet."
 
 #: ../../library/statistics.rst:77
 msgid ":func:`geometric_mean`"
-msgstr ""
+msgstr ":func:`geometric_mean`"
 
 #: ../../library/statistics.rst:77
 msgid "Geometric mean of data."
-msgstr ""
+msgstr "Geometrisches Mittel der Daten."
 
 #: ../../library/statistics.rst:78
 msgid ":func:`harmonic_mean`"
-msgstr ""
+msgstr ":func:`harmonic_mean`"
 
 #: ../../library/statistics.rst:78
 msgid "Harmonic mean of data."
-msgstr ""
+msgstr "Harmonisches Mittel der Daten."
 
 #: ../../library/statistics.rst:79
 msgid ":func:`kde`"
-msgstr ""
+msgstr ":func:`kde`"
 
 #: ../../library/statistics.rst:79
 msgid "Estimate the probability density distribution of the data."
-msgstr ""
+msgstr "Schätzt die Wahrscheinlichkeitsdichteverteilung der Daten."
 
 #: ../../library/statistics.rst:80
 msgid ":func:`kde_random`"
-msgstr ""
+msgstr ":func:`kde_random`"
 
 #: ../../library/statistics.rst:80
 msgid "Random sampling from the PDF generated by kde()."
-msgstr ""
+msgstr "Zufallsstichprobe aus der von kde() erzeugten Dichtefunktion (PDF)."
 
 #: ../../library/statistics.rst:81
 msgid ":func:`median`"
-msgstr ""
+msgstr ":func:`median`"
 
 #: ../../library/statistics.rst:81
 msgid "Median (middle value) of data."
-msgstr ""
+msgstr "Median (mittlerer Wert) der Daten."
 
 #: ../../library/statistics.rst:82
 msgid ":func:`median_low`"
-msgstr ""
+msgstr ":func:`median_low`"
 
 #: ../../library/statistics.rst:82
 msgid "Low median of data."
-msgstr ""
+msgstr "Unterer Median der Daten."
 
 #: ../../library/statistics.rst:83
 msgid ":func:`median_high`"
-msgstr ""
+msgstr ":func:`median_high`"
 
 #: ../../library/statistics.rst:83
 msgid "High median of data."
-msgstr ""
+msgstr "Oberer Median der Daten."
 
 #: ../../library/statistics.rst:84
 msgid ":func:`median_grouped`"
-msgstr ""
+msgstr ":func:`median_grouped`"
 
 #: ../../library/statistics.rst:84
 msgid "Median (50th percentile) of grouped data."
-msgstr ""
+msgstr "Median (50. Perzentil) gruppierter Daten."
 
 #: ../../library/statistics.rst:85
 msgid ":func:`mode`"
@@ -187,114 +230,123 @@ msgstr ":func:`mode`"
 
 #: ../../library/statistics.rst:85
 msgid "Single mode (most common value) of discrete or nominal data."
-msgstr ""
+msgstr "Einzelner Modus (häufigster Wert) diskreter oder nominaler Daten."
 
 #: ../../library/statistics.rst:86
 msgid ":func:`multimode`"
-msgstr ""
+msgstr ":func:`multimode`"
 
 #: ../../library/statistics.rst:86
 msgid "List of modes (most common values) of discrete or nominal data."
-msgstr ""
+msgstr "Liste der Modi (häufigsten Werte) diskreter oder nominaler Daten."
 
 #: ../../library/statistics.rst:87
 msgid ":func:`quantiles`"
-msgstr ""
+msgstr ":func:`quantiles`"
 
 #: ../../library/statistics.rst:87
 msgid "Divide data into intervals with equal probability."
-msgstr ""
+msgstr "Teilt Daten in Intervalle gleicher Wahrscheinlichkeit."
 
 #: ../../library/statistics.rst:91
 msgid "Measures of spread"
-msgstr ""
+msgstr "Streuungsmaße"
 
 #: ../../library/statistics.rst:93
 msgid ""
 "These functions calculate a measure of how much the population or sample "
 "tends to deviate from the typical or average values."
 msgstr ""
+"Diese Funktionen berechnen ein Maß dafür, wie stark die Grundgesamtheit oder "
+"Stichprobe von den typischen oder durchschnittlichen Werten abweicht."
 
 #: ../../library/statistics.rst:97
 msgid ":func:`pstdev`"
-msgstr ""
+msgstr ":func:`pstdev`"
 
 #: ../../library/statistics.rst:97
 msgid "Population standard deviation of data."
-msgstr ""
+msgstr "Standardabweichung der Grundgesamtheit."
 
 #: ../../library/statistics.rst:98
 msgid ":func:`pvariance`"
-msgstr ""
+msgstr ":func:`pvariance`"
 
 #: ../../library/statistics.rst:98
 msgid "Population variance of data."
-msgstr ""
+msgstr "Varianz der Grundgesamtheit."
 
 #: ../../library/statistics.rst:99
 msgid ":func:`stdev`"
-msgstr ""
+msgstr ":func:`stdev`"
 
 #: ../../library/statistics.rst:99
 msgid "Sample standard deviation of data."
-msgstr ""
+msgstr "Standardabweichung der Stichprobe."
 
 #: ../../library/statistics.rst:100
 msgid ":func:`variance`"
-msgstr ""
+msgstr ":func:`variance`"
 
 #: ../../library/statistics.rst:100
 msgid "Sample variance of data."
-msgstr ""
+msgstr "Varianz der Stichprobe."
 
 #: ../../library/statistics.rst:104
 msgid "Statistics for relations between two inputs"
-msgstr ""
+msgstr "Statistiken für Beziehungen zwischen zwei Eingaben"
 
 #: ../../library/statistics.rst:106
 msgid ""
 "These functions calculate statistics regarding relations between two inputs."
 msgstr ""
+"Diese Funktionen berechnen Statistiken über die Beziehung zwischen zwei "
+"Eingaben."
 
 #: ../../library/statistics.rst:109
 msgid ":func:`covariance`"
-msgstr ""
+msgstr ":func:`covariance`"
 
 #: ../../library/statistics.rst:109
 msgid "Sample covariance for two variables."
-msgstr ""
+msgstr "Stichprobenkovarianz zweier Variablen."
 
 #: ../../library/statistics.rst:110
 msgid ":func:`correlation`"
-msgstr ""
+msgstr ":func:`correlation`"
 
 #: ../../library/statistics.rst:110
 msgid "Pearson and Spearman's correlation coefficients."
-msgstr ""
+msgstr "Korrelationskoeffizienten nach Pearson und Spearman."
 
 #: ../../library/statistics.rst:111
 msgid ":func:`linear_regression`"
-msgstr ""
+msgstr ":func:`linear_regression`"
 
 #: ../../library/statistics.rst:111
 msgid "Slope and intercept for simple linear regression."
-msgstr ""
+msgstr "Steigung und Achsenabschnitt der einfachen linearen Regression."
 
 #: ../../library/statistics.rst:116
 msgid "Function details"
-msgstr ""
+msgstr "Einzelheiten der Funktionen"
 
 #: ../../library/statistics.rst:118
 msgid ""
 "Note: The functions do not require the data given to them to be sorted. "
 "However, for reading convenience, most of the examples show sorted sequences."
 msgstr ""
+"Hinweis: Die Funktionen verlangen nicht, dass die übergebenen Daten sortiert "
+"sind. Zur besseren Lesbarkeit zeigen die meisten Beispiele aber sortierte "
+"Sequenzen."
 
 #: ../../library/statistics.rst:123
 msgid ""
 "Return the sample arithmetic mean of *data* which can be a sequence or "
 "iterable."
 msgstr ""
+"Gibt das arithmetische Stichprobenmittel von *data* zurück, das eine Sequenz "
+"oder ein Iterable sein kann."
 
 #: ../../library/statistics.rst:125
 msgid ""
@@ -303,14 +355,18 @@ msgid ""
 "many different mathematical averages.  It is a measure of the central "
 "location of the data."
 msgstr ""
+"Das arithmetische Mittel ist die Summe der Daten geteilt durch die Anzahl "
+"der Datenpunkte. Es wird gemeinhin „der Durchschnitt“ genannt, ist aber nur "
+"einer von vielen verschiedenen mathematischen Mittelwerten. Es ist ein Maß "
+"für die zentrale Lage der Daten."
 
 #: ../../library/statistics.rst:130
 msgid "If *data* is empty, :exc:`StatisticsError` will be raised."
-msgstr ""
+msgstr "Ist *data* leer, wird :exc:`StatisticsError` ausgelöst."
 
 #: ../../library/statistics.rst:132
 msgid "Some examples of use:"
-msgstr ""
+msgstr "Einige Anwendungsbeispiele:"
 
 #: ../../library/statistics.rst:134
 msgid ""
@@ -327,6 +383,18 @@ msgid ""
 ">>> mean([D(\"0.5\"), D(\"0.75\"), D(\"0.625\"), D(\"0.375\")])\n"
 "Decimal('0.5625')"
 msgstr ""
+">>> mean([1, 2, 3, 4, 4])\n"
+"2.8\n"
+">>> mean([-1.0, 2.5, 3.25, 5.75])\n"
+"2.625\n"
+"\n"
+">>> from fractions import Fraction as F\n"
+">>> mean([F(3, 7), F(1, 21), F(5, 3), F(1, 3)])\n"
+"Fraction(13, 21)\n"
+"\n"
+">>> from decimal import Decimal as D\n"
+">>> mean([D(\"0.5\"), D(\"0.75\"), D(\"0.625\"), D(\"0.375\")])\n"
+"Decimal('0.5625')"
 
 #: ../../library/statistics.rst:151
 msgid ""
@@ -335,6 +403,11 @@ msgid ""
 "a more robust, although less efficient, measure of `central tendency "
 "<https://en.wikipedia.org/wiki/Central_tendency>`_, see :func:`median`."
 msgstr ""
+"Das Mittel wird stark von `Ausreißern <https://en.wikipedia.org/wiki/"
+"Outlier>`_ beeinflusst und ist nicht unbedingt ein typisches Beispiel der "
+"Datenpunkte. Ein robusteres, wenn auch weniger effizientes Maß der "
+"`zentralen Tendenz <https://en.wikipedia.org/wiki/Central_tendency>`_ ist :"
+"func:`median`."
 
 #: ../../library/statistics.rst:157
 msgid ""
@@ -344,23 +417,35 @@ msgid ""
 "the entire population rather than a sample, then ``mean(data)`` is "
 "equivalent to calculating the true population mean μ."
 msgstr ""
+"Das Stichprobenmittel liefert eine erwartungstreue Schätzung des wahren "
+"Mittels der Grundgesamtheit. Im Durchschnitt über alle möglichen Stichproben "
+"konvergiert ``mean(sample)`` also gegen das wahre Mittel der gesamten "
+"Grundgesamtheit. Stellt *data* die gesamte Grundgesamtheit statt einer "
+"Stichprobe dar, entspricht ``mean(data)`` der Berechnung des wahren Mittels "
+"μ der Grundgesamtheit."
 
 #: ../../library/statistics.rst:166
 msgid "Convert *data* to floats and compute the arithmetic mean."
 msgstr ""
+"Wandelt *data* in Gleitkommazahlen um und berechnet das arithmetische Mittel."
 
 #: ../../library/statistics.rst:168
 msgid ""
-"This runs faster than the :func:`mean` function and it always returns "
-"a :class:`float`.  The *data* may be a sequence or iterable.  If the input "
+"This runs faster than the :func:`mean` function and it always returns a :"
+"class:`float`.  The *data* may be a sequence or iterable.  If the input "
 "dataset is empty, raises a :exc:`StatisticsError`."
 msgstr ""
+"Diese Funktion ist schneller als :func:`mean` und gibt immer einen :class:"
+"`float` zurück. *data* kann eine Sequenz oder ein Iterable sein. Ist der "
+"Eingabedatensatz leer, wird :exc:`StatisticsError` ausgelöst."
 
 #: ../../library/statistics.rst:172
 msgid ""
 ">>> fmean([3.5, 4.0, 5.25])\n"
 "4.25"
 msgstr ""
+">>> fmean([3.5, 4.0, 5.25])\n"
+"4.25"
 
 #: ../../library/statistics.rst:177
 msgid ""
@@ -368,6 +453,9 @@ msgid ""
 "for a course by weighting quizzes at 20%, homework at 20%, a midterm exam at "
 "30%, and a final exam at 30%:"
 msgstr ""
+"Optionale Gewichtung wird unterstützt. Zum Beispiel vergibt eine Professorin "
+"eine Kursnote, indem sie Tests mit 20 %, Hausaufgaben mit 20 %, eine "
+"Zwischenprüfung mit 30 % und eine Abschlussprüfung mit 30 % gewichtet:"
 
 #: ../../library/statistics.rst:181
 msgid ""
@@ -376,20 +464,27 @@ msgid ""
 ">>> fmean(grades, weights)\n"
 "87.6"
 msgstr ""
+">>> grades = [85, 92, 83, 91]\n"
+">>> weights = [0.20, 0.20, 0.30, 0.30]\n"
+">>> fmean(grades, weights)\n"
+"87.6"
 
 #: ../../library/statistics.rst:188
 msgid ""
-"If *weights* is supplied, it must be the same length as the *data* or "
-"a :exc:`ValueError` will be raised."
+"If *weights* is supplied, it must be the same length as the *data* or a :exc:"
+"`ValueError` will be raised."
 msgstr ""
+"Wird *weights* angegeben, muss es dieselbe Länge wie *data* haben, sonst "
+"wird :exc:`ValueError` ausgelöst."
 
 #: ../../library/statistics.rst:193 ../../library/statistics.rst:261
 msgid "Added support for *weights*."
-msgstr ""
+msgstr "Unterstützung für *weights* hinzugefügt."
 
 #: ../../library/statistics.rst:199
 msgid "Convert *data* to floats and compute the geometric mean."
 msgstr ""
+"Wandelt *data* in Gleitkommazahlen um und berechnet das geometrische Mittel."
 
 #: ../../library/statistics.rst:201
 msgid ""
@@ -397,6 +492,9 @@ msgid ""
 "*data* using the product of the values (as opposed to the arithmetic mean "
 "which uses their sum)."
 msgstr ""
+"Das geometrische Mittel gibt die zentrale Tendenz oder den typischen Wert "
+"von *data* anhand des Produkts der Werte an (im Gegensatz zum arithmetischen "
+"Mittel, das ihre Summe verwendet)."
 
 #: ../../library/statistics.rst:205
 msgid ""
@@ -404,18 +502,25 @@ msgid ""
 "contains a zero, or if it contains a negative value. The *data* may be a "
 "sequence or iterable."
 msgstr ""
+"Löst :exc:`StatisticsError` aus, wenn der Eingabedatensatz leer ist, eine "
+"Null oder einen negativen Wert enthält. *data* kann eine Sequenz oder ein "
+"Iterable sein."
 
 #: ../../library/statistics.rst:209
 msgid ""
 "No special efforts are made to achieve exact results. (However, this may "
 "change in the future.)"
 msgstr ""
+"Es werden keine besonderen Anstrengungen unternommen, um exakte Ergebnisse "
+"zu erzielen. (Das kann sich aber künftig ändern.)"
 
 #: ../../library/statistics.rst:212
 msgid ""
 ">>> round(geometric_mean([54, 24, 36]), 1)\n"
 "36.0"
 msgstr ""
+">>> round(geometric_mean([54, 24, 36]), 1)\n"
+"36.0"
 
 #: ../../library/statistics.rst:222
 msgid ""
@@ -423,6 +528,9 @@ msgid ""
 "numbers.  If *weights* is omitted or ``None``, then equal weighting is "
 "assumed."
 msgstr ""
+"Gibt das harmonische Mittel von *data* zurück, einer Sequenz oder einem "
+"Iterable reellwertiger Zahlen. Wird *weights* weggelassen oder ist es "
+"``None``, wird gleiche Gewichtung angenommen."
 
 #: ../../library/statistics.rst:226
 msgid ""
@@ -431,6 +539,10 @@ msgid ""
 "*b* and *c* will be equivalent to ``3/(1/a + 1/b + 1/c)``.  If one of the "
 "values is zero, the result will be zero."
 msgstr ""
+"Das harmonische Mittel ist der Kehrwert des arithmetischen Mittels (:func:"
+"`mean`) der Kehrwerte der Daten. Zum Beispiel entspricht das harmonische "
+"Mittel der drei Werte *a*, *b* und *c* ``3/(1/a + 1/b + 1/c)``. Ist einer "
+"der Werte null, ist das Ergebnis null."
 
 #: ../../library/statistics.rst:231
 msgid ""
@@ -438,18 +550,25 @@ msgid ""
 "the data.  It is often appropriate when averaging ratios or rates, for "
 "example speeds."
 msgstr ""
+"Das harmonische Mittel ist eine Art Durchschnitt, ein Maß für die zentrale "
+"Lage der Daten. Es eignet sich oft zur Mittelung von Verhältnissen oder "
+"Raten, zum Beispiel Geschwindigkeiten."
 
 #: ../../library/statistics.rst:235
 msgid ""
 "Suppose a car travels 10 km at 40 km/hr, then another 10 km at 60 km/hr. "
 "What is the average speed?"
 msgstr ""
+"Angenommen, ein Auto fährt 10 km mit 40 km/h und dann weitere 10 km mit 60 "
+"km/h. Wie hoch ist die Durchschnittsgeschwindigkeit?"
 
 #: ../../library/statistics.rst:238
 msgid ""
 ">>> harmonic_mean([40, 60])\n"
 "48.0"
 msgstr ""
+">>> harmonic_mean([40, 60])\n"
+"48.0"
 
 #: ../../library/statistics.rst:243
 msgid ""
@@ -457,18 +576,25 @@ msgid ""
 "to 60 km/hr for the remaining 30 km of the journey. What is the average "
 "speed?"
 msgstr ""
+"Angenommen, ein Auto fährt 5 km mit 40 km/h und beschleunigt, als sich der "
+"Verkehr auflöst, für die restlichen 30 km der Fahrt auf 60 km/h. Wie hoch "
+"ist die Durchschnittsgeschwindigkeit?"
 
 #: ../../library/statistics.rst:247
 msgid ""
 ">>> harmonic_mean([40, 60], weights=[5, 30])\n"
 "56.0"
 msgstr ""
+">>> harmonic_mean([40, 60], weights=[5, 30])\n"
+"56.0"
 
 #: ../../library/statistics.rst:252
 msgid ""
 ":exc:`StatisticsError` is raised if *data* is empty, any element is less "
 "than zero, or if the weighted sum isn't positive."
 msgstr ""
+":exc:`StatisticsError` wird ausgelöst, wenn *data* leer ist, ein Element "
+"kleiner als null ist oder die gewichtete Summe nicht positiv ist."
 
 #: ../../library/statistics.rst:255
 msgid ""
@@ -476,6 +602,9 @@ msgid ""
 "input.  This means that the subsequent inputs are not tested for validity.  "
 "(This behavior may change in the future.)"
 msgstr ""
+"Der aktuelle Algorithmus bricht vorzeitig ab, wenn er in der Eingabe auf "
+"eine Null trifft. Das bedeutet, dass die nachfolgenden Eingaben nicht auf "
+"Gültigkeit geprüft werden. (Dieses Verhalten kann sich künftig ändern.)"
 
 #: ../../library/statistics.rst:267
 msgid ""
@@ -484,13 +613,20 @@ msgid ""
 "probability density function or cumulative distribution function from "
 "discrete samples."
 msgstr ""
+"`Kerndichteschätzung (KDE) <https://www.itm-conferences.org/articles/itmconf/"
+"pdf/2018/08/itmconf_sam2018_00037.pdf>`_: Erzeugt aus diskreten Stichproben "
+"eine stetige Wahrscheinlichkeitsdichtefunktion oder kumulative "
+"Verteilungsfunktion."
 
 #: ../../library/statistics.rst:272
 msgid ""
-"The basic idea is to smooth the data using `a kernel function <https://"
-"en.wikipedia.org/wiki/Kernel_(statistics)>`_. to help draw inferences about "
-"a population from a sample."
+"The basic idea is to smooth the data using `a kernel function <https://en."
+"wikipedia.org/wiki/Kernel_(statistics)>`_. to help draw inferences about a "
+"population from a sample."
 msgstr ""
+"Die Grundidee ist, die Daten mit einer `Kernfunktion <https://en.wikipedia."
+"org/wiki/Kernel_(statistics)>`_ zu glätten, um aus einer Stichprobe "
+"Rückschlüsse auf eine Grundgesamtheit zu ziehen."
 
 #: ../../library/statistics.rst:276
 msgid ""
@@ -498,6 +634,9 @@ msgid ""
 "called the bandwidth.  Smaller values emphasize local features while larger "
 "values give smoother results."
 msgstr ""
+"Der Grad der Glättung wird durch den Skalierungsparameter *h* gesteuert, der "
+"Bandbreite genannt wird. Kleinere Werte betonen lokale Merkmale, größere "
+"Werte ergeben glattere Ergebnisse."
 
 #: ../../library/statistics.rst:280
 msgid ""
@@ -505,12 +644,17 @@ msgid ""
 "Generally, the choice of kernel shape does not matter as much as the more "
 "influential bandwidth smoothing parameter."
 msgstr ""
+"Der Kern *kernel* bestimmt die relativen Gewichte der Stichprobenpunkte. Im "
+"Allgemeinen ist die Wahl der Kernform nicht so wichtig wie der "
+"einflussreichere Glättungsparameter Bandbreite."
 
 #: ../../library/statistics.rst:284
 msgid ""
 "Kernels that give some weight to every sample point include *normal* "
 "(*gauss*), *logistic*, and *sigmoid*."
 msgstr ""
+"Kerne, die jedem Stichprobenpunkt ein gewisses Gewicht geben, sind *normal* "
+"(*gauss*), *logistic* und *sigmoid*."
 
 #: ../../library/statistics.rst:287
 msgid ""
@@ -518,16 +662,21 @@ msgid ""
 "*rectangular* (*uniform*), *triangular*, *parabolic* (*epanechnikov*), "
 "*quartic* (*biweight*), *triweight*, and *cosine*."
 msgstr ""
+"Kerne, die nur Stichprobenpunkten innerhalb der Bandbreite Gewicht geben, "
+"sind *rectangular* (*uniform*), *triangular*, *parabolic* (*epanechnikov*), "
+"*quartic* (*biweight*), *triweight* und *cosine*."
 
 #: ../../library/statistics.rst:291
 msgid ""
 "If *cumulative* is true, will return a cumulative distribution function."
 msgstr ""
+"Ist *cumulative* wahr, wird eine kumulative Verteilungsfunktion "
+"zurückgegeben."
 
 #: ../../library/statistics.rst:293 ../../library/statistics.rst:329
 msgid ""
 "A :exc:`StatisticsError` will be raised if the *data* sequence is empty."
-msgstr ""
+msgstr "Ist die Sequenz *data* leer, wird :exc:`StatisticsError` ausgelöst."
 
 #: ../../library/statistics.rst:295
 msgid ""
@@ -536,6 +685,10 @@ msgid ""
 "generate and plot a probability density function estimated from a small "
 "sample:"
 msgstr ""
+"`Wikipedia enthält ein Beispiel <https://en.wikipedia.org/wiki/"
+"Kernel_density_estimation#Example>`_, bei dem wir mit :func:`kde` eine aus "
+"einer kleinen Stichprobe geschätzte Wahrscheinlichkeitsdichtefunktion "
+"erzeugen und darstellen können:"
 
 #: ../../library/statistics.rst:300
 msgid ""
@@ -544,14 +697,20 @@ msgid ""
 ">>> xarr = [i/100 for i in range(-750, 1100)]\n"
 ">>> yarr = [f_hat(x) for x in xarr]"
 msgstr ""
+">>> sample = [-2.1, -1.3, -0.4, 1.9, 5.1, 6.2]\n"
+">>> f_hat = kde(sample, h=1.5)\n"
+">>> xarr = [i/100 for i in range(-750, 1100)]\n"
+">>> yarr = [f_hat(x) for x in xarr]"
 
 #: ../../library/statistics.rst:307
 msgid "The points in ``xarr`` and ``yarr`` can be used to make a PDF plot:"
 msgstr ""
+"Mit den Punkten in ``xarr`` und ``yarr`` lässt sich ein PDF-Diagramm "
+"erstellen:"
 
 #: ../../library/statistics.rst:309
 msgid "Scatter plot of the estimated probability density function."
-msgstr ""
+msgstr "Streudiagramm der geschätzten Wahrscheinlichkeitsdichtefunktion."
 
 #: ../../library/statistics.rst:312
 msgid ""
@@ -566,6 +725,8 @@ msgid ""
 "Return a function that makes a random selection from the estimated "
 "probability density function produced by ``kde(data, h, kernel)``."
 msgstr ""
+"Gibt eine Funktion zurück, die eine Zufallsauswahl aus der von ``kde(data, "
+"h, kernel)`` erzeugten geschätzten Wahrscheinlichkeitsdichtefunktion trifft."
 
 #: ../../library/statistics.rst:325
 msgid ""
@@ -573,6 +734,10 @@ msgid ""
 "may change slightly as more accurate kernel inverse CDF estimates are "
 "implemented.  The seed may be an integer, float, str, or bytes."
 msgstr ""
+"Mit einem *seed* lassen sich reproduzierbare Auswahlen erzielen. Künftig "
+"können sich die Werte leicht ändern, wenn genauere Schätzungen der inversen "
+"Verteilungsfunktion (CDF) der Kerne implementiert werden. Der Seed kann eine "
+"Ganzzahl, ein Float, ein str oder bytes sein."
 
 #: ../../library/statistics.rst:331
 msgid ""
@@ -580,6 +745,9 @@ msgid ""
 "generate new random selections from an estimated probability density "
 "function:"
 msgstr ""
+"In Fortsetzung des Beispiels für :func:`kde` können wir mit :func:"
+"`kde_random` neue Zufallsauswahlen aus einer geschätzten "
+"Wahrscheinlichkeitsdichtefunktion erzeugen:"
 
 #: ../../library/statistics.rst:346
 msgid ""
@@ -587,6 +755,10 @@ msgid ""
 "middle two\" method.  If *data* is empty, :exc:`StatisticsError` is raised. "
 "*data* can be a sequence or iterable."
 msgstr ""
+"Gibt den Median (mittleren Wert) numerischer Daten zurück, wobei die gängige "
+"Methode „Mittelwert der beiden mittleren Werte“ verwendet wird. Ist *data* "
+"leer, wird :exc:`StatisticsError` ausgelöst. *data* kann eine Sequenz oder "
+"ein Iterable sein."
 
 #: ../../library/statistics.rst:350
 msgid ""
@@ -594,30 +766,41 @@ msgid ""
 "the presence of outliers.  When the number of data points is odd, the middle "
 "data point is returned:"
 msgstr ""
+"Der Median ist ein robustes Lagemaß und wird weniger von Ausreißern "
+"beeinflusst. Ist die Anzahl der Datenpunkte ungerade, wird der mittlere "
+"Datenpunkt zurückgegeben:"
 
 #: ../../library/statistics.rst:354
 msgid ""
 ">>> median([1, 3, 5])\n"
 "3"
 msgstr ""
+">>> median([1, 3, 5])\n"
+"3"
 
 #: ../../library/statistics.rst:359
 msgid ""
 "When the number of data points is even, the median is interpolated by taking "
 "the average of the two middle values:"
 msgstr ""
+"Ist die Anzahl der Datenpunkte gerade, wird der Median interpoliert, indem "
+"der Durchschnitt der beiden mittleren Werte gebildet wird:"
 
 #: ../../library/statistics.rst:362
 msgid ""
 ">>> median([1, 3, 5, 7])\n"
 "4.0"
 msgstr ""
+">>> median([1, 3, 5, 7])\n"
+"4.0"
 
 #: ../../library/statistics.rst:367
 msgid ""
 "This is suited for when your data is discrete, and you don't mind that the "
 "median may not be an actual data point."
 msgstr ""
+"Das eignet sich, wenn deine Daten diskret sind und es dir nichts ausmacht, "
+"dass der Median möglicherweise kein tatsächlicher Datenpunkt ist."
 
 #: ../../library/statistics.rst:370
 msgid ""
@@ -625,13 +808,17 @@ msgid ""
 "support addition), consider using :func:`median_low` or :func:`median_high` "
 "instead."
 msgstr ""
+"Sind die Daten ordinal (unterstützen Ordnungsoperationen), aber nicht "
+"numerisch (unterstützen keine Addition), solltest du stattdessen :func:"
+"`median_low` oder :func:`median_high` verwenden."
 
 #: ../../library/statistics.rst:376
 msgid ""
-"Return the low median of numeric data.  If *data* is "
-"empty, :exc:`StatisticsError` is raised.  *data* can be a sequence or "
-"iterable."
+"Return the low median of numeric data.  If *data* is empty, :exc:"
+"`StatisticsError` is raised.  *data* can be a sequence or iterable."
 msgstr ""
+"Gibt den unteren Median numerischer Daten zurück. Ist *data* leer, wird :exc:"
+"`StatisticsError` ausgelöst. *data* kann eine Sequenz oder ein Iterable sein."
 
 #: ../../library/statistics.rst:379
 msgid ""
@@ -639,6 +826,9 @@ msgid ""
 "points is odd, the middle value is returned.  When it is even, the smaller "
 "of the two middle values is returned."
 msgstr ""
+"Der untere Median ist immer ein Element der Datenmenge. Ist die Anzahl der "
+"Datenpunkte ungerade, wird der mittlere Wert zurückgegeben. Ist sie gerade, "
+"wird der kleinere der beiden mittleren Werte zurückgegeben."
 
 #: ../../library/statistics.rst:383
 msgid ""
@@ -647,18 +837,26 @@ msgid ""
 ">>> median_low([1, 3, 5, 7])\n"
 "3"
 msgstr ""
+">>> median_low([1, 3, 5])\n"
+"3\n"
+">>> median_low([1, 3, 5, 7])\n"
+"3"
 
 #: ../../library/statistics.rst:390
 msgid ""
 "Use the low median when your data are discrete and you prefer the median to "
 "be an actual data point rather than interpolated."
 msgstr ""
+"Verwende den unteren Median, wenn deine Daten diskret sind und der Median "
+"lieber ein tatsächlicher Datenpunkt als interpoliert sein soll."
 
 #: ../../library/statistics.rst:396
 msgid ""
 "Return the high median of data.  If *data* is empty, :exc:`StatisticsError` "
 "is raised.  *data* can be a sequence or iterable."
 msgstr ""
+"Gibt den oberen Median der Daten zurück. Ist *data* leer, wird :exc:"
+"`StatisticsError` ausgelöst. *data* kann eine Sequenz oder ein Iterable sein."
 
 #: ../../library/statistics.rst:399
 msgid ""
@@ -666,6 +864,9 @@ msgid ""
 "points is odd, the middle value is returned.  When it is even, the larger of "
 "the two middle values is returned."
 msgstr ""
+"Der obere Median ist immer ein Element der Datenmenge. Ist die Anzahl der "
+"Datenpunkte ungerade, wird der mittlere Wert zurückgegeben. Ist sie gerade, "
+"wird der größere der beiden mittleren Werte zurückgegeben."
 
 #: ../../library/statistics.rst:403
 msgid ""
@@ -674,12 +875,18 @@ msgid ""
 ">>> median_high([1, 3, 5, 7])\n"
 "5"
 msgstr ""
+">>> median_high([1, 3, 5])\n"
+"3\n"
+">>> median_high([1, 3, 5, 7])\n"
+"5"
 
 #: ../../library/statistics.rst:410
 msgid ""
 "Use the high median when your data are discrete and you prefer the median to "
 "be an actual data point rather than interpolated."
 msgstr ""
+"Verwende den oberen Median, wenn deine Daten diskret sind und der Median "
+"lieber ein tatsächlicher Datenpunkt als interpoliert sein soll."
 
 #: ../../library/statistics.rst:416
 msgid ""
@@ -687,16 +894,22 @@ msgid ""
 "<https://en.wikipedia.org/wiki/Data_binning>`_ around the midpoints of "
 "consecutive, fixed-width intervals."
 msgstr ""
+"Schätzt den Median numerischer Daten, die um die Mittelpunkte "
+"aufeinanderfolgender Intervalle fester Breite `gruppiert bzw. in Klassen "
+"eingeteilt <https://en.wikipedia.org/wiki/Data_binning>`_ wurden."
 
 #: ../../library/statistics.rst:420
 msgid ""
 "The *data* can be any iterable of numeric data with each value being exactly "
 "the midpoint of a bin.  At least one value must be present."
 msgstr ""
+"*data* kann ein beliebiges Iterable numerischer Daten sein, wobei jeder Wert "
+"genau der Mittelpunkt einer Klasse ist. Mindestens ein Wert muss vorhanden "
+"sein."
 
 #: ../../library/statistics.rst:423
 msgid "The *interval* is the width of each bin."
-msgstr ""
+msgstr "*interval* ist die Breite jeder Klasse."
 
 #: ../../library/statistics.rst:425
 msgid ""
@@ -704,6 +917,9 @@ msgid ""
 "consecutive ten-year age groups with each group being represented by the 5-"
 "year midpoints of the intervals:"
 msgstr ""
+"Zum Beispiel können demografische Angaben in aufeinanderfolgende Zehn-Jahres-"
+"Altersgruppen zusammengefasst sein, wobei jede Gruppe durch den Mittelpunkt "
+"ihres Intervalls (jeweils bei 5 Jahren) dargestellt wird:"
 
 #: ../../library/statistics.rst:429
 msgid ""
@@ -717,12 +933,23 @@ msgid ""
 "... })\n"
 "..."
 msgstr ""
+">>> from collections import Counter\n"
+">>> demographics = Counter({\n"
+"...    25: 172,   # 20 to 30 years old\n"
+"...    35: 484,   # 30 to 40 years old\n"
+"...    45: 387,   # 40 to 50 years old\n"
+"...    55:  22,   # 50 to 60 years old\n"
+"...    65:   6,   # 60 to 70 years old\n"
+"... })\n"
+"..."
 
 #: ../../library/statistics.rst:441
 msgid ""
 "The 50th percentile (median) is the 536th person out of the 1071 member "
 "cohort.  That person is in the 30 to 40 year old age group."
 msgstr ""
+"Das 50. Perzentil (Median) ist die 536. Person der 1071 Personen umfassenden "
+"Kohorte. Diese Person gehört zur Altersgruppe 30 bis 40 Jahre."
 
 #: ../../library/statistics.rst:444
 msgid ""
@@ -731,6 +958,10 @@ msgid ""
 "is that the 484 members of that age group are evenly distributed between 30 "
 "and 40.  For that, we use :func:`median_grouped`:"
 msgstr ""
+"Die normale Funktion :func:`median` würde annehmen, dass jeder in der "
+"Altersgruppe der Dreißiger genau 35 Jahre alt ist. Eine haltbarere Annahme "
+"ist, dass die 484 Mitglieder dieser Altersgruppe gleichmäßig zwischen 30 und "
+"40 verteilt sind. Dafür verwenden wir :func:`median_grouped`:"
 
 #: ../../library/statistics.rst:450
 msgid ""
@@ -740,6 +971,11 @@ msgid ""
 ">>> round(median_grouped(data, interval=10), 1)\n"
 "37.5"
 msgstr ""
+">>> data = list(demographics.elements())\n"
+">>> median(data)\n"
+"35\n"
+">>> round(median_grouped(data, interval=10), 1)\n"
+"37.5"
 
 #: ../../library/statistics.rst:458
 msgid ""
@@ -747,12 +983,17 @@ msgid ""
 "exact multiples of *interval*.  This is essential for getting a correct "
 "result.  The function does not check this precondition."
 msgstr ""
+"Der Aufrufer muss sicherstellen, dass die Datenpunkte durch exakte Vielfache "
+"von *interval* getrennt sind. Das ist für ein korrektes Ergebnis "
+"unerlässlich. Die Funktion prüft diese Vorbedingung nicht."
 
 #: ../../library/statistics.rst:462
 msgid ""
 "Inputs may be any numeric type that can be coerced to a float during the "
 "interpolation step."
 msgstr ""
+"Eingaben können jeden numerischen Typ haben, der sich im "
+"Interpolationsschritt in einen Float umwandeln lässt."
 
 #: ../../library/statistics.rst:468
 msgid ""
@@ -760,6 +1001,9 @@ msgid ""
 "The mode (when it exists) is the most typical value and serves as a measure "
 "of central location."
 msgstr ""
+"Gibt den häufigsten Datenpunkt aus diskreten oder nominalen Daten *data* "
+"zurück. Der Modus ist (sofern er existiert) der typischste Wert und dient "
+"als Lagemaß."
 
 #: ../../library/statistics.rst:472
 msgid ""
@@ -768,24 +1012,35 @@ msgid ""
 "instead, use ``min(multimode(data))`` or ``max(multimode(data))``. If the "
 "input *data* is empty, :exc:`StatisticsError` is raised."
 msgstr ""
+"Gibt es mehrere Modi mit derselben Häufigkeit, wird der erste in *data* "
+"gefundene zurückgegeben. Wird stattdessen der kleinste oder größte davon "
+"gewünscht, verwende ``min(multimode(data))`` oder ``max(multimode(data))``. "
+"Sind die Eingabedaten *data* leer, wird :exc:`StatisticsError` ausgelöst."
 
 #: ../../library/statistics.rst:477
 msgid ""
 "``mode`` assumes discrete data and returns a single value. This is the "
 "standard treatment of the mode as commonly taught in schools:"
 msgstr ""
+"``mode`` setzt diskrete Daten voraus und gibt einen einzelnen Wert zurück. "
+"Das ist die Standardbehandlung des Modus, wie sie gemeinhin in Schulen "
+"gelehrt wird:"
 
 #: ../../library/statistics.rst:480
 msgid ""
 ">>> mode([1, 1, 2, 3, 3, 3, 3, 4])\n"
 "3"
 msgstr ""
+">>> mode([1, 1, 2, 3, 3, 3, 3, 4])\n"
+"3"
 
 #: ../../library/statistics.rst:485
 msgid ""
 "The mode is unique in that it is the only statistic in this package that "
 "also applies to nominal (non-numeric) data:"
 msgstr ""
+"Der Modus ist insofern einzigartig, als er die einzige Statistik in diesem "
+"Paket ist, die auch auf nominale (nicht numerische) Daten anwendbar ist:"
 
 #: ../../library/statistics.rst:488
 msgid ""
@@ -793,6 +1048,9 @@ msgid ""
 "\"red\"])\n"
 "'red'"
 msgstr ""
+">>> mode([\"red\", \"blue\", \"blue\", \"red\", \"green\", \"red\", "
+"\"red\"])\n"
+"'red'"
 
 #: ../../library/statistics.rst:493
 msgid ""
@@ -802,12 +1060,21 @@ msgid ""
 "slower quadratic algorithm that only depends on equality tests: ``max(data, "
 "key=data.count)``."
 msgstr ""
+"Nur hashbare Eingaben werden unterstützt. Um den Typ :class:`set` zu "
+"verarbeiten, kannst du in :class:`frozenset` umwandeln. Um den Typ :class:"
+"`list` zu verarbeiten, kannst du in :class:`tuple` umwandeln. Für gemischte "
+"oder verschachtelte Eingaben kannst du diesen langsameren quadratischen "
+"Algorithmus verwenden, der nur auf Gleichheitstests beruht: ``max(data, "
+"key=data.count)``."
 
 #: ../../library/statistics.rst:499
 msgid ""
 "Now handles multimodal datasets by returning the first mode encountered. "
 "Formerly, it raised :exc:`StatisticsError` when more than one mode was found."
 msgstr ""
+"Verarbeitet jetzt multimodale Datensätze, indem der erste gefundene Modus "
+"zurückgegeben wird. Früher wurde :exc:`StatisticsError` ausgelöst, wenn mehr "
+"als ein Modus gefunden wurde."
 
 #: ../../library/statistics.rst:507
 msgid ""
@@ -815,6 +1082,10 @@ msgid ""
 "first encountered in the *data*.  Will return more than one result if there "
 "are multiple modes or an empty list if the *data* is empty:"
 msgstr ""
+"Gibt eine Liste der am häufigsten vorkommenden Werte in der Reihenfolge "
+"zurück, in der sie in *data* zuerst auftreten. Gibt mehr als ein Ergebnis "
+"zurück, wenn es mehrere Modi gibt, oder eine leere Liste, wenn *data* leer "
+"ist:"
 
 #: ../../library/statistics.rst:511
 msgid ""
@@ -823,18 +1094,27 @@ msgid ""
 ">>> multimode('')\n"
 "[]"
 msgstr ""
+">>> multimode('aabbbbccddddeeffffgg')\n"
+"['b', 'd', 'f']\n"
+">>> multimode('')\n"
+"[]"
 
 #: ../../library/statistics.rst:523
 msgid ""
 "Return the population standard deviation (the square root of the population "
 "variance).  See :func:`pvariance` for arguments and other details."
 msgstr ""
+"Gibt die Standardabweichung der Grundgesamtheit (die Quadratwurzel der "
+"Varianz der Grundgesamtheit) zurück. Argumente und weitere Einzelheiten "
+"siehe :func:`pvariance`."
 
 #: ../../library/statistics.rst:526
 msgid ""
 ">>> pstdev([1.5, 2.5, 2.5, 2.75, 3.25, 4.75])\n"
 "0.986893273527251"
 msgstr ""
+">>> pstdev([1.5, 2.5, 2.5, 2.75, 3.25, 4.75])\n"
+"0.986893273527251"
 
 #: ../../library/statistics.rst:534
 msgid ""
@@ -844,6 +1124,11 @@ msgid ""
 "indicates that the data is spread out; a small variance indicates it is "
 "clustered closely around the mean."
 msgstr ""
+"Gibt die Varianz der Grundgesamtheit von *data* zurück, einer nicht leeren "
+"Sequenz oder einem nicht leeren Iterable reellwertiger Zahlen. Die Varianz, "
+"auch zweites zentrales Moment, ist ein Maß für die Variabilität (Streuung) "
+"der Daten. Eine große Varianz zeigt an, dass die Daten weit gestreut sind, "
+"eine kleine Varianz, dass sie eng um das Mittel gruppiert sind."
 
 #: ../../library/statistics.rst:540
 msgid ""
@@ -852,6 +1137,11 @@ msgid ""
 "a point that is not the mean.  If it is missing or ``None`` (the default), "
 "the arithmetic mean is automatically calculated."
 msgstr ""
+"Wird das optionale zweite Argument *mu* angegeben, sollte es das Mittel der "
+"*Grundgesamtheit* von *data* sein. Es kann auch verwendet werden, um das "
+"zweite Moment um einen Punkt zu berechnen, der nicht das Mittel ist. Fehlt "
+"es oder ist es ``None`` (Standard), wird das arithmetische Mittel "
+"automatisch berechnet."
 
 #: ../../library/statistics.rst:545
 msgid ""
@@ -859,10 +1149,13 @@ msgid ""
 "estimate the variance from a sample, the :func:`variance` function is "
 "usually a better choice."
 msgstr ""
+"Verwende diese Funktion, um die Varianz der gesamten Grundgesamtheit zu "
+"berechnen. Um die Varianz aus einer Stichprobe zu schätzen, ist die "
+"Funktion :func:`variance` meist die bessere Wahl."
 
 #: ../../library/statistics.rst:549
 msgid "Raises :exc:`StatisticsError` if *data* is empty."
-msgstr ""
+msgstr "Löst :exc:`StatisticsError` aus, wenn *data* leer ist."
 
 #: ../../library/statistics.rst:551 ../../library/statistics.rst:621
 #: ../../library/statistics.rst:730
@@ -875,12 +1168,18 @@ msgid ""
 ">>> pvariance(data)\n"
 "1.25"
 msgstr ""
+">>> data = [0.0, 0.25, 0.25, 1.25, 1.5, 1.75, 2.75, 3.25]\n"
+">>> pvariance(data)\n"
+"1.25"
 
 #: ../../library/statistics.rst:559
 msgid ""
 "If you have already calculated the mean of your data, you can pass it as the "
 "optional second argument *mu* to avoid recalculation:"
 msgstr ""
+"Hast du das Mittel deiner Daten bereits berechnet, kannst du es als "
+"optionales zweites Argument *mu* übergeben, um eine erneute Berechnung zu "
+"vermeiden:"
 
 #: ../../library/statistics.rst:562
 msgid ""
@@ -888,10 +1187,13 @@ msgid ""
 ">>> pvariance(data, mu)\n"
 "1.25"
 msgstr ""
+">>> mu = mean(data)\n"
+">>> pvariance(data, mu)\n"
+"1.25"
 
 #: ../../library/statistics.rst:568
 msgid "Decimals and Fractions are supported:"
-msgstr ""
+msgstr "Decimals und Fractions werden unterstützt:"
 
 #: ../../library/statistics.rst:570
 msgid ""
@@ -904,6 +1206,14 @@ msgid ""
 ">>> pvariance([F(1, 4), F(5, 4), F(1, 2)])\n"
 "Fraction(13, 72)"
 msgstr ""
+">>> from decimal import Decimal as D\n"
+">>> pvariance([D(\"27.5\"), D(\"30.25\"), D(\"30.25\"), D(\"34.5\"), "
+"D(\"41.75\")])\n"
+"Decimal('24.815')\n"
+"\n"
+">>> from fractions import Fraction as F\n"
+">>> pvariance([F(1, 4), F(5, 4), F(1, 2)])\n"
+"Fraction(13, 72)"
 
 #: ../../library/statistics.rst:582
 msgid ""
@@ -911,6 +1221,10 @@ msgid ""
 "σ².  When called on a sample instead, this is the biased sample variance s², "
 "also known as variance with N degrees of freedom."
 msgstr ""
+"Wird sie mit der gesamten Grundgesamtheit aufgerufen, ergibt sie die Varianz "
+"σ² der Grundgesamtheit. Wird sie stattdessen mit einer Stichprobe "
+"aufgerufen, ist das die verzerrte Stichprobenvarianz s², auch Varianz mit N "
+"Freiheitsgraden genannt."
 
 #: ../../library/statistics.rst:586
 msgid ""
@@ -920,18 +1234,28 @@ msgid ""
 "population, the result will be an unbiased estimate of the population "
 "variance."
 msgstr ""
+"Kennst du irgendwie das wahre Mittel μ der Grundgesamtheit, kannst du mit "
+"dieser Funktion die Varianz einer Stichprobe berechnen, indem du das "
+"bekannte Mittel der Grundgesamtheit als zweites Argument übergibst. Sofern "
+"die Datenpunkte eine Zufallsstichprobe der Grundgesamtheit sind, ist das "
+"Ergebnis eine erwartungstreue Schätzung der Varianz der Grundgesamtheit."
 
 #: ../../library/statistics.rst:595
 msgid ""
 "Return the sample standard deviation (the square root of the sample "
 "variance).  See :func:`variance` for arguments and other details."
 msgstr ""
+"Gibt die Standardabweichung der Stichprobe (die Quadratwurzel der "
+"Stichprobenvarianz) zurück. Argumente und weitere Einzelheiten siehe :func:"
+"`variance`."
 
 #: ../../library/statistics.rst:598
 msgid ""
 ">>> stdev([1.5, 2.5, 2.5, 2.75, 3.25, 4.75])\n"
 "1.0810874155219827"
 msgstr ""
+">>> stdev([1.5, 2.5, 2.5, 2.75, 3.25, 4.75])\n"
+"1.0810874155219827"
 
 #: ../../library/statistics.rst:606
 msgid ""
@@ -941,6 +1265,11 @@ msgid ""
 "that the data is spread out; a small variance indicates it is clustered "
 "closely around the mean."
 msgstr ""
+"Gibt die Stichprobenvarianz von *data* zurück, einem Iterable aus mindestens "
+"zwei reellwertigen Zahlen. Die Varianz, auch zweites zentrales Moment, ist "
+"ein Maß für die Variabilität (Streuung) der Daten. Eine große Varianz zeigt "
+"an, dass die Daten weit gestreut sind, eine kleine Varianz, dass sie eng um "
+"das Mittel gruppiert sind."
 
 #: ../../library/statistics.rst:612
 msgid ""
@@ -948,16 +1277,23 @@ msgid ""
 "mean of *data*.  If it is missing or ``None`` (the default), the mean is "
 "automatically calculated."
 msgstr ""
+"Wird das optionale zweite Argument *xbar* angegeben, sollte es das "
+"*Stichproben*-Mittel von *data* sein. Fehlt es oder ist es ``None`` "
+"(Standard), wird das Mittel automatisch berechnet."
 
 #: ../../library/statistics.rst:616
 msgid ""
 "Use this function when your data is a sample from a population. To calculate "
 "the variance from the entire population, see :func:`pvariance`."
 msgstr ""
+"Verwende diese Funktion, wenn deine Daten eine Stichprobe aus einer "
+"Grundgesamtheit sind. Zur Berechnung der Varianz der gesamten "
+"Grundgesamtheit siehe :func:`pvariance`."
 
 #: ../../library/statistics.rst:619
 msgid "Raises :exc:`StatisticsError` if *data* has fewer than two values."
 msgstr ""
+"Löst :exc:`StatisticsError` aus, wenn *data* weniger als zwei Werte hat."
 
 #: ../../library/statistics.rst:623
 msgid ""
@@ -965,12 +1301,18 @@ msgid ""
 ">>> variance(data)\n"
 "1.3720238095238095"
 msgstr ""
+">>> data = [2.75, 1.75, 1.25, 0.25, 0.5, 1.25, 3.5]\n"
+">>> variance(data)\n"
+"1.3720238095238095"
 
 #: ../../library/statistics.rst:629
 msgid ""
 "If you have already calculated the sample mean of your data, you can pass it "
 "as the optional second argument *xbar* to avoid recalculation:"
 msgstr ""
+"Hast du das Stichprobenmittel deiner Daten bereits berechnet, kannst du es "
+"als optionales zweites Argument *xbar* übergeben, um eine erneute Berechnung "
+"zu vermeiden:"
 
 #: ../../library/statistics.rst:632
 msgid ""
@@ -978,6 +1320,9 @@ msgid ""
 ">>> variance(data, m)\n"
 "1.3720238095238095"
 msgstr ""
+">>> m = mean(data)\n"
+">>> variance(data, m)\n"
+"1.3720238095238095"
 
 #: ../../library/statistics.rst:638
 msgid ""
@@ -985,10 +1330,13 @@ msgid ""
 "mean as *xbar*.  Using arbitrary values for *xbar* can lead to invalid or "
 "impossible results."
 msgstr ""
+"Diese Funktion versucht nicht zu überprüfen, ob du das tatsächliche Mittel "
+"als *xbar* übergeben hast. Beliebige Werte für *xbar* können zu ungültigen "
+"oder unmöglichen Ergebnissen führen."
 
 #: ../../library/statistics.rst:642
 msgid "Decimal and Fraction values are supported:"
-msgstr ""
+msgstr "Decimal- und Fraction-Werte werden unterstützt:"
 
 #: ../../library/statistics.rst:644
 msgid ""
@@ -1001,6 +1349,14 @@ msgid ""
 ">>> variance([F(1, 6), F(1, 2), F(5, 3)])\n"
 "Fraction(67, 108)"
 msgstr ""
+">>> from decimal import Decimal as D\n"
+">>> variance([D(\"27.5\"), D(\"30.25\"), D(\"30.25\"), D(\"34.5\"), "
+"D(\"41.75\")])\n"
+"Decimal('31.01875')\n"
+"\n"
+">>> from fractions import Fraction as F\n"
+">>> variance([F(1, 6), F(1, 2), F(5, 3)])\n"
+"Fraction(67, 108)"
 
 #: ../../library/statistics.rst:656
 msgid ""
@@ -1009,19 +1365,29 @@ msgid ""
 "representative (e.g. independent and identically distributed), the result "
 "should be an unbiased estimate of the true population variance."
 msgstr ""
+"Das ist die Stichprobenvarianz s² mit Bessel-Korrektur, auch Varianz mit N-1 "
+"Freiheitsgraden genannt. Sofern die Datenpunkte repräsentativ sind (z. B. "
+"unabhängig und identisch verteilt), sollte das Ergebnis eine erwartungstreue "
+"Schätzung der wahren Varianz der Grundgesamtheit sein."
 
 #: ../../library/statistics.rst:661
 msgid ""
-"If you somehow know the actual population mean μ you should pass it to "
-"the :func:`pvariance` function as the *mu* parameter to get the variance of "
-"a sample."
+"If you somehow know the actual population mean μ you should pass it to the :"
+"func:`pvariance` function as the *mu* parameter to get the variance of a "
+"sample."
 msgstr ""
+"Kennst du irgendwie das tatsächliche Mittel μ der Grundgesamtheit, solltest "
+"du es der Funktion :func:`pvariance` als Parameter *mu* übergeben, um die "
+"Varianz einer Stichprobe zu erhalten."
 
 #: ../../library/statistics.rst:667
 msgid ""
 "Divide *data* into *n* continuous intervals with equal probability. Returns "
 "a list of ``n - 1`` cut points separating the intervals."
 msgstr ""
+"Teilt *data* in *n* zusammenhängende Intervalle gleicher Wahrscheinlichkeit. "
+"Gibt eine Liste von ``n - 1`` Schnittpunkten zurück, die die Intervalle "
+"trennen."
 
 #: ../../library/statistics.rst:670
 msgid ""
@@ -1030,6 +1396,10 @@ msgid ""
 "*data* into 100 equal sized groups.  Raises :exc:`StatisticsError` if *n* is "
 "not least 1."
 msgstr ""
+"Setze *n* für Quartile auf 4 (Standard). Setze *n* für Dezile auf 10. Setze "
+"*n* für Perzentile auf 100, was die 99 Schnittpunkte ergibt, die *data* in "
+"100 gleich große Gruppen teilen. Löst :exc:`StatisticsError` aus, wenn *n* "
+"nicht mindestens 1 ist."
 
 #: ../../library/statistics.rst:675
 msgid ""
@@ -1037,6 +1407,10 @@ msgid ""
 "results, the number of data points in *data* should be larger than *n*. "
 "Raises :exc:`StatisticsError` if there is not at least one data point."
 msgstr ""
+"*data* kann ein beliebiges Iterable mit Stichprobendaten sein. Für "
+"aussagekräftige Ergebnisse sollte die Anzahl der Datenpunkte in *data* "
+"größer als *n* sein. Löst :exc:`StatisticsError` aus, wenn nicht mindestens "
+"ein Datenpunkt vorhanden ist."
 
 #: ../../library/statistics.rst:679
 msgid ""
@@ -1044,6 +1418,10 @@ msgid ""
 "For example, if a cut point falls one-third of the distance between two "
 "sample values, ``100`` and ``112``, the cut-point will evaluate to ``104``."
 msgstr ""
+"Die Schnittpunkte werden linear aus den beiden nächstgelegenen Datenpunkten "
+"interpoliert. Liegt ein Schnittpunkt zum Beispiel bei einem Drittel des "
+"Abstands zwischen zwei Stichprobenwerten ``100`` und ``112``, ergibt sich "
+"der Schnittpunkt zu ``104``."
 
 #: ../../library/statistics.rst:684
 msgid ""
@@ -1051,6 +1429,9 @@ msgid ""
 "*data* includes or excludes the lowest and highest possible values from the "
 "population."
 msgstr ""
+"Die Methode *method* zur Berechnung der Quantile kann variiert werden, je "
+"nachdem, ob *data* den kleinsten und größten möglichen Wert der "
+"Grundgesamtheit einschließt oder ausschließt."
 
 #: ../../library/statistics.rst:688
 msgid ""
@@ -1061,6 +1442,12 @@ msgid ""
 "them and assigns the following percentiles: 10%, 20%, 30%, 40%, 50%, 60%, "
 "70%, 80%, 90%."
 msgstr ""
+"Die Standardmethode *method* ist „exclusive“ und wird für Daten verwendet, "
+"die aus einer Grundgesamtheit stammen, die extremere Werte haben kann als in "
+"den Stichproben. Der Anteil der Grundgesamtheit unterhalb des *i-ten* von "
+"*m* sortierten Datenpunkten wird als ``i / (m + 1)`` berechnet. Bei neun "
+"Stichprobenwerten sortiert die Methode diese und weist folgende Perzentile "
+"zu: 10 %, 20 %, 30 %, 40 %, 50 %, 60 %, 70 %, 80 %, 90 %."
 
 #: ../../library/statistics.rst:695
 msgid ""
@@ -1073,6 +1460,14 @@ msgid ""
 "assigns the following percentiles: 0%, 10%, 20%, 30%, 40%, 50%, 60%, 70%, "
 "80%, 90%, 100%."
 msgstr ""
+"Die Methode *method* „inclusive“ wird verwendet, um Daten einer "
+"Grundgesamtheit zu beschreiben oder für Stichproben, die bekanntermaßen die "
+"extremsten Werte der Grundgesamtheit enthalten. Der kleinste Wert in *data* "
+"wird als 0. Perzentil und der größte Wert als 100. Perzentil behandelt. Der "
+"Anteil der Grundgesamtheit unterhalb des *i-ten* von *m* sortierten "
+"Datenpunkten wird als ``(i - 1) / (m - 1)`` berechnet. Bei 11 "
+"Stichprobenwerten sortiert die Methode diese und weist folgende Perzentile "
+"zu: 0 %, 10 %, 20 %, 30 %, 40 %, 50 %, 60 %, 70 %, 80 %, 90 %, 100 %."
 
 #: ../../library/statistics.rst:704
 msgid ""
@@ -1085,6 +1480,14 @@ msgid ""
 ">>> [round(q, 1) for q in quantiles(data, n=10)]\n"
 "[81.0, 86.2, 89.0, 99.4, 102.5, 103.6, 106.0, 109.8, 111.0]"
 msgstr ""
+"# Decile cut points for empirically sampled data\n"
+">>> data = [105, 129, 87, 86, 111, 111, 89, 81, 108, 92, 110,\n"
+"...         100, 75, 105, 103, 109, 76, 119, 99, 91, 103, 129,\n"
+"...         106, 101, 84, 111, 74, 87, 86, 103, 103, 106, 86,\n"
+"...         111, 75, 87, 102, 121, 111, 88, 89, 101, 106, 95,\n"
+"...         103, 107, 101, 81, 109, 104]\n"
+">>> [round(q, 1) for q in quantiles(data, n=10)]\n"
+"[81.0, 86.2, 89.0, 99.4, 102.5, 103.6, 106.0, 109.8, 111.0]"
 
 #: ../../library/statistics.rst:717
 msgid ""
@@ -1092,6 +1495,9 @@ msgid ""
 "This allows quantile estimates to be built up one sample point at a time "
 "becoming gradually more refined with each new data point."
 msgstr ""
+"Löst bei einer Eingabe mit nur einem einzigen Datenpunkt keine Ausnahme mehr "
+"aus. So lassen sich Quantilschätzungen Stichprobenpunkt für Stichprobenpunkt "
+"aufbauen, die mit jedem neuen Datenpunkt allmählich genauer werden."
 
 #: ../../library/statistics.rst:724
 msgid ""
@@ -1101,9 +1507,11 @@ msgstr ""
 
 #: ../../library/statistics.rst:727
 msgid ""
-"Both inputs must be of the same length (no less than two), "
-"otherwise :exc:`StatisticsError` is raised."
+"Both inputs must be of the same length (no less than two), otherwise :exc:"
+"`StatisticsError` is raised."
 msgstr ""
+"Beide Eingaben müssen dieselbe Länge haben (mindestens zwei), sonst wird :"
+"exc:`StatisticsError` ausgelöst."
 
 #: ../../library/statistics.rst:732
 msgid ""
@@ -1117,6 +1525,15 @@ msgid ""
 ">>> covariance(z, x)\n"
 "-7.5"
 msgstr ""
+">>> x = [1, 2, 3, 4, 5, 6, 7, 8, 9]\n"
+">>> y = [1, 2, 3, 1, 2, 3, 1, 2, 3]\n"
+">>> covariance(x, y)\n"
+"0.75\n"
+">>> z = [9, 8, 7, 6, 5, 4, 3, 2, 1]\n"
+">>> covariance(x, z)\n"
+"-7.5\n"
+">>> covariance(z, x)\n"
+"-7.5"
 
 #: ../../library/statistics.rst:748
 msgid ""
@@ -1134,6 +1551,11 @@ msgid ""
 "equal values receive the same rank.  The resulting coefficient measures the "
 "strength of a monotonic relationship."
 msgstr ""
+"Ist *method* „ranked“, wird der `Rangkorrelationskoeffizient nach Spearman "
+"<https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient>`_ "
+"für zwei Eingaben berechnet. Die Daten werden durch Ränge ersetzt. Bei "
+"Gleichständen wird gemittelt, sodass gleiche Werte denselben Rang erhalten. "
+"Der resultierende Koeffizient misst die Stärke eines monotonen Zusammenhangs."
 
 #: ../../library/statistics.rst:760
 msgid ""
@@ -1141,18 +1563,25 @@ msgid ""
 "continuous data that doesn't meet the linear proportion requirement for "
 "Pearson's correlation coefficient."
 msgstr ""
+"Der Korrelationskoeffizient nach Spearman eignet sich für ordinale Daten "
+"oder für stetige Daten, die die Voraussetzung der linearen Proportionalität "
+"für den Korrelationskoeffizienten nach Pearson nicht erfüllen."
 
 #: ../../library/statistics.rst:764
 msgid ""
 "Both inputs must be of the same length (no less than two), and need not to "
 "be constant, otherwise :exc:`StatisticsError` is raised."
 msgstr ""
+"Beide Eingaben müssen dieselbe Länge haben (mindestens zwei) und dürfen "
+"nicht konstant sein, sonst wird :exc:`StatisticsError` ausgelöst."
 
 #: ../../library/statistics.rst:767
 msgid ""
 "Example with `Kepler's laws of planetary motion <https://en.wikipedia.org/"
 "wiki/Kepler's_laws_of_planetary_motion>`_:"
 msgstr ""
+"Beispiel mit den `Keplerschen Gesetzen der Planetenbewegung <https://en."
+"wikipedia.org/wiki/Kepler's_laws_of_planetary_motion>`_:"
 
 #: ../../library/statistics.rst:770
 msgid ""
@@ -1178,23 +1607,52 @@ msgid ""
 ">>> round(correlation(period_squared, dist_cubed), 4)\n"
 "1.0"
 msgstr ""
+">>> # Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and  Neptune\n"
+">>> orbital_period = [88, 225, 365, 687, 4331, 10_756, 30_687, 60_190]    # "
+"days\n"
+">>> dist_from_sun = [58, 108, 150, 228, 778, 1_400, 2_900, 4_500] # million "
+"km\n"
+"\n"
+">>> # Show that a perfect monotonic relationship exists\n"
+">>> correlation(orbital_period, dist_from_sun, method='ranked')\n"
+"1.0\n"
+"\n"
+">>> # Observe that a linear relationship is imperfect\n"
+">>> round(correlation(orbital_period, dist_from_sun), 4)\n"
+"0.9882\n"
+"\n"
+">>> # Demonstrate Kepler's third law: There is a linear correlation\n"
+">>> # between the square of the orbital period and the cube of the\n"
+">>> # distance from the sun.\n"
+">>> period_squared = [p * p for p in orbital_period]\n"
+">>> dist_cubed = [d * d * d for d in dist_from_sun]\n"
+">>> round(correlation(period_squared, dist_cubed), 4)\n"
+"1.0"
 
 #: ../../library/statistics.rst:794
 msgid "Added support for Spearman's rank correlation coefficient."
 msgstr ""
+"Unterstützung für den Rangkorrelationskoeffizienten nach Spearman "
+"hinzugefügt."
 
 #: ../../library/statistics.rst:799
 msgid ""
-"Return the slope and intercept of `simple linear regression <https://"
-"en.wikipedia.org/wiki/Simple_linear_regression>`_ parameters estimated using "
+"Return the slope and intercept of `simple linear regression <https://en."
+"wikipedia.org/wiki/Simple_linear_regression>`_ parameters estimated using "
 "ordinary least squares. Simple linear regression describes the relationship "
 "between an independent variable *x* and a dependent variable *y* in terms of "
 "this linear function:"
 msgstr ""
+"Gibt Steigung und Achsenabschnitt der Parameter der `einfachen linearen "
+"Regression <https://en.wikipedia.org/wiki/Simple_linear_regression>`_ "
+"zurück, die mit der Methode der kleinsten Quadrate geschätzt werden. Die "
+"einfache lineare Regression beschreibt den Zusammenhang zwischen einer "
+"unabhängigen Variable *x* und einer abhängigen Variable *y* mit dieser "
+"linearen Funktion:"
 
 #: ../../library/statistics.rst:805
 msgid "*y = slope \\* x + intercept + noise*"
-msgstr ""
+msgstr "*y = slope \\* x + intercept + noise*"
 
 #: ../../library/statistics.rst:807
 msgid ""
@@ -1203,12 +1661,16 @@ msgid ""
 "explained by the linear regression (it is equal to the difference between "
 "predicted and actual values of the dependent variable)."
 msgstr ""
+"wobei ``slope`` und ``intercept`` die geschätzten Regressionsparameter sind "
+"und ``noise`` die Variabilität der Daten darstellt, die die lineare "
+"Regression nicht erklärt (sie entspricht der Differenz zwischen "
+"vorhergesagten und tatsächlichen Werten der abhängigen Variable)."
 
 #: ../../library/statistics.rst:813
 msgid ""
 "Both inputs must be of the same length (no less than two), and the "
-"independent variable *x* cannot be constant; otherwise "
-"a :exc:`StatisticsError` is raised."
+"independent variable *x* cannot be constant; otherwise a :exc:"
+"`StatisticsError` is raised."
 msgstr ""
 
 #: ../../library/statistics.rst:817
@@ -1218,6 +1680,10 @@ msgid ""
 "cumulative number of Monty Python films that would have been produced by "
 "2019 assuming that they had kept the pace."
 msgstr ""
+"Zum Beispiel können wir mit den `Erscheinungsdaten der Monty-Python-Filme "
+"<https://en.wikipedia.org/wiki/Monty_Python#Films>`_ die kumulierte Anzahl "
+"der Monty-Python-Filme vorhersagen, die bis 2019 entstanden wären, wenn das "
+"Tempo beibehalten worden wäre."
 
 #: ../../library/statistics.rst:823
 msgid ""
@@ -1227,6 +1693,11 @@ msgid ""
 ">>> round(slope * 2019 + intercept)\n"
 "16"
 msgstr ""
+">>> year = [1971, 1975, 1979, 1982, 1983]\n"
+">>> films_total = [1, 2, 3, 4, 5]\n"
+">>> slope, intercept = linear_regression(year, films_total)\n"
+">>> round(slope * 2019 + intercept)\n"
+"16"
 
 #: ../../library/statistics.rst:831
 msgid ""
@@ -1235,10 +1706,14 @@ msgid ""
 "line passing through the origin. Since the *intercept* will always be 0.0, "
 "the underlying linear function simplifies to:"
 msgstr ""
+"Ist *proportional* wahr, wird angenommen, dass die unabhängige Variable *x* "
+"und die abhängige Variable *y* direkt proportional sind. Die Daten werden an "
+"eine Gerade durch den Ursprung angepasst. Da *intercept* dann immer 0.0 ist, "
+"vereinfacht sich die zugrunde liegende lineare Funktion zu:"
 
 #: ../../library/statistics.rst:837
 msgid "*y = slope \\* x + noise*"
-msgstr ""
+msgstr "*y = slope \\* x + noise*"
 
 #: ../../library/statistics.rst:839
 msgid ""
@@ -1246,6 +1721,9 @@ msgid ""
 "model based on major planets can predict the orbital distances for dwarf "
 "planets:"
 msgstr ""
+"In Fortsetzung des Beispiels zu :func:`correlation` untersuchen wir, wie gut "
+"ein Modell auf Basis der großen Planeten die Bahnabstände von Zwergplaneten "
+"vorhersagen kann:"
 
 #: ../../library/statistics.rst:843
 msgid ""
@@ -1262,10 +1740,22 @@ msgid ""
 ">>> [5_906, 10_152, 6_796, 6_450, 414]  # actual distance in million km\n"
 "[5906, 10152, 6796, 6450, 414]"
 msgstr ""
+">>> model = linear_regression(period_squared, dist_cubed, "
+"proportional=True)\n"
+">>> slope = model.slope\n"
+"\n"
+">>> # Dwarf planets:   Pluto,  Eris,    Makemake, Haumea, Ceres\n"
+">>> orbital_periods = [90_560, 204_199, 111_845, 103_410, 1_680]  # days\n"
+">>> predicted_dist = [math.cbrt(slope * (p * p)) for p in orbital_periods]\n"
+">>> list(map(round, predicted_dist))\n"
+"[5912, 10166, 6806, 6459, 414]\n"
+"\n"
+">>> [5_906, 10_152, 6_796, 6_450, 414]  # actual distance in million km\n"
+"[5906, 10152, 6796, 6450, 414]"
 
 #: ../../library/statistics.rst:859
 msgid "Added support for *proportional*."
-msgstr ""
+msgstr "Unterstützung für *proportional* hinzugefügt."
 
 #: ../../library/statistics.rst:863
 msgid "Exceptions"
@@ -1273,30 +1763,37 @@ msgstr "Ausnahmen"
 
 #: ../../library/statistics.rst:865
 msgid "A single exception is defined:"
-msgstr ""
+msgstr "Es ist eine einzige Ausnahme definiert:"
 
 #: ../../library/statistics.rst:869
 msgid "Subclass of :exc:`ValueError` for statistics-related exceptions."
-msgstr ""
+msgstr "Unterklasse von :exc:`ValueError` für statistikbezogene Ausnahmen."
 
 #: ../../library/statistics.rst:873
 msgid ":class:`NormalDist` objects"
-msgstr ""
+msgstr ":class:`NormalDist`-Objekte"
 
 #: ../../library/statistics.rst:875
 msgid ""
 ":class:`NormalDist` is a tool for creating and manipulating normal "
-"distributions of a `random variable <http://www.stat.yale.edu/Courses/"
-"1997-98/101/ranvar.htm>`_.  It is a class that treats the mean and standard "
-"deviation of data measurements as a single entity."
+"distributions of a `random variable <http://www.stat.yale.edu/"
+"Courses/1997-98/101/ranvar.htm>`_.  It is a class that treats the mean and "
+"standard deviation of data measurements as a single entity."
 msgstr ""
+":class:`NormalDist` ist ein Werkzeug zum Erzeugen und Bearbeiten von "
+"Normalverteilungen einer `Zufallsvariable <http://www.stat.yale.edu/"
+"Courses/1997-98/101/ranvar.htm>`_. Diese Klasse behandelt Mittel und "
+"Standardabweichung von Messdaten als eine Einheit."
 
 #: ../../library/statistics.rst:881
 msgid ""
-"Normal distributions arise from the `Central Limit Theorem <https://"
-"en.wikipedia.org/wiki/Central_limit_theorem>`_ and have a wide range of "
+"Normal distributions arise from the `Central Limit Theorem <https://en."
+"wikipedia.org/wiki/Central_limit_theorem>`_ and have a wide range of "
 "applications in statistics."
 msgstr ""
+"Normalverteilungen ergeben sich aus dem `zentralen Grenzwertsatz <https://en."
+"wikipedia.org/wiki/Central_limit_theorem>`_ und haben in der Statistik "
+"zahlreiche Anwendungen."
 
 #: ../../library/statistics.rst:887
 msgid ""
@@ -1304,34 +1801,46 @@ msgid ""
 "<https://en.wikipedia.org/wiki/Arithmetic_mean>`_ and *sigma* represents the "
 "`standard deviation <https://en.wikipedia.org/wiki/Standard_deviation>`_."
 msgstr ""
+"Gibt ein neues *NormalDist*-Objekt zurück, wobei *mu* das `arithmetische "
+"Mittel <https://en.wikipedia.org/wiki/Arithmetic_mean>`_ und *sigma* die "
+"`Standardabweichung <https://en.wikipedia.org/wiki/Standard_deviation>`_ "
+"darstellt."
 
 #: ../../library/statistics.rst:892
 msgid "If *sigma* is negative, raises :exc:`StatisticsError`."
-msgstr ""
+msgstr "Ist *sigma* negativ, wird :exc:`StatisticsError` ausgelöst."
 
 #: ../../library/statistics.rst:896
 msgid ""
 "A read-only property for the `arithmetic mean <https://en.wikipedia.org/wiki/"
 "Arithmetic_mean>`_ of a normal distribution."
 msgstr ""
+"Eine schreibgeschützte Eigenschaft für das `arithmetische Mittel <https://en."
+"wikipedia.org/wiki/Arithmetic_mean>`_ einer Normalverteilung."
 
 #: ../../library/statistics.rst:902
 msgid ""
 "A read-only property for the `median <https://en.wikipedia.org/wiki/"
 "Median>`_ of a normal distribution."
 msgstr ""
+"Eine schreibgeschützte Eigenschaft für den `Median <https://en.wikipedia.org/"
+"wiki/Median>`_ einer Normalverteilung."
 
 #: ../../library/statistics.rst:908
 msgid ""
 "A read-only property for the `mode <https://en.wikipedia.org/wiki/"
 "Mode_(statistics)>`_ of a normal distribution."
 msgstr ""
+"Eine schreibgeschützte Eigenschaft für den `Modus <https://en.wikipedia.org/"
+"wiki/Mode_(statistics)>`_ einer Normalverteilung."
 
 #: ../../library/statistics.rst:914
 msgid ""
 "A read-only property for the `standard deviation <https://en.wikipedia.org/"
 "wiki/Standard_deviation>`_ of a normal distribution."
 msgstr ""
+"Eine schreibgeschützte Eigenschaft für die `Standardabweichung <https://en."
+"wikipedia.org/wiki/Standard_deviation>`_ einer Normalverteilung."
 
 #: ../../library/statistics.rst:920
 msgid ""
@@ -1339,12 +1848,17 @@ msgid ""
 "Variance>`_ of a normal distribution. Equal to the square of the standard "
 "deviation."
 msgstr ""
+"Eine schreibgeschützte Eigenschaft für die `Varianz <https://en.wikipedia."
+"org/wiki/Variance>`_ einer Normalverteilung. Entspricht dem Quadrat der "
+"Standardabweichung."
 
 #: ../../library/statistics.rst:926
 msgid ""
 "Makes a normal distribution instance with *mu* and *sigma* parameters "
 "estimated from the *data* using :func:`fmean` and :func:`stdev`."
 msgstr ""
+"Erzeugt eine Normalverteilungsinstanz mit den Parametern *mu* und *sigma*, "
+"die mit :func:`fmean` und :func:`stdev` aus *data* geschätzt werden."
 
 #: ../../library/statistics.rst:929
 msgid ""
@@ -1354,12 +1868,19 @@ msgid ""
 "point to estimate a central value and at least two points to estimate "
 "dispersion."
 msgstr ""
+"*data* kann ein beliebiges :term:`Iterable <iterable>` sein und sollte aus "
+"Werten bestehen, die sich in den Typ :class:`float` umwandeln lassen. "
+"Enthält *data* nicht mindestens zwei Elemente, wird :exc:`StatisticsError` "
+"ausgelöst, da mindestens ein Punkt zur Schätzung eines zentralen Werts und "
+"mindestens zwei Punkte zur Schätzung der Streuung nötig sind."
 
 #: ../../library/statistics.rst:937
 msgid ""
 "Generates *n* random samples for a given mean and standard deviation. "
 "Returns a :class:`list` of :class:`float` values."
 msgstr ""
+"Erzeugt *n* Zufallsstichproben für ein gegebenes Mittel und eine gegebene "
+"Standardabweichung. Gibt eine :class:`list` von :class:`float`-Werten zurück."
 
 #: ../../library/statistics.rst:940
 msgid ""
@@ -1367,12 +1888,18 @@ msgid ""
 "generator.  This is useful for creating reproducible results, even in a "
 "multi-threading context."
 msgstr ""
+"Wird *seed* angegeben, wird eine neue Instanz des zugrunde liegenden "
+"Zufallszahlengenerators erzeugt. Das ist nützlich, um reproduzierbare "
+"Ergebnisse zu erhalten, auch im Multithreading-Kontext."
 
 #: ../../library/statistics.rst:946
 msgid ""
 "Switched to a faster algorithm.  To reproduce samples from previous "
 "versions, use :func:`random.seed` and :func:`random.gauss`."
 msgstr ""
+"Auf einen schnelleren Algorithmus umgestellt. Um Stichproben früherer "
+"Versionen zu reproduzieren, verwende :func:`random.seed` und :func:`random."
+"gauss`."
 
 #: ../../library/statistics.rst:951
 msgid ""
@@ -1381,6 +1908,11 @@ msgid ""
 "random variable *X* will be near the given value *x*.  Mathematically, it is "
 "the limit of the ratio ``P(x <= X < x+dx) / dx`` as *dx* approaches zero."
 msgstr ""
+"Berechnet mit einer `Wahrscheinlichkeitsdichtefunktion (pdf) <https://en."
+"wikipedia.org/wiki/Probability_density_function>`_ die relative "
+"Wahrscheinlichkeit, dass eine Zufallsvariable *X* nahe dem gegebenen Wert "
+"*x* liegt. Mathematisch ist das der Grenzwert des Verhältnisses ``P(x <= X < "
+"x+dx) / dx``, wenn *dx* gegen null geht."
 
 #: ../../library/statistics.rst:957
 msgid ""
@@ -1389,6 +1921,10 @@ msgid ""
 "\"density\").  Since the likelihood is relative to other points, its value "
 "can be greater than ``1.0``."
 msgstr ""
+"Die relative Wahrscheinlichkeit wird als Wahrscheinlichkeit, dass eine "
+"Stichprobe in einem schmalen Bereich auftritt, geteilt durch die Breite des "
+"Bereichs berechnet (daher das Wort „Dichte“). Da die Wahrscheinlichkeit "
+"relativ zu anderen Punkten ist, kann ihr Wert größer als ``1.0`` sein."
 
 #: ../../library/statistics.rst:964
 msgid ""
@@ -1397,15 +1933,24 @@ msgid ""
 "random variable *X* will be less than or equal to *x*.  Mathematically, it "
 "is written ``P(X <= x)``."
 msgstr ""
+"Berechnet mit einer `kumulativen Verteilungsfunktion (cdf) <https://en."
+"wikipedia.org/wiki/Cumulative_distribution_function>`_ die "
+"Wahrscheinlichkeit, dass eine Zufallsvariable *X* kleiner oder gleich *x* "
+"ist. Mathematisch wird das als ``P(X <= x)`` geschrieben."
 
 #: ../../library/statistics.rst:971
 msgid ""
 "Compute the inverse cumulative distribution function, also known as the "
 "`quantile function <https://en.wikipedia.org/wiki/Quantile_function>`_ or "
-"the `percent-point <https://web.archive.org/web/20190203145224/https://"
-"www.statisticshowto.datasciencecentral.com/inverse-distribution-function/>`_ "
+"the `percent-point <https://web.archive.org/web/20190203145224/https://www."
+"statisticshowto.datasciencecentral.com/inverse-distribution-function/>`_ "
 "function.  Mathematically, it is written ``x : P(X <= x) = p``."
 msgstr ""
+"Berechnet die inverse kumulative Verteilungsfunktion, auch `Quantilfunktion "
+"<https://en.wikipedia.org/wiki/Quantile_function>`_ oder `Percent-Point "
+"<https://web.archive.org/web/20190203145224/https://www.statisticshowto."
+"datasciencecentral.com/inverse-distribution-function/>`_-Funktion genannt. "
+"Mathematisch wird das als ``x : P(X <= x) = p`` geschrieben."
 
 #: ../../library/statistics.rst:977
 msgid ""
@@ -1413,6 +1958,9 @@ msgid ""
 "the variable being less than or equal to that value equals the given "
 "probability *p*."
 msgstr ""
+"Findet den Wert *x* der Zufallsvariable *X*, für den die Wahrscheinlichkeit, "
+"dass die Variable kleiner oder gleich diesem Wert ist, der gegebenen "
+"Wahrscheinlichkeit *p* entspricht."
 
 #: ../../library/statistics.rst:983
 msgid ""
@@ -1420,12 +1968,19 @@ msgid ""
 "a value between 0.0 and 1.0 giving `the overlapping area for the two "
 "probability density functions <https://www.rasch.org/rmt/rmt101r.htm>`_."
 msgstr ""
+"Misst die Übereinstimmung zweier Normalverteilungen. Gibt einen Wert "
+"zwischen 0.0 und 1.0 zurück, der `die Überlappungsfläche der beiden "
+"Wahrscheinlichkeitsdichtefunktionen <https://www.rasch.org/rmt/rmt101r."
+"htm>`_ angibt."
 
 #: ../../library/statistics.rst:990
 msgid ""
 "Divide the normal distribution into *n* continuous intervals with equal "
 "probability.  Returns a list of (n - 1) cut points separating the intervals."
 msgstr ""
+"Teilt die Normalverteilung in *n* zusammenhängende Intervalle gleicher "
+"Wahrscheinlichkeit. Gibt eine Liste von (n - 1) Schnittpunkten zurück, die "
+"die Intervalle trennen."
 
 #: ../../library/statistics.rst:994
 msgid ""
@@ -1433,6 +1988,9 @@ msgid ""
 "*n* to 100 for percentiles which gives the 99 cuts points that separate the "
 "normal distribution into 100 equal sized groups."
 msgstr ""
+"Setze *n* für Quartile auf 4 (Standard). Setze *n* für Dezile auf 10. Setze "
+"*n* für Perzentile auf 100, was die 99 Schnittpunkte ergibt, die die "
+"Normalverteilung in 100 gleich große Gruppen teilen."
 
 #: ../../library/statistics.rst:1000
 msgid ""
@@ -1441,6 +1999,10 @@ msgid ""
 "deviations above or below the mean of the normal distribution: ``(x - "
 "mean) / stdev``."
 msgstr ""
+"Berechnet den `Standardwert (z-Wert) <https://www.statisticshowto.com/"
+"probability-and-statistics/z-score/>`_, der *x* als Anzahl der "
+"Standardabweichungen über oder unter dem Mittel der Normalverteilung "
+"beschreibt: ``(x - mean) / stdev``."
 
 #: ../../library/statistics.rst:1008
 msgid ""
@@ -1448,6 +2010,9 @@ msgid ""
 "multiplication and division by a constant.  These operations are used for "
 "translation and scaling.  For example:"
 msgstr ""
+"Instanzen von :class:`NormalDist` unterstützen Addition, Subtraktion, "
+"Multiplikation und Division mit einer Konstante. Diese Operationen dienen "
+"zum Verschieben und Skalieren. Zum Beispiel:"
 
 #: ../../library/statistics.rst:1012
 msgid ""
@@ -1455,21 +2020,31 @@ msgid ""
 ">>> temperature_february * (9/5) + 32                     # Fahrenheit\n"
 "NormalDist(mu=41.0, sigma=4.5)"
 msgstr ""
+">>> temperature_february = NormalDist(5, 2.5)             # Celsius\n"
+">>> temperature_february * (9/5) + 32                     # Fahrenheit\n"
+"NormalDist(mu=41.0, sigma=4.5)"
 
 #: ../../library/statistics.rst:1018
 msgid ""
 "Dividing a constant by an instance of :class:`NormalDist` is not supported "
 "because the result wouldn't be normally distributed."
 msgstr ""
+"Die Division einer Konstante durch eine Instanz von :class:`NormalDist` wird "
+"nicht unterstützt, da das Ergebnis nicht normalverteilt wäre."
 
 #: ../../library/statistics.rst:1021
 msgid ""
 "Since normal distributions arise from additive effects of independent "
 "variables, it is possible to `add and subtract two independent normally "
 "distributed random variables <https://en.wikipedia.org/wiki/"
-"Sum_of_normally_distributed_random_variables>`_ represented as instances "
-"of :class:`NormalDist`.  For example:"
+"Sum_of_normally_distributed_random_variables>`_ represented as instances of :"
+"class:`NormalDist`.  For example:"
 msgstr ""
+"Da Normalverteilungen aus additiven Effekten unabhängiger Variablen "
+"entstehen, ist es möglich, `zwei unabhängige normalverteilte "
+"Zufallsvariablen zu addieren und zu subtrahieren <https://en.wikipedia.org/"
+"wiki/Sum_of_normally_distributed_random_variables>`_, die als Instanzen von :"
+"class:`NormalDist` dargestellt werden. Zum Beispiel:"
 
 #: ../../library/statistics.rst:1027
 msgid ""
@@ -1481,18 +2056,26 @@ msgid ""
 ">>> round(combined.stdev, 1)\n"
 "0.5"
 msgstr ""
+">>> birth_weights = NormalDist.from_samples([2.5, 3.1, 2.1, 2.4, 2.7, 3.5])\n"
+">>> drug_effects = NormalDist(0.4, 0.15)\n"
+">>> combined = birth_weights + drug_effects\n"
+">>> round(combined.mean, 1)\n"
+"3.1\n"
+">>> round(combined.stdev, 1)\n"
+"0.5"
 
 #: ../../library/statistics.rst:1041
 msgid "Examples and Recipes"
-msgstr ""
+msgstr "Beispiele und Rezepte"
 
 #: ../../library/statistics.rst:1045
 msgid "Classic probability problems"
-msgstr ""
+msgstr "Klassische Wahrscheinlichkeitsprobleme"
 
 #: ../../library/statistics.rst:1047
 msgid ":class:`NormalDist` readily solves classic probability problems."
 msgstr ""
+":class:`NormalDist` löst klassische Wahrscheinlichkeitsprobleme mühelos."
 
 #: ../../library/statistics.rst:1049
 msgid ""
@@ -1502,6 +2085,11 @@ msgid ""
 "determine the percentage of students with test scores between 1100 and 1200, "
 "after rounding to the nearest whole number:"
 msgstr ""
+"Gegeben seien zum Beispiel `historische Daten von SAT-Prüfungen <https://"
+"nces.ed.gov/programs/digest/d17/tables/dt17_226.40.asp>`_, die zeigen, dass "
+"die Punktzahlen normalverteilt sind mit einem Mittel von 1060 und einer "
+"Standardabweichung von 195. Bestimme den Prozentsatz der Schüler mit "
+"Punktzahlen zwischen 1100 und 1200, gerundet auf die nächste ganze Zahl:"
 
 #: ../../library/statistics.rst:1055
 msgid ""
@@ -1510,12 +2098,18 @@ msgid ""
 ">>> round(fraction * 100.0, 1)\n"
 "18.4"
 msgstr ""
+">>> sat = NormalDist(1060, 195)\n"
+">>> fraction = sat.cdf(1200 + 0.5) - sat.cdf(1100 - 0.5)\n"
+">>> round(fraction * 100.0, 1)\n"
+"18.4"
 
 #: ../../library/statistics.rst:1062
 msgid ""
 "Find the `quartiles <https://en.wikipedia.org/wiki/Quartile>`_ and `deciles "
 "<https://en.wikipedia.org/wiki/Decile>`_ for the SAT scores:"
 msgstr ""
+"Bestimme die `Quartile <https://en.wikipedia.org/wiki/Quartile>`_ und "
+"`Dezile <https://en.wikipedia.org/wiki/Decile>`_ der SAT-Punktzahlen:"
 
 #: ../../library/statistics.rst:1065
 msgid ""
@@ -1524,10 +2118,14 @@ msgid ""
 ">>> list(map(round, sat.quantiles(n=10)))\n"
 "[810, 896, 958, 1011, 1060, 1109, 1162, 1224, 1310]"
 msgstr ""
+">>> list(map(round, sat.quantiles()))\n"
+"[928, 1060, 1192]\n"
+">>> list(map(round, sat.quantiles(n=10)))\n"
+"[810, 896, 958, 1011, 1060, 1109, 1162, 1224, 1310]"
 
 #: ../../library/statistics.rst:1074
 msgid "Monte Carlo inputs for simulations"
-msgstr ""
+msgstr "Monte-Carlo-Eingaben für Simulationen"
 
 #: ../../library/statistics.rst:1076
 msgid ""
@@ -1535,6 +2133,10 @@ msgid ""
 "analytically, :class:`NormalDist` can generate input samples for a `Monte "
 "Carlo simulation <https://en.wikipedia.org/wiki/Monte_Carlo_method>`_:"
 msgstr ""
+"Um die Verteilung für ein Modell zu schätzen, das sich nicht leicht "
+"analytisch lösen lässt, kann :class:`NormalDist` Eingabestichproben für eine "
+"`Monte-Carlo-Simulation <https://en.wikipedia.org/wiki/Monte_Carlo_method>`_ "
+"erzeugen:"
 
 #: ../../library/statistics.rst:1080
 msgid ""
@@ -1548,10 +2150,19 @@ msgid ""
 ">>> quantiles(map(model, X, Y, Z))\n"
 "[1.4591308524824727, 1.8035946855390597, 2.175091447274739]"
 msgstr ""
+">>> def model(x, y, z):\n"
+"...     return (3*x + 7*x*y - 5*y) / (11 * z)\n"
+"...\n"
+">>> n = 100_000\n"
+">>> X = NormalDist(10, 2.5).samples(n, seed=3652260728)\n"
+">>> Y = NormalDist(15, 1.75).samples(n, seed=4582495471)\n"
+">>> Z = NormalDist(50, 1.25).samples(n, seed=6582483453)\n"
+">>> quantiles(map(model, X, Y, Z))\n"
+"[1.4591308524824727, 1.8035946855390597, 2.175091447274739]"
 
 #: ../../library/statistics.rst:1093
 msgid "Approximating binomial distributions"
-msgstr ""
+msgstr "Binomialverteilungen annähern"
 
 #: ../../library/statistics.rst:1095
 msgid ""
@@ -1559,6 +2170,10 @@ msgid ""
 "<https://mathworld.wolfram.com/BinomialDistribution.html>`_ when the sample "
 "size is large and when the probability of a successful trial is near 50%."
 msgstr ""
+"Normalverteilungen können verwendet werden, um `Binomialverteilungen "
+"<https://mathworld.wolfram.com/BinomialDistribution.html>`_ anzunähern, wenn "
+"der Stichprobenumfang groß ist und die Erfolgswahrscheinlichkeit eines "
+"Versuchs nahe 50 % liegt."
 
 #: ../../library/statistics.rst:1100
 msgid ""
@@ -1568,6 +2183,12 @@ msgid ""
 "talks.  Assuming the population preferences haven't changed, what is the "
 "probability that the Python room will stay within its capacity limits?"
 msgstr ""
+"Zum Beispiel hat eine Open-Source-Konferenz 750 Teilnehmende und zwei Räume "
+"mit je 500 Plätzen. Es gibt einen Vortrag über Python und einen über Ruby. "
+"Auf früheren Konferenzen hörten 65 % der Teilnehmenden lieber Python-"
+"Vorträge. Angenommen, die Vorlieben der Grundgesamtheit haben sich nicht "
+"geändert: Wie hoch ist die Wahrscheinlichkeit, dass der Python-Raum "
+"innerhalb seiner Kapazitätsgrenze bleibt?"
 
 #: ../../library/statistics.rst:1106
 msgid ""
@@ -1592,22 +2213,48 @@ msgid ""
 ">>> mean(binomialvariate(n, p) <= k for i in range(10_000))\n"
 "0.8406"
 msgstr ""
+">>> n = 750             # Sample size\n"
+">>> p = 0.65            # Preference for Python\n"
+">>> q = 1.0 - p         # Preference for Ruby\n"
+">>> k = 500             # Room capacity\n"
+"\n"
+">>> # Approximation using the cumulative normal distribution\n"
+">>> from math import sqrt\n"
+">>> round(NormalDist(mu=n*p, sigma=sqrt(n*p*q)).cdf(k + 0.5), 4)\n"
+"0.8402\n"
+"\n"
+">>> # Exact solution using the cumulative binomial distribution\n"
+">>> from math import comb, fsum\n"
+">>> round(fsum(comb(n, r) * p**r * q**(n-r) for r in range(k+1)), 4)\n"
+"0.8402\n"
+"\n"
+">>> # Approximation using a simulation\n"
+">>> from random import seed, binomialvariate\n"
+">>> seed(8675309)\n"
+">>> mean(binomialvariate(n, p) <= k for i in range(10_000))\n"
+"0.8406"
 
 #: ../../library/statistics.rst:1131
 msgid "Naive bayesian classifier"
-msgstr ""
+msgstr "Naiver Bayes-Klassifikator"
 
 #: ../../library/statistics.rst:1133
 msgid "Normal distributions commonly arise in machine learning problems."
 msgstr ""
+"Normalverteilungen treten häufig bei Problemen des maschinellen Lernens auf."
 
 #: ../../library/statistics.rst:1135
 msgid ""
-"Wikipedia has a `nice example of a Naive Bayesian Classifier <https://"
-"en.wikipedia.org/wiki/Naive_Bayes_classifier#Person_classification>`_. The "
+"Wikipedia has a `nice example of a Naive Bayesian Classifier <https://en."
+"wikipedia.org/wiki/Naive_Bayes_classifier#Person_classification>`_. The "
 "challenge is to predict a person's gender from measurements of normally "
 "distributed features including height, weight, and foot size."
 msgstr ""
+"Wikipedia hat ein `schönes Beispiel für einen naiven Bayes-Klassifikator "
+"<https://en.wikipedia.org/wiki/"
+"Naive_Bayes_classifier#Person_classification>`_. Die Aufgabe besteht darin, "
+"das Geschlecht einer Person aus Messungen normalverteilter Merkmale wie "
+"Größe, Gewicht und Fußgröße vorherzusagen."
 
 #: ../../library/statistics.rst:1140
 msgid ""
@@ -1615,6 +2262,9 @@ msgid ""
 "measurements are assumed to be normally distributed, so we summarize the "
 "data with :class:`NormalDist`:"
 msgstr ""
+"Gegeben ist ein Trainingsdatensatz mit Messungen von acht Personen. Es wird "
+"angenommen, dass die Messungen normalverteilt sind, daher fassen wir die "
+"Daten mit :class:`NormalDist` zusammen:"
 
 #: ../../library/statistics.rst:1144
 msgid ""
@@ -1625,12 +2275,20 @@ msgid ""
 ">>> foot_size_male = NormalDist.from_samples([12, 11, 12, 10])\n"
 ">>> foot_size_female = NormalDist.from_samples([6, 8, 7, 9])"
 msgstr ""
+">>> height_male = NormalDist.from_samples([6, 5.92, 5.58, 5.92])\n"
+">>> height_female = NormalDist.from_samples([5, 5.5, 5.42, 5.75])\n"
+">>> weight_male = NormalDist.from_samples([180, 190, 170, 165])\n"
+">>> weight_female = NormalDist.from_samples([100, 150, 130, 150])\n"
+">>> foot_size_male = NormalDist.from_samples([12, 11, 12, 10])\n"
+">>> foot_size_female = NormalDist.from_samples([6, 8, 7, 9])"
 
 #: ../../library/statistics.rst:1153
 msgid ""
 "Next, we encounter a new person whose feature measurements are known but "
 "whose gender is unknown:"
 msgstr ""
+"Als Nächstes treffen wir auf eine neue Person, deren Merkmalswerte bekannt "
+"sind, deren Geschlecht aber unbekannt ist:"
 
 #: ../../library/statistics.rst:1156
 msgid ""
@@ -1638,6 +2296,9 @@ msgid ""
 ">>> wt = 130        # weight\n"
 ">>> fs = 8          # foot size"
 msgstr ""
+">>> ht = 6.0        # height\n"
+">>> wt = 130        # weight\n"
+">>> fs = 8          # foot size"
 
 #: ../../library/statistics.rst:1162
 msgid ""
@@ -1646,6 +2307,11 @@ msgid ""
 "the prior times the product of likelihoods for the feature measurements "
 "given the gender:"
 msgstr ""
+"Ausgehend von einer `A-priori-Wahrscheinlichkeit <https://en.wikipedia.org/"
+"wiki/Prior_probability>`_ von 50 % für männlich oder weiblich berechnen wir "
+"die A-posteriori-Wahrscheinlichkeit als Produkt aus A-priori-"
+"Wahrscheinlichkeit und den Likelihoods der Merkmalswerte bei gegebenem "
+"Geschlecht:"
 
 #: ../../library/statistics.rst:1167
 msgid ""
@@ -1657,6 +2323,13 @@ msgid ""
 ">>> posterior_female = (prior_female * height_female.pdf(ht) *\n"
 "...                     weight_female.pdf(wt) * foot_size_female.pdf(fs))"
 msgstr ""
+">>> prior_male = 0.5\n"
+">>> prior_female = 0.5\n"
+">>> posterior_male = (prior_male * height_male.pdf(ht) *\n"
+"...                   weight_male.pdf(wt) * foot_size_male.pdf(fs))\n"
+"\n"
+">>> posterior_female = (prior_female * height_female.pdf(ht) *\n"
+"...                     weight_female.pdf(wt) * foot_size_female.pdf(fs))"
 
 #: ../../library/statistics.rst:1177
 msgid ""
@@ -1664,9 +2337,14 @@ msgid ""
 "`maximum a posteriori <https://en.wikipedia.org/wiki/"
 "Maximum_a_posteriori_estimation>`_ or MAP:"
 msgstr ""
+"Die endgültige Vorhersage fällt auf die größte A-posteriori-"
+"Wahrscheinlichkeit. Das nennt man `Maximum a posteriori <https://en."
+"wikipedia.org/wiki/Maximum_a_posteriori_estimation>`_ oder MAP:"
 
 #: ../../library/statistics.rst:1181
 msgid ""
 ">>> 'male' if posterior_male > posterior_female else 'female'\n"
 "'female'"
 msgstr ""
+">>> 'male' if posterior_male > posterior_female else 'female'\n"
+"'female'"

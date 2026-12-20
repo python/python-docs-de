@@ -28,25 +28,39 @@ msgid ""
 "(typically by only adding new API). Changing existing API or removing API is "
 "only done after a deprecation period or to fix serious issues."
 msgstr ""
+"Sofern nicht anders dokumentiert, unterliegt die C-API von Python der "
+"Richtlinie zur Abwärtskompatibilität, :pep:`387`. Die meisten Änderungen "
+"daran sind quelltextkompatibel (typischerweise, weil nur neue API "
+"hinzugefügt wird). Bestehende API wird nur nach einer Abkündigungsfrist oder "
+"zur Behebung schwerwiegender Probleme geändert oder entfernt."
 
 #: ../../c-api/stable.rst:15
 msgid ""
 "CPython's Application Binary Interface (ABI) is forward- and backwards-"
-"compatible across a minor release (if these are compiled the same way; "
-"see :ref:`stable-abi-platform` below). So, code compiled for Python 3.10.0 "
-"will work on 3.10.8 and vice versa, but will need to be compiled separately "
-"for 3.9.x and 3.11.x."
+"compatible across a minor release (if these are compiled the same way; see :"
+"ref:`stable-abi-platform` below). So, code compiled for Python 3.10.0 will "
+"work on 3.10.8 and vice versa, but will need to be compiled separately for "
+"3.9.x and 3.11.x."
 msgstr ""
+"Die binäre Anwendungsschnittstelle (Application Binary Interface, ABI) von "
+"CPython ist innerhalb eines Minor-Releases vorwärts- und abwärtskompatibel "
+"(sofern auf dieselbe Weise kompiliert wird, siehe :ref:`stable-abi-platform` "
+"unten). Für Python 3.10.0 kompilierter Code funktioniert also unter 3.10.8 "
+"und umgekehrt, muss aber für 3.9.x und 3.11.x separat kompiliert werden."
 
 #: ../../c-api/stable.rst:21
 msgid "There are two tiers of C API with different stability expectations:"
 msgstr ""
+"Es gibt zwei Ebenen der C-API mit unterschiedlichen Stabilitätserwartungen:"
 
 #: ../../c-api/stable.rst:23
 msgid ""
 ":ref:`Unstable API <unstable-c-api>`, may change in minor versions without a "
 "deprecation period. It is marked by the ``PyUnstable`` prefix in names."
 msgstr ""
+":ref:`Instabile API <unstable-c-api>`: kann sich in Minor-Versionen ohne "
+"Abkündigungsfrist ändern. Sie ist am Präfix ``PyUnstable`` in den Namen "
+"erkennbar."
 
 #: ../../c-api/stable.rst:25
 msgid ""
@@ -54,23 +68,31 @@ msgid ""
 "releases. When :c:macro:`Py_LIMITED_API` is defined, only this subset is "
 "exposed from ``Python.h``."
 msgstr ""
+":ref:`Limited API <limited-c-api>`: ist über mehrere Minor-Releases hinweg "
+"kompatibel. Ist :c:macro:`Py_LIMITED_API` definiert, wird von ``Python.h`` "
+"nur diese Teilmenge bereitgestellt."
 
 #: ../../c-api/stable.rst:29
 msgid "These are discussed in more detail below."
-msgstr ""
+msgstr "Sie werden unten ausführlicher besprochen."
 
 #: ../../c-api/stable.rst:31
 msgid ""
 "Names prefixed by an underscore, such as ``_Py_InternalState``, are private "
 "API that can change without notice even in patch releases. If you need to "
-"use this API, consider reaching out to `CPython developers <https://"
-"discuss.python.org/c/core-dev/c-api/30>`_ to discuss adding public API for "
-"your use case."
+"use this API, consider reaching out to `CPython developers <https://discuss."
+"python.org/c/core-dev/c-api/30>`_ to discuss adding public API for your use "
+"case."
 msgstr ""
+"Namen mit vorangestelltem Unterstrich, wie ``_Py_InternalState``, sind "
+"private API, die sich ohne Ankündigung ändern kann, selbst in Patch-"
+"Releases. Musst du diese API verwenden, wende dich an die `CPython "
+"developers <https://discuss.python.org/c/core-dev/c-api/30>`_, um das "
+"Hinzufügen einer öffentlichen API für deinen Anwendungsfall zu besprechen."
 
 #: ../../c-api/stable.rst:40
 msgid "Unstable C API"
-msgstr ""
+msgstr "Instabile C-API"
 
 #: ../../c-api/stable.rst:44
 msgid ""
@@ -79,17 +101,26 @@ msgid ""
 "without any deprecation warnings. However, it will not change in a bugfix "
 "release (e.g. from 3.10.0 to 3.10.1)."
 msgstr ""
+"Jede API mit dem Präfix ``PyUnstable`` legt Implementierungsdetails von "
+"CPython offen und kann sich in jedem Minor-Release (z. B. von 3.9 auf 3.10) "
+"ohne Abkündigungswarnungen ändern. In einem Bugfix-Release (z. B. von 3.10.0 "
+"auf 3.10.1) ändert sie sich jedoch nicht."
 
 #: ../../c-api/stable.rst:49
 msgid ""
 "It is generally intended for specialized, low-level tools like debuggers."
 msgstr ""
+"Sie ist im Allgemeinen für spezialisierte Low-Level-Werkzeuge wie Debugger "
+"gedacht."
 
 #: ../../c-api/stable.rst:51
 msgid ""
 "Projects that use this API are expected to follow CPython development and "
 "spend extra effort adjusting to changes."
 msgstr ""
+"Von Projekten, die diese API verwenden, wird erwartet, dass sie die "
+"Entwicklung von CPython verfolgen und zusätzlichen Aufwand für die Anpassung "
+"an Änderungen betreiben."
 
 #: ../../c-api/stable.rst:57
 msgid "Stable Application Binary Interface"
@@ -144,7 +175,7 @@ msgstr ""
 
 #: ../../c-api/stable.rst:97
 msgid "Stable ABI"
-msgstr ""
+msgstr "Stable ABI"
 
 #: ../../c-api/stable.rst:99
 msgid ""
@@ -171,8 +202,8 @@ msgstr ""
 #: ../../c-api/stable.rst:114
 msgid ""
 "On Windows, extensions that use the Stable ABI should be linked against "
-"``python3.dll`` rather than a version-specific library such as "
-"``python39.dll``."
+"``python3.dll`` rather than a version-specific library such as ``python39."
+"dll``."
 msgstr ""
 
 #: ../../c-api/stable.rst:118
@@ -233,10 +264,9 @@ msgstr ""
 #: ../../c-api/stable.rst:159
 msgid ""
 "Note that compiling with ``Py_LIMITED_API`` is *not* a complete guarantee "
-"that code conforms to the :ref:`Limited API <limited-c-api>` or "
-"the :ref:`Stable ABI <stable-abi>`. ``Py_LIMITED_API`` only covers "
-"definitions, but an API also includes other issues, such as expected "
-"semantics."
+"that code conforms to the :ref:`Limited API <limited-c-api>` or the :ref:"
+"`Stable ABI <stable-abi>`. ``Py_LIMITED_API`` only covers definitions, but "
+"an API also includes other issues, such as expected semantics."
 msgstr ""
 
 #: ../../c-api/stable.rst:164
@@ -268,6 +298,10 @@ msgid ""
 "few private declarations are exposed for technical reasons (or even "
 "unintentionally, as bugs)."
 msgstr ""
+"Wir empfehlen außerdem, die Dokumentation aller verwendeten API daraufhin zu "
+"prüfen, ob sie ausdrücklich Teil der Limited API ist. Selbst bei definiertem "
+"``Py_LIMITED_API`` werden aus technischen Gründen (oder sogar "
+"unbeabsichtigt, als Fehler) einige private Deklarationen bereitgestellt."
 
 #: ../../c-api/stable.rst:182
 msgid ""
@@ -280,14 +314,14 @@ msgstr ""
 
 #: ../../c-api/stable.rst:192
 msgid "Platform Considerations"
-msgstr ""
+msgstr "Plattformaspekte"
 
 #: ../../c-api/stable.rst:194
 msgid ""
 "ABI stability depends not only on Python, but also on the compiler used, "
-"lower-level libraries and compiler options. For the purposes of "
-"the :ref:`Stable ABI <stable-abi>`, these details define a “platform”. They "
-"usually depend on the OS type and processor architecture"
+"lower-level libraries and compiler options. For the purposes of the :ref:"
+"`Stable ABI <stable-abi>`, these details define a “platform”. They usually "
+"depend on the OS type and processor architecture"
 msgstr ""
 
 #: ../../c-api/stable.rst:199
@@ -300,7 +334,7 @@ msgstr ""
 
 #: ../../c-api/stable.rst:209
 msgid "Contents of Limited API"
-msgstr ""
+msgstr "Inhalt der Limited API"
 
 #: ../../c-api/stable.rst:212
 msgid ""
@@ -310,4 +344,4 @@ msgstr ""
 
 #: ../../c-api/stable.rst:42
 msgid "PyUnstable"
-msgstr ""
+msgstr "PyUnstable"

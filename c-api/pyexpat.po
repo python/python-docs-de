@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../c-api/pyexpat.rst:4
 msgid "Expat C API"
-msgstr ""
+msgstr "Expat-C-API"
 
 #: ../../c-api/pyexpat.rst:6
 msgid ""
@@ -28,13 +28,21 @@ msgid ""
 "Expat library as Python. The interface is declared in :file:`pyexpat.h`, "
 "which must be included after Expat's :file:`expat.h` header."
 msgstr ""
+"Das Modul :mod:`xml.parsers.expat` macht ausgewählte Expat-Funktionen über "
+"seine Kapsel ``expat_CAPI`` zugänglich. Dadurch können Erweiterungsmodule "
+"dieselbe Expat-Bibliothek wie Python verwenden. Die Schnittstelle ist in :"
+"file:`pyexpat.h` deklariert, die nach dem Expat-Header :file:`expat.h` "
+"eingebunden werden muss."
 
 #: ../../c-api/pyexpat.rst:13
 msgid ""
-"The name of the capsule containing the Expat C API: "
-"``\"pyexpat.expat_CAPI\"``. Pass this to :c:func:`PyCapsule_Import` to "
-"obtain a pointer to a :c:struct:`PyExpat_CAPI`."
+"The name of the capsule containing the Expat C API: ``\"pyexpat."
+"expat_CAPI\"``. Pass this to :c:func:`PyCapsule_Import` to obtain a pointer "
+"to a :c:struct:`PyExpat_CAPI`."
 msgstr ""
+"Der Name der Kapsel mit der Expat-C-API: ``\"pyexpat.expat_CAPI\"``. Übergib "
+"ihn an :c:func:`PyCapsule_Import`, um einen Zeiger auf eine :c:struct:"
+"`PyExpat_CAPI` zu erhalten."
 
 #: ../../c-api/pyexpat.rst:20
 msgid ""
@@ -43,6 +51,10 @@ msgid ""
 "compares equal to this string using ``strcmp()`` and  its ``size`` member is "
 "at least :c:expr:`sizeof(struct PyExpat_CAPI)`."
 msgstr ""
+"Der String, der das Layout von :c:struct:`PyExpat_CAPI` kennzeichnet. Prüfe "
+"vor der Verwendung der Funktionszeiger in der Struktur mit ``strcmp()``, "
+"dass ihr Member ``magic`` diesem String entspricht und ihr Member ``size`` "
+"mindestens :c:expr:`sizeof(struct PyExpat_CAPI)` ist."
 
 #: ../../c-api/pyexpat.rst:28
 msgid ""
@@ -50,28 +62,38 @@ msgid ""
 "owns this structure: treat it as read-only and do not free it. Keep a strong "
 "reference to the capsule while using the table."
 msgstr ""
+"Tabelle der von :mod:`xml.parsers.expat` exportierten Funktionszeiger. Die "
+"Kapsel besitzt diese Struktur: Behandle sie als schreibgeschützt und gib sie "
+"nicht frei. Halte eine starke Referenz auf die Kapsel, solange du die "
+"Tabelle verwendest."
 
 #: ../../c-api/pyexpat.rst:32
 msgid ""
-"Check the compatibility fields as described "
-"under :c:macro:`PyExpat_CAPI_MAGIC` before using the function pointers."
+"Check the compatibility fields as described under :c:macro:"
+"`PyExpat_CAPI_MAGIC` before using the function pointers."
 msgstr ""
+"Prüfe vor der Verwendung der Funktionszeiger die Kompatibilitätsfelder wie "
+"unter :c:macro:`PyExpat_CAPI_MAGIC` beschrieben."
 
 #: ../../c-api/pyexpat.rst:37
 msgid "Interface identifier, set to :c:macro:`PyExpat_CAPI_MAGIC`."
-msgstr ""
+msgstr "Schnittstellenkennung, gesetzt auf :c:macro:`PyExpat_CAPI_MAGIC`."
 
 #: ../../c-api/pyexpat.rst:41
 msgid ""
 "Size of the structure in bytes, set to ``sizeof(struct PyExpat_CAPI)`` by "
 "the :mod:`xml.parsers.expat` module that created the capsule."
 msgstr ""
+"Größe der Struktur in Bytes, vom Modul :mod:`xml.parsers.expat`, das die "
+"Kapsel erzeugt hat, auf ``sizeof(struct PyExpat_CAPI)`` gesetzt."
 
 #: ../../c-api/pyexpat.rst:48
 msgid ""
-"Major, minor, and micro version numbers of the Expat library used "
-"by :mod:`xml.parsers.expat`."
+"Major, minor, and micro version numbers of the Expat library used by :mod:"
+"`xml.parsers.expat`."
 msgstr ""
+"Haupt-, Neben- und Mikroversionsnummer der von :mod:`xml.parsers.expat` "
+"verwendeten Expat-Bibliothek."
 
 #: ../../c-api/pyexpat.rst:53
 msgid ""
@@ -80,6 +102,10 @@ msgid ""
 "exception on failure. The caller must check for a Python exception after "
 "parsing."
 msgstr ""
+"Zeiger auf `XML_SetUnknownEncodingHandler <https://libexpat.github.io/doc/"
+"api/latest/#XML_SetUnknownEncodingHandler>`_. Der Handler kann bei einem "
+"Fehler eine Python-Ausnahme setzen. Der Aufrufer muss nach dem Parsen auf "
+"eine Python-Ausnahme prüfen."
 
 #: ../../c-api/pyexpat.rst:60
 msgid ""
@@ -88,12 +114,20 @@ msgid ""
 "*info*. The *encodingHandlerData* argument is unused. Calling this handler "
 "requires an :term:`attached thread state`."
 msgstr ""
+"Der Handler von Python für unbekannte Kodierungen in Expat, verwendet mit "
+"``XML_SetUnknownEncodingHandler``. Er füllt *info* mithilfe der Codec-"
+"Registry von Python. Das Argument *encodingHandlerData* wird nicht "
+"verwendet. Der Aufruf dieses Handlers erfordert einen :term:`angehängten "
+"Thread-Zustand <attached thread state>`."
 
 #: ../../c-api/pyexpat.rst:66
 msgid ""
 "Pointers to the corresponding Expat functions, or ``NULL`` if not available "
 "in the Expat version used by :mod:`xml.parsers.expat`, are listed below."
 msgstr ""
+"Unten aufgeführt sind Zeiger auf die entsprechenden Expat-Funktionen oder "
+"``NULL``, wenn sie in der von :mod:`xml.parsers.expat` verwendeten Expat-"
+"Version nicht verfügbar sind."
 
 #: ../../c-api/pyexpat.rst:70
 msgid ""
@@ -102,8 +136,14 @@ msgid ""
 "libexpat.github.io/doc/api/latest/>`_ for their behavior and the minimum "
 "Expat version they appear in."
 msgstr ""
+"Die Namen der Member lassen das Präfix ``XML_`` weg. ``SetHashSalt`` macht "
+"zum Beispiel die Expat-Funktion ``XML_SetHashSalt`` zugänglich. Ihr "
+"Verhalten und die Expat-Mindestversion, in der sie erscheinen, findest du in "
+"der `Expat API reference <https://libexpat.github.io/doc/api/latest/>`_."
 
 #: ../../c-api/pyexpat.rst:99
 msgid ""
 "See the `Expat API reference <https://libexpat.github.io/doc/api/latest/>`_."
 msgstr ""
+"Siehe die `Expat API reference <https://libexpat.github.io/doc/api/latest/"
+">`_."

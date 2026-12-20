@@ -19,11 +19,11 @@ msgstr ""
 
 #: ../../library/email.header.rst:2
 msgid ":mod:`!email.header`: Internationalized headers"
-msgstr ""
+msgstr ":mod:`!email.header`: Internationalisierte Header"
 
 #: ../../library/email.header.rst:7
 msgid "**Source code:** :source:`Lib/email/header.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/email/header.py`"
 
 #: ../../library/email.header.rst:11
 msgid ""
@@ -34,12 +34,20 @@ msgid ""
 "that need to completely control the character sets used when encoding "
 "headers."
 msgstr ""
+"Dieses Modul ist Teil der veralteten E-Mail-API (``Compat32``). In der "
+"aktuellen API wird das Kodieren und Dekodieren von Headern transparent von "
+"der Dictionary-ähnlichen API der Klasse :class:`~email.message.EmailMessage` "
+"erledigt. Neben der Verwendung in Altcode kann dieses Modul in Anwendungen "
+"nützlich sein, die die beim Kodieren von Headern verwendeten Zeichensätze "
+"vollständig steuern müssen."
 
 #: ../../library/email.header.rst:17
 msgid ""
 "The remaining text in this section is the original documentation of the "
 "module."
 msgstr ""
+"Der restliche Text in diesem Abschnitt ist die ursprüngliche Dokumentation "
+"des Moduls."
 
 #: ../../library/email.header.rst:19
 msgid ""
@@ -49,6 +57,11 @@ msgid ""
 "only.  :rfc:`2822` is a specification written assuming email contains only 7-"
 "bit ASCII characters."
 msgstr ""
+":rfc:`2822` ist der Basisstandard, der das Format von E-Mail-Nachrichten "
+"beschreibt. Er geht auf den älteren Standard :rfc:`822` zurück, der sich zu "
+"einer Zeit verbreitete, als die meisten E-Mails nur aus ASCII-Zeichen "
+"bestanden. :rfc:`2822` ist eine Spezifikation, die davon ausgeht, dass E-"
+"Mails nur 7-Bit-ASCII-Zeichen enthalten."
 
 #: ../../library/email.header.rst:24
 msgid ""
@@ -57,21 +70,35 @@ msgid ""
 "used in email messages.  The base standard still requires email messages to "
 "be transferred using only 7-bit ASCII characters, so a slew of RFCs have "
 "been written describing how to encode email containing non-ASCII characters "
-"into :rfc:`2822`\\ -compliant format. These RFCs "
-"include :rfc:`2045`, :rfc:`2046`, :rfc:`2047`, and :rfc:`2231`. "
-"The :mod:`email` package supports these standards in its :mod:`!"
-"email.header` and :mod:`email.charset` modules."
+"into :rfc:`2822`\\ -compliant format. These RFCs include :rfc:`2045`, :rfc:"
+"`2046`, :rfc:`2047`, and :rfc:`2231`. The :mod:`email` package supports "
+"these standards in its :mod:`!email.header` and :mod:`email.charset` modules."
 msgstr ""
+"Mit der weltweiten Verbreitung ist E-Mail natürlich internationalisiert "
+"worden, sodass sich in E-Mail-Nachrichten jetzt sprachspezifische "
+"Zeichensätze verwenden lassen. Der Basisstandard verlangt weiterhin, dass E-"
+"Mail-Nachrichten nur mit 7-Bit-ASCII-Zeichen übertragen werden. Deshalb "
+"wurde eine ganze Reihe von RFCs geschrieben, die beschreiben, wie E-Mails "
+"mit Nicht-ASCII-Zeichen in ein :rfc:`2822`-konformes Format kodiert werden. "
+"Zu diesen RFCs gehören :rfc:`2045`, :rfc:`2046`, :rfc:`2047` und :rfc:"
+"`2231`. Das Paket :mod:`email` unterstützt diese Standards in seinen "
+"Modulen :mod:`!email.header` und :mod:`email.charset`."
 
 #: ../../library/email.header.rst:33
 msgid ""
 "If you want to include non-ASCII characters in your email headers, say in "
-"the :mailheader:`Subject` or :mailheader:`To` fields, you should use "
-"the :class:`Header` class and assign the field in "
-"the :class:`~email.message.Message` object to an instance of :class:`Header` "
-"instead of using a string for the header value.  Import the :class:`Header` "
-"class from the :mod:`!email.header` module. For example::"
+"the :mailheader:`Subject` or :mailheader:`To` fields, you should use the :"
+"class:`Header` class and assign the field in the :class:`~email.message."
+"Message` object to an instance of :class:`Header` instead of using a string "
+"for the header value.  Import the :class:`Header` class from the :mod:`!"
+"email.header` module. For example::"
 msgstr ""
+"Möchtest du Nicht-ASCII-Zeichen in deine E-Mail-Header aufnehmen, etwa in "
+"die Felder :mailheader:`Subject` oder :mailheader:`To`, solltest du die "
+"Klasse :class:`Header` verwenden und dem Feld im :class:`~email.message."
+"Message`-Objekt eine Instanz von :class:`Header` zuweisen, statt einen "
+"String als Header-Wert zu verwenden. Importiere die Klasse :class:`Header` "
+"aus dem Modul :mod:`!email.header`. Zum Beispiel::"
 
 #: ../../library/email.header.rst:40
 msgid ""
@@ -83,35 +110,55 @@ msgid ""
 ">>> msg.as_string()\n"
 "'Subject: =?iso-8859-1?q?p=F6stal?=\\n\\n'"
 msgstr ""
+">>> from email.message import Message\n"
+">>> from email.header import Header\n"
+">>> msg = Message()\n"
+">>> h = Header('p\\xf6stal', 'iso-8859-1')\n"
+">>> msg['Subject'] = h\n"
+">>> msg.as_string()\n"
+"'Subject: =?iso-8859-1?q?p=F6stal?=\\n\\n'"
 
 #: ../../library/email.header.rst:50
 msgid ""
 "Notice here how we wanted the :mailheader:`Subject` field to contain a non-"
 "ASCII character?  We did this by creating a :class:`Header` instance and "
-"passing in the character set to use when encoding it.  When the "
-"subsequent :class:`~email.message.Message` instance was flattened, "
-"the :mailheader:`Subject` field was properly :rfc:`2047` encoded.  MIME-"
-"aware mail readers would show this header using the embedded ISO-8859-1 "
-"character."
+"passing in the character set to use when encoding it.  When the subsequent :"
+"class:`~email.message.Message` instance was flattened, the :mailheader:"
+"`Subject` field was properly :rfc:`2047` encoded.  MIME-aware mail readers "
+"would show this header using the embedded ISO-8859-1 character."
 msgstr ""
+"Siehst du, wie das Feld :mailheader:`Subject` hier ein Nicht-ASCII-Zeichen "
+"enthalten sollte? Dazu haben wir eine Instanz von :class:`Header` erzeugt "
+"und den Zeichensatz übergeben, der beim Kodieren verwendet werden soll. Beim "
+"anschließenden Abflachen der :class:`~email.message.Message`-Instanz wurde "
+"das Feld :mailheader:`Subject` korrekt nach :rfc:`2047` kodiert. MIME-fähige "
+"Mailprogramme würden diesen Header mit dem eingebetteten ISO-8859-1-Zeichen "
+"anzeigen."
 
 #: ../../library/email.header.rst:57
 msgid "Here is the :class:`Header` class description:"
-msgstr ""
+msgstr "Hier ist die Beschreibung der Klasse :class:`Header`:"
 
 #: ../../library/email.header.rst:62
 msgid ""
 "Create a MIME-compliant header that can contain strings in different "
 "character sets."
 msgstr ""
+"Erzeugt einen MIME-konformen Header, der Strings in verschiedenen "
+"Zeichensätzen enthalten kann."
 
 #: ../../library/email.header.rst:65
 msgid ""
 "Optional *s* is the initial header value.  If ``None`` (the default), the "
-"initial header value is not set.  You can later append to the header "
-"with :meth:`append` method calls.  *s* may be an instance of :class:`bytes` "
-"or :class:`str`, but see the :meth:`append` documentation for semantics."
+"initial header value is not set.  You can later append to the header with :"
+"meth:`append` method calls.  *s* may be an instance of :class:`bytes` or :"
+"class:`str`, but see the :meth:`append` documentation for semantics."
 msgstr ""
+"Das optionale *s* ist der anfängliche Header-Wert. Ist es ``None`` "
+"(Standard), wird kein anfänglicher Header-Wert gesetzt. Später kannst du mit "
+"Aufrufen der Methode :meth:`append` etwas an den Header anhängen. *s* kann "
+"eine Instanz von :class:`bytes` oder :class:`str` sein, zur Semantik siehe "
+"aber die Dokumentation von :meth:`append`."
 
 #: ../../library/email.header.rst:70
 msgid ""
@@ -122,6 +169,13 @@ msgid ""
 "default), the ``us-ascii`` character set is used both as *s*'s initial "
 "charset and as the default for subsequent :meth:`append` calls."
 msgstr ""
+"Das optionale *charset* hat zwei Aufgaben: Es hat dieselbe Bedeutung wie das "
+"Argument *charset* der Methode :meth:`append`. Außerdem legt es den "
+"Standardzeichensatz für alle folgenden Aufrufe von :meth:`append` fest, die "
+"das Argument *charset* weglassen. Wird *charset* im Konstruktor nicht "
+"angegeben (Standard), wird der Zeichensatz ``us-ascii`` sowohl als "
+"anfänglicher Zeichensatz von *s* als auch als Standard für folgende Aufrufe "
+"von :meth:`append` verwendet."
 
 #: ../../library/email.header.rst:77
 msgid ""
@@ -132,6 +186,12 @@ msgid ""
 "value for *header_name* is ``None``, meaning it is not taken into account "
 "for the first line of a long, split header."
 msgstr ""
+"Die maximale Zeilenlänge lässt sich mit *maxlinelen* ausdrücklich angeben. "
+"Um die erste Zeile kürzer umzubrechen (wegen des Feld-Headers, der nicht in "
+"*s* enthalten ist, z. B. :mailheader:`Subject`), übergib den Namen des Felds "
+"in *header_name*. Standard für *maxlinelen* ist 78, Standard für "
+"*header_name* ist ``None``, das heißt, er wird für die erste Zeile eines "
+"langen, umgebrochenen Headers nicht berücksichtigt."
 
 #: ../../library/email.header.rst:84
 msgid ""
@@ -140,15 +200,21 @@ msgid ""
 "character will be prepended to continuation lines.  *continuation_ws* "
 "defaults to a single space character."
 msgstr ""
+"Das optionale *continuation_ws* muss :rfc:`2822`-konformer Faltungs-Leerraum "
+"sein, normalerweise ein Leerzeichen oder ein harter Tabulator. Dieses "
+"Zeichen wird Fortsetzungszeilen vorangestellt. Standard für "
+"*continuation_ws* ist ein einzelnes Leerzeichen."
 
 #: ../../library/email.header.rst:89
 msgid ""
 "Optional *errors* is passed straight through to the :meth:`append` method."
 msgstr ""
+"Das optionale *errors* wird direkt an die Methode :meth:`append` "
+"weitergereicht."
 
 #: ../../library/email.header.rst:94
 msgid "Append the string *s* to the MIME header."
-msgstr ""
+msgstr "Hängt den String *s* an den MIME-Header an."
 
 #: ../../library/email.header.rst:96
 msgid ""
@@ -158,6 +224,11 @@ msgid ""
 "``None`` (the default) means that the *charset* given in the constructor is "
 "used."
 msgstr ""
+"Das optionale *charset* sollte, falls angegeben, eine Instanz von :class:"
+"`~email.charset.Charset` (siehe :mod:`email.charset`) oder der Name eines "
+"Zeichensatzes sein, der dann in eine Instanz von :class:`~email.charset."
+"Charset` umgewandelt wird. Der Wert ``None`` (Standard) bedeutet, dass das "
+"im Konstruktor angegebene *charset* verwendet wird."
 
 #: ../../library/email.header.rst:102
 msgid ""
@@ -166,26 +237,38 @@ msgid ""
 "string, and a :exc:`UnicodeError` will be raised if the string cannot be "
 "decoded with that character set."
 msgstr ""
+"*s* kann eine Instanz von :class:`bytes` oder :class:`str` sein. Ist es eine "
+"Instanz von :class:`bytes`, ist *charset* die Kodierung dieses Byte-Strings, "
+"und es wird ein :exc:`UnicodeError` ausgelöst, wenn sich der String mit "
+"diesem Zeichensatz nicht dekodieren lässt."
 
 #: ../../library/email.header.rst:107
 msgid ""
 "If *s* is an instance of :class:`str`, then *charset* is a hint specifying "
 "the character set of the characters in the string."
 msgstr ""
+"Ist *s* eine Instanz von :class:`str`, ist *charset* ein Hinweis auf den "
+"Zeichensatz der Zeichen im String."
 
 #: ../../library/email.header.rst:110
 msgid ""
-"In either case, when producing an :rfc:`2822`\\ -compliant header "
-"using :rfc:`2047` rules, the string will be encoded using the output codec "
-"of the charset.  If the string cannot be encoded using the output codec, a "
+"In either case, when producing an :rfc:`2822`\\ -compliant header using :rfc:"
+"`2047` rules, the string will be encoded using the output codec of the "
+"charset.  If the string cannot be encoded using the output codec, a "
 "UnicodeError will be raised."
 msgstr ""
+"In beiden Fällen wird der String beim Erzeugen eines :rfc:`2822`-konformen "
+"Headers nach den Regeln von :rfc:`2047` mit dem Ausgabecodec des "
+"Zeichensatzes kodiert. Lässt sich der String mit dem Ausgabecodec nicht "
+"kodieren, wird ein UnicodeError ausgelöst."
 
 #: ../../library/email.header.rst:115
 msgid ""
 "Optional *errors* is passed as the errors argument to the decode call if *s* "
 "is a byte string."
 msgstr ""
+"Das optionale *errors* wird als Argument errors an den Dekodier-Aufruf "
+"übergeben, wenn *s* ein Byte-String ist."
 
 #: ../../library/email.header.rst:121
 msgid ""
@@ -193,6 +276,9 @@ msgid ""
 "lines and encapsulating non-ASCII parts in base64 or quoted-printable "
 "encodings."
 msgstr ""
+"Kodiert einen Nachrichten-Header in ein RFC-konformes Format. Dabei werden "
+"lange Zeilen eventuell umgebrochen und Nicht-ASCII-Teile in base64- oder "
+"Quoted-Printable-Kodierung eingekapselt."
 
 #: ../../library/email.header.rst:125
 msgid ""
@@ -206,12 +292,24 @@ msgid ""
 "point when other split chars do not appear in the line being split.  "
 "Splitchars does not affect :RFC:`2047` encoded lines."
 msgstr ""
+"Das optionale *splitchars* ist ein String mit Zeichen, denen der "
+"Aufteilungsalgorithmus beim normalen Umbrechen von Headern zusätzliches "
+"Gewicht geben soll. Das ist eine sehr grobe Unterstützung der „syntaktischen "
+"Umbrüche höherer Ebene“ von :RFC:`2822`: Beim Aufteilen von Zeilen werden "
+"Trennstellen bevorzugt, denen ein Zeichen aus splitchars vorausgeht, wobei "
+"die Zeichen in der Reihenfolge bevorzugt werden, in der sie im String "
+"stehen. Leerzeichen und Tabulator können in den String aufgenommen werden, "
+"um anzugeben, welches von beiden als Trennstelle bevorzugt wird, wenn in der "
+"aufzuteilenden Zeile keine anderen Trennzeichen vorkommen. Splitchars wirkt "
+"sich nicht auf nach :RFC:`2047` kodierte Zeilen aus."
 
 #: ../../library/email.header.rst:135
 msgid ""
 "*maxlinelen*, if given, overrides the instance's value for the maximum line "
 "length."
 msgstr ""
+"Ist *maxlinelen* angegeben, überschreibt es den Wert der Instanz für die "
+"maximale Zeilenlänge."
 
 #: ../../library/email.header.rst:138
 msgid ""
@@ -220,16 +318,22 @@ msgid ""
 "(``\\n``), but ``\\r\\n`` can be specified in order to produce headers with "
 "RFC-compliant line separators."
 msgstr ""
+"*linesep* gibt die Zeichen an, mit denen die Zeilen des gefalteten Headers "
+"getrennt werden. Standard ist der für Python-Anwendungscode nützlichste Wert "
+"(``\\n``), es kann aber auch ``\\r\\n`` angegeben werden, um Header mit RFC-"
+"konformen Zeilentrennern zu erzeugen."
 
 #: ../../library/email.header.rst:143
 msgid "Added the *linesep* argument."
-msgstr ""
+msgstr "Das Argument *linesep* wurde hinzugefügt."
 
 #: ../../library/email.header.rst:147
 msgid ""
 "The :class:`Header` class also provides a number of methods to support "
 "standard operators and built-in functions."
 msgstr ""
+"Die Klasse :class:`Header` bietet außerdem eine Reihe von Methoden zur "
+"Unterstützung von Standardoperatoren und integrierten Funktionen."
 
 #: ../../library/email.header.rst:152
 msgid ""
@@ -239,14 +343,23 @@ msgid ""
 "``'unknown-8bit'`` are decoded as ASCII using the ``'replace'`` error "
 "handler."
 msgstr ""
+"Gibt eine Annäherung an den :class:`Header` als String zurück, mit "
+"unbegrenzter Zeilenlänge. Alle Teile werden mit der angegebenen Kodierung "
+"dekodiert und passend zusammengefügt. Teile mit dem Zeichensatz "
+"``'unknown-8bit'`` werden mit der Fehlerbehandlung ``'replace'`` als ASCII "
+"dekodiert."
 
 #: ../../library/email.header.rst:158
 msgid ""
 "Note that :class:`Header` itself does not do any encoded word decoding.  For "
 "example, ``str(Header('=?utf-8?q?Caf=C3=A9?='))`` returns the string "
-"unchanged.  To obtain a Header object with the encoded words decoded, "
-"use :func:`decode_header` and :func:`make_header`::"
+"unchanged.  To obtain a Header object with the encoded words decoded, use :"
+"func:`decode_header` and :func:`make_header`::"
 msgstr ""
+"Beachte, dass :class:`Header` selbst keine Encoded Words dekodiert. "
+"``str(Header('=?utf-8?q?Caf=C3=A9?='))`` gibt den String zum Beispiel "
+"unverändert zurück. Um ein Header-Objekt mit dekodierten Encoded Words zu "
+"erhalten, verwende :func:`decode_header` und :func:`make_header`::"
 
 #: ../../library/email.header.rst:163
 msgid ""
@@ -254,43 +367,57 @@ msgid ""
 ">>> str(make_header(decode_header('=?utf-8?q?Caf=C3=A9?=')))\n"
 "'Café'"
 msgstr ""
+">>> from email.header import decode_header, make_header\n"
+">>> str(make_header(decode_header('=?utf-8?q?Caf=C3=A9?=')))\n"
+"'Café'"
 
 #: ../../library/email.header.rst:167
 msgid ""
 "Alternatively, messages parsed with the :data:`email.policy.default` policy "
 "decode their headers automatically."
 msgstr ""
+"Alternativ dekodieren Nachrichten, die mit der Richtlinie :data:`email."
+"policy.default` geparst wurden, ihre Header automatisch."
 
 #: ../../library/email.header.rst:170
 msgid "Added handling for the ``'unknown-8bit'`` charset."
-msgstr ""
+msgstr "Behandlung des Zeichensatzes ``'unknown-8bit'`` hinzugefügt."
 
 #: ../../library/email.header.rst:176
 msgid ""
 "This method allows you to compare two :class:`Header` instances for equality."
 msgstr ""
+"Mit dieser Methode kannst du zwei Instanzen von :class:`Header` auf "
+"Gleichheit vergleichen."
 
 #: ../../library/email.header.rst:182
 msgid ""
 "This method allows you to compare two :class:`Header` instances for "
 "inequality."
 msgstr ""
+"Mit dieser Methode kannst du zwei Instanzen von :class:`Header` auf "
+"Ungleichheit vergleichen."
 
 #: ../../library/email.header.rst:185
 msgid ""
 "The :mod:`!email.header` module also provides the following convenient "
 "functions."
 msgstr ""
+"Das Modul :mod:`!email.header` bietet außerdem die folgenden praktischen "
+"Funktionen."
 
 #: ../../library/email.header.rst:190
 msgid ""
 "Decode a message header value without converting the character set. The "
 "header value is in *header*."
 msgstr ""
+"Dekodiert einen Header-Wert einer Nachricht, ohne den Zeichensatz "
+"umzuwandeln. Der Header-Wert steht in *header*."
 
 #: ../../library/email.header.rst:193
 msgid "For historical reasons, this function may return either:"
 msgstr ""
+"Aus historischen Gründen kann diese Funktion eines von beiden zurückgeben:"
 
 #: ../../library/email.header.rst:195
 msgid ""
@@ -298,42 +425,54 @@ msgid ""
 "``(decoded_bytes, charset)``, where *decoded_bytes* is always an instance "
 "of :class:`bytes`, and *charset* is either:"
 msgstr ""
+"Eine Liste von Paaren mit den dekodierten Teilen des Headers, "
+"``(decoded_bytes, charset)``, wobei *decoded_bytes* immer eine Instanz von :"
+"class:`bytes` ist und *charset* entweder:"
 
 #: ../../library/email.header.rst:199
 msgid "A lower case string containing the name of the character set specified."
 msgstr ""
+"Ein String in Kleinbuchstaben mit dem Namen des angegebenen Zeichensatzes."
 
 #: ../../library/email.header.rst:201
 msgid "``None`` for non-encoded parts of the header."
-msgstr ""
+msgstr "``None`` für nicht kodierte Teile des Headers."
 
 #: ../../library/email.header.rst:203
 msgid ""
 "A list of length 1 containing a pair ``(string, None)``, where *string* is "
 "always an instance of :class:`str`."
 msgstr ""
+"Eine Liste der Länge 1 mit einem Paar ``(string, None)``, wobei *string* "
+"immer eine Instanz von :class:`str` ist."
 
 #: ../../library/email.header.rst:206
 msgid ""
 "An :exc:`email.errors.HeaderParseError` may be raised when certain decoding "
 "errors occur (e.g. a base64 decoding exception)."
 msgstr ""
+"Bei bestimmten Dekodierfehlern (z. B. einer Ausnahme beim base64-Dekodieren) "
+"kann ein :exc:`email.errors.HeaderParseError` ausgelöst werden."
 
 #: ../../library/email.header.rst:209
 msgid "Here are examples:"
-msgstr ""
+msgstr "Hier sind Beispiele:"
 
 #: ../../library/email.header.rst:221
 msgid ""
 "This function exists for backwards compatibility only. For new code, we "
 "recommend using :class:`email.headerregistry.HeaderRegistry`."
 msgstr ""
+"Diese Funktion gibt es nur noch aus Gründen der Abwärtskompatibilität. Für "
+"neuen Code empfehlen wir :class:`email.headerregistry.HeaderRegistry`."
 
 #: ../../library/email.header.rst:227
 msgid ""
-"Create a :class:`Header` instance from a sequence of pairs as returned "
-"by :func:`decode_header`."
+"Create a :class:`Header` instance from a sequence of pairs as returned by :"
+"func:`decode_header`."
 msgstr ""
+"Erzeugt eine Instanz von :class:`Header` aus einer Folge von Paaren, wie "
+"sie :func:`decode_header` zurückgibt."
 
 #: ../../library/email.header.rst:230
 msgid ""
@@ -341,16 +480,25 @@ msgid ""
 "pairs of the format ``(decoded_string, charset)`` where *charset* is the "
 "name of the character set."
 msgstr ""
+":func:`decode_header` nimmt einen Header-Wert als String und gibt eine Folge "
+"von Paaren der Form ``(decoded_string, charset)`` zurück, wobei *charset* "
+"der Name des Zeichensatzes ist."
 
 #: ../../library/email.header.rst:234
 msgid ""
-"This function takes one of those sequence of pairs and returns "
-"a :class:`Header` instance.  Optional *maxlinelen*, *header_name*, and "
+"This function takes one of those sequence of pairs and returns a :class:"
+"`Header` instance.  Optional *maxlinelen*, *header_name*, and "
 "*continuation_ws* are as in the :class:`Header` constructor."
 msgstr ""
+"Diese Funktion nimmt eine solche Folge von Paaren und gibt eine Instanz von :"
+"class:`Header` zurück. Die optionalen *maxlinelen*, *header_name* und "
+"*continuation_ws* haben dieselbe Bedeutung wie im Konstruktor von :class:"
+"`Header`."
 
 #: ../../library/email.header.rst:240
 msgid ""
 "This function exists for backwards compatibility only, and is not "
 "recommended for use in new code."
 msgstr ""
+"Diese Funktion gibt es nur noch aus Gründen der Abwärtskompatibilität, und "
+"ihre Verwendung in neuem Code wird nicht empfohlen."

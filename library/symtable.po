@@ -23,11 +23,11 @@ msgstr ""
 
 #: ../../library/symtable.rst:2
 msgid ":mod:`!symtable` --- Access to the compiler's symbol tables"
-msgstr ""
+msgstr ":mod:`!symtable` --- Zugriff auf die Symboltabellen des Compilers"
 
 #: ../../library/symtable.rst:7
 msgid "**Source code:** :source:`Lib/symtable.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/symtable.py`"
 
 #: ../../library/symtable.rst:15
 msgid ""
@@ -36,10 +36,14 @@ msgid ""
 "every identifier in the code.  :mod:`!symtable` provides an interface to "
 "examine these tables."
 msgstr ""
+"Symboltabellen erzeugt der Compiler aus dem AST, kurz bevor der Bytecode "
+"erzeugt wird. Die Symboltabelle ist dafür zuständig, den Gültigkeitsbereich "
+"jedes Bezeichners im Code zu berechnen. :mod:`!symtable` bietet eine "
+"Schnittstelle, um diese Tabellen zu untersuchen."
 
 #: ../../library/symtable.rst:22
 msgid "Generating Symbol Tables"
-msgstr ""
+msgstr "Symboltabellen erzeugen"
 
 #: ../../library/symtable.rst:26
 msgid ""
@@ -50,44 +54,51 @@ msgstr ""
 
 #: ../../library/symtable.rst:32
 msgid "Examining Symbol Tables"
-msgstr ""
+msgstr "Symboltabellen untersuchen"
 
 #: ../../library/symtable.rst:36
 msgid "An enumeration indicating the type of a :class:`SymbolTable` object."
 msgstr ""
+"Eine Aufzählung, die den Typ eines :class:`SymbolTable`-Objekts angibt."
 
 #: ../../library/symtable.rst:41
 msgid "Used for the symbol table of a module."
-msgstr ""
+msgstr "Wird für die Symboltabelle eines Moduls verwendet."
 
 #: ../../library/symtable.rst:46
 msgid "Used for the symbol table of a function."
-msgstr ""
+msgstr "Wird für die Symboltabelle einer Funktion verwendet."
 
 #: ../../library/symtable.rst:51
 msgid "Used for the symbol table of a class."
-msgstr ""
+msgstr "Wird für die Symboltabelle einer Klasse verwendet."
 
 #: ../../library/symtable.rst:53
 msgid ""
 "The following members refer to different flavors of :ref:`annotation scopes "
 "<annotation-scopes>`."
 msgstr ""
+"Die folgenden Mitglieder beziehen sich auf verschiedene Arten von :ref:"
+"`Annotations-Gültigkeitsbereichen <annotation-scopes>`."
 
 #: ../../library/symtable.rst:59
 msgid ""
 "Used for annotations if ``from __future__ import annotations`` is active."
 msgstr ""
+"Wird für Annotationen verwendet, wenn ``from __future__ import annotations`` "
+"aktiv ist."
 
 #: ../../library/symtable.rst:64
 msgid "Used for the symbol table of :keyword:`type` constructions."
-msgstr ""
+msgstr "Wird für die Symboltabelle von :keyword:`type`-Konstrukten verwendet."
 
 #: ../../library/symtable.rst:69
 msgid ""
 "Used for the symbol table of :ref:`generic functions <generic-functions>` "
 "or :ref:`generic classes <generic-classes>`."
 msgstr ""
+"Wird für die Symboltabelle von :ref:`generischen Funktionen <generic-"
+"functions>` oder :ref:`generischen Klassen <generic-classes>` verwendet."
 
 #: ../../library/symtable.rst:75
 msgid ""
@@ -96,26 +107,35 @@ msgid ""
 "TypeVarTuple or a ParamSpec object (the latter two do not support a bound or "
 "a constraint tuple)."
 msgstr ""
+"Wird für die Symboltabelle der Schranke, des Constraint-Tupels oder des "
+"Standardwerts einer einzelnen Typvariablen im formalen Sinn verwendet, also "
+"eines TypeVar-, TypeVarTuple- oder ParamSpec-Objekts (die beiden letzten "
+"unterstützen weder Schranke noch Constraint-Tupel)."
 
 #: ../../library/symtable.rst:84
 msgid "A namespace table for a block.  The constructor is not public."
 msgstr ""
+"Eine Namensraumtabelle für einen Block. Der Konstruktor ist nicht öffentlich."
 
 #: ../../library/symtable.rst:88
 msgid ""
-"Return the type of the symbol table.  Possible values are members of "
-"the :class:`SymbolTableType` enumeration."
+"Return the type of the symbol table.  Possible values are members of the :"
+"class:`SymbolTableType` enumeration."
 msgstr ""
+"Gibt den Typ der Symboltabelle zurück. Mögliche Werte sind Mitglieder der "
+"Aufzählung :class:`SymbolTableType`."
 
 #: ../../library/symtable.rst:91
 msgid ""
 "Added ``'annotation'``,  ``'TypeVar bound'``, ``'type alias'``, and ``'type "
 "parameter'`` as possible return values."
 msgstr ""
+"``'annotation'``, ``'TypeVar bound'``, ``'type alias'`` und ``'type "
+"parameter'`` als mögliche Rückgabewerte hinzugefügt."
 
 #: ../../library/symtable.rst:95
 msgid "Return values are members of the :class:`SymbolTableType` enumeration."
-msgstr ""
+msgstr "Rückgabewerte sind Mitglieder der Aufzählung :class:`SymbolTableType`."
 
 #: ../../library/symtable.rst:98
 msgid ""
@@ -123,10 +143,13 @@ msgid ""
 "it is recommended to use :class:`SymbolTableType` members instead of hard-"
 "coded strings."
 msgstr ""
+"Die genauen Werte des zurückgegebenen Strings können sich künftig ändern. "
+"Daher wird empfohlen, statt fest codierter Strings Mitglieder von :class:"
+"`SymbolTableType` zu verwenden."
 
 #: ../../library/symtable.rst:104
 msgid "Return the table's identifier."
-msgstr ""
+msgstr "Gibt den Bezeichner der Tabelle zurück."
 
 #: ../../library/symtable.rst:108
 msgid ""
@@ -135,97 +158,134 @@ msgid ""
 "``'top'`` if the table is global (:meth:`get_type` returns ``'module'``). "
 "For type parameter scopes (which are used for generic classes, functions, "
 "and type aliases), it is the name of the underlying class, function, or type "
-"alias. For type alias scopes, it is the name of the type alias. "
-"For :class:`~typing.TypeVar` bound scopes, it is the name of the ``TypeVar``."
+"alias. For type alias scopes, it is the name of the type alias. For :class:"
+"`~typing.TypeVar` bound scopes, it is the name of the ``TypeVar``."
 msgstr ""
+"Gibt den Namen der Tabelle zurück. Das ist der Name der Klasse, wenn die "
+"Tabelle zu einer Klasse gehört, der Name der Funktion, wenn sie zu einer "
+"Funktion gehört, oder ``'top'``, wenn die Tabelle global ist (:meth:"
+"`get_type` gibt ``'module'`` zurück). Bei Gültigkeitsbereichen von "
+"Typparametern (die für generische Klassen, Funktionen und Typaliase "
+"verwendet werden) ist es der Name der zugrunde liegenden Klasse, Funktion "
+"oder des Typalias. Bei Gültigkeitsbereichen von Typaliasen ist es der Name "
+"des Typalias. Bei Gültigkeitsbereichen von Schranken einer :class:`~typing."
+"TypeVar` ist es der Name der ``TypeVar``."
 
 #: ../../library/symtable.rst:118
 msgid "Return the number of the first line in the block this table represents."
 msgstr ""
+"Gibt die Nummer der ersten Zeile des Blocks zurück, den diese Tabelle "
+"darstellt."
 
 #: ../../library/symtable.rst:122
 msgid "Return ``True`` if the locals in this table can be optimized."
 msgstr ""
+"Gibt ``True`` zurück, wenn die lokalen Variablen dieser Tabelle optimiert "
+"werden können."
 
 #: ../../library/symtable.rst:126
 msgid "Return ``True`` if the block is a nested class or function."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Block eine verschachtelte Klasse oder "
+"Funktion ist."
 
 #: ../../library/symtable.rst:130
 msgid ""
 "Return ``True`` if the block has nested namespaces within it.  These can be "
 "obtained with :meth:`get_children`."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Block verschachtelte Namensräume enthält. "
+"Diese lassen sich mit :meth:`get_children` abrufen."
 
 #: ../../library/symtable.rst:135
 msgid ""
-"Return a view object containing the names of symbols in the table. See "
-"the :ref:`documentation of view objects <dict-views>`."
+"Return a view object containing the names of symbols in the table. See the :"
+"ref:`documentation of view objects <dict-views>`."
 msgstr ""
+"Gibt ein View-Objekt mit den Namen der Symbole in der Tabelle zurück. Siehe "
+"die :ref:`Dokumentation der View-Objekte <dict-views>`."
 
 #: ../../library/symtable.rst:140
 msgid "Lookup *name* in the table and return a :class:`Symbol` instance."
 msgstr ""
+"Sucht *name* in der Tabelle und gibt eine :class:`Symbol`-Instanz zurück."
 
 #: ../../library/symtable.rst:144
 msgid "Return a list of :class:`Symbol` instances for names in the table."
 msgstr ""
+"Gibt eine Liste von :class:`Symbol`-Instanzen für die Namen in der Tabelle "
+"zurück."
 
 #: ../../library/symtable.rst:148
 msgid "Return a list of the nested symbol tables."
-msgstr ""
+msgstr "Gibt eine Liste der verschachtelten Symboltabellen zurück."
 
 #: ../../library/symtable.rst:153
 msgid ""
-"A namespace for a function or method.  This class inherits "
-"from :class:`SymbolTable`."
+"A namespace for a function or method.  This class inherits from :class:"
+"`SymbolTable`."
 msgstr ""
+"Ein Namensraum für eine Funktion oder Methode. Diese Klasse erbt von :class:"
+"`SymbolTable`."
 
 #: ../../library/symtable.rst:158
 msgid "Return a tuple containing names of parameters to this function."
-msgstr ""
+msgstr "Gibt ein Tupel mit den Namen der Parameter dieser Funktion zurück."
 
 #: ../../library/symtable.rst:162
 msgid "Return a tuple containing names of locals in this function."
 msgstr ""
+"Gibt ein Tupel mit den Namen der lokalen Variablen dieser Funktion zurück."
 
 #: ../../library/symtable.rst:166
 msgid "Return a tuple containing names of globals in this function."
 msgstr ""
+"Gibt ein Tupel mit den Namen der globalen Variablen dieser Funktion zurück."
 
 #: ../../library/symtable.rst:170
 msgid ""
 "Return a tuple containing names of explicitly declared nonlocals in this "
 "function."
 msgstr ""
+"Gibt ein Tupel mit den Namen der ausdrücklich als nonlocal deklarierten "
+"Variablen dieser Funktion zurück."
 
 #: ../../library/symtable.rst:174
 msgid ""
 "Return a tuple containing names of :term:`free (closure) variables <closure "
 "variable>` in this function."
 msgstr ""
+"Gibt ein Tupel mit den Namen der :term:`freien (Closure-)Variablen <closure "
+"variable>` dieser Funktion zurück."
 
 #: ../../library/symtable.rst:180
 msgid "A namespace of a class.  This class inherits from :class:`SymbolTable`."
 msgstr ""
+"Ein Namensraum einer Klasse. Diese Klasse erbt von :class:`SymbolTable`."
 
 #: ../../library/symtable.rst:184
 msgid ""
 "Return a tuple containing the names of method-like functions declared in the "
 "class."
 msgstr ""
+"Gibt ein Tupel mit den Namen der methodenartigen Funktionen zurück, die in "
+"der Klasse deklariert sind."
 
 #: ../../library/symtable.rst:187
 msgid ""
 "Here, the term 'method' designates *any* function defined in the class body "
 "via :keyword:`def` or :keyword:`async def`."
 msgstr ""
+"Der Begriff „Methode“ bezeichnet hier *jede* Funktion, die im Klassenrumpf "
+"mit :keyword:`def` oder :keyword:`async def` definiert ist."
 
 #: ../../library/symtable.rst:190
 msgid ""
 "Functions defined in a deeper scope (e.g., in an inner class) are not picked "
 "up by :meth:`get_methods`."
 msgstr ""
+"Funktionen, die in einem tieferen Gültigkeitsbereich definiert sind (z. B. "
+"in einer inneren Klasse), werden von :meth:`get_methods` nicht erfasst."
 
 #: ../../library/symtable.rst:193
 msgid "For example:"
@@ -253,75 +313,106 @@ msgid ""
 ">>> class_A.get_methods()\n"
 "('f', 'g', 'h')"
 msgstr ""
+">>> import symtable\n"
+">>> st = symtable.symtable('''\n"
+"... def outer(): pass\n"
+"...\n"
+"... class A:\n"
+"...    def f():\n"
+"...        def w(): pass\n"
+"...\n"
+"...    def g(self): pass\n"
+"...\n"
+"...    @classmethod\n"
+"...    async def h(cls): pass\n"
+"...\n"
+"...    global outer\n"
+"...    def outer(self): pass\n"
+"... ''', 'test', 'exec')\n"
+">>> class_A = st.get_children()[2]\n"
+">>> class_A.get_methods()\n"
+"('f', 'g', 'h')"
 
 #: ../../library/symtable.rst:228
 msgid ""
 "Although ``A().f()`` raises :exc:`TypeError` at runtime, ``A.f`` is still "
 "considered as a method-like function."
 msgstr ""
+"Auch wenn ``A().f()`` zur Laufzeit :exc:`TypeError` auslöst, gilt ``A.f`` "
+"trotzdem als methodenartige Funktion."
 
 #: ../../library/symtable.rst:236
 msgid ""
 "An entry in a :class:`SymbolTable` corresponding to an identifier in the "
 "source.  The constructor is not public."
 msgstr ""
+"Ein Eintrag in einer :class:`SymbolTable`, der einem Bezeichner im Quelltext "
+"entspricht. Der Konstruktor ist nicht öffentlich."
 
 #: ../../library/symtable.rst:241
 msgid "Return the symbol's name."
-msgstr ""
+msgstr "Gibt den Namen des Symbols zurück."
 
 #: ../../library/symtable.rst:245
 msgid "Return ``True`` if the symbol is used in its block."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn das Symbol in seinem Block verwendet wird."
 
 #: ../../library/symtable.rst:249
 msgid "Return ``True`` if the symbol is created from an import statement."
 msgstr ""
+"Gibt ``True`` zurück, wenn das Symbol durch eine Import-Anweisung erzeugt "
+"wird."
 
 #: ../../library/symtable.rst:253
 msgid "Return ``True`` if the symbol is a parameter."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn das Symbol ein Parameter ist."
 
 #: ../../library/symtable.rst:257
 msgid "Return ``True`` if the symbol is a type parameter."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn das Symbol ein Typparameter ist."
 
 #: ../../library/symtable.rst:263
 msgid "Return ``True`` if the symbol is global."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn das Symbol global ist."
 
 #: ../../library/symtable.rst:267
 msgid "Return ``True`` if the symbol is nonlocal."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn das Symbol nonlocal ist."
 
 #: ../../library/symtable.rst:271
 msgid ""
 "Return ``True`` if the symbol is declared global with a global statement."
 msgstr ""
+"Gibt ``True`` zurück, wenn das Symbol mit einer global-Anweisung als global "
+"deklariert ist."
 
 #: ../../library/symtable.rst:275
 msgid "Return ``True`` if the symbol is local to its block."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn das Symbol lokal zu seinem Block ist."
 
 #: ../../library/symtable.rst:279
 msgid "Return ``True`` if the symbol is annotated."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn das Symbol annotiert ist."
 
 #: ../../library/symtable.rst:285
 msgid ""
 "Return ``True`` if the symbol is referenced in its block, but not assigned "
 "to."
 msgstr ""
+"Gibt ``True`` zurück, wenn das Symbol in seinem Block referenziert, ihm aber "
+"nichts zugewiesen wird."
 
 #: ../../library/symtable.rst:290
 msgid ""
 "Return *True* if a class-scoped symbol is free from the perspective of a "
 "method."
 msgstr ""
+"Gibt *True* zurück, wenn ein Symbol im Gültigkeitsbereich einer Klasse aus "
+"Sicht einer Methode frei ist."
 
 #: ../../library/symtable.rst:293
 msgid "Consider the following example::"
-msgstr ""
+msgstr "Sieh dir folgendes Beispiel an::"
 
 #: ../../library/symtable.rst:295
 msgid ""
@@ -332,6 +423,12 @@ msgid ""
 "        def method(self):\n"
 "            return x"
 msgstr ""
+"def f():\n"
+"    x = 1  # function-scoped\n"
+"    class C:\n"
+"        x = 2  # class-scoped\n"
+"        def method(self):\n"
+"            return x"
 
 #: ../../library/symtable.rst:302
 msgid ""
@@ -339,28 +436,39 @@ msgid ""
 "the perspective of ``C.method``, thereby allowing the latter to return *1* "
 "at runtime and not *2*."
 msgstr ""
+"In diesem Beispiel gilt das Symbol ``x`` im Gültigkeitsbereich der Klasse "
+"aus Sicht von ``C.method`` als frei. Dadurch gibt diese zur Laufzeit *1* und "
+"nicht *2* zurück."
 
 #: ../../library/symtable.rst:310
 msgid "Return ``True`` if the symbol is assigned to in its block."
 msgstr ""
+"Gibt ``True`` zurück, wenn dem Symbol in seinem Block etwas zugewiesen wird."
 
 #: ../../library/symtable.rst:314
 msgid "Return ``True`` if the symbol is a comprehension iteration variable."
 msgstr ""
+"Gibt ``True`` zurück, wenn das Symbol eine Iterationsvariable einer "
+"Comprehension ist."
 
 #: ../../library/symtable.rst:320
 msgid "Return ``True`` if the symbol is a cell in an inlined comprehension."
 msgstr ""
+"Gibt ``True`` zurück, wenn das Symbol eine Zelle in einer eingebetteten "
+"(inlined) Comprehension ist."
 
 #: ../../library/symtable.rst:326
 msgid "Return ``True`` if name binding introduces new namespace."
 msgstr ""
+"Gibt ``True`` zurück, wenn die Namensbindung einen neuen Namensraum einführt."
 
 #: ../../library/symtable.rst:328
 msgid ""
 "If the name is used as the target of a function or class statement, this "
 "will be true."
 msgstr ""
+"Das ist der Fall, wenn der Name als Ziel einer Funktions- oder "
+"Klassenanweisung verwendet wird."
 
 #: ../../library/symtable.rst:331
 msgid "For example::"
@@ -373,6 +481,10 @@ msgid ""
 ">>> table.lookup(\"some_func\").is_namespace()\n"
 "True"
 msgstr ""
+">>> table = symtable.symtable(\"def some_func(): pass\", \"string\", "
+"\"exec\")\n"
+">>> table.lookup(\"some_func\").is_namespace()\n"
+"True"
 
 #: ../../library/symtable.rst:337
 msgid ""
@@ -380,33 +492,44 @@ msgid ""
 "``True``, the name may also be bound to other objects, like an int or list, "
 "that does not introduce a new namespace."
 msgstr ""
+"Beachte, dass ein einzelner Name an mehrere Objekte gebunden sein kann. Ist "
+"das Ergebnis ``True``, kann der Name zusätzlich an andere Objekte gebunden "
+"sein, etwa an ein int oder eine Liste, die keinen neuen Namensraum einführen."
 
 #: ../../library/symtable.rst:343
 msgid "Return a list of namespaces bound to this name."
-msgstr ""
+msgstr "Gibt eine Liste der an diesen Namen gebundenen Namensräume zurück."
 
 #: ../../library/symtable.rst:347
 msgid ""
 "Return the namespace bound to this name. If more than one or no namespace is "
 "bound to this name, a :exc:`ValueError` is raised."
 msgstr ""
+"Gibt den an diesen Namen gebundenen Namensraum zurück. Ist mehr als ein oder "
+"kein Namensraum an diesen Namen gebunden, wird ein :exc:`ValueError` "
+"ausgelöst."
 
 #: ../../library/symtable.rst:354
 msgid "Command-Line Usage"
-msgstr ""
+msgstr "Verwendung auf der Befehlszeile"
 
 #: ../../library/symtable.rst:358
 msgid ""
 "The :mod:`!symtable` module can be executed as a script from the command "
 "line."
 msgstr ""
+"Das Modul :mod:`!symtable` lässt sich als Skript von der Befehlszeile "
+"ausführen."
 
 #: ../../library/symtable.rst:360
 msgid "python -m symtable [infile...]"
-msgstr ""
+msgstr "python -m symtable [infile...]"
 
 #: ../../library/symtable.rst:364
 msgid ""
 "Symbol tables are generated for the specified Python source files and dumped "
 "to stdout. If no input file is specified, the content is read from stdin."
 msgstr ""
+"Für die angegebenen Python-Quelldateien werden Symboltabellen erzeugt und "
+"auf stdout ausgegeben. Ist keine Eingabedatei angegeben, wird der Inhalt von "
+"stdin gelesen."

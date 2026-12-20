@@ -19,14 +19,17 @@ msgstr ""
 
 #: ../../library/builtins.rst:2
 msgid ":mod:`!builtins` --- Built-in objects"
-msgstr ""
+msgstr ":mod:`!builtins` --- Integrierte Objekte"
 
 #: ../../library/builtins.rst:9
 msgid ""
 "This module provides direct access to all 'built-in' identifiers of Python; "
-"for example, ``builtins.open`` is the full name for the built-in "
-"function :func:`open`."
+"for example, ``builtins.open`` is the full name for the built-in function :"
+"func:`open`."
 msgstr ""
+"Dieses Modul bietet direkten Zugriff auf alle „integrierten“ Bezeichner von "
+"Python. Zum Beispiel ist ``builtins.open`` der vollständige Name der "
+"integrierten Funktion :func:`open`."
 
 #: ../../library/builtins.rst:12
 msgid ""
@@ -36,6 +39,12 @@ msgid ""
 "example, in a module that wants to implement an :func:`open` function that "
 "wraps the built-in :func:`open`, this module can be used directly::"
 msgstr ""
+"Die meisten Anwendungen greifen normalerweise nicht explizit auf dieses "
+"Modul zu. Es kann aber in Modulen nützlich sein, die Objekte mit demselben "
+"Namen wie ein integrierter Wert bereitstellen, in denen aber auch das "
+"integrierte Objekt dieses Namens benötigt wird. Zum Beispiel kann dieses "
+"Modul direkt in einem Modul verwendet werden, das eine Funktion :func:`open` "
+"implementieren will, die das integrierte :func:`open` umhüllt::"
 
 #: ../../library/builtins.rst:18
 msgid ""
@@ -56,28 +65,50 @@ msgid ""
 "\n"
 "    # ..."
 msgstr ""
+"import builtins\n"
+"\n"
+"def open(path):\n"
+"    f = builtins.open(path, 'r')\n"
+"    return UpperCaser(f)\n"
+"\n"
+"class UpperCaser:\n"
+"    '''Wrapper around a file that converts output to uppercase.'''\n"
+"\n"
+"    def __init__(self, f):\n"
+"        self._f = f\n"
+"\n"
+"    def read(self, count=-1):\n"
+"        return self._f.read(count).upper()\n"
+"\n"
+"    # ..."
 
 #: ../../library/builtins.rst:35
 msgid ""
 "As an implementation detail, most modules have the name ``__builtins__`` "
 "made available as part of their globals.  The value of ``__builtins__`` is "
-"normally either this module or the value of this "
-"module's :attr:`~object.__dict__` attribute. Since this is an implementation "
-"detail, it may not be used by alternate implementations of Python."
+"normally either this module or the value of this module's :attr:`~object."
+"__dict__` attribute. Since this is an implementation detail, it may not be "
+"used by alternate implementations of Python."
 msgstr ""
+"Als Implementierungsdetail steht in den meisten Modulen der Name "
+"``__builtins__`` als Teil ihrer globalen Variablen zur Verfügung. Der Wert "
+"von ``__builtins__`` ist normalerweise entweder dieses Modul oder der Wert "
+"seines Attributs :attr:`~object.__dict__`. Da dies ein "
+"Implementierungsdetail ist, wird es von alternativen Python-"
+"Implementierungen möglicherweise nicht verwendet."
 
 #: ../../library/builtins.rst:43
 msgid ":ref:`built-in-consts`"
-msgstr ""
+msgstr ":ref:`built-in-consts`"
 
 #: ../../library/builtins.rst:44
 msgid ":ref:`bltin-exceptions`"
-msgstr ""
+msgstr ":ref:`bltin-exceptions`"
 
 #: ../../library/builtins.rst:45
 msgid ":ref:`built-in-funcs`"
-msgstr ""
+msgstr ":ref:`built-in-funcs`"
 
 #: ../../library/builtins.rst:46
 msgid ":ref:`bltin-types`"
-msgstr ""
+msgstr ":ref:`bltin-types`"

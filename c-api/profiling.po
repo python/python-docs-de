@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../c-api/profiling.rst:6
 msgid "Profiling and tracing"
-msgstr ""
+msgstr "Profiling und Tracing"
 
 #: ../../c-api/profiling.rst:8
 msgid ""
@@ -27,6 +27,10 @@ msgid ""
 "profiling and execution tracing facilities.  These are used for profiling, "
 "debugging, and coverage analysis tools."
 msgstr ""
+"Der Python-Interpreter bietet eine gewisse Low-Level-Unterstützung zum "
+"Anbinden von Werkzeugen für Profiling und Ausführungs-Tracing. Diese werden "
+"für Werkzeuge zum Profiling, Debugging und zur Analyse der Testabdeckung "
+"verwendet."
 
 #: ../../c-api/profiling.rst:12
 msgid ""
@@ -37,75 +41,96 @@ msgid ""
 "basic events reported to the trace function are the same as had been "
 "reported to the Python-level trace functions in previous versions."
 msgstr ""
+"Mit dieser C-Schnittstelle kann der Profiling- oder Tracing-Code den Aufwand "
+"vermeiden, über aufrufbare Objekte auf Python-Ebene aufzurufen, und "
+"stattdessen direkt eine C-Funktion aufrufen. Die wesentlichen Eigenschaften "
+"der Einrichtung haben sich nicht geändert: Die Schnittstelle erlaubt es, "
+"Trace-Funktionen pro Thread zu installieren, und die grundlegenden "
+"Ereignisse, die an die Trace-Funktion gemeldet werden, sind dieselben, die "
+"in früheren Versionen an die Trace-Funktionen auf Python-Ebene gemeldet "
+"wurden."
 
 #: ../../c-api/profiling.rst:22
 msgid ""
 "The type of the trace function registered using :c:func:`PyEval_SetProfile` "
 "and :c:func:`PyEval_SetTrace`. The first parameter is the object passed to "
 "the registration function as *obj*, *frame* is the frame object to which the "
-"event pertains, *what* is one of the "
-"constants :c:data:`PyTrace_CALL`, :c:data:`PyTrace_EXCEPTION`, :c:data:`PyTrace_LINE`, :c:data:`PyTrace_RETURN`, :c:data:`PyTrace_C_CALL`, :c:data:`PyTrace_C_EXCEPTION`, :c:data:`PyTrace_C_RETURN`, "
-"or :c:data:`PyTrace_OPCODE`, and *arg* depends on the value of *what*:"
+"event pertains, *what* is one of the constants :c:data:`PyTrace_CALL`, :c:"
+"data:`PyTrace_EXCEPTION`, :c:data:`PyTrace_LINE`, :c:data:`PyTrace_RETURN`, :"
+"c:data:`PyTrace_C_CALL`, :c:data:`PyTrace_C_EXCEPTION`, :c:data:"
+"`PyTrace_C_RETURN`, or :c:data:`PyTrace_OPCODE`, and *arg* depends on the "
+"value of *what*:"
 msgstr ""
+"Der Typ der Trace-Funktion, die mit :c:func:`PyEval_SetProfile` und :c:func:"
+"`PyEval_SetTrace` registriert wird. Der erste Parameter ist das Objekt, das "
+"der Registrierungsfunktion als *obj* übergeben wurde, *frame* ist das Frame-"
+"Objekt, auf das sich das Ereignis bezieht, *what* ist eine der Konstanten :c:"
+"data:`PyTrace_CALL`, :c:data:`PyTrace_EXCEPTION`, :c:data:`PyTrace_LINE`, :c:"
+"data:`PyTrace_RETURN`, :c:data:`PyTrace_C_CALL`, :c:data:"
+"`PyTrace_C_EXCEPTION`, :c:data:`PyTrace_C_RETURN` oder :c:data:"
+"`PyTrace_OPCODE`, und *arg* hängt vom Wert von *what* ab:"
 
 #: ../../c-api/profiling.rst:31
 msgid "Value of *what*"
-msgstr ""
+msgstr "Wert von *what*"
 
 #: ../../c-api/profiling.rst:31
 msgid "Meaning of *arg*"
-msgstr ""
+msgstr "Bedeutung von *arg*"
 
 #: ../../c-api/profiling.rst:33
 msgid ":c:data:`PyTrace_CALL`"
-msgstr ""
+msgstr ":c:data:`PyTrace_CALL`"
 
 #: ../../c-api/profiling.rst:33 ../../c-api/profiling.rst:38
 #: ../../c-api/profiling.rst:49
 msgid "Always :c:data:`Py_None`."
-msgstr ""
+msgstr "Immer :c:data:`Py_None`."
 
 #: ../../c-api/profiling.rst:35
 msgid ":c:data:`PyTrace_EXCEPTION`"
-msgstr ""
+msgstr ":c:data:`PyTrace_EXCEPTION`"
 
 #: ../../c-api/profiling.rst:35
 msgid "Exception information as returned by :func:`sys.exc_info`."
 msgstr ""
+"Ausnahmeinformationen, wie sie von :func:`sys.exc_info` zurückgegeben werden."
 
 #: ../../c-api/profiling.rst:38
 msgid ":c:data:`PyTrace_LINE`"
-msgstr ""
+msgstr ":c:data:`PyTrace_LINE`"
 
 #: ../../c-api/profiling.rst:40
 msgid ":c:data:`PyTrace_RETURN`"
-msgstr ""
+msgstr ":c:data:`PyTrace_RETURN`"
 
 #: ../../c-api/profiling.rst:40
 msgid ""
 "Value being returned to the caller, or ``NULL`` if caused by an exception."
 msgstr ""
+"Der an den Aufrufer zurückgegebene Wert oder ``NULL``, wenn eine Ausnahme "
+"die Ursache ist."
 
 #: ../../c-api/profiling.rst:43
 msgid ":c:data:`PyTrace_C_CALL`"
-msgstr ""
+msgstr ":c:data:`PyTrace_C_CALL`"
 
 #: ../../c-api/profiling.rst:43 ../../c-api/profiling.rst:45
 #: ../../c-api/profiling.rst:47
 msgid "Function object being called."
-msgstr ""
+msgstr "Das aufgerufene Funktionsobjekt."
 
 #: ../../c-api/profiling.rst:45
 msgid ":c:data:`PyTrace_C_EXCEPTION`"
-msgstr ""
+msgstr ":c:data:`PyTrace_C_EXCEPTION`"
 
 #: ../../c-api/profiling.rst:47
 msgid ":c:data:`PyTrace_C_RETURN`"
-msgstr ""
+msgstr ":c:data:`PyTrace_C_RETURN`"
 
 #: ../../c-api/profiling.rst:49
 msgid ":c:data:`PyTrace_OPCODE`"
-msgstr ""
+msgstr ":c:data:`PyTrace_OPCODE`"
 
 #: ../../c-api/profiling.rst:54
 msgid ""
@@ -115,6 +140,11 @@ msgid ""
 "is not reported as there is no control transfer to the Python bytecode in "
 "the corresponding frame."
 msgstr ""
+"Der Wert des Parameters *what* für eine :c:type:`Py_tracefunc`-Funktion, "
+"wenn ein neuer Aufruf einer Funktion oder Methode gemeldet wird oder ein "
+"neuer Eintritt in einen Generator. Beachte, dass die Erzeugung des Iterators "
+"für eine Generatorfunktion nicht gemeldet wird, da dabei die Kontrolle nicht "
+"an den Python-Bytecode im entsprechenden Frame übergeht."
 
 #: ../../c-api/profiling.rst:63
 msgid ""
@@ -127,46 +157,71 @@ msgid ""
 "Only trace functions receive these events; they are not needed by the "
 "profiler."
 msgstr ""
+"Der Wert des Parameters *what* für eine :c:type:`Py_tracefunc`-Funktion, "
+"wenn eine Ausnahme ausgelöst wurde. Die Callback-Funktion wird mit diesem "
+"Wert für *what* aufgerufen, nachdem ein Bytecode verarbeitet wurde, nach dem "
+"die Ausnahme im ausgeführten Frame gesetzt ist. Dadurch wird der Callback, "
+"während die Weitergabe der Ausnahme den Python-Stack abbaut, bei der "
+"Rückkehr in jeden Frame aufgerufen, den die Ausnahme durchläuft. Nur Trace-"
+"Funktionen erhalten diese Ereignisse, der Profiler benötigt sie nicht."
 
 #: ../../c-api/profiling.rst:74
 msgid ""
 "The value passed as the *what* parameter to a :c:type:`Py_tracefunc` "
 "function (but not a profiling function) when a line-number event is being "
-"reported. It may be disabled for a frame by "
-"setting :attr:`~frame.f_trace_lines` to *0* on that frame."
+"reported. It may be disabled for a frame by setting :attr:`~frame."
+"f_trace_lines` to *0* on that frame."
 msgstr ""
+"Der Wert, der als Parameter *what* an eine :c:type:`Py_tracefunc`-Funktion "
+"(aber nicht an eine Profiling-Funktion) übergeben wird, wenn ein "
+"Zeilennummer-Ereignis gemeldet wird. Es lässt sich für einen Frame "
+"abschalten, indem :attr:`~frame.f_trace_lines` dieses Frames auf *0* gesetzt "
+"wird."
 
 #: ../../c-api/profiling.rst:82
 msgid ""
 "The value for the *what* parameter to :c:type:`Py_tracefunc` functions when "
 "a call is about to return."
 msgstr ""
+"Der Wert des Parameters *what* für :c:type:`Py_tracefunc`-Funktionen, wenn "
+"ein Aufruf gleich zurückkehrt."
 
 #: ../../c-api/profiling.rst:88
 msgid ""
 "The value for the *what* parameter to :c:type:`Py_tracefunc` functions when "
 "a C function is about to be called."
 msgstr ""
+"Der Wert des Parameters *what* für :c:type:`Py_tracefunc`-Funktionen, wenn "
+"gleich eine C-Funktion aufgerufen wird."
 
 #: ../../c-api/profiling.rst:94
 msgid ""
 "The value for the *what* parameter to :c:type:`Py_tracefunc` functions when "
 "a C function has raised an exception."
 msgstr ""
+"Der Wert des Parameters *what* für :c:type:`Py_tracefunc`-Funktionen, wenn "
+"eine C-Funktion eine Ausnahme ausgelöst hat."
 
 #: ../../c-api/profiling.rst:100
 msgid ""
 "The value for the *what* parameter to :c:type:`Py_tracefunc` functions when "
 "a C function has returned."
 msgstr ""
+"Der Wert des Parameters *what* für :c:type:`Py_tracefunc`-Funktionen, wenn "
+"eine C-Funktion zurückgekehrt ist."
 
 #: ../../c-api/profiling.rst:106
 msgid ""
 "The value for the *what* parameter to :c:type:`Py_tracefunc` functions (but "
 "not profiling functions) when a new opcode is about to be executed.  This "
-"event is not emitted by default: it must be explicitly requested by "
-"setting :attr:`~frame.f_trace_opcodes` to *1* on the frame."
+"event is not emitted by default: it must be explicitly requested by setting :"
+"attr:`~frame.f_trace_opcodes` to *1* on the frame."
 msgstr ""
+"Der Wert des Parameters *what* für :c:type:`Py_tracefunc`-Funktionen (aber "
+"nicht für Profiling-Funktionen), wenn gleich ein neuer Opcode ausgeführt "
+"wird. Dieses Ereignis wird standardmäßig nicht ausgelöst: Es muss "
+"ausdrücklich angefordert werden, indem :attr:`~frame.f_trace_opcodes` des "
+"Frames auf *1* gesetzt wird."
 
 #: ../../c-api/profiling.rst:114
 msgid ""
@@ -174,19 +229,27 @@ msgid ""
 "function as its first parameter, and may be any Python object, or ``NULL``.  "
 "If the profile function needs to maintain state, using a different value for "
 "*obj* for each thread provides a convenient and thread-safe place to store "
-"it.  The profile function is called for all monitored events "
-"except :c:data:`PyTrace_LINE` :c:data:`PyTrace_OPCODE` "
-"and :c:data:`PyTrace_EXCEPTION`."
+"it.  The profile function is called for all monitored events except :c:data:"
+"`PyTrace_LINE` :c:data:`PyTrace_OPCODE` and :c:data:`PyTrace_EXCEPTION`."
 msgstr ""
+"Setzt die Profiler-Funktion auf *func*. Der Parameter *obj* wird der "
+"Funktion als erster Parameter übergeben und kann ein beliebiges Python-"
+"Objekt oder ``NULL`` sein. Muss die Profiling-Funktion einen Zustand "
+"verwalten, bietet ein für jeden Thread anderer Wert für *obj* einen "
+"praktischen und threadsicheren Ort, um ihn zu speichern. Die Profiling-"
+"Funktion wird für alle überwachten Ereignisse aufgerufen außer :c:data:"
+"`PyTrace_LINE`, :c:data:`PyTrace_OPCODE` und :c:data:`PyTrace_EXCEPTION`."
 
 #: ../../c-api/profiling.rst:121
 msgid "See also the :func:`sys.setprofile` function."
-msgstr ""
+msgstr "Siehe auch die Funktion :func:`sys.setprofile`."
 
 #: ../../c-api/profiling.rst:123 ../../c-api/profiling.rst:131
 #: ../../c-api/profiling.rst:150 ../../c-api/profiling.rst:158
 msgid "The caller must have an :term:`attached thread state`."
 msgstr ""
+"Der Aufrufer muss einen :term:`angehängten Thread-Zustand <attached thread "
+"state>` haben."
 
 #: ../../c-api/profiling.rst:128
 msgid ""
@@ -194,27 +257,38 @@ msgid ""
 "running threads belonging to the current interpreter instead of the setting "
 "it only on the current thread."
 msgstr ""
+"Wie :c:func:`PyEval_SetProfile`, setzt die Profiling-Funktion aber in allen "
+"laufenden Threads des aktuellen Interpreters statt nur im aktuellen Thread."
 
 #: ../../c-api/profiling.rst:133
 msgid ""
 "As :c:func:`PyEval_SetProfile`, this function ignores any exceptions raised "
 "while setting the profile functions in all threads."
 msgstr ""
+"Wie :c:func:`PyEval_SetProfile` ignoriert diese Funktion alle Ausnahmen, die "
+"beim Setzen der Profiling-Funktionen in allen Threads ausgelöst werden."
 
 #: ../../c-api/profiling.rst:141
 msgid ""
-"Set the tracing function to *func*.  This is similar "
-"to :c:func:`PyEval_SetProfile`, except the tracing function does receive "
-"line-number events and per-opcode events, but does not receive any event "
-"related to C function objects being called.  Any trace function registered "
-"using :c:func:`PyEval_SetTrace` will not "
-"receive :c:data:`PyTrace_C_CALL`, :c:data:`PyTrace_C_EXCEPTION` "
-"or :c:data:`PyTrace_C_RETURN` as a value for the *what* parameter."
+"Set the tracing function to *func*.  This is similar to :c:func:"
+"`PyEval_SetProfile`, except the tracing function does receive line-number "
+"events and per-opcode events, but does not receive any event related to C "
+"function objects being called.  Any trace function registered using :c:func:"
+"`PyEval_SetTrace` will not receive :c:data:`PyTrace_C_CALL`, :c:data:"
+"`PyTrace_C_EXCEPTION` or :c:data:`PyTrace_C_RETURN` as a value for the "
+"*what* parameter."
 msgstr ""
+"Setzt die Tracing-Funktion auf *func*. Das ähnelt :c:func:"
+"`PyEval_SetProfile`, nur dass die Tracing-Funktion Zeilennummer-Ereignisse "
+"und Ereignisse pro Opcode erhält, aber keine Ereignisse im Zusammenhang mit "
+"dem Aufruf von C-Funktionsobjekten. Eine mit :c:func:`PyEval_SetTrace` "
+"registrierte Trace-Funktion erhält :c:data:`PyTrace_C_CALL`, :c:data:"
+"`PyTrace_C_EXCEPTION` oder :c:data:`PyTrace_C_RETURN` nicht als Wert für den "
+"Parameter *what*."
 
 #: ../../c-api/profiling.rst:148
 msgid "See also the :func:`sys.settrace` function."
-msgstr ""
+msgstr "Siehe auch die Funktion :func:`sys.settrace`."
 
 #: ../../c-api/profiling.rst:155
 msgid ""
@@ -222,26 +296,36 @@ msgid ""
 "threads belonging to the current interpreter instead of the setting it only "
 "on the current thread."
 msgstr ""
+"Wie :c:func:`PyEval_SetTrace`, setzt die Tracing-Funktion aber in allen "
+"laufenden Threads des aktuellen Interpreters statt nur im aktuellen Thread."
 
 #: ../../c-api/profiling.rst:160
 msgid ""
 "As :c:func:`PyEval_SetTrace`, this function ignores any exceptions raised "
 "while setting the trace functions in all threads."
 msgstr ""
+"Wie :c:func:`PyEval_SetTrace` ignoriert diese Funktion alle Ausnahmen, die "
+"beim Setzen der Trace-Funktionen in allen Threads ausgelöst werden."
 
 #: ../../c-api/profiling.rst:167
 msgid "Reference tracing"
-msgstr ""
+msgstr "Referenz-Tracing"
 
 #: ../../c-api/profiling.rst:174
 msgid ""
-"The type of the trace function registered "
-"using :c:func:`PyRefTracer_SetTracer`. The first parameter is a Python "
-"object that has been just created (when **event** is set "
-"to :c:data:`PyRefTracer_CREATE`) or about to be destroyed (when **event** is "
-"set to :c:data:`PyRefTracer_DESTROY`). The **data** argument is the opaque "
-"pointer that was provided when :c:func:`PyRefTracer_SetTracer` was called."
+"The type of the trace function registered using :c:func:"
+"`PyRefTracer_SetTracer`. The first parameter is a Python object that has "
+"been just created (when **event** is set to :c:data:`PyRefTracer_CREATE`) or "
+"about to be destroyed (when **event** is set to :c:data:"
+"`PyRefTracer_DESTROY`). The **data** argument is the opaque pointer that was "
+"provided when :c:func:`PyRefTracer_SetTracer` was called."
 msgstr ""
+"Der Typ der Trace-Funktion, die mit :c:func:`PyRefTracer_SetTracer` "
+"registriert wird. Der erste Parameter ist ein Python-Objekt, das gerade "
+"erzeugt wurde (wenn **event** auf :c:data:`PyRefTracer_CREATE` gesetzt ist) "
+"oder gleich zerstört wird (wenn **event** auf :c:data:`PyRefTracer_DESTROY` "
+"gesetzt ist). Das Argument **data** ist der opake Zeiger, der beim Aufruf "
+"von :c:func:`PyRefTracer_SetTracer` angegeben wurde."
 
 #: ../../c-api/profiling.rst:180
 msgid ""
@@ -250,24 +334,34 @@ msgid ""
 "**event** set to :c:data:`PyRefTracer_TRACKER_REMOVED`. This will happen "
 "just before the new function is registered."
 msgstr ""
+"Wird eine neue Tracing-Funktion registriert, die die aktuelle ersetzt, wird "
+"die Trace-Funktion mit dem Objekt **NULL** und **event** gleich :c:data:"
+"`PyRefTracer_TRACKER_REMOVED` aufgerufen. Das geschieht unmittelbar bevor "
+"die neue Funktion registriert wird."
 
 #: ../../c-api/profiling.rst:190
 msgid ""
 "The value for the *event* parameter to :c:type:`PyRefTracer` functions when "
 "a Python object has been created."
 msgstr ""
+"Der Wert des Parameters *event* für :c:type:`PyRefTracer`-Funktionen, wenn "
+"ein Python-Objekt erzeugt wurde."
 
 #: ../../c-api/profiling.rst:196
 msgid ""
 "The value for the *event* parameter to :c:type:`PyRefTracer` functions when "
 "a Python object has been destroyed."
 msgstr ""
+"Der Wert des Parameters *event* für :c:type:`PyRefTracer`-Funktionen, wenn "
+"ein Python-Objekt zerstört wurde."
 
 #: ../../c-api/profiling.rst:202
 msgid ""
 "The value for the *event* parameter to :c:type:`PyRefTracer` functions when "
 "the current tracer is about to be replaced by a new one."
 msgstr ""
+"Der Wert des Parameters *event* für :c:type:`PyRefTracer`-Funktionen, wenn "
+"der aktuelle Tracer gleich durch einen neuen ersetzt wird."
 
 #: ../../c-api/profiling.rst:210
 msgid ""
@@ -277,6 +371,11 @@ msgid ""
 "when the tracer function is called. Return ``0`` on success. Set an "
 "exception and return ``-1`` on error."
 msgstr ""
+"Registriert eine Referenz-Tracer-Funktion. Die Funktion wird aufgerufen, "
+"wenn ein neues Python-Objekt erzeugt wurde oder ein Objekt gleich zerstört "
+"wird. Wird **data** angegeben, muss es ein opaker Zeiger sein, der beim "
+"Aufruf der Tracer-Funktion übergeben wird. Gibt bei Erfolg ``0`` zurück. "
+"Setzt bei einem Fehler eine Ausnahme und gibt ``-1`` zurück."
 
 #: ../../c-api/profiling.rst:216
 msgid ""
@@ -285,11 +384,18 @@ msgid ""
 "any existing exception or set an exception.  A :term:`thread state` will be "
 "active every time the tracer function is called."
 msgstr ""
+"Beachte, dass Tracer-Funktionen darin **keine** Python-Objekte erzeugen "
+"dürfen, da der Aufruf sonst wiedereintrittsfähig (reentrant) wird. Der "
+"Tracer darf außerdem **keine** bestehende Ausnahme löschen und keine "
+"Ausnahme setzen. Bei jedem Aufruf der Tracer-Funktion ist ein :term:`Thread-"
+"Zustand <thread state>` aktiv."
 
 #: ../../c-api/profiling.rst:221 ../../c-api/profiling.rst:237
 msgid ""
 "There must be an :term:`attached thread state` when calling this function."
 msgstr ""
+"Beim Aufruf dieser Funktion muss ein :term:`angehängter Thread-Zustand "
+"<attached thread state>` vorhanden sein."
 
 #: ../../c-api/profiling.rst:223
 msgid ""
@@ -297,6 +403,9 @@ msgid ""
 "called with **event** set to :c:data:`PyRefTracer_TRACKER_REMOVED` just "
 "before the new function is registered."
 msgstr ""
+"War bereits eine andere Tracer-Funktion registriert, wird die alte Funktion "
+"mit **event** gleich :c:data:`PyRefTracer_TRACKER_REMOVED` aufgerufen, "
+"unmittelbar bevor die neue Funktion registriert wird."
 
 #: ../../c-api/profiling.rst:232
 msgid ""
@@ -305,10 +414,14 @@ msgid ""
 "called. If no tracer was registered this function will return NULL and will "
 "set the **data** pointer to NULL."
 msgstr ""
+"Gibt die registrierte Referenz-Tracer-Funktion und den Wert des opaken "
+"Datenzeigers zurück, der beim Aufruf von :c:func:`PyRefTracer_SetTracer` "
+"registriert wurde. Wurde kein Tracer registriert, gibt diese Funktion NULL "
+"zurück und setzt den Zeiger **data** auf NULL."
 
 #: ../../c-api/profiling.rst:243
 msgid "Performance statistics"
-msgstr ""
+msgstr "Leistungsstatistiken"
 
 #: ../../c-api/profiling.rst:247
 msgid ""
@@ -316,9 +429,14 @@ msgid ""
 "statistics counters. Available only in builds configured with :option:`--"
 "enable-pystats`."
 msgstr ""
+"Größter Bezeichner einer Mikrooperation, für den CPython Zähler für "
+"Leistungsstatistiken zuweist. Nur in Builds verfügbar, die mit :option:`--"
+"enable-pystats` konfiguriert wurden."
 
 #: ../../c-api/profiling.rst:251
 msgid ""
 "This constant is intended for internal use only and is not useful to "
 "extension modules."
 msgstr ""
+"Diese Konstante ist nur zur internen Verwendung gedacht und für "
+"Erweiterungsmodule nicht nützlich."

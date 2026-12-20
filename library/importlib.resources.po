@@ -21,16 +21,20 @@ msgstr ""
 msgid ""
 ":mod:`!importlib.resources` -- Package resource reading, opening and access"
 msgstr ""
+":mod:`!importlib.resources` -- Lesen, Öffnen von und Zugriff auf "
+"Paketressourcen"
 
 #: ../../library/importlib.resources.rst:7
 msgid "**Source code:** :source:`Lib/importlib/resources/__init__.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/importlib/resources/__init__.py`"
 
 #: ../../library/importlib.resources.rst:13
 msgid ""
 "This module leverages Python's import system to provide access to "
 "*resources* within *packages*."
 msgstr ""
+"Dieses Modul nutzt das Importsystem von Python, um Zugriff auf *Ressourcen* "
+"innerhalb von *Paketen* zu bieten."
 
 #: ../../library/importlib.resources.rst:16
 msgid ""
@@ -44,10 +48,20 @@ msgid ""
 "practice, however, resources are primarily those non-Python artifacts "
 "exposed specifically by the package author."
 msgstr ""
+"„Ressourcen“ sind dateiähnliche Ressourcen, die zu einem Modul oder Paket in "
+"Python gehören. Die Ressourcen können direkt in einem Paket, in einem "
+"Unterverzeichnis dieses Pakets oder neben Modulen außerhalb eines Pakets "
+"liegen. Ressourcen können Text oder binär sein. Die Python-Modulquellen "
+"eines Pakets (.py), Kompilierungsartefakte (pycache) und "
+"Installationsartefakte (wie :func:`reservierte Dateinamen <os.path."
+"isreserved>` in Verzeichnissen) sind daher technisch gesehen faktisch "
+"Ressourcen dieses Pakets. In der Praxis sind Ressourcen aber vor allem die "
+"Nicht-Python-Artefakte, die der Paketautor gezielt bereitstellt."
 
 #: ../../library/importlib.resources.rst:26
 msgid "Resources can be opened or read in either binary or text mode."
 msgstr ""
+"Ressourcen können im Binär- oder im Textmodus geöffnet oder gelesen werden."
 
 #: ../../library/importlib.resources.rst:28
 msgid ""
@@ -57,13 +71,21 @@ msgid ""
 "file system: for example, a package and its resources can be imported from a "
 "zip file using :py:mod:`zipimport`."
 msgstr ""
+"Ressourcen ähneln in etwa Dateien in Verzeichnissen, man sollte aber "
+"bedenken, dass das nur eine Metapher ist. Ressourcen und Pakete müssen "
+"**nicht** als physische Dateien und Verzeichnisse im Dateisystem existieren: "
+"Ein Paket und seine Ressourcen können zum Beispiel mit :py:mod:`zipimport` "
+"aus einer Zip-Datei importiert werden."
 
 #: ../../library/importlib.resources.rst:36
 msgid ""
-":mod:`importlib.resources` follows the same security model as the built-"
-"in :func:`open` function. Passing untrusted inputs to the functions in this "
+":mod:`importlib.resources` follows the same security model as the built-in :"
+"func:`open` function. Passing untrusted inputs to the functions in this "
 "module is unsafe."
 msgstr ""
+":mod:`importlib.resources` folgt demselben Sicherheitsmodell wie die "
+"integrierte Funktion :func:`open`. Es ist unsicher, den Funktionen dieses "
+"Moduls nicht vertrauenswürdige Eingaben zu übergeben."
 
 #: ../../library/importlib.resources.rst:42
 msgid ""
@@ -72,6 +94,11 @@ msgid ""
 "using.html>`_ and `migrating from pkg_resources to importlib.resources "
 "<https://importlib-resources.readthedocs.io/en/latest/migration.html>`_."
 msgstr ""
+"Der eigenständige Backport dieses Moduls bietet weitere Informationen zur "
+"`Verwendung von importlib.resources <https://importlib-resources.readthedocs."
+"io/en/latest/using.html>`_ und zur `Migration von pkg_resources zu importlib."
+"resources <https://importlib-resources.readthedocs.io/en/latest/migration."
+"html>`_."
 
 #: ../../library/importlib.resources.rst:48
 msgid ""
@@ -79,13 +106,20 @@ msgid ""
 "reading should implement a ``get_resource_reader(fullname)`` method as "
 "specified by :class:`importlib.resources.abc.ResourceReader`."
 msgstr ""
+":class:`Lader <importlib.abc.Loader>`, die das Lesen von Ressourcen "
+"unterstützen wollen, sollten eine Methode ``get_resource_reader(fullname)`` "
+"implementieren, wie sie :class:`importlib.resources.abc.ResourceReader` "
+"festlegt."
 
 #: ../../library/importlib.resources.rst:54
 msgid ""
-"Represents an anchor for resources, either a :class:`module object "
-"<types.ModuleType>` or a module name as a string. Defined as ``Union[str, "
+"Represents an anchor for resources, either a :class:`module object <types."
+"ModuleType>` or a module name as a string. Defined as ``Union[str, "
 "ModuleType]``."
 msgstr ""
+"Stellt einen Anker für Ressourcen dar, entweder ein :class:`Modulobjekt "
+"<types.ModuleType>` oder einen Modulnamen als String. Definiert als "
+"``Union[str, ModuleType]``."
 
 #: ../../library/importlib.resources.rst:60
 msgid ""
@@ -93,6 +127,10 @@ msgid ""
 "the resource container (think directory) and its resources (think files). A "
 "Traversable may contain other containers (think subdirectories)."
 msgstr ""
+"Gibt ein :class:`~importlib.resources.abc.Traversable`-Objekt zurück, das "
+"den Ressourcencontainer (denke an ein Verzeichnis) und seine Ressourcen "
+"(denke an Dateien) darstellt. Ein Traversable kann weitere Container "
+"enthalten (denke an Unterverzeichnisse)."
 
 #: ../../library/importlib.resources.rst:65
 msgid ""
@@ -101,15 +139,18 @@ msgid ""
 "resolved adjacent to that module (in the same package or the package root). "
 "If the anchor is omitted, the caller's module is used."
 msgstr ""
+"*anchor* ist ein optionaler :class:`Anchor`. Ist der Anker ein Paket, werden "
+"Ressourcen aus diesem Paket aufgelöst. Ist er ein Modul, werden Ressourcen "
+"neben diesem Modul aufgelöst (im selben Paket oder in der Paketwurzel). Wird "
+"der Anker weggelassen, wird das Modul des Aufrufers verwendet."
 
 #: ../../library/importlib.resources.rst:73
 msgid ""
 "*package* parameter was renamed to *anchor*. *anchor* can now be a non-"
 "package module and if omitted will default to the caller's module. *package* "
-"is still accepted for compatibility but will raise "
-"a :exc:`DeprecationWarning`. Consider passing the anchor positionally or "
-"using ``importlib_resources >= 5.10`` for a compatible interface on older "
-"Pythons."
+"is still accepted for compatibility but will raise a :exc:"
+"`DeprecationWarning`. Consider passing the anchor positionally or using "
+"``importlib_resources >= 5.10`` for a compatible interface on older Pythons."
 msgstr ""
 
 #: ../../library/importlib.resources.rst:83
@@ -119,53 +160,72 @@ msgid ""
 "a context manager for use in a :keyword:`with` statement. The context "
 "manager provides a :class:`pathlib.Path` object."
 msgstr ""
+"Gibt für ein :class:`~importlib.resources.abc.Traversable`-Objekt, das eine "
+"Datei oder ein Verzeichnis darstellt und normalerweise von :func:`importlib."
+"resources.files` stammt, einen Kontextmanager zur Verwendung in einer "
+"Anweisung :keyword:`with` zurück. Der Kontextmanager stellt ein :class:"
+"`pathlib.Path`-Objekt bereit."
 
 #: ../../library/importlib.resources.rst:88
 msgid ""
 "Exiting the context manager cleans up any temporary file or directory "
 "created when the resource was extracted from e.g. a zip file."
 msgstr ""
+"Beim Verlassen des Kontextmanagers werden alle temporären Dateien oder "
+"Verzeichnisse aufgeräumt, die beim Extrahieren der Ressource, z. B. aus "
+"einer Zip-Datei, erzeugt wurden."
 
 #: ../../library/importlib.resources.rst:91
 msgid ""
 "Use ``as_file`` when the Traversable methods (``read_text``, etc) are "
 "insufficient and an actual file or directory on the file system is required."
 msgstr ""
+"Verwende ``as_file``, wenn die Traversable-Methoden (``read_text`` usw.) "
+"nicht ausreichen und eine tatsächliche Datei oder ein tatsächliches "
+"Verzeichnis im Dateisystem benötigt wird."
 
 #: ../../library/importlib.resources.rst:97
 msgid "Added support for *traversable* representing a directory."
 msgstr ""
+"Unterstützung für *traversable*, das ein Verzeichnis darstellt, hinzugefügt."
 
 #: ../../library/importlib.resources.rst:104
 msgid "Functional API"
-msgstr ""
+msgstr "Funktionale API"
 
 #: ../../library/importlib.resources.rst:106
 msgid ""
 "A set of simplified, backwards-compatible helpers is available. These allow "
 "common operations in a single function call."
 msgstr ""
+"Es gibt eine Reihe vereinfachter, abwärtskompatibler Hilfsfunktionen. Damit "
+"lassen sich gängige Operationen mit einem einzigen Funktionsaufruf erledigen."
 
 #: ../../library/importlib.resources.rst:109
 msgid "For all the following functions:"
-msgstr ""
+msgstr "Für alle folgenden Funktionen gilt:"
 
 #: ../../library/importlib.resources.rst:111
 msgid ""
-"*anchor* is an :class:`~importlib.resources.Anchor`, as "
-"in :func:`~importlib.resources.files`. Unlike in ``files``, it may not be "
-"omitted."
+"*anchor* is an :class:`~importlib.resources.Anchor`, as in :func:`~importlib."
+"resources.files`. Unlike in ``files``, it may not be omitted."
 msgstr ""
+"*anchor* ist ein :class:`~importlib.resources.Anchor`, wie bei :func:"
+"`~importlib.resources.files`. Anders als bei ``files`` darf es nicht "
+"weggelassen werden."
 
 #: ../../library/importlib.resources.rst:115
 msgid ""
 "*path_names* are components of a resource's path name, relative to the "
 "anchor. For example, to get the text of resource named ``info.txt``, use::"
 msgstr ""
+"*path_names* sind Bestandteile des Pfadnamens einer Ressource, relativ zum "
+"Anker. Um zum Beispiel den Text der Ressource ``info.txt`` zu erhalten, "
+"verwende::"
 
 #: ../../library/importlib.resources.rst:119
 msgid "importlib.resources.read_text(my_module, \"info.txt\")"
-msgstr ""
+msgstr "importlib.resources.read_text(my_module, \"info.txt\")"
 
 #: ../../library/importlib.resources.rst:121
 msgid ""
@@ -173,12 +233,17 @@ msgid ""
 "individual components should use forward slashes (``/``) as path separators. "
 "For example, the following are equivalent::"
 msgstr ""
+"Wie bei :meth:`Traversable.joinpath <importlib.resources.abc.Traversable>` "
+"sollten die einzelnen Bestandteile Schrägstriche (``/``) als Pfadtrenner "
+"verwenden. Die folgenden Aufrufe sind zum Beispiel gleichwertig::"
 
 #: ../../library/importlib.resources.rst:126
 msgid ""
 "importlib.resources.read_binary(my_module, \"pics/painting.png\")\n"
 "importlib.resources.read_binary(my_module, \"pics\", \"painting.png\")"
 msgstr ""
+"importlib.resources.read_binary(my_module, \"pics/painting.png\")\n"
+"importlib.resources.read_binary(my_module, \"pics\", \"painting.png\")"
 
 #: ../../library/importlib.resources.rst:129
 msgid ""
@@ -186,16 +251,22 @@ msgid ""
 "explicit *encoding* argument if multiple *path_names* are given. For "
 "example, to get the text of ``info/chapter1.txt``, use::"
 msgstr ""
+"Aus Gründen der Abwärtskompatibilität verlangen Funktionen, die Text lesen, "
+"ein ausdrückliches Argument *encoding*, wenn mehrere *path_names* angegeben "
+"sind. Um zum Beispiel den Text von ``info/chapter1.txt`` zu erhalten, "
+"verwende::"
 
 #: ../../library/importlib.resources.rst:133
 msgid ""
 "importlib.resources.read_text(my_module, \"info\", \"chapter1.txt\",\n"
 "                              encoding='utf-8')"
 msgstr ""
+"importlib.resources.read_text(my_module, \"info\", \"chapter1.txt\",\n"
+"                              encoding='utf-8')"
 
 #: ../../library/importlib.resources.rst:138
 msgid "Open the named resource for binary reading."
-msgstr ""
+msgstr "Öffnet die angegebene Ressource zum binären Lesen."
 
 #: ../../library/importlib.resources.rst:140
 #: ../../library/importlib.resources.rst:183
@@ -206,12 +277,16 @@ msgid ""
 "See :ref:`the introduction <importlib_resources_functional>` for details on "
 "*anchor* and *path_names*."
 msgstr ""
+"Einzelheiten zu *anchor* und *path_names* siehe :ref:`die Einführung "
+"<importlib_resources_functional>`."
 
 #: ../../library/importlib.resources.rst:143
 msgid ""
 "This function returns a :class:`~typing.BinaryIO` object, that is, a binary "
 "stream open for reading."
 msgstr ""
+"Diese Funktion gibt ein :class:`~typing.BinaryIO`-Objekt zurück, also einen "
+"zum Lesen geöffneten Binärstrom."
 
 #: ../../library/importlib.resources.rst:146
 #: ../../library/importlib.resources.rst:170
@@ -221,24 +296,26 @@ msgstr ""
 #: ../../library/importlib.resources.rst:250
 #: ../../library/importlib.resources.rst:268
 msgid "This function is roughly equivalent to::"
-msgstr ""
+msgstr "Diese Funktion entspricht ungefähr::"
 
 #: ../../library/importlib.resources.rst:148
 msgid "files(anchor).joinpath(*path_names).open('rb')"
-msgstr ""
+msgstr "files(anchor).joinpath(*path_names).open('rb')"
 
 #: ../../library/importlib.resources.rst:150
 #: ../../library/importlib.resources.rst:190
 #: ../../library/importlib.resources.rst:238
 #: ../../library/importlib.resources.rst:254
 msgid "Multiple *path_names* are accepted."
-msgstr ""
+msgstr "Mehrere *path_names* werden akzeptiert."
 
 #: ../../library/importlib.resources.rst:156
 msgid ""
 "Open the named resource for text reading. By default, the contents are read "
 "as strict UTF-8."
 msgstr ""
+"Öffnet die angegebene Ressource zum Lesen als Text. Standardmäßig wird der "
+"Inhalt als striktes UTF-8 gelesen."
 
 #: ../../library/importlib.resources.rst:159
 #: ../../library/importlib.resources.rst:199
@@ -247,6 +324,9 @@ msgid ""
 "*anchor* and *path_names*. *encoding* and *errors* have the same meaning as "
 "in built-in :func:`open`."
 msgstr ""
+"Einzelheiten zu *anchor* und *path_names* siehe :ref:`die Einführung "
+"<importlib_resources_functional>`. *encoding* und *errors* haben dieselbe "
+"Bedeutung wie bei der integrierten Funktion :func:`open`."
 
 #: ../../library/importlib.resources.rst:163
 #: ../../library/importlib.resources.rst:203
@@ -255,16 +335,21 @@ msgid ""
 "explicitly if there are multiple *path_names*. This limitation is scheduled "
 "to be removed in Python 3.15."
 msgstr ""
+"Aus Gründen der Abwärtskompatibilität muss das Argument *encoding* "
+"ausdrücklich angegeben werden, wenn es mehrere *path_names* gibt. Diese "
+"Einschränkung soll in Python 3.15 entfernt werden."
 
 #: ../../library/importlib.resources.rst:167
 msgid ""
 "This function returns a :class:`~typing.TextIO` object, that is, a text "
 "stream open for reading."
 msgstr ""
+"Diese Funktion gibt ein :class:`~typing.TextIO`-Objekt zurück, also einen "
+"zum Lesen geöffneten Textstrom."
 
 #: ../../library/importlib.resources.rst:172
 msgid "files(anchor).joinpath(*path_names).open('r', encoding=encoding)"
-msgstr ""
+msgstr "files(anchor).joinpath(*path_names).open('r', encoding=encoding)"
 
 #: ../../library/importlib.resources.rst:174
 #: ../../library/importlib.resources.rst:211
@@ -272,24 +357,30 @@ msgid ""
 "Multiple *path_names* are accepted. *encoding* and *errors* must be given as "
 "keyword arguments."
 msgstr ""
+"Mehrere *path_names* werden akzeptiert. *encoding* und *errors* müssen als "
+"Schlüsselwortargumente angegeben werden."
 
 #: ../../library/importlib.resources.rst:181
 msgid "Read and return the contents of the named resource as :class:`bytes`."
 msgstr ""
+"Liest den Inhalt der angegebenen Ressource und gibt ihn als :class:`bytes` "
+"zurück."
 
 #: ../../library/importlib.resources.rst:188
 msgid "files(anchor).joinpath(*path_names).read_bytes()"
-msgstr ""
+msgstr "files(anchor).joinpath(*path_names).read_bytes()"
 
 #: ../../library/importlib.resources.rst:196
 msgid ""
 "Read and return the contents of the named resource as :class:`str`. By "
 "default, the contents are read as strict UTF-8."
 msgstr ""
+"Liest den Inhalt der angegebenen Ressource und gibt ihn als :class:`str` "
+"zurück. Standardmäßig wird der Inhalt als striktes UTF-8 gelesen."
 
 #: ../../library/importlib.resources.rst:209
 msgid "files(anchor).joinpath(*path_names).read_text(encoding=encoding)"
-msgstr ""
+msgstr "files(anchor).joinpath(*path_names).read_text(encoding=encoding)"
 
 #: ../../library/importlib.resources.rst:218
 msgid ""
@@ -297,38 +388,51 @@ msgid ""
 "function returns a context manager for use in a :keyword:`with` statement. "
 "The context manager provides a :class:`pathlib.Path` object."
 msgstr ""
+"Stellt den Pfad zur *resource* als tatsächlichen Dateisystempfad bereit. "
+"Diese Funktion gibt einen Kontextmanager zur Verwendung in einer Anweisung :"
+"keyword:`with` zurück. Der Kontextmanager stellt ein :class:`pathlib.Path`-"
+"Objekt bereit."
 
 #: ../../library/importlib.resources.rst:222
 msgid ""
 "Exiting the context manager cleans up any temporary files created, e.g. when "
 "the resource needs to be extracted from a zip file."
 msgstr ""
+"Beim Verlassen des Kontextmanagers werden alle erzeugten temporären Dateien "
+"aufgeräumt, z. B. wenn die Ressource aus einer Zip-Datei extrahiert werden "
+"muss."
 
 #: ../../library/importlib.resources.rst:225
 msgid ""
 "For example, the :meth:`~pathlib.Path.stat` method requires an actual file "
 "system path; it can be used like this::"
 msgstr ""
+"Die Methode :meth:`~pathlib.Path.stat` benötigt zum Beispiel einen "
+"tatsächlichen Dateisystempfad. Sie lässt sich so verwenden::"
 
 #: ../../library/importlib.resources.rst:228
 msgid ""
 "with importlib.resources.path(anchor, \"resource.txt\") as fspath:\n"
 "    result = fspath.stat()"
 msgstr ""
+"with importlib.resources.path(anchor, \"resource.txt\") as fspath:\n"
+"    result = fspath.stat()"
 
 #: ../../library/importlib.resources.rst:236
 msgid "as_file(files(anchor).joinpath(*path_names))"
-msgstr ""
+msgstr "as_file(files(anchor).joinpath(*path_names))"
 
 #: ../../library/importlib.resources.rst:244
 msgid ""
 "Return ``True`` if the named resource exists, otherwise ``False``. This "
 "function does not consider directories to be resources."
 msgstr ""
+"Gibt ``True`` zurück, wenn die angegebene Ressource existiert, andernfalls "
+"``False``. Diese Funktion betrachtet Verzeichnisse nicht als Ressourcen."
 
 #: ../../library/importlib.resources.rst:252
 msgid "files(anchor).joinpath(*path_names).is_file()"
-msgstr ""
+msgstr "files(anchor).joinpath(*path_names).is_file()"
 
 #: ../../library/importlib.resources.rst:260
 msgid ""
@@ -337,15 +441,23 @@ msgid ""
 "directories) as :class:`str`. The iterable does not recurse into "
 "subdirectories."
 msgstr ""
+"Gibt ein Iterable über die benannten Elemente innerhalb des Pakets oder "
+"Pfads zurück. Das Iterable liefert die Namen von Ressourcen (z. B. Dateien) "
+"und Nicht-Ressourcen (z. B. Verzeichnissen) als :class:`str`. Das Iterable "
+"steigt nicht rekursiv in Unterverzeichnisse ab."
 
 #: ../../library/importlib.resources.rst:270
 msgid ""
 "for resource in files(anchor).joinpath(*path_names).iterdir():\n"
 "    yield resource.name"
 msgstr ""
+"for resource in files(anchor).joinpath(*path_names).iterdir():\n"
+"    yield resource.name"
 
 #: ../../library/importlib.resources.rst:273
 msgid ""
 "Prefer ``iterdir()`` as above, which offers more control over the results "
 "and richer functionality."
 msgstr ""
+"Verwende lieber ``iterdir()`` wie oben, das mehr Kontrolle über die "
+"Ergebnisse und umfangreichere Funktionen bietet."

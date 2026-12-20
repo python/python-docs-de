@@ -19,35 +19,44 @@ msgstr ""
 
 #: ../../c-api/tuple.rst:6
 msgid "Tuple Objects"
-msgstr ""
+msgstr "Tupelobjekte"
 
 #: ../../c-api/tuple.rst:13
 msgid "This subtype of :c:type:`PyObject` represents a Python tuple object."
 msgstr ""
+"Dieser Untertyp von :c:type:`PyObject` stellt ein Python-Tupelobjekt dar."
 
 #: ../../c-api/tuple.rst:18
 msgid ""
 "This instance of :c:type:`PyTypeObject` represents the Python tuple type; it "
 "is the same object as :class:`tuple` in the Python layer."
 msgstr ""
+"Diese Instanz von :c:type:`PyTypeObject` stellt den Python-Tupeltyp dar. Es "
+"ist dasselbe Objekt wie :class:`tuple` in der Python-Schicht."
 
 #: ../../c-api/tuple.rst:24
 msgid ""
 "Return true if *p* is a tuple object or an instance of a subtype of the "
 "tuple type.  This function always succeeds."
 msgstr ""
+"Gibt wahr zurück, wenn *p* ein Tupelobjekt oder eine Instanz eines Untertyps "
+"des Tupeltyps ist. Diese Funktion ist immer erfolgreich."
 
 #: ../../c-api/tuple.rst:30
 msgid ""
 "Return true if *p* is a tuple object, but not an instance of a subtype of "
 "the tuple type.  This function always succeeds."
 msgstr ""
+"Gibt wahr zurück, wenn *p* ein Tupelobjekt, aber keine Instanz eines "
+"Untertyps des Tupeltyps ist. Diese Funktion ist immer erfolgreich."
 
 #: ../../c-api/tuple.rst:36
 msgid ""
 "Return a new tuple object of size *len*, or ``NULL`` with an exception set "
 "on failure."
 msgstr ""
+"Gibt ein neues Tupelobjekt der Größe *len* zurück oder bei einem Fehler "
+"``NULL`` mit gesetzter Ausnahme."
 
 #: ../../c-api/tuple.rst:42
 msgid ""
@@ -56,47 +65,65 @@ msgid ""
 "pointing to Python objects. ``PyTuple_Pack(2, a, b)`` is equivalent to "
 "``Py_BuildValue(\"(OO)\", a, b)``."
 msgstr ""
+"Gibt ein neues Tupelobjekt der Größe *n* zurück oder bei einem Fehler "
+"``NULL`` mit gesetzter Ausnahme. Die Werte des Tupels werden mit den "
+"folgenden *n* C-Argumenten initialisiert, die auf Python-Objekte zeigen. "
+"``PyTuple_Pack(2, a, b)`` entspricht ``Py_BuildValue(\"(OO)\", a, b)``."
 
 #: ../../c-api/tuple.rst:50
 msgid ""
 "Take a pointer to a tuple object, and return the size of that tuple. On "
 "error, return ``-1`` with an exception set."
 msgstr ""
+"Nimmt einen Zeiger auf ein Tupelobjekt entgegen und gibt die Größe dieses "
+"Tupels zurück. Gibt bei einem Fehler ``-1`` mit gesetzter Ausnahme zurück."
 
 #: ../../c-api/tuple.rst:56
 msgid "Like :c:func:`PyTuple_Size`, but without error checking."
-msgstr ""
+msgstr "Wie :c:func:`PyTuple_Size`, aber ohne Fehlerprüfung."
 
 #: ../../c-api/tuple.rst:61
 msgid ""
 "Return the object at position *pos* in the tuple pointed to by *p*.  If "
-"*pos* is negative or out of bounds, return ``NULL`` and set "
-"an :exc:`IndexError` exception."
+"*pos* is negative or out of bounds, return ``NULL`` and set an :exc:"
+"`IndexError` exception."
 msgstr ""
+"Gibt das Objekt an Position *pos* in dem Tupel zurück, auf das *p* zeigt. "
+"Ist *pos* negativ oder außerhalb der Grenzen, wird ``NULL`` zurückgegeben "
+"und eine :exc:`IndexError`-Ausnahme gesetzt."
 
 #: ../../c-api/tuple.rst:64
 msgid ""
 "The returned reference is borrowed from the tuple *p* (that is: it is only "
 "valid as long as you hold a reference to *p*). To get a :term:`strong "
-"reference`, use :c:func:`Py_NewRef(PyTuple_GetItem(...)) <Py_NewRef>` "
-"or :c:func:`PySequence_GetItem`."
+"reference`, use :c:func:`Py_NewRef(PyTuple_GetItem(...)) <Py_NewRef>` or :c:"
+"func:`PySequence_GetItem`."
 msgstr ""
+"Die zurückgegebene Referenz ist vom Tupel *p* geliehen (sie ist also nur "
+"gültig, solange du eine Referenz auf *p* hältst). Um eine :term:`starke "
+"Referenz <strong reference>` zu erhalten, verwende :c:func:"
+"`Py_NewRef(PyTuple_GetItem(...)) <Py_NewRef>` oder :c:func:"
+"`PySequence_GetItem`."
 
 #: ../../c-api/tuple.rst:73
 msgid "Like :c:func:`PyTuple_GetItem`, but does no checking of its arguments."
-msgstr ""
+msgstr "Wie :c:func:`PyTuple_GetItem`, prüft aber seine Argumente nicht."
 
 #: ../../c-api/tuple.rst:78
 msgid ""
 "Return the slice of the tuple pointed to by *p* between *low* and *high*, or "
 "``NULL`` with an exception set on failure."
 msgstr ""
+"Gibt den Slice des Tupels, auf das *p* zeigt, zwischen *low* und *high* "
+"zurück oder bei einem Fehler ``NULL`` mit gesetzter Ausnahme."
 
 #: ../../c-api/tuple.rst:81
 msgid ""
 "This is the equivalent of the Python expression ``p[low:high]``. Indexing "
 "from the end of the tuple is not supported."
 msgstr ""
+"Das entspricht dem Python-Ausdruck ``p[low:high]``. Eine Indizierung vom "
+"Ende des Tupels aus wird nicht unterstützt."
 
 #: ../../c-api/tuple.rst:87
 msgid ""
@@ -111,6 +138,9 @@ msgid ""
 "reference to an item already in the tuple at the affected position (unless "
 "it was NULL)."
 msgstr ""
+"Diese Funktion „:term:`stiehlt <steal>`“ eine Referenz auf *o* und verwirft "
+"eine Referenz auf ein Element, das sich bereits an der betroffenen Position "
+"im Tupel befindet (sofern es nicht NULL war)."
 
 #: ../../c-api/tuple.rst:100
 msgid ""
@@ -121,18 +151,22 @@ msgstr ""
 #: ../../c-api/tuple.rst:103 ../../c-api/tuple.rst:225
 #: ../../c-api/tuple.rst:243
 msgid ""
-"Bounds checking is performed as an assertion if Python is built "
-"in :ref:`debug mode <debug-build>` or :option:`with assertions <--with-"
-"assertions>`."
+"Bounds checking is performed as an assertion if Python is built in :ref:"
+"`debug mode <debug-build>` or :option:`with assertions <--with-assertions>`."
 msgstr ""
+"Die Grenzen werden als Assertion geprüft, wenn Python im :ref:`Debug-Modus "
+"<debug-build>` oder :option:`mit Assertions <--with-assertions>` gebaut ist."
 
 #: ../../c-api/tuple.rst:108
 msgid ""
-"This function \":term:`steals <steal>`\" a reference to *o*, and, "
-"unlike :c:func:`PyTuple_SetItem`, does *not* discard a reference to any item "
-"that is being replaced; any reference in the tuple at position *pos* will be "
-"leaked."
+"This function \":term:`steals <steal>`\" a reference to *o*, and, unlike :c:"
+"func:`PyTuple_SetItem`, does *not* discard a reference to any item that is "
+"being replaced; any reference in the tuple at position *pos* will be leaked."
 msgstr ""
+"Diese Funktion „:term:`stiehlt <steal>`“ eine Referenz auf *o* und verwirft, "
+"anders als :c:func:`PyTuple_SetItem`, *keine* Referenz auf ein ersetztes "
+"Element. Eine Referenz an Position *pos* im Tupel geht also verloren "
+"(Speicherleck)."
 
 #: ../../c-api/tuple.rst:115
 msgid ""
@@ -140,6 +174,9 @@ msgid ""
 "this macro on a tuple that is already in use (or in other words, has a "
 "refcount > 1) could lead to undefined behavior."
 msgstr ""
+"Dieses Makro sollte *nur* auf neu erzeugte Tupel angewendet werden. Die "
+"Verwendung dieses Makros auf einem bereits genutzten Tupel (also einem mit "
+"einem Referenzzähler > 1) kann zu undefiniertem Verhalten führen."
 
 #: ../../c-api/tuple.rst:122
 msgid ""
@@ -152,97 +189,131 @@ msgid ""
 "Client code should never assume that the resulting value of ``*p`` will be "
 "the same as before calling this function. If the object referenced by ``*p`` "
 "is replaced, the original ``*p`` is destroyed.  On failure, returns ``-1`` "
-"and sets ``*p`` to ``NULL``, and raises :exc:`MemoryError` "
-"or :exc:`SystemError`."
+"and sets ``*p`` to ``NULL``, and raises :exc:`MemoryError` or :exc:"
+"`SystemError`."
 msgstr ""
+"Kann verwendet werden, um die Größe eines Tupels zu ändern. *newsize* ist "
+"die neue Länge des Tupels. Da Tupel *eigentlich* unveränderlich sind, sollte "
+"dies nur verwendet werden, wenn es nur eine Referenz auf das Objekt gibt. "
+"Verwende es *nicht*, wenn das Tupel einem anderen Teil des Codes bereits "
+"bekannt sein könnte. Das Tupel wächst oder schrumpft immer am Ende. Stell "
+"dir das so vor, als würde das alte Tupel zerstört und ein neues erzeugt, nur "
+"effizienter. Gibt bei Erfolg ``0`` zurück. Client-Code sollte nie davon "
+"ausgehen, dass der resultierende Wert von ``*p`` derselbe ist wie vor dem "
+"Aufruf dieser Funktion. Wird das von ``*p`` referenzierte Objekt ersetzt, "
+"wird das ursprüngliche ``*p`` zerstört. Bei einem Fehler wird ``-1`` "
+"zurückgegeben, ``*p`` auf ``NULL`` gesetzt und :exc:`MemoryError` oder :exc:"
+"`SystemError` ausgelöst."
 
 #: ../../c-api/tuple.rst:137
 msgid "Struct Sequence Objects"
-msgstr ""
+msgstr "Struct-Sequence-Objekte"
 
 #: ../../c-api/tuple.rst:139
 msgid ""
-"Struct sequence objects are the C equivalent "
-"of :func:`~collections.namedtuple` objects, i.e. a sequence whose items can "
-"also be accessed through attributes. To create a struct sequence, you first "
-"have to create a specific struct sequence type."
+"Struct sequence objects are the C equivalent of :func:`~collections."
+"namedtuple` objects, i.e. a sequence whose items can also be accessed "
+"through attributes. To create a struct sequence, you first have to create a "
+"specific struct sequence type."
 msgstr ""
 
 #: ../../c-api/tuple.rst:146
 msgid ""
 "Create a new struct sequence type from the data in *desc*, described below. "
-"Instances of the resulting type can be created "
-"with :c:func:`PyStructSequence_New`."
+"Instances of the resulting type can be created with :c:func:"
+"`PyStructSequence_New`."
 msgstr ""
+"Erzeugt einen neuen Struct-Sequence-Typ aus den unten beschriebenen Daten in "
+"*desc*. Instanzen des resultierenden Typs lassen sich mit :c:func:"
+"`PyStructSequence_New` erzeugen."
 
 #: ../../c-api/tuple.rst:149 ../../c-api/tuple.rst:218
 msgid "Return ``NULL`` with an exception set on failure."
-msgstr ""
+msgstr "Gibt bei einem Fehler ``NULL`` mit gesetzter Ausnahme zurück."
 
 #: ../../c-api/tuple.rst:154
 msgid "Initializes a struct sequence type *type* from *desc* in place."
 msgstr ""
+"Initialisiert einen Struct-Sequence-Typ *type* an Ort und Stelle aus *desc*."
 
 #: ../../c-api/tuple.rst:159
 msgid ""
 "Like :c:func:`PyStructSequence_InitType`, but returns ``0`` on success and "
 "``-1`` with an exception set on failure."
 msgstr ""
+"Wie :c:func:`PyStructSequence_InitType`, gibt aber bei Erfolg ``0`` zurück "
+"und bei einem Fehler ``-1`` mit gesetzter Ausnahme."
 
 #: ../../c-api/tuple.rst:167
 msgid "Contains the meta information of a struct sequence type to create."
 msgstr ""
+"Enthält die Metainformationen eines zu erzeugenden Struct-Sequence-Typs."
 
 #: ../../c-api/tuple.rst:171
 msgid ""
 "Fully qualified name of the type; null-terminated UTF-8 encoded. The name "
 "must contain the module name."
 msgstr ""
+"Vollqualifizierter Name des Typs, nullterminiert und UTF-8-kodiert. Der Name "
+"muss den Modulnamen enthalten."
 
 #: ../../c-api/tuple.rst:176
 msgid "Pointer to docstring for the type or ``NULL`` to omit."
-msgstr ""
+msgstr "Zeiger auf den Docstring des Typs oder ``NULL``, um ihn wegzulassen."
 
 #: ../../c-api/tuple.rst:180
 msgid "Pointer to ``NULL``-terminated array with field names of the new type."
 msgstr ""
+"Zeiger auf ein ``NULL``-terminiertes Array mit den Feldnamen des neuen Typs."
 
 #: ../../c-api/tuple.rst:184
 msgid "Number of fields visible to the Python side (if used as tuple)."
 msgstr ""
+"Anzahl der Felder, die auf der Python-Seite sichtbar sind (bei Verwendung "
+"als Tupel)."
 
 #: ../../c-api/tuple.rst:189
 msgid ""
 "Describes a field of a struct sequence. As a struct sequence is modeled as a "
-"tuple, all fields are typed as :c:expr:`PyObject*`.  The index in "
-"the :c:member:`~PyStructSequence_Desc.fields` array of "
-"the :c:type:`PyStructSequence_Desc` determines which field of the struct "
-"sequence is described."
+"tuple, all fields are typed as :c:expr:`PyObject*`.  The index in the :c:"
+"member:`~PyStructSequence_Desc.fields` array of the :c:type:"
+"`PyStructSequence_Desc` determines which field of the struct sequence is "
+"described."
 msgstr ""
+"Beschreibt ein Feld einer Struct-Sequence. Da eine Struct-Sequence als Tupel "
+"modelliert ist, haben alle Felder den Typ :c:expr:`PyObject*`. Der Index im "
+"Array :c:member:`~PyStructSequence_Desc.fields` der :c:type:"
+"`PyStructSequence_Desc` bestimmt, welches Feld der Struct-Sequence "
+"beschrieben wird."
 
 #: ../../c-api/tuple.rst:197
 msgid ""
-"Name for the field or ``NULL`` to end the list of named fields, set "
-"to :c:data:`PyStructSequence_UnnamedField` to leave unnamed."
+"Name for the field or ``NULL`` to end the list of named fields, set to :c:"
+"data:`PyStructSequence_UnnamedField` to leave unnamed."
 msgstr ""
+"Name des Felds oder ``NULL``, um die Liste der benannten Felder zu beenden. "
+"Auf :c:data:`PyStructSequence_UnnamedField` setzen, um das Feld unbenannt zu "
+"lassen."
 
 #: ../../c-api/tuple.rst:202
 msgid "Field docstring or ``NULL`` to omit."
-msgstr ""
+msgstr "Docstring des Felds oder ``NULL``, um ihn wegzulassen."
 
 #: ../../c-api/tuple.rst:207
 msgid "Special value for a field name to leave it unnamed."
-msgstr ""
+msgstr "Spezieller Wert für einen Feldnamen, um das Feld unbenannt zu lassen."
 
 #: ../../c-api/tuple.rst:209
 msgid "The type was changed from ``char *``."
-msgstr ""
+msgstr "Der Typ wurde von ``char *`` geändert."
 
 #: ../../c-api/tuple.rst:215
 msgid ""
-"Creates an instance of *type*, which must have been created "
-"with :c:func:`PyStructSequence_NewType`."
+"Creates an instance of *type*, which must have been created with :c:func:"
+"`PyStructSequence_NewType`."
 msgstr ""
+"Erzeugt eine Instanz von *type*, der mit :c:func:`PyStructSequence_NewType` "
+"erzeugt worden sein muss."
 
 #: ../../c-api/tuple.rst:223
 msgid ""
@@ -251,11 +322,11 @@ msgstr ""
 
 #: ../../c-api/tuple.rst:231
 msgid "Alias to :c:func:`PyStructSequence_GetItem`."
-msgstr ""
+msgstr "Alias für :c:func:`PyStructSequence_GetItem`."
 
 #: ../../c-api/tuple.rst:233
 msgid "Now implemented as an alias to :c:func:`PyStructSequence_GetItem`."
-msgstr ""
+msgstr "Jetzt als Alias für :c:func:`PyStructSequence_GetItem` implementiert."
 
 #: ../../c-api/tuple.rst:239
 msgid ""
@@ -263,23 +334,26 @@ msgid ""
 "Like :c:func:`PyTuple_SET_ITEM`, this should only be used to fill in brand "
 "new instances."
 msgstr ""
+"Setzt das Feld an Index *pos* der Struct-Sequence *p* auf den Wert *o*. Wie :"
+"c:func:`PyTuple_SET_ITEM` sollte dies nur zum Befüllen brandneuer Instanzen "
+"verwendet werden."
 
 #: ../../c-api/tuple.rst:248
 msgid "This function \":term:`steals <steal>`\" a reference to *o*."
-msgstr ""
+msgstr "Diese Funktion „:term:`stiehlt <steal>`“ eine Referenz auf *o*."
 
 #: ../../c-api/tuple.rst:253
 msgid "Alias to :c:func:`PyStructSequence_SetItem`."
-msgstr ""
+msgstr "Alias für :c:func:`PyStructSequence_SetItem`."
 
 #: ../../c-api/tuple.rst:255
 msgid "Now implemented as an alias to :c:func:`PyStructSequence_SetItem`."
-msgstr ""
+msgstr "Jetzt als Alias für :c:func:`PyStructSequence_SetItem` implementiert."
 
 #: ../../c-api/tuple.rst:8
 msgid "object"
-msgstr ""
+msgstr "object"
 
 #: ../../c-api/tuple.rst:8
 msgid "tuple"
-msgstr ""
+msgstr "Tupel"

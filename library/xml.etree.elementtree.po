@@ -24,31 +24,36 @@ msgstr ""
 
 #: ../../library/xml.etree.elementtree.rst:2
 msgid ":mod:`!xml.etree.ElementTree` --- The ElementTree XML API"
-msgstr ""
+msgstr ":mod:`!xml.etree.ElementTree` --- Die XML-API ElementTree"
 
 #: ../../library/xml.etree.elementtree.rst:9
 msgid "**Source code:** :source:`Lib/xml/etree/ElementTree.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/xml/etree/ElementTree.py`"
 
 #: ../../library/xml.etree.elementtree.rst:13
 msgid ""
 "The :mod:`!xml.etree.ElementTree` module implements a simple and efficient "
 "API for parsing and creating XML data."
 msgstr ""
+"Das Modul :mod:`!xml.etree.ElementTree` implementiert eine einfache und "
+"effiziente API zum Parsen und Erzeugen von XML-Daten."
 
 #: ../../library/xml.etree.elementtree.rst:16
 msgid "This module will use a fast implementation whenever available."
 msgstr ""
+"Dieses Modul verwendet eine schnelle Implementierung, sofern verfügbar."
 
 #: ../../library/xml.etree.elementtree.rst:19
 msgid "The :mod:`!xml.etree.cElementTree` alias of this module is deprecated."
-msgstr ""
+msgstr "Der Alias :mod:`!xml.etree.cElementTree` dieses Moduls ist veraltet."
 
 #: ../../library/xml.etree.elementtree.rst:25
 msgid ""
 "If you need to parse untrusted or unauthenticated data, see :ref:`xml-"
 "security`."
 msgstr ""
+"Wenn du nicht vertrauenswürdige oder nicht authentifizierte Daten parsen "
+"musst, siehe :ref:`xml-security`."
 
 #: ../../library/xml.etree.elementtree.rst:29
 msgid "Tutorial"
@@ -60,31 +65,44 @@ msgid ""
 "short).  The goal is to demonstrate some of the building blocks and basic "
 "concepts of the module."
 msgstr ""
+"Das ist ein kurzes Tutorial zur Verwendung von :mod:`!xml.etree.ElementTree` "
+"(kurz ``ET``). Ziel ist es, einige Bausteine und Grundkonzepte des Moduls "
+"vorzustellen."
 
 #: ../../library/xml.etree.elementtree.rst:36
 msgid "XML tree and elements"
-msgstr ""
+msgstr "XML-Baum und Elemente"
 
 #: ../../library/xml.etree.elementtree.rst:38
 msgid ""
 "XML is an inherently hierarchical data format, and the most natural way to "
-"represent it is with a tree.  ``ET`` has two classes for this purpose "
-"- :class:`ElementTree` represents the whole XML document as a tree, "
-"and :class:`Element` represents a single node in this tree.  Interactions "
-"with the whole document (reading and writing to/from files) are usually done "
-"on the :class:`ElementTree` level.  Interactions with a single XML element "
-"and its sub-elements are done on the :class:`Element` level."
+"represent it is with a tree.  ``ET`` has two classes for this purpose - :"
+"class:`ElementTree` represents the whole XML document as a tree, and :class:"
+"`Element` represents a single node in this tree.  Interactions with the "
+"whole document (reading and writing to/from files) are usually done on the :"
+"class:`ElementTree` level.  Interactions with a single XML element and its "
+"sub-elements are done on the :class:`Element` level."
 msgstr ""
+"XML ist ein von Natur aus hierarchisches Datenformat, und die natürlichste "
+"Art, es darzustellen, ist ein Baum. ``ET`` hat dafür zwei Klassen: :class:"
+"`ElementTree` stellt das gesamte XML-Dokument als Baum dar, und :class:"
+"`Element` stellt einen einzelnen Knoten dieses Baums dar. Interaktionen mit "
+"dem ganzen Dokument (Lesen aus und Schreiben in Dateien) finden meist auf "
+"Ebene von :class:`ElementTree` statt. Interaktionen mit einem einzelnen XML-"
+"Element und seinen Unterelementen finden auf Ebene von :class:`Element` "
+"statt."
 
 #: ../../library/xml.etree.elementtree.rst:49
 msgid "Parsing XML"
-msgstr ""
+msgstr "XML parsen"
 
 #: ../../library/xml.etree.elementtree.rst:51
 msgid ""
 "We'll be using the fictive :file:`country_data.xml` XML document as the "
 "sample data for this section:"
 msgstr ""
+"Als Beispieldaten für diesen Abschnitt verwenden wir das fiktive XML-"
+"Dokument :file:`country_data.xml`:"
 
 #: ../../library/xml.etree.elementtree.rst:53
 msgid ""
@@ -112,10 +130,34 @@ msgid ""
 "    </country>\n"
 "</data>"
 msgstr ""
+"<?xml version=\"1.0\"?>\n"
+"<data>\n"
+"    <country name=\"Liechtenstein\">\n"
+"        <rank>1</rank>\n"
+"        <year>2008</year>\n"
+"        <gdppc>141100</gdppc>\n"
+"        <neighbor name=\"Austria\" direction=\"E\"/>\n"
+"        <neighbor name=\"Switzerland\" direction=\"W\"/>\n"
+"    </country>\n"
+"    <country name=\"Singapore\">\n"
+"        <rank>4</rank>\n"
+"        <year>2011</year>\n"
+"        <gdppc>59900</gdppc>\n"
+"        <neighbor name=\"Malaysia\" direction=\"N\"/>\n"
+"    </country>\n"
+"    <country name=\"Panama\">\n"
+"        <rank>68</rank>\n"
+"        <year>2011</year>\n"
+"        <gdppc>13600</gdppc>\n"
+"        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n"
+"        <neighbor name=\"Colombia\" direction=\"E\"/>\n"
+"    </country>\n"
+"</data>"
 
 #: ../../library/xml.etree.elementtree.rst:79
 msgid "We can import this data by reading from a file::"
 msgstr ""
+"Wir können diese Daten importieren, indem wir sie aus einer Datei lesen::"
 
 #: ../../library/xml.etree.elementtree.rst:81
 msgid ""
@@ -123,27 +165,36 @@ msgid ""
 "tree = ET.parse('country_data.xml')\n"
 "root = tree.getroot()"
 msgstr ""
+"import xml.etree.ElementTree as ET\n"
+"tree = ET.parse('country_data.xml')\n"
+"root = tree.getroot()"
 
 #: ../../library/xml.etree.elementtree.rst:85
 msgid "Or directly from a string::"
-msgstr ""
+msgstr "Oder direkt aus einem String::"
 
 #: ../../library/xml.etree.elementtree.rst:87
 msgid "root = ET.fromstring(country_data_as_string)"
-msgstr ""
+msgstr "root = ET.fromstring(country_data_as_string)"
 
 #: ../../library/xml.etree.elementtree.rst:89
 msgid ""
-":func:`fromstring` parses XML from a string directly into "
-"an :class:`Element`, which is the root element of the parsed tree.  Other "
-"parsing functions may create an :class:`ElementTree`.  Check the "
-"documentation to be sure."
+":func:`fromstring` parses XML from a string directly into an :class:"
+"`Element`, which is the root element of the parsed tree.  Other parsing "
+"functions may create an :class:`ElementTree`.  Check the documentation to be "
+"sure."
 msgstr ""
+":func:`fromstring` parst XML aus einem String direkt in ein :class:"
+"`Element`, das das Wurzelelement des geparsten Baums ist. Andere Parse-"
+"Funktionen erzeugen womöglich einen :class:`ElementTree`. Schau zur "
+"Sicherheit in die Dokumentation."
 
 #: ../../library/xml.etree.elementtree.rst:93
 msgid ""
 "As an :class:`Element`, ``root`` has a tag and a dictionary of attributes::"
 msgstr ""
+"Als :class:`Element` hat ``root`` einen Tag und ein Dictionary mit "
+"Attributen::"
 
 #: ../../library/xml.etree.elementtree.rst:95
 msgid ""
@@ -152,10 +203,14 @@ msgid ""
 ">>> root.attrib\n"
 "{}"
 msgstr ""
+">>> root.tag\n"
+"'data'\n"
+">>> root.attrib\n"
+"{}"
 
 #: ../../library/xml.etree.elementtree.rst:100
 msgid "It also has children nodes over which we can iterate::"
-msgstr ""
+msgstr "Außerdem hat es Kindknoten, über die wir iterieren können::"
 
 #: ../../library/xml.etree.elementtree.rst:102
 msgid ""
@@ -166,16 +221,26 @@ msgid ""
 "country {'name': 'Singapore'}\n"
 "country {'name': 'Panama'}"
 msgstr ""
+">>> for child in root:\n"
+"...     print(child.tag, child.attrib)\n"
+"...\n"
+"country {'name': 'Liechtenstein'}\n"
+"country {'name': 'Singapore'}\n"
+"country {'name': 'Panama'}"
 
 #: ../../library/xml.etree.elementtree.rst:109
 msgid "Children are nested, and we can access specific child nodes by index::"
 msgstr ""
+"Kinder sind verschachtelt, und wir können über einen Index auf bestimmte "
+"Kindknoten zugreifen::"
 
 #: ../../library/xml.etree.elementtree.rst:111
 msgid ""
 ">>> root[0][1].text\n"
 "'2008'"
 msgstr ""
+">>> root[0][1].text\n"
+"'2008'"
 
 #: ../../library/xml.etree.elementtree.rst:117
 msgid ""
@@ -188,21 +253,37 @@ msgid ""
 "passing a custom :class:`TreeBuilder` instance to the :class:`XMLParser` "
 "constructor."
 msgstr ""
+"Nicht alle Elemente der XML-Eingabe werden zu Elementen des geparsten Baums. "
+"Derzeit überspringt dieses Modul alle XML-Kommentare, "
+"Verarbeitungsanweisungen und Dokumenttyp-Deklarationen in der Eingabe. "
+"Bäume, die mit der API dieses Moduls aufgebaut statt aus XML-Text geparst "
+"wurden, können aber Kommentare und Verarbeitungsanweisungen enthalten. Diese "
+"werden bei der Erzeugung von XML-Ausgaben berücksichtigt. Auf eine "
+"Dokumenttyp-Deklaration lässt sich zugreifen, indem man dem Konstruktor von :"
+"class:`XMLParser` eine eigene :class:`TreeBuilder`-Instanz übergibt."
 
 #: ../../library/xml.etree.elementtree.rst:131
 msgid "Pull API for non-blocking parsing"
-msgstr ""
+msgstr "Pull-API für nicht blockierendes Parsen"
 
 #: ../../library/xml.etree.elementtree.rst:133
 msgid ""
 "Most parsing functions provided by this module require the whole document to "
-"be read at once before returning any result.  It is possible to use "
-"an :class:`XMLParser` and feed data into it incrementally, but it is a push "
-"API that calls methods on a callback target, which is too low-level and "
+"be read at once before returning any result.  It is possible to use an :"
+"class:`XMLParser` and feed data into it incrementally, but it is a push API "
+"that calls methods on a callback target, which is too low-level and "
 "inconvenient for most needs.  Sometimes what the user really wants is to be "
 "able to parse XML incrementally, without blocking operations, while enjoying "
 "the convenience of fully constructed :class:`Element` objects."
 msgstr ""
+"Die meisten Parse-Funktionen dieses Moduls verlangen, dass das gesamte "
+"Dokument auf einmal gelesen wird, bevor sie ein Ergebnis zurückgeben. Man "
+"kann einen :class:`XMLParser` verwenden und ihm Daten schrittweise zuführen, "
+"das ist aber eine Push-API, die Methoden auf einem Callback-Ziel aufruft, "
+"was für die meisten Zwecke zu niedrig angesiedelt und unbequem ist. Manchmal "
+"will der Benutzer eigentlich XML schrittweise parsen, ohne blockierende "
+"Operationen, und dabei trotzdem die Bequemlichkeit vollständig aufgebauter :"
+"class:`Element`-Objekte genießen."
 
 #: ../../library/xml.etree.elementtree.rst:141
 msgid ""
@@ -211,6 +292,11 @@ msgid ""
 "data incrementally with :meth:`XMLPullParser.feed` calls.  To get the parsed "
 "XML elements, call :meth:`XMLPullParser.read_events`.  Here is an example::"
 msgstr ""
+"Das mächtigste Werkzeug dafür ist :class:`XMLPullParser`. Er braucht keinen "
+"blockierenden Lesevorgang, um die XML-Daten zu erhalten, sondern wird "
+"schrittweise über Aufrufe von :meth:`XMLPullParser.feed` mit Daten versorgt. "
+"Um die geparsten XML-Elemente zu erhalten, rufe :meth:`XMLPullParser."
+"read_events` auf. Hier ein Beispiel::"
 
 #: ../../library/xml.etree.elementtree.rst:146
 msgid ""
@@ -226,6 +312,17 @@ msgid ""
 "end\n"
 "mytag text= sometext more text"
 msgstr ""
+">>> parser = ET.XMLPullParser(['start', 'end'])\n"
+">>> parser.feed('<mytag>sometext')\n"
+">>> list(parser.read_events())\n"
+"[('start', <Element 'mytag' at 0x7fa66db2be58>)]\n"
+">>> parser.feed(' more text</mytag>')\n"
+">>> for event, elem in parser.read_events():\n"
+"...     print(event)\n"
+"...     print(elem.tag, 'text=', elem.text)\n"
+"...\n"
+"end\n"
+"mytag text= sometext more text"
 
 #: ../../library/xml.etree.elementtree.rst:158
 msgid ""
@@ -233,6 +330,10 @@ msgid ""
 "where the XML data is being received from a socket or read incrementally "
 "from some storage device.  In such cases, blocking reads are unacceptable."
 msgstr ""
+"Der naheliegende Anwendungsfall sind Anwendungen, die nicht blockierend "
+"arbeiten und die XML-Daten von einem Socket empfangen oder schrittweise von "
+"einem Speichergerät lesen. In solchen Fällen sind blockierende Lesevorgänge "
+"inakzeptabel."
 
 #: ../../library/xml.etree.elementtree.rst:162
 msgid ""
@@ -241,6 +342,10 @@ msgid ""
 "reading XML data but would still like to have incremental parsing "
 "capabilities, take a look at :func:`iterparse`."
 msgstr ""
+"Weil er so flexibel ist, kann :class:`XMLPullParser` für einfachere "
+"Anwendungsfälle unbequem sein. Stört es dich nicht, dass deine Anwendung "
+"beim Lesen von XML-Daten blockiert, möchtest du aber trotzdem schrittweise "
+"parsen können, sieh dir :func:`iterparse` an."
 
 #: ../../library/xml.etree.elementtree.rst:167
 msgid ""
@@ -249,12 +354,19 @@ msgid ""
 "read.  To keep the memory usage low, get rid of the data which is not needed "
 "any more."
 msgstr ""
+"Beachte, dass beide Parser den Baum schrittweise aufbauen: Er wird nicht "
+"schrittweise freigegeben, daher bleibt jedes geparste Element erhalten, bis "
+"das gesamte Dokument gelesen ist. Um den Speicherverbrauch gering zu halten, "
+"entferne Daten, die nicht mehr gebraucht werden."
 
 #: ../../library/xml.etree.elementtree.rst:172
 msgid ""
 "If the processed elements are large, it is enough to clear them. This works "
 "wherever they are in the tree, but the emptied elements are left in it::"
 msgstr ""
+"Sind die verarbeiteten Elemente groß, genügt es, sie zu leeren. Das "
+"funktioniert unabhängig davon, wo sie im Baum stehen, die geleerten Elemente "
+"bleiben aber darin::"
 
 #: ../../library/xml.etree.elementtree.rst:176
 msgid ""
@@ -263,12 +375,17 @@ msgid ""
 "        process(elem)\n"
 "        elem.clear()"
 msgstr ""
+"for event, elem in ET.iterparse(source):\n"
+"    if elem.tag == 'record':\n"
+"        process(elem)\n"
+"        elem.clear()"
 
 #: ../../library/xml.etree.elementtree.rst:181
 msgid ""
 "If an element has a large number of children, remove the processed children "
 "from it::"
 msgstr ""
+"Hat ein Element sehr viele Kinder, entferne die verarbeiteten Kinder daraus::"
 
 #: ../../library/xml.etree.elementtree.rst:184
 msgid ""
@@ -279,6 +396,12 @@ msgid ""
 "        process(elem)\n"
 "        parent.remove(elem)"
 msgstr ""
+"for event, elem in ET.iterparse(source, events=('start', 'end')):\n"
+"    if event == 'start' and elem.tag == 'parent':\n"
+"        parent = elem\n"
+"    elif event == 'end' and elem.tag == 'child':\n"
+"        process(elem)\n"
+"        parent.remove(elem)"
 
 #: ../../library/xml.etree.elementtree.rst:191
 msgid ""
@@ -286,17 +409,24 @@ msgid ""
 "cases. If you do not need a tree at all, parse with :class:`XMLParser` and a "
 "custom target instead; it is not built then, and nothing has to be removed."
 msgstr ""
+"Diese Beispiele sind nicht allgemeingültig, sie geben nur eine Vorstellung "
+"für zwei häufige Fälle. Brauchst du überhaupt keinen Baum, parse stattdessen "
+"mit :class:`XMLParser` und einem eigenen Ziel. Dann wird er nicht aufgebaut, "
+"und es muss nichts entfernt werden."
 
 #: ../../library/xml.etree.elementtree.rst:197
 msgid ""
-"Where *immediate* feedback through events is wanted, calling "
-"method :meth:`XMLPullParser.flush` can help reduce delay; please make sure "
-"to study the related security notes."
+"Where *immediate* feedback through events is wanted, calling method :meth:"
+"`XMLPullParser.flush` can help reduce delay; please make sure to study the "
+"related security notes."
 msgstr ""
+"Ist *sofortige* Rückmeldung über Ereignisse gewünscht, kann der Aufruf der "
+"Methode :meth:`XMLPullParser.flush` helfen, Verzögerungen zu verringern. "
+"Lies dir dazu bitte die zugehörigen Sicherheitshinweise durch."
 
 #: ../../library/xml.etree.elementtree.rst:203
 msgid "Finding interesting elements"
-msgstr ""
+msgstr "Interessante Elemente finden"
 
 #: ../../library/xml.etree.elementtree.rst:205
 msgid ""
@@ -304,6 +434,9 @@ msgid ""
 "all the sub-tree below it (its children, their children, and so on).  For "
 "example, :meth:`Element.iter`::"
 msgstr ""
+":class:`Element` hat einige nützliche Methoden, mit denen sich rekursiv über "
+"den gesamten darunterliegenden Teilbaum iterieren lässt (seine Kinder, deren "
+"Kinder und so weiter). Zum Beispiel :meth:`Element.iter`::"
 
 #: ../../library/xml.etree.elementtree.rst:209
 msgid ""
@@ -316,6 +449,14 @@ msgid ""
 "{'name': 'Costa Rica', 'direction': 'W'}\n"
 "{'name': 'Colombia', 'direction': 'E'}"
 msgstr ""
+">>> for neighbor in root.iter('neighbor'):\n"
+"...     print(neighbor.attrib)\n"
+"...\n"
+"{'name': 'Austria', 'direction': 'E'}\n"
+"{'name': 'Switzerland', 'direction': 'W'}\n"
+"{'name': 'Malaysia', 'direction': 'N'}\n"
+"{'name': 'Costa Rica', 'direction': 'W'}\n"
+"{'name': 'Colombia', 'direction': 'E'}"
 
 #: ../../library/xml.etree.elementtree.rst:218
 msgid ""
@@ -324,6 +465,11 @@ msgid ""
 "child with a particular tag, and :attr:`Element.text` accesses the element's "
 "text content.  :meth:`Element.get` accesses the element's attributes::"
 msgstr ""
+":meth:`Element.findall` findet nur Elemente mit einem Tag, die direkte "
+"Kinder des aktuellen Elements sind. :meth:`Element.find` findet das *erste* "
+"Kind mit einem bestimmten Tag, und :attr:`Element.text` greift auf den "
+"Textinhalt des Elements zu. :meth:`Element.get` greift auf die Attribute des "
+"Elements zu::"
 
 #: ../../library/xml.etree.elementtree.rst:223
 msgid ""
@@ -336,22 +482,35 @@ msgid ""
 "Singapore 4\n"
 "Panama 68"
 msgstr ""
+">>> for country in root.findall('country'):\n"
+"...     rank = country.find('rank').text\n"
+"...     name = country.get('name')\n"
+"...     print(name, rank)\n"
+"...\n"
+"Liechtenstein 1\n"
+"Singapore 4\n"
+"Panama 68"
 
 #: ../../library/xml.etree.elementtree.rst:232
 msgid ""
 "More sophisticated specification of which elements to look for is possible "
 "by using :ref:`XPath <elementtree-xpath>`."
 msgstr ""
+"Genauer lässt sich mit :ref:`XPath <elementtree-xpath>` angeben, nach "
+"welchen Elementen gesucht werden soll."
 
 #: ../../library/xml.etree.elementtree.rst:236
 msgid "Modifying an XML File"
-msgstr ""
+msgstr "Eine XML-Datei ändern"
 
 #: ../../library/xml.etree.elementtree.rst:238
 msgid ""
 ":class:`ElementTree` provides a simple way to build XML documents and write "
 "them to files. The :meth:`ElementTree.write` method serves this purpose."
 msgstr ""
+":class:`ElementTree` bietet eine einfache Möglichkeit, XML-Dokumente "
+"aufzubauen und in Dateien zu schreiben. Dazu dient die Methode :meth:"
+"`ElementTree.write`."
 
 #: ../../library/xml.etree.elementtree.rst:241
 msgid ""
@@ -360,12 +519,18 @@ msgid ""
 "attributes (:meth:`Element.set` method), as well as adding new children (for "
 "example with :meth:`Element.append`)."
 msgstr ""
+"Ein einmal erzeugtes :class:`Element`-Objekt lässt sich bearbeiten, indem "
+"man seine Felder direkt ändert (etwa :attr:`Element.text`), Attribute "
+"hinzufügt und ändert (Methode :meth:`Element.set`) sowie neue Kinder "
+"hinzufügt (zum Beispiel mit :meth:`Element.append`)."
 
 #: ../../library/xml.etree.elementtree.rst:246
 msgid ""
 "Let's say we want to add one to each country's rank, and add an ``updated`` "
 "attribute to the rank element::"
 msgstr ""
+"Angenommen, wir wollen den Rang jedes Landes um eins erhöhen und dem Element "
+"rank ein Attribut ``updated`` hinzufügen::"
 
 #: ../../library/xml.etree.elementtree.rst:249
 msgid ""
@@ -376,11 +541,17 @@ msgid ""
 "...\n"
 ">>> tree.write('output.xml')"
 msgstr ""
+">>> for rank in root.iter('rank'):\n"
+"...     new_rank = int(rank.text) + 1\n"
+"...     rank.text = str(new_rank)\n"
+"...     rank.set('updated', 'yes')\n"
+"...\n"
+">>> tree.write('output.xml')"
 
 #: ../../library/xml.etree.elementtree.rst:256
 #: ../../library/xml.etree.elementtree.rst:300
 msgid "Our XML now looks like this:"
-msgstr ""
+msgstr "Unser XML sieht jetzt so aus:"
 
 #: ../../library/xml.etree.elementtree.rst:258
 msgid ""
@@ -408,12 +579,37 @@ msgid ""
 "    </country>\n"
 "</data>"
 msgstr ""
+"<?xml version=\"1.0\"?>\n"
+"<data>\n"
+"    <country name=\"Liechtenstein\">\n"
+"        <rank updated=\"yes\">2</rank>\n"
+"        <year>2008</year>\n"
+"        <gdppc>141100</gdppc>\n"
+"        <neighbor name=\"Austria\" direction=\"E\"/>\n"
+"        <neighbor name=\"Switzerland\" direction=\"W\"/>\n"
+"    </country>\n"
+"    <country name=\"Singapore\">\n"
+"        <rank updated=\"yes\">5</rank>\n"
+"        <year>2011</year>\n"
+"        <gdppc>59900</gdppc>\n"
+"        <neighbor name=\"Malaysia\" direction=\"N\"/>\n"
+"    </country>\n"
+"    <country name=\"Panama\">\n"
+"        <rank updated=\"yes\">69</rank>\n"
+"        <year>2011</year>\n"
+"        <gdppc>13600</gdppc>\n"
+"        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n"
+"        <neighbor name=\"Colombia\" direction=\"E\"/>\n"
+"    </country>\n"
+"</data>"
 
 #: ../../library/xml.etree.elementtree.rst:284
 msgid ""
 "We can remove elements using :meth:`Element.remove`.  Let's say we want to "
 "remove all countries with a rank higher than 50::"
 msgstr ""
+"Mit :meth:`Element.remove` können wir Elemente entfernen. Angenommen, wir "
+"wollen alle Länder mit einem Rang über 50 entfernen::"
 
 #: ../../library/xml.etree.elementtree.rst:287
 msgid ""
@@ -425,6 +621,13 @@ msgid ""
 "...\n"
 ">>> tree.write('output.xml')"
 msgstr ""
+">>> for country in root.findall('country'):\n"
+"...     # using root.findall() to avoid removal during traversal\n"
+"...     rank = int(country.find('rank').text)\n"
+"...     if rank > 50:\n"
+"...         root.remove(country)\n"
+"...\n"
+">>> tree.write('output.xml')"
 
 #: ../../library/xml.etree.elementtree.rst:295
 msgid ""
@@ -433,6 +636,11 @@ msgid ""
 "example first collects all matching elements with ``root.findall()``, and "
 "only then iterates over the list of matches."
 msgstr ""
+"Beachte, dass gleichzeitiges Ändern während des Iterierens zu Problemen "
+"führen kann, genau wie beim Iterieren über Python-Listen oder -Dictionaries "
+"und deren gleichzeitigem Ändern. Daher sammelt das Beispiel zuerst alle "
+"passenden Elemente mit ``root.findall()`` und iteriert erst dann über die "
+"Liste der Treffer."
 
 #: ../../library/xml.etree.elementtree.rst:302
 msgid ""
@@ -453,16 +661,34 @@ msgid ""
 "    </country>\n"
 "</data>"
 msgstr ""
+"<?xml version=\"1.0\"?>\n"
+"<data>\n"
+"    <country name=\"Liechtenstein\">\n"
+"        <rank updated=\"yes\">2</rank>\n"
+"        <year>2008</year>\n"
+"        <gdppc>141100</gdppc>\n"
+"        <neighbor name=\"Austria\" direction=\"E\"/>\n"
+"        <neighbor name=\"Switzerland\" direction=\"W\"/>\n"
+"    </country>\n"
+"    <country name=\"Singapore\">\n"
+"        <rank updated=\"yes\">5</rank>\n"
+"        <year>2011</year>\n"
+"        <gdppc>59900</gdppc>\n"
+"        <neighbor name=\"Malaysia\" direction=\"N\"/>\n"
+"    </country>\n"
+"</data>"
 
 #: ../../library/xml.etree.elementtree.rst:322
 msgid "Building XML documents"
-msgstr ""
+msgstr "XML-Dokumente aufbauen"
 
 #: ../../library/xml.etree.elementtree.rst:324
 msgid ""
 "The :func:`SubElement` function also provides a convenient way to create new "
 "sub-elements for a given element::"
 msgstr ""
+"Auch die Funktion :func:`SubElement` bietet eine bequeme Möglichkeit, neue "
+"Unterelemente für ein bestimmtes Element anzulegen::"
 
 #: ../../library/xml.etree.elementtree.rst:327
 msgid ""
@@ -473,26 +699,40 @@ msgid ""
 ">>> ET.dump(a)\n"
 "<a><b /><c><d /></c></a>"
 msgstr ""
+">>> a = ET.Element('a')\n"
+">>> b = ET.SubElement(a, 'b')\n"
+">>> c = ET.SubElement(a, 'c')\n"
+">>> d = ET.SubElement(c, 'd')\n"
+">>> ET.dump(a)\n"
+"<a><b /><c><d /></c></a>"
 
 #: ../../library/xml.etree.elementtree.rst:335
 msgid "Parsing XML with Namespaces"
-msgstr ""
+msgstr "XML mit Namensräumen parsen"
 
 #: ../../library/xml.etree.elementtree.rst:337
 msgid ""
 "If the XML input has `namespaces <https://en.wikipedia.org/wiki/"
-"XML_namespace>`__, tags and attributes with prefixes in the form "
-"``prefix:sometag`` get expanded to ``{uri}sometag`` where the *prefix* is "
-"replaced by the full *URI*. Also, if there is a `default namespace <https://"
-"www.w3.org/TR/xml-names/#defaulting>`__, that full URI gets prepended to all "
-"of the non-prefixed tags."
+"XML_namespace>`__, tags and attributes with prefixes in the form ``prefix:"
+"sometag`` get expanded to ``{uri}sometag`` where the *prefix* is replaced by "
+"the full *URI*. Also, if there is a `default namespace <https://www.w3.org/"
+"TR/xml-names/#defaulting>`__, that full URI gets prepended to all of the non-"
+"prefixed tags."
 msgstr ""
+"Hat die XML-Eingabe `Namensräume <https://en.wikipedia.org/wiki/"
+"XML_namespace>`__, werden Tags und Attribute mit Präfixen der Form ``prefix:"
+"sometag`` zu ``{uri}sometag`` erweitert, wobei *prefix* durch die "
+"vollständige *URI* ersetzt wird. Gibt es außerdem einen `Standard-Namensraum "
+"<https://www.w3.org/TR/xml-names/#defaulting>`__, wird diese vollständige "
+"URI allen Tags ohne Präfix vorangestellt."
 
 #: ../../library/xml.etree.elementtree.rst:345
 msgid ""
 "Here is an XML example that incorporates two namespaces, one with the prefix "
 "\"fictional\" and the other serving as the default namespace:"
 msgstr ""
+"Hier ein XML-Beispiel mit zwei Namensräumen, einem mit dem Präfix "
+"„fictional“ und einem als Standard-Namensraum:"
 
 #: ../../library/xml.etree.elementtree.rst:348
 msgid ""
@@ -512,13 +752,31 @@ msgid ""
 "    </actor>\n"
 "</actors>"
 msgstr ""
+"<?xml version=\"1.0\"?>\n"
+"<actors xmlns:fictional=\"http://characters.example.com\"\n"
+"        xmlns=\"http://people.example.com\">\n"
+"    <actor>\n"
+"        <name>John Cleese</name>\n"
+"        <fictional:character>Lancelot</fictional:character>\n"
+"        <fictional:character>Archie Leach</fictional:character>\n"
+"    </actor>\n"
+"    <actor>\n"
+"        <name>Eric Idle</name>\n"
+"        <fictional:character>Sir Robin</fictional:character>\n"
+"        <fictional:character>Gunther</fictional:character>\n"
+"        <fictional:character>Commander Clement</fictional:character>\n"
+"    </actor>\n"
+"</actors>"
 
 #: ../../library/xml.etree.elementtree.rst:366
 msgid ""
 "One way to search and explore this XML example is to manually add the URI to "
-"every tag or attribute in the xpath of a :meth:`~Element.find` "
-"or :meth:`~Element.findall`::"
+"every tag or attribute in the xpath of a :meth:`~Element.find` or :meth:"
+"`~Element.findall`::"
 msgstr ""
+"Eine Möglichkeit, dieses XML-Beispiel zu durchsuchen und zu erkunden, ist, "
+"jedem Tag oder Attribut im XPath eines :meth:`~Element.find` oder :meth:"
+"`~Element.findall` von Hand die URI hinzuzufügen::"
 
 #: ../../library/xml.etree.elementtree.rst:370
 msgid ""
@@ -529,12 +787,21 @@ msgid ""
 "    for char in actor.findall('{http://characters.example.com}character'):\n"
 "        print(' |-->', char.text)"
 msgstr ""
+"root = fromstring(xml_text)\n"
+"for actor in root.findall('{http://people.example.com}actor'):\n"
+"    name = actor.find('{http://people.example.com}name')\n"
+"    print(name.text)\n"
+"    for char in actor.findall('{http://characters.example.com}character'):\n"
+"        print(' |-->', char.text)"
 
 #: ../../library/xml.etree.elementtree.rst:377
 msgid ""
 "A better way to search the namespaced XML example is to create a dictionary "
 "with your own prefixes and use those in the search functions::"
 msgstr ""
+"Besser lässt sich das XML-Beispiel mit Namensräumen durchsuchen, indem man "
+"ein Dictionary mit eigenen Präfixen anlegt und diese in den Suchfunktionen "
+"verwendet::"
 
 #: ../../library/xml.etree.elementtree.rst:380
 msgid ""
@@ -547,10 +814,18 @@ msgid ""
 "    for char in actor.findall('role:character', ns):\n"
 "        print(' |-->', char.text)"
 msgstr ""
+"ns = {'real_person': 'http://people.example.com',\n"
+"      'role': 'http://characters.example.com'}\n"
+"\n"
+"for actor in root.findall('real_person:actor', ns):\n"
+"    name = actor.find('real_person:name', ns)\n"
+"    print(name.text)\n"
+"    for char in actor.findall('role:character', ns):\n"
+"        print(' |-->', char.text)"
 
 #: ../../library/xml.etree.elementtree.rst:389
 msgid "These two approaches both output::"
-msgstr ""
+msgstr "Beide Ansätze geben aus::"
 
 #: ../../library/xml.etree.elementtree.rst:391
 msgid ""
@@ -562,30 +837,44 @@ msgid ""
 " |--> Gunther\n"
 " |--> Commander Clement"
 msgstr ""
+"John Cleese\n"
+" |--> Lancelot\n"
+" |--> Archie Leach\n"
+"Eric Idle\n"
+" |--> Sir Robin\n"
+" |--> Gunther\n"
+" |--> Commander Clement"
 
 #: ../../library/xml.etree.elementtree.rst:403
 msgid "XPath support"
-msgstr ""
+msgstr "XPath-Unterstützung"
 
 #: ../../library/xml.etree.elementtree.rst:405
 msgid ""
-"This module provides limited support for `XPath expressions <https://"
-"www.w3.org/TR/xpath>`_ for locating elements in a tree.  The goal is to "
-"support a small subset of the abbreviated syntax; a full XPath engine is "
-"outside the scope of the module."
+"This module provides limited support for `XPath expressions <https://www.w3."
+"org/TR/xpath>`_ for locating elements in a tree.  The goal is to support a "
+"small subset of the abbreviated syntax; a full XPath engine is outside the "
+"scope of the module."
 msgstr ""
+"Dieses Modul bietet eingeschränkte Unterstützung für `XPath-Ausdrücke "
+"<https://www.w3.org/TR/xpath>`_, um Elemente in einem Baum zu finden. Ziel "
+"ist es, eine kleine Teilmenge der abgekürzten Syntax zu unterstützen. Eine "
+"vollständige XPath-Engine liegt außerhalb des Umfangs dieses Moduls."
 
 #: ../../library/xml.etree.elementtree.rst:411
 #: ../../library/xml.etree.elementtree.rst:813
 msgid "Example"
-msgstr ""
+msgstr "Beispiel"
 
 #: ../../library/xml.etree.elementtree.rst:413
 msgid ""
 "Here's an example that demonstrates some of the XPath capabilities of the "
-"module.  We'll be using the ``countrydata`` XML document from "
-"the :ref:`Parsing XML <elementtree-parsing-xml>` section::"
+"module.  We'll be using the ``countrydata`` XML document from the :ref:"
+"`Parsing XML <elementtree-parsing-xml>` section::"
 msgstr ""
+"Hier ein Beispiel, das einige XPath-Fähigkeiten des Moduls zeigt. Wir "
+"verwenden das XML-Dokument ``countrydata`` aus dem Abschnitt :ref:`XML "
+"parsen <elementtree-parsing-xml>`::"
 
 #: ../../library/xml.etree.elementtree.rst:417
 msgid ""
@@ -609,26 +898,49 @@ msgid ""
 "# All 'neighbor' nodes that are the second child of their parent\n"
 "root.findall(\".//neighbor[2]\")"
 msgstr ""
+"import xml.etree.ElementTree as ET\n"
+"\n"
+"root = ET.fromstring(countrydata)\n"
+"\n"
+"# Top-level elements\n"
+"root.findall(\".\")\n"
+"\n"
+"# All 'neighbor' grand-children of 'country' children of the top-level\n"
+"# elements\n"
+"root.findall(\"./country/neighbor\")\n"
+"\n"
+"# Nodes with name='Singapore' that have a 'year' child\n"
+"root.findall(\".//year/..[@name='Singapore']\")\n"
+"\n"
+"# 'year' nodes that are children of nodes with name='Singapore'\n"
+"root.findall(\".//*[@name='Singapore']/year\")\n"
+"\n"
+"# All 'neighbor' nodes that are the second child of their parent\n"
+"root.findall(\".//neighbor[2]\")"
 
 #: ../../library/xml.etree.elementtree.rst:437
 msgid ""
 "For XML with namespaces, use the usual qualified ``{namespace}tag`` "
 "notation::"
 msgstr ""
+"Bei XML mit Namensräumen verwende die übliche qualifizierte Notation "
+"``{namespace}tag``::"
 
 #: ../../library/xml.etree.elementtree.rst:439
 msgid ""
 "# All dublin-core \"title\" tags in the document\n"
 "root.findall(\".//{http://purl.org/dc/elements/1.1/}title\")"
 msgstr ""
+"# Alle Dublin-Core-Tags \"title\" im Dokument\n"
+"root.findall('.//{http://purl.org/dc/elements/1.1/}title')"
 
 #: ../../library/xml.etree.elementtree.rst:444
 msgid "Supported XPath syntax"
-msgstr ""
+msgstr "Unterstützte XPath-Syntax"
 
 #: ../../library/xml.etree.elementtree.rst:449
 msgid "Syntax"
-msgstr ""
+msgstr "Syntax"
 
 #: ../../library/xml.etree.elementtree.rst:449
 msgid "Meaning"
@@ -636,7 +948,7 @@ msgstr "Bedeutung"
 
 #: ../../library/xml.etree.elementtree.rst:451
 msgid "``tag``"
-msgstr ""
+msgstr "``tag``"
 
 #: ../../library/xml.etree.elementtree.rst:451
 msgid ""
@@ -647,132 +959,165 @@ msgid ""
 "``spam`` in any (or no) namespace, and ``{}*`` only selects tags that are "
 "not in a namespace."
 msgstr ""
+"Wählt alle Kindelemente mit dem angegebenen Tag aus. Zum Beispiel wählt "
+"``spam`` alle Kindelemente namens ``spam`` aus, und ``spam/egg`` wählt alle "
+"Enkelelemente namens ``egg`` in allen Kindern namens ``spam`` aus. "
+"``{namespace}*`` wählt alle Tags im angegebenen Namensraum aus, ``{*}spam`` "
+"wählt Tags namens ``spam`` in einem beliebigen (oder keinem) Namensraum aus, "
+"und ``{}*`` wählt nur Tags aus, die in keinem Namensraum liegen."
 
 #: ../../library/xml.etree.elementtree.rst:460
 msgid "Support for star-wildcards was added."
-msgstr ""
+msgstr "Unterstützung für Stern-Platzhalter hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:463
 msgid "``*``"
-msgstr ""
+msgstr "``*``"
 
 #: ../../library/xml.etree.elementtree.rst:463
 msgid ""
 "Selects all child elements, including comments and processing instructions.  "
 "For example, ``*/egg`` selects all grandchildren named ``egg``."
 msgstr ""
+"Wählt alle Kindelemente aus, einschließlich Kommentaren und "
+"Verarbeitungsanweisungen. Zum Beispiel wählt ``*/egg`` alle Enkelelemente "
+"namens ``egg`` aus."
 
 #: ../../library/xml.etree.elementtree.rst:467
 msgid "``.``"
-msgstr ""
+msgstr "``.``"
 
 #: ../../library/xml.etree.elementtree.rst:467
 msgid ""
 "Selects the current node.  This is mostly useful at the beginning of the "
 "path, to indicate that it's a relative path."
 msgstr ""
+"Wählt den aktuellen Knoten aus. Das ist vor allem am Anfang des Pfads "
+"nützlich, um anzuzeigen, dass es ein relativer Pfad ist."
 
 #: ../../library/xml.etree.elementtree.rst:471
 msgid "``//``"
-msgstr ""
+msgstr "``//``"
 
 #: ../../library/xml.etree.elementtree.rst:471
 msgid ""
 "Selects all subelements, on all levels beneath the current  element.  For "
 "example, ``.//egg`` selects all ``egg`` elements in the entire tree."
 msgstr ""
+"Wählt alle Unterelemente auf allen Ebenen unterhalb des aktuellen Elements "
+"aus. Zum Beispiel wählt ``.//egg`` alle ``egg``-Elemente im gesamten Baum "
+"aus."
 
 #: ../../library/xml.etree.elementtree.rst:475
 msgid "``..``"
-msgstr ""
+msgstr "``..``"
 
 #: ../../library/xml.etree.elementtree.rst:475
 msgid ""
 "Selects the parent element.  Returns ``None`` if the path attempts to reach "
 "the ancestors of the start element (the element ``find`` was called on)."
 msgstr ""
+"Wählt das Elternelement aus. Gibt ``None`` zurück, wenn der Pfad versucht, "
+"die Vorfahren des Startelements (des Elements, auf dem ``find`` aufgerufen "
+"wurde) zu erreichen."
 
 #: ../../library/xml.etree.elementtree.rst:479
 msgid "``[@attrib]``"
-msgstr ""
+msgstr "``[@attrib]``"
 
 #: ../../library/xml.etree.elementtree.rst:479
 msgid "Selects all elements that have the given attribute."
-msgstr ""
+msgstr "Wählt alle Elemente aus, die das angegebene Attribut haben."
 
 #: ../../library/xml.etree.elementtree.rst:481
 msgid "``[@attrib='value']``"
-msgstr ""
+msgstr "``[@attrib='value']``"
 
 #: ../../library/xml.etree.elementtree.rst:481
 msgid ""
 "Selects all elements for which the given attribute has the given value.  The "
 "value cannot contain quotes."
 msgstr ""
+"Wählt alle Elemente aus, bei denen das angegebene Attribut den angegebenen "
+"Wert hat. Der Wert darf keine Anführungszeichen enthalten."
 
 #: ../../library/xml.etree.elementtree.rst:485
 msgid "``[@attrib!='value']``"
-msgstr ""
+msgstr "``[@attrib!='value']``"
 
 #: ../../library/xml.etree.elementtree.rst:485
 msgid ""
 "Selects all elements for which the given attribute does not have the given "
 "value. The value cannot contain quotes."
 msgstr ""
+"Wählt alle Elemente aus, bei denen das angegebene Attribut nicht den "
+"angegebenen Wert hat. Der Wert darf keine Anführungszeichen enthalten."
 
 #: ../../library/xml.etree.elementtree.rst:491
 msgid "``[tag]``"
-msgstr ""
+msgstr "``[tag]``"
 
 #: ../../library/xml.etree.elementtree.rst:491
 msgid ""
 "Selects all elements that have a child named ``tag``.  Only immediate "
 "children are supported."
 msgstr ""
+"Wählt alle Elemente aus, die ein Kind namens ``tag`` haben. Nur direkte "
+"Kinder werden unterstützt."
 
 #: ../../library/xml.etree.elementtree.rst:494
 msgid "``[.='text']``"
-msgstr ""
+msgstr "``[.='text']``"
 
 #: ../../library/xml.etree.elementtree.rst:494
 msgid ""
 "Selects all elements whose complete text content, including descendants, "
 "equals the given ``text``."
 msgstr ""
+"Wählt alle Elemente aus, deren vollständiger Textinhalt einschließlich der "
+"Nachfahren gleich dem angegebenen ``text`` ist."
 
 #: ../../library/xml.etree.elementtree.rst:499
 msgid "``[.!='text']``"
-msgstr ""
+msgstr "``[.!='text']``"
 
 #: ../../library/xml.etree.elementtree.rst:499
 msgid ""
 "Selects all elements whose complete text content, including descendants, "
 "does not equal the given ``text``."
 msgstr ""
+"Wählt alle Elemente aus, deren vollständiger Textinhalt einschließlich der "
+"Nachfahren nicht gleich dem angegebenen ``text`` ist."
 
 #: ../../library/xml.etree.elementtree.rst:505
 msgid "``[tag='text']``"
-msgstr ""
+msgstr "``[tag='text']``"
 
 #: ../../library/xml.etree.elementtree.rst:505
 msgid ""
 "Selects all elements that have a child named ``tag`` whose complete text "
 "content, including descendants, equals the given ``text``."
 msgstr ""
+"Wählt alle Elemente aus, die ein Kind namens ``tag`` haben, dessen "
+"vollständiger Textinhalt einschließlich der Nachfahren gleich dem "
+"angegebenen ``text`` ist."
 
 #: ../../library/xml.etree.elementtree.rst:509
 msgid "``[tag!='text']``"
-msgstr ""
+msgstr "``[tag!='text']``"
 
 #: ../../library/xml.etree.elementtree.rst:509
 msgid ""
 "Selects all elements that have a child named ``tag`` whose complete text "
 "content, including descendants, does not equal the given ``text``."
 msgstr ""
+"Wählt alle Elemente aus, die ein Kind namens ``tag`` haben, dessen "
+"vollständiger Textinhalt einschließlich der Nachfahren nicht gleich dem "
+"angegebenen ``text`` ist."
 
 #: ../../library/xml.etree.elementtree.rst:515
 msgid "``[position]``"
-msgstr ""
+msgstr "``[position]``"
 
 #: ../../library/xml.etree.elementtree.rst:515
 msgid ""
@@ -781,6 +1126,10 @@ msgid ""
 "``last()`` (for the last position), or a position relative to the last "
 "position (e.g. ``last()-1``)."
 msgstr ""
+"Wählt alle Elemente aus, die an der angegebenen Position stehen. Die "
+"Position kann eine Ganzzahl sein (1 ist die erste Position), der Ausdruck "
+"``last()`` (für die letzte Position) oder eine Position relativ zur letzten "
+"Position (z. B. ``last()-1``)."
 
 #: ../../library/xml.etree.elementtree.rst:522
 msgid ""
@@ -788,11 +1137,14 @@ msgid ""
 "name, an asterisk, or another predicate.  ``position`` predicates must be "
 "preceded by a tag name."
 msgstr ""
+"Prädikaten (Ausdrücken in eckigen Klammern) muss ein Tag-Name, ein Stern "
+"oder ein anderes Prädikat vorangehen. ``position``-Prädikaten muss ein Tag-"
+"Name vorangehen."
 
 #: ../../library/xml.etree.elementtree.rst:527
 #: ../../library/xml.etree.elementtree.rst:866
 msgid "Reference"
-msgstr ""
+msgstr "Referenz"
 
 #: ../../library/xml.etree.elementtree.rst:532
 #: ../../library/xml.etree.elementtree.rst:871
@@ -802,6 +1154,7 @@ msgstr "Funktionen"
 #: ../../library/xml.etree.elementtree.rst:536
 msgid "`C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_ transformation function."
 msgstr ""
+"Transformationsfunktion `C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_."
 
 #: ../../library/xml.etree.elementtree.rst:538
 msgid ""
@@ -811,6 +1164,12 @@ msgid ""
 "representation.  The main restrictions regard the placement of namespace "
 "declarations, the ordering of attributes, and ignorable whitespace."
 msgstr ""
+"Kanonisierung ist eine Möglichkeit, XML-Ausgaben so zu normalisieren, dass "
+"Byte-für-Byte-Vergleiche und digitale Signaturen möglich sind. Sie "
+"verringert die Freiheiten von XML-Serialisierern und erzeugt stattdessen "
+"eine stärker eingeschränkte XML-Darstellung. Die wichtigsten Einschränkungen "
+"betreffen die Platzierung von Namensraum-Deklarationen, die Reihenfolge der "
+"Attribute und ignorierbaren Leerraum."
 
 #: ../../library/xml.etree.elementtree.rst:544
 msgid ""
@@ -820,10 +1179,16 @@ msgid ""
 "as a text string if not.  The output file receives text, not bytes.  It "
 "should therefore be opened in text mode with ``utf-8`` encoding."
 msgstr ""
+"Diese Funktion nimmt als Eingabe einen XML-Datenstring (*xml_data*) oder "
+"einen Dateipfad bzw. ein dateiähnliches Objekt (*from_file*), wandelt ihn in "
+"die kanonische Form um und schreibt sie über das (dateiähnliche) Objekt "
+"*out*, falls angegeben, oder gibt sie sonst als Textstring zurück. Die "
+"Ausgabedatei erhält Text, keine Bytes. Sie sollte daher im Textmodus mit der "
+"Kodierung ``utf-8`` geöffnet sein."
 
 #: ../../library/xml.etree.elementtree.rst:551
 msgid "Typical uses::"
-msgstr ""
+msgstr "Typische Verwendungen::"
 
 #: ../../library/xml.etree.elementtree.rst:553
 msgid ""
@@ -836,52 +1201,77 @@ msgid ""
 "with open(\"c14n_output.xml\", mode='w', encoding='utf-8') as out_file:\n"
 "    canonicalize(from_file=\"inputfile.xml\", out=out_file)"
 msgstr ""
+"xml_data = \"<root>...</root>\"\n"
+"print(canonicalize(xml_data))\n"
+"\n"
+"with open(\"c14n_output.xml\", mode='w', encoding='utf-8') as out_file:\n"
+"    canonicalize(xml_data, out=out_file)\n"
+"\n"
+"with open(\"c14n_output.xml\", mode='w', encoding='utf-8') as out_file:\n"
+"    canonicalize(from_file=\"inputfile.xml\", out=out_file)"
 
 #: ../../library/xml.etree.elementtree.rst:562
 msgid "The configuration *options* are as follows:"
-msgstr ""
+msgstr "Die Konfigurationsoptionen *options* sind:"
 
 #: ../../library/xml.etree.elementtree.rst:564
 msgid "*with_comments*: set to true to include comments (default: false)"
 msgstr ""
+"*with_comments*: auf wahr setzen, um Kommentare einzuschließen (Standard: "
+"falsch)"
 
 #: ../../library/xml.etree.elementtree.rst:565
 msgid ""
 "*strip_text*: set to true to strip whitespace before and after text content "
 "(default: false)"
 msgstr ""
+"*strip_text*: auf wahr setzen, um Leerraum vor und nach Textinhalt zu "
+"entfernen (Standard: falsch)"
 
 #: ../../library/xml.etree.elementtree.rst:567
 msgid ""
-"*rewrite_prefixes*: set to true to replace namespace prefixes by \"n{number}"
-"\" (default: false)"
+"*rewrite_prefixes*: set to true to replace namespace prefixes by "
+"\"n{number}\" (default: false)"
 msgstr ""
+"*rewrite_prefixes*: auf wahr setzen, um Namensraum-Präfixe durch „n{number}“ "
+"zu ersetzen (Standard: falsch)"
 
 #: ../../library/xml.etree.elementtree.rst:569
 msgid ""
 "*qname_aware_tags*: a set of qname aware tag names in which prefixes should "
 "be replaced in text content (default: empty)"
 msgstr ""
+"*qname_aware_tags*: eine Menge von qname-bewussten Tag-Namen, bei denen "
+"Präfixe im Textinhalt ersetzt werden sollen (Standard: leer)"
 
 #: ../../library/xml.etree.elementtree.rst:571
 msgid ""
 "*qname_aware_attrs*: a set of qname aware attribute names in which prefixes "
 "should be replaced in text content (default: empty)"
 msgstr ""
+"*qname_aware_attrs*: eine Menge von qname-bewussten Attributnamen, bei denen "
+"Präfixe im Textinhalt ersetzt werden sollen (Standard: leer)"
 
 #: ../../library/xml.etree.elementtree.rst:573
 msgid "*exclude_attrs*: a set of attribute names that should not be serialised"
 msgstr ""
+"*exclude_attrs*: eine Menge von Attributnamen, die nicht serialisiert werden "
+"sollen"
 
 #: ../../library/xml.etree.elementtree.rst:574
 msgid "*exclude_tags*: a set of tag names that should not be serialised"
 msgstr ""
+"*exclude_tags*: eine Menge von Tag-Namen, die nicht serialisiert werden "
+"sollen"
 
 #: ../../library/xml.etree.elementtree.rst:576
 msgid ""
 "In the option list above, \"a set\" refers to any collection or iterable of "
 "strings, no ordering is expected."
 msgstr ""
+"In der obigen Optionsliste bezeichnet „eine Menge“ eine beliebige Collection "
+"oder ein beliebiges Iterable von Strings, eine Reihenfolge wird nicht "
+"erwartet."
 
 #: ../../library/xml.etree.elementtree.rst:584
 msgid ""
@@ -890,44 +1280,62 @@ msgid ""
 "is a string containing the comment string. Returns an element instance "
 "representing a comment."
 msgstr ""
+"Factory für Kommentarelemente. Diese Factory-Funktion erzeugt ein besonderes "
+"Element, das vom Standard-Serialisierer als XML-Kommentar serialisiert wird. "
+"*text* ist ein String mit dem Kommentartext. Gibt eine Elementinstanz "
+"zurück, die einen Kommentar darstellt."
 
 #: ../../library/xml.etree.elementtree.rst:589
 msgid ""
 "Note that :class:`XMLParser` skips over comments in the input instead of "
 "creating comment objects for them. An :class:`ElementTree` will only contain "
-"comment nodes if they have been inserted into to the tree using one of "
-"the :class:`Element` methods."
+"comment nodes if they have been inserted into to the tree using one of the :"
+"class:`Element` methods."
 msgstr ""
+"Beachte, dass :class:`XMLParser` Kommentare in der Eingabe überspringt, "
+"statt Kommentarobjekte für sie anzulegen. Ein :class:`ElementTree` enthält "
+"nur dann Kommentarknoten, wenn sie mit einer der Methoden von :class:"
+"`Element` in den Baum eingefügt wurden."
 
 #: ../../library/xml.etree.elementtree.rst:596
 msgid ""
 "Writes an element tree or element structure to sys.stdout.  This function "
 "should be used for debugging only."
 msgstr ""
+"Schreibt einen Elementbaum oder eine Elementstruktur nach sys.stdout. Diese "
+"Funktion sollte nur zum Debuggen verwendet werden."
 
 #: ../../library/xml.etree.elementtree.rst:599
 msgid ""
 "The exact output format is implementation dependent.  In this version, it's "
 "written as an ordinary XML file."
 msgstr ""
+"Das genaue Ausgabeformat hängt von der Implementierung ab. In dieser Version "
+"wird es als normale XML-Datei geschrieben."
 
 #: ../../library/xml.etree.elementtree.rst:602
 msgid "*elem* is an element tree or an individual element."
-msgstr ""
+msgstr "*elem* ist ein Elementbaum oder ein einzelnes Element."
 
 #: ../../library/xml.etree.elementtree.rst:604
 msgid ""
 "The :func:`dump` function now preserves the attribute order specified by the "
 "user."
 msgstr ""
+"Die Funktion :func:`dump` behält jetzt die vom Benutzer angegebene "
+"Reihenfolge der Attribute bei."
 
 #: ../../library/xml.etree.elementtree.rst:611
 msgid ""
 "Parses an XML section from a string constant.  Same as :func:`XML`.  *text* "
 "is a string containing XML data.  *parser* is an optional parser instance. "
-"If not given, the standard :class:`XMLParser` parser is used. Returns "
-"an :class:`Element` instance."
+"If not given, the standard :class:`XMLParser` parser is used. Returns an :"
+"class:`Element` instance."
 msgstr ""
+"Parst einen XML-Abschnitt aus einer String-Konstante. Wie :func:`XML`. "
+"*text* ist ein String mit XML-Daten. *parser* ist eine optionale Parser-"
+"Instanz. Wird sie nicht angegeben, wird der Standard-Parser :class:"
+"`XMLParser` verwendet. Gibt eine :class:`Element`-Instanz zurück."
 
 #: ../../library/xml.etree.elementtree.rst:619
 msgid ""
@@ -936,6 +1344,11 @@ msgid ""
 "optional parser instance.  If not given, the standard :class:`XMLParser` "
 "parser is used.  Returns an :class:`Element` instance."
 msgstr ""
+"Parst ein XML-Dokument aus einer Folge von String-Fragmenten. *sequence* ist "
+"eine Liste oder eine andere Sequenz mit XML-Datenfragmenten. *parser* ist "
+"eine optionale Parser-Instanz. Wird sie nicht angegeben, wird der Standard-"
+"Parser :class:`XMLParser` verwendet. Gibt eine :class:`Element`-Instanz "
+"zurück."
 
 #: ../../library/xml.etree.elementtree.rst:629
 msgid ""
@@ -946,12 +1359,20 @@ msgid ""
 "partial subtrees inside of an already indented tree, pass the initial "
 "indentation level as *level*."
 msgstr ""
+"Fügt dem Teilbaum Leerraum hinzu, um den Baum optisch einzurücken. Damit "
+"lässt sich schön formatierte XML-Ausgabe erzeugen. *tree* kann ein Element "
+"oder ein ElementTree sein. *space* ist der Leerraum-String, der für jede "
+"Einrückungsebene eingefügt wird, standardmäßig zwei Leerzeichen. Um "
+"Teilbäume innerhalb eines bereits eingerückten Baums einzurücken, übergib "
+"die anfängliche Einrückungsebene als *level*."
 
 #: ../../library/xml.etree.elementtree.rst:641
 msgid ""
 "Check if an object appears to be a valid element object.  *element* is an "
 "element instance.  Return ``True`` if this is an element object."
 msgstr ""
+"Prüft, ob ein Objekt ein gültiges Elementobjekt zu sein scheint. *element* "
+"ist eine Elementinstanz. Gibt ``True`` zurück, wenn es ein Elementobjekt ist."
 
 #: ../../library/xml.etree.elementtree.rst:647
 msgid ""
@@ -964,12 +1385,28 @@ msgid ""
 "omitted, only ``\"end\"`` events are reported. *parser* is an optional "
 "parser instance. If not given, the standard :class:`XMLParser` parser is "
 "used. *parser* must be an instance of :class:`XMLParser` or its subclass and "
-"can only use the default :class:`TreeBuilder` as a target. Returns "
-"an :term:`iterator` providing ``(event, elem)`` pairs; it has a ``root`` "
-"attribute that references the root element of the resulting XML tree once "
-"*source* is fully read. The iterator has the :meth:`!close` method that "
-"closes the internal file object if *source* is a filename."
+"can only use the default :class:`TreeBuilder` as a target. Returns an :term:"
+"`iterator` providing ``(event, elem)`` pairs; it has a ``root`` attribute "
+"that references the root element of the resulting XML tree once *source* is "
+"fully read. The iterator has the :meth:`!close` method that closes the "
+"internal file object if *source* is a filename."
 msgstr ""
+"Parst einen XML-Abschnitt schrittweise in einen Elementbaum und meldet dem "
+"Benutzer, was passiert. *source* ist ein Dateiname oder ein :term:"
+"`Dateiobjekt <file object>` mit XML-Daten. *events* ist eine Sequenz der zu "
+"meldenden Ereignisse. Unterstützt werden die Strings ``\"start\"``, "
+"``\"end\"``, ``\"comment\"``, ``\"pi\"``, ``\"start-ns\"`` und ``\"end-"
+"ns\"`` (die „ns“-Ereignisse liefern ausführliche Informationen zu "
+"Namensräumen). Wird *events* weggelassen, werden nur ``\"end\"``-Ereignisse "
+"gemeldet. *parser* ist eine optionale Parser-Instanz. Wird sie nicht "
+"angegeben, wird der Standard-Parser :class:`XMLParser` verwendet. *parser* "
+"muss eine Instanz von :class:`XMLParser` oder einer Unterklasse davon sein "
+"und kann nur den Standard-:class:`TreeBuilder` als Ziel verwenden. Gibt "
+"einen :term:`Iterator <iterator>` zurück, der Paare ``(event, elem)`` "
+"liefert. Er hat ein Attribut ``root``, das auf das Wurzelelement des "
+"entstehenden XML-Baums verweist, sobald *source* vollständig gelesen ist. "
+"Der Iterator hat die Methode :meth:`!close`, die das interne Dateiobjekt "
+"schließt, wenn *source* ein Dateiname ist."
 
 #: ../../library/xml.etree.elementtree.rst:664
 msgid ""
@@ -978,13 +1415,22 @@ msgid ""
 "for applications where blocking reads can't be made.  For fully non-blocking "
 "parsing, see :class:`XMLPullParser`."
 msgstr ""
+"Beachte, dass :func:`iterparse` den Baum zwar schrittweise aufbaut, aber "
+"blockierende Lesevorgänge auf *source* (oder der dadurch benannten Datei) "
+"ausführt. Daher ist es für Anwendungen ungeeignet, in denen keine "
+"blockierenden Lesevorgänge möglich sind. Für vollständig nicht blockierendes "
+"Parsen siehe :class:`XMLPullParser`."
 
 #: ../../library/xml.etree.elementtree.rst:669
 msgid ""
 "The tree is only built incrementally, it is not freed incrementally: every "
-"parsed element is kept until the whole document is read. "
-"See :ref:`elementtree-pull-parsing` for how to keep the memory usage low."
+"parsed element is kept until the whole document is read. See :ref:"
+"`elementtree-pull-parsing` for how to keep the memory usage low."
 msgstr ""
+"Der Baum wird nur schrittweise aufgebaut, nicht schrittweise freigegeben: "
+"Jedes geparste Element bleibt erhalten, bis das gesamte Dokument gelesen "
+"ist. Wie sich der Speicherverbrauch gering halten lässt, steht unter :ref:"
+"`elementtree-pull-parsing`."
 
 #: ../../library/xml.etree.elementtree.rst:675
 msgid ""
@@ -994,32 +1440,43 @@ msgid ""
 "point.  The same applies to the element children; they may or may not be "
 "present."
 msgstr ""
+":func:`iterparse` garantiert nur, dass es beim Auslösen eines „start“-"
+"Ereignisses das Zeichen „>“ eines Start-Tags gesehen hat. Die Attribute sind "
+"also definiert, der Inhalt der Attribute text und tail ist zu diesem "
+"Zeitpunkt aber undefiniert. Dasselbe gilt für die Kindelemente: Sie können "
+"vorhanden sein oder nicht."
 
 #: ../../library/xml.etree.elementtree.rst:681
 #: ../../library/xml.etree.elementtree.rst:1563
 msgid "If you need a fully populated element, look for \"end\" events instead."
 msgstr ""
+"Brauchst du ein vollständig befülltes Element, achte stattdessen auf „end“-"
+"Ereignisse."
 
 #: ../../library/xml.etree.elementtree.rst:683
 msgid "The *parser* argument."
-msgstr ""
+msgstr "Das Argument *parser*."
 
 #: ../../library/xml.etree.elementtree.rst:686
 #: ../../library/xml.etree.elementtree.rst:1567
 msgid "The ``comment`` and ``pi`` events were added."
-msgstr ""
+msgstr "Die Ereignisse ``comment`` und ``pi`` wurden hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:689
 msgid "Added the :meth:`!close` method."
-msgstr ""
+msgstr "Methode :meth:`!close` hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:695
 msgid ""
 "Parses an XML section into an element tree.  *source* is a filename or file "
 "object containing XML data.  *parser* is an optional parser instance.  If "
-"not given, the standard :class:`XMLParser` parser is used.  Returns "
-"an :class:`ElementTree` instance."
+"not given, the standard :class:`XMLParser` parser is used.  Returns an :"
+"class:`ElementTree` instance."
 msgstr ""
+"Parst einen XML-Abschnitt in einen Elementbaum. *source* ist ein Dateiname "
+"oder ein Dateiobjekt mit XML-Daten. *parser* ist eine optionale Parser-"
+"Instanz. Wird sie nicht angegeben, wird der Standard-Parser :class:"
+"`XMLParser` verwendet. Gibt eine :class:`ElementTree`-Instanz zurück."
 
 #: ../../library/xml.etree.elementtree.rst:703
 msgid ""
@@ -1028,6 +1485,11 @@ msgid ""
 "containing the PI target.  *text* is a string containing the PI contents, if "
 "given.  Returns an element instance, representing a processing instruction."
 msgstr ""
+"Factory für PI-Elemente. Diese Factory-Funktion erzeugt ein besonderes "
+"Element, das als XML-Verarbeitungsanweisung serialisiert wird. *target* ist "
+"ein String mit dem PI-Ziel. *text* ist ein String mit dem Inhalt der PI, "
+"falls angegeben. Gibt eine Elementinstanz zurück, die eine "
+"Verarbeitungsanweisung darstellt."
 
 #: ../../library/xml.etree.elementtree.rst:708
 msgid ""
@@ -1036,6 +1498,10 @@ msgid ""
 "contain processing instruction nodes if they have been inserted into to the "
 "tree using one of the :class:`Element` methods."
 msgstr ""
+"Beachte, dass :class:`XMLParser` Verarbeitungsanweisungen in der Eingabe "
+"überspringt, statt PI-Objekte für sie anzulegen. Ein :class:`ElementTree` "
+"enthält nur dann Knoten mit Verarbeitungsanweisungen, wenn sie mit einer der "
+"Methoden von :class:`Element` in den Baum eingefügt wurden."
 
 #: ../../library/xml.etree.elementtree.rst:716
 msgid ""
@@ -1045,12 +1511,19 @@ msgid ""
 "attributes in this namespace will be serialized with the given prefix, if at "
 "all possible."
 msgstr ""
+"Registriert ein Namensraum-Präfix. Die Registrierung ist global, und jede "
+"vorhandene Zuordnung für das angegebene Präfix oder die Namensraum-URI wird "
+"entfernt. *prefix* ist ein Namensraum-Präfix. *uri* ist eine Namensraum-URI. "
+"Tags und Attribute in diesem Namensraum werden nach Möglichkeit mit dem "
+"angegebenen Präfix serialisiert."
 
 #: ../../library/xml.etree.elementtree.rst:727
 msgid ""
 "Subelement factory.  This function creates an element instance, and appends "
 "it to an existing element."
 msgstr ""
+"Factory für Unterelemente. Diese Funktion erzeugt eine Elementinstanz und "
+"hängt sie an ein vorhandenes Element an."
 
 #: ../../library/xml.etree.elementtree.rst:730
 msgid ""
@@ -1059,6 +1532,10 @@ msgid ""
 "additional attributes, given as keyword arguments.  Returns an element "
 "instance."
 msgstr ""
+"*parent* ist das Elternelement. *tag* ist der Name des Unterelements. "
+"*attrib* ist ein optionales Dictionary mit Elementattributen. *extra* "
+"enthält zusätzliche Attribute als Schlüsselwortargumente. Gibt eine "
+"Elementinstanz zurück."
 
 #: ../../library/xml.etree.elementtree.rst:740
 msgid ""
@@ -1071,23 +1548,34 @@ msgid ""
 "*short_empty_elements* has the same meaning as in :meth:`ElementTree.write`. "
 "Returns an (optionally) encoded string containing the XML data."
 msgstr ""
+"Erzeugt eine String-Darstellung eines XML-Elements einschließlich aller "
+"Unterelemente. *element* ist eine :class:`Element`-Instanz. *encoding* [1]_ "
+"ist die Ausgabekodierung (Standard ist US-ASCII). Verwende "
+"``encoding=\"unicode\"``, um einen Unicode-String zu erzeugen (sonst wird "
+"ein Bytestring erzeugt). *method* ist ``\"xml\"``, ``\"html\"`` oder "
+"``\"text\"`` (Standard ist ``\"xml\"``). *xml_declaration*, "
+"*default_namespace* und *short_empty_elements* haben dieselbe Bedeutung wie "
+"bei :meth:`ElementTree.write`. Gibt einen (optional kodierten) String mit "
+"den XML-Daten zurück."
 
 #: ../../library/xml.etree.elementtree.rst:749
 #: ../../library/xml.etree.elementtree.rst:776
 #: ../../library/xml.etree.elementtree.rst:1239
 msgid "Added the *short_empty_elements* parameter."
-msgstr ""
+msgstr "Der Parameter *short_empty_elements* wurde hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:752
 #: ../../library/xml.etree.elementtree.rst:779
 msgid "Added the *xml_declaration* and *default_namespace* parameters."
-msgstr ""
+msgstr "Parameter *xml_declaration* und *default_namespace* hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:755
 msgid ""
 "The :func:`tostring` function now preserves the attribute order specified by "
 "the user."
 msgstr ""
+"Die Funktion :func:`tostring` behält jetzt die vom Benutzer angegebene "
+"Reihenfolge der Attribute bei."
 
 #: ../../library/xml.etree.elementtree.rst:764
 msgid ""
@@ -1099,45 +1587,70 @@ msgid ""
 "``\"xml\"``). *xml_declaration*, *default_namespace* and "
 "*short_empty_elements* has the same meaning as in :meth:`ElementTree.write`. "
 "Returns a list of (optionally) encoded strings containing the XML data. It "
-"does not guarantee any specific sequence, except that "
-"``b\"\".join(tostringlist(element)) == tostring(element)``."
+"does not guarantee any specific sequence, except that ``b\"\"."
+"join(tostringlist(element)) == tostring(element)``."
 msgstr ""
+"Erzeugt eine String-Darstellung eines XML-Elements einschließlich aller "
+"Unterelemente. *element* ist eine :class:`Element`-Instanz. *encoding* [1]_ "
+"ist die Ausgabekodierung (Standard ist US-ASCII). Verwende "
+"``encoding=\"unicode\"``, um einen Unicode-String zu erzeugen (sonst wird "
+"ein Bytestring erzeugt). *method* ist ``\"xml\"``, ``\"html\"`` oder "
+"``\"text\"`` (Standard ist ``\"xml\"``). *xml_declaration*, "
+"*default_namespace* und *short_empty_elements* haben dieselbe Bedeutung wie "
+"bei :meth:`ElementTree.write`. Gibt eine Liste von (optional kodierten) "
+"Strings mit den XML-Daten zurück. Eine bestimmte Folge ist nicht garantiert, "
+"außer dass ``b\"\".join(tostringlist(element)) == tostring(element)`` gilt."
 
 #: ../../library/xml.etree.elementtree.rst:782
 msgid ""
 "The :func:`tostringlist` function now preserves the attribute order "
 "specified by the user."
 msgstr ""
+"Die Funktion :func:`tostringlist` behält jetzt die vom Benutzer angegebene "
+"Reihenfolge der Attribute bei."
 
 #: ../../library/xml.etree.elementtree.rst:789
 msgid ""
 "Parses an XML section from a string constant.  This function can be used to "
 "embed \"XML literals\" in Python code.  *text* is a string containing XML "
-"data.  *parser* is an optional parser instance.  If not given, the "
-"standard :class:`XMLParser` parser is used.  Returns an :class:`Element` "
-"instance."
+"data.  *parser* is an optional parser instance.  If not given, the standard :"
+"class:`XMLParser` parser is used.  Returns an :class:`Element` instance."
 msgstr ""
+"Parst einen XML-Abschnitt aus einer String-Konstante. Mit dieser Funktion "
+"lassen sich „XML-Literale“ in Python-Code einbetten. *text* ist ein String "
+"mit XML-Daten. *parser* ist eine optionale Parser-Instanz. Wird sie nicht "
+"angegeben, wird der Standard-Parser :class:`XMLParser` verwendet. Gibt eine :"
+"class:`Element`-Instanz zurück."
 
 #: ../../library/xml.etree.elementtree.rst:797
 msgid ""
 "Parses an XML section from a string constant, and also returns a dictionary "
 "which maps from element id:s to elements.  *text* is a string containing XML "
-"data.  *parser* is an optional parser instance.  If not given, the "
-"standard :class:`XMLParser` parser is used.  Returns a tuple containing "
-"an :class:`Element` instance and a dictionary."
+"data.  *parser* is an optional parser instance.  If not given, the standard :"
+"class:`XMLParser` parser is used.  Returns a tuple containing an :class:"
+"`Element` instance and a dictionary."
 msgstr ""
+"Parst einen XML-Abschnitt aus einer String-Konstante und gibt außerdem ein "
+"Dictionary zurück, das Element-IDs auf Elemente abbildet. *text* ist ein "
+"String mit XML-Daten. *parser* ist eine optionale Parser-Instanz. Wird sie "
+"nicht angegeben, wird der Standard-Parser :class:`XMLParser` verwendet. Gibt "
+"ein Tupel mit einer :class:`Element`-Instanz und einem Dictionary zurück."
 
 #: ../../library/xml.etree.elementtree.rst:807
 msgid "XInclude support"
-msgstr ""
+msgstr "XInclude-Unterstützung"
 
 #: ../../library/xml.etree.elementtree.rst:809
 msgid ""
-"This module provides limited support for `XInclude directives <https://"
-"www.w3.org/TR/xinclude/>`_, via the :mod:`xml.etree.ElementInclude` helper "
+"This module provides limited support for `XInclude directives <https://www."
+"w3.org/TR/xinclude/>`_, via the :mod:`xml.etree.ElementInclude` helper "
 "module.  This module can be used to insert subtrees and text strings into "
 "element trees, based on information in the tree."
 msgstr ""
+"Dieses Modul bietet über das Hilfsmodul :mod:`xml.etree.ElementInclude` "
+"eingeschränkte Unterstützung für `XInclude-Direktiven <https://www.w3.org/TR/"
+"xinclude/>`_. Mit diesem Modul lassen sich anhand von Informationen im Baum "
+"Teilbäume und Textstrings in Elementbäume einfügen."
 
 #: ../../library/xml.etree.elementtree.rst:815
 msgid ""
@@ -1146,6 +1659,10 @@ msgid ""
 "XInclude}include`` element and set the **parse** attribute to ``\"xml\"``, "
 "and use the **href** attribute to specify the document to include."
 msgstr ""
+"Hier ein Beispiel, das die Verwendung des XInclude-Moduls zeigt. Um ein XML-"
+"Dokument in das aktuelle Dokument einzufügen, verwende das Element ``{http://"
+"www.w3.org/2001/XInclude}include``, setze das Attribut **parse** auf "
+"``\"xml\"`` und gib das einzufügende Dokument im Attribut **href** an."
 
 #: ../../library/xml.etree.elementtree.rst:817
 msgid ""
@@ -1154,6 +1671,10 @@ msgid ""
 "  <xi:include href=\"source.xml\" parse=\"xml\" />\n"
 "</document>"
 msgstr ""
+"<?xml version=\"1.0\"?>\n"
+"<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n"
+"  <xi:include href=\"source.xml\" parse=\"xml\" />\n"
+"</document>"
 
 #: ../../library/xml.etree.elementtree.rst:824
 msgid ""
@@ -1161,12 +1682,17 @@ msgid ""
 "custom loaders to override this behaviour. Also note that the standard "
 "helper does not support XPointer syntax."
 msgstr ""
+"Standardmäßig wird das Attribut **href** als Dateiname behandelt. Mit "
+"eigenen Loadern lässt sich dieses Verhalten überschreiben. Beachte außerdem, "
+"dass das Standard-Hilfsmittel keine XPointer-Syntax unterstützt."
 
 #: ../../library/xml.etree.elementtree.rst:826
 msgid ""
-"To process this file, load it as usual, and pass the root element to "
-"the :mod:`xml.etree.ElementInclude` module:"
+"To process this file, load it as usual, and pass the root element to the :"
+"mod:`xml.etree.ElementInclude` module:"
 msgstr ""
+"Um diese Datei zu verarbeiten, lade sie wie üblich und übergib das "
+"Wurzelelement an das Modul :mod:`xml.etree.ElementInclude`:"
 
 #: ../../library/xml.etree.elementtree.rst:829
 msgid ""
@@ -1177,6 +1703,12 @@ msgid ""
 "\n"
 "ElementInclude.include(root)"
 msgstr ""
+"from xml.etree import ElementTree, ElementInclude\n"
+"\n"
+"tree = ElementTree.parse(\"document.xml\")\n"
+"root = tree.getroot()\n"
+"\n"
+"ElementInclude.include(root)"
 
 #: ../../library/xml.etree.elementtree.rst:838
 msgid ""
@@ -1184,6 +1716,9 @@ msgid ""
 "include`` element with the root element from the **source.xml** document. "
 "The result might look something like this:"
 msgstr ""
+"Das Modul ElementInclude ersetzt das Element ``{http://www.w3.org/2001/"
+"XInclude}include`` durch das Wurzelelement des Dokuments **source.xml**. Das "
+"Ergebnis könnte etwa so aussehen:"
 
 #: ../../library/xml.etree.elementtree.rst:840
 msgid ""
@@ -1191,18 +1726,25 @@ msgid ""
 "  <para>This is a paragraph.</para>\n"
 "</document>"
 msgstr ""
+"<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n"
+"  <para>This is a paragraph.</para>\n"
+"</document>"
 
 #: ../../library/xml.etree.elementtree.rst:846
 msgid ""
 "If the **parse** attribute is omitted, it defaults to \"xml\". The href "
 "attribute is required."
 msgstr ""
+"Wird das Attribut **parse** weggelassen, ist der Standard „xml“. Das "
+"Attribut href ist erforderlich."
 
 #: ../../library/xml.etree.elementtree.rst:848
 msgid ""
 "To include a text document, use the ``{http://www.w3.org/2001/XInclude}"
 "include`` element, and set the **parse** attribute to \"text\":"
 msgstr ""
+"Um ein Textdokument einzufügen, verwende das Element ``{http://www.w3."
+"org/2001/XInclude}include`` und setze das Attribut **parse** auf „text“:"
 
 #: ../../library/xml.etree.elementtree.rst:850
 msgid ""
@@ -1211,10 +1753,14 @@ msgid ""
 "  Copyright (c) <xi:include href=\"year.txt\" parse=\"text\" />.\n"
 "</document>"
 msgstr ""
+"<?xml version=\"1.0\"?>\n"
+"<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n"
+"  Copyright (c) <xi:include href=\"year.txt\" parse=\"text\" />.\n"
+"</document>"
 
 #: ../../library/xml.etree.elementtree.rst:857
 msgid "The result might look something like:"
-msgstr ""
+msgstr "Das Ergebnis könnte etwa so aussehen:"
 
 #: ../../library/xml.etree.elementtree.rst:859
 msgid ""
@@ -1222,6 +1768,9 @@ msgid ""
 "  Copyright (c) 2003.\n"
 "</document>"
 msgstr ""
+"<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n"
+"  Copyright (c) 2003.\n"
+"</document>"
 
 #: ../../library/xml.etree.elementtree.rst:877
 msgid ""
@@ -1233,6 +1782,14 @@ msgid ""
 "mode is ``\"text\"``, this is a string. If the loader fails, it can return "
 "``None`` or raise an exception."
 msgstr ""
+"Standard-Loader. Dieser Standard-Loader liest eine eingefügte Ressource von "
+"der Festplatte. *href* ist eine URL. *parse* ist der Parse-Modus, entweder "
+"„xml“ oder „text“. *encoding* ist eine optionale Textkodierung. Wird sie "
+"nicht angegeben, ist die Kodierung ``utf-8``. Gibt die erweiterte Ressource "
+"zurück. Ist der Parse-Modus ``\"xml\"``, ist das eine :class:`~xml.etree."
+"ElementTree.Element`-Instanz. Ist der Parse-Modus ``\"text\"``, ist das ein "
+"String. Schlägt der Loader fehl, kann er ``None`` zurückgeben oder eine "
+"Ausnahme auslösen."
 
 #: ../../library/xml.etree.elementtree.rst:888
 msgid ""
@@ -1246,20 +1803,34 @@ msgid ""
 "the maximum number of recursive inclusions.  Limited to reduce the risk of "
 "malicious content explosion. Pass ``None`` to disable the limitation."
 msgstr ""
+"Diese Funktion erweitert XInclude-Direktiven an Ort und Stelle im Baum, auf "
+"den *elem* zeigt. *elem* ist entweder das Wurzel-:class:`~xml.etree."
+"ElementTree.Element` oder eine :class:`~xml.etree.ElementTree.ElementTree`-"
+"Instanz, um ein solches Element zu finden. *loader* ist ein optionaler "
+"Ressourcen-Loader. Wird er weggelassen, ist der Standard :func:"
+"`default_loader`. Wird er angegeben, sollte er ein aufrufbares Objekt sein, "
+"das dieselbe Schnittstelle wie :func:`default_loader` implementiert. "
+"*base_url* ist die Basis-URL der ursprünglichen Datei, um relative Verweise "
+"auf eingefügte Dateien aufzulösen. *max_depth* ist die maximale Anzahl "
+"rekursiver Einfügungen. Sie ist begrenzt, um das Risiko einer Explosion "
+"böswilliger Inhalte zu verringern. Übergib ``None``, um die Begrenzung "
+"abzuschalten."
 
 #: ../../library/xml.etree.elementtree.rst:898
 msgid "Added the *base_url* and *max_depth* parameters."
-msgstr ""
+msgstr "Parameter *base_url* und *max_depth* hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:905
 msgid "Element Objects"
-msgstr ""
+msgstr "Element-Objekte"
 
 #: ../../library/xml.etree.elementtree.rst:913
 msgid ""
 "Element class.  This class defines the Element interface, and provides a "
 "reference implementation of this interface."
 msgstr ""
+"Elementklasse. Diese Klasse definiert die Element-Schnittstelle und stellt "
+"eine Referenzimplementierung dieser Schnittstelle bereit."
 
 #: ../../library/xml.etree.elementtree.rst:916
 msgid ""
@@ -1267,26 +1838,40 @@ msgid ""
 "element attributes.  *extra* contains additional attributes, given as "
 "keyword arguments."
 msgstr ""
+"*tag* ist der Elementname. *attrib* ist ein optionales Dictionary mit "
+"Elementattributen. *extra* enthält zusätzliche Attribute als "
+"Schlüsselwortargumente."
 
 #: ../../library/xml.etree.elementtree.rst:920
 msgid ""
-"The element name and the attribute names and values are strings "
-"or :class:`QName` instances, and the text and the tail are strings or "
-"``None``. The element name can also be :func:`Comment` "
-"or :func:`ProcessingInstruction`, which are used for special elements. If it "
-"is ``None``, the element itself is not serialized: only its text and its "
-"children are written, and its attributes are ignored. This can be used for a "
-"fragment which contains several elements. With ``method=\"html\"`` the "
-"attribute value can also be ``None``, which produces an empty attribute "
-"(such as ``checked``). Other objects can be stored in the tree, but they "
-"cannot be serialized."
+"The element name and the attribute names and values are strings or :class:"
+"`QName` instances, and the text and the tail are strings or ``None``. The "
+"element name can also be :func:`Comment` or :func:`ProcessingInstruction`, "
+"which are used for special elements. If it is ``None``, the element itself "
+"is not serialized: only its text and its children are written, and its "
+"attributes are ignored. This can be used for a fragment which contains "
+"several elements. With ``method=\"html\"`` the attribute value can also be "
+"``None``, which produces an empty attribute (such as ``checked``). Other "
+"objects can be stored in the tree, but they cannot be serialized."
 msgstr ""
+"Elementname, Attributnamen und Attributwerte sind Strings oder :class:"
+"`QName`-Instanzen, text und tail sind Strings oder ``None``. Der Elementname "
+"kann auch :func:`Comment` oder :func:`ProcessingInstruction` sein, die für "
+"besondere Elemente verwendet werden. Ist er ``None``, wird das Element "
+"selbst nicht serialisiert: Nur sein Text und seine Kinder werden "
+"geschrieben, seine Attribute werden ignoriert. Das lässt sich für ein "
+"Fragment verwenden, das mehrere Elemente enthält. Mit ``method=\"html\"`` "
+"kann der Attributwert auch ``None`` sein, was ein leeres Attribut ergibt "
+"(etwa ``checked``). Andere Objekte können im Baum gespeichert, aber nicht "
+"serialisiert werden."
 
 #: ../../library/xml.etree.elementtree.rst:934
 msgid ""
 "A string identifying what kind of data this element represents (the element "
 "type, in other words)."
 msgstr ""
+"Ein String, der angibt, welche Art von Daten dieses Element darstellt (mit "
+"anderen Worten der Elementtyp)."
 
 #: ../../library/xml.etree.elementtree.rst:941
 msgid ""
@@ -1298,10 +1883,17 @@ msgid ""
 "the text between the element's end tag and the next tag, or ``None``.  For "
 "the XML data"
 msgstr ""
+"Diese Attribute können zusätzliche, dem Element zugeordnete Daten aufnehmen. "
+"Ihre Werte sind normalerweise Strings, können aber beliebige "
+"anwendungsspezifische Objekte sein. Wird das Element aus einer XML-Datei "
+"erzeugt, enthält das Attribut *text* entweder den Text zwischen dem Start-"
+"Tag des Elements und seinem ersten Kind bzw. End-Tag oder ``None``, und das "
+"Attribut *tail* enthält entweder den Text zwischen dem End-Tag des Elements "
+"und dem nächsten Tag oder ``None``. Bei den XML-Daten"
 
 #: ../../library/xml.etree.elementtree.rst:949
 msgid "<a><b>1<c>2<d/>3</c></b>4</a>"
-msgstr ""
+msgstr "<a><b>1<c>2<d/>3</c></b>4</a>"
 
 #: ../../library/xml.etree.elementtree.rst:953
 msgid ""
@@ -1310,16 +1902,22 @@ msgid ""
 "*text* ``\"2\"`` and *tail* ``None``, and the *d* element has *text* "
 "``None`` and *tail* ``\"3\"``."
 msgstr ""
+"hat das Element *a* sowohl für *text* als auch für *tail* ``None``, das "
+"Element *b* hat *text* ``\"1\"`` und *tail* ``\"4\"``, das Element *c* hat "
+"*text* ``\"2\"`` und *tail* ``None``, und das Element *d* hat *text* "
+"``None`` und *tail* ``\"3\"``."
 
 #: ../../library/xml.etree.elementtree.rst:958
 msgid ""
 "To collect the inner text of an element, see :meth:`itertext`, for example "
 "``\"\".join(element.itertext())``."
 msgstr ""
+"Um den inneren Text eines Elements zu sammeln, siehe :meth:`itertext`, zum "
+"Beispiel ``\"\".join(element.itertext())``."
 
 #: ../../library/xml.etree.elementtree.rst:961
 msgid "Applications may store arbitrary objects in these attributes."
-msgstr ""
+msgstr "Anwendungen können beliebige Objekte in diesen Attributen speichern."
 
 #: ../../library/xml.etree.elementtree.rst:966
 msgid ""
@@ -1329,54 +1927,73 @@ msgid ""
 "the dictionary only if someone asks for it.  To take advantage of such "
 "implementations, use the dictionary methods below whenever possible."
 msgstr ""
+"Ein Dictionary mit den Attributen des Elements. Beachte: Der Wert von "
+"*attrib* ist zwar immer ein echtes, veränderbares Python-Dictionary, eine "
+"ElementTree-Implementierung kann aber intern eine andere Darstellung "
+"verwenden und das Dictionary erst erzeugen, wenn jemand danach fragt. Um "
+"solche Implementierungen auszunutzen, verwende nach Möglichkeit die "
+"folgenden Dictionary-Methoden."
 
 #: ../../library/xml.etree.elementtree.rst:972
 msgid "The following dictionary-like methods work on the element attributes."
 msgstr ""
+"Die folgenden Dictionary-ähnlichen Methoden arbeiten auf den "
+"Elementattributen."
 
 #: ../../library/xml.etree.elementtree.rst:977
 msgid ""
 "Resets an element.  This function removes all subelements, clears all "
 "attributes, and sets the text and tail attributes to ``None``."
 msgstr ""
+"Setzt ein Element zurück. Diese Funktion entfernt alle Unterelemente, löscht "
+"alle Attribute und setzt die Attribute text und tail auf ``None``."
 
 #: ../../library/xml.etree.elementtree.rst:983
 msgid "Gets the element attribute named *key*."
-msgstr ""
+msgstr "Holt das Elementattribut namens *key*."
 
 #: ../../library/xml.etree.elementtree.rst:985
 msgid ""
 "Returns the attribute value, or *default* if the attribute was not found."
 msgstr ""
+"Gibt den Attributwert zurück oder *default*, wenn das Attribut nicht "
+"gefunden wurde."
 
 #: ../../library/xml.etree.elementtree.rst:990
 msgid "Returns the element attributes as (name, value) pairs."
-msgstr ""
+msgstr "Gibt die Elementattribute als Paare (Name, Wert) zurück."
 
 #: ../../library/xml.etree.elementtree.rst:995
 msgid "Returns the element attribute names."
-msgstr ""
+msgstr "Gibt die Namen der Elementattribute zurück."
 
 #: ../../library/xml.etree.elementtree.rst:1000
 msgid "Set the attribute *key* on the element to *value*."
-msgstr ""
+msgstr "Setzt das Attribut *key* des Elements auf *value*."
 
 #: ../../library/xml.etree.elementtree.rst:1002
 msgid "The following methods work on the element's children (subelements)."
 msgstr ""
+"Die folgenden Methoden arbeiten auf den Kindern (Unterelementen) des "
+"Elements."
 
 #: ../../library/xml.etree.elementtree.rst:1007
 msgid ""
 "Adds the element *subelement* to the end of this element's internal list of "
-"subelements.  Raises :exc:`TypeError` if *subelement* is not "
-"an :class:`Element`."
+"subelements.  Raises :exc:`TypeError` if *subelement* is not an :class:"
+"`Element`."
 msgstr ""
+"Hängt das Element *subelement* an das Ende der internen Liste der "
+"Unterelemente dieses Elements an. Löst :exc:`TypeError` aus, wenn "
+"*subelement* kein :class:`Element` ist."
 
 #: ../../library/xml.etree.elementtree.rst:1014
 msgid ""
 "Appends *subelements* from an iterable of elements. Raises :exc:`TypeError` "
 "if a subelement is not an :class:`Element`."
 msgstr ""
+"Hängt *subelements* aus einem Iterable von Elementen an. Löst :exc:"
+"`TypeError` aus, wenn ein Unterelement kein :class:`Element` ist."
 
 #: ../../library/xml.etree.elementtree.rst:1022
 msgid ""
@@ -1386,6 +2003,12 @@ msgid ""
 "name.  Pass ``''`` as prefix to move all unprefixed tag names in the "
 "expression into the given namespace."
 msgstr ""
+"Findet das erste Unterelement, das auf *match* passt. *match* kann ein Tag-"
+"Name oder ein :ref:`Pfad <elementtree-xpath>` sein. Gibt eine Elementinstanz "
+"oder ``None`` zurück. *namespaces* ist eine optionale Zuordnung von "
+"Namensraum-Präfixen zu vollständigen Namen. Übergib ``''`` als Präfix, um "
+"alle Tag-Namen ohne Präfix im Ausdruck in den angegebenen Namensraum zu "
+"verschieben."
 
 #: ../../library/xml.etree.elementtree.rst:1031
 msgid ""
@@ -1395,6 +2018,12 @@ msgid ""
 "name.  Pass ``''`` as prefix to move all unprefixed tag names in the "
 "expression into the given namespace."
 msgstr ""
+"Findet alle passenden Unterelemente über Tag-Namen oder :ref:`Pfad "
+"<elementtree-xpath>`. Gibt eine Liste mit allen passenden Elementen in "
+"Dokumentreihenfolge zurück. *namespaces* ist eine optionale Zuordnung von "
+"Namensraum-Präfixen zu vollständigen Namen. Übergib ``''`` als Präfix, um "
+"alle Tag-Namen ohne Präfix im Ausdruck in den angegebenen Namensraum zu "
+"verschieben."
 
 #: ../../library/xml.etree.elementtree.rst:1040
 msgid ""
@@ -1406,12 +2035,22 @@ msgid ""
 "Pass ``''`` as prefix to move all unprefixed tag names in the expression "
 "into the given namespace."
 msgstr ""
+"Findet den Text des ersten Unterelements, das auf *match* passt. *match* "
+"kann ein Tag-Name oder ein :ref:`Pfad <elementtree-xpath>` sein. Gibt den "
+"Textinhalt des ersten passenden Elements zurück oder *default*, wenn kein "
+"Element gefunden wurde. Beachte, dass ein leerer String zurückgegeben wird, "
+"wenn das passende Element keinen Textinhalt hat. *namespaces* ist eine "
+"optionale Zuordnung von Namensraum-Präfixen zu vollständigen Namen. Übergib "
+"``''`` als Präfix, um alle Tag-Namen ohne Präfix im Ausdruck in den "
+"angegebenen Namensraum zu verschieben."
 
 #: ../../library/xml.etree.elementtree.rst:1051
 msgid ""
-"Inserts *subelement* at the given position in this element.  "
-"Raises :exc:`TypeError` if *subelement* is not an :class:`Element`."
+"Inserts *subelement* at the given position in this element.  Raises :exc:"
+"`TypeError` if *subelement* is not an :class:`Element`."
 msgstr ""
+"Fügt *subelement* an der angegebenen Position in dieses Element ein. Löst :"
+"exc:`TypeError` aus, wenn *subelement* kein :class:`Element` ist."
 
 #: ../../library/xml.etree.elementtree.rst:1057
 msgid ""
@@ -1421,6 +2060,11 @@ msgid ""
 "whose tag equals *tag* are returned from the iterator.  If the tree "
 "structure is modified during iteration, the result is undefined."
 msgstr ""
+"Erzeugt einen Baum-:term:`Iterator <iterator>` mit dem aktuellen Element als "
+"Wurzel. Der Iterator durchläuft dieses Element und alle Elemente darunter in "
+"Dokumentreihenfolge (Tiefensuche). Ist *tag* nicht ``None`` oder ``'*'``, "
+"liefert der Iterator nur Elemente, deren Tag gleich *tag* ist. Wird die "
+"Baumstruktur während der Iteration verändert, ist das Ergebnis undefiniert."
 
 #: ../../library/xml.etree.elementtree.rst:1068
 msgid ""
@@ -1429,18 +2073,28 @@ msgid ""
 "order. *namespaces* is an optional mapping from namespace prefix to full "
 "name."
 msgstr ""
+"Findet alle passenden Unterelemente über Tag-Namen oder :ref:`Pfad "
+"<elementtree-xpath>`. Gibt ein Iterable zurück, das alle passenden Elemente "
+"in Dokumentreihenfolge liefert. *namespaces* ist eine optionale Zuordnung "
+"von Namensraum-Präfixen zu vollständigen Namen."
 
 #: ../../library/xml.etree.elementtree.rst:1079
 msgid ""
 "Creates a text iterator.  The iterator loops over this element and all "
 "subelements, in document order, and returns all inner text."
 msgstr ""
+"Erzeugt einen Text-Iterator. Der Iterator durchläuft dieses Element und alle "
+"Unterelemente in Dokumentreihenfolge und gibt den gesamten inneren Text "
+"zurück."
 
 #: ../../library/xml.etree.elementtree.rst:1087
 msgid ""
 "Creates a new element object of the same type as this element.  Do not call "
 "this method, use the :func:`SubElement` factory function instead."
 msgstr ""
+"Erzeugt ein neues Elementobjekt desselben Typs wie dieses Element. Rufe "
+"diese Methode nicht auf, sondern verwende stattdessen die Factory-Funktion :"
+"func:`SubElement`."
 
 #: ../../library/xml.etree.elementtree.rst:1093
 msgid ""
@@ -1448,13 +2102,20 @@ msgid ""
 "method compares elements based on the instance identity, not on tag value or "
 "contents."
 msgstr ""
+"Entfernt *subelement* aus dem Element. Anders als die Methoden find\\* "
+"vergleicht diese Methode Elemente anhand der Identität der Instanz, nicht "
+"anhand von Tag-Wert oder Inhalt."
 
 #: ../../library/xml.etree.elementtree.rst:1097
 msgid ""
 ":class:`Element` objects also support the following sequence type methods "
-"for working with "
-"subelements: :meth:`~object.__delitem__`, :meth:`~object.__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__len__`."
+"for working with subelements: :meth:`~object.__delitem__`, :meth:`~object."
+"__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__len__`."
 msgstr ""
+":class:`Element`-Objekte unterstützen für die Arbeit mit Unterelementen "
+"außerdem die folgenden Methoden von Sequenztypen: :meth:`~object."
+"__delitem__`, :meth:`~object.__getitem__`, :meth:`~object.__setitem__`, :"
+"meth:`~object.__len__`."
 
 #: ../../library/xml.etree.elementtree.rst:1102
 msgid ""
@@ -1463,6 +2124,10 @@ msgid ""
 "subelements exist.  Instead, prefer explicit ``len(elem)`` or ``elem is not "
 "None`` tests.::"
 msgstr ""
+"Vorsicht: Elemente ohne Unterelemente gelten bei einem Wahrheitstest als "
+"``False``. In einer künftigen Python-Version gelten alle Elemente als "
+"``True``, unabhängig davon, ob Unterelemente existieren. Bevorzuge "
+"stattdessen explizite Tests mit ``len(elem)`` oder ``elem is not None``.::"
 
 #: ../../library/xml.etree.elementtree.rst:1107
 msgid ""
@@ -1474,10 +2139,19 @@ msgid ""
 "if element is None:\n"
 "    print(\"element not found\")"
 msgstr ""
+"element = root.find('foo')\n"
+"\n"
+"if not element:  # careful!\n"
+"    print(\"element not found, or element has no subelements\")\n"
+"\n"
+"if element is None:\n"
+"    print(\"element not found\")"
 
 #: ../../library/xml.etree.elementtree.rst:1115
 msgid "Testing the truth value of an Element emits :exc:`DeprecationWarning`."
 msgstr ""
+"Der Test des Wahrheitswerts eines Elements gibt eine :exc:"
+"`DeprecationWarning` aus."
 
 #: ../../library/xml.etree.elementtree.rst:1118
 msgid ""
@@ -1487,6 +2161,12 @@ msgid ""
 "reordering was removed in Python 3.8 to preserve the order in which "
 "attributes were originally parsed or created by user code."
 msgstr ""
+"Vor Python 3.8 wurde die Serialisierungsreihenfolge der XML-Attribute von "
+"Elementen künstlich vorhersagbar gemacht, indem die Attribute nach ihrem "
+"Namen sortiert wurden. Auf Grundlage der jetzt garantierten Reihenfolge von "
+"Dictionaries wurde diese willkürliche Umsortierung in Python 3.8 entfernt, "
+"um die Reihenfolge beizubehalten, in der Attribute ursprünglich geparst oder "
+"vom Benutzercode erzeugt wurden."
 
 #: ../../library/xml.etree.elementtree.rst:1124
 msgid ""
@@ -1495,9 +2175,16 @@ msgid ""
 "infoset/>`_ explicitly excludes the attribute order from conveying "
 "information. Code should be prepared to deal with any ordering on input. In "
 "cases where deterministic XML output is required, e.g. for cryptographic "
-"signing or test data sets, canonical serialisation is available with "
-"the :func:`canonicalize` function."
+"signing or test data sets, canonical serialisation is available with the :"
+"func:`canonicalize` function."
 msgstr ""
+"Im Allgemeinen sollte Benutzercode nicht von einer bestimmten Reihenfolge "
+"der Attribute abhängen, da das `XML Information Set <https://www.w3.org/TR/"
+"xml-infoset/>`_ die Reihenfolge der Attribute ausdrücklich von der "
+"Informationsübermittlung ausschließt. Code sollte auf jede Reihenfolge in "
+"der Eingabe vorbereitet sein. Wo deterministische XML-Ausgabe nötig ist, z. "
+"B. für kryptografisches Signieren oder Testdatensätze, steht mit der "
+"Funktion :func:`canonicalize` eine kanonische Serialisierung zur Verfügung."
 
 #: ../../library/xml.etree.elementtree.rst:1132
 msgid ""
@@ -1508,6 +2195,12 @@ msgid ""
 "like the following can be applied prior to serialisation to enforce an order "
 "independently from the Element creation::"
 msgstr ""
+"Wo kanonische Ausgabe nicht in Frage kommt, bei der Ausgabe aber trotzdem "
+"eine bestimmte Reihenfolge der Attribute gewünscht ist, sollte der Code die "
+"Attribute direkt in der gewünschten Reihenfolge erzeugen, um Verwirrung bei "
+"Lesern des Codes zu vermeiden. Wo das schwierig ist, kann vor der "
+"Serialisierung ein Rezept wie das folgende angewendet werden, um unabhängig "
+"von der Erzeugung der Elemente eine Reihenfolge zu erzwingen::"
 
 #: ../../library/xml.etree.elementtree.rst:1139
 msgid ""
@@ -1520,10 +2213,18 @@ msgid ""
 "            attrib.clear()\n"
 "            attrib.update(attribs)"
 msgstr ""
+"def reorder_attributes(root):\n"
+"    for el in root.iter():\n"
+"        attrib = el.attrib\n"
+"        if len(attrib) > 1:\n"
+"            # adjust attribute order, e.g. by sorting\n"
+"            attribs = sorted(attrib.items())\n"
+"            attrib.clear()\n"
+"            attrib.update(attribs)"
 
 #: ../../library/xml.etree.elementtree.rst:1152
 msgid "ElementTree Objects"
-msgstr ""
+msgstr "ElementTree-Objekte"
 
 #: ../../library/xml.etree.elementtree.rst:1157
 msgid ""
@@ -1531,12 +2232,17 @@ msgid ""
 "hierarchy, and adds some extra support for serialization to and from "
 "standard XML."
 msgstr ""
+"Wrapper-Klasse ElementTree. Diese Klasse stellt eine gesamte "
+"Elementhierarchie dar und fügt zusätzliche Unterstützung für die "
+"Serialisierung von und zu Standard-XML hinzu."
 
 #: ../../library/xml.etree.elementtree.rst:1161
 msgid ""
 "*element* is the root element.  The tree is initialized with the contents of "
 "the XML *file* if given."
 msgstr ""
+"*element* ist das Wurzelelement. Wird eine XML-Datei *file* angegeben, wird "
+"der Baum mit deren Inhalt initialisiert."
 
 #: ../../library/xml.etree.elementtree.rst:1167
 msgid ""
@@ -1544,22 +2250,25 @@ msgid ""
 "of the tree, and replaces it with the given element.  Use with care.  "
 "*element* is an element instance."
 msgstr ""
+"Ersetzt das Wurzelelement dieses Baums. Dabei wird der aktuelle Inhalt des "
+"Baums verworfen und durch das angegebene Element ersetzt. Mit Vorsicht "
+"verwenden. *element* ist eine Elementinstanz."
 
 #: ../../library/xml.etree.elementtree.rst:1174
 msgid "Same as :meth:`Element.find`, starting at the root of the tree."
-msgstr ""
+msgstr "Wie :meth:`Element.find`, beginnend an der Wurzel des Baums."
 
 #: ../../library/xml.etree.elementtree.rst:1179
 msgid "Same as :meth:`Element.findall`, starting at the root of the tree."
-msgstr ""
+msgstr "Wie :meth:`Element.findall`, beginnend an der Wurzel des Baums."
 
 #: ../../library/xml.etree.elementtree.rst:1184
 msgid "Same as :meth:`Element.findtext`, starting at the root of the tree."
-msgstr ""
+msgstr "Wie :meth:`Element.findtext`, beginnend an der Wurzel des Baums."
 
 #: ../../library/xml.etree.elementtree.rst:1189
 msgid "Returns the root element for this tree."
-msgstr ""
+msgstr "Gibt das Wurzelelement dieses Baums zurück."
 
 #: ../../library/xml.etree.elementtree.rst:1194
 msgid ""
@@ -1567,10 +2276,14 @@ msgid ""
 "loops over all elements in this tree, in section order.  *tag* is the tag to "
 "look for (default is to return all elements)."
 msgstr ""
+"Erzeugt einen Baum-Iterator für das Wurzelelement und gibt ihn zurück. Der "
+"Iterator durchläuft alle Elemente dieses Baums in Abschnittsreihenfolge. "
+"*tag* ist der gesuchte Tag (standardmäßig werden alle Elemente "
+"zurückgegeben)."
 
 #: ../../library/xml.etree.elementtree.rst:1201
 msgid "Same as :meth:`Element.iterfind`, starting at the root of the tree."
-msgstr ""
+msgstr "Wie :meth:`Element.iterfind`, beginnend an der Wurzel des Baums."
 
 #: ../../library/xml.etree.elementtree.rst:1208
 msgid ""
@@ -1579,11 +2292,16 @@ msgid ""
 "not given, the standard :class:`XMLParser` parser is used.  Returns the "
 "section root element."
 msgstr ""
+"Lädt einen externen XML-Abschnitt in diesen Elementbaum. *source* ist ein "
+"Dateiname oder ein :term:`Dateiobjekt <file object>`. *parser* ist eine "
+"optionale Parser-Instanz. Wird sie nicht angegeben, wird der Standard-"
+"Parser :class:`XMLParser` verwendet. Gibt das Wurzelelement des Abschnitts "
+"zurück."
 
 #: ../../library/xml.etree.elementtree.rst:1218
 msgid ""
-"Writes the element tree to a file, as XML.  *file* is a file name, or "
-"a :term:`file object` opened for writing.  *encoding* [1]_ is the output "
+"Writes the element tree to a file, as XML.  *file* is a file name, or a :"
+"term:`file object` opened for writing.  *encoding* [1]_ is the output "
 "encoding (default is US-ASCII). *xml_declaration* controls if an XML "
 "declaration should be added to the file.  Use ``False`` for never, ``True`` "
 "for always, ``None`` for only if not US-ASCII or UTF-8 or Unicode (default "
@@ -1594,6 +2312,18 @@ msgid ""
 "(the default), they are emitted as a single self-closed tag, otherwise they "
 "are emitted as a pair of start/end tags."
 msgstr ""
+"Schreibt den Elementbaum als XML in eine Datei. *file* ist ein Dateiname "
+"oder ein zum Schreiben geöffnetes :term:`Dateiobjekt <file object>`. "
+"*encoding* [1]_ ist die Ausgabekodierung (Standard ist US-ASCII). "
+"*xml_declaration* steuert, ob der Datei eine XML-Deklaration hinzugefügt "
+"wird. Verwende ``False`` für nie, ``True`` für immer und ``None`` für nur, "
+"wenn nicht US-ASCII, UTF-8 oder Unicode (Standard ist ``None``). "
+"*default_namespace* setzt den Standard-XML-Namensraum (für „xmlns“). "
+"*method* ist ``\"xml\"``, ``\"html\"`` oder ``\"text\"`` (Standard ist "
+"``\"xml\"``). Der Nur-Schlüsselwort-Parameter *short_empty_elements* steuert "
+"die Formatierung von Elementen ohne Inhalt. Ist er ``True`` (Standard), "
+"werden sie als einzelnes selbstschließendes Tag ausgegeben, sonst als Paar "
+"aus Start- und End-Tag."
 
 #: ../../library/xml.etree.elementtree.rst:1232
 msgid ""
@@ -1604,16 +2334,24 @@ msgid ""
 "object`; make sure you do not try to write a string to a binary stream and "
 "vice versa."
 msgstr ""
+"Die Ausgabe ist entweder ein String (:class:`str`) oder binär (:class:"
+"`bytes`). Das steuert das Argument *encoding*. Ist *encoding* "
+"``\"unicode\"``, ist die Ausgabe ein String, sonst binär. Beachte, dass das "
+"mit dem Typ von *file* kollidieren kann, wenn es ein geöffnetes :term:"
+"`Dateiobjekt <file object>` ist. Achte darauf, nicht zu versuchen, einen "
+"String in einen Binär-Stream zu schreiben oder umgekehrt."
 
 #: ../../library/xml.etree.elementtree.rst:1242
 msgid ""
 "The :meth:`write` method now preserves the attribute order specified by the "
 "user."
 msgstr ""
+"Die Methode :meth:`write` behält jetzt die vom Benutzer angegebene "
+"Reihenfolge der Attribute bei."
 
 #: ../../library/xml.etree.elementtree.rst:1247
 msgid "This is the XML file that is going to be manipulated::"
-msgstr ""
+msgstr "Das ist die XML-Datei, die bearbeitet werden soll::"
 
 #: ../../library/xml.etree.elementtree.rst:1249
 msgid ""
@@ -1627,12 +2365,22 @@ msgid ""
 "    </body>\n"
 "</html>"
 msgstr ""
+"<html>\n"
+"    <head>\n"
+"        <title>Example page</title>\n"
+"    </head>\n"
+"    <body>\n"
+"        <p>Moved to <a href=\"http://example.org/\">example.org</a>\n"
+"        or <a href=\"http://example.com/\">example.com</a>.</p>\n"
+"    </body>\n"
+"</html>"
 
 #: ../../library/xml.etree.elementtree.rst:1259
 msgid ""
 "Example of changing the attribute \"target\" of every link in first "
 "paragraph::"
 msgstr ""
+"Beispiel für das Ändern des Attributs „target“ jedes Links im ersten Absatz::"
 
 #: ../../library/xml.etree.elementtree.rst:1261
 msgid ""
@@ -1651,10 +2399,24 @@ msgid ""
 "...\n"
 ">>> tree.write(\"output.xhtml\")"
 msgstr ""
+">>> from xml.etree.ElementTree import ElementTree\n"
+">>> tree = ElementTree()\n"
+">>> tree.parse(\"index.xhtml\")\n"
+"<Element 'html' at 0xb77e6fac>\n"
+">>> p = tree.find(\"body/p\")     # Finds first occurrence of tag p in body\n"
+">>> p\n"
+"<Element 'p' at 0xb77ec26c>\n"
+">>> links = list(p.iter(\"a\"))   # Returns list of all links\n"
+">>> links\n"
+"[<Element 'a' at 0xb77ec2ac>, <Element 'a' at 0xb77ec1cc>]\n"
+">>> for i in links:             # Iterates through all found links\n"
+"...     i.attrib[\"target\"] = \"blank\"\n"
+"...\n"
+">>> tree.write(\"output.xhtml\")"
 
 #: ../../library/xml.etree.elementtree.rst:1279
 msgid "QName Objects"
-msgstr ""
+msgstr "QName-Objekte"
 
 #: ../../library/xml.etree.elementtree.rst:1284
 msgid ""
@@ -1662,13 +2424,19 @@ msgid ""
 "to get proper namespace handling on output.  *text_or_uri* is a string "
 "containing the QName value, in the form {uri}local, or, if the tag argument "
 "is given, the URI part of a QName.  If *tag* is given, the first argument is "
-"interpreted as a URI, and this argument is interpreted as a local "
-"name. :class:`QName` instances are opaque."
+"interpreted as a URI, and this argument is interpreted as a local name. :"
+"class:`QName` instances are opaque."
 msgstr ""
+"QName-Wrapper. Damit lässt sich ein QName-Attributwert umhüllen, um bei der "
+"Ausgabe eine korrekte Behandlung der Namensräume zu erhalten. *text_or_uri* "
+"ist ein String mit dem QName-Wert in der Form {uri}local oder, wenn das "
+"Argument tag angegeben ist, der URI-Teil eines QName. Wird *tag* angegeben, "
+"wird das erste Argument als URI und dieses Argument als lokaler Name "
+"interpretiert. :class:`QName`-Instanzen sind undurchsichtig."
 
 #: ../../library/xml.etree.elementtree.rst:1296
 msgid "TreeBuilder Objects"
-msgstr ""
+msgstr "TreeBuilder-Objekte"
 
 #: ../../library/xml.etree.elementtree.rst:1302
 msgid ""
@@ -1677,6 +2445,11 @@ msgid ""
 "structure.  You can use this class to build an element structure using a "
 "custom XML parser, or a parser for some other XML-like format."
 msgstr ""
+"Allgemeiner Erbauer von Elementstrukturen. Dieser Builder wandelt eine Folge "
+"von Methodenaufrufen start, data, end, comment und pi in eine wohlgeformte "
+"Elementstruktur um. Mit dieser Klasse lässt sich eine Elementstruktur mit "
+"einem eigenen XML-Parser oder einem Parser für ein anderes XML-ähnliches "
+"Format aufbauen."
 
 #: ../../library/xml.etree.elementtree.rst:1307
 msgid ""
@@ -1684,6 +2457,9 @@ msgid ""
 "arguments: a tag and a dict of attributes.  It is expected to return a new "
 "element instance."
 msgstr ""
+"*element_factory* muss, falls angegeben, ein aufrufbares Objekt sein, das "
+"zwei Positionsargumente annimmt: einen Tag und ein Dictionary mit "
+"Attributen. Es soll eine neue Elementinstanz zurückgeben."
 
 #: ../../library/xml.etree.elementtree.rst:1311
 msgid ""
@@ -1694,46 +2470,65 @@ msgid ""
 "comments/pis will be inserted into the tree if they appear within the root "
 "element (but not outside of it)."
 msgstr ""
+"Die Funktionen *comment_factory* und *pi_factory* sollten sich, falls "
+"angegeben, wie die Funktionen :func:`Comment` und :func:"
+"`ProcessingInstruction` verhalten und Kommentare bzw. "
+"Verarbeitungsanweisungen erzeugen. Werden sie nicht angegeben, werden die "
+"Standard-Factorys verwendet. Sind *insert_comments* und/oder *insert_pis* "
+"wahr, werden Kommentare/PIs in den Baum eingefügt, wenn sie innerhalb des "
+"Wurzelelements vorkommen (aber nicht außerhalb)."
 
 #: ../../library/xml.etree.elementtree.rst:1320
 msgid ""
 "Flushes the builder buffers, and returns the toplevel document element.  "
 "Returns an :class:`Element` instance."
 msgstr ""
+"Leert die Puffer des Builders und gibt das Dokumentelement der obersten "
+"Ebene zurück. Gibt eine :class:`Element`-Instanz zurück."
 
 #: ../../library/xml.etree.elementtree.rst:1326
 msgid "Adds text to the current element.  *data* is a string."
-msgstr ""
+msgstr "Fügt dem aktuellen Element Text hinzu. *data* ist ein String."
 
 #: ../../library/xml.etree.elementtree.rst:1331
 msgid ""
 "Closes the current element.  *tag* is the element name.  Returns the closed "
 "element."
 msgstr ""
+"Schließt das aktuelle Element. *tag* ist der Elementname. Gibt das "
+"geschlossene Element zurück."
 
 #: ../../library/xml.etree.elementtree.rst:1337
 msgid ""
 "Opens a new element.  *tag* is the element name.  *attrs* is a dictionary "
 "containing element attributes.  Returns the opened element."
 msgstr ""
+"Öffnet ein neues Element. *tag* ist der Elementname. *attrs* ist ein "
+"Dictionary mit Elementattributen. Gibt das geöffnete Element zurück."
 
 #: ../../library/xml.etree.elementtree.rst:1343
 msgid ""
 "Creates a comment with the given *text*.  If ``insert_comments`` is true, "
 "this will also add it to the tree."
 msgstr ""
+"Erzeugt einen Kommentar mit dem angegebenen *text*. Ist ``insert_comments`` "
+"wahr, wird er außerdem dem Baum hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:1351
 msgid ""
 "Creates a process instruction with the given *target* name and *text*. If "
 "``insert_pis`` is true, this will also add it to the tree."
 msgstr ""
+"Erzeugt eine Verarbeitungsanweisung mit dem angegebenen Zielnamen *target* "
+"und *text*. Ist ``insert_pis`` wahr, wird sie außerdem dem Baum hinzugefügt."
 
 #: ../../library/xml.etree.elementtree.rst:1357
 msgid ""
 "In addition, a custom :class:`TreeBuilder` object can provide the following "
 "methods:"
 msgstr ""
+"Zusätzlich kann ein eigenes :class:`TreeBuilder`-Objekt folgende Methoden "
+"bereitstellen:"
 
 #: ../../library/xml.etree.elementtree.rst:1362
 msgid ""
@@ -1741,6 +2536,9 @@ msgid ""
 "public identifier.  *system* is the system identifier.  This method does not "
 "exist on the default :class:`TreeBuilder` class."
 msgstr ""
+"Behandelt eine Doctype-Deklaration. *name* ist der Doctype-Name. *pubid* ist "
+"der öffentliche Bezeichner. *system* ist der Systembezeichner. Diese Methode "
+"existiert in der Standardklasse :class:`TreeBuilder` nicht."
 
 #: ../../library/xml.etree.elementtree.rst:1370
 msgid ""
@@ -1749,6 +2547,10 @@ msgid ""
 "is ``''`` for the default namespace and the declared namespace prefix name "
 "otherwise.  *uri* is the namespace URI."
 msgstr ""
+"Wird jedes Mal aufgerufen, wenn der Parser auf eine neue Namensraum-"
+"Deklaration trifft, vor dem Callback ``start()`` für das öffnende Element, "
+"das sie definiert. *prefix* ist ``''`` für den Standard-Namensraum und sonst "
+"der Name des deklarierten Namensraum-Präfixes. *uri* ist die Namensraum-URI."
 
 #: ../../library/xml.etree.elementtree.rst:1379
 msgid ""
@@ -1756,6 +2558,9 @@ msgid ""
 "namespace prefix mapping, with the name of the *prefix* that went out of "
 "scope."
 msgstr ""
+"Wird nach dem Callback ``end()`` eines Elements aufgerufen, das eine "
+"Zuordnung eines Namensraum-Präfixes deklariert hat, mit dem Namen des "
+"Präfixes *prefix*, dessen Geltungsbereich endet."
 
 #: ../../library/xml.etree.elementtree.rst:1391
 msgid ""
@@ -1764,27 +2569,41 @@ msgid ""
 "tree but translates the callback events directly into a serialised form "
 "using the *write* function."
 msgstr ""
+"Ein Writer für `C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_. Die Argumente "
+"sind dieselben wie bei der Funktion :func:`canonicalize`. Diese Klasse baut "
+"keinen Baum auf, sondern übersetzt die Callback-Ereignisse über die Funktion "
+"*write* direkt in eine serialisierte Form."
 
 #: ../../library/xml.etree.elementtree.rst:1402
 msgid "XMLParser Objects"
-msgstr ""
+msgstr "XMLParser-Objekte"
 
 #: ../../library/xml.etree.elementtree.rst:1407
 msgid ""
-"This class is the low-level building block of the module.  It "
-"uses :mod:`xml.parsers.expat` for efficient, event-based parsing of XML.  It "
-"can be fed XML data incrementally with the :meth:`feed` method, and parsing "
-"events are translated to a push API - by invoking callbacks on the *target* "
-"object.  If *target* is omitted, the standard :class:`TreeBuilder` is used. "
-"If *encoding* [1]_ is given, the value overrides the encoding specified in "
-"the XML file."
+"This class is the low-level building block of the module.  It uses :mod:`xml."
+"parsers.expat` for efficient, event-based parsing of XML.  It can be fed XML "
+"data incrementally with the :meth:`feed` method, and parsing events are "
+"translated to a push API - by invoking callbacks on the *target* object.  If "
+"*target* is omitted, the standard :class:`TreeBuilder` is used. If "
+"*encoding* [1]_ is given, the value overrides the encoding specified in the "
+"XML file."
 msgstr ""
+"Diese Klasse ist der Baustein dieses Moduls auf niedriger Ebene. Sie "
+"verwendet :mod:`xml.parsers.expat` für effizientes, ereignisbasiertes Parsen "
+"von XML. Ihr lassen sich mit der Methode :meth:`feed` schrittweise XML-Daten "
+"zuführen, und Parse-Ereignisse werden in eine Push-API übersetzt, indem "
+"Callbacks auf dem Objekt *target* aufgerufen werden. Wird *target* "
+"weggelassen, wird der Standard-:class:`TreeBuilder` verwendet. Wird "
+"*encoding* [1]_ angegeben, überschreibt der Wert die in der XML-Datei "
+"angegebene Kodierung."
 
 #: ../../library/xml.etree.elementtree.rst:1415
 msgid ""
 "Parameters are now :ref:`keyword-only <keyword-only_parameter>`. The *html* "
 "argument is no longer supported."
 msgstr ""
+"Parameter sind jetzt :ref:`Nur-Schlüsselwort-Parameter <keyword-"
+"only_parameter>`. Das Argument *html* wird nicht mehr unterstützt."
 
 #: ../../library/xml.etree.elementtree.rst:1422
 msgid ""
@@ -1792,12 +2611,17 @@ msgid ""
 "``close()`` method of the *target* passed during construction; by default, "
 "this is the toplevel document element."
 msgstr ""
+"Beendet das Zuführen von Daten an den Parser. Gibt das Ergebnis des Aufrufs "
+"der Methode ``close()`` des beim Erzeugen übergebenen *target* zurück. "
+"Standardmäßig ist das das Dokumentelement der obersten Ebene."
 
 #: ../../library/xml.etree.elementtree.rst:1429
 msgid ""
-"Feeds data to the parser.  *data* is a string or encoded data "
-"(:class:`bytes` or a :term:`bytes-like object`)."
+"Feeds data to the parser.  *data* is a string or encoded data (:class:"
+"`bytes` or a :term:`bytes-like object`)."
 msgstr ""
+"Führt dem Parser Daten zu. *data* ist ein String oder kodierte Daten (:class:"
+"`bytes` oder ein :term:`bytes-ähnliches Objekt <bytes-like object>`)."
 
 #: ../../library/xml.etree.elementtree.rst:1435
 #: ../../library/xml.etree.elementtree.rst:1514
@@ -1806,18 +2630,23 @@ msgid ""
 "ensure more immediate feedback, in particular with Expat >=2.6.0. The "
 "implementation of :meth:`flush` temporarily disables reparse deferral with "
 "Expat (if currently enabled) and triggers a reparse. Disabling reparse "
-"deferral has security consequences; please "
-"see :meth:`xml.parsers.expat.xmlparser.SetReparseDeferralEnabled` for "
-"details."
+"deferral has security consequences; please see :meth:`xml.parsers.expat."
+"xmlparser.SetReparseDeferralEnabled` for details."
 msgstr ""
+"Löst das Parsen aller bisher zugeführten, noch nicht geparsten Daten aus. "
+"Damit lässt sich eine unmittelbarere Rückmeldung sicherstellen, insbesondere "
+"mit Expat >=2.6.0. Die Implementierung von :meth:`flush` schaltet das "
+"Aufschieben des erneuten Parsens bei Expat vorübergehend ab (sofern es "
+"gerade aktiviert ist) und löst ein erneutes Parsen aus. Das Abschalten des "
+"Aufschiebens hat Folgen für die Sicherheit. Einzelheiten siehe :meth:`xml."
+"parsers.expat.xmlparser.SetReparseDeferralEnabled`."
 
 #: ../../library/xml.etree.elementtree.rst:1442
 #: ../../library/xml.etree.elementtree.rst:1521
 msgid ""
 "Note that :meth:`flush` has been backported to some prior releases of "
-"CPython as a security fix.  Check for availability of :meth:`flush` "
-"using :func:`hasattr` if used in code running across a variety of Python "
-"versions."
+"CPython as a security fix.  Check for availability of :meth:`flush` using :"
+"func:`hasattr` if used in code running across a variety of Python versions."
 msgstr ""
 
 #: ../../library/xml.etree.elementtree.rst:1450
@@ -1830,6 +2659,14 @@ msgid ""
 "building a tree structure. This is an example of counting the maximum depth "
 "of an XML file::"
 msgstr ""
+":meth:`XMLParser.feed` ruft für jedes öffnende Tag die Methode ``start(tag, "
+"attrs_dict)`` von *target* auf, für jedes schließende Tag deren Methode "
+"``end(tag)``, und Daten werden von der Methode ``data(data)`` verarbeitet. "
+"Weitere unterstützte Callback-Methoden findest du bei der Klasse :class:"
+"`TreeBuilder`. :meth:`XMLParser.close` ruft die Methode ``close()`` von "
+"*target* auf. :class:`XMLParser` lässt sich nicht nur zum Aufbau einer "
+"Baumstruktur verwenden. Hier ein Beispiel, das die maximale Tiefe einer XML-"
+"Datei zählt::"
 
 #: ../../library/xml.etree.elementtree.rst:1458
 msgid ""
@@ -1865,10 +2702,41 @@ msgid ""
 ">>> parser.close()\n"
 "4"
 msgstr ""
+">>> from xml.etree.ElementTree import XMLParser\n"
+">>> class MaxDepth:                     # The target object of the parser\n"
+"...     maxDepth = 0\n"
+"...     depth = 0\n"
+"...     def start(self, tag, attrib):   # Called for each opening tag.\n"
+"...         self.depth += 1\n"
+"...         if self.depth > self.maxDepth:\n"
+"...             self.maxDepth = self.depth\n"
+"...     def end(self, tag):             # Called for each closing tag.\n"
+"...         self.depth -= 1\n"
+"...     def data(self, data):\n"
+"...         pass            # We do not need to do anything with data.\n"
+"...     def close(self):    # Called when all data has been parsed.\n"
+"...         return self.maxDepth\n"
+"...\n"
+">>> target = MaxDepth()\n"
+">>> parser = XMLParser(target=target)\n"
+">>> exampleXml = \"\"\"\n"
+"... <a>\n"
+"...   <b>\n"
+"...   </b>\n"
+"...   <b>\n"
+"...     <c>\n"
+"...       <d>\n"
+"...       </d>\n"
+"...     </c>\n"
+"...   </b>\n"
+"... </a>\"\"\"\n"
+">>> parser.feed(exampleXml)\n"
+">>> parser.close()\n"
+"4"
 
 #: ../../library/xml.etree.elementtree.rst:1494
 msgid "XMLPullParser Objects"
-msgstr ""
+msgstr "XMLPullParser-Objekte"
 
 #: ../../library/xml.etree.elementtree.rst:1498
 msgid ""
@@ -1881,20 +2749,36 @@ msgid ""
 "ns\"`` (the \"ns\" events are used to get detailed namespace information).  "
 "If *events* is omitted, only ``\"end\"`` events are reported."
 msgstr ""
+"Ein Pull-Parser für nicht blockierende Anwendungen. Seine API auf der "
+"Eingabeseite ähnelt der von :class:`XMLParser`, statt aber Aufrufe an ein "
+"Callback-Ziel zu senden, sammelt :class:`XMLPullParser` eine interne Liste "
+"von Parse-Ereignissen, die der Benutzer auslesen kann. *events* ist eine "
+"Sequenz der zu meldenden Ereignisse. Unterstützt werden die Strings "
+"``\"start\"``, ``\"end\"``, ``\"comment\"``, ``\"pi\"``, ``\"start-ns\"`` "
+"und ``\"end-ns\"`` (die „ns“-Ereignisse liefern ausführliche Informationen "
+"zu Namensräumen). Wird *events* weggelassen, werden nur ``\"end\"``-"
+"Ereignisse gemeldet."
 
 #: ../../library/xml.etree.elementtree.rst:1509
 msgid ""
-"Feed the given data to the parser.  *data* is a string or encoded data "
-"(:class:`bytes` or a :term:`bytes-like object`)."
+"Feed the given data to the parser.  *data* is a string or encoded data (:"
+"class:`bytes` or a :term:`bytes-like object`)."
 msgstr ""
+"Führt dem Parser die angegebenen Daten zu. *data* ist ein String oder "
+"kodierte Daten (:class:`bytes` oder ein :term:`bytes-ähnliches Objekt <bytes-"
+"like object>`)."
 
 #: ../../library/xml.etree.elementtree.rst:1530
 msgid ""
-"Signal the parser that the data stream is terminated. "
-"Unlike :meth:`XMLParser.close`, this method always returns :const:`None`. "
-"Any events not yet retrieved when the parser is closed can still be read "
-"with :meth:`read_events`."
+"Signal the parser that the data stream is terminated. Unlike :meth:"
+"`XMLParser.close`, this method always returns :const:`None`. Any events not "
+"yet retrieved when the parser is closed can still be read with :meth:"
+"`read_events`."
 msgstr ""
+"Teilt dem Parser mit, dass der Datenstrom beendet ist. Anders als :meth:"
+"`XMLParser.close` gibt diese Methode immer :const:`None` zurück. Ereignisse, "
+"die beim Schließen des Parsers noch nicht abgerufen wurden, lassen sich "
+"weiterhin mit :meth:`read_events` lesen."
 
 #: ../../library/xml.etree.elementtree.rst:1537
 msgid ""
@@ -1904,24 +2788,34 @@ msgid ""
 "*elem* is the encountered :class:`Element` object, or other context value as "
 "follows."
 msgstr ""
+"Gibt einen Iterator über die Ereignisse zurück, die in den dem Parser "
+"zugeführten Daten aufgetreten sind. Der Iterator liefert Paare ``(event, "
+"elem)``, wobei *event* ein String ist, der den Ereignistyp darstellt (z. B. "
+"``\"end\"``), und *elem* das gefundene :class:`Element`-Objekt oder ein "
+"anderer Kontextwert wie folgt."
 
 #: ../../library/xml.etree.elementtree.rst:1543
 msgid "``start``, ``end``: the current Element."
-msgstr ""
+msgstr "``start``, ``end``: das aktuelle Element."
 
 #: ../../library/xml.etree.elementtree.rst:1544
 msgid "``comment``, ``pi``: the current comment / processing instruction"
 msgstr ""
+"``comment``, ``pi``: der aktuelle Kommentar / die aktuelle "
+"Verarbeitungsanweisung"
 
 #: ../../library/xml.etree.elementtree.rst:1545
 msgid ""
 "``start-ns``: a tuple ``(prefix, uri)`` naming the declared namespace "
 "mapping."
 msgstr ""
+"``start-ns``: ein Tupel ``(prefix, uri)``, das die deklarierte Namensraum-"
+"Zuordnung benennt."
 
 #: ../../library/xml.etree.elementtree.rst:1547
 msgid "``end-ns``: :const:`None` (this may change in a future version)"
 msgstr ""
+"``end-ns``: :const:`None` (das kann sich in einer künftigen Version ändern)"
 
 #: ../../library/xml.etree.elementtree.rst:1549
 msgid ""
@@ -1931,6 +2825,11 @@ msgid ""
 "over iterators obtained from :meth:`read_events` will have unpredictable "
 "results."
 msgstr ""
+"Bei einem früheren Aufruf von :meth:`read_events` gelieferte Ereignisse "
+"werden nicht erneut geliefert. Ereignisse werden erst dann aus der internen "
+"Warteschlange entnommen, wenn sie aus dem Iterator abgerufen werden. Mehrere "
+"Leser, die parallel über von :meth:`read_events` erhaltene Iteratoren "
+"iterieren, erhalten daher unvorhersehbare Ergebnisse."
 
 #: ../../library/xml.etree.elementtree.rst:1557
 msgid ""
@@ -1940,6 +2839,11 @@ msgid ""
 "that point.  The same applies to the element children; they may or may not "
 "be present."
 msgstr ""
+":class:`XMLPullParser` garantiert nur, dass er beim Auslösen eines „start“-"
+"Ereignisses das Zeichen „>“ eines Start-Tags gesehen hat. Die Attribute sind "
+"also definiert, der Inhalt der Attribute text und tail ist zu diesem "
+"Zeitpunkt aber undefiniert. Dasselbe gilt für die Kindelemente: Sie können "
+"vorhanden sein oder nicht."
 
 #: ../../library/xml.etree.elementtree.rst:1572
 msgid "Exceptions"
@@ -1952,17 +2856,25 @@ msgid ""
 "will contain a user-friendly error message.  In addition, it will have the "
 "following attributes available:"
 msgstr ""
+"XML-Parse-Fehler, der von den verschiedenen Parse-Methoden dieses Moduls "
+"ausgelöst wird, wenn das Parsen fehlschlägt. Die String-Darstellung einer "
+"Instanz dieser Ausnahme enthält eine benutzerfreundliche Fehlermeldung. "
+"Außerdem stehen folgende Attribute zur Verfügung:"
 
 #: ../../library/xml.etree.elementtree.rst:1583
 msgid ""
-"A numeric error code from the expat parser. See the documentation "
-"of :mod:`xml.parsers.expat` for the list of error codes and their meanings."
+"A numeric error code from the expat parser. See the documentation of :mod:"
+"`xml.parsers.expat` for the list of error codes and their meanings."
 msgstr ""
+"Ein numerischer Fehlercode des Expat-Parsers. Eine Liste der Fehlercodes und "
+"ihrer Bedeutung findest du in der Dokumentation von :mod:`xml.parsers.expat`."
 
 #: ../../library/xml.etree.elementtree.rst:1588
 msgid ""
 "A tuple of *line*, *column* numbers, specifying where the error occurred."
 msgstr ""
+"Ein Tupel aus Zeilen- und Spaltennummer (*line*, *column*), das angibt, wo "
+"der Fehler aufgetreten ist."
 
 #: ../../library/xml.etree.elementtree.rst:1591
 msgid "Footnotes"
@@ -1975,3 +2887,8 @@ msgid ""
 "https://www.w3.org/TR/2006/REC-xml11-20060816/#NT-EncodingDecl and https://"
 "www.iana.org/assignments/character-sets/character-sets.xhtml."
 msgstr ""
+"Der in der XML-Ausgabe enthaltene Kodierungs-String sollte den "
+"entsprechenden Standards entsprechen. Zum Beispiel ist „UTF-8“ gültig, "
+"„UTF8“ dagegen nicht. Siehe https://www.w3.org/TR/2006/REC-xml11-20060816/"
+"#NT-EncodingDecl und https://www.iana.org/assignments/character-sets/"
+"character-sets.xhtml."

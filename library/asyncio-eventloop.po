@@ -25,17 +25,19 @@ msgstr ""
 
 #: ../../library/asyncio-eventloop.rst:8
 msgid "Event loop"
-msgstr ""
+msgstr "Ereignisschleife"
 
 #: ../../library/asyncio-eventloop.rst:10
 msgid ""
 "**Source code:** :source:`Lib/asyncio/events.py`, :source:`Lib/asyncio/"
 "base_events.py`"
 msgstr ""
+"**Quellcode:** :source:`Lib/asyncio/events.py`, :source:`Lib/asyncio/"
+"base_events.py`"
 
 #: ../../library/asyncio-eventloop.rst:16
 msgid "Preface"
-msgstr ""
+msgstr "Vorwort"
 
 #: ../../library/asyncio-eventloop.rst:17
 msgid ""
@@ -43,6 +45,9 @@ msgid ""
 "asynchronous tasks and callbacks, perform network IO operations, and run "
 "subprocesses."
 msgstr ""
+"Die Ereignisschleife ist der Kern jeder asyncio-Anwendung. Ereignisschleifen "
+"führen asynchrone Tasks und Callbacks aus, erledigen Netzwerk-I/O-"
+"Operationen und führen Unterprozesse aus."
 
 #: ../../library/asyncio-eventloop.rst:21
 msgid ""
@@ -52,44 +57,60 @@ msgid ""
 "authors of lower-level code, libraries, and frameworks, who need finer "
 "control over the event loop behavior."
 msgstr ""
+"Anwendungsentwickler sollten normalerweise die High-Level-Funktionen von "
+"asyncio wie :func:`asyncio.run` verwenden und nur selten auf das "
+"Schleifenobjekt verweisen oder seine Methoden aufrufen müssen. Dieser "
+"Abschnitt richtet sich vor allem an Autoren von Low-Level-Code, Bibliotheken "
+"und Frameworks, die eine feinere Kontrolle über das Verhalten der "
+"Ereignisschleife brauchen."
 
 #: ../../library/asyncio-eventloop.rst:28
 msgid "Obtaining the Event Loop"
-msgstr ""
+msgstr "Die Ereignisschleife ermitteln"
 
 #: ../../library/asyncio-eventloop.rst:29
 msgid ""
 "The following low-level functions can be used to get, set, or create an "
 "event loop:"
 msgstr ""
+"Mit den folgenden Low-Level-Funktionen lässt sich eine Ereignisschleife "
+"abrufen, setzen oder erzeugen:"
 
 #: ../../library/asyncio-eventloop.rst:34
 msgid "Return the running event loop in the current OS thread."
 msgstr ""
+"Gibt die laufende Ereignisschleife im aktuellen Betriebssystem-Thread zurück."
 
 #: ../../library/asyncio-eventloop.rst:36
 msgid "Raise a :exc:`RuntimeError` if there is no running event loop."
-msgstr ""
+msgstr "Löst einen :exc:`RuntimeError` aus, wenn keine Ereignisschleife läuft."
 
 #: ../../library/asyncio-eventloop.rst:38
 msgid "This function can only be called from a coroutine or a callback."
 msgstr ""
+"Diese Funktion kann nur aus einer Coroutine oder einem Callback aufgerufen "
+"werden."
 
 #: ../../library/asyncio-eventloop.rst:44
 msgid "Get the current event loop."
-msgstr ""
+msgstr "Gibt die aktuelle Ereignisschleife zurück."
 
 #: ../../library/asyncio-eventloop.rst:46
 msgid ""
 "When called from a coroutine or a callback (e.g. scheduled with call_soon or "
 "similar API), this function will always return the running event loop."
 msgstr ""
+"Wird diese Funktion aus einer Coroutine oder einem Callback aufgerufen (z. "
+"B. eingeplant mit call_soon oder einer ähnlichen API), gibt sie immer die "
+"laufende Ereignisschleife zurück."
 
 #: ../../library/asyncio-eventloop.rst:50
 msgid ""
 "If there is no running event loop set, the function will return the result "
 "of the ``get_event_loop_policy().get_event_loop()`` call."
 msgstr ""
+"Ist keine laufende Ereignisschleife gesetzt, gibt die Funktion das Ergebnis "
+"des Aufrufs ``get_event_loop_policy().get_event_loop()`` zurück."
 
 #: ../../library/asyncio-eventloop.rst:53
 msgid ""
@@ -97,6 +118,10 @@ msgid ""
 "event loop policies are in use), using the :func:`get_running_loop` function "
 "is preferred to :func:`get_event_loop` in coroutines and callbacks."
 msgstr ""
+"Da diese Funktion ein recht komplexes Verhalten hat (besonders wenn eigene "
+"Richtlinien für Ereignisschleifen verwendet werden), ist in Coroutinen und "
+"Callbacks die Funktion :func:`get_running_loop` gegenüber :func:"
+"`get_event_loop` vorzuziehen."
 
 #: ../../library/asyncio-eventloop.rst:58
 msgid ""
@@ -104,26 +129,37 @@ msgid ""
 "function, instead of using these lower level functions to manually create "
 "and close an event loop."
 msgstr ""
+"Wie oben erwähnt, solltest du die höhere Funktion :func:`asyncio.run` in "
+"Betracht ziehen, statt eine Ereignisschleife mit diesen Low-Level-Funktionen "
+"manuell zu erzeugen und zu schließen."
 
 #: ../../library/asyncio-eventloop.rst:62
 msgid "Raises a :exc:`RuntimeError` if there is no current event loop."
 msgstr ""
+"Löst einen :exc:`RuntimeError` aus, wenn es keine aktuelle Ereignisschleife "
+"gibt."
 
 #: ../../library/asyncio-eventloop.rst:67
 msgid ""
 "The :mod:`!asyncio` policy system is deprecated and will be removed in "
 "Python 3.16; from there on, this function will return the current running "
-"event loop if present else it will return the loop set "
-"by :func:`set_event_loop`."
+"event loop if present else it will return the loop set by :func:"
+"`set_event_loop`."
 msgstr ""
+"Das Richtliniensystem von :mod:`!asyncio` ist veraltet und wird in Python "
+"3.16 entfernt. Ab dann gibt diese Funktion die aktuell laufende "
+"Ereignisschleife zurück, falls vorhanden, und andernfalls die mit :func:"
+"`set_event_loop` gesetzte Schleife."
 
 #: ../../library/asyncio-eventloop.rst:74
 msgid "Set *loop* as the current event loop for the current OS thread."
 msgstr ""
+"Setzt *loop* als aktuelle Ereignisschleife für den aktuellen Betriebssystem-"
+"Thread."
 
 #: ../../library/asyncio-eventloop.rst:78
 msgid "Create and return a new event loop object."
-msgstr ""
+msgstr "Erzeugt ein neues Ereignisschleifen-Objekt und gibt es zurück."
 
 #: ../../library/asyncio-eventloop.rst:80
 msgid ""
@@ -131,6 +167,10 @@ msgid ""
 "and :func:`new_event_loop` functions can be altered by :ref:`setting a "
 "custom event loop policy <asyncio-policies>`."
 msgstr ""
+"Beachte, dass sich das Verhalten der Funktionen :func:`get_event_loop`, :"
+"func:`set_event_loop` und :func:`new_event_loop` ändern lässt, indem :ref:"
+"`eine eigene Richtlinie für Ereignisschleifen gesetzt wird <asyncio-"
+"policies>`."
 
 #: ../../library/asyncio-eventloop.rst:86
 msgid "Contents"
@@ -138,67 +178,82 @@ msgstr "Inhalt"
 
 #: ../../library/asyncio-eventloop.rst:87
 msgid "This documentation page contains the following sections:"
-msgstr ""
+msgstr "Diese Dokumentationsseite enthält die folgenden Abschnitte:"
 
 #: ../../library/asyncio-eventloop.rst:89
 msgid ""
 "The `Event Loop Methods`_ section is the reference documentation of the "
 "event loop APIs;"
 msgstr ""
+"Der Abschnitt `Event Loop Methods`_ ist die Referenzdokumentation der "
+"Ereignisschleifen-APIs."
 
 #: ../../library/asyncio-eventloop.rst:92
 msgid ""
-"The `Callback Handles`_ section documents the :class:`Handle` "
-"and :class:`TimerHandle` instances which are returned from scheduling "
-"methods such as :meth:`loop.call_soon` and :meth:`loop.call_later`;"
+"The `Callback Handles`_ section documents the :class:`Handle` and :class:"
+"`TimerHandle` instances which are returned from scheduling methods such as :"
+"meth:`loop.call_soon` and :meth:`loop.call_later`;"
 msgstr ""
+"Der Abschnitt `Callback Handles`_ dokumentiert die :class:`Handle`- und :"
+"class:`TimerHandle`-Instanzen, die von Einplanungsmethoden wie :meth:`loop."
+"call_soon` und :meth:`loop.call_later` zurückgegeben werden."
 
 #: ../../library/asyncio-eventloop.rst:96
 msgid ""
 "The `Server Objects`_ section documents types returned from event loop "
 "methods like :meth:`loop.create_server`;"
 msgstr ""
+"Der Abschnitt `Server Objects`_ dokumentiert Typen, die von "
+"Ereignisschleifen-Methoden wie :meth:`loop.create_server` zurückgegeben "
+"werden."
 
 #: ../../library/asyncio-eventloop.rst:99
 msgid ""
-"The `Event Loop Implementations`_ section documents "
-"the :class:`SelectorEventLoop` and :class:`ProactorEventLoop` classes;"
+"The `Event Loop Implementations`_ section documents the :class:"
+"`SelectorEventLoop` and :class:`ProactorEventLoop` classes;"
 msgstr ""
+"Der Abschnitt `Event Loop Implementations`_ dokumentiert die Klassen :class:"
+"`SelectorEventLoop` und :class:`ProactorEventLoop`."
 
 #: ../../library/asyncio-eventloop.rst:102
 msgid ""
 "The `Examples`_ section showcases how to work with some event loop APIs."
 msgstr ""
+"Der Abschnitt `Examples`_ zeigt, wie man mit einigen Ereignisschleifen-APIs "
+"arbeitet."
 
 #: ../../library/asyncio-eventloop.rst:109
 msgid "Event loop methods"
-msgstr ""
+msgstr "Methoden der Ereignisschleife"
 
 #: ../../library/asyncio-eventloop.rst:111
 msgid "Event loops have **low-level** APIs for the following:"
-msgstr ""
+msgstr "Ereignisschleifen haben **Low-Level**-APIs für Folgendes:"
 
 #: ../../library/asyncio-eventloop.rst:119
 msgid "Running and stopping the loop"
-msgstr ""
+msgstr "Die Schleife ausführen und stoppen"
 
 #: ../../library/asyncio-eventloop.rst:123
 msgid "Run until the *future* (an instance of :class:`Future`) has completed."
 msgstr ""
+"Läuft, bis das *future* (eine Instanz von :class:`Future`) abgeschlossen ist."
 
 #: ../../library/asyncio-eventloop.rst:126
 msgid ""
 "If the argument is a :ref:`coroutine object <coroutine>` it is implicitly "
 "scheduled to run as a :class:`asyncio.Task`."
 msgstr ""
+"Ist das Argument ein :ref:`Coroutine-Objekt <coroutine>`, wird es implizit "
+"zur Ausführung als :class:`asyncio.Task` eingeplant."
 
 #: ../../library/asyncio-eventloop.rst:129
 msgid "Return the Future's result or raise its exception."
-msgstr ""
+msgstr "Gibt das Ergebnis des Futures zurück oder löst dessen Ausnahme aus."
 
 #: ../../library/asyncio-eventloop.rst:133
 msgid "Run the event loop until :meth:`stop` is called."
-msgstr ""
+msgstr "Führt die Ereignisschleife aus, bis :meth:`stop` aufgerufen wird."
 
 #: ../../library/asyncio-eventloop.rst:135
 msgid ""
@@ -207,6 +262,10 @@ msgid ""
 "scheduled in response to I/O events (and those that were already scheduled), "
 "and then exit."
 msgstr ""
+"Wird :meth:`stop` aufgerufen, bevor :meth:`run_forever` aufgerufen wird, "
+"fragt die Schleife den I/O-Selektor einmal mit einem Zeitlimit von null ab, "
+"führt alle als Reaktion auf I/O-Ereignisse eingeplanten Callbacks (sowie die "
+"bereits eingeplanten) aus und beendet sich dann."
 
 #: ../../library/asyncio-eventloop.rst:140
 msgid ""
@@ -216,40 +275,51 @@ msgid ""
 "will run the next time :meth:`run_forever` or :meth:`run_until_complete` is "
 "called."
 msgstr ""
+"Wird :meth:`stop` aufgerufen, während :meth:`run_forever` läuft, führt die "
+"Schleife den aktuellen Stapel von Callbacks aus und beendet sich dann. "
+"Beachte, dass in diesem Fall von Callbacks neu eingeplante Callbacks nicht "
+"ausgeführt werden. Stattdessen laufen sie beim nächsten Aufruf von :meth:"
+"`run_forever` oder :meth:`run_until_complete`."
 
 #: ../../library/asyncio-eventloop.rst:148
 msgid "Stop the event loop."
-msgstr ""
+msgstr "Die Ereignisschleife anhalten."
 
 #: ../../library/asyncio-eventloop.rst:152
 msgid "Return ``True`` if the event loop is currently running."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn die Ereignisschleife gerade läuft."
 
 #: ../../library/asyncio-eventloop.rst:156
 msgid "Return ``True`` if the event loop was closed."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn die Ereignisschleife geschlossen wurde."
 
 #: ../../library/asyncio-eventloop.rst:160
 msgid "Close the event loop."
-msgstr ""
+msgstr "Die Ereignisschleife schließen."
 
 #: ../../library/asyncio-eventloop.rst:162
 msgid ""
 "The loop must not be running when this function is called. Any pending "
 "callbacks will be discarded."
 msgstr ""
+"Die Schleife darf beim Aufruf dieser Funktion nicht laufen. Alle "
+"ausstehenden Callbacks werden verworfen."
 
 #: ../../library/asyncio-eventloop.rst:165
 msgid ""
 "This method clears all queues and shuts down the executor, but does not wait "
 "for the executor to finish."
 msgstr ""
+"Diese Methode leert alle Warteschlangen und fährt den Executor herunter, "
+"wartet aber nicht, bis der Executor fertig ist."
 
 #: ../../library/asyncio-eventloop.rst:168
 msgid ""
 "This method is idempotent and irreversible.  No other methods should be "
 "called after the event loop is closed."
 msgstr ""
+"Diese Methode ist idempotent und unumkehrbar. Nach dem Schließen der "
+"Ereignisschleife sollten keine anderen Methoden mehr aufgerufen werden."
 
 #: ../../library/asyncio-eventloop.rst:174
 msgid ""
@@ -258,12 +328,20 @@ msgid ""
 "loop will issue a warning if a new asynchronous generator is iterated. This "
 "should be used to reliably finalize all scheduled asynchronous generators."
 msgstr ""
+"Plant das Schließen aller derzeit offenen :term:`asynchronen Generator "
+"<asynchronous generator>`-Objekte mit einem Aufruf von :meth:`~agen.aclose` "
+"ein. Nach dem Aufruf dieser Methode gibt die Ereignisschleife eine Warnung "
+"aus, wenn über einen neuen asynchronen Generator iteriert wird. Damit "
+"sollten alle eingeplanten asynchronen Generatoren zuverlässig finalisiert "
+"werden."
 
 #: ../../library/asyncio-eventloop.rst:180
 msgid ""
 "Note that there is no need to call this function when :func:`asyncio.run` is "
 "used."
 msgstr ""
+"Beachte, dass diese Funktion bei Verwendung von :func:`asyncio.run` nicht "
+"aufgerufen werden muss."
 
 #: ../../library/asyncio-eventloop.rst:183
 #: ../../library/asyncio-eventloop.rst:1401
@@ -279,14 +357,23 @@ msgid ""
 "    loop.run_until_complete(loop.shutdown_asyncgens())\n"
 "    loop.close()"
 msgstr ""
+"try:\n"
+"    loop.run_forever()\n"
+"finally:\n"
+"    loop.run_until_complete(loop.shutdown_asyncgens())\n"
+"    loop.close()"
 
 #: ../../library/asyncio-eventloop.rst:196
 msgid ""
 "Schedule the closure of the default executor and wait for it to join all of "
 "the threads in the :class:`~concurrent.futures.ThreadPoolExecutor`. Once "
-"this method has been called, using the default executor "
-"with :meth:`loop.run_in_executor` will raise a :exc:`RuntimeError`."
+"this method has been called, using the default executor with :meth:`loop."
+"run_in_executor` will raise a :exc:`RuntimeError`."
 msgstr ""
+"Plant das Schließen des Standard-Executors ein und wartet, bis er alle "
+"Threads im :class:`~concurrent.futures.ThreadPoolExecutor` gejoint hat. Nach "
+"dem Aufruf dieser Methode löst die Verwendung des Standard-Executors mit :"
+"meth:`loop.run_in_executor` einen :exc:`RuntimeError` aus."
 
 #: ../../library/asyncio-eventloop.rst:202
 msgid ""
@@ -294,6 +381,9 @@ msgid ""
 "seconds) the executor will be given to finish joining. With the default, "
 "``None``, the executor is allowed an unlimited amount of time."
 msgstr ""
+"Der Parameter *timeout* gibt an, wie viel Zeit (in :class:`float`-Sekunden) "
+"der Executor zum Joinen bekommt. Beim Standardwert ``None`` hat der Executor "
+"unbegrenzt Zeit."
 
 #: ../../library/asyncio-eventloop.rst:207
 msgid ""
@@ -301,49 +391,64 @@ msgid ""
 "default executor is terminated without waiting for its threads to finish "
 "joining."
 msgstr ""
+"Wird *timeout* erreicht, wird eine :exc:`RuntimeWarning` ausgegeben und der "
+"Standard-Executor beendet, ohne darauf zu warten, dass seine Threads gejoint "
+"sind."
 
 #: ../../library/asyncio-eventloop.rst:213
 msgid ""
 "Do not call this method when using :func:`asyncio.run`, as the latter "
 "handles default executor shutdown automatically."
 msgstr ""
+"Rufe diese Methode nicht bei Verwendung von :func:`asyncio.run` auf, da "
+"Letzteres das Herunterfahren des Standard-Executors automatisch erledigt."
 
 #: ../../library/asyncio-eventloop.rst:218
 msgid "Added the *timeout* parameter."
-msgstr ""
+msgstr "Der Parameter *timeout* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:222
 msgid "Scheduling callbacks"
-msgstr ""
+msgstr "Callbacks einplanen"
 
 #: ../../library/asyncio-eventloop.rst:226
 msgid ""
 "Schedule the *callback* :term:`callback` to be called with *args* arguments "
 "at the next iteration of the event loop."
 msgstr ""
+"Plant den :term:`Callback <callback>` *callback* ein, der beim nächsten "
+"Durchlauf der Ereignisschleife mit den Argumenten *args* aufgerufen wird."
 
 #: ../../library/asyncio-eventloop.rst:229
 msgid ""
 "Return an instance of :class:`asyncio.Handle`, which can be used later to "
 "cancel the callback."
 msgstr ""
+"Gibt eine Instanz von :class:`asyncio.Handle` zurück, mit der der Callback "
+"später abgebrochen werden kann."
 
 #: ../../library/asyncio-eventloop.rst:232
 msgid ""
 "Callbacks are called in the order in which they are registered. Each "
 "callback will be called exactly once."
 msgstr ""
+"Callbacks werden in der Reihenfolge aufgerufen, in der sie registriert "
+"wurden. Jeder Callback wird genau einmal aufgerufen."
 
 #: ../../library/asyncio-eventloop.rst:235
 msgid ""
-"The optional keyword-only *context* argument specifies a "
-"custom :class:`contextvars.Context` for the *callback* to run in. Callbacks "
-"use the current context when no *context* is provided."
+"The optional keyword-only *context* argument specifies a custom :class:"
+"`contextvars.Context` for the *callback* to run in. Callbacks use the "
+"current context when no *context* is provided."
 msgstr ""
+"Das optionale, nur als Schlüsselwort zulässige Argument *context* gibt einen "
+"eigenen :class:`contextvars.Context` an, in dem *callback* ausgeführt wird. "
+"Wird kein *context* angegeben, verwenden Callbacks den aktuellen Kontext."
 
 #: ../../library/asyncio-eventloop.rst:239
 msgid "Unlike :meth:`call_soon_threadsafe`, this method is not thread-safe."
 msgstr ""
+"Anders als :meth:`call_soon_threadsafe` ist diese Methode nicht threadsicher."
 
 #: ../../library/asyncio-eventloop.rst:243
 msgid ""
@@ -351,6 +456,9 @@ msgid ""
 "another thread, this function *must* be used, since :meth:`call_soon` is not "
 "thread-safe."
 msgstr ""
+"Eine threadsichere Variante von :meth:`call_soon`. Beim Einplanen von "
+"Callbacks aus einem anderen Thread *muss* diese Funktion verwendet werden, "
+"da :meth:`call_soon` nicht threadsicher ist."
 
 #: ../../library/asyncio-eventloop.rst:247
 msgid ""
@@ -358,18 +466,26 @@ msgid ""
 "handler, however, it is not safe or fruitful to use the returned handle in "
 "such contexts."
 msgstr ""
+"Diese Funktion kann sicher aus einem reentranten Kontext oder einem Signal-"
+"Handler aufgerufen werden. Es ist aber weder sicher noch sinnvoll, das "
+"zurückgegebene Handle in solchen Kontexten zu verwenden."
 
 #: ../../library/asyncio-eventloop.rst:250
 msgid ""
 "Raises :exc:`RuntimeError` if called on a loop that's been closed. This can "
 "happen on a secondary thread when the main application is shutting down."
 msgstr ""
+"Löst :exc:`RuntimeError` aus, wenn sie für eine bereits geschlossene "
+"Schleife aufgerufen wird. Das kann in einem sekundären Thread passieren, "
+"während die Hauptanwendung herunterfährt."
 
 #: ../../library/asyncio-eventloop.rst:254
 msgid ""
 "See the :ref:`concurrency and multithreading <asyncio-multithreading>` "
 "section of the documentation."
 msgstr ""
+"Siehe den Abschnitt :ref:`Nebenläufigkeit und Multithreading <asyncio-"
+"multithreading>` der Dokumentation."
 
 #: ../../library/asyncio-eventloop.rst:257
 #: ../../library/asyncio-eventloop.rst:314
@@ -378,12 +494,16 @@ msgid ""
 "The *context* keyword-only parameter was added. See :pep:`567` for more "
 "details."
 msgstr ""
+"Der Nur-Schlüsselwort-Parameter *context* wurde hinzugefügt. Mehr dazu in :"
+"pep:`567`."
 
 #: ../../library/asyncio-eventloop.rst:265
 msgid ""
 "Most :mod:`asyncio` scheduling functions don't allow passing keyword "
 "arguments.  To do that, use :func:`functools.partial`::"
 msgstr ""
+"Die meisten Einplanungsfunktionen von :mod:`asyncio` erlauben keine Übergabe "
+"von Schlüsselwortargumenten. Verwende dafür :func:`functools.partial`::"
 
 #: ../../library/asyncio-eventloop.rst:268
 msgid ""
@@ -391,28 +511,38 @@ msgid ""
 "loop.call_soon(\n"
 "    functools.partial(print, \"Hello\", flush=True))"
 msgstr ""
+"# will schedule \"print(\"Hello\", flush=True)\"\n"
+"loop.call_soon(\n"
+"    functools.partial(print, \"Hello\", flush=True))"
 
 #: ../../library/asyncio-eventloop.rst:272
 msgid ""
 "Using partial objects is usually more convenient than using lambdas, as "
 "asyncio can render partial objects better in debug and error messages."
 msgstr ""
+"partial-Objekte sind meist bequemer als Lambdas, da asyncio partial-Objekte "
+"in Debug- und Fehlermeldungen besser darstellen kann."
 
 #: ../../library/asyncio-eventloop.rst:280
 msgid "Scheduling delayed callbacks"
-msgstr ""
+msgstr "Verzögerte Callbacks einplanen"
 
 #: ../../library/asyncio-eventloop.rst:282
 msgid ""
 "Event loop provides mechanisms to schedule callback functions to be called "
 "at some point in the future.  Event loop uses monotonic clocks to track time."
 msgstr ""
+"Die Ereignisschleife bietet Mechanismen, um Callback-Funktionen zur "
+"Ausführung zu einem späteren Zeitpunkt einzuplanen. Die Ereignisschleife "
+"verwendet monotone Uhren zur Zeitmessung."
 
 #: ../../library/asyncio-eventloop.rst:289
 msgid ""
 "Schedule *callback* to be called after the given *delay* number of seconds "
 "(can be either an int or a float)."
 msgstr ""
+"Plant *callback* ein, der nach der angegebenen Anzahl *delay* Sekunden (int "
+"oder float) aufgerufen wird."
 
 #: ../../library/asyncio-eventloop.rst:292
 #: ../../library/asyncio-eventloop.rst:331
@@ -420,12 +550,17 @@ msgid ""
 "An instance of :class:`asyncio.TimerHandle` is returned which can be used to "
 "cancel the callback."
 msgstr ""
+"Zurückgegeben wird eine Instanz von :class:`asyncio.TimerHandle`, mit der "
+"der Callback abgebrochen werden kann."
 
 #: ../../library/asyncio-eventloop.rst:295
 msgid ""
 "*callback* will be called exactly once.  If two callbacks are scheduled for "
 "exactly the same time, the order in which they are called is undefined."
 msgstr ""
+"*callback* wird genau einmal aufgerufen. Sind zwei Callbacks für genau "
+"denselben Zeitpunkt eingeplant, ist die Reihenfolge ihres Aufrufs "
+"undefiniert."
 
 #: ../../library/asyncio-eventloop.rst:299
 msgid ""
@@ -433,43 +568,62 @@ msgid ""
 "called. Use :func:`functools.partial` :ref:`to pass keyword arguments "
 "<asyncio-pass-keywords>` to *callback*."
 msgstr ""
+"Die optionalen Positionsargumente *args* werden beim Aufruf an den Callback "
+"übergeben. Verwende :func:`functools.partial`, :ref:`um "
+"Schlüsselwortargumente <asyncio-pass-keywords>` an *callback* zu übergeben."
 
 #: ../../library/asyncio-eventloop.rst:304
 msgid ""
-"An optional keyword-only *context* argument allows specifying a "
-"custom :class:`contextvars.Context` for the *callback* to run in. The "
-"current context is used when no *context* is provided."
+"An optional keyword-only *context* argument allows specifying a custom :"
+"class:`contextvars.Context` for the *callback* to run in. The current "
+"context is used when no *context* is provided."
 msgstr ""
+"Mit dem optionalen Nur-Schlüsselwort-Argument *context* lässt sich ein "
+"eigener :class:`contextvars.Context` angeben, in dem der *callback* "
+"ausgeführt wird. Wird kein *context* angegeben, wird der aktuelle Kontext "
+"verwendet."
 
 #: ../../library/asyncio-eventloop.rst:310
 msgid ""
 "For performance, callbacks scheduled with :meth:`loop.call_later` may run up "
-"to one clock-resolution early (see "
-"``time.get_clock_info('monotonic').resolution``)."
+"to one clock-resolution early (see ``time.get_clock_info('monotonic')."
+"resolution``)."
 msgstr ""
+"Aus Leistungsgründen können mit :meth:`loop.call_later` eingeplante "
+"Callbacks bis zu einer Uhrenauflösung zu früh laufen (siehe ``time."
+"get_clock_info('monotonic').resolution``)."
 
 #: ../../library/asyncio-eventloop.rst:318
 msgid ""
 "In Python 3.7 and earlier with the default event loop implementation, the "
 "*delay* could not exceed one day. This has been fixed in Python 3.8."
 msgstr ""
+"In Python 3.7 und früher konnte *delay* mit der Standardimplementierung der "
+"Ereignisschleife einen Tag nicht überschreiten. Das wurde in Python 3.8 "
+"behoben."
 
 #: ../../library/asyncio-eventloop.rst:325
 msgid ""
 "Schedule *callback* to be called at the given absolute timestamp *when* (an "
 "int or a float), using the same time reference as :meth:`loop.time`."
 msgstr ""
+"Plant *callback* ein, der zum angegebenen absoluten Zeitstempel *when* (int "
+"oder float) aufgerufen wird, mit derselben Zeitreferenz wie :meth:`loop."
+"time`."
 
 #: ../../library/asyncio-eventloop.rst:329
 msgid "This method's behavior is the same as :meth:`call_later`."
-msgstr ""
+msgstr "Das Verhalten dieser Methode ist dasselbe wie bei :meth:`call_later`."
 
 #: ../../library/asyncio-eventloop.rst:336
 msgid ""
 "For performance, callbacks scheduled with :meth:`loop.call_at` may run up to "
-"one clock-resolution early (see "
-"``time.get_clock_info('monotonic').resolution``)."
+"one clock-resolution early (see ``time.get_clock_info('monotonic')."
+"resolution``)."
 msgstr ""
+"Aus Leistungsgründen können mit :meth:`loop.call_at` eingeplante Callbacks "
+"bis zu einer Uhrenauflösung zu früh laufen (siehe ``time."
+"get_clock_info('monotonic').resolution``)."
 
 #: ../../library/asyncio-eventloop.rst:344
 msgid ""
@@ -477,30 +631,40 @@ msgid ""
 "difference between *when* and the current time could not exceed one day.  "
 "This has been fixed in Python 3.8."
 msgstr ""
+"In Python 3.7 und früher konnte die Differenz zwischen *when* und der "
+"aktuellen Zeit mit der Standardimplementierung der Ereignisschleife einen "
+"Tag nicht überschreiten. Das wurde in Python 3.8 behoben."
 
 #: ../../library/asyncio-eventloop.rst:351
 msgid ""
 "Return the current time, as a :class:`float` value, according to the event "
 "loop's internal monotonic clock."
 msgstr ""
+"Gibt die aktuelle Zeit als :class:`float`-Wert gemäß der internen monotonen "
+"Uhr der Ereignisschleife zurück."
 
 #: ../../library/asyncio-eventloop.rst:355
 msgid ""
 "In Python 3.7 and earlier timeouts (relative *delay* or absolute *when*) "
 "should not exceed one day.  This has been fixed in Python 3.8."
 msgstr ""
+"In Python 3.7 und früher sollten Zeitlimits (relatives *delay* oder "
+"absolutes *when*) einen Tag nicht überschreiten. Das wurde in Python 3.8 "
+"behoben."
 
 #: ../../library/asyncio-eventloop.rst:361
 msgid "The :func:`asyncio.sleep` function."
-msgstr ""
+msgstr "Die Funktion :func:`asyncio.sleep`."
 
 #: ../../library/asyncio-eventloop.rst:365
 msgid "Creating futures and tasks"
-msgstr ""
+msgstr "Futures und Tasks erzeugen"
 
 #: ../../library/asyncio-eventloop.rst:369
 msgid "Create an :class:`asyncio.Future` object attached to the event loop."
 msgstr ""
+"Erzeugt ein an die Ereignisschleife gebundenes :class:`asyncio.Future`-"
+"Objekt."
 
 #: ../../library/asyncio-eventloop.rst:371
 msgid ""
@@ -508,19 +672,27 @@ msgid ""
 "party event loops provide alternative implementations of the Future object "
 "(with better performance or instrumentation)."
 msgstr ""
+"Das ist der bevorzugte Weg, in asyncio Futures zu erzeugen. So können "
+"Ereignisschleifen von Drittanbietern alternative Implementierungen des "
+"Future-Objekts bereitstellen (mit besserer Leistung oder Instrumentierung)."
 
 #: ../../library/asyncio-eventloop.rst:379
 msgid ""
-"Schedule the execution of :ref:`coroutine <coroutine>` *coro*. Return "
-"a :class:`Task` object."
+"Schedule the execution of :ref:`coroutine <coroutine>` *coro*. Return a :"
+"class:`Task` object."
 msgstr ""
+"Plant die Ausführung der :ref:`Coroutine <coroutine>` *coro* ein. Gibt ein :"
+"class:`Task`-Objekt zurück."
 
 #: ../../library/asyncio-eventloop.rst:382
 msgid ""
 "Third-party event loops can use their own subclass of :class:`Task` for "
-"interoperability. In this case, the result type is a subclass "
-"of :class:`Task`."
+"interoperability. In this case, the result type is a subclass of :class:"
+"`Task`."
 msgstr ""
+"Ereignisschleifen von Drittanbietern können zur Interoperabilität eine "
+"eigene Unterklasse von :class:`Task` verwenden. In diesem Fall ist der "
+"Ergebnistyp eine Unterklasse von :class:`Task`."
 
 #: ../../library/asyncio-eventloop.rst:386
 msgid ""
@@ -528,41 +700,57 @@ msgid ""
 "constructor (or factory) - all of the keyword arguments to this function are "
 "passed through to that interface."
 msgstr ""
+"Die vollständige Funktionssignatur entspricht weitgehend der des :class:"
+"`Task`-Konstruktors (oder der Factory) - alle Schlüsselwortargumente dieser "
+"Funktion werden an diese Schnittstelle durchgereicht."
 
 #: ../../library/asyncio-eventloop.rst:390
 msgid ""
 "If the *name* argument is provided and not ``None``, it is set as the name "
 "of the task using :meth:`Task.set_name`."
 msgstr ""
+"Ist das Argument *name* angegeben und nicht ``None``, wird es mit :meth:"
+"`Task.set_name` als Name der Task gesetzt."
 
 #: ../../library/asyncio-eventloop.rst:393
 msgid ""
-"An optional keyword-only *context* argument allows specifying a "
-"custom :class:`contextvars.Context` for the *coro* to run in. The current "
-"context copy is created when no *context* is provided."
+"An optional keyword-only *context* argument allows specifying a custom :"
+"class:`contextvars.Context` for the *coro* to run in. The current context "
+"copy is created when no *context* is provided."
 msgstr ""
+"Mit dem optionalen, nur als Schlüsselwort zulässigen Argument *context* "
+"lässt sich ein eigener :class:`contextvars.Context` angeben, in dem *coro* "
+"ausgeführt wird. Wird kein *context* angegeben, wird eine Kopie des "
+"aktuellen Kontexts erzeugt."
 
 #: ../../library/asyncio-eventloop.rst:397
 msgid ""
 "An optional keyword-only *eager_start* argument allows specifying if the "
 "task should execute eagerly during the call to create_task, or be scheduled "
-"later. If *eager_start* is not passed the mode set "
-"by :meth:`loop.set_task_factory` will be used."
+"later. If *eager_start* is not passed the mode set by :meth:`loop."
+"set_task_factory` will be used."
 msgstr ""
+"Mit dem optionalen, nur als Schlüsselwort zulässigen Argument *eager_start* "
+"lässt sich angeben, ob die Task während des Aufrufs von create_task sofort "
+"ausgeführt oder später eingeplant werden soll. Wird *eager_start* nicht "
+"übergeben, wird der mit :meth:`loop.set_task_factory` eingestellte Modus "
+"verwendet."
 
 #: ../../library/asyncio-eventloop.rst:402
 msgid "Added the *name* parameter."
-msgstr ""
+msgstr "Der Parameter *name* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:405
 msgid "Added the *context* parameter."
-msgstr ""
+msgstr "Der Parameter *context* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:408
 msgid ""
 "Added ``kwargs`` which passes on arbitrary extra parameters, including  "
 "``name`` and ``context``."
 msgstr ""
+"``kwargs`` hinzugefügt, das beliebige zusätzliche Parameter weiterreicht, "
+"einschließlich ``name`` und ``context``."
 
 #: ../../library/asyncio-eventloop.rst:411
 msgid ""
@@ -570,16 +758,23 @@ msgid ""
 "while still passing on other arbitrary keyword arguments (to avoid breaking "
 "backwards compatibility with 3.13.3)."
 msgstr ""
+"Die Änderung, die *name* und *context* weiterreicht (wenn sie None sind), "
+"wurde zurückgenommen, während andere beliebige Schlüsselwortargumente "
+"weiterhin weitergereicht werden (um die Abwärtskompatibilität mit 3.13.3 "
+"nicht zu brechen)."
 
 #: ../../library/asyncio-eventloop.rst:415
 msgid ""
 "All *kwargs* are now passed on. The *eager_start* parameter works with eager "
 "task factories."
 msgstr ""
+"Alle *kwargs* werden jetzt weitergereicht. Der Parameter *eager_start* "
+"funktioniert mit Eager-Task-Factorys."
 
 #: ../../library/asyncio-eventloop.rst:420
 msgid "Set a task factory that will be used by :meth:`loop.create_task`."
 msgstr ""
+"Setzt eine Task-Factory, die von :meth:`loop.create_task` verwendet wird."
 
 #: ../../library/asyncio-eventloop.rst:423
 msgid ""
@@ -589,47 +784,66 @@ msgid ""
 "*coro* is a coroutine object.  The callable must pass on all *kwargs*, and "
 "return a :class:`asyncio.Task`-compatible object."
 msgstr ""
+"Ist *factory* ``None``, wird die Standard-Task-Factory gesetzt. Andernfalls "
+"muss *factory* ein *aufrufbares Objekt* mit der Signatur ``(loop, coro, "
+"**kwargs)`` sein, wobei *loop* eine Referenz auf die aktive Ereignisschleife "
+"und *coro* ein Coroutine-Objekt ist. Das aufrufbare Objekt muss alle "
+"*kwargs* weiterreichen und ein mit :class:`asyncio.Task` kompatibles Objekt "
+"zurückgeben."
 
 #: ../../library/asyncio-eventloop.rst:429
 msgid "Required that all *kwargs* are passed on to :class:`asyncio.Task`."
 msgstr ""
+"Es ist jetzt erforderlich, dass alle *kwargs* an :class:`asyncio.Task` "
+"weitergereicht werden."
 
 #: ../../library/asyncio-eventloop.rst:432
 msgid ""
 "*name* is no longer passed to task factories. *context* is no longer passed "
 "to task factories if it is ``None``."
 msgstr ""
+"*name* wird nicht mehr an Task-Factorys übergeben. *context* wird nicht mehr "
+"an Task-Factorys übergeben, wenn es ``None`` ist."
 
 #: ../../library/asyncio-eventloop.rst:436
 msgid ""
 "*name* and *context* are now unconditionally passed on to task factories "
 "again."
 msgstr ""
+"*name* und *context* werden jetzt wieder bedingungslos an Task-Factorys "
+"übergeben."
 
 #: ../../library/asyncio-eventloop.rst:441
 msgid "Return a task factory or ``None`` if the default one is in use."
 msgstr ""
+"Gibt eine Task-Factory zurück oder ``None``, wenn die Standard-Factory "
+"verwendet wird."
 
 #: ../../library/asyncio-eventloop.rst:445
 msgid "Opening network connections"
-msgstr ""
+msgstr "Netzwerkverbindungen öffnen"
 
 #: ../../library/asyncio-eventloop.rst:457
 msgid ""
 "Open a streaming transport connection to a given address specified by *host* "
 "and *port*."
 msgstr ""
+"Öffnet eine Streaming-Transportverbindung zu einer durch *host* und *port* "
+"angegebenen Adresse."
 
 #: ../../library/asyncio-eventloop.rst:460
 msgid ""
-"The socket family can be either :py:const:`~socket.AF_INET` "
-"or :py:const:`~socket.AF_INET6` depending on *host* (or the *family* "
-"argument, if provided)."
+"The socket family can be either :py:const:`~socket.AF_INET` or :py:const:"
+"`~socket.AF_INET6` depending on *host* (or the *family* argument, if "
+"provided)."
 msgstr ""
+"Die Socket-Familie kann je nach *host* (oder dem Argument *family*, falls "
+"angegeben) entweder :py:const:`~socket.AF_INET` oder :py:const:`~socket."
+"AF_INET6` sein."
 
 #: ../../library/asyncio-eventloop.rst:464
 msgid "The socket type will be :py:const:`~socket.SOCK_STREAM`."
-msgstr ""
+msgstr "Der Socket-Typ ist :py:const:`~socket.SOCK_STREAM`."
 
 #: ../../library/asyncio-eventloop.rst:466
 #: ../../library/asyncio-eventloop.rst:1278
@@ -638,61 +852,79 @@ msgid ""
 "*protocol_factory* must be a callable returning an :ref:`asyncio protocol "
 "<asyncio-protocol>` implementation."
 msgstr ""
+"*protocol_factory* muss ein aufrufbares Objekt sein, das eine "
+"Implementierung eines :ref:`asyncio-Protokolls <asyncio-protocol>` "
+"zurückgibt."
 
 #: ../../library/asyncio-eventloop.rst:469
 msgid ""
 "This method will try to establish the connection in the background. When "
 "successful, it returns a ``(transport, protocol)`` pair."
 msgstr ""
+"Diese Methode versucht, die Verbindung im Hintergrund herzustellen. Bei "
+"Erfolg gibt sie ein Paar ``(transport, protocol)`` zurück."
 
 #: ../../library/asyncio-eventloop.rst:472
 msgid "The chronological synopsis of the underlying operation is as follows:"
-msgstr ""
+msgstr "Der zeitliche Ablauf der zugrunde liegenden Operation ist wie folgt:"
 
 #: ../../library/asyncio-eventloop.rst:474
 msgid ""
 "The connection is established and a :ref:`transport <asyncio-transport>` is "
 "created for it."
 msgstr ""
+"Die Verbindung wird hergestellt und ein :ref:`Transport <asyncio-transport>` "
+"dafür erzeugt."
 
 #: ../../library/asyncio-eventloop.rst:477
 msgid ""
-"*protocol_factory* is called without arguments and is expected to return "
-"a :ref:`protocol <asyncio-protocol>` instance."
+"*protocol_factory* is called without arguments and is expected to return a :"
+"ref:`protocol <asyncio-protocol>` instance."
 msgstr ""
+"*protocol_factory* wird ohne Argumente aufgerufen und soll eine :ref:"
+"`Protokoll <asyncio-protocol>`-Instanz zurückgeben."
 
 #: ../../library/asyncio-eventloop.rst:480
 msgid ""
-"The protocol instance is coupled with the transport by calling "
-"its :meth:`~BaseProtocol.connection_made` method."
+"The protocol instance is coupled with the transport by calling its :meth:"
+"`~BaseProtocol.connection_made` method."
 msgstr ""
+"Die Protokollinstanz wird mit dem Transport verbunden, indem ihre Methode :"
+"meth:`~BaseProtocol.connection_made` aufgerufen wird."
 
 #: ../../library/asyncio-eventloop.rst:483
 msgid "A ``(transport, protocol)`` tuple is returned on success."
-msgstr ""
+msgstr "Bei Erfolg wird ein Tupel ``(transport, protocol)`` zurückgegeben."
 
 #: ../../library/asyncio-eventloop.rst:485
 msgid ""
 "The created transport is an implementation-dependent bidirectional stream."
 msgstr ""
+"Der erzeugte Transport ist ein implementierungsabhängiger bidirektionaler "
+"Stream."
 
 #: ../../library/asyncio-eventloop.rst:488
 #: ../../library/asyncio-eventloop.rst:625
 msgid "Other arguments:"
-msgstr ""
+msgstr "Weitere Argumente:"
 
 #: ../../library/asyncio-eventloop.rst:490
 msgid ""
 "*ssl*: if given and not false, a SSL/TLS transport is created (by default a "
 "plain TCP transport is created).  If *ssl* is a :class:`ssl.SSLContext` "
-"object, this context is used to create the transport; if *ssl* "
-"is :const:`True`, a default context returned "
-"from :func:`ssl.create_default_context` is used."
+"object, this context is used to create the transport; if *ssl* is :const:"
+"`True`, a default context returned from :func:`ssl.create_default_context` "
+"is used."
 msgstr ""
+"*ssl*: Ist es angegeben und nicht falsch, wird ein SSL/TLS-Transport erzeugt "
+"(standardmäßig wird ein einfacher TCP-Transport erzeugt). Ist *ssl* ein :"
+"class:`ssl.SSLContext`-Objekt, wird dieser Kontext zum Erzeugen des "
+"Transports verwendet. Ist *ssl* :const:`True`, wird ein von :func:`ssl."
+"create_default_context` zurückgegebener Standardkontext verwendet."
 
 #: ../../library/asyncio-eventloop.rst:496
 msgid ":ref:`SSL/TLS security considerations <ssl-security>`"
-msgstr ""
+msgstr ":ref:`Sicherheitshinweise zu SSL/TLS <ssl-security>`"
 
 #: ../../library/asyncio-eventloop.rst:498
 msgid ""
@@ -704,6 +936,13 @@ msgid ""
 "matching is disabled (which is a serious security risk, allowing for "
 "potential man-in-the-middle attacks)."
 msgstr ""
+"*server_hostname* setzt oder überschreibt den Hostnamen, mit dem das "
+"Zertifikat des Zielservers abgeglichen wird. Sollte nur übergeben werden, "
+"wenn *ssl* nicht ``None`` ist. Standardmäßig wird der Wert des Arguments "
+"*host* verwendet. Ist *host* leer, gibt es keinen Standardwert, und du musst "
+"einen Wert für *server_hostname* übergeben. Ist *server_hostname* ein leerer "
+"String, ist der Abgleich des Hostnamens deaktiviert (was ein ernstes "
+"Sicherheitsrisiko ist, da es Man-in-the-Middle-Angriffe ermöglichen kann)."
 
 #: ../../library/asyncio-eventloop.rst:506
 msgid ""
@@ -712,6 +951,10 @@ msgid ""
 "these should all be integers from the corresponding :mod:`socket` module "
 "constants."
 msgstr ""
+"*family*, *proto* und *flags* sind die optionale Adressfamilie, das "
+"Protokoll und die Flags, die zur Auflösung von *host* an getaddrinfo() "
+"durchgereicht werden. Sind sie angegeben, sollten sie alle Ganzzahlen aus "
+"den entsprechenden Konstanten des Moduls :mod:`socket` sein."
 
 #: ../../library/asyncio-eventloop.rst:511
 msgid ""
@@ -722,6 +965,12 @@ msgid ""
 "Delay\" as defined in :rfc:`8305`. A sensible default value recommended by "
 "the RFC is ``0.25`` (250 milliseconds)."
 msgstr ""
+"*happy_eyeballs_delay* aktiviert, sofern angegeben, Happy Eyeballs für diese "
+"Verbindung. Es sollte eine Gleitkommazahl sein, die angibt, wie viele "
+"Sekunden auf den Abschluss eines Verbindungsversuchs gewartet wird, bevor "
+"parallel der nächste Versuch gestartet wird. Das ist die „Connection Attempt "
+"Delay“ gemäß :rfc:`8305`. Ein sinnvoller, vom RFC empfohlener Standardwert "
+"ist ``0.25`` (250 Millisekunden)."
 
 #: ../../library/asyncio-eventloop.rst:519
 msgid ""
@@ -733,23 +982,38 @@ msgid ""
 "Count\" as defined in :rfc:`8305`. The default is ``0`` if "
 "*happy_eyeballs_delay* is not specified, and ``1`` if it is."
 msgstr ""
+"*interleave* steuert die Umordnung von Adressen, wenn ein Hostname zu "
+"mehreren IP-Adressen aufgelöst wird. Ist es ``0`` oder nicht angegeben, wird "
+"nicht umgeordnet, und die Adressen werden in der von :meth:`getaddrinfo` "
+"zurückgegebenen Reihenfolge versucht. Wird eine positive Ganzzahl angegeben, "
+"werden die Adressen nach Adressfamilie verschränkt, und die angegebene "
+"Ganzzahl wird als „First Address Family Count“ gemäß :rfc:`8305` "
+"interpretiert. Standard ist ``0``, wenn *happy_eyeballs_delay* nicht "
+"angegeben ist, andernfalls ``1``."
 
 #: ../../library/asyncio-eventloop.rst:528
 msgid ""
-"*sock*, if given, should be an existing, already "
-"connected :class:`socket.socket` object to be used by the transport. If "
-"*sock* is given, none of *host*, *port*, *family*, *proto*, *flags*, "
-"*happy_eyeballs_delay*, *interleave* and *local_addr* should be specified."
+"*sock*, if given, should be an existing, already connected :class:`socket."
+"socket` object to be used by the transport. If *sock* is given, none of "
+"*host*, *port*, *family*, *proto*, *flags*, *happy_eyeballs_delay*, "
+"*interleave* and *local_addr* should be specified."
 msgstr ""
+"*sock* sollte, sofern angegeben, ein bestehendes, bereits verbundenes :class:"
+"`socket.socket`-Objekt sein, das vom Transport verwendet wird. Ist *sock* "
+"angegeben, sollte keines von *host*, *port*, *family*, *proto*, *flags*, "
+"*happy_eyeballs_delay*, *interleave* und *local_addr* angegeben werden."
 
 #: ../../library/asyncio-eventloop.rst:536
 #: ../../library/asyncio-eventloop.rst:662
 #: ../../library/asyncio-eventloop.rst:910
 msgid ""
 "The *sock* argument transfers ownership of the socket to the transport "
-"created. To close the socket, call the "
-"transport's :meth:`~asyncio.BaseTransport.close` method."
+"created. To close the socket, call the transport's :meth:`~asyncio."
+"BaseTransport.close` method."
 msgstr ""
+"Das Argument *sock* überträgt den Besitz des Sockets an den erzeugten "
+"Transport. Um den Socket zu schließen, rufe die Methode :meth:`~asyncio."
+"BaseTransport.close` des Transports auf."
 
 #: ../../library/asyncio-eventloop.rst:540
 msgid ""
@@ -757,6 +1021,9 @@ msgid ""
 "the socket locally.  The *local_host* and *local_port* are looked up using "
 "``getaddrinfo()``, similarly to *host* and *port*."
 msgstr ""
+"*local_addr* ist, sofern angegeben, ein Tupel ``(local_host, local_port)``, "
+"mit dem der Socket lokal gebunden wird. *local_host* und *local_port* werden "
+"wie *host* und *port* mit ``getaddrinfo()`` aufgelöst."
 
 #: ../../library/asyncio-eventloop.rst:544
 #: ../../library/asyncio-eventloop.rst:1006
@@ -765,6 +1032,9 @@ msgid ""
 "wait for the TLS handshake to complete before aborting the connection. "
 "``60.0`` seconds if ``None`` (default)."
 msgstr ""
+"*ssl_handshake_timeout* ist (bei einer TLS-Verbindung) die Zeit in Sekunden, "
+"die auf den Abschluss des TLS-Handshakes gewartet wird, bevor die Verbindung "
+"abgebrochen wird. ``60.0`` Sekunden bei ``None`` (Standard)."
 
 #: ../../library/asyncio-eventloop.rst:548
 #: ../../library/asyncio-eventloop.rst:817
@@ -775,6 +1045,9 @@ msgid ""
 "to complete before aborting the connection. ``30.0`` seconds if ``None`` "
 "(default)."
 msgstr ""
+"*ssl_shutdown_timeout* ist die Zeit in Sekunden, die auf den Abschluss des "
+"SSL-Herunterfahrens gewartet wird, bevor die Verbindung abgebrochen wird. "
+"``30.0`` Sekunden bei ``None`` (Standard)."
 
 #: ../../library/asyncio-eventloop.rst:552
 msgid ""
@@ -785,26 +1058,36 @@ msgid ""
 "``True``, an ``ExceptionGroup`` will be raised containing all exceptions "
 "(even if there is only one)."
 msgstr ""
+"*all_errors* bestimmt, welche Ausnahmen ausgelöst werden, wenn keine "
+"Verbindung hergestellt werden kann. Standardmäßig wird nur eine einzige "
+"``Exception`` ausgelöst: die erste Ausnahme, wenn es nur eine gibt oder alle "
+"Fehler dieselbe Meldung haben, oder ein einzelner ``OSError`` mit den "
+"zusammengefassten Fehlermeldungen. Ist ``all_errors`` ``True``, wird eine "
+"``ExceptionGroup`` mit allen Ausnahmen ausgelöst (auch wenn es nur eine "
+"gibt)."
 
 #: ../../library/asyncio-eventloop.rst:562
 #: ../../library/asyncio-eventloop.rst:829
 msgid "Added support for SSL/TLS in :class:`ProactorEventLoop`."
-msgstr ""
+msgstr "Unterstützung für SSL/TLS in :class:`ProactorEventLoop` hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:566
 msgid ""
 "The socket option :ref:`socket.TCP_NODELAY <socket-unix-constants>` is set "
 "by default for all TCP connections."
 msgstr ""
+"Die Socket-Option :ref:`socket.TCP_NODELAY <socket-unix-constants>` wird "
+"standardmäßig für alle TCP-Verbindungen gesetzt."
 
 #: ../../library/asyncio-eventloop.rst:571
 #: ../../library/asyncio-eventloop.rst:931
 msgid "Added the *ssl_handshake_timeout* parameter."
-msgstr ""
+msgstr "Der Parameter *ssl_handshake_timeout* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:575
 msgid "Added the *happy_eyeballs_delay* and *interleave* parameters."
 msgstr ""
+"Die Parameter *happy_eyeballs_delay* und *interleave* wurden hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:577
 msgid ""
@@ -816,10 +1099,17 @@ msgid ""
 "This document specifies requirements for algorithms that reduce this user-"
 "visible delay and provides an algorithm."
 msgstr ""
+"Happy-Eyeballs-Algorithmus: Erfolg mit Dual-Stack-Hosts. Funktionieren IPv4-"
+"Pfad und -Protokoll eines Servers, IPv6-Pfad und -Protokoll aber nicht, "
+"erfährt eine Dual-Stack-Client-Anwendung im Vergleich zu einem reinen IPv4-"
+"Client eine erhebliche Verbindungsverzögerung. Das ist unerwünscht, weil der "
+"Dual-Stack-Client dadurch eine schlechtere Benutzererfahrung hat. Dieses "
+"Dokument legt Anforderungen an Algorithmen fest, die diese für den Benutzer "
+"sichtbare Verzögerung verringern, und stellt einen Algorithmus bereit."
 
 #: ../../library/asyncio-eventloop.rst:586
 msgid "For more information: https://datatracker.ietf.org/doc/html/rfc6555"
-msgstr ""
+msgstr "Weitere Informationen: https://datatracker.ietf.org/doc/html/rfc6555"
 
 #: ../../library/asyncio-eventloop.rst:590
 #: ../../library/asyncio-eventloop.rst:726
@@ -828,17 +1118,19 @@ msgstr ""
 #: ../../library/asyncio-eventloop.rst:935
 #: ../../library/asyncio-eventloop.rst:1018
 msgid "Added the *ssl_shutdown_timeout* parameter."
-msgstr ""
+msgstr "Der Parameter *ssl_shutdown_timeout* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:592
 msgid "*all_errors* was added."
-msgstr ""
+msgstr "*all_errors* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:595
 msgid ""
 "Raises a ``ValueError`` if ``ssl.check_hostname`` is ``True`` and "
 "``server_hostname`` is not supplied."
 msgstr ""
+"Löst einen ``ValueError`` aus, wenn ``ssl.check_hostname`` ``True`` ist und "
+"``server_hostname`` nicht angegeben wird."
 
 #: ../../library/asyncio-eventloop.rst:601
 msgid ""
@@ -846,22 +1138,27 @@ msgid ""
 "returns a pair of (:class:`StreamReader`, :class:`StreamWriter`) that can be "
 "used directly in async/await code."
 msgstr ""
+"Die Funktion :func:`open_connection` ist eine alternative High-Level-API. "
+"Sie gibt ein Paar (:class:`StreamReader`, :class:`StreamWriter`) zurück, das "
+"direkt in async/await-Code verwendet werden kann."
 
 #: ../../library/asyncio-eventloop.rst:612
 msgid "Create a datagram connection."
-msgstr ""
+msgstr "Erzeugt eine Datagramm-Verbindung."
 
 #: ../../library/asyncio-eventloop.rst:614
 msgid ""
-"The socket family can be "
-"either :py:const:`~socket.AF_INET`, :py:const:`~socket.AF_INET6`, "
-"or :py:const:`~socket.AF_UNIX`, depending on *host* (or the *family* "
-"argument, if provided)."
+"The socket family can be either :py:const:`~socket.AF_INET`, :py:const:"
+"`~socket.AF_INET6`, or :py:const:`~socket.AF_UNIX`, depending on *host* (or "
+"the *family* argument, if provided)."
 msgstr ""
+"Die Socket-Familie kann je nach *host* (oder dem Argument *family*, falls "
+"angegeben) :py:const:`~socket.AF_INET`, :py:const:`~socket.AF_INET6` oder :"
+"py:const:`~socket.AF_UNIX` sein."
 
 #: ../../library/asyncio-eventloop.rst:618
 msgid "The socket type will be :py:const:`~socket.SOCK_DGRAM`."
-msgstr ""
+msgstr "Der Socket-Typ ist :py:const:`~socket.SOCK_DGRAM`."
 
 #: ../../library/asyncio-eventloop.rst:620
 #: ../../library/asyncio-eventloop.rst:753
@@ -870,25 +1167,32 @@ msgid ""
 "*protocol_factory* must be a callable returning a :ref:`protocol <asyncio-"
 "protocol>` implementation."
 msgstr ""
+"*protocol_factory* muss ein aufrufbares Objekt sein, das eine :ref:"
+"`Protokoll <asyncio-protocol>`-Implementierung zurückgibt."
 
 #: ../../library/asyncio-eventloop.rst:623
 #: ../../library/asyncio-eventloop.rst:708
 msgid "A tuple of ``(transport, protocol)`` is returned on success."
-msgstr ""
+msgstr "Bei Erfolg wird ein Tupel ``(transport, protocol)`` zurückgegeben."
 
 #: ../../library/asyncio-eventloop.rst:627
 msgid ""
 "*local_addr*, if given, is a ``(local_host, local_port)`` tuple used to bind "
-"the socket locally.  The *local_host* and *local_port* are looked up "
-"using :meth:`getaddrinfo`."
+"the socket locally.  The *local_host* and *local_port* are looked up using :"
+"meth:`getaddrinfo`."
 msgstr ""
+"*local_addr* ist, sofern angegeben, ein Tupel ``(local_host, local_port)``, "
+"mit dem der Socket lokal gebunden wird. *local_host* und *local_port* werden "
+"mit :meth:`getaddrinfo` aufgelöst."
 
 #: ../../library/asyncio-eventloop.rst:633
 msgid ""
-"On Windows, when using the proactor event loop with ``local_addr=None``, "
-"an :exc:`OSError` with :attr:`!errno.WSAEINVAL` will be raised when running "
-"it."
+"On Windows, when using the proactor event loop with ``local_addr=None``, an :"
+"exc:`OSError` with :attr:`!errno.WSAEINVAL` will be raised when running it."
 msgstr ""
+"Wird unter Windows die Proactor-Ereignisschleife mit ``local_addr=None`` "
+"verwendet, wird bei der Ausführung ein :exc:`OSError` mit :attr:`!errno."
+"WSAEINVAL` ausgelöst."
 
 #: ../../library/asyncio-eventloop.rst:637
 msgid ""
@@ -896,6 +1200,10 @@ msgid ""
 "connect the socket to a remote address.  The *remote_host* and *remote_port* "
 "are looked up using :meth:`getaddrinfo`."
 msgstr ""
+"*remote_addr* ist, sofern angegeben, ein Tupel ``(remote_host, "
+"remote_port)``, mit dem der Socket mit einer entfernten Adresse verbunden "
+"wird. *remote_host* und *remote_port* werden mit :meth:`getaddrinfo` "
+"aufgelöst."
 
 #: ../../library/asyncio-eventloop.rst:641
 msgid ""
@@ -904,6 +1212,10 @@ msgid ""
 "given, these should all be integers from the corresponding :mod:`socket` "
 "module constants."
 msgstr ""
+"*family*, *proto* und *flags* sind die optionale Adressfamilie, das "
+"Protokoll und die Flags, die zur Auflösung von *host* an :meth:`getaddrinfo` "
+"durchgereicht werden. Sind sie angegeben, sollten sie alle Ganzzahlen aus "
+"den entsprechenden Konstanten des Moduls :mod:`socket` sein."
 
 #: ../../library/asyncio-eventloop.rst:646
 msgid ""
@@ -913,45 +1225,64 @@ msgid ""
 "Unixes. If the :ref:`socket.SO_REUSEPORT <socket-unix-constants>` constant "
 "is not defined then this capability is unsupported."
 msgstr ""
+"*reuse_port* weist den Kernel an, zu erlauben, dass dieser Endpunkt an "
+"denselben Port gebunden wird wie andere bestehende Endpunkte, sofern sie "
+"alle beim Erzeugen dieses Flag setzen. Diese Option wird unter Windows und "
+"einigen Unix-Varianten nicht unterstützt. Ist die Konstante :ref:`socket."
+"SO_REUSEPORT <socket-unix-constants>` nicht definiert, wird diese Fähigkeit "
+"nicht unterstützt."
 
 #: ../../library/asyncio-eventloop.rst:652
 msgid ""
 "*allow_broadcast* tells the kernel to allow this endpoint to send messages "
 "to the broadcast address."
 msgstr ""
+"*allow_broadcast* weist den Kernel an, diesem Endpunkt das Senden von "
+"Nachrichten an die Broadcast-Adresse zu erlauben."
 
 #: ../../library/asyncio-eventloop.rst:655
 msgid ""
 "*sock* can optionally be specified in order to use a preexisting, already "
 "connected, :class:`socket.socket` object to be used by the transport. If "
-"specified, *local_addr* and *remote_addr* should be omitted (must "
-"be :const:`None`)."
+"specified, *local_addr* and *remote_addr* should be omitted (must be :const:"
+"`None`)."
 msgstr ""
+"*sock* kann optional angegeben werden, um ein bereits bestehendes, "
+"verbundenes :class:`socket.socket`-Objekt zu verwenden, das vom Transport "
+"genutzt wird. Ist es angegeben, sollten *local_addr* und *remote_addr* "
+"weggelassen werden (müssen :const:`None` sein)."
 
 #: ../../library/asyncio-eventloop.rst:666
 msgid ""
-"See :ref:`UDP echo client protocol <asyncio-udp-echo-client-protocol>` "
-"and :ref:`UDP echo server protocol <asyncio-udp-echo-server-protocol>` "
-"examples."
+"See :ref:`UDP echo client protocol <asyncio-udp-echo-client-protocol>` and :"
+"ref:`UDP echo server protocol <asyncio-udp-echo-server-protocol>` examples."
 msgstr ""
+"Siehe die Beispiele :ref:`UDP-Echo-Client-Protokoll <asyncio-udp-echo-client-"
+"protocol>` und :ref:`UDP-Echo-Server-Protokoll <asyncio-udp-echo-server-"
+"protocol>`."
 
 #: ../../library/asyncio-eventloop.rst:669
 msgid ""
 "The *family*, *proto*, *flags*, *reuse_address*, *reuse_port*, "
 "*allow_broadcast*, and *sock* parameters were added."
 msgstr ""
+"Die Parameter *family*, *proto*, *flags*, *reuse_address*, *reuse_port*, "
+"*allow_broadcast* und *sock* wurden hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:673
 msgid "Added support for Windows."
-msgstr ""
+msgstr "Unterstützung für Windows hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:676
 msgid ""
-"The *reuse_address* parameter is no longer supported, as "
-"using :ref:`socket.SO_REUSEADDR <socket-unix-constants>` poses a significant "
-"security concern for UDP. Explicitly passing ``reuse_address=True`` will "
-"raise an exception."
+"The *reuse_address* parameter is no longer supported, as using :ref:`socket."
+"SO_REUSEADDR <socket-unix-constants>` poses a significant security concern "
+"for UDP. Explicitly passing ``reuse_address=True`` will raise an exception."
 msgstr ""
+"Der Parameter *reuse_address* wird nicht mehr unterstützt, da die Verwendung "
+"von :ref:`socket.SO_REUSEADDR <socket-unix-constants>` bei UDP ein "
+"erhebliches Sicherheitsproblem darstellt. Die explizite Übergabe von "
+"``reuse_address=True`` löst eine Ausnahme aus."
 
 #: ../../library/asyncio-eventloop.rst:682
 msgid ""
@@ -959,6 +1290,9 @@ msgid ""
 "UDP socket address with ``SO_REUSEADDR``, incoming packets can become "
 "randomly distributed among the sockets."
 msgstr ""
+"Weisen mehrere Prozesse mit unterschiedlichen UIDs Sockets mit "
+"``SO_REUSEADDR`` einer identischen UDP-Socket-Adresse zu, können eingehende "
+"Pakete zufällig auf die Sockets verteilt werden."
 
 #: ../../library/asyncio-eventloop.rst:686
 msgid ""
@@ -967,36 +1301,49 @@ msgid ""
 "unix-constants>` is used instead, which specifically prevents processes with "
 "differing UIDs from assigning sockets to the same socket address."
 msgstr ""
+"Auf unterstützten Plattformen kann *reuse_port* als Ersatz für eine ähnliche "
+"Funktionalität verwendet werden. Mit *reuse_port* wird stattdessen :ref:"
+"`socket.SO_REUSEPORT <socket-unix-constants>` verwendet, das gezielt "
+"verhindert, dass Prozesse mit unterschiedlichen UIDs Sockets derselben "
+"Socket-Adresse zuweisen."
 
 #: ../../library/asyncio-eventloop.rst:693
 msgid ""
 "The *reuse_address* parameter, disabled since Python 3.8.1, 3.7.6 and "
 "3.6.10, has been entirely removed."
 msgstr ""
+"Der seit Python 3.8.1, 3.7.6 und 3.6.10 deaktivierte Parameter "
+"*reuse_address* wurde vollständig entfernt."
 
 #: ../../library/asyncio-eventloop.rst:703
 msgid "Create a Unix connection."
-msgstr ""
+msgstr "Erzeugt eine Unix-Verbindung."
 
 #: ../../library/asyncio-eventloop.rst:705
 msgid ""
-"The socket family will be :py:const:`~socket.AF_UNIX`; socket type will "
-"be :py:const:`~socket.SOCK_STREAM`."
+"The socket family will be :py:const:`~socket.AF_UNIX`; socket type will be :"
+"py:const:`~socket.SOCK_STREAM`."
 msgstr ""
+"Die Socket-Familie ist :py:const:`~socket.AF_UNIX`, der Socket-Typ :py:const:"
+"`~socket.SOCK_STREAM`."
 
 #: ../../library/asyncio-eventloop.rst:710
 msgid ""
 "*path* is the name of a Unix domain socket and is required, unless a *sock* "
-"parameter is specified.  Abstract Unix "
-"sockets, :class:`str`, :class:`bytes`, and :class:`~pathlib.Path` paths are "
-"supported."
+"parameter is specified.  Abstract Unix sockets, :class:`str`, :class:"
+"`bytes`, and :class:`~pathlib.Path` paths are supported."
 msgstr ""
+"*path* ist der Name eines Unix-Domain-Sockets und erforderlich, sofern kein "
+"Parameter *sock* angegeben ist. Abstrakte Unix-Sockets sowie :class:`str`-, :"
+"class:`bytes`- und :class:`~pathlib.Path`-Pfade werden unterstützt."
 
 #: ../../library/asyncio-eventloop.rst:715
 msgid ""
 "See the documentation of the :meth:`loop.create_connection` method for "
 "information about arguments to this method."
 msgstr ""
+"Informationen zu den Argumenten dieser Methode findest du in der "
+"Dokumentation der Methode :meth:`loop.create_connection`."
 
 #: ../../library/asyncio-eventloop.rst:718
 #: ../../library/asyncio-eventloop.rst:874
@@ -1004,49 +1351,59 @@ msgstr ""
 #: ../../library/asyncio-eventloop.rst:1939
 #: ../../library/asyncio-eventloop.rst:1946
 msgid "Availability"
-msgstr ""
+msgstr "Verfügbarkeit"
 
 #: ../../library/asyncio-eventloop.rst:720
 msgid ""
 "Added the *ssl_handshake_timeout* parameter. The *path* parameter can now be "
 "a :term:`path-like object`."
 msgstr ""
+"Der Parameter *ssl_handshake_timeout* wurde hinzugefügt. Der Parameter "
+"*path* kann jetzt ein :term:`pfadähnliches Objekt <path-like object>` sein."
 
 #: ../../library/asyncio-eventloop.rst:730
 msgid "Creating network servers"
-msgstr ""
+msgstr "Netzwerkserver erzeugen"
 
 #: ../../library/asyncio-eventloop.rst:746
 msgid ""
 "Create a TCP server (socket type :const:`~socket.SOCK_STREAM`) listening on "
 "*port* of the *host* address."
 msgstr ""
+"Erzeugt einen TCP-Server (Socket-Typ :const:`~socket.SOCK_STREAM`), der auf "
+"Port *port* der Adresse *host* lauscht."
 
 #: ../../library/asyncio-eventloop.rst:749
 msgid "Returns a :class:`Server` object."
-msgstr ""
+msgstr "Gibt ein :class:`Server`-Objekt zurück."
 
 #: ../../library/asyncio-eventloop.rst:751
 msgid "Arguments:"
-msgstr ""
+msgstr "Argumente:"
 
 #: ../../library/asyncio-eventloop.rst:756
 msgid ""
 "The *host* parameter can be set to several types which determine where the "
 "server would be listening:"
 msgstr ""
+"Der Parameter *host* kann auf mehrere Typen gesetzt werden, die bestimmen, "
+"wo der Server lauscht:"
 
 #: ../../library/asyncio-eventloop.rst:759
 msgid ""
 "If *host* is a string, the TCP server is bound to a single network interface "
 "specified by *host*."
 msgstr ""
+"Ist *host* ein String, wird der TCP-Server an eine einzelne, durch *host* "
+"angegebene Netzwerkschnittstelle gebunden."
 
 #: ../../library/asyncio-eventloop.rst:762
 msgid ""
 "If *host* is a sequence of strings, the TCP server is bound to all network "
 "interfaces specified by the sequence."
 msgstr ""
+"Ist *host* eine Folge von Strings, wird der TCP-Server an alle durch die "
+"Folge angegebenen Netzwerkschnittstellen gebunden."
 
 #: ../../library/asyncio-eventloop.rst:765
 msgid ""
@@ -1054,6 +1411,9 @@ msgid ""
 "list of multiple sockets will be returned (most likely one for IPv4 and "
 "another one for IPv6)."
 msgstr ""
+"Ist *host* ein leerer String oder ``None``, werden alle Schnittstellen "
+"angenommen, und es wird eine Liste mehrerer Sockets zurückgegeben "
+"(höchstwahrscheinlich einer für IPv4 und einer für IPv6)."
 
 #: ../../library/asyncio-eventloop.rst:769
 msgid ""
@@ -1062,42 +1422,60 @@ msgid ""
 "selected (note that if *host* resolves to multiple network interfaces, a "
 "different random port will be selected for each interface)."
 msgstr ""
+"Mit dem Parameter *port* lässt sich angeben, auf welchem Port der Server "
+"lauschen soll. Bei ``0`` oder ``None`` (Standard) wird ein zufälliger "
+"unbenutzter Port gewählt (beachte, dass für jede Schnittstelle ein anderer "
+"zufälliger Port gewählt wird, wenn *host* zu mehreren Netzwerkschnittstellen "
+"aufgelöst wird)."
 
 #: ../../library/asyncio-eventloop.rst:774
 msgid ""
-"*family* can be set to either :const:`socket.AF_INET` "
-"or :const:`~socket.AF_INET6` to force the socket to use IPv4 or IPv6. If not "
-"set, the *family* will be determined from host name (defaults "
-"to :const:`~socket.AF_UNSPEC`)."
+"*family* can be set to either :const:`socket.AF_INET` or :const:`~socket."
+"AF_INET6` to force the socket to use IPv4 or IPv6. If not set, the *family* "
+"will be determined from host name (defaults to :const:`~socket.AF_UNSPEC`)."
 msgstr ""
+"*family* kann auf :const:`socket.AF_INET` oder :const:`~socket.AF_INET6` "
+"gesetzt werden, um den Socket zur Verwendung von IPv4 oder IPv6 zu zwingen. "
+"Ist es nicht gesetzt, wird *family* aus dem Hostnamen bestimmt (Standard "
+"ist :const:`~socket.AF_UNSPEC`)."
 
 #: ../../library/asyncio-eventloop.rst:779
 msgid "*flags* is a bitmask for :meth:`getaddrinfo`."
-msgstr ""
+msgstr "*flags* ist eine Bitmaske für :meth:`getaddrinfo`."
 
 #: ../../library/asyncio-eventloop.rst:781
 msgid ""
 "*sock* can optionally be specified in order to use a preexisting socket "
 "object. If specified, *host* and *port* must not be specified."
 msgstr ""
+"*sock* kann optional angegeben werden, um ein bereits bestehendes Socket-"
+"Objekt zu verwenden. Ist es angegeben, dürfen *host* und *port* nicht "
+"angegeben werden."
 
 #: ../../library/asyncio-eventloop.rst:786
 msgid ""
 "The *sock* argument transfers ownership of the socket to the server created. "
 "To close the socket, call the server's :meth:`~asyncio.Server.close` method."
 msgstr ""
+"Das Argument *sock* überträgt den Besitz des Sockets an den erzeugten "
+"Server. Um den Socket zu schließen, rufe die Methode :meth:`~asyncio.Server."
+"close` des Servers auf."
 
 #: ../../library/asyncio-eventloop.rst:790
 msgid ""
-"*backlog* is the maximum number of queued connections passed "
-"to :meth:`~socket.socket.listen` (defaults to 100)."
+"*backlog* is the maximum number of queued connections passed to :meth:"
+"`~socket.socket.listen` (defaults to 100)."
 msgstr ""
+"*backlog* ist die maximale Anzahl wartender Verbindungen, die an :meth:"
+"`~socket.socket.listen` übergeben wird (Standard ist 100)."
 
 #: ../../library/asyncio-eventloop.rst:793
 msgid ""
 "*ssl* can be set to an :class:`~ssl.SSLContext` instance to enable TLS over "
 "the accepted connections."
 msgstr ""
+"*ssl* kann auf eine :class:`~ssl.SSLContext`-Instanz gesetzt werden, um TLS "
+"für die angenommenen Verbindungen zu aktivieren."
 
 #: ../../library/asyncio-eventloop.rst:796
 msgid ""
@@ -1105,6 +1483,10 @@ msgid ""
 "state, without waiting for its natural timeout to expire. If not specified "
 "will automatically be set to ``True`` on Unix."
 msgstr ""
+"*reuse_address* weist den Kernel an, einen lokalen Socket im Zustand "
+"``TIME_WAIT`` wiederzuverwenden, ohne auf das Ablaufen seines natürlichen "
+"Zeitlimits zu warten. Ist es nicht angegeben, wird es unter Unix automatisch "
+"auf ``True`` gesetzt."
 
 #: ../../library/asyncio-eventloop.rst:801
 msgid ""
@@ -1112,16 +1494,22 @@ msgid ""
 "port as other existing endpoints are bound to, so long as they all set this "
 "flag when being created. This option is not supported on Windows."
 msgstr ""
+"*reuse_port* weist den Kernel an, zu erlauben, dass dieser Endpunkt an "
+"denselben Port gebunden wird wie andere bestehende Endpunkte, sofern sie "
+"alle beim Erzeugen dieses Flag setzen. Diese Option wird unter Windows nicht "
+"unterstützt."
 
 #: ../../library/asyncio-eventloop.rst:806
 msgid ""
 "*keep_alive* set to ``True`` keeps connections active by enabling the "
 "periodic transmission of messages."
 msgstr ""
+"Ist *keep_alive* auf ``True`` gesetzt, bleiben Verbindungen aktiv, indem die "
+"periodische Übertragung von Nachrichten aktiviert wird."
 
 #: ../../library/asyncio-eventloop.rst:811
 msgid "Added the *keep_alive* parameter."
-msgstr ""
+msgstr "Der Parameter *keep_alive* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:813
 msgid ""
@@ -1129,6 +1517,9 @@ msgid ""
 "for the TLS handshake to complete before aborting the connection. ``60.0`` "
 "seconds if ``None`` (default)."
 msgstr ""
+"*ssl_handshake_timeout* ist (bei einem TLS-Server) die Zeit in Sekunden, die "
+"auf den Abschluss des TLS-Handshakes gewartet wird, bevor die Verbindung "
+"abgebrochen wird. ``60.0`` Sekunden bei ``None`` (Standard)."
 
 #: ../../library/asyncio-eventloop.rst:821
 msgid ""
@@ -1137,10 +1528,14 @@ msgid ""
 "should await on :meth:`Server.start_serving` or :meth:`Server.serve_forever` "
 "to make the server to start accepting connections."
 msgstr ""
+"Ist *start_serving* auf ``True`` (Standard) gesetzt, beginnt der erzeugte "
+"Server sofort, Verbindungen anzunehmen. Ist es auf ``False`` gesetzt, sollte "
+"der Benutzer auf :meth:`Server.start_serving` oder :meth:`Server."
+"serve_forever` warten, damit der Server beginnt, Verbindungen anzunehmen."
 
 #: ../../library/asyncio-eventloop.rst:833
 msgid "The *host* parameter can be a sequence of strings."
-msgstr ""
+msgstr "Der Parameter *host* kann eine Folge von Strings sein."
 
 #: ../../library/asyncio-eventloop.rst:837
 msgid ""
@@ -1148,6 +1543,9 @@ msgid ""
 "option :ref:`socket.TCP_NODELAY <socket-unix-constants>` is set by default "
 "for all TCP connections."
 msgstr ""
+"Die Parameter *ssl_handshake_timeout* und *start_serving* wurden "
+"hinzugefügt. Die Socket-Option :ref:`socket.TCP_NODELAY <socket-unix-"
+"constants>` wird standardmäßig für alle TCP-Verbindungen gesetzt."
 
 #: ../../library/asyncio-eventloop.rst:847
 msgid ""
@@ -1155,12 +1553,17 @@ msgid ""
 "returns a pair of :class:`StreamReader` and :class:`StreamWriter` that can "
 "be used in an async/await code."
 msgstr ""
+"Die Funktion :func:`start_server` ist eine höhere alternative API, die ein "
+"Paar aus :class:`StreamReader` und :class:`StreamWriter` zurückgibt, das in "
+"async/await-Code verwendet werden kann."
 
 #: ../../library/asyncio-eventloop.rst:859
 msgid ""
-"Similar to :meth:`loop.create_server` but works with "
-"the :py:const:`~socket.AF_UNIX` socket family."
+"Similar to :meth:`loop.create_server` but works with the :py:const:`~socket."
+"AF_UNIX` socket family."
 msgstr ""
+"Ähnlich wie :meth:`loop.create_server`, arbeitet aber mit der Socket-"
+"Familie :py:const:`~socket.AF_UNIX`."
 
 #: ../../library/asyncio-eventloop.rst:862
 msgid ""
@@ -1168,6 +1571,9 @@ msgid ""
 "argument is provided.  Abstract Unix sockets, :class:`str`, :class:`bytes`, "
 "and :class:`~pathlib.Path` paths are supported."
 msgstr ""
+"*path* ist der Name eines Unix-Domain-Sockets und erforderlich, sofern kein "
+"Argument *sock* übergeben wird. Abstrakte Unix-Sockets sowie :class:`str`-, :"
+"class:`bytes`- und :class:`~pathlib.Path`-Pfade werden unterstützt."
 
 #: ../../library/asyncio-eventloop.rst:867
 msgid ""
@@ -1175,49 +1581,65 @@ msgid ""
 "removed from the filesystem when the server is closed, unless the socket has "
 "been replaced after the server has been created."
 msgstr ""
+"Ist *cleanup_socket* wahr, wird der Unix-Socket automatisch aus dem "
+"Dateisystem entfernt, wenn der Server geschlossen wird, es sei denn, der "
+"Socket wurde nach dem Erzeugen des Servers ersetzt."
 
 #: ../../library/asyncio-eventloop.rst:871
 msgid ""
 "See the documentation of the :meth:`loop.create_server` method for "
 "information about arguments to this method."
 msgstr ""
+"Informationen zu den Argumenten dieser Methode findest du in der "
+"Dokumentation der Methode :meth:`loop.create_server`."
 
 #: ../../library/asyncio-eventloop.rst:878
 msgid ""
 "Added the *ssl_handshake_timeout* and *start_serving* parameters. The *path* "
 "parameter can now be a :class:`~pathlib.Path` object."
 msgstr ""
+"Die Parameter *ssl_handshake_timeout* und *start_serving* wurden "
+"hinzugefügt. Der Parameter *path* kann jetzt ein :class:`~pathlib.Path`-"
+"Objekt sein."
 
 #: ../../library/asyncio-eventloop.rst:887
 msgid "Added the *cleanup_socket* parameter."
-msgstr ""
+msgstr "Der Parameter *cleanup_socket* wurde hinzugefügt."
 
 #: ../../library/asyncio-eventloop.rst:895
 msgid "Wrap an already accepted connection into a transport/protocol pair."
 msgstr ""
+"Packt eine bereits angenommene Verbindung in ein Paar aus Transport und "
+"Protokoll ein."
 
 #: ../../library/asyncio-eventloop.rst:897
 msgid ""
 "This method can be used by servers that accept connections outside of "
 "asyncio but that use asyncio to handle them."
 msgstr ""
+"Diese Methode kann von Servern verwendet werden, die Verbindungen außerhalb "
+"von asyncio annehmen, sie aber mit asyncio verarbeiten."
 
 #: ../../library/asyncio-eventloop.rst:900
 #: ../../library/asyncio-eventloop.rst:992
 msgid "Parameters:"
-msgstr ""
+msgstr "Parameter:"
 
 #: ../../library/asyncio-eventloop.rst:905
 msgid ""
 "*sock* is a preexisting socket object returned from :meth:`socket.accept "
 "<socket.socket.accept>`."
 msgstr ""
+"*sock* ist ein bereits bestehendes Socket-Objekt, das von :meth:`socket."
+"accept <socket.socket.accept>` zurückgegeben wurde."
 
 #: ../../library/asyncio-eventloop.rst:914
 msgid ""
 "*ssl* can be set to an :class:`~ssl.SSLContext` to enable SSL over the "
 "accepted connections."
 msgstr ""
+"*ssl* kann auf einen :class:`~ssl.SSLContext` gesetzt werden, um SSL für die "
+"angenommenen Verbindungen zu aktivieren."
 
 #: ../../library/asyncio-eventloop.rst:917
 msgid ""
@@ -1225,27 +1647,34 @@ msgid ""
 "wait for the SSL handshake to complete before aborting the connection. "
 "``60.0`` seconds if ``None`` (default)."
 msgstr ""
+"*ssl_handshake_timeout* ist (bei einer SSL-Verbindung) die Zeit in Sekunden, "
+"die auf den Abschluss des SSL-Handshakes gewartet wird, bevor die Verbindung "
+"abgebrochen wird. ``60.0`` Sekunden bei ``None`` (Standard)."
 
 #: ../../library/asyncio-eventloop.rst:925
 msgid "Returns a ``(transport, protocol)`` pair."
-msgstr ""
+msgstr "Gibt ein Paar ``(transport, protocol)`` zurück."
 
 #: ../../library/asyncio-eventloop.rst:939
 msgid "Transferring files"
-msgstr ""
+msgstr "Dateien übertragen"
 
 #: ../../library/asyncio-eventloop.rst:945
 msgid ""
 "Send a *file* over a *transport*.  Return the total number of bytes sent."
 msgstr ""
+"Sendet eine Datei *file* über einen *transport*. Gibt die Gesamtzahl der "
+"gesendeten Bytes zurück."
 
 #: ../../library/asyncio-eventloop.rst:948
 msgid "The method uses high-performance :meth:`os.sendfile` if available."
 msgstr ""
+"Die Methode verwendet das leistungsfähige :meth:`os.sendfile`, sofern "
+"verfügbar."
 
 #: ../../library/asyncio-eventloop.rst:950
 msgid "*file* must be a regular file object opened in binary mode."
-msgstr ""
+msgstr "*file* muss ein im Binärmodus geöffnetes reguläres Dateiobjekt sein."
 
 #: ../../library/asyncio-eventloop.rst:952
 #: ../../library/asyncio-eventloop.rst:1222
@@ -1256,6 +1685,11 @@ msgid ""
 "raises an error, and :meth:`file.tell() <io.IOBase.tell>` can be used to "
 "obtain the actual number of bytes sent."
 msgstr ""
+"*offset* gibt an, ab wo die Datei gelesen werden soll. Ist *count* "
+"angegeben, ist es die Gesamtzahl der zu übertragenden Bytes, statt die Datei "
+"bis zum EOF zu senden. Die Dateiposition wird immer aktualisiert, auch wenn "
+"diese Methode einen Fehler auslöst, und mit :meth:`file.tell() <io.IOBase."
+"tell>` lässt sich die tatsächliche Anzahl gesendeter Bytes ermitteln."
 
 #: ../../library/asyncio-eventloop.rst:959
 msgid ""
@@ -1263,20 +1697,25 @@ msgid ""
 "when the platform does not support the sendfile system call (e.g. Windows or "
 "SSL socket on Unix)."
 msgstr ""
+"Ist *fallback* auf ``True`` gesetzt, liest und sendet asyncio die Datei "
+"manuell, wenn die Plattform den Systemaufruf sendfile nicht unterstützt (z. "
+"B. Windows oder SSL-Socket unter Unix)."
 
 #: ../../library/asyncio-eventloop.rst:963
 msgid ""
 "Raise :exc:`SendfileNotAvailableError` if the system does not support the "
 "*sendfile* syscall and *fallback* is ``False``."
 msgstr ""
+"Löst :exc:`SendfileNotAvailableError` aus, wenn das System den Systemaufruf "
+"*sendfile* nicht unterstützt und *fallback* ``False`` ist."
 
 #: ../../library/asyncio-eventloop.rst:970
 msgid "TLS upgrade"
-msgstr ""
+msgstr "TLS-Upgrade"
 
 #: ../../library/asyncio-eventloop.rst:978
 msgid "Upgrade an existing transport-based connection to TLS."
-msgstr ""
+msgstr "Rüstet eine bestehende transportbasierte Verbindung auf TLS auf."
 
 #: ../../library/asyncio-eventloop.rst:980
 msgid ""
@@ -1284,6 +1723,9 @@ msgid ""
 "and the *protocol*. The coder/decoder implements both *transport*-facing "
 "protocol and *protocol*-facing transport."
 msgstr ""
+"Erzeugt eine TLS-Coder/Decoder-Instanz und fügt sie zwischen *transport* und "
+"*protocol* ein. Der Coder/Decoder implementiert sowohl das *transport*-"
+"seitige Protokoll als auch den *protocol*-seitigen Transport."
 
 #: ../../library/asyncio-eventloop.rst:984
 msgid ""
@@ -1292,44 +1734,60 @@ msgid ""
 "object only because the coder caches *protocol*-side data and sporadically "
 "exchanges extra TLS session packets with *transport*."
 msgstr ""
+"Gibt die erzeugte Instanz mit zwei Schnittstellen zurück. Nach dem *await* "
+"muss *protocol* aufhören, den ursprünglichen *transport* zu verwenden, und "
+"darf nur noch mit dem zurückgegebenen Objekt kommunizieren, da der Coder "
+"Daten auf der *protocol*-Seite zwischenspeichert und sporadisch zusätzliche "
+"TLS-Sitzungspakete mit *transport* austauscht."
 
 #: ../../library/asyncio-eventloop.rst:989
 msgid ""
 "In some situations (e.g. when the passed transport is already closing) this "
 "may return ``None``."
 msgstr ""
+"In manchen Situationen (z. B. wenn der übergebene Transport bereits "
+"geschlossen wird) kann dies ``None`` zurückgeben."
 
 #: ../../library/asyncio-eventloop.rst:994
 msgid ""
-"*transport* and *protocol* instances that methods "
-"like :meth:`~loop.create_server` and :meth:`~loop.create_connection` return."
+"*transport* and *protocol* instances that methods like :meth:`~loop."
+"create_server` and :meth:`~loop.create_connection` return."
 msgstr ""
+"*transport*- und *protocol*-Instanzen, wie sie Methoden wie :meth:`~loop."
+"create_server` und :meth:`~loop.create_connection` zurückgeben."
 
 #: ../../library/asyncio-eventloop.rst:998
 msgid "*sslcontext*: a configured instance of :class:`~ssl.SSLContext`."
-msgstr ""
+msgstr "*sslcontext*: eine konfigurierte Instanz von :class:`~ssl.SSLContext`."
 
 #: ../../library/asyncio-eventloop.rst:1000
 msgid ""
 "*server_side* pass ``True`` when a server-side connection is being upgraded "
 "(like the one created by :meth:`~loop.create_server`)."
 msgstr ""
+"*server_side*: Übergib ``True``, wenn eine serverseitige Verbindung "
+"aufgerüstet wird (etwa eine von :meth:`~loop.create_server` erzeugte)."
 
 #: ../../library/asyncio-eventloop.rst:1003
 msgid ""
 "*server_hostname*: sets or overrides the host name that the target server's "
 "certificate will be matched against."
 msgstr ""
+"*server_hostname*: setzt oder überschreibt den Hostnamen, mit dem das "
+"Zertifikat des Zielservers abgeglichen wird."
 
 #: ../../library/asyncio-eventloop.rst:1023
 msgid "Watching file descriptors"
-msgstr ""
+msgstr "Dateideskriptoren überwachen"
 
 #: ../../library/asyncio-eventloop.rst:1027
 msgid ""
 "Start monitoring the *fd* file descriptor for read availability and invoke "
 "*callback* with the specified arguments once *fd* is available for reading."
 msgstr ""
+"Beginnt, den Dateideskriptor *fd* auf Lesebereitschaft zu überwachen, und "
+"ruft *callback* mit den angegebenen Argumenten auf, sobald *fd* zum Lesen "
+"bereit ist."
 
 #: ../../library/asyncio-eventloop.rst:1031
 #: ../../library/asyncio-eventloop.rst:1045
@@ -1337,12 +1795,16 @@ msgid ""
 "Any preexisting callback registered for *fd* is cancelled and replaced by "
 "*callback*."
 msgstr ""
+"Ein bereits für *fd* registrierter Callback wird abgebrochen und durch "
+"*callback* ersetzt."
 
 #: ../../library/asyncio-eventloop.rst:1036
 msgid ""
 "Stop monitoring the *fd* file descriptor for read availability. Returns "
 "``True`` if *fd* was previously being monitored for reads."
 msgstr ""
+"Beendet die Überwachung des Dateideskriptors *fd* auf Lesebereitschaft. Gibt "
+"``True`` zurück, wenn *fd* zuvor auf Lesen überwacht wurde."
 
 #: ../../library/asyncio-eventloop.rst:1041
 msgid ""
@@ -1350,6 +1812,9 @@ msgid ""
 "*callback* with the specified arguments *args* once *fd* is available for "
 "writing."
 msgstr ""
+"Beginnt, den Dateideskriptor *fd* auf Schreibbereitschaft zu überwachen, und "
+"ruft *callback* mit den angegebenen Argumenten *args* auf, sobald *fd* zum "
+"Schreiben bereit ist."
 
 #: ../../library/asyncio-eventloop.rst:1048
 #: ../../library/asyncio-eventloop.rst:1367
@@ -1357,41 +1822,54 @@ msgid ""
 "Use :func:`functools.partial` :ref:`to pass keyword arguments <asyncio-pass-"
 "keywords>` to *callback*."
 msgstr ""
+"Verwende :func:`functools.partial`, :ref:`um Schlüsselwortargumente <asyncio-"
+"pass-keywords>` an *callback* zu übergeben."
 
 #: ../../library/asyncio-eventloop.rst:1053
 msgid ""
 "Stop monitoring the *fd* file descriptor for write availability. Returns "
 "``True`` if *fd* was previously being monitored for writes."
 msgstr ""
+"Beendet die Überwachung des Dateideskriptors *fd* auf Schreibbereitschaft. "
+"Gibt ``True`` zurück, wenn *fd* zuvor auf Schreiben überwacht wurde."
 
 #: ../../library/asyncio-eventloop.rst:1056
 msgid ""
 "See also :ref:`Platform Support <asyncio-platform-support>` section for some "
 "limitations of these methods."
 msgstr ""
+"Einige Einschränkungen dieser Methoden findest du auch im Abschnitt :ref:"
+"`Plattformunterstützung <asyncio-platform-support>`."
 
 #: ../../library/asyncio-eventloop.rst:1061
 msgid "Working with socket objects directly"
-msgstr ""
+msgstr "Direkt mit Socket-Objekten arbeiten"
 
 #: ../../library/asyncio-eventloop.rst:1063
 msgid ""
-"In general, protocol implementations that use transport-based APIs such "
-"as :meth:`loop.create_connection` and :meth:`loop.create_server` are faster "
-"than implementations that work with sockets directly. However, there are "
-"some use cases when performance is not critical, and working "
-"with :class:`~socket.socket` objects directly is more convenient."
+"In general, protocol implementations that use transport-based APIs such as :"
+"meth:`loop.create_connection` and :meth:`loop.create_server` are faster than "
+"implementations that work with sockets directly. However, there are some use "
+"cases when performance is not critical, and working with :class:`~socket."
+"socket` objects directly is more convenient."
 msgstr ""
+"Im Allgemeinen sind Protokollimplementierungen, die transportbasierte APIs "
+"wie :meth:`loop.create_connection` und :meth:`loop.create_server` verwenden, "
+"schneller als Implementierungen, die direkt mit Sockets arbeiten. Es gibt "
+"aber Anwendungsfälle, in denen die Leistung nicht entscheidend ist und die "
+"direkte Arbeit mit :class:`~socket.socket`-Objekten bequemer ist."
 
 #: ../../library/asyncio-eventloop.rst:1073
 msgid ""
-"Receive up to *nbytes* from *sock*.  Asynchronous version "
-"of :meth:`socket.recv() <socket.socket.recv>`."
+"Receive up to *nbytes* from *sock*.  Asynchronous version of :meth:`socket."
+"recv() <socket.socket.recv>`."
 msgstr ""
+"Empfängt bis zu *nbytes* von *sock*. Asynchrone Version von :meth:`socket."
+"recv() <socket.socket.recv>`."
 
 #: ../../library/asyncio-eventloop.rst:1076
 msgid "Return the received data as a bytes object."
-msgstr ""
+msgstr "Gibt die empfangenen Daten als bytes-Objekt zurück."
 
 #: ../../library/asyncio-eventloop.rst:1078
 #: ../../library/asyncio-eventloop.rst:1093
@@ -1403,7 +1881,7 @@ msgstr ""
 #: ../../library/asyncio-eventloop.rst:1197
 #: ../../library/asyncio-eventloop.rst:1236
 msgid "*sock* must be a non-blocking socket."
-msgstr ""
+msgstr "*sock* muss ein nicht blockierender Socket sein."
 
 #: ../../library/asyncio-eventloop.rst:1080
 msgid ""
@@ -1411,42 +1889,53 @@ msgid ""
 "releases before Python 3.7 returned a :class:`Future`. Since Python 3.7 this "
 "is an ``async def`` method."
 msgstr ""
+"Obwohl diese Methode immer als Coroutine-Methode dokumentiert war, gaben "
+"Versionen vor Python 3.7 ein :class:`Future` zurück. Seit Python 3.7 ist "
+"dies eine ``async def``-Methode."
 
 #: ../../library/asyncio-eventloop.rst:1088
 msgid ""
-"Receive data from *sock* into the *buf* buffer.  Modeled after the "
-"blocking :meth:`socket.recv_into() <socket.socket.recv_into>` method."
+"Receive data from *sock* into the *buf* buffer.  Modeled after the blocking :"
+"meth:`socket.recv_into() <socket.socket.recv_into>` method."
 msgstr ""
+"Empfängt Daten von *sock* in den Puffer *buf*. Nachgebildet nach der "
+"blockierenden Methode :meth:`socket.recv_into() <socket.socket.recv_into>`."
 
 #: ../../library/asyncio-eventloop.rst:1091
 msgid "Return the number of bytes written to the buffer."
-msgstr ""
+msgstr "Gibt die Anzahl der in den Puffer geschriebenen Bytes zurück."
 
 #: ../../library/asyncio-eventloop.rst:1100
 msgid ""
-"Receive a datagram of up to *bufsize* from *sock*.  Asynchronous version "
-"of :meth:`socket.recvfrom() <socket.socket.recvfrom>`."
+"Receive a datagram of up to *bufsize* from *sock*.  Asynchronous version of :"
+"meth:`socket.recvfrom() <socket.socket.recvfrom>`."
 msgstr ""
+"Empfängt ein Datagramm von bis zu *bufsize* von *sock*. Asynchrone Version "
+"von :meth:`socket.recvfrom() <socket.socket.recvfrom>`."
 
 #: ../../library/asyncio-eventloop.rst:1103
 msgid "Return a tuple of (received data, remote address)."
-msgstr ""
+msgstr "Gibt ein Tupel (empfangene Daten, entfernte Adresse) zurück."
 
 #: ../../library/asyncio-eventloop.rst:1112
 msgid ""
 "Receive a datagram of up to *nbytes* from *sock* into *buf*. Asynchronous "
 "version of :meth:`socket.recvfrom_into() <socket.socket.recvfrom_into>`."
 msgstr ""
+"Empfängt ein Datagramm von bis zu *nbytes* von *sock* in *buf*. Asynchrone "
+"Version von :meth:`socket.recvfrom_into() <socket.socket.recvfrom_into>`."
 
 #: ../../library/asyncio-eventloop.rst:1116
 msgid "Return a tuple of (number of bytes received, remote address)."
-msgstr ""
+msgstr "Gibt ein Tupel (Anzahl empfangener Bytes, entfernte Adresse) zurück."
 
 #: ../../library/asyncio-eventloop.rst:1125
 msgid ""
-"Send *data* to the *sock* socket. Asynchronous version "
-"of :meth:`socket.sendall() <socket.socket.sendall>`."
+"Send *data* to the *sock* socket. Asynchronous version of :meth:`socket."
+"sendall() <socket.socket.sendall>`."
 msgstr ""
+"Sendet *data* an den Socket *sock*. Asynchrone Version von :meth:`socket."
+"sendall() <socket.socket.sendall>`."
 
 #: ../../library/asyncio-eventloop.rst:1128
 msgid ""
@@ -1456,6 +1945,11 @@ msgid ""
 "how much data, if any, was successfully processed by the receiving end of "
 "the connection."
 msgstr ""
+"Diese Methode sendet so lange an den Socket, bis entweder alle Daten in "
+"*data* gesendet wurden oder ein Fehler auftritt. Bei Erfolg wird ``None`` "
+"zurückgegeben. Bei einem Fehler wird eine Ausnahme ausgelöst. Außerdem lässt "
+"sich nicht feststellen, wie viele Daten (falls überhaupt) von der "
+"Empfangsseite der Verbindung erfolgreich verarbeitet wurden."
 
 #: ../../library/asyncio-eventloop.rst:1136
 #: ../../library/asyncio-eventloop.rst:1199
@@ -1464,25 +1958,31 @@ msgid ""
 "Python 3.7 it returned a :class:`Future`. Since Python 3.7, this is an "
 "``async def`` method."
 msgstr ""
+"Obwohl die Methode immer als Coroutine-Methode dokumentiert war, gab sie vor "
+"Python 3.7 ein :class:`Future` zurück. Seit Python 3.7 ist dies eine ``async "
+"def``-Methode."
 
 #: ../../library/asyncio-eventloop.rst:1144
 msgid ""
-"Send a datagram from *sock* to *address*. Asynchronous version "
-"of :meth:`socket.sendto() <socket.socket.sendto>`."
+"Send a datagram from *sock* to *address*. Asynchronous version of :meth:"
+"`socket.sendto() <socket.socket.sendto>`."
 msgstr ""
+"Sendet ein Datagramm von *sock* an *address*. Asynchrone Version von :meth:"
+"`socket.sendto() <socket.socket.sendto>`."
 
 #: ../../library/asyncio-eventloop.rst:1148
 msgid "Return the number of bytes sent."
-msgstr ""
+msgstr "Gibt die Anzahl der gesendeten Bytes zurück."
 
 #: ../../library/asyncio-eventloop.rst:1157
 msgid "Connect *sock* to a remote socket at *address*."
-msgstr ""
+msgstr "Verbindet *sock* mit einem entfernten Socket unter *address*."
 
 #: ../../library/asyncio-eventloop.rst:1159
 msgid ""
 "Asynchronous version of :meth:`socket.connect() <socket.socket.connect>`."
 msgstr ""
+"Asynchrone Version von :meth:`socket.connect() <socket.socket.connect>`."
 
 #: ../../library/asyncio-eventloop.rst:1163
 msgid ""
@@ -1492,32 +1992,47 @@ msgid ""
 "calling :func:`socket.inet_pton`, and uses :meth:`loop.getaddrinfo` to "
 "resolve it if it is not."
 msgstr ""
+"Mit :class:`SelectorEventLoop` muss *address* nicht aufgelöst sein: Bei :"
+"const:`~socket.AF_INET`- und :const:`~socket.AF_INET6`-Sockets prüft "
+"``sock_connect`` zuerst durch Aufruf von :func:`socket.inet_pton`, ob "
+"*address* bereits aufgelöst ist, und verwendet andernfalls :meth:`loop."
+"getaddrinfo`, um sie aufzulösen."
 
 #: ../../library/asyncio-eventloop.rst:1169
 msgid ""
 ":class:`ProactorEventLoop`, the default event loop on Windows, does not "
 "resolve *address*.  The host must already be a numeric IP address; passing a "
-"host name raises :exc:`OSError`.  Resolve the address "
-"with :meth:`loop.getaddrinfo` first, or use :meth:`loop.create_connection`, "
-"which resolves the address on every platform."
+"host name raises :exc:`OSError`.  Resolve the address with :meth:`loop."
+"getaddrinfo` first, or use :meth:`loop.create_connection`, which resolves "
+"the address on every platform."
 msgstr ""
+":class:`ProactorEventLoop`, die Standard-Ereignisschleife unter Windows, "
+"löst *address* nicht auf. Der Host muss bereits eine numerische IP-Adresse "
+"sein. Die Übergabe eines Hostnamens löst :exc:`OSError` aus. Löse die "
+"Adresse zuerst mit :meth:`loop.getaddrinfo` auf oder verwende :meth:`loop."
+"create_connection`, das die Adresse auf jeder Plattform auflöst."
 
 #: ../../library/asyncio-eventloop.rst:1175
 msgid ""
 "With :class:`SelectorEventLoop`, ``address`` no longer needs to be resolved."
 msgstr ""
+"Mit :class:`SelectorEventLoop` muss ``address`` nicht mehr aufgelöst sein."
 
 #: ../../library/asyncio-eventloop.rst:1181
 msgid ""
 ":meth:`loop.create_connection` and  :func:`asyncio.open_connection() "
 "<open_connection>`."
 msgstr ""
+":meth:`loop.create_connection` und :func:`asyncio.open_connection() "
+"<open_connection>`."
 
 #: ../../library/asyncio-eventloop.rst:1188
 msgid ""
 "Accept a connection.  Modeled after the blocking :meth:`socket.accept() "
 "<socket.socket.accept>` method."
 msgstr ""
+"Nimmt eine Verbindung an. Nachgebildet nach der blockierenden Methode :meth:"
+"`socket.accept() <socket.socket.accept>`."
 
 #: ../../library/asyncio-eventloop.rst:1191
 msgid ""
@@ -1526,31 +2041,41 @@ msgid ""
 "object usable to send and receive data on the connection, and *address* is "
 "the address bound to the socket on the other end of the connection."
 msgstr ""
+"Der Socket muss an eine Adresse gebunden sein und auf Verbindungen lauschen. "
+"Der Rückgabewert ist ein Paar ``(conn, address)``, wobei *conn* ein *neues* "
+"Socket-Objekt ist, mit dem auf der Verbindung Daten gesendet und empfangen "
+"werden können, und *address* die Adresse ist, an die der Socket am anderen "
+"Ende der Verbindung gebunden ist."
 
 #: ../../library/asyncio-eventloop.rst:1206
 msgid ":meth:`loop.create_server` and :func:`start_server`."
-msgstr ""
+msgstr ":meth:`loop.create_server` und :func:`start_server`."
 
 #: ../../library/asyncio-eventloop.rst:1212
 msgid ""
 "Send a file using high-performance :mod:`os.sendfile` if possible. Return "
 "the total number of bytes sent."
 msgstr ""
+"Sendet eine Datei, wenn möglich mit dem leistungsfähigen :mod:`os.sendfile`. "
+"Gibt die Gesamtzahl der gesendeten Bytes zurück."
 
 #: ../../library/asyncio-eventloop.rst:1215
 msgid ""
 "Asynchronous version of :meth:`socket.sendfile() <socket.socket.sendfile>`."
 msgstr ""
+"Asynchrone Version von :meth:`socket.sendfile() <socket.socket.sendfile>`."
 
 #: ../../library/asyncio-eventloop.rst:1217
 msgid ""
-"*sock* must be a non-"
-"blocking :const:`socket.SOCK_STREAM` :class:`~socket.socket`."
+"*sock* must be a non-blocking :const:`socket.SOCK_STREAM` :class:`~socket."
+"socket`."
 msgstr ""
+"*sock* muss ein nicht blockierender :class:`~socket.socket` vom Typ :const:"
+"`socket.SOCK_STREAM` sein."
 
 #: ../../library/asyncio-eventloop.rst:1220
 msgid "*file* must be a regular file object open in binary mode."
-msgstr ""
+msgstr "*file* muss ein im Binärmodus geöffnetes reguläres Dateiobjekt sein."
 
 #: ../../library/asyncio-eventloop.rst:1229
 msgid ""
@@ -1558,24 +2083,29 @@ msgid ""
 "file when the platform does not support the sendfile syscall (e.g. Windows "
 "or SSL socket on Unix)."
 msgstr ""
+"Ist *fallback* auf ``True`` gesetzt, liest und sendet asyncio die Datei "
+"manuell, wenn die Plattform den Systemaufruf sendfile nicht unterstützt (z. "
+"B. Windows oder SSL-Socket unter Unix)."
 
 #: ../../library/asyncio-eventloop.rst:1233
 msgid ""
 "Raise :exc:`SendfileNotAvailableError` if the system does not support "
 "*sendfile* syscall and *fallback* is ``False``."
 msgstr ""
+"Löst :exc:`SendfileNotAvailableError` aus, wenn das System den Systemaufruf "
+"*sendfile* nicht unterstützt und *fallback* ``False`` ist."
 
 #: ../../library/asyncio-eventloop.rst:1242
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 #: ../../library/asyncio-eventloop.rst:1248
 msgid "Asynchronous version of :meth:`socket.getaddrinfo`."
-msgstr ""
+msgstr "Asynchrone Version von :meth:`socket.getaddrinfo`."
 
 #: ../../library/asyncio-eventloop.rst:1253
 msgid "Asynchronous version of :meth:`socket.getnameinfo`."
-msgstr ""
+msgstr "Asynchrone Version von :meth:`socket.getnameinfo`."
 
 #: ../../library/asyncio-eventloop.rst:1256
 msgid ""
@@ -1586,22 +2116,33 @@ msgid ""
 "consider using a custom executor for other user tasks, or setting a default "
 "executor with a larger number of workers."
 msgstr ""
+"Sowohl *getaddrinfo* als auch *getnameinfo* nutzen intern ihre synchronen "
+"Versionen über den Standard-Thread-Pool-Executor der Schleife. Ist dieser "
+"Executor ausgelastet, kann es bei diesen Methoden zu Verzögerungen kommen, "
+"die höhere Netzwerkbibliotheken als erhöhte Zeitüberschreitungen melden "
+"können. Um das abzumildern, kannst du einen eigenen Executor für andere "
+"Benutzer-Tasks verwenden oder einen Standard-Executor mit mehr Workern "
+"setzen."
 
 #: ../../library/asyncio-eventloop.rst:1263
 msgid ""
 "Both *getaddrinfo* and *getnameinfo* methods were always documented to "
-"return a coroutine, but prior to Python 3.7 they were, in fact, "
-"returning :class:`asyncio.Future` objects.  Starting with Python 3.7 both "
-"methods are coroutines."
+"return a coroutine, but prior to Python 3.7 they were, in fact, returning :"
+"class:`asyncio.Future` objects.  Starting with Python 3.7 both methods are "
+"coroutines."
 msgstr ""
+"Für die Methoden *getaddrinfo* und *getnameinfo* war immer dokumentiert, "
+"dass sie eine Coroutine zurückgeben, aber vor Python 3.7 gaben sie "
+"tatsächlich :class:`asyncio.Future`-Objekte zurück. Ab Python 3.7 sind beide "
+"Methoden Coroutinen."
 
 #: ../../library/asyncio-eventloop.rst:1271
 msgid "Working with pipes"
-msgstr ""
+msgstr "Mit Pipes arbeiten"
 
 #: ../../library/asyncio-eventloop.rst:1276
 msgid "Register the read end of *pipe* in the event loop."
-msgstr ""
+msgstr "Registriert das Leseende von *pipe* in der Ereignisschleife."
 
 #: ../../library/asyncio-eventloop.rst:1281
 #: ../../library/asyncio-eventloop.rst:1300
@@ -1609,13 +2150,19 @@ msgid ""
 "*pipe* is a :term:`file-like object <file object>`.  See :ref:`Supported "
 "pipe objects <asyncio-pipe-objects>` for the objects supported as *pipe*."
 msgstr ""
+"*pipe* ist ein :term:`dateiähnliches Objekt <file object>`. Welche Objekte "
+"als *pipe* unterstützt werden, findest du unter :ref:`Unterstützte Pipe-"
+"Objekte <asyncio-pipe-objects>`."
 
 #: ../../library/asyncio-eventloop.rst:1285
 msgid ""
-"Return pair ``(transport, protocol)``, where *transport* supports "
-"the :class:`ReadTransport` interface and *protocol* is an object "
-"instantiated by the *protocol_factory*."
+"Return pair ``(transport, protocol)``, where *transport* supports the :class:"
+"`ReadTransport` interface and *protocol* is an object instantiated by the "
+"*protocol_factory*."
 msgstr ""
+"Gibt ein Paar ``(transport, protocol)`` zurück, wobei *transport* die "
+"Schnittstelle :class:`ReadTransport` unterstützt und *protocol* ein von "
+"*protocol_factory* instanziiertes Objekt ist."
 
 #: ../../library/asyncio-eventloop.rst:1289
 #: ../../library/asyncio-eventloop.rst:1308
@@ -1623,21 +2170,26 @@ msgid ""
 "With :class:`SelectorEventLoop` event loop, the *pipe* is set to non-"
 "blocking mode."
 msgstr ""
+"Mit der Ereignisschleife :class:`SelectorEventLoop` wird *pipe* in den nicht "
+"blockierenden Modus versetzt."
 
 #: ../../library/asyncio-eventloop.rst:1295
 msgid "Register the write end of *pipe* in the event loop."
-msgstr ""
+msgstr "Registriert das Schreibende von *pipe* in der Ereignisschleife."
 
 #: ../../library/asyncio-eventloop.rst:1304
 msgid ""
-"Return pair ``(transport, protocol)``, where *transport* "
-"supports :class:`WriteTransport` interface and *protocol* is an object "
-"instantiated by the *protocol_factory*."
+"Return pair ``(transport, protocol)``, where *transport* supports :class:"
+"`WriteTransport` interface and *protocol* is an object instantiated by the "
+"*protocol_factory*."
 msgstr ""
+"Gibt ein Paar ``(transport, protocol)`` zurück, wobei *transport* die "
+"Schnittstelle :class:`WriteTransport` unterstützt und *protocol* ein von "
+"*protocol_factory* instanziiertes Objekt ist."
 
 #: ../../library/asyncio-eventloop.rst:1314
 msgid "Supported pipe objects"
-msgstr ""
+msgstr "Unterstützte Pipe-Objekte"
 
 #: ../../library/asyncio-eventloop.rst:1315
 msgid ""
@@ -1647,26 +2199,36 @@ msgid ""
 "use :meth:`loop.run_in_executor` to read and write regular files without "
 "blocking the event loop."
 msgstr ""
+"Diese Methoden funktionieren nur mit Objekten, die das Betriebssystem auf "
+"Bereitschaft abfragen oder für die es überlappende I/O durchführen kann. "
+"Reguläre Dateien auf der Festplatte werden auf **keiner** Plattform "
+"unterstützt. In asyncio gibt es keine asynchrone Datei-I/O. Verwende :meth:"
+"`loop.run_in_executor`, um reguläre Dateien zu lesen und zu schreiben, ohne "
+"die Ereignisschleife zu blockieren."
 
 #: ../../library/asyncio-eventloop.rst:1321
 msgid ""
 "On Unix, with :class:`SelectorEventLoop`, *pipe* must wrap one of the "
 "following:"
 msgstr ""
+"Unter Unix mit :class:`SelectorEventLoop` muss *pipe* eines der folgenden "
+"Objekte einpacken:"
 
 #: ../../library/asyncio-eventloop.rst:1324
 msgid ""
-"a pipe, such as an end of an :func:`os.pipe` pair or a FIFO created "
-"with :func:`os.mkfifo`;"
+"a pipe, such as an end of an :func:`os.pipe` pair or a FIFO created with :"
+"func:`os.mkfifo`;"
 msgstr ""
+"eine Pipe, etwa ein Ende eines :func:`os.pipe`-Paars oder ein mit :func:`os."
+"mkfifo` erzeugtes FIFO,"
 
 #: ../../library/asyncio-eventloop.rst:1326
 msgid "a socket;"
-msgstr ""
+msgstr "einen Socket,"
 
 #: ../../library/asyncio-eventloop.rst:1327
 msgid "a character device, such as a terminal."
-msgstr ""
+msgstr "ein zeichenorientiertes Gerät, etwa ein Terminal."
 
 #: ../../library/asyncio-eventloop.rst:1329
 msgid ""
@@ -1674,32 +2236,46 @@ msgid ""
 "*pipe* must wrap a handle opened for overlapped I/O (that is, created with "
 "the ``FILE_FLAG_OVERLAPPED`` flag), since the handle has to be associated "
 "with an I/O completion port.  Handles that were not opened for overlapped I/"
-"O are rejected.  In particular, the standard streams "
-"(:data:`sys.stdin`, :data:`sys.stdout` and :data:`sys.stderr`), console "
-"handles, and the pipes created by :func:`os.pipe` are **not** opened for "
-"overlapped I/O and therefore cannot be used with these methods."
+"O are rejected.  In particular, the standard streams (:data:`sys.stdin`, :"
+"data:`sys.stdout` and :data:`sys.stderr`), console handles, and the pipes "
+"created by :func:`os.pipe` are **not** opened for overlapped I/O and "
+"therefore cannot be used with these methods."
 msgstr ""
+"Unter Windows, wo nur :class:`ProactorEventLoop` diese Methoden "
+"implementiert, muss *pipe* ein für überlappende I/O geöffnetes Handle "
+"einpacken (also mit dem Flag ``FILE_FLAG_OVERLAPPED`` erzeugt), da das "
+"Handle einem I/O-Completion-Port zugeordnet werden muss. Handles, die nicht "
+"für überlappende I/O geöffnet wurden, werden abgelehnt. Insbesondere sind "
+"die Standardströme (:data:`sys.stdin`, :data:`sys.stdout` und :data:`sys."
+"stderr`), Konsolen-Handles und die von :func:`os.pipe` erzeugten Pipes "
+"**nicht** für überlappende I/O geöffnet und können daher nicht mit diesen "
+"Methoden verwendet werden."
 
 #: ../../library/asyncio-eventloop.rst:1340
 msgid ""
 ":class:`SelectorEventLoop` does not support the above methods on Windows.  "
 "Use :class:`ProactorEventLoop` instead for Windows."
 msgstr ""
+":class:`SelectorEventLoop` unterstützt die obigen Methoden unter Windows "
+"nicht. Verwende unter Windows stattdessen :class:`ProactorEventLoop`."
 
 #: ../../library/asyncio-eventloop.rst:1345
 msgid ""
 "The :meth:`loop.subprocess_exec` and :meth:`loop.subprocess_shell` methods."
 msgstr ""
+"Die Methoden :meth:`loop.subprocess_exec` und :meth:`loop.subprocess_shell`."
 
 #: ../../library/asyncio-eventloop.rst:1350
 msgid "Unix signals"
-msgstr ""
+msgstr "Unix-Signale"
 
 #: ../../library/asyncio-eventloop.rst:1356
 msgid ""
 "Set *callback* as the handler for the *signum* signal, passing *args* as "
 "positional arguments."
 msgstr ""
+"Setzt *callback* als Handler für das Signal *signum* und übergibt *args* als "
+"Positionsargumente."
 
 #: ../../library/asyncio-eventloop.rst:1359
 msgid ""
@@ -1708,41 +2284,54 @@ msgid ""
 "registered using :func:`signal.signal`, a callback registered with this "
 "function is allowed to interact with the event loop."
 msgstr ""
+"Der Callback wird von *loop* aufgerufen, zusammen mit anderen eingereihten "
+"Callbacks und ausführbaren Coroutinen dieser Ereignisschleife. Anders als "
+"mit :func:`signal.signal` registrierte Signal-Handler darf ein mit dieser "
+"Funktion registrierter Callback mit der Ereignisschleife interagieren."
 
 #: ../../library/asyncio-eventloop.rst:1364
 msgid ""
 "Raise :exc:`ValueError` if the signal number is invalid or uncatchable. "
 "Raise :exc:`RuntimeError` if there is a problem setting up the handler."
 msgstr ""
+"Löst :exc:`ValueError` aus, wenn die Signalnummer ungültig oder nicht "
+"abfangbar ist. Löst :exc:`RuntimeError` aus, wenn es beim Einrichten des "
+"Handlers ein Problem gibt."
 
 #: ../../library/asyncio-eventloop.rst:1370
 msgid ""
 "Like :func:`signal.signal`, this function must be invoked in the main thread."
 msgstr ""
+"Wie :func:`signal.signal` muss diese Funktion im Haupt-Thread aufgerufen "
+"werden."
 
 #: ../../library/asyncio-eventloop.rst:1375
 msgid "Remove the handler for the *sig* signal."
-msgstr ""
+msgstr "Entfernt den Handler für das Signal *sig*."
 
 #: ../../library/asyncio-eventloop.rst:1377
 msgid ""
 "Return ``True`` if the signal handler was removed, or ``False`` if no "
 "handler was set for the given signal."
 msgstr ""
+"Gibt ``True`` zurück, wenn der Signal-Handler entfernt wurde, oder "
+"``False``, wenn für das angegebene Signal kein Handler gesetzt war."
 
 #: ../../library/asyncio-eventloop.rst:1384
 msgid "The :mod:`signal` module."
-msgstr ""
+msgstr "Das Modul :mod:`signal`."
 
 #: ../../library/asyncio-eventloop.rst:1388
 msgid "Executing code in thread or process pools"
-msgstr ""
+msgstr "Code in Thread- oder Prozesspools ausführen"
 
 #: ../../library/asyncio-eventloop.rst:1392
 msgid ""
 "Arrange for *func* to be called in the specified executor passing *args* as "
 "positional arguments."
 msgstr ""
+"Sorgt dafür, dass *func* im angegebenen Executor aufgerufen wird, und "
+"übergibt *args* als Positionsargumente."
 
 #: ../../library/asyncio-eventloop.rst:1395
 msgid ""
@@ -1752,6 +2341,12 @@ msgid ""
 "a :class:`concurrent.futures.ThreadPoolExecutor` will be lazy-initialized "
 "and used by :func:`run_in_executor` if needed."
 msgstr ""
+"Das Argument *executor* sollte eine :class:`concurrent.futures.Executor`-"
+"Instanz sein. Ist *executor* ``None``, wird der Standard-Executor verwendet. "
+"Der Standard-Executor lässt sich mit :meth:`loop.set_default_executor` "
+"setzen. Andernfalls wird bei Bedarf ein :class:`concurrent.futures."
+"ThreadPoolExecutor` verzögert initialisiert und von :func:`run_in_executor` "
+"verwendet."
 
 #: ../../library/asyncio-eventloop.rst:1403
 msgid ""
@@ -1801,6 +2396,51 @@ msgid ""
 "if __name__ == '__main__':\n"
 "    asyncio.run(main())"
 msgstr ""
+"import asyncio\n"
+"import concurrent.futures\n"
+"\n"
+"def blocking_io():\n"
+"    # File operations (such as logging) can block the\n"
+"    # event loop: run them in a thread pool.\n"
+"    with open('/dev/urandom', 'rb') as f:\n"
+"        return f.read(100)\n"
+"\n"
+"def cpu_bound():\n"
+"    # CPU-bound operations will block the event loop:\n"
+"    # in general it is preferable to run them in a\n"
+"    # process pool.\n"
+"    return sum(i * i for i in range(10 ** 7))\n"
+"\n"
+"async def main():\n"
+"    loop = asyncio.get_running_loop()\n"
+"\n"
+"    ## Options:\n"
+"\n"
+"    # 1. Run in the default loop's executor:\n"
+"    result = await loop.run_in_executor(\n"
+"        None, blocking_io)\n"
+"    print('default thread pool', result)\n"
+"\n"
+"    # 2. Run in a custom thread pool:\n"
+"    with concurrent.futures.ThreadPoolExecutor() as pool:\n"
+"        result = await loop.run_in_executor(\n"
+"            pool, blocking_io)\n"
+"        print('custom thread pool', result)\n"
+"\n"
+"    # 3. Run in a custom process pool:\n"
+"    with concurrent.futures.ProcessPoolExecutor() as pool:\n"
+"        result = await loop.run_in_executor(\n"
+"            pool, cpu_bound)\n"
+"        print('custom process pool', result)\n"
+"\n"
+"    # 4. Run in a custom interpreter pool:\n"
+"    with concurrent.futures.InterpreterPoolExecutor() as pool:\n"
+"        result = await loop.run_in_executor(\n"
+"            pool, cpu_bound)\n"
+"        print('custom interpreter pool', result)\n"
+"\n"
+"if __name__ == '__main__':\n"
+"    asyncio.run(main())"
 
 #: ../../library/asyncio-eventloop.rst:1449
 msgid ""
@@ -1809,16 +2449,23 @@ msgid ""
 "used by :class:`~concurrent.futures.ProcessPoolExecutor`. See :ref:`Safe "
 "importing of main module <multiprocessing-safe-main-import>`."
 msgstr ""
+"Beachte, dass der Schutz des Einstiegspunkts (``if __name__ == '__main__'``) "
+"für Option 3 wegen der Besonderheiten von :mod:`multiprocessing` "
+"erforderlich ist, das von :class:`~concurrent.futures.ProcessPoolExecutor` "
+"verwendet wird. Siehe :ref:`Sicherer Import des Hauptmoduls <multiprocessing-"
+"safe-main-import>`."
 
 #: ../../library/asyncio-eventloop.rst:1454
 msgid "This method returns a :class:`asyncio.Future` object."
-msgstr ""
+msgstr "Diese Methode gibt ein :class:`asyncio.Future`-Objekt zurück."
 
 #: ../../library/asyncio-eventloop.rst:1456
 msgid ""
 "Use :func:`functools.partial` :ref:`to pass keyword arguments <asyncio-pass-"
 "keywords>` to *func*."
 msgstr ""
+"Verwende :func:`functools.partial`, :ref:`um Schlüsselwortargumente <asyncio-"
+"pass-keywords>` an *func* zu übergeben."
 
 #: ../../library/asyncio-eventloop.rst:1459
 msgid ""
@@ -1827,32 +2474,43 @@ msgid ""
 "executor (:class:`~concurrent.futures.ThreadPoolExecutor`) to set the "
 "default."
 msgstr ""
+":meth:`loop.run_in_executor` konfiguriert ``max_workers`` des erzeugten "
+"Thread-Pool-Executors nicht mehr, sondern überlässt das Setzen des Standards "
+"dem Thread-Pool-Executor (:class:`~concurrent.futures.ThreadPoolExecutor`)."
 
 #: ../../library/asyncio-eventloop.rst:1468
 msgid ""
 "Set *executor* as the default executor used by :meth:`run_in_executor`. "
-"*executor* must be an instance "
-"of :class:`~concurrent.futures.ThreadPoolExecutor`, which "
-"includes :class:`~concurrent.futures.InterpreterPoolExecutor`."
+"*executor* must be an instance of :class:`~concurrent.futures."
+"ThreadPoolExecutor`, which includes :class:`~concurrent.futures."
+"InterpreterPoolExecutor`."
 msgstr ""
+"Setzt *executor* als Standard-Executor, der von :meth:`run_in_executor` "
+"verwendet wird. *executor* muss eine Instanz von :class:`~concurrent.futures."
+"ThreadPoolExecutor` sein, wozu auch :class:`~concurrent.futures."
+"InterpreterPoolExecutor` gehört."
 
 #: ../../library/asyncio-eventloop.rst:1473
 msgid ""
-"*executor* must be an instance "
-"of :class:`~concurrent.futures.ThreadPoolExecutor`."
+"*executor* must be an instance of :class:`~concurrent.futures."
+"ThreadPoolExecutor`."
 msgstr ""
+"*executor* muss eine Instanz von :class:`~concurrent.futures."
+"ThreadPoolExecutor` sein."
 
 #: ../../library/asyncio-eventloop.rst:1479
 msgid "Error handling API"
-msgstr ""
+msgstr "API zur Fehlerbehandlung"
 
 #: ../../library/asyncio-eventloop.rst:1481
 msgid "Allows customizing how exceptions are handled in the event loop."
 msgstr ""
+"Ermöglicht die Anpassung, wie Ausnahmen in der Ereignisschleife behandelt "
+"werden."
 
 #: ../../library/asyncio-eventloop.rst:1485
 msgid "Set *handler* as the new event loop exception handler."
-msgstr ""
+msgstr "Setzt *handler* als neuen Ausnahme-Handler der Ereignisschleife."
 
 #: ../../library/asyncio-eventloop.rst:1487
 msgid ""
@@ -1862,29 +2520,42 @@ msgid ""
 "``context`` is a ``dict`` object containing the details of the exception "
 "(see :meth:`call_exception_handler` documentation for details about context)."
 msgstr ""
+"Ist *handler* ``None``, wird der Standard-Ausnahme-Handler gesetzt. "
+"Andernfalls muss *handler* ein aufrufbares Objekt mit der Signatur ``(loop, "
+"context)`` sein, wobei ``loop`` eine Referenz auf die aktive "
+"Ereignisschleife und ``context`` ein ``dict``-Objekt mit den Details der "
+"Ausnahme ist (Details zum Kontext findest du in der Dokumentation von :meth:"
+"`call_exception_handler`)."
 
 #: ../../library/asyncio-eventloop.rst:1495
 msgid ""
-"If the handler is called on behalf of a :class:`~asyncio.Task` "
-"or :class:`~asyncio.Handle`, it is run in the :class:`contextvars.Context` "
-"of that task or callback handle."
+"If the handler is called on behalf of a :class:`~asyncio.Task` or :class:"
+"`~asyncio.Handle`, it is run in the :class:`contextvars.Context` of that "
+"task or callback handle."
 msgstr ""
+"Wird der Handler im Auftrag einer :class:`~asyncio.Task` oder eines :class:"
+"`~asyncio.Handle` aufgerufen, wird er im :class:`contextvars.Context` dieser "
+"Task bzw. dieses Callback-Handles ausgeführt."
 
 #: ../../library/asyncio-eventloop.rst:1501
 msgid ""
 "The handler may be called in the :class:`~contextvars.Context` of the task "
 "or handle where the exception originated."
 msgstr ""
+"Der Handler kann im :class:`~contextvars.Context` der Task bzw. des Handles "
+"aufgerufen werden, in dem die Ausnahme entstanden ist."
 
 #: ../../library/asyncio-eventloop.rst:1506
 msgid ""
 "Return the current exception handler, or ``None`` if no custom exception "
 "handler was set."
 msgstr ""
+"Gibt den aktuellen Ausnahme-Handler zurück oder ``None``, wenn kein eigener "
+"Ausnahme-Handler gesetzt wurde."
 
 #: ../../library/asyncio-eventloop.rst:1513
 msgid "Default exception handler."
-msgstr ""
+msgstr "Standard-Ausnahme-Handler."
 
 #: ../../library/asyncio-eventloop.rst:1515
 msgid ""
@@ -1892,98 +2563,114 @@ msgid ""
 "This can be called by a custom exception handler that wants to defer to the "
 "default handler behavior."
 msgstr ""
+"Dieser wird aufgerufen, wenn eine Ausnahme auftritt und kein Ausnahme-"
+"Handler gesetzt ist. Er kann von einem eigenen Ausnahme-Handler aufgerufen "
+"werden, der auf das Verhalten des Standard-Handlers zurückgreifen will."
 
 #: ../../library/asyncio-eventloop.rst:1519
 msgid ""
-"*context* parameter has the same meaning as "
-"in :meth:`call_exception_handler`."
+"*context* parameter has the same meaning as in :meth:"
+"`call_exception_handler`."
 msgstr ""
+"Der Parameter *context* hat dieselbe Bedeutung wie bei :meth:"
+"`call_exception_handler`."
 
 #: ../../library/asyncio-eventloop.rst:1524
 msgid "Call the current event loop exception handler."
-msgstr ""
+msgstr "Ruft den aktuellen Ausnahme-Handler der Ereignisschleife auf."
 
 #: ../../library/asyncio-eventloop.rst:1526
 msgid ""
 "*context* is a ``dict`` object containing the following keys (new keys may "
 "be introduced in future Python versions):"
 msgstr ""
+"*context* ist ein ``dict``-Objekt mit den folgenden Schlüsseln (in künftigen "
+"Python-Versionen können neue Schlüssel hinzukommen):"
 
 #: ../../library/asyncio-eventloop.rst:1529
 msgid "'message': Error message;"
-msgstr ""
+msgstr "'message': Fehlermeldung,"
 
 #: ../../library/asyncio-eventloop.rst:1530
 msgid "'exception' (optional): Exception object;"
-msgstr ""
+msgstr "'exception' (optional): Ausnahmeobjekt,"
 
 #: ../../library/asyncio-eventloop.rst:1531
 msgid "'future' (optional): :class:`asyncio.Future` instance;"
-msgstr ""
+msgstr "'future' (optional): :class:`asyncio.Future`-Instanz,"
 
 #: ../../library/asyncio-eventloop.rst:1532
 msgid "'task' (optional): :class:`asyncio.Task` instance;"
-msgstr ""
+msgstr "'task' (optional): :class:`asyncio.Task`-Instanz,"
 
 #: ../../library/asyncio-eventloop.rst:1533
 msgid "'handle' (optional): :class:`asyncio.Handle` instance;"
-msgstr ""
+msgstr "'handle' (optional): :class:`asyncio.Handle`-Instanz,"
 
 #: ../../library/asyncio-eventloop.rst:1534
 msgid "'protocol' (optional): :ref:`Protocol <asyncio-protocol>` instance;"
-msgstr ""
+msgstr "'protocol' (optional): :ref:`Protokoll <asyncio-protocol>`-Instanz,"
 
 #: ../../library/asyncio-eventloop.rst:1535
 msgid "'transport' (optional): :ref:`Transport <asyncio-transport>` instance;"
-msgstr ""
+msgstr "'transport' (optional): :ref:`Transport <asyncio-transport>`-Instanz,"
 
 #: ../../library/asyncio-eventloop.rst:1536
 msgid "'socket' (optional): :class:`socket.socket` instance;"
-msgstr ""
+msgstr "'socket' (optional): :class:`socket.socket`-Instanz,"
 
 #: ../../library/asyncio-eventloop.rst:1537
 msgid "'source_traceback' (optional): Traceback of the source;"
-msgstr ""
+msgstr "'source_traceback' (optional): Traceback der Quelle,"
 
 #: ../../library/asyncio-eventloop.rst:1538
 msgid "'handle_traceback' (optional): Traceback of the handle;"
-msgstr ""
+msgstr "'handle_traceback' (optional): Traceback des Handles,"
 
 #: ../../library/asyncio-eventloop.rst:1539
 msgid ""
 "'asyncgen' (optional): Asynchronous generator that caused the exception."
 msgstr ""
+"'asyncgen' (optional): Asynchroner Generator, der die Ausnahme verursacht "
+"hat."
 
 #: ../../library/asyncio-eventloop.rst:1544
 msgid ""
 "This method should not be overloaded in subclassed event loops.  For custom "
 "exception handling, use the :meth:`set_exception_handler` method."
 msgstr ""
+"Diese Methode sollte in abgeleiteten Ereignisschleifen nicht überladen "
+"werden. Für eine eigene Ausnahmebehandlung verwende die Methode :meth:"
+"`set_exception_handler`."
 
 #: ../../library/asyncio-eventloop.rst:1549
 msgid "Enabling debug mode"
-msgstr ""
+msgstr "Debug-Modus aktivieren"
 
 #: ../../library/asyncio-eventloop.rst:1553
 msgid "Get the debug mode (:class:`bool`) of the event loop."
-msgstr ""
+msgstr "Gibt den Debug-Modus (:class:`bool`) der Ereignisschleife zurück."
 
 #: ../../library/asyncio-eventloop.rst:1555
 msgid ""
-"The default value is ``True`` if the environment "
-"variable :envvar:`PYTHONASYNCIODEBUG` is set to a non-empty string, "
-"``False`` otherwise."
+"The default value is ``True`` if the environment variable :envvar:"
+"`PYTHONASYNCIODEBUG` is set to a non-empty string, ``False`` otherwise."
 msgstr ""
+"Der Standardwert ist ``True``, wenn die Umgebungsvariable :envvar:"
+"`PYTHONASYNCIODEBUG` auf einen nicht leeren String gesetzt ist, andernfalls "
+"``False``."
 
 #: ../../library/asyncio-eventloop.rst:1561
 msgid "Set the debug mode of the event loop."
-msgstr ""
+msgstr "Setzt den Debug-Modus der Ereignisschleife."
 
 #: ../../library/asyncio-eventloop.rst:1565
 msgid ""
 "The new :ref:`Python Development Mode <devmode>` can now also be used to "
 "enable the debug mode."
 msgstr ""
+"Der neue :ref:`Python-Entwicklungsmodus <devmode>` kann jetzt ebenfalls zum "
+"Aktivieren des Debug-Modus verwendet werden."
 
 #: ../../library/asyncio-eventloop.rst:1570
 msgid ""
@@ -1991,18 +2678,21 @@ msgid ""
 "that is considered \"slow\". When debug mode is enabled, \"slow\" callbacks "
 "are logged."
 msgstr ""
+"Mit diesem Attribut lässt sich die minimale Ausführungsdauer in Sekunden "
+"festlegen, die als „langsam“ gilt. Ist der Debug-Modus aktiviert, werden "
+"„langsame“ Callbacks protokolliert."
 
 #: ../../library/asyncio-eventloop.rst:1574
 msgid "Default value is 100 milliseconds."
-msgstr ""
+msgstr "Der Standardwert ist 100 Millisekunden."
 
 #: ../../library/asyncio-eventloop.rst:1578
 msgid "The :ref:`debug mode of asyncio <asyncio-debug-mode>`."
-msgstr ""
+msgstr "Der :ref:`Debug-Modus von asyncio <asyncio-debug-mode>`."
 
 #: ../../library/asyncio-eventloop.rst:1582
 msgid "Running subprocesses"
-msgstr ""
+msgstr "Unterprozesse ausführen"
 
 #: ../../library/asyncio-eventloop.rst:1584
 msgid ""
@@ -2010,33 +2700,44 @@ msgid ""
 "code consider using the high-level :func:`asyncio.create_subprocess_shell` "
 "and :func:`asyncio.create_subprocess_exec` convenience functions instead."
 msgstr ""
+"Die in diesem Unterabschnitt beschriebenen Methoden sind Low-Level-Methoden. "
+"In normalem async/await-Code solltest du stattdessen die High-Level-"
+"Hilfsfunktionen :func:`asyncio.create_subprocess_shell` und :func:`asyncio."
+"create_subprocess_exec` in Betracht ziehen."
 
 #: ../../library/asyncio-eventloop.rst:1591
 msgid ""
 "On Windows, the default event loop :class:`ProactorEventLoop` supports "
-"subprocesses, whereas :class:`SelectorEventLoop` does not. "
-"See :ref:`Subprocess Support on Windows <asyncio-windows-subprocess>` for "
-"details."
+"subprocesses, whereas :class:`SelectorEventLoop` does not. See :ref:"
+"`Subprocess Support on Windows <asyncio-windows-subprocess>` for details."
 msgstr ""
+"Unter Windows unterstützt die Standard-Ereignisschleife :class:"
+"`ProactorEventLoop` Unterprozesse, :class:`SelectorEventLoop` dagegen nicht. "
+"Details findest du unter :ref:`Unterstützung für Unterprozesse unter Windows "
+"<asyncio-windows-subprocess>`."
 
 #: ../../library/asyncio-eventloop.rst:1603
 msgid ""
 "Create a subprocess from one or more string arguments specified by *args*."
 msgstr ""
+"Erzeugt einen Unterprozess aus einem oder mehreren durch *args* angegebenen "
+"String-Argumenten."
 
 #: ../../library/asyncio-eventloop.rst:1606
 msgid "*args* must be a list of strings represented by:"
-msgstr ""
+msgstr "*args* muss eine Liste von Strings sein, dargestellt durch:"
 
 #: ../../library/asyncio-eventloop.rst:1608
 msgid ":class:`str`;"
-msgstr ""
+msgstr ":class:`str`,"
 
 #: ../../library/asyncio-eventloop.rst:1609
 msgid ""
 "or :class:`bytes`, encoded to the :ref:`filesystem encoding <filesystem-"
 "encoding>`."
 msgstr ""
+"oder :class:`bytes`, kodiert mit der :ref:`Dateisystemkodierung <filesystem-"
+"encoding>`."
 
 #: ../../library/asyncio-eventloop.rst:1612
 msgid ""
@@ -2044,6 +2745,9 @@ msgid ""
 "specify the arguments.  Together, string arguments form the ``argv`` of the "
 "program."
 msgstr ""
+"Der erste String gibt die ausführbare Programmdatei an, die übrigen Strings "
+"die Argumente. Zusammen bilden die String-Argumente das ``argv`` des "
+"Programms."
 
 #: ../../library/asyncio-eventloop.rst:1616
 msgid ""
@@ -2052,32 +2756,41 @@ msgid ""
 "argument; however, where :class:`~subprocess.Popen` takes a single argument "
 "which is list of strings, *subprocess_exec* takes multiple string arguments."
 msgstr ""
+"Das ähnelt der Klasse :class:`subprocess.Popen` der Standardbibliothek, wenn "
+"sie mit ``shell=False`` und der Liste von Strings als erstem Argument "
+"aufgerufen wird. Während :class:`~subprocess.Popen` aber ein einzelnes "
+"Argument nimmt, das eine Liste von Strings ist, nimmt *subprocess_exec* "
+"mehrere String-Argumente."
 
 #: ../../library/asyncio-eventloop.rst:1622
 msgid ""
-"The *protocol_factory* must be a callable returning a subclass of "
-"the :class:`asyncio.SubprocessProtocol` class."
+"The *protocol_factory* must be a callable returning a subclass of the :class:"
+"`asyncio.SubprocessProtocol` class."
 msgstr ""
+"*protocol_factory* muss ein aufrufbares Objekt sein, das eine Unterklasse "
+"der Klasse :class:`asyncio.SubprocessProtocol` zurückgibt."
 
 #: ../../library/asyncio-eventloop.rst:1625
 msgid "Other parameters:"
-msgstr ""
+msgstr "Weitere Parameter:"
 
 #: ../../library/asyncio-eventloop.rst:1627
 msgid "*stdin* can be any of these:"
-msgstr ""
+msgstr "*stdin* kann eines der folgenden sein:"
 
 #: ../../library/asyncio-eventloop.rst:1629
 #: ../../library/asyncio-eventloop.rst:1640
 #: ../../library/asyncio-eventloop.rst:1650
 msgid "a file-like object"
-msgstr ""
+msgstr "ein dateiähnliches Objekt"
 
 #: ../../library/asyncio-eventloop.rst:1630
 msgid ""
 "an existing file descriptor (a positive integer), for example those created "
 "with :meth:`os.pipe`"
 msgstr ""
+"ein bestehender Dateideskriptor (eine positive Ganzzahl), zum Beispiel "
+"einer, der mit :meth:`os.pipe` erzeugt wurde"
 
 #: ../../library/asyncio-eventloop.rst:1631
 #: ../../library/asyncio-eventloop.rst:1641
@@ -2086,6 +2799,8 @@ msgid ""
 "the :const:`subprocess.PIPE` constant (default) which will create a new pipe "
 "and connect it,"
 msgstr ""
+"die Konstante :const:`subprocess.PIPE` (Standard), die eine neue Pipe "
+"erzeugt und verbindet,"
 
 #: ../../library/asyncio-eventloop.rst:1633
 #: ../../library/asyncio-eventloop.rst:1643
@@ -2094,28 +2809,34 @@ msgid ""
 "the value ``None`` which will make the subprocess inherit the file "
 "descriptor from this process"
 msgstr ""
+"der Wert ``None``, der bewirkt, dass der Unterprozess den Dateideskriptor "
+"von diesem Prozess erbt"
 
 #: ../../library/asyncio-eventloop.rst:1635
 #: ../../library/asyncio-eventloop.rst:1645
 #: ../../library/asyncio-eventloop.rst:1655
 msgid ""
-"the :const:`subprocess.DEVNULL` constant which indicates that the "
-"special :data:`os.devnull` file will be used"
+"the :const:`subprocess.DEVNULL` constant which indicates that the special :"
+"data:`os.devnull` file will be used"
 msgstr ""
+"die Konstante :const:`subprocess.DEVNULL`, die angibt, dass die besondere "
+"Datei :data:`os.devnull` verwendet wird"
 
 #: ../../library/asyncio-eventloop.rst:1638
 msgid "*stdout* can be any of these:"
-msgstr ""
+msgstr "*stdout* kann eines der folgenden sein:"
 
 #: ../../library/asyncio-eventloop.rst:1648
 msgid "*stderr* can be any of these:"
-msgstr ""
+msgstr "*stderr* kann eines der folgenden sein:"
 
 #: ../../library/asyncio-eventloop.rst:1657
 msgid ""
 "the :const:`subprocess.STDOUT` constant which will connect the standard "
 "error stream to the process' standard output stream"
 msgstr ""
+"die Konstante :const:`subprocess.STDOUT`, die den Standardfehlerstrom mit "
+"dem Standardausgabestrom des Prozesses verbindet"
 
 #: ../../library/asyncio-eventloop.rst:1660
 msgid ""
@@ -2123,6 +2844,10 @@ msgid ""
 "interpretation, except for *bufsize*, *universal_newlines*, *shell*, *text*, "
 "*encoding* and *errors*, which should not be specified at all."
 msgstr ""
+"Alle anderen Schlüsselwortargumente werden ohne Interpretation an :class:"
+"`subprocess.Popen` übergeben, außer *bufsize*, *universal_newlines*, "
+"*shell*, *text*, *encoding* und *errors*, die überhaupt nicht angegeben "
+"werden sollten."
 
 #: ../../library/asyncio-eventloop.rst:1665
 msgid ""
@@ -2130,20 +2855,29 @@ msgid ""
 "text. :func:`bytes.decode` can be used to convert the bytes returned from "
 "the stream to text."
 msgstr ""
+"Die Unterprozess-API von ``asyncio`` unterstützt das Dekodieren der Ströme "
+"als Text nicht. Mit :func:`bytes.decode` lassen sich die vom Strom "
+"zurückgegebenen Bytes in Text umwandeln."
 
 #: ../../library/asyncio-eventloop.rst:1669
 msgid ""
 "If a file-like object passed as *stdin*, *stdout* or *stderr* represents a "
-"pipe, then the other side of this pipe should be registered "
-"with :meth:`~loop.connect_write_pipe` or :meth:`~loop.connect_read_pipe` for "
-"use with the event loop."
+"pipe, then the other side of this pipe should be registered with :meth:"
+"`~loop.connect_write_pipe` or :meth:`~loop.connect_read_pipe` for use with "
+"the event loop."
 msgstr ""
+"Repräsentiert ein als *stdin*, *stdout* oder *stderr* übergebenes "
+"dateiähnliches Objekt eine Pipe, sollte die andere Seite dieser Pipe mit :"
+"meth:`~loop.connect_write_pipe` oder :meth:`~loop.connect_read_pipe` zur "
+"Verwendung mit der Ereignisschleife registriert werden."
 
 #: ../../library/asyncio-eventloop.rst:1674
 msgid ""
 "See the constructor of the :class:`subprocess.Popen` class for documentation "
 "on other arguments."
 msgstr ""
+"Die Dokumentation der anderen Argumente findest du beim Konstruktor der "
+"Klasse :class:`subprocess.Popen`."
 
 #: ../../library/asyncio-eventloop.rst:1677
 msgid ""
@@ -2151,6 +2885,9 @@ msgid ""
 "the :class:`asyncio.SubprocessTransport` base class and *protocol* is an "
 "object instantiated by the *protocol_factory*."
 msgstr ""
+"Gibt ein Paar ``(transport, protocol)`` zurück, wobei *transport* der "
+"Basisklasse :class:`asyncio.SubprocessTransport` entspricht und *protocol* "
+"ein von *protocol_factory* instanziiertes Objekt ist."
 
 #: ../../library/asyncio-eventloop.rst:1681
 #: ../../library/asyncio-eventloop.rst:1707
@@ -2158,31 +2895,42 @@ msgid ""
 "If the transport is closed or is garbage collected, the child process is "
 "killed if it is still running."
 msgstr ""
+"Wird der Transport geschlossen oder vom Garbage Collector eingesammelt, wird "
+"der Kindprozess gekillt, falls er noch läuft."
 
 #: ../../library/asyncio-eventloop.rst:1689
 msgid ""
-"Create a subprocess from *cmd*, which can be a :class:`str` or "
-"a :class:`bytes` string encoded to the :ref:`filesystem encoding <filesystem-"
+"Create a subprocess from *cmd*, which can be a :class:`str` or a :class:"
+"`bytes` string encoded to the :ref:`filesystem encoding <filesystem-"
 "encoding>`, using the platform's \"shell\" syntax."
 msgstr ""
+"Erzeugt einen Unterprozess aus *cmd*, das ein :class:`str` oder ein mit der :"
+"ref:`Dateisystemkodierung <filesystem-encoding>` kodierter :class:`bytes`-"
+"String sein kann, unter Verwendung der „Shell“-Syntax der Plattform."
 
 #: ../../library/asyncio-eventloop.rst:1694
 msgid ""
 "This is similar to the standard library :class:`subprocess.Popen` class "
 "called with ``shell=True``."
 msgstr ""
+"Das ähnelt der Klasse :class:`subprocess.Popen` der Standardbibliothek, wenn "
+"sie mit ``shell=True`` aufgerufen wird."
 
 #: ../../library/asyncio-eventloop.rst:1697
 msgid ""
-"The *protocol_factory* must be a callable returning a subclass of "
-"the :class:`SubprocessProtocol` class."
+"The *protocol_factory* must be a callable returning a subclass of the :class:"
+"`SubprocessProtocol` class."
 msgstr ""
+"*protocol_factory* muss ein aufrufbares Objekt sein, das eine Unterklasse "
+"der Klasse :class:`SubprocessProtocol` zurückgibt."
 
 #: ../../library/asyncio-eventloop.rst:1700
 msgid ""
 "See :meth:`~loop.subprocess_exec` for more details about the remaining "
 "arguments."
 msgstr ""
+"Weitere Details zu den übrigen Argumenten findest du bei :meth:`~loop."
+"subprocess_exec`."
 
 #: ../../library/asyncio-eventloop.rst:1703
 msgid ""
@@ -2190,6 +2938,9 @@ msgid ""
 "the :class:`SubprocessTransport` base class and *protocol* is an object "
 "instantiated by the *protocol_factory*."
 msgstr ""
+"Gibt ein Paar ``(transport, protocol)`` zurück, wobei *transport* der "
+"Basisklasse :class:`SubprocessTransport` entspricht und *protocol* ein von "
+"*protocol_factory* instanziiertes Objekt ist."
 
 #: ../../library/asyncio-eventloop.rst:1711
 msgid ""
@@ -2200,66 +2951,86 @@ msgid ""
 "escape whitespace and special characters in strings that are going to be "
 "used to construct shell commands."
 msgstr ""
+"Es liegt in der Verantwortung der Anwendung, sicherzustellen, dass alle "
+"Leerzeichen und Sonderzeichen richtig maskiert sind, um Schwachstellen durch "
+"`Shell-Injection <https://en.wikipedia.org/wiki/"
+"Shell_injection#Shell_injection>`_ zu vermeiden. Mit der Funktion :func:"
+"`shlex.quote` lassen sich Leerzeichen und Sonderzeichen in Strings, aus "
+"denen Shell-Befehle gebildet werden, korrekt maskieren."
 
 #: ../../library/asyncio-eventloop.rst:1720
 msgid "Callback handles"
-msgstr ""
+msgstr "Callback-Handles"
 
 #: ../../library/asyncio-eventloop.rst:1724
 msgid ""
-"A callback wrapper object returned "
-"by :meth:`loop.call_soon`, :meth:`loop.call_soon_threadsafe`."
+"A callback wrapper object returned by :meth:`loop.call_soon`, :meth:`loop."
+"call_soon_threadsafe`."
 msgstr ""
+"Ein Callback-Wrapper-Objekt, das von :meth:`loop.call_soon` und :meth:`loop."
+"call_soon_threadsafe` zurückgegeben wird."
 
 #: ../../library/asyncio-eventloop.rst:1729
 msgid ""
 "Return the :class:`contextvars.Context` object associated with the handle."
 msgstr ""
+"Gibt das dem Handle zugeordnete :class:`contextvars.Context`-Objekt zurück."
 
 #: ../../library/asyncio-eventloop.rst:1736
 msgid ""
 "Cancel the callback.  If the callback has already been canceled or executed, "
 "this method has no effect."
 msgstr ""
+"Bricht den Callback ab. Wurde der Callback bereits abgebrochen oder "
+"ausgeführt, hat diese Methode keine Wirkung."
 
 #: ../../library/asyncio-eventloop.rst:1741
 msgid "Return ``True`` if the callback was cancelled."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn der Callback abgebrochen wurde."
 
 #: ../../library/asyncio-eventloop.rst:1747
 msgid ""
-"A callback wrapper object returned by :meth:`loop.call_later`, "
-"and :meth:`loop.call_at`."
+"A callback wrapper object returned by :meth:`loop.call_later`, and :meth:"
+"`loop.call_at`."
 msgstr ""
+"Ein Callback-Wrapper-Objekt, das von :meth:`loop.call_later` und :meth:`loop."
+"call_at` zurückgegeben wird."
 
 #: ../../library/asyncio-eventloop.rst:1750
 msgid "This class is a subclass of :class:`Handle`."
-msgstr ""
+msgstr "Diese Klasse ist eine Unterklasse von :class:`Handle`."
 
 #: ../../library/asyncio-eventloop.rst:1754
 msgid "Return a scheduled callback time as :class:`float` seconds."
 msgstr ""
+"Gibt den geplanten Zeitpunkt eines Callbacks als :class:`float`-Sekunden "
+"zurück."
 
 #: ../../library/asyncio-eventloop.rst:1756
 msgid ""
-"The time is an absolute timestamp, using the same time reference "
-"as :meth:`loop.time`."
+"The time is an absolute timestamp, using the same time reference as :meth:"
+"`loop.time`."
 msgstr ""
+"Die Zeit ist ein absoluter Zeitstempel mit derselben Zeitreferenz wie :meth:"
+"`loop.time`."
 
 #: ../../library/asyncio-eventloop.rst:1763
 msgid "Server objects"
-msgstr ""
+msgstr "Server-Objekte"
 
 #: ../../library/asyncio-eventloop.rst:1765
 msgid ""
-"Server objects are created "
-"by :meth:`loop.create_server`, :meth:`loop.create_unix_server`, :func:`start_server`, "
-"and :func:`start_unix_server` functions."
+"Server objects are created by :meth:`loop.create_server`, :meth:`loop."
+"create_unix_server`, :func:`start_server`, and :func:`start_unix_server` "
+"functions."
 msgstr ""
+"Server-Objekte werden von den Funktionen :meth:`loop.create_server`, :meth:"
+"`loop.create_unix_server`, :func:`start_server` und :func:"
+"`start_unix_server` erzeugt."
 
 #: ../../library/asyncio-eventloop.rst:1769
 msgid "Do not instantiate the :class:`Server` class directly."
-msgstr ""
+msgstr "Instanziiere die Klasse :class:`Server` nicht direkt."
 
 #: ../../library/asyncio-eventloop.rst:1773
 msgid ""
@@ -2267,6 +3038,10 @@ msgid ""
 "with`` statement, it's guaranteed that the Server object is closed and not "
 "accepting new connections when the ``async with`` statement is completed::"
 msgstr ""
+"*Server*-Objekte sind asynchrone Kontextmanager. Bei Verwendung in einer "
+"``async with``-Anweisung ist garantiert, dass das Server-Objekt geschlossen "
+"ist und keine neuen Verbindungen mehr annimmt, wenn die ``async with``-"
+"Anweisung abgeschlossen ist::"
 
 #: ../../library/asyncio-eventloop.rst:1778
 msgid ""
@@ -2277,80 +3052,109 @@ msgid ""
 "\n"
 "# At this point, srv is closed and no longer accepts new connections."
 msgstr ""
+"srv = await loop.create_server(...)\n"
+"\n"
+"async with srv:\n"
+"    # some code\n"
+"\n"
+"# At this point, srv is closed and no longer accepts new connections."
 
 #: ../../library/asyncio-eventloop.rst:1786
 msgid "Server object is an asynchronous context manager since Python 3.7."
-msgstr ""
+msgstr "Das Server-Objekt ist seit Python 3.7 ein asynchroner Kontextmanager."
 
 #: ../../library/asyncio-eventloop.rst:1789
 msgid ""
 "This class was exposed publicly as ``asyncio.Server`` in Python 3.9.11, "
 "3.10.3 and 3.11."
 msgstr ""
+"Diese Klasse wurde in Python 3.9.11, 3.10.3 und 3.11 als ``asyncio.Server`` "
+"öffentlich zugänglich gemacht."
 
 #: ../../library/asyncio-eventloop.rst:1794
 msgid ""
 "Stop serving: close listening sockets and set the :attr:`sockets` attribute "
 "to ``None``."
 msgstr ""
+"Beendet das Bereitstellen: Schließt lauschende Sockets und setzt das "
+"Attribut :attr:`sockets` auf ``None``."
 
 #: ../../library/asyncio-eventloop.rst:1797
 msgid ""
 "The sockets that represent existing incoming client connections are left "
 "open."
 msgstr ""
+"Die Sockets, die bestehende eingehende Client-Verbindungen repräsentieren, "
+"bleiben offen."
 
 #: ../../library/asyncio-eventloop.rst:1800
 msgid ""
 "The server is closed asynchronously; use the :meth:`wait_closed` coroutine "
 "to wait until the server is closed (and no more connections are active)."
 msgstr ""
+"Der Server wird asynchron geschlossen. Verwende die Coroutine :meth:"
+"`wait_closed`, um zu warten, bis der Server geschlossen ist (und keine "
+"Verbindungen mehr aktiv sind)."
 
 #: ../../library/asyncio-eventloop.rst:1806
 msgid "Close all existing incoming client connections."
-msgstr ""
+msgstr "Schließt alle bestehenden eingehenden Client-Verbindungen."
 
 #: ../../library/asyncio-eventloop.rst:1808
 msgid ""
 "Calls :meth:`~asyncio.BaseTransport.close` on all associated transports."
 msgstr ""
+"Ruft :meth:`~asyncio.BaseTransport.close` für alle zugehörigen Transporte "
+"auf."
 
 #: ../../library/asyncio-eventloop.rst:1811
 msgid ""
 ":meth:`close` should be called before :meth:`close_clients` when closing the "
 "server to avoid races with new clients connecting."
 msgstr ""
+"Beim Schließen des Servers sollte :meth:`close` vor :meth:`close_clients` "
+"aufgerufen werden, um Race Conditions mit sich neu verbindenden Clients zu "
+"vermeiden."
 
 #: ../../library/asyncio-eventloop.rst:1818
 msgid ""
 "Close all existing incoming client connections immediately, without waiting "
 "for pending operations to complete."
 msgstr ""
+"Schließt alle bestehenden eingehenden Client-Verbindungen sofort, ohne auf "
+"den Abschluss ausstehender Operationen zu warten."
 
 #: ../../library/asyncio-eventloop.rst:1821
 msgid ""
 "Calls :meth:`~asyncio.WriteTransport.abort` on all associated transports."
 msgstr ""
+"Ruft :meth:`~asyncio.WriteTransport.abort` für alle zugehörigen Transporte "
+"auf."
 
 #: ../../library/asyncio-eventloop.rst:1824
 msgid ""
 ":meth:`close` should be called before :meth:`abort_clients` when closing the "
 "server to avoid races with new clients connecting."
 msgstr ""
+"Beim Schließen des Servers sollte :meth:`close` vor :meth:`abort_clients` "
+"aufgerufen werden, um Race Conditions mit sich neu verbindenden Clients zu "
+"vermeiden."
 
 #: ../../library/asyncio-eventloop.rst:1831
 msgid "Return the event loop associated with the server object."
-msgstr ""
+msgstr "Gibt die dem Server-Objekt zugeordnete Ereignisschleife zurück."
 
 #: ../../library/asyncio-eventloop.rst:1838
 msgid "Start accepting connections."
-msgstr ""
+msgstr "Beginnt, Verbindungen anzunehmen."
 
 #: ../../library/asyncio-eventloop.rst:1840
 msgid ""
 "This method is idempotent, so it can be called when the server is already "
 "serving."
 msgstr ""
+"Diese Methode ist idempotent und kann daher auch aufgerufen werden, wenn der "
+"Server bereits Verbindungen bedient."
 
 #: ../../library/asyncio-eventloop.rst:1843
 msgid ""
@@ -2360,18 +3164,27 @@ msgid ""
 "or :meth:`Server.serve_forever` can be used to make the Server start "
 "accepting connections."
 msgstr ""
+"Mit dem nur als Schlüsselwort zulässigen Parameter *start_serving* von :meth:"
+"`loop.create_server` und :meth:`asyncio.start_server` lässt sich ein Server-"
+"Objekt erzeugen, das anfangs keine Verbindungen annimmt. In diesem Fall "
+"können ``Server.start_serving()`` oder :meth:`Server.serve_forever` "
+"verwendet werden, damit der Server beginnt, Verbindungen anzunehmen."
 
 #: ../../library/asyncio-eventloop.rst:1855
 msgid ""
 "Start accepting connections until the coroutine is cancelled. Cancellation "
 "of ``serve_forever`` task causes the server to be closed."
 msgstr ""
+"Nimmt Verbindungen an, bis die Coroutine abgebrochen wird. Der Abbruch der "
+"``serve_forever``-Task führt dazu, dass der Server geschlossen wird."
 
 #: ../../library/asyncio-eventloop.rst:1859
 msgid ""
 "This method can be called if the server is already accepting connections.  "
 "Only one ``serve_forever`` task can exist per one *Server* object."
 msgstr ""
+"Diese Methode kann aufgerufen werden, wenn der Server bereits Verbindungen "
+"annimmt. Pro *Server*-Objekt kann nur eine ``serve_forever``-Task existieren."
 
 #: ../../library/asyncio-eventloop.rst:1865
 msgid ""
@@ -2387,16 +3200,29 @@ msgid ""
 "\n"
 "asyncio.run(main('127.0.0.1', 0))"
 msgstr ""
+"async def client_connected(reader, writer):\n"
+"    # Communicate with the client with\n"
+"    # reader/writer streams.  For example:\n"
+"    await reader.readline()\n"
+"\n"
+"async def main(host, port):\n"
+"    srv = await asyncio.start_server(\n"
+"        client_connected, host, port)\n"
+"    await srv.serve_forever()\n"
+"\n"
+"asyncio.run(main('127.0.0.1', 0))"
 
 #: ../../library/asyncio-eventloop.rst:1881
 msgid "Return ``True`` if the server is accepting new connections."
-msgstr ""
+msgstr "Gibt ``True`` zurück, wenn der Server neue Verbindungen annimmt."
 
 #: ../../library/asyncio-eventloop.rst:1888
 msgid ""
 "Wait until the :meth:`close` method completes and all active connections "
 "have finished."
 msgstr ""
+"Wartet, bis die Methode :meth:`close` abgeschlossen ist und alle aktiven "
+"Verbindungen beendet sind."
 
 #: ../../library/asyncio-eventloop.rst:1891
 msgid ""
@@ -2404,38 +3230,51 @@ msgid ""
 "connections have finished.  Previously, it returned immediately if the "
 "server was already closed, even if connections were still active."
 msgstr ""
+"``wait_closed()`` wartet jetzt, bis der Server geschlossen ist und alle "
+"aktiven Verbindungen beendet sind. Bisher kehrte sie sofort zurück, wenn der "
+"Server bereits geschlossen war, auch wenn noch Verbindungen aktiv waren."
 
 #: ../../library/asyncio-eventloop.rst:1899
 msgid ""
 "List of socket-like objects, ``asyncio.trsock.TransportSocket``, which the "
 "server is listening on."
 msgstr ""
+"Liste socketähnlicher Objekte, ``asyncio.trsock.TransportSocket``, auf denen "
+"der Server lauscht."
 
 #: ../../library/asyncio-eventloop.rst:1902
 msgid ""
 "Prior to Python 3.7 ``Server.sockets`` used to return an internal list of "
 "server sockets directly.  In 3.7 a copy of that list is returned."
 msgstr ""
+"Vor Python 3.7 gab ``Server.sockets`` direkt eine interne Liste der Server-"
+"Sockets zurück. In 3.7 wird eine Kopie dieser Liste zurückgegeben."
 
 #: ../../library/asyncio-eventloop.rst:1912
 msgid "Event loop implementations"
-msgstr ""
+msgstr "Implementierungen der Ereignisschleife"
 
 #: ../../library/asyncio-eventloop.rst:1914
 msgid ""
-"asyncio ships with two different event loop "
-"implementations: :class:`SelectorEventLoop` and :class:`ProactorEventLoop`."
+"asyncio ships with two different event loop implementations: :class:"
+"`SelectorEventLoop` and :class:`ProactorEventLoop`."
 msgstr ""
+"asyncio wird mit zwei verschiedenen Implementierungen der Ereignisschleife "
+"ausgeliefert: :class:`SelectorEventLoop` und :class:`ProactorEventLoop`."
 
 #: ../../library/asyncio-eventloop.rst:1917
 msgid "By default asyncio is configured to use :class:`EventLoop`."
 msgstr ""
+"Standardmäßig ist asyncio so konfiguriert, dass es :class:`EventLoop` "
+"verwendet."
 
 #: ../../library/asyncio-eventloop.rst:1922
 msgid ""
 "A subclass of :class:`AbstractEventLoop` based on the :mod:`selectors` "
 "module."
 msgstr ""
+"Eine Unterklasse von :class:`AbstractEventLoop`, die auf dem Modul :mod:"
+"`selectors` basiert."
 
 #: ../../library/asyncio-eventloop.rst:1925
 msgid ""
@@ -2443,6 +3282,9 @@ msgid ""
 "also possible to manually configure the exact selector implementation to be "
 "used::"
 msgstr ""
+"Verwendet den effizientesten *Selektor*, der für die jeweilige Plattform "
+"verfügbar ist. Die genaue zu verwendende Selektor-Implementierung lässt sich "
+"auch manuell konfigurieren::"
 
 #: ../../library/asyncio-eventloop.rst:1929
 msgid ""
@@ -2452,50 +3294,72 @@ msgid ""
 "async def main():\n"
 "   ...\n"
 "\n"
-"loop_factory = lambda: "
-"asyncio.SelectorEventLoop(selectors.SelectSelector())\n"
+"loop_factory = lambda: asyncio.SelectorEventLoop(selectors."
+"SelectSelector())\n"
 "asyncio.run(main(), loop_factory=loop_factory)"
 msgstr ""
+"import asyncio\n"
+"import selectors\n"
+"\n"
+"async def main():\n"
+"   ...\n"
+"\n"
+"loop_factory = lambda: asyncio.SelectorEventLoop(selectors."
+"SelectSelector())\n"
+"asyncio.run(main(), loop_factory=loop_factory)"
 
 #: ../../library/asyncio-eventloop.rst:1944
 msgid ""
 "A subclass of :class:`AbstractEventLoop` for Windows that uses \"I/O "
 "Completion Ports\" (IOCP)."
 msgstr ""
+"Eine Unterklasse von :class:`AbstractEventLoop` für Windows, die „I/O "
+"Completion Ports“ (IOCP) verwendet."
 
 #: ../../library/asyncio-eventloop.rst:1950
 msgid ""
 "`MSDN documentation on I/O Completion Ports <https://learn.microsoft.com/"
 "windows/win32/fileio/i-o-completion-ports>`_."
 msgstr ""
+"`MSDN-Dokumentation zu I/O Completion Ports <https://learn.microsoft.com/"
+"windows/win32/fileio/i-o-completion-ports>`_."
 
 #: ../../library/asyncio-eventloop.rst:1955
 msgid ""
-"An alias to the most efficient available subclass "
-"of :class:`AbstractEventLoop` for the given platform."
+"An alias to the most efficient available subclass of :class:"
+"`AbstractEventLoop` for the given platform."
 msgstr ""
+"Ein Alias für die effizienteste verfügbare Unterklasse von :class:"
+"`AbstractEventLoop` für die jeweilige Plattform."
 
 #: ../../library/asyncio-eventloop.rst:1958
 msgid ""
-"It is an alias to :class:`SelectorEventLoop` on Unix "
-"and :class:`ProactorEventLoop` on Windows."
+"It is an alias to :class:`SelectorEventLoop` on Unix and :class:"
+"`ProactorEventLoop` on Windows."
 msgstr ""
+"Unter Unix ist es ein Alias für :class:`SelectorEventLoop` und unter Windows "
+"für :class:`ProactorEventLoop`."
 
 #: ../../library/asyncio-eventloop.rst:1964
 msgid "Abstract base class for asyncio-compliant event loops."
-msgstr ""
+msgstr "Abstrakte Basisklasse für asyncio-konforme Ereignisschleifen."
 
 #: ../../library/asyncio-eventloop.rst:1966
 msgid ""
 "The :ref:`asyncio-event-loop-methods` section lists all methods that an "
 "alternative implementation of ``AbstractEventLoop`` should have defined."
 msgstr ""
+"Der Abschnitt :ref:`asyncio-event-loop-methods` führt alle Methoden auf, die "
+"eine alternative Implementierung von ``AbstractEventLoop`` definiert haben "
+"sollte."
 
 #: ../../library/asyncio-eventloop.rst:1972
 msgid ""
 "A base class that partially implements :class:`AbstractEventLoop` to "
 "simplify writing custom event loops."
 msgstr ""
+"Eine Basisklasse, die :class:`AbstractEventLoop` teilweise implementiert, um "
+"das Schreiben eigener Ereignisschleifen zu vereinfachen."
 
 #: ../../library/asyncio-eventloop.rst:1975
 msgid ""
@@ -2504,6 +3368,11 @@ msgid ""
 "return, a subclass is expected to implement a number of internal, protected "
 "methods. See :ref:`writing_custom_event_loop` for more information."
 msgstr ""
+"Sie stellt Standardimplementierungen vieler Methoden von :class:"
+"`AbstractEventLoop` bereit, sodass Unterklassen weniger Methoden selbst "
+"implementieren müssen. Im Gegenzug soll eine Unterklasse eine Reihe "
+"interner, geschützter Methoden implementieren. Weitere Informationen findest "
+"du unter :ref:`writing_custom_event_loop`."
 
 #: ../../library/asyncio-eventloop.rst:1983
 msgid "Examples"
@@ -2512,21 +3381,28 @@ msgstr "Beispiele"
 #: ../../library/asyncio-eventloop.rst:1985
 msgid ""
 "Note that all examples in this section **purposefully** show how to use the "
-"low-level event loop APIs, such as :meth:`loop.run_forever` "
-"and :meth:`loop.call_soon`.  Modern asyncio applications rarely need to be "
-"written this way; consider using the high-level functions "
-"like :func:`asyncio.run`."
+"low-level event loop APIs, such as :meth:`loop.run_forever` and :meth:`loop."
+"call_soon`.  Modern asyncio applications rarely need to be written this way; "
+"consider using the high-level functions like :func:`asyncio.run`."
 msgstr ""
+"Beachte, dass alle Beispiele in diesem Abschnitt **absichtlich** zeigen, wie "
+"man die Low-Level-APIs der Ereignisschleife wie :meth:`loop.run_forever` "
+"und :meth:`loop.call_soon` verwendet. Moderne asyncio-Anwendungen müssen nur "
+"selten so geschrieben werden. Ziehe die High-Level-Funktionen wie :func:"
+"`asyncio.run` in Betracht."
 
 #: ../../library/asyncio-eventloop.rst:1995
 msgid "Hello World with call_soon()"
-msgstr ""
+msgstr "Hello World mit call_soon()"
 
 #: ../../library/asyncio-eventloop.rst:1997
 msgid ""
 "An example using the :meth:`loop.call_soon` method to schedule a callback. "
 "The callback displays ``\"Hello World\"`` and then stops the event loop::"
 msgstr ""
+"Ein Beispiel, das mit der Methode :meth:`loop.call_soon` einen Callback "
+"einplant. Der Callback zeigt ``\"Hello World\"`` an und stoppt dann die "
+"Ereignisschleife::"
 
 #: ../../library/asyncio-eventloop.rst:2001
 msgid ""
@@ -2548,16 +3424,35 @@ msgid ""
 "finally:\n"
 "    loop.close()"
 msgstr ""
+"import asyncio\n"
+"\n"
+"def hello_world(loop):\n"
+"    \"\"\"A callback to print 'Hello World' and stop the event loop\"\"\"\n"
+"    print('Hello World')\n"
+"    loop.stop()\n"
+"\n"
+"loop = asyncio.new_event_loop()\n"
+"\n"
+"# Schedule a call to hello_world()\n"
+"loop.call_soon(hello_world, loop)\n"
+"\n"
+"# Blocking call interrupted by loop.stop()\n"
+"try:\n"
+"    loop.run_forever()\n"
+"finally:\n"
+"    loop.close()"
 
 #: ../../library/asyncio-eventloop.rst:2021
 msgid ""
 "A similar :ref:`Hello World <coroutine>` example created with a coroutine "
 "and the :func:`run` function."
 msgstr ""
+"Ein ähnliches :ref:`Hello World <coroutine>`-Beispiel, erstellt mit einer "
+"Coroutine und der Funktion :func:`run`."
 
 #: ../../library/asyncio-eventloop.rst:2028
 msgid "Display the current date with call_later()"
-msgstr ""
+msgstr "Das aktuelle Datum mit call_later() anzeigen"
 
 #: ../../library/asyncio-eventloop.rst:2030
 msgid ""
@@ -2565,6 +3460,9 @@ msgid ""
 "callback uses the :meth:`loop.call_later` method to reschedule itself after "
 "1 second, and eventually stops the event loop::"
 msgstr ""
+"Ein Beispiel für einen Callback, der jede Sekunde das aktuelle Datum "
+"anzeigt. Der Callback plant sich mit der Methode :meth:`loop.call_later` "
+"nach 1 Sekunde selbst neu ein und stoppt schließlich die Ereignisschleife::"
 
 #: ../../library/asyncio-eventloop.rst:2034
 msgid ""
@@ -2590,22 +3488,48 @@ msgid ""
 "finally:\n"
 "    loop.close()"
 msgstr ""
+"import asyncio\n"
+"import datetime as dt\n"
+"\n"
+"def display_date(end_time, loop):\n"
+"    print(dt.datetime.now())\n"
+"    if (loop.time() + 1.0) < end_time:\n"
+"        loop.call_later(1, display_date, end_time, loop)\n"
+"    else:\n"
+"        loop.stop()\n"
+"\n"
+"loop = asyncio.new_event_loop()\n"
+"\n"
+"# Schedule the first call to display_date()\n"
+"end_time = loop.time() + 5.0\n"
+"loop.call_soon(display_date, end_time, loop)\n"
+"\n"
+"# Blocking call interrupted by loop.stop()\n"
+"try:\n"
+"    loop.run_forever()\n"
+"finally:\n"
+"    loop.close()"
 
 #: ../../library/asyncio-eventloop.rst:2058
 msgid ""
 "A similar :ref:`current date <asyncio_example_sleep>` example created with a "
 "coroutine and the :func:`run` function."
 msgstr ""
+"Ein ähnliches Beispiel mit dem :ref:`aktuellen Datum "
+"<asyncio_example_sleep>`, erstellt mit einer Coroutine und der Funktion :"
+"func:`run`."
 
 #: ../../library/asyncio-eventloop.rst:2065
 msgid "Watch a file descriptor for read events"
-msgstr ""
+msgstr "Einen Dateideskriptor auf Leseereignisse überwachen"
 
 #: ../../library/asyncio-eventloop.rst:2067
 msgid ""
-"Wait until a file descriptor received some data using "
-"the :meth:`loop.add_reader` method and then close the event loop::"
+"Wait until a file descriptor received some data using the :meth:`loop."
+"add_reader` method and then close the event loop::"
 msgstr ""
+"Wartet mit der Methode :meth:`loop.add_reader`, bis ein Dateideskriptor "
+"Daten empfangen hat, und schließt dann die Ereignisschleife::"
 
 #: ../../library/asyncio-eventloop.rst:2070
 msgid ""
@@ -2642,33 +3566,71 @@ msgid ""
 "    wsock.close()\n"
 "    loop.close()"
 msgstr ""
+"import asyncio\n"
+"from socket import socketpair\n"
+"\n"
+"# Create a pair of connected file descriptors\n"
+"rsock, wsock = socketpair()\n"
+"\n"
+"loop = asyncio.new_event_loop()\n"
+"\n"
+"def reader():\n"
+"    data = rsock.recv(100)\n"
+"    print(\"Received:\", data.decode())\n"
+"\n"
+"    # We are done: unregister the file descriptor\n"
+"    loop.remove_reader(rsock)\n"
+"\n"
+"    # Stop the event loop\n"
+"    loop.stop()\n"
+"\n"
+"# Register the file descriptor for read event\n"
+"loop.add_reader(rsock, reader)\n"
+"\n"
+"# Simulate the reception of data from the network\n"
+"loop.call_soon(wsock.send, 'abc'.encode())\n"
+"\n"
+"try:\n"
+"    # Run the event loop\n"
+"    loop.run_forever()\n"
+"finally:\n"
+"    # We are done. Close sockets and the event loop.\n"
+"    rsock.close()\n"
+"    wsock.close()\n"
+"    loop.close()"
 
 #: ../../library/asyncio-eventloop.rst:2105
 msgid ""
 "A similar :ref:`example <asyncio_example_create_connection>` using "
 "transports, protocols, and the :meth:`loop.create_connection` method."
 msgstr ""
+"Ein ähnliches :ref:`Beispiel <asyncio_example_create_connection>` mit "
+"Transporten, Protokollen und der Methode :meth:`loop.create_connection`."
 
 #: ../../library/asyncio-eventloop.rst:2109
 msgid ""
 "Another similar :ref:`example <asyncio_example_create_connection-streams>` "
 "using the high-level :func:`asyncio.open_connection` function and streams."
 msgstr ""
+"Ein weiteres ähnliches :ref:`Beispiel <asyncio_example_create_connection-"
+"streams>` mit der High-Level-Funktion :func:`asyncio.open_connection` und "
+"Streams."
 
 #: ../../library/asyncio-eventloop.rst:2117
 msgid "Set signal handlers for SIGINT and SIGTERM"
-msgstr ""
+msgstr "Signal-Handler für SIGINT und SIGTERM setzen"
 
 #: ../../library/asyncio-eventloop.rst:2119
 msgid "(This ``signal`` example only works on Unix.)"
-msgstr ""
+msgstr "(Dieses ``signal``-Beispiel funktioniert nur unter Unix.)"
 
 #: ../../library/asyncio-eventloop.rst:2121
 msgid ""
-"Register handlers for signals :const:`~signal.SIGINT` "
-"and :const:`~signal.SIGTERM` using the :meth:`loop.add_signal_handler` "
-"method::"
+"Register handlers for signals :const:`~signal.SIGINT` and :const:`~signal."
+"SIGTERM` using the :meth:`loop.add_signal_handler` method::"
 msgstr ""
+"Registriert mit der Methode :meth:`loop.add_signal_handler` Handler für die "
+"Signale :const:`~signal.SIGINT` und :const:`~signal.SIGTERM`::"
 
 #: ../../library/asyncio-eventloop.rst:2124
 msgid ""
@@ -2696,3 +3658,26 @@ msgid ""
 "\n"
 "asyncio.run(main())"
 msgstr ""
+"import asyncio\n"
+"import functools\n"
+"import os\n"
+"import signal\n"
+"\n"
+"def ask_exit(signame, loop):\n"
+"    print(\"got signal %s: exit\" % signame)\n"
+"    loop.stop()\n"
+"\n"
+"async def main():\n"
+"    loop = asyncio.get_running_loop()\n"
+"\n"
+"    for signame in {'SIGINT', 'SIGTERM'}:\n"
+"        loop.add_signal_handler(\n"
+"            getattr(signal, signame),\n"
+"            functools.partial(ask_exit, signame, loop))\n"
+"\n"
+"    await asyncio.sleep(3600)\n"
+"\n"
+"print(\"Event loop running for 1 hour, press Ctrl+C to interrupt.\")\n"
+"print(f\"pid {os.getpid()}: send SIGINT or SIGTERM to exit.\")\n"
+"\n"
+"asyncio.run(main())"

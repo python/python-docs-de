@@ -19,11 +19,11 @@ msgstr ""
 
 #: ../../library/filecmp.rst:2
 msgid ":mod:`!filecmp` --- File and Directory Comparisons"
-msgstr ""
+msgstr ":mod:`!filecmp` --- Datei- und Verzeichnisvergleiche"
 
 #: ../../library/filecmp.rst:9
 msgid "**Source code:** :source:`Lib/filecmp.py`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/filecmp.py`"
 
 #: ../../library/filecmp.rst:13
 msgid ""
@@ -31,16 +31,22 @@ msgid ""
 "directories, with various optional time/correctness trade-offs. For "
 "comparing files, see also the :mod:`difflib` module."
 msgstr ""
+"Das Modul :mod:`!filecmp` definiert Funktionen zum Vergleichen von Dateien "
+"und Verzeichnissen mit verschiedenen wählbaren Abwägungen zwischen "
+"Zeitaufwand und Genauigkeit. Zum Vergleichen von Dateien siehe auch das "
+"Modul :mod:`difflib`."
 
 #: ../../library/filecmp.rst:17
 msgid "The :mod:`!filecmp` module defines the following functions:"
-msgstr ""
+msgstr "Das Modul :mod:`!filecmp` definiert die folgenden Funktionen:"
 
 #: ../../library/filecmp.rst:22
 msgid ""
 "Compare the files named *f1* and *f2*, returning ``True`` if they seem "
 "equal, ``False`` otherwise."
 msgstr ""
+"Vergleicht die Dateien mit den Namen *f1* und *f2* und gibt ``True`` zurück, "
+"wenn sie gleich zu sein scheinen, andernfalls ``False``."
 
 #: ../../library/filecmp.rst:25
 msgid ""
@@ -48,18 +54,24 @@ msgid ""
 "and modification time) of both files are identical, the files are taken to "
 "be equal."
 msgstr ""
+"Ist *shallow* wahr und sind die :func:`os.stat`-Signaturen (Dateityp, Größe "
+"und Änderungszeit) beider Dateien identisch, gelten die Dateien als gleich."
 
 #: ../../library/filecmp.rst:29
 msgid ""
 "Otherwise, the files are treated as different if their sizes or contents "
 "differ."
 msgstr ""
+"Andernfalls gelten die Dateien als verschieden, wenn sich ihre Größen oder "
+"Inhalte unterscheiden."
 
 #: ../../library/filecmp.rst:31
 msgid ""
 "Note that no external programs are called from this function, giving it "
 "portability and efficiency."
 msgstr ""
+"Beachte, dass diese Funktion keine externen Programme aufruft, was sie "
+"portabel und effizient macht."
 
 #: ../../library/filecmp.rst:34
 msgid ""
@@ -67,12 +79,18 @@ msgid ""
 "entries invalidated if the :func:`os.stat` information for the file "
 "changes.  The entire cache may be cleared using :func:`clear_cache`."
 msgstr ""
+"Diese Funktion verwendet einen Cache für frühere Vergleiche und deren "
+"Ergebnisse. Cache-Einträge werden ungültig, wenn sich die :func:`os.stat`-"
+"Informationen der Datei ändern. Der gesamte Cache lässt sich mit :func:"
+"`clear_cache` leeren."
 
 #: ../../library/filecmp.rst:41
 msgid ""
 "Compare the files in the two directories *a* and *b* whose names are given "
 "by *common*."
 msgstr ""
+"Vergleicht die Dateien in den beiden Verzeichnissen *a* und *b*, deren Namen "
+"in *common* angegeben sind."
 
 #: ../../library/filecmp.rst:44
 msgid ""
@@ -83,12 +101,21 @@ msgid ""
 "directories, the user lacks permission to read them or if the comparison "
 "could not be done for some other reason."
 msgstr ""
+"Gibt drei Listen von Dateinamen zurück: *match*, *mismatch*, *errors*. "
+"*match* enthält die Liste der übereinstimmenden Dateien, *mismatch* die "
+"Namen der nicht übereinstimmenden, und *errors* führt die Namen der Dateien "
+"auf, die nicht verglichen werden konnten. Dateien werden in *errors* "
+"aufgeführt, wenn sie in einem der Verzeichnisse nicht existieren, der "
+"Benutzer keine Leseberechtigung für sie hat oder der Vergleich aus einem "
+"anderen Grund nicht durchgeführt werden konnte."
 
 #: ../../library/filecmp.rst:51
 msgid ""
-"The *shallow* parameter has the same meaning and default value as "
-"for :func:`filecmp.cmp`."
+"The *shallow* parameter has the same meaning and default value as for :func:"
+"`filecmp.cmp`."
 msgstr ""
+"Der Parameter *shallow* hat dieselbe Bedeutung und denselben Standardwert "
+"wie bei :func:`filecmp.cmp`."
 
 #: ../../library/filecmp.rst:54
 msgid ""
@@ -96,6 +123,9 @@ msgid ""
 "``b/c`` and ``a/d/e`` with ``b/d/e``.  ``'c'`` and ``'d/e'`` will each be in "
 "one of the three returned lists."
 msgstr ""
+"``cmpfiles('a', 'b', ['c', 'd/e'])`` vergleicht zum Beispiel ``a/c`` mit ``b/"
+"c`` und ``a/d/e`` mit ``b/d/e``. ``'c'`` und ``'d/e'`` stehen dann jeweils "
+"in einer der drei zurückgegebenen Listen."
 
 #: ../../library/filecmp.rst:61
 msgid ""
@@ -103,47 +133,63 @@ msgid ""
 "after it is modified that it is within the mtime resolution of the "
 "underlying filesystem."
 msgstr ""
+"Leert den Cache von filecmp. Das kann nützlich sein, wenn eine Datei so "
+"schnell nach ihrer Änderung verglichen wird, dass dies innerhalb der mtime-"
+"Auflösung des zugrunde liegenden Dateisystems liegt."
 
 #: ../../library/filecmp.rst:71
 msgid "The :class:`dircmp` class"
-msgstr ""
+msgstr "Die Klasse :class:`dircmp`"
 
 #: ../../library/filecmp.rst:75
 msgid ""
 "Construct a new directory comparison object, to compare the directories *a* "
-"and *b*.  *ignore* is a list of names to ignore, and defaults "
-"to :const:`filecmp.DEFAULT_IGNORES`.  *hide* is a list of names to hide, and "
-"defaults to ``[os.curdir, os.pardir]``."
+"and *b*.  *ignore* is a list of names to ignore, and defaults to :const:"
+"`filecmp.DEFAULT_IGNORES`.  *hide* is a list of names to hide, and defaults "
+"to ``[os.curdir, os.pardir]``."
 msgstr ""
+"Erzeugt ein neues Verzeichnisvergleichsobjekt, um die Verzeichnisse *a* und "
+"*b* zu vergleichen. *ignore* ist eine Liste von Namen, die ignoriert werden "
+"sollen, Standard ist :const:`filecmp.DEFAULT_IGNORES`. *hide* ist eine Liste "
+"von Namen, die ausgeblendet werden sollen, Standard ist ``[os.curdir, os."
+"pardir]``."
 
 #: ../../library/filecmp.rst:80
 msgid ""
 "The :class:`dircmp` class compares files by doing *shallow* comparisons as "
 "described for :func:`filecmp.cmp` by default using the *shallow* parameter."
 msgstr ""
+"Die Klasse :class:`dircmp` vergleicht Dateien standardmäßig mit *flachen* "
+"Vergleichen, wie bei :func:`filecmp.cmp` beschrieben, gesteuert über den "
+"Parameter *shallow*."
 
 #: ../../library/filecmp.rst:86
 msgid "Added the *shallow* parameter."
-msgstr ""
+msgstr "Der Parameter *shallow* wurde hinzugefügt."
 
 #: ../../library/filecmp.rst:88
 msgid "The :class:`dircmp` class provides the following methods:"
-msgstr ""
+msgstr "Die Klasse :class:`dircmp` bietet die folgenden Methoden:"
 
 #: ../../library/filecmp.rst:92
 msgid "Print (to :data:`sys.stdout`) a comparison between *a* and *b*."
 msgstr ""
+"Gibt einen Vergleich zwischen *a* und *b* aus (auf :data:`sys.stdout`)."
 
 #: ../../library/filecmp.rst:96
 msgid ""
 "Print a comparison between *a* and *b* and common immediate subdirectories."
 msgstr ""
+"Gibt einen Vergleich zwischen *a* und *b* und den gemeinsamen direkten "
+"Unterverzeichnissen aus."
 
 #: ../../library/filecmp.rst:101
 msgid ""
 "Print a comparison between *a* and *b* and common subdirectories "
 "(recursively)."
 msgstr ""
+"Gibt einen Vergleich zwischen *a* und *b* und den gemeinsamen "
+"Unterverzeichnissen (rekursiv) aus."
 
 #: ../../library/filecmp.rst:104
 msgid ""
@@ -151,6 +197,9 @@ msgid ""
 "be used to get various bits of information about the directory trees being "
 "compared."
 msgstr ""
+"Die Klasse :class:`dircmp` bietet eine Reihe interessanter Attribute, über "
+"die sich verschiedene Informationen über die verglichenen Verzeichnisbäume "
+"abrufen lassen."
 
 #: ../../library/filecmp.rst:108
 msgid ""
@@ -158,64 +207,79 @@ msgid ""
 "lazily, so there is no speed penalty if only those attributes which are "
 "lightweight to compute are used."
 msgstr ""
+"Beachte, dass alle Attribute über :meth:`~object.__getattr__`-Hooks "
+"verzögert berechnet werden. Es entsteht also kein Geschwindigkeitsnachteil, "
+"wenn nur Attribute verwendet werden, die sich leicht berechnen lassen."
 
 #: ../../library/filecmp.rst:115
 msgid "The directory *a*."
-msgstr ""
+msgstr "Das Verzeichnis *a*."
 
 #: ../../library/filecmp.rst:120
 msgid "The directory *b*."
-msgstr ""
+msgstr "Das Verzeichnis *b*."
 
 #: ../../library/filecmp.rst:125
 msgid "Files and subdirectories in *a*, filtered by *hide* and *ignore*."
 msgstr ""
+"Dateien und Unterverzeichnisse in *a*, gefiltert nach *hide* und *ignore*."
 
 #: ../../library/filecmp.rst:130
 msgid "Files and subdirectories in *b*, filtered by *hide* and *ignore*."
 msgstr ""
+"Dateien und Unterverzeichnisse in *b*, gefiltert nach *hide* und *ignore*."
 
 #: ../../library/filecmp.rst:135
 msgid "Files and subdirectories in both *a* and *b*."
 msgstr ""
+"Dateien und Unterverzeichnisse, die sowohl in *a* als auch in *b* vorkommen."
 
 #: ../../library/filecmp.rst:140
 msgid "Files and subdirectories only in *a*."
-msgstr ""
+msgstr "Dateien und Unterverzeichnisse, die nur in *a* vorkommen."
 
 #: ../../library/filecmp.rst:145
 msgid "Files and subdirectories only in *b*."
-msgstr ""
+msgstr "Dateien und Unterverzeichnisse, die nur in *b* vorkommen."
 
 #: ../../library/filecmp.rst:150
 msgid "Subdirectories in both *a* and *b*."
-msgstr ""
+msgstr "Unterverzeichnisse, die sowohl in *a* als auch in *b* vorkommen."
 
 #: ../../library/filecmp.rst:155
 msgid "Files in both *a* and *b*."
-msgstr ""
+msgstr "Dateien, die sowohl in *a* als auch in *b* vorkommen."
 
 #: ../../library/filecmp.rst:160
 msgid ""
 "Names in both *a* and *b*, such that the type differs between the "
 "directories, or names for which :func:`os.stat` reports an error."
 msgstr ""
+"Namen, die sowohl in *a* als auch in *b* vorkommen, deren Typ sich zwischen "
+"den Verzeichnissen unterscheidet, oder Namen, für die :func:`os.stat` einen "
+"Fehler meldet."
 
 #: ../../library/filecmp.rst:166
 msgid ""
 "Files which are identical in both *a* and *b*, using the class's file "
 "comparison operator."
 msgstr ""
+"Dateien, die laut dem Dateivergleichsoperator der Klasse in *a* und *b* "
+"identisch sind."
 
 #: ../../library/filecmp.rst:172
 msgid ""
 "Files which are in both *a* and *b*, whose contents differ according to the "
 "class's file comparison operator."
 msgstr ""
+"Dateien, die sowohl in *a* als auch in *b* vorkommen und deren Inhalt sich "
+"laut dem Dateivergleichsoperator der Klasse unterscheidet."
 
 #: ../../library/filecmp.rst:178
 msgid "Files which are in both *a* and *b*, but could not be compared."
 msgstr ""
+"Dateien, die sowohl in *a* als auch in *b* vorkommen, aber nicht verglichen "
+"werden konnten."
 
 #: ../../library/filecmp.rst:183
 msgid ""
@@ -223,22 +287,31 @@ msgid ""
 "instances (or MyDirCmp instances if this instance is of type MyDirCmp, a "
 "subclass of :class:`dircmp`)."
 msgstr ""
+"Ein Dictionary, das Namen in :attr:`common_dirs` auf Instanzen von :class:"
+"`dircmp` abbildet (oder auf Instanzen von MyDirCmp, wenn diese Instanz vom "
+"Typ MyDirCmp ist, einer Unterklasse von :class:`dircmp`)."
 
 #: ../../library/filecmp.rst:187
 msgid ""
 "Previously entries were always :class:`dircmp` instances. Now entries are "
 "the same type as *self*, if *self* is a subclass of :class:`dircmp`."
 msgstr ""
+"Früher waren die Einträge immer Instanzen von :class:`dircmp`. Jetzt haben "
+"die Einträge denselben Typ wie *self*, wenn *self* eine Unterklasse von :"
+"class:`dircmp` ist."
 
 #: ../../library/filecmp.rst:196
 msgid "List of directories ignored by :class:`dircmp` by default."
-msgstr ""
+msgstr "Liste der Verzeichnisse, die :class:`dircmp` standardmäßig ignoriert."
 
 #: ../../library/filecmp.rst:199
 msgid ""
 "Here is a simplified example of using the ``subdirs`` attribute to search "
 "recursively through two directories to show common different files::"
 msgstr ""
+"Hier ein vereinfachtes Beispiel, das mit dem Attribut ``subdirs`` rekursiv "
+"zwei Verzeichnisse durchsucht, um gemeinsame, unterschiedliche Dateien "
+"anzuzeigen::"
 
 #: ../../library/filecmp.rst:202
 msgid ""
@@ -253,3 +326,13 @@ msgid ""
 ">>> dcmp = dircmp('dir1', 'dir2')\n"
 ">>> print_diff_files(dcmp)"
 msgstr ""
+">>> from filecmp import dircmp\n"
+">>> def print_diff_files(dcmp):\n"
+"...     for name in dcmp.diff_files:\n"
+"...         print(\"diff_file %s found in %s and %s\" % (name, dcmp.left,\n"
+"...               dcmp.right))\n"
+"...     for sub_dcmp in dcmp.subdirs.values():\n"
+"...         print_diff_files(sub_dcmp)\n"
+"...\n"
+">>> dcmp = dircmp('dir1', 'dir2')\n"
+">>> print_diff_files(dcmp)"

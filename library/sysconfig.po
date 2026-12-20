@@ -26,10 +26,11 @@ msgstr ""
 msgid ""
 ":mod:`!sysconfig` --- Provide access to Python's configuration information"
 msgstr ""
+":mod:`!sysconfig` --- Zugriff auf die Konfigurationsinformationen von Python"
 
 #: ../../library/sysconfig.rst:12
 msgid "**Source code:** :source:`Lib/sysconfig`"
-msgstr ""
+msgstr "**Quellcode:** :source:`Lib/sysconfig`"
 
 #: ../../library/sysconfig.rst:19
 msgid ""
@@ -37,10 +38,14 @@ msgid ""
 "information like the list of installation paths and the configuration "
 "variables relevant for the current platform."
 msgstr ""
+"Das Modul :mod:`!sysconfig` bietet Zugriff auf die "
+"Konfigurationsinformationen von Python, etwa die Liste der "
+"Installationspfade und die für die aktuelle Plattform relevanten "
+"Konfigurationsvariablen."
 
 #: ../../library/sysconfig.rst:25
 msgid "Configuration variables"
-msgstr ""
+msgstr "Konfigurationsvariablen"
 
 #: ../../library/sysconfig.rst:27
 msgid ""
@@ -48,46 +53,62 @@ msgid ""
 "header file that are necessary to build both the Python binary itself and "
 "third-party C extensions compiled using ``setuptools``."
 msgstr ""
+"Eine Python-Distribution enthält eine :file:`Makefile` und eine Header-"
+"Datei :file:`pyconfig.h`, die nötig sind, um sowohl die Python-Binärdatei "
+"selbst als auch mit ``setuptools`` kompilierte C-Erweiterungen von "
+"Drittanbietern zu bauen."
 
 #: ../../library/sysconfig.rst:31
 msgid ""
 ":mod:`!sysconfig` puts all variables found in these files in a dictionary "
 "that can be accessed using :func:`get_config_vars` or :func:`get_config_var`."
 msgstr ""
+":mod:`!sysconfig` legt alle in diesen Dateien gefundenen Variablen in einem "
+"Dictionary ab, auf das sich mit :func:`get_config_vars` oder :func:"
+"`get_config_var` zugreifen lässt."
 
 #: ../../library/sysconfig.rst:34
 msgid "Notice that on Windows, it's a much smaller set."
-msgstr ""
+msgstr "Beachte, dass die Menge unter Windows viel kleiner ist."
 
 #: ../../library/sysconfig.rst:38
 msgid ""
 "With no arguments, return a dictionary of all configuration variables "
 "relevant for the current platform."
 msgstr ""
+"Ohne Argumente wird ein Dictionary aller für die aktuelle Plattform "
+"relevanten Konfigurationsvariablen zurückgegeben."
 
 #: ../../library/sysconfig.rst:41
 msgid ""
 "With arguments, return a list of values that result from looking up each "
 "argument in the configuration variable dictionary."
 msgstr ""
+"Mit Argumenten wird eine Liste von Werten zurückgegeben, die sich ergeben, "
+"wenn jedes Argument im Dictionary der Konfigurationsvariablen nachgeschlagen "
+"wird."
 
 #: ../../library/sysconfig.rst:44
 msgid "For each argument, if the value is not found, return ``None``."
 msgstr ""
+"Wird der Wert für ein Argument nicht gefunden, wird dafür ``None`` "
+"zurückgegeben."
 
 #: ../../library/sysconfig.rst:49
 msgid ""
 "Return the value of a single variable *name*. Equivalent to "
 "``get_config_vars().get(name)``."
 msgstr ""
+"Gibt den Wert einer einzelnen Variable *name* zurück. Entspricht "
+"``get_config_vars().get(name)``."
 
 #: ../../library/sysconfig.rst:52
 msgid "If *name* is not found, return ``None``."
-msgstr ""
+msgstr "Wird *name* nicht gefunden, wird ``None`` zurückgegeben."
 
 #: ../../library/sysconfig.rst:54
 msgid "Example of usage::"
-msgstr ""
+msgstr "Anwendungsbeispiel::"
 
 #: ../../library/sysconfig.rst:56
 msgid ""
@@ -99,126 +120,170 @@ msgid ""
 ">>> sysconfig.get_config_vars('AR', 'CXX')\n"
 "['ar', 'g++']"
 msgstr ""
+">>> import sysconfig\n"
+">>> sysconfig.get_config_var('Py_ENABLE_SHARED')\n"
+"0\n"
+">>> sysconfig.get_config_var('LIBDIR')\n"
+"'/usr/local/lib'\n"
+">>> sysconfig.get_config_vars('AR', 'CXX')\n"
+"['ar', 'g++']"
 
 #: ../../library/sysconfig.rst:68
 msgid "Installation paths"
-msgstr ""
+msgstr "Installationspfade"
 
 #: ../../library/sysconfig.rst:70
 msgid ""
 "Python uses an installation scheme that differs depending on the platform "
 "and on the installation options.  These schemes are stored in :mod:`!"
-"sysconfig` under unique identifiers based on the value returned "
-"by :const:`os.name`. The schemes are used by package installers to determine "
-"where to copy files to."
+"sysconfig` under unique identifiers based on the value returned by :const:"
+"`os.name`. The schemes are used by package installers to determine where to "
+"copy files to."
 msgstr ""
+"Python verwendet ein Installationsschema, das sich je nach Plattform und "
+"Installationsoptionen unterscheidet. Diese Schemata sind in :mod:`!"
+"sysconfig` unter eindeutigen Bezeichnern gespeichert, die auf dem von :const:"
+"`os.name` zurückgegebenen Wert beruhen. Die Schemata werden von "
+"Paketinstallern verwendet, um zu bestimmen, wohin Dateien kopiert werden."
 
 #: ../../library/sysconfig.rst:75
 msgid "Python currently supports nine schemes:"
-msgstr ""
+msgstr "Python unterstützt derzeit neun Schemata:"
 
 #: ../../library/sysconfig.rst:77
 msgid ""
 "*posix_prefix*: scheme for POSIX platforms like Linux or macOS.  This is the "
 "default scheme used when Python or a component is installed."
 msgstr ""
+"*posix_prefix*: Schema für POSIX-Plattformen wie Linux oder macOS. Dies ist "
+"das Standardschema, das bei der Installation von Python oder einer "
+"Komponente verwendet wird."
 
 #: ../../library/sysconfig.rst:79
 msgid ""
 "*posix_home*: scheme for POSIX platforms, when the *home* option is used. "
 "This scheme defines paths located under a specific home prefix."
 msgstr ""
+"*posix_home*: Schema für POSIX-Plattformen, wenn die Option *home* verwendet "
+"wird. Dieses Schema definiert Pfade unterhalb eines bestimmten Home-Präfixes."
 
 #: ../../library/sysconfig.rst:81
 msgid ""
 "*posix_user*: scheme for POSIX platforms, when the *user* option is used. "
-"This scheme defines paths located under the user's home directory "
-"(:const:`site.USER_BASE`)."
+"This scheme defines paths located under the user's home directory (:const:"
+"`site.USER_BASE`)."
 msgstr ""
+"*posix_user*: Schema für POSIX-Plattformen, wenn die Option *user* verwendet "
+"wird. Dieses Schema definiert Pfade unterhalb des Home-Verzeichnisses des "
+"Benutzers (:const:`site.USER_BASE`)."
 
 #: ../../library/sysconfig.rst:84
 msgid ""
 "*posix_venv*: scheme for :mod:`Python virtual environments <venv>` on POSIX "
 "platforms; by default it is the same as *posix_prefix*."
 msgstr ""
+"*posix_venv*: Schema für :mod:`virtuelle Python-Umgebungen <venv>` auf POSIX-"
+"Plattformen. Standardmäßig ist es dasselbe wie *posix_prefix*."
 
 #: ../../library/sysconfig.rst:86
 msgid ""
 "*nt*: scheme for Windows. This is the default scheme used when Python or a "
 "component is installed."
 msgstr ""
+"*nt*: Schema für Windows. Dies ist das Standardschema, das bei der "
+"Installation von Python oder einer Komponente verwendet wird."
 
 #: ../../library/sysconfig.rst:88
 msgid "*nt_user*: scheme for Windows, when the *user* option is used."
-msgstr ""
+msgstr "*nt_user*: Schema für Windows, wenn die Option *user* verwendet wird."
 
 #: ../../library/sysconfig.rst:89
 msgid ""
 "*nt_venv*: scheme for :mod:`Python virtual environments <venv>` on Windows; "
 "by default it is the same as *nt*."
 msgstr ""
+"*nt_venv*: Schema für :mod:`virtuelle Python-Umgebungen <venv>` unter "
+"Windows. Standardmäßig ist es dasselbe wie *nt*."
 
 #: ../../library/sysconfig.rst:91
 msgid ""
 "*venv*: a scheme with values from either *posix_venv* or *nt_venv* depending "
 "on the platform Python runs on."
 msgstr ""
+"*venv*: ein Schema mit Werten von *posix_venv* oder *nt_venv*, je nach "
+"Plattform, auf der Python läuft."
 
 #: ../../library/sysconfig.rst:93
 msgid "*osx_framework_user*: scheme for macOS, when the *user* option is used."
 msgstr ""
+"*osx_framework_user*: Schema für macOS, wenn die Option *user* verwendet "
+"wird."
 
 #: ../../library/sysconfig.rst:95
 msgid ""
 "Each scheme is itself composed of a series of paths and each path has a "
 "unique identifier.  Python currently uses eight paths:"
 msgstr ""
+"Jedes Schema besteht selbst aus einer Reihe von Pfaden, und jeder Pfad hat "
+"einen eindeutigen Bezeichner. Python verwendet derzeit acht Pfade:"
 
 #: ../../library/sysconfig.rst:98
 msgid ""
 "*stdlib*: directory containing the standard Python library files that are "
 "not platform-specific."
 msgstr ""
+"*stdlib*: Verzeichnis mit den Dateien der Python-Standardbibliothek, die "
+"nicht plattformspezifisch sind."
 
 #: ../../library/sysconfig.rst:100
 msgid ""
 "*platstdlib*: directory containing the standard Python library files that "
 "are platform-specific."
 msgstr ""
+"*platstdlib*: Verzeichnis mit den Dateien der Python-Standardbibliothek, die "
+"plattformspezifisch sind."
 
 #: ../../library/sysconfig.rst:102
 msgid "*platlib*: directory for site-specific, platform-specific files."
 msgstr ""
+"*platlib*: Verzeichnis für installationsspezifische, plattformspezifische "
+"Dateien."
 
 #: ../../library/sysconfig.rst:103
 msgid ""
 "*purelib*: directory for site-specific, non-platform-specific files ('pure' "
 "Python)."
 msgstr ""
+"*purelib*: Verzeichnis für installationsspezifische, nicht "
+"plattformspezifische Dateien („reines“ Python)."
 
 #: ../../library/sysconfig.rst:104
 msgid ""
 "*include*: directory for non-platform-specific header files for the Python C-"
 "API."
 msgstr ""
+"*include*: Verzeichnis für nicht plattformspezifische Header-Dateien der "
+"Python-C-API."
 
 #: ../../library/sysconfig.rst:106
 msgid ""
 "*platinclude*: directory for platform-specific header files for the Python C-"
 "API."
 msgstr ""
+"*platinclude*: Verzeichnis für plattformspezifische Header-Dateien der "
+"Python-C-API."
 
 #: ../../library/sysconfig.rst:108
 msgid "*scripts*: directory for script files."
-msgstr ""
+msgstr "*scripts*: Verzeichnis für Skriptdateien."
 
 #: ../../library/sysconfig.rst:109
 msgid "*data*: directory for data files."
-msgstr ""
+msgstr "*data*: Verzeichnis für Datendateien."
 
 #: ../../library/sysconfig.rst:115
 msgid "User scheme"
-msgstr ""
+msgstr "Benutzerschema"
 
 #: ../../library/sysconfig.rst:117
 msgid ""
@@ -226,82 +291,89 @@ msgid ""
 "don't have write permission to the global site-packages directory or don't "
 "want to install into it."
 msgstr ""
+"Dieses Schema ist als die bequemste Lösung für Benutzer gedacht, die keine "
+"Schreibrechte für das globale Verzeichnis site-packages haben oder nicht "
+"dort hinein installieren möchten."
 
 #: ../../library/sysconfig.rst:121
 msgid ""
 "Files will be installed into subdirectories of :const:`site.USER_BASE` "
 "(written as :file:`{userbase}` hereafter).  This scheme installs pure Python "
-"modules and extension modules in the same location (also known "
-"as :const:`site.USER_SITE`)."
+"modules and extension modules in the same location (also known as :const:"
+"`site.USER_SITE`)."
 msgstr ""
+"Dateien werden in Unterverzeichnisse von :const:`site.USER_BASE` installiert "
+"(im Folgenden als :file:`{userbase}` geschrieben). Dieses Schema installiert "
+"reine Python-Module und Erweiterungsmodule am selben Ort (auch bekannt als :"
+"const:`site.USER_SITE`)."
 
 #: ../../library/sysconfig.rst:126
 msgid "``posix_user``"
-msgstr ""
+msgstr "``posix_user``"
 
 #: ../../library/sysconfig.rst:129 ../../library/sysconfig.rst:144
 #: ../../library/sysconfig.rst:159 ../../library/sysconfig.rst:187
 #: ../../library/sysconfig.rst:229 ../../library/sysconfig.rst:245
 msgid "Path"
-msgstr ""
+msgstr "Pfad"
 
 #: ../../library/sysconfig.rst:129 ../../library/sysconfig.rst:144
 #: ../../library/sysconfig.rst:159 ../../library/sysconfig.rst:187
 #: ../../library/sysconfig.rst:229 ../../library/sysconfig.rst:245
 msgid "Installation directory"
-msgstr ""
+msgstr "Installationsverzeichnis"
 
 #: ../../library/sysconfig.rst:131 ../../library/sysconfig.rst:146
 #: ../../library/sysconfig.rst:161 ../../library/sysconfig.rst:189
 #: ../../library/sysconfig.rst:231 ../../library/sysconfig.rst:247
 msgid "*stdlib*"
-msgstr ""
+msgstr "*stdlib*"
 
 #: ../../library/sysconfig.rst:131 ../../library/sysconfig.rst:132
 msgid ":file:`{userbase}/lib/python{X.Y}`"
-msgstr ""
+msgstr ":file:`{userbase}/lib/python{X.Y}`"
 
 #: ../../library/sysconfig.rst:132 ../../library/sysconfig.rst:147
 #: ../../library/sysconfig.rst:162 ../../library/sysconfig.rst:190
 #: ../../library/sysconfig.rst:232 ../../library/sysconfig.rst:248
 msgid "*platstdlib*"
-msgstr ""
+msgstr "*platstdlib*"
 
 #: ../../library/sysconfig.rst:133 ../../library/sysconfig.rst:148
 #: ../../library/sysconfig.rst:163 ../../library/sysconfig.rst:191
 #: ../../library/sysconfig.rst:233 ../../library/sysconfig.rst:249
 msgid "*platlib*"
-msgstr ""
+msgstr "*platlib*"
 
 #: ../../library/sysconfig.rst:133 ../../library/sysconfig.rst:134
 msgid ":file:`{userbase}/lib/python{X.Y}/site-packages`"
-msgstr ""
+msgstr ":file:`{userbase}/lib/python{X.Y}/site-packages`"
 
 #: ../../library/sysconfig.rst:134 ../../library/sysconfig.rst:149
 #: ../../library/sysconfig.rst:164 ../../library/sysconfig.rst:192
 #: ../../library/sysconfig.rst:234 ../../library/sysconfig.rst:250
 msgid "*purelib*"
-msgstr ""
+msgstr "*purelib*"
 
 #: ../../library/sysconfig.rst:135 ../../library/sysconfig.rst:150
 #: ../../library/sysconfig.rst:165 ../../library/sysconfig.rst:193
 #: ../../library/sysconfig.rst:235 ../../library/sysconfig.rst:251
 msgid "*include*"
-msgstr ""
+msgstr "*include*"
 
 #: ../../library/sysconfig.rst:135 ../../library/sysconfig.rst:165
 msgid ":file:`{userbase}/include/python{X.Y}`"
-msgstr ""
+msgstr ":file:`{userbase}/include/python{X.Y}`"
 
 #: ../../library/sysconfig.rst:136 ../../library/sysconfig.rst:151
 #: ../../library/sysconfig.rst:166 ../../library/sysconfig.rst:195
 #: ../../library/sysconfig.rst:237 ../../library/sysconfig.rst:253
 msgid "*scripts*"
-msgstr ""
+msgstr "*scripts*"
 
 #: ../../library/sysconfig.rst:136 ../../library/sysconfig.rst:166
 msgid ":file:`{userbase}/bin`"
-msgstr ""
+msgstr ":file:`{userbase}/bin`"
 
 #: ../../library/sysconfig.rst:137 ../../library/sysconfig.rst:152
 #: ../../library/sysconfig.rst:167 ../../library/sysconfig.rst:196
@@ -312,83 +384,90 @@ msgstr "*data*"
 #: ../../library/sysconfig.rst:137 ../../library/sysconfig.rst:152
 #: ../../library/sysconfig.rst:167
 msgid ":file:`{userbase}`"
-msgstr ""
+msgstr ":file:`{userbase}`"
 
 #: ../../library/sysconfig.rst:141
 msgid "``nt_user``"
-msgstr ""
+msgstr "``nt_user``"
 
 #: ../../library/sysconfig.rst:146 ../../library/sysconfig.rst:147
 msgid ":file:`{userbase}\\\\Python{XY}`"
-msgstr ""
+msgstr ":file:`{userbase}\\\\Python{XY}`"
 
 #: ../../library/sysconfig.rst:148 ../../library/sysconfig.rst:149
 msgid ":file:`{userbase}\\\\Python{XY}\\\\site-packages`"
-msgstr ""
+msgstr ":file:`{userbase}\\\\Python{XY}\\\\site-packages`"
 
 #: ../../library/sysconfig.rst:150
 msgid ":file:`{userbase}\\\\Python{XY}\\\\Include`"
-msgstr ""
+msgstr ":file:`{userbase}\\\\Python{XY}\\\\Include`"
 
 #: ../../library/sysconfig.rst:151
 msgid ":file:`{userbase}\\\\Python{XY}\\\\Scripts`"
-msgstr ""
+msgstr ":file:`{userbase}\\\\Python{XY}\\\\Scripts`"
 
 #: ../../library/sysconfig.rst:156
 msgid "``osx_framework_user``"
-msgstr ""
+msgstr "``osx_framework_user``"
 
 #: ../../library/sysconfig.rst:161 ../../library/sysconfig.rst:162
 msgid ":file:`{userbase}/lib/python`"
-msgstr ""
+msgstr ":file:`{userbase}/lib/python`"
 
 #: ../../library/sysconfig.rst:163 ../../library/sysconfig.rst:164
 msgid ":file:`{userbase}/lib/python/site-packages`"
-msgstr ""
+msgstr ":file:`{userbase}/lib/python/site-packages`"
 
 #: ../../library/sysconfig.rst:174
 msgid "Home scheme"
-msgstr ""
+msgstr "Home-Schema"
 
 #: ../../library/sysconfig.rst:176
 msgid ""
 "The idea behind the \"home scheme\" is that you build and maintain a "
 "personal stash of Python modules.  This scheme's name is derived from the "
 "idea of a \"home\" directory on Unix, since it's not unusual for a Unix user "
-"to make their home directory have a layout similar to :file:`/usr/` "
-"or :file:`/usr/local/`. This scheme can be used by anyone, regardless of the "
+"to make their home directory have a layout similar to :file:`/usr/` or :file:"
+"`/usr/local/`. This scheme can be used by anyone, regardless of the "
 "operating system they are installing for."
 msgstr ""
+"Die Idee hinter dem „Home-Schema“ ist, dass du eine persönliche Sammlung von "
+"Python-Modulen aufbaust und pflegst. Der Name dieses Schemas leitet sich von "
+"der Idee eines „Home“-Verzeichnisses unter Unix ab, da es nicht unüblich "
+"ist, dass ein Unix-Benutzer in seinem Home-Verzeichnis eine ähnliche "
+"Struktur wie in :file:`/usr/` oder :file:`/usr/local/` anlegt. Dieses Schema "
+"kann von jedem verwendet werden, unabhängig vom Betriebssystem, für das "
+"installiert wird."
 
 #: ../../library/sysconfig.rst:184
 msgid "``posix_home``"
-msgstr ""
+msgstr "``posix_home``"
 
 #: ../../library/sysconfig.rst:189 ../../library/sysconfig.rst:190
 #: ../../library/sysconfig.rst:191 ../../library/sysconfig.rst:192
 msgid ":file:`{home}/lib/python`"
-msgstr ""
+msgstr ":file:`{home}/lib/python`"
 
 #: ../../library/sysconfig.rst:193 ../../library/sysconfig.rst:194
 msgid ":file:`{home}/include/python`"
-msgstr ""
+msgstr ":file:`{home}/include/python`"
 
 #: ../../library/sysconfig.rst:194 ../../library/sysconfig.rst:236
 #: ../../library/sysconfig.rst:252
 msgid "*platinclude*"
-msgstr ""
+msgstr "*platinclude*"
 
 #: ../../library/sysconfig.rst:195
 msgid ":file:`{home}/bin`"
-msgstr ""
+msgstr ":file:`{home}/bin`"
 
 #: ../../library/sysconfig.rst:196
 msgid ":file:`{home}`"
-msgstr ""
+msgstr ":file:`{home}`"
 
 #: ../../library/sysconfig.rst:203
 msgid "Prefix scheme"
-msgstr ""
+msgstr "Präfix-Schema"
 
 #: ../../library/sysconfig.rst:205
 msgid ""
@@ -400,6 +479,14 @@ msgid ""
 "and home schemes come before.  However, there are at least two known cases "
 "where the prefix scheme will be useful."
 msgstr ""
+"Das „Präfix-Schema“ ist nützlich, wenn du eine Python-Installation zum Bauen "
+"und Installieren verwenden willst (d. h. um das Setup-Skript auszuführen), "
+"die Module aber in das Verzeichnis für Module von Drittanbietern einer "
+"anderen Python-Installation (oder von etwas, das wie eine andere Python-"
+"Installation aussieht) installieren willst. Wenn dir das etwas ungewöhnlich "
+"vorkommt, dann ist es das auch --- deshalb kommen das Benutzer- und das Home-"
+"Schema zuerst. Es gibt jedoch mindestens zwei bekannte Fälle, in denen das "
+"Präfix-Schema nützlich ist."
 
 #: ../../library/sysconfig.rst:212
 msgid ""
@@ -410,6 +497,12 @@ msgid ""
 "source, you probably want them to go in :file:`/usr/local/lib/python2.{X}` "
 "rather than :file:`/usr/lib/python2.{X}`."
 msgstr ""
+"Bedenke zunächst, dass viele Linux-Distributionen Python in :file:`/usr` "
+"statt in das traditionellere :file:`/usr/local` legen. Das ist völlig "
+"angemessen, denn in diesen Fällen ist Python Teil „des Systems“ und keine "
+"lokale Ergänzung. Wenn du jedoch Python-Module aus dem Quellcode "
+"installierst, willst du sie wahrscheinlich in :file:`/usr/local/lib/python2."
+"{X}` statt in :file:`/usr/lib/python2.{X}` haben."
 
 #: ../../library/sysconfig.rst:219
 msgid ""
@@ -420,90 +513,107 @@ msgid ""
 "would have to be installed to, say, :file:`/mnt/{@server}/export/lib/python2."
 "{X}`."
 msgstr ""
+"Eine weitere Möglichkeit ist ein Netzwerkdateisystem, bei dem der Name zum "
+"Schreiben in ein entferntes Verzeichnis ein anderer ist als der zum Lesen: "
+"Zum Beispiel könnte der Python-Interpreter, auf den als :file:`/usr/local/"
+"bin/python` zugegriffen wird, nach Modulen in :file:`/usr/local/lib/python2."
+"{X}` suchen, aber diese Module müssten etwa nach :file:`/mnt/{@server}/"
+"export/lib/python2.{X}` installiert werden."
 
 #: ../../library/sysconfig.rst:226
 msgid "``posix_prefix``"
-msgstr ""
+msgstr "``posix_prefix``"
 
 #: ../../library/sysconfig.rst:231 ../../library/sysconfig.rst:232
 msgid ":file:`{prefix}/lib/python{X.Y}`"
-msgstr ""
+msgstr ":file:`{prefix}/lib/python{X.Y}`"
 
 #: ../../library/sysconfig.rst:233 ../../library/sysconfig.rst:234
 msgid ":file:`{prefix}/lib/python{X.Y}/site-packages`"
-msgstr ""
+msgstr ":file:`{prefix}/lib/python{X.Y}/site-packages`"
 
 #: ../../library/sysconfig.rst:235 ../../library/sysconfig.rst:236
 msgid ":file:`{prefix}/include/python{X.Y}`"
-msgstr ""
+msgstr ":file:`{prefix}/include/python{X.Y}`"
 
 #: ../../library/sysconfig.rst:237
 msgid ":file:`{prefix}/bin`"
-msgstr ""
+msgstr ":file:`{prefix}/bin`"
 
 #: ../../library/sysconfig.rst:238 ../../library/sysconfig.rst:254
 msgid ":file:`{prefix}`"
-msgstr ""
+msgstr ":file:`{prefix}`"
 
 #: ../../library/sysconfig.rst:242
 msgid "``nt``"
-msgstr ""
+msgstr "``nt``"
 
 #: ../../library/sysconfig.rst:247 ../../library/sysconfig.rst:248
 msgid ":file:`{prefix}\\\\Lib`"
-msgstr ""
+msgstr ":file:`{prefix}\\\\Lib`"
 
 #: ../../library/sysconfig.rst:249 ../../library/sysconfig.rst:250
 msgid ":file:`{prefix}\\\\Lib\\\\site-packages`"
-msgstr ""
+msgstr ":file:`{prefix}\\\\Lib\\\\site-packages`"
 
 #: ../../library/sysconfig.rst:251 ../../library/sysconfig.rst:252
 msgid ":file:`{prefix}\\\\Include`"
-msgstr ""
+msgstr ":file:`{prefix}\\\\Include`"
 
 #: ../../library/sysconfig.rst:253
 msgid ":file:`{prefix}\\\\Scripts`"
-msgstr ""
+msgstr ":file:`{prefix}\\\\Scripts`"
 
 #: ../../library/sysconfig.rst:259
 msgid "Installation path functions"
-msgstr ""
+msgstr "Funktionen für Installationspfade"
 
 #: ../../library/sysconfig.rst:261
 msgid ""
 ":mod:`!sysconfig` provides some functions to determine these installation "
 "paths."
 msgstr ""
+":mod:`!sysconfig` bietet einige Funktionen, um diese Installationspfade zu "
+"bestimmen."
 
 #: ../../library/sysconfig.rst:265
 msgid ""
 "Return a tuple containing all schemes currently supported in :mod:`!"
 "sysconfig`."
 msgstr ""
+"Gibt ein Tupel mit allen Schemata zurück, die derzeit in :mod:`!sysconfig` "
+"unterstützt werden."
 
 #: ../../library/sysconfig.rst:271
 msgid "Return the default scheme name for the current platform."
-msgstr ""
+msgstr "Gibt den Namen des Standardschemas für die aktuelle Plattform zurück."
 
 #: ../../library/sysconfig.rst:273
 msgid ""
 "This function was previously named ``_get_default_scheme()`` and considered "
 "an implementation detail."
 msgstr ""
+"Diese Funktion hieß früher ``_get_default_scheme()`` und galt als "
+"Implementierungsdetail."
 
 #: ../../library/sysconfig.rst:277
 msgid ""
 "When Python runs from a virtual environment, the *venv* scheme is returned."
 msgstr ""
+"Läuft Python in einer virtuellen Umgebung, wird das Schema *venv* "
+"zurückgegeben."
 
 #: ../../library/sysconfig.rst:283
 msgid ""
 "Return a preferred scheme name for an installation layout specified by *key*."
 msgstr ""
+"Gibt den Namen eines bevorzugten Schemas für ein durch *key* angegebenes "
+"Installationslayout zurück."
 
 #: ../../library/sysconfig.rst:285
 msgid "*key* must be either ``\"prefix\"``, ``\"home\"``, or ``\"user\"``."
 msgstr ""
+"*key* muss entweder ``\"prefix\"``, ``\"home\"`` oder ``\"user\"`` sein."
 
 #: ../../library/sysconfig.rst:287
 msgid ""
@@ -511,12 +621,17 @@ msgid ""
 "be passed to :mod:`!sysconfig` functions that take a *scheme* argument, such "
 "as :func:`get_paths`."
 msgstr ""
+"Der Rückgabewert ist ein Schemaname, der in :func:`get_scheme_names` "
+"aufgeführt ist. Er lässt sich an :mod:`!sysconfig`-Funktionen übergeben, die "
+"ein Argument *scheme* annehmen, etwa :func:`get_paths`."
 
 #: ../../library/sysconfig.rst:293
 msgid ""
 "When Python runs from a virtual environment and ``key=\"prefix\"``, the "
 "*venv* scheme is returned."
 msgstr ""
+"Läuft Python in einer virtuellen Umgebung und ist ``key=\"prefix\"``, wird "
+"das Schema *venv* zurückgegeben."
 
 #: ../../library/sysconfig.rst:300
 msgid ""
@@ -527,29 +642,44 @@ msgid ""
 "and language package managers to use, so packages installed by either do not "
 "mix with those by the other."
 msgstr ""
+"Gibt ein Dictionary mit den bevorzugten Schemanamen auf der aktuellen "
+"Plattform zurück. Python-Implementierer und -Weiterverteiler können ihre "
+"bevorzugten Schemata dem globalen Wert ``_INSTALL_SCHEMES`` auf Modulebene "
+"hinzufügen und diese Funktion so ändern, dass sie diese Schemanamen "
+"zurückgibt, um z. B. verschiedene Schemata für Paketmanager des Systems und "
+"der Sprache bereitzustellen, sodass sich die von beiden installierten Pakete "
+"nicht vermischen."
 
 #: ../../library/sysconfig.rst:307
 msgid ""
-"End users should not use this function, but :func:`get_default_scheme` "
-"and :func:`get_preferred_scheme` instead."
+"End users should not use this function, but :func:`get_default_scheme` and :"
+"func:`get_preferred_scheme` instead."
 msgstr ""
+"Endbenutzer sollten diese Funktion nicht verwenden, sondern stattdessen :"
+"func:`get_default_scheme` und :func:`get_preferred_scheme`."
 
 #: ../../library/sysconfig.rst:315
 msgid ""
 "Return a tuple containing all path names currently supported in :mod:`!"
 "sysconfig`."
 msgstr ""
+"Gibt ein Tupel mit allen Pfadnamen zurück, die derzeit in :mod:`!sysconfig` "
+"unterstützt werden."
 
 #: ../../library/sysconfig.rst:321
 msgid ""
 "Return an installation path corresponding to the path *name*, from the "
 "install scheme named *scheme*."
 msgstr ""
+"Gibt einen zum Pfad *name* passenden Installationspfad aus dem "
+"Installationsschema *scheme* zurück."
 
 #: ../../library/sysconfig.rst:324
 msgid ""
 "*name* has to be a value from the list returned by :func:`get_path_names`."
 msgstr ""
+"*name* muss ein Wert aus der Liste sein, die :func:`get_path_names` "
+"zurückgibt."
 
 #: ../../library/sysconfig.rst:326
 msgid ""
@@ -557,6 +687,9 @@ msgid ""
 "for each platform, with variables to be expanded.  For instance the *stdlib* "
 "path for the *nt* scheme is: ``{base}/Lib``."
 msgstr ""
+":mod:`!sysconfig` speichert für jede Plattform die zu jedem Pfadnamen "
+"passenden Installationspfade mit Variablen, die noch zu expandieren sind. "
+"Zum Beispiel ist der Pfad *stdlib* für das Schema *nt*: ``{base}/Lib``."
 
 #: ../../library/sysconfig.rst:330
 msgid ""
@@ -564,71 +697,93 @@ msgid ""
 "to expand the path.  All variables have default values for each platform so "
 "one may call this function and get the default value."
 msgstr ""
+":func:`get_path` verwendet die von :func:`get_config_vars` zurückgegebenen "
+"Variablen, um den Pfad zu expandieren. Alle Variablen haben für jede "
+"Plattform Standardwerte, sodass man diese Funktion aufrufen und den "
+"Standardwert erhalten kann."
 
 #: ../../library/sysconfig.rst:334
 msgid ""
-"If *scheme* is provided, it must be a value from the list returned "
-"by :func:`get_scheme_names`.  Otherwise, the default scheme for the current "
-"platform is used."
+"If *scheme* is provided, it must be a value from the list returned by :func:"
+"`get_scheme_names`.  Otherwise, the default scheme for the current platform "
+"is used."
 msgstr ""
+"Wird *scheme* angegeben, muss es ein Wert aus der Liste sein, die :func:"
+"`get_scheme_names` zurückgibt. Andernfalls wird das Standardschema der "
+"aktuellen Plattform verwendet."
 
 #: ../../library/sysconfig.rst:338
 msgid ""
 "If *vars* is provided, it must be a dictionary of variables that will update "
 "the dictionary returned by :func:`get_config_vars`."
 msgstr ""
+"Wird *vars* angegeben, muss es ein Dictionary von Variablen sein, das das "
+"von :func:`get_config_vars` zurückgegebene Dictionary aktualisiert."
 
 #: ../../library/sysconfig.rst:341
 msgid ""
 "If *expand* is set to ``False``, the path will not be expanded using the "
 "variables."
 msgstr ""
+"Ist *expand* auf ``False`` gesetzt, wird der Pfad nicht mit den Variablen "
+"expandiert."
 
 #: ../../library/sysconfig.rst:344
 msgid "If *name* is not found, raise a :exc:`KeyError`."
-msgstr ""
+msgstr "Wird *name* nicht gefunden, wird ein :exc:`KeyError` ausgelöst."
 
 #: ../../library/sysconfig.rst:349
 msgid ""
 "Return a dictionary containing all installation paths corresponding to an "
 "installation scheme. See :func:`get_path` for more information."
 msgstr ""
+"Gibt ein Dictionary mit allen Installationspfaden zurück, die zu einem "
+"Installationsschema gehören. Weitere Informationen siehe :func:`get_path`."
 
 #: ../../library/sysconfig.rst:352
 msgid ""
 "If *scheme* is not provided, will use the default scheme for the current "
 "platform."
 msgstr ""
+"Wird *scheme* nicht angegeben, wird das Standardschema der aktuellen "
+"Plattform verwendet."
 
 #: ../../library/sysconfig.rst:355
 msgid ""
 "If *vars* is provided, it must be a dictionary of variables that will update "
 "the dictionary used to expand the paths."
 msgstr ""
+"Wird *vars* angegeben, muss es ein Dictionary von Variablen sein, das das "
+"zum Expandieren der Pfade verwendete Dictionary aktualisiert."
 
 #: ../../library/sysconfig.rst:358
 msgid "If *expand* is set to false, the paths will not be expanded."
-msgstr ""
+msgstr "Ist *expand* auf false gesetzt, werden die Pfade nicht expandiert."
 
 #: ../../library/sysconfig.rst:360
 msgid ""
-"If *scheme* is not an existing scheme, :func:`get_paths` will raise "
-"a :exc:`KeyError`."
+"If *scheme* is not an existing scheme, :func:`get_paths` will raise a :exc:"
+"`KeyError`."
 msgstr ""
+"Ist *scheme* kein vorhandenes Schema, löst :func:`get_paths` einen :exc:"
+"`KeyError` aus."
 
 #: ../../library/sysconfig.rst:365
 msgid "Other functions"
-msgstr ""
+msgstr "Weitere Funktionen"
 
 #: ../../library/sysconfig.rst:369
 msgid ""
 "Return the ``MAJOR.MINOR`` Python version number as a string.  Similar to "
 "``'%d.%d' % sys.version_info[:2]``."
 msgstr ""
+"Gibt die Python-Versionsnummer ``MAJOR.MINOR`` als Zeichenkette zurück. "
+"Ähnlich wie ``'%d.%d' % sys.version_info[:2]``."
 
 #: ../../library/sysconfig.rst:375
 msgid "Return a string that identifies the current platform."
 msgstr ""
+"Gibt eine Zeichenkette zurück, die die aktuelle Plattform kennzeichnet."
 
 #: ../../library/sysconfig.rst:377
 msgid ""
@@ -638,6 +793,12 @@ msgid ""
 "exact information included depends on the OS; e.g., on Linux, the kernel "
 "version isn't particularly important."
 msgstr ""
+"Das wird hauptsächlich verwendet, um plattformspezifische Build-"
+"Verzeichnisse und plattformspezifisch gebaute Distributionen zu "
+"unterscheiden. Typischerweise enthält es den Namen und die Version des "
+"Betriebssystems sowie die Architektur (wie von :func:`os.uname` geliefert), "
+"wobei die genauen enthaltenen Informationen vom Betriebssystem abhängen. "
+"Unter Linux ist zum Beispiel die Kernel-Version nicht besonders wichtig."
 
 #: ../../library/sysconfig.rst:383
 msgid "Examples of returned values:"
@@ -645,44 +806,48 @@ msgstr "Beispiele zurückgegebener Werte:"
 
 #: ../../library/sysconfig.rst:386
 msgid "Windows:"
-msgstr ""
+msgstr "Windows:"
 
 #: ../../library/sysconfig.rst:388
 msgid "win-amd64 (64-bit Windows on AMD64, aka x86_64, Intel64, and EM64T)"
 msgstr ""
+"win-amd64 (64-Bit-Windows auf AMD64, auch bekannt als x86_64, Intel64 und "
+"EM64T)"
 
 #: ../../library/sysconfig.rst:389
 msgid "win-arm64 (64-bit Windows on ARM64, aka AArch64)"
-msgstr ""
+msgstr "win-arm64 (64-Bit-Windows auf ARM64, auch bekannt als AArch64)"
 
 #: ../../library/sysconfig.rst:390
 msgid "win32 (all others - specifically, sys.platform is returned)"
-msgstr ""
+msgstr "win32 (alle anderen -- genauer gesagt wird sys.platform zurückgegeben)"
 
 #: ../../library/sysconfig.rst:392
 msgid "POSIX based OS:"
-msgstr ""
+msgstr "Auf POSIX basierende Betriebssysteme:"
 
 #: ../../library/sysconfig.rst:394
 msgid "linux-x86_64"
-msgstr ""
+msgstr "linux-x86_64"
 
 #: ../../library/sysconfig.rst:395
 msgid "macosx-15.5-arm64"
-msgstr ""
+msgstr "macosx-15.5-arm64"
 
 #: ../../library/sysconfig.rst:396
 msgid "macosx-26.0-universal2 (macOS on Apple Silicon or Intel)"
-msgstr ""
+msgstr "macosx-26.0-universal2 (macOS auf Apple Silicon oder Intel)"
 
 #: ../../library/sysconfig.rst:397
 msgid "android-24-arm64_v8a"
-msgstr ""
+msgstr "android-24-arm64_v8a"
 
 #: ../../library/sysconfig.rst:399
 msgid ""
 "For other non-POSIX platforms, currently just returns :data:`sys.platform`."
 msgstr ""
+"Für andere Nicht-POSIX-Plattformen wird derzeit nur :data:`sys.platform` "
+"zurückgegeben."
 
 #: ../../library/sysconfig.rst:404
 msgid ""
@@ -690,15 +855,21 @@ msgid ""
 "is being run from its built location, and not from a location resulting from "
 "e.g. running ``make install`` or installing via a binary installer."
 msgstr ""
+"Gibt ``True`` zurück, wenn der laufende Python-Interpreter aus dem Quellcode "
+"gebaut wurde und von seinem Build-Ort aus läuft und nicht von einem Ort, der "
+"sich z. B. aus ``make install`` oder der Installation über einen Binär-"
+"Installer ergibt."
 
 #: ../../library/sysconfig.rst:411
 msgid "Parse a :file:`config.h`\\-style file."
-msgstr ""
+msgstr "Parst eine Datei im Stil von :file:`config.h`."
 
 #: ../../library/sysconfig.rst:413
 msgid ""
 "*fp* is a file-like object pointing to the :file:`config.h`\\-like file."
 msgstr ""
+"*fp* ist ein dateiähnliches Objekt, das auf die Datei im Stil von :file:"
+"`config.h` zeigt."
 
 #: ../../library/sysconfig.rst:415
 msgid ""
@@ -706,22 +877,28 @@ msgid ""
 "dictionary is passed in as the second argument, it is used instead of a new "
 "dictionary, and updated with the values read in the file."
 msgstr ""
+"Es wird ein Dictionary mit Name/Wert-Paaren zurückgegeben. Wird als zweites "
+"Argument ein optionales Dictionary übergeben, wird es anstelle eines neuen "
+"Dictionarys verwendet und mit den aus der Datei gelesenen Werten "
+"aktualisiert."
 
 #: ../../library/sysconfig.rst:422
 msgid "Return the path of :file:`pyconfig.h`."
-msgstr ""
+msgstr "Gibt den Pfad von :file:`pyconfig.h` zurück."
 
 #: ../../library/sysconfig.rst:426
 msgid "Return the path of :file:`Makefile`."
-msgstr ""
+msgstr "Gibt den Pfad von :file:`Makefile` zurück."
 
 #: ../../library/sysconfig.rst:432
 msgid "Command-line usage"
-msgstr ""
+msgstr "Verwendung über die Befehlszeile"
 
 #: ../../library/sysconfig.rst:434
 msgid "You can use :mod:`!sysconfig` as a script with Python's *-m* option:"
 msgstr ""
+"Du kannst :mod:`!sysconfig` mit der Option *-m* von Python als Skript "
+"verwenden:"
 
 #: ../../library/sysconfig.rst:436
 msgid ""
@@ -747,14 +924,38 @@ msgid ""
 "        ARFLAGS = \"rc\"\n"
 "        ..."
 msgstr ""
+"$ python -m sysconfig\n"
+"Platform: \"macosx-10.4-i386\"\n"
+"Python version: \"3.2\"\n"
+"Current installation scheme: \"posix_prefix\"\n"
+"\n"
+"Paths:\n"
+"        data = \"/usr/local\"\n"
+"        include = \"/Users/tarek/Dev/svn.python.org/py3k/Include\"\n"
+"        platinclude = \".\"\n"
+"        platlib = \"/usr/local/lib/python3.2/site-packages\"\n"
+"        platstdlib = \"/usr/local/lib/python3.2\"\n"
+"        purelib = \"/usr/local/lib/python3.2/site-packages\"\n"
+"        scripts = \"/usr/local/bin\"\n"
+"        stdlib = \"/usr/local/lib/python3.2\"\n"
+"\n"
+"Variables:\n"
+"        AC_APPLE_UNIVERSAL_BUILD = \"0\"\n"
+"        AIX_GENUINE_CPLUSPLUS = \"0\"\n"
+"        AR = \"ar\"\n"
+"        ARFLAGS = \"rc\"\n"
+"        ..."
 
 #: ../../library/sysconfig.rst:460
 msgid ""
-"This call will print in the standard output the information returned "
-"by :func:`get_platform`, :func:`get_python_version`, :func:`get_path` "
-"and :func:`get_config_vars`."
+"This call will print in the standard output the information returned by :"
+"func:`get_platform`, :func:`get_python_version`, :func:`get_path` and :func:"
+"`get_config_vars`."
 msgstr ""
+"Dieser Aufruf gibt auf der Standardausgabe die Informationen aus, die :func:"
+"`get_platform`, :func:`get_python_version`, :func:`get_path` und :func:"
+"`get_config_vars` zurückgeben."
 
 #: ../../library/sysconfig.rst:14
 msgid "configuration information"
-msgstr ""
+msgstr "configuration information"

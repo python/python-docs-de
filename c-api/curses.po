@@ -19,73 +19,93 @@ msgstr ""
 
 #: ../../c-api/curses.rst:4
 msgid "Curses C API"
-msgstr ""
+msgstr "Curses-C-API"
 
 #: ../../c-api/curses.rst:6
 msgid ""
 ":mod:`curses` exposes a small C interface for extension modules. Consumers "
 "must include the header file :file:`py_curses.h` (which is not included by "
 "default by :file:`Python.h`) and :c:func:`import_curses` must be invoked, "
-"usually as part of the module initialisation function, to "
-"populate :c:var:`PyCurses_API`."
+"usually as part of the module initialisation function, to populate :c:var:"
+"`PyCurses_API`."
 msgstr ""
+":mod:`curses` stellt Erweiterungsmodulen eine kleine C-Schnittstelle bereit. "
+"Nutzer müssen die Header-Datei :file:`py_curses.h` einbinden (die :file:"
+"`Python.h` standardmäßig nicht einbindet), und :c:func:`import_curses` muss "
+"aufgerufen werden, normalerweise in der Initialisierungsfunktion des Moduls, "
+"um :c:var:`PyCurses_API` zu füllen."
 
 #: ../../c-api/curses.rst:14
 msgid ""
 "Neither the C API nor the pure Python :mod:`curses` module are compatible "
 "with subinterpreters."
 msgstr ""
+"Weder die C-API noch das reine Python-Modul :mod:`curses` sind mit "
+"Subinterpretern kompatibel."
 
 #: ../../c-api/curses.rst:19
 msgid ""
 "Import the curses C API. The macro does not need a semi-colon to be called."
 msgstr ""
+"Importiert die Curses-C-API. Das Makro braucht beim Aufruf kein Semikolon."
 
 #: ../../c-api/curses.rst:21
 msgid "On success, populate the :c:var:`PyCurses_API` pointer."
-msgstr ""
+msgstr "Füllt bei Erfolg den Zeiger :c:var:`PyCurses_API`."
 
 #: ../../c-api/curses.rst:23
 msgid ""
 "On failure, set :c:var:`PyCurses_API` to NULL and set an exception. The "
 "caller must check if an error occurred via :c:func:`PyErr_Occurred`:"
 msgstr ""
+"Setzt bei einem Fehler :c:var:`PyCurses_API` auf NULL und setzt eine "
+"Ausnahme. Der Aufrufer muss mit :c:func:`PyErr_Occurred` prüfen, ob ein "
+"Fehler aufgetreten ist:"
 
 #: ../../c-api/curses.rst:26
 msgid ""
 "import_curses();  // semi-colon is optional but recommended\n"
 "if (PyErr_Occurred()) { /* cleanup */ }"
 msgstr ""
+"import_curses();  // semi-colon is optional but recommended\n"
+"if (PyErr_Occurred()) { /* cleanup */ }"
 
 #: ../../c-api/curses.rst:34
 msgid ""
 "Dynamically allocated object containing the curses C API. This variable is "
 "only available once :c:macro:`import_curses` succeeds."
 msgstr ""
+"Dynamisch zugewiesenes Objekt mit der Curses-C-API. Diese Variable ist erst "
+"verfügbar, wenn :c:macro:`import_curses` erfolgreich war."
 
 #: ../../c-api/curses.rst:37
 msgid "``PyCurses_API[0]`` corresponds to :c:data:`PyCursesWindow_Type`."
-msgstr ""
+msgstr "``PyCurses_API[0]`` entspricht :c:data:`PyCursesWindow_Type`."
 
 #: ../../c-api/curses.rst:39
 msgid ""
 "``PyCurses_API[1]``, ``PyCurses_API[2]``, and ``PyCurses_API[3]`` are "
 "pointers to predicate functions of type ``int (*)(void)``."
 msgstr ""
+"``PyCurses_API[1]``, ``PyCurses_API[2]`` und ``PyCurses_API[3]`` sind Zeiger "
+"auf Prädikatfunktionen vom Typ ``int (*)(void)``."
 
 #: ../../c-api/curses.rst:42
 msgid ""
-"When called, these predicates return "
-"whether :func:`curses.setupterm`, :func:`curses.initscr`, "
-"and :func:`curses.start_color` have been called respectively."
+"When called, these predicates return whether :func:`curses.setupterm`, :func:"
+"`curses.initscr`, and :func:`curses.start_color` have been called "
+"respectively."
 msgstr ""
+"Beim Aufruf geben diese Prädikate zurück, ob :func:`curses.setupterm`, :func:"
+"`curses.initscr` bzw. :func:`curses.start_color` aufgerufen wurde."
 
 #: ../../c-api/curses.rst:46
 msgid ""
-"See also the convenience "
-"macros :c:macro:`PyCursesSetupTermCalled`, :c:macro:`PyCursesInitialised`, "
-"and :c:macro:`PyCursesInitialisedColor`."
+"See also the convenience macros :c:macro:`PyCursesSetupTermCalled`, :c:macro:"
+"`PyCursesInitialised`, and :c:macro:`PyCursesInitialisedColor`."
 msgstr ""
+"Siehe auch die praktischen Makros :c:macro:`PyCursesSetupTermCalled`, :c:"
+"macro:`PyCursesInitialised` und :c:macro:`PyCursesInitialisedColor`."
 
 #: ../../c-api/curses.rst:51
 msgid ""
@@ -93,22 +113,29 @@ msgid ""
 "using :c:macro:`PyCurses_API_pointers` to check if new fields are available "
 "or not."
 msgstr ""
+"Die Anzahl der Einträge in dieser Struktur kann sich ändern. Prüfe mit :c:"
+"macro:`PyCurses_API_pointers`, ob neue Felder verfügbar sind."
 
 #: ../../c-api/curses.rst:58
 msgid ""
 "The number of accessible fields (``4``) in :c:var:`PyCurses_API`. This "
 "number is incremented whenever new fields are added."
 msgstr ""
+"Die Anzahl der zugänglichen Felder (``4``) in :c:var:`PyCurses_API`. Diese "
+"Zahl wird erhöht, wenn neue Felder hinzukommen."
 
 #: ../../c-api/curses.rst:64
 msgid ""
 "The :ref:`heap type <heap-types>` corresponding to :class:`curses.window`."
 msgstr ""
+"Der :ref:`Heap-Typ <heap-types>`, der :class:`curses.window` entspricht."
 
 #: ../../c-api/curses.rst:69
 msgid ""
 "Return true if *op* is a :class:`curses.window` instance, false otherwise."
 msgstr ""
+"Gibt wahr zurück, wenn *op* eine :class:`curses.window`-Instanz ist, "
+"andernfalls falsch."
 
 #: ../../c-api/curses.rst:72
 msgid ""
@@ -116,15 +143,18 @@ msgid ""
 "particular, they can only be used as ``macro;`` or ``macro``, but not "
 "``macro()`` or ``macro();``."
 msgstr ""
+"Die folgenden Makros sind praktische Makros, die zu C-Anweisungen "
+"expandieren. Insbesondere lassen sie sich nur als ``macro;`` oder ``macro`` "
+"verwenden, nicht als ``macro()`` oder ``macro();``."
 
 #: ../../c-api/curses.rst:78
 msgid "Macro checking if :func:`curses.setupterm` has been called."
-msgstr ""
+msgstr "Makro, das prüft, ob :func:`curses.setupterm` aufgerufen wurde."
 
 #: ../../c-api/curses.rst:80 ../../c-api/curses.rst:97
 #: ../../c-api/curses.rst:114
 msgid "The macro expansion is roughly equivalent to:"
-msgstr ""
+msgstr "Die Makro-Expansion entspricht ungefähr:"
 
 #: ../../c-api/curses.rst:82
 msgid ""
@@ -136,10 +166,17 @@ msgid ""
 "    }\n"
 "}"
 msgstr ""
+"{\n"
+"    typedef int (*predicate_t)(void);\n"
+"    predicate_t was_setupterm_called = (predicate_t)PyCurses_API[1];\n"
+"    if (!was_setupterm_called()) {\n"
+"        return NULL;\n"
+"    }\n"
+"}"
 
 #: ../../c-api/curses.rst:95
 msgid "Macro checking if :func:`curses.initscr` has been called."
-msgstr ""
+msgstr "Makro, das prüft, ob :func:`curses.initscr` aufgerufen wurde."
 
 #: ../../c-api/curses.rst:99
 msgid ""
@@ -151,10 +188,17 @@ msgid ""
 "    }\n"
 "}"
 msgstr ""
+"{\n"
+"    typedef int (*predicate_t)(void);\n"
+"    predicate_t was_initscr_called = (predicate_t)PyCurses_API[2];\n"
+"    if (!was_initscr_called()) {\n"
+"        return NULL;\n"
+"    }\n"
+"}"
 
 #: ../../c-api/curses.rst:112
 msgid "Macro checking if :func:`curses.start_color` has been called."
-msgstr ""
+msgstr "Makro, das prüft, ob :func:`curses.start_color` aufgerufen wurde."
 
 #: ../../c-api/curses.rst:116
 msgid ""
@@ -166,21 +210,32 @@ msgid ""
 "    }\n"
 "}"
 msgstr ""
+"{\n"
+"    typedef int (*predicate_t)(void);\n"
+"    predicate_t was_start_color_called = (predicate_t)PyCurses_API[3];\n"
+"    if (!was_start_color_called()) {\n"
+"        return NULL;\n"
+"    }\n"
+"}"
 
 #: ../../c-api/curses.rst:128
 msgid "Internal data"
-msgstr ""
+msgstr "Interne Daten"
 
 #: ../../c-api/curses.rst:130
 msgid ""
 "The following objects are exposed by the C API but should be considered "
 "internal-only."
 msgstr ""
+"Die folgenden Objekte werden von der C-API bereitgestellt, sollten aber als "
+"rein intern betrachtet werden."
 
 #: ../../c-api/curses.rst:135
 msgid "Name of the curses capsule to pass to :c:func:`PyCapsule_Import`."
 msgstr ""
+"Name der Curses-Kapsel, der an :c:func:`PyCapsule_Import` übergeben wird."
 
 #: ../../c-api/curses.rst:137
 msgid "Internal usage only. Use :c:macro:`import_curses` instead."
 msgstr ""
+"Nur zur internen Verwendung. Verwende stattdessen :c:macro:`import_curses`."
