@@ -37,7 +37,6 @@ msgstr ""
 "angegeben, sind alle Variablen schreibgeschützt."
 
 #: ../../library/sys.rst:18
-#, fuzzy
 msgid ""
 "An object containing information about the ABI of the currently running "
 "Python interpreter. It should include information that affects the CPython "
@@ -55,8 +54,8 @@ msgstr ""
 "nebeneinander existieren können. Es kodiert zum Beispiel nicht das zugrunde "
 "liegende Betriebssystem (Linux oder Windows), enthält aber die Zeigergröße, "
 "da einige Systeme sowohl 32- als auch 64-Bit-Builds unterstützen. Die "
-"verfügbaren Einträge sind auf allen Plattformen dieselben, z. B. ist "
-"*pointer_size* auch auf reinen 64-Bit-Architekturen verfügbar."
+"verfügbaren Einträge sind auf allen Plattformen dieselben. Zum Beispiel ist "
+"*pointer_bits* auch auf reinen 64-Bit-Architekturen verfügbar."
 
 #: ../../library/sys.rst:28
 msgid "The following attributes are available:"
@@ -831,11 +830,10 @@ msgstr ""
 "als nicht weiterleitbar gemeldet, und ``sys.excepthook`` wird aufgerufen."
 
 #: ../../library/sys.rst:460
-#, fuzzy
 msgid ""
 "The :func:`sys.unraisablehook` function handles unraisable exceptions and "
-"the :func:`threading.excepthook` function handles exceptions raised "
-"by :func:`threading.Thread.run`."
+"the :func:`threading.excepthook` function handles exceptions raised by :func:"
+"`threading.Thread.run`."
 msgstr ""
 "Die Funktion :func:`sys.unraisablehook` behandelt nicht weiterleitbare "
 "Ausnahmen, und die Funktion :func:`threading.excepthook` behandelt "
@@ -902,7 +900,6 @@ msgstr ""
 "ist."
 
 #: ../../library/sys.rst:508
-#, fuzzy
 msgid ""
 "If no exception is being handled anywhere on the stack, this function "
 "returns a tuple containing three ``None`` values."
@@ -1045,15 +1042,14 @@ msgstr ""
 "Standard-Datenströmen), wird der Exit-Status auf 120 geändert."
 
 #: ../../library/sys.rst:583
-#, fuzzy
 msgid ""
 "The :term:`named tuple` *flags* exposes the status of command line flags.  "
 "Flags should only be accessed by name and not by index.  The attributes are "
 "read only."
 msgstr ""
 "Das :term:`benannte Tupel <named tuple>` *flags* stellt den Status der "
-"Befehlszeilen-Flags bereit. Auf Flags sollte nur über den Namen und nicht "
-"über den Index zugegriffen werden. Die Attribute sind schreibgeschützt."
+"Befehlszeilen-Flags bereit. Auf Flags sollte über den Namen und nicht über "
+"den Index zugegriffen werden. Die Attribute sind schreibgeschützt."
 
 #: ../../library/sys.rst:590
 msgid ":option:`-d`"
@@ -1456,7 +1452,6 @@ msgstr ""
 "'9876543211234568'"
 
 #: ../../library/sys.rst:804
-#, fuzzy
 msgid ""
 "A string indicating how the :func:`repr` function behaves for floats.  If "
 "the string has value ``'short'`` then for a finite float ``x``, ``repr(x)`` "
@@ -1466,10 +1461,9 @@ msgid ""
 msgstr ""
 "Eine Zeichenkette, die angibt, wie sich die Funktion :func:`repr` bei floats "
 "verhält. Hat die Zeichenkette den Wert ``'short'``, versucht ``repr(x)`` für "
-"einen endlichen float ``x``, eine kurze Zeichenkette mit der Eigenschaft "
-"``float(repr(x)) == x`` zu erzeugen. Das ist das übliche Verhalten in Python "
-"3.1 und später. Andernfalls hat ``float_repr_style`` den Wert ``'legacy'``, "
-"und ``repr(x)`` verhält sich so wie in Python-Versionen vor 3.1."
+"einen endlichen float ``x``, die kürzeste Zeichenkette mit der Eigenschaft "
+"``float(repr(x)) == x`` zu erzeugen. Andernfalls hat sie den Wert "
+"``'legacy'``, und ``repr(x)`` entspricht ``format(x, '.17g')``."
 
 #: ../../library/sys.rst:815
 msgid ""
@@ -1987,15 +1981,14 @@ msgstr ""
 "und nicht für die Erkennung von Funktionen."
 
 #: ../../library/sys.rst:1131
-#, fuzzy
 msgid ""
 "*platform_version* derives the version from kernel32.dll which can be of a "
 "different version than the OS. Use the :mod:`platform` module to get the "
 "accurate OS version."
 msgstr ""
 "*platform_version* leitet die Version aus kernel32.dll ab, die eine andere "
-"Version als die des Betriebssystems haben kann. Verwende das "
-"Modul :mod:`platform`, um die genaue Betriebssystemversion zu erhalten."
+"Version als die des Betriebssystems haben kann. Verwende das Modul :mod:"
+"`platform`, um die genaue Betriebssystemversion zu erhalten."
 
 #: ../../library/sys.rst:1137
 msgid ""
@@ -2572,7 +2565,6 @@ msgstr ""
 "Ausführung von ``lazy from pathlib import Path``, und"
 
 #: ../../library/sys.rst:1508
-#, fuzzy
 msgid "names of items that have already been accessed."
 msgstr "Namen von Elementen, auf die bereits zugegriffen wurde."
 
@@ -3269,7 +3261,6 @@ msgid "See also :func:`get_lazy_imports_filter` and :ref:`lazy-imports`."
 msgstr "Siehe auch :func:`get_lazy_imports_filter` und :ref:`lazy-imports`."
 
 #: ../../library/sys.rst:1871
-#, fuzzy
 msgid ""
 "Set the system's profile function, which allows you to implement a Python "
 "source code profiler in Python.  See chapter :ref:`profile` for more "
@@ -3286,16 +3277,15 @@ msgstr ""
 "Setzt die Profilfunktion des Systems, mit der sich ein Python-Quellcode-"
 "Profiler in Python implementieren lässt. Weitere Informationen zum Python-"
 "Profiler siehe Kapitel :ref:`profile`. Die Profilfunktion des Systems wird "
-"ähnlich aufgerufen wie die Trace-Funktion des Systems "
-"(siehe :func:`settrace`), aber mit anderen Ereignissen. Sie wird zum "
-"Beispiel nicht für jede ausgeführte Codezeile aufgerufen (nur bei Aufruf und "
-"Rückkehr, wobei das Rückkehr-Ereignis auch dann gemeldet wird, wenn eine "
-"Ausnahme gesetzt wurde). Die Funktion ist Thread-spezifisch, aber der "
-"Profiler kann Kontextwechsel zwischen Threads nicht erkennen, daher ist es "
-"nicht sinnvoll, sie bei mehreren Threads zu verwenden. Außerdem wird ihr "
-"Rückgabewert nicht verwendet, sie kann also einfach ``None`` zurückgeben. "
-"Ein Fehler in der Profilfunktion führt dazu, dass sie sich selbst "
-"zurücksetzt."
+"ähnlich aufgerufen wie die Trace-Funktion des Systems (siehe :func:"
+"`settrace`), aber mit anderen Ereignissen. Sie wird zum Beispiel nicht für "
+"jede ausgeführte Codezeile aufgerufen (nur bei Aufruf und Rückkehr, wobei "
+"das Rückkehr-Ereignis auch dann gemeldet wird, wenn eine Ausnahme gesetzt "
+"wurde). Die Funktion ist Thread-spezifisch, aber der Profiler kann "
+"Kontextwechsel zwischen Threads nicht erkennen, daher ist es nicht sinnvoll, "
+"sie bei mehreren Threads zu verwenden. Außerdem wird ihr Rückgabewert nicht "
+"verwendet, sie kann also einfach ``None`` zurückgeben. Ein Fehler in der "
+"Profilfunktion führt dazu, dass sie sich selbst zurücksetzt."
 
 #: ../../library/sys.rst:1883
 msgid ""
@@ -3494,7 +3484,6 @@ msgstr ""
 "Geltungsbereich verwendet wird."
 
 #: ../../library/sys.rst:1972
-#, fuzzy
 msgid ""
 "If any error occurs in the trace function, it will be unset, just as if "
 "``settrace(None)`` were called."
@@ -4366,14 +4355,13 @@ msgstr ""
 "keine Auswirkung auf die von Python verwendeten Registry-Schlüssel."
 
 #: ../../library/sys.rst:2438
-#, fuzzy
 msgid ""
 "Namespace containing functions and constants for registering callbacks and "
 "controlling monitoring events. See  :mod:`sys.monitoring` for details."
 msgstr ""
 "Namensraum mit Funktionen und Konstanten zum Registrieren von Callbacks und "
-"zum Steuern von Überwachungsereignissen. Einzelheiten "
-"siehe :mod:`sys.monitoring`."
+"zum Steuern von Überwachungsereignissen. Einzelheiten siehe :mod:`sys."
+"monitoring`."
 
 #: ../../library/sys.rst:2444
 msgid ""
