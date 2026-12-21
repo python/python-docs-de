@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 03:05+0000\n"
-"PO-Revision-Date: 2026-12-20 14:26+0100\n"
+"PO-Revision-Date: 2026-12-21 21:30+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
 "Language: de\n"
@@ -198,7 +198,6 @@ msgstr ""
 "bereitgestellt. Standardmäßig werden Dateiobjekte im Binärmodus geöffnet."
 
 #: ../../library/subprocess.rst:88
-#, fuzzy
 msgid ""
 "If *env* is not ``None``, it must be a mapping that defines the environment "
 "variables for the new process; these are used instead of the default "
@@ -215,7 +214,11 @@ msgstr ""
 "des Standardverhaltens verwendet, die Umgebung des aktuellen Prozesses zu "
 "erben. Es wird direkt an :class:`Popen` übergeben. Dieses Mapping kann auf "
 "jeder Plattform str auf str abbilden oder auf POSIX-Plattformen bytes auf "
-"bytes, ähnlich wie :data:`os.environ` oder :data:`os.environb`."
+"bytes, ähnlich wie :data:`os.environ` oder :data:`os.environb`. Es sollte "
+"alle Variablen enthalten, die das Programm braucht. Unter Windows benötigen "
+"viele Programme :envvar:`!SystemRoot` und :envvar:`!SystemDrive`. Willst du "
+"nur einige Variablen ändern, gehst du am einfachsten von einer Kopie "
+"von :data:`os.environ` aus."
 
 #: ../../library/subprocess.rst:100
 msgid "Examples::"
@@ -479,7 +482,6 @@ msgstr ""
 "häufigsten benötigten Argumente sind:"
 
 #: ../../library/subprocess.rst:282
-#, fuzzy
 msgid ""
 "*args* is required for all calls and should be a string, or a sequence of "
 "program arguments. Providing a sequence of arguments is generally preferred, "
@@ -498,7 +500,11 @@ msgstr ""
 "Maskieren und Quoten von Argumenten übernimmt (z. B. um Leerzeichen in "
 "Dateinamen zu erlauben). Wird eine einzelne Zeichenkette übergeben, muss "
 "entweder *shell* :const:`True` sein (siehe unten), oder die Zeichenkette "
-"muss einfach das auszuführende Programm benennen, ohne Argumente anzugeben."
+"muss einfach das auszuführende Programm benennen, ohne Argumente anzugeben "
+"(unter POSIX). Ist *shell* :const:`True`, sollte *args* eine Zeichenkette "
+"sein. Ist es unter POSIX eine Sequenz, ist nur ihr erstes Element der "
+"Befehl, den die Shell ausführt, und die übrigen Elemente werden zu "
+"Argumenten der Shell selbst (Einzelheiten siehe :class:`Popen`)."
 
 #: ../../library/subprocess.rst:294
 msgid ""
@@ -960,7 +966,6 @@ msgstr ""
 "ein :term:`pfadähnliches Objekt <path-like object>`."
 
 #: ../../library/subprocess.rst:521
-#, fuzzy
 msgid ""
 "*stdin*, *stdout* and *stderr* specify the executed program's standard "
 "input, standard output and standard error file handles, respectively.  Valid "
@@ -980,12 +985,14 @@ msgstr ""
 "Programms an. Gültige Werte sind ``None``, :data:`PIPE`, :data:`DEVNULL`, "
 "ein vorhandener Dateideskriptor (eine positive ganze Zahl) und ein "
 "vorhandenes :term:`Dateiobjekt <file object>` mit gültigem Dateideskriptor. "
-"Bei der Standardeinstellung ``None`` findet keine Umleitung "
-"statt. :data:`PIPE` zeigt an, dass eine neue Pipe zum Kind erzeugt werden "
-"soll. :data:`DEVNULL` zeigt an, dass die spezielle Datei :data:`os.devnull` "
-"verwendet wird. Außerdem kann *stderr* :data:`STDOUT` sein, was anzeigt, "
-"dass die stderr-Daten der Anwendungen in dasselbe Dateihandle wie für "
-"*stdout* erfasst werden sollen."
+"Der Kindprozess verwendet nur den Dateideskriptor und umgeht dabei "
+"Pufferung, Kodierung oder Kompression des Dateiobjekts. Bei der "
+"Standardeinstellung ``None`` findet keine Umleitung statt. :data:`PIPE` "
+"zeigt an, dass eine neue Pipe zum Kind erzeugt werden soll. :data:`DEVNULL` "
+"zeigt an, dass die spezielle Datei :data:`os.devnull` verwendet wird. "
+"Außerdem kann *stderr* :data:`STDOUT` sein, was anzeigt, dass die stderr-"
+"Daten der Anwendungen in dasselbe Dateihandle wie für *stdout* erfasst "
+"werden sollen."
 
 #: ../../library/subprocess.rst:535
 msgid ""
@@ -1218,7 +1225,6 @@ msgstr ""
 "Subprozesses der Systemaufruf umask() ausgeführt."
 
 #: ../../library/subprocess.rst:660
-#, fuzzy
 msgid ""
 "If *env* is not ``None``, it must be a mapping that defines the environment "
 "variables for the new process; these are used instead of the default "
@@ -1234,7 +1240,10 @@ msgstr ""
 "des Standardverhaltens verwendet, die Umgebung des aktuellen Prozesses zu "
 "erben. Dieses Mapping kann auf jeder Plattform str auf str abbilden oder auf "
 "POSIX-Plattformen bytes auf bytes, ähnlich wie :data:`os.environ` "
-"oder :data:`os.environb`."
+"oder :data:`os.environb`. Es sollte alle Variablen enthalten, die das "
+"Programm braucht. Unter Windows benötigen viele Programme :envvar:`!"
+"SystemRoot` und :envvar:`!SystemDrive`. Willst du nur einige Variablen "
+"ändern, gehst du am einfachsten von einer Kopie von :data:`os.environ` aus."
 
 #: ../../library/subprocess.rst:671
 msgid ""
@@ -1578,6 +1587,10 @@ msgid ""
 "because :data:`~signal.SIGCHLD` is ignored), it is lost "
 "and :attr:`~Popen.returncode` is set to ``0``."
 msgstr ""
+"Wurde der Exit-Status des Kindprozesses unter POSIX bereits von anderem Code "
+"abgeholt (zum Beispiel durch :func:`os.wait` oder :func:`os.waitpid` oder "
+"weil :data:`~signal.SIGCHLD` ignoriert wird), geht er verloren, "
+"und :attr:`~Popen.returncode` wird auf ``0`` gesetzt."
 
 #: ../../library/subprocess.rst:834 ../../library/subprocess.rst:882
 #: ../../library/subprocess.rst:1248 ../../library/subprocess.rst:1288
@@ -1693,7 +1706,6 @@ msgid "Do nothing if the process completed."
 msgstr "Tut nichts, wenn der Prozess abgeschlossen ist."
 
 #: ../../library/subprocess.rst:894
-#, fuzzy
 msgid ""
 "On Windows, SIGTERM is an alias for :meth:`terminate`. CTRL_C_EVENT and "
 "CTRL_BREAK_EVENT can be sent to processes started with a *creationflags* "
@@ -1704,7 +1716,10 @@ msgid ""
 msgstr ""
 "Unter Windows ist SIGTERM ein Alias für :meth:`terminate`. CTRL_C_EVENT und "
 "CTRL_BREAK_EVENT können an Prozesse gesendet werden, die mit einem Parameter "
-"*creationflags* gestartet wurden, der ``CREATE_NEW_PROCESS_GROUP`` enthält."
+"*creationflags* gestartet wurden, der ``CREATE_NEW_PROCESS_GROUP`` enthält. "
+"Eine neue Prozessgruppe ignoriert CTRL_C_EVENT allerdings, sofern der "
+"Prozess es nicht mit der Win32-Funktion :c:func:`!SetConsoleCtrlHandler` "
+"wieder aktiviert. CTRL_BREAK_EVENT ist daher zuverlässiger."
 
 #: ../../library/subprocess.rst:905
 msgid ""
