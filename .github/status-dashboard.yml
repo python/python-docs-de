@@ -1,0 +1,164 @@
+name: Übersetzungsstatus (Dashboard)
+
+# Eine Kachel je Version, gerechnet wie auf translations.python.org.
+# Neue Version: nur unten bei VERSIONEN ergänzen. Fehlt der Branch noch,
+# erscheint eine graue Platzhalter-Kachel.
+# Das Bild landet als status.svg auf dem Branch `status` und wird in der
+# README eingebunden.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # täglich 05:17 UTC
+  workflow_dispatch:
+    inputs:
+      versionen:
+        description: 'Versionen, durch Leerzeichen getrennt (leer = Standardliste)'
+        required: false
+        default: ''
+
+env:
+  VERSIONEN: '3.16 3.15 3.14'
+
+permissions:
+  contents: read
+
+jobs:
+  vorbereiten:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.liste.outputs.matrix }}
+    steps:
+      - id: liste
+        run: |
+          V="${{ github.event.inputs.versionen }}"
+          [ -z "$V" ] && V="$VERSIONEN"
+          echo "matrix=$(printf '%s\n' $V | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  messen:
+    needs: vorbereiten
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJson(needs.vorbereiten.outputs.matrix) }}
+    steps:
+      - name: Werkzeuge holen
+        uses: actions/checkout@v5
+        with:
+          path: werkzeuge
+          sparse-checkout: _tools
+
+      - name: Branches prüfen
+        id: refs
+        run: |
+          v="${{ matrix.version }}"
+          if git ls-remote --exit-code --heads https://github.com/python/cpython.git "$v" >/dev/null; then
+            echo "cpython=$v" >> "$GITHUB_OUTPUT"
+          else
+            echo "cpython=main" >> "$GITHUB_OUTPUT"
+          fi
+          if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}.git" "$v" >/dev/null; then
+            echo "vorhanden=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "vorhanden=nein" >> "$GITHUB_OUTPUT"
+            echo "::notice::Branch $v gibt es im Übersetzungs-Repo noch nicht – Platzhalter-Kachel."
+          fi
+
+      - name: Übersetzung holen
+        if: steps.refs.outputs.vorhanden == 'ja'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ matrix.version }}
+          path: uebersetzung
+          fetch-depth: 0
+
+      - name: CPython holen
+        if: steps.refs.outputs.vorhanden == 'ja'
+        uses: actions/checkout@v5
+        with:
+          repository: python/cpython
+          ref: ${{ steps.refs.outputs.cpython }}
+          path: cpython
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: POT-Dateien erzeugen
+        if: steps.refs.outputs.vorhanden == 'ja'
+        working-directory: cpython/Doc
+        run: |
+          sudo apt-get update && sudo apt-get install -y gettext
+          make venv
+          make gettext SPHINXOPTS='-j auto -q'
+
+      - name: Messen
+        if: steps.refs.outputs.vorhanden == 'ja'
+        run: |
+          pip install potodo
+          python werkzeuge/_tools/status_dashboard.py messen \
+            --version '${{ matrix.version }}' \
+            --pot cpython/Doc/build/gettext \
+            --uebersetzung uebersetzung \
+            --cpython-ref '${{ steps.refs.outputs.cpython }}' \
+            --cpython-commit "$(git -C cpython rev-parse --short HEAD)" \
+            --out 'status-${{ matrix.version }}.json'
+
+      - name: Platzhalter für fehlenden Branch
+        if: steps.refs.outputs.vorhanden == 'nein'
+        run: |
+          pip install potodo
+          python werkzeuge/_tools/status_dashboard.py messen --fehlt \
+            --version '${{ matrix.version }}' \
+            --cpython-ref '${{ steps.refs.outputs.cpython }}' \
+            --out 'status-${{ matrix.version }}.json'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: status-${{ matrix.version }}
+          path: status-${{ matrix.version }}.json
+
+  seite:
+    needs: messen
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # nur zum Aktualisieren des Branches `status`
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: _tools
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: status-*
+          merge-multiple: true
+          path: ergebnisse
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Dashboard erzeugen
+        run: |
+          pip install potodo
+          mkdir -p ausgabe
+          python _tools/status_dashboard.py seite ergebnisse/*.json \
+            --out ausgabe/index.html --svg ausgabe/status.svg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: status-dashboard
+          path: ausgabe
+
+      - name: Branch `status` aktualisieren
+        # Nur echte Läufe im Hauptrepo, keine Forks
+        if: github.repository == 'python/python-docs-de'
+        working-directory: ausgabe
+        run: |
+          git init -q -b status
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html status.svg
+          git commit -q -m 'Update translation status'
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" status
