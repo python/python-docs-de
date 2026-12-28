@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 00:10+0000\n"
+"POT-Creation-Date: 2026-12-28 03:05+0000\n"
 "PO-Revision-Date: 2026-12-20 14:26+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
@@ -26,13 +26,14 @@ msgid ":mod:`!marshal` --- Internal Python object serialization"
 msgstr ":mod:`!marshal` --- Interne Serialisierung von Python-Objekten"
 
 #: ../../library/marshal.rst:10
+#, fuzzy
 msgid ""
 "This module contains functions that can read and write Python values in a "
 "binary format.  The format is specific to Python, but independent of machine "
-"architecture issues (e.g., you can write a Python value to a file on a PC, "
-"transport the file to a Mac, and read it back there).  Details of the format "
-"are undocumented on purpose; it may change between Python versions (although "
-"it rarely does). [#]_"
+"architecture issues.  For example, you can write a Python value to a file on "
+"Windows, transport the file to macOS, and read it back there.  Details of "
+"the format are undocumented on purpose; it may change between Python "
+"versions. [#]_"
 msgstr ""
 "Dieses Modul enthält Funktionen, die Python-Werte in einem Binärformat lesen "
 "und schreiben können. Das Format ist Python-spezifisch, aber unabhängig von "
@@ -42,38 +43,24 @@ msgstr ""
 "dokumentiert, denn es kann sich zwischen Python-Versionen ändern (was "
 "allerdings selten vorkommt). [#]_"
 
-#: ../../library/marshal.rst:21
+#: ../../library/marshal.rst:20
 msgid ""
 "This is not a general \"persistence\" module.  For general persistence and "
 "transfer of Python objects through RPC calls, see the modules :mod:`pickle` "
-"and :mod:`shelve`.  The :mod:`!marshal` module exists mainly to support "
-"reading and writing the \"pseudo-compiled\" code for Python modules "
-"of :file:`.pyc` files. Therefore, the Python maintainers reserve the right "
-"to modify the marshal format in backward incompatible ways should the need "
-"arise. The format of code objects is not compatible between Python versions, "
-"even if the version of the format is the same. De-serializing a code object "
-"in the incorrect Python version has undefined behavior. If you're "
-"serializing and de-serializing Python objects, use the :mod:`pickle` module "
-"instead -- the performance is comparable, version independence is "
-"guaranteed, and pickle supports a substantially wider range of objects than "
-"marshal."
+"and :mod:`shelve`.  Read the :ref:`comparison with pickle <marshal-compare-"
+"pickle>` for more detail."
 msgstr ""
-"Dies ist kein allgemeines Modul zur „Persistenz“. Für allgemeine Persistenz "
-"und für die Übertragung von Python-Objekten über RPC-Aufrufe siehe die "
-"Module :mod:`pickle` und :mod:`shelve`. Das Modul :mod:`!marshal` ist vor "
-"allem dafür da, den „pseudokompilierten“ Code von Python-Modulen "
-"aus :file:`.pyc`-Dateien zu lesen und zu schreiben. Die Python-Betreuer "
-"behalten sich deshalb vor, das marshal-Format bei Bedarf in nicht "
-"rückwärtskompatibler Weise zu ändern. Das Format von Code-Objekten ist "
-"zwischen Python-Versionen nicht kompatibel, selbst wenn die Formatversion "
-"dieselbe ist. Ein Code-Objekt in der falschen Python-Version zu "
-"deserialisieren hat undefiniertes Verhalten. Willst du Python-Objekte "
-"serialisieren und deserialisieren, verwende stattdessen das "
-"Modul :mod:`pickle` -- die Geschwindigkeit ist vergleichbar, "
-"Versionsunabhängigkeit ist zugesichert, und pickle unterstützt deutlich mehr "
-"Objekttypen als marshal."
 
-#: ../../library/marshal.rst:37
+#: ../../library/marshal.rst:25
+msgid ""
+"The Python maintainers reserve the right to modify the marshal format in "
+"backward incompatible ways. The format of code objects is not compatible "
+"between Python versions, even if the version of the format is the same. De-"
+"serializing a code object in the incorrect Python version has undefined "
+"behavior."
+msgstr ""
+
+#: ../../library/marshal.rst:33
 msgid ""
 "The :mod:`!marshal` module is not intended to be secure against erroneous or "
 "maliciously constructed data.  Never unmarshal data received from an "
@@ -84,7 +71,7 @@ msgstr ""
 "ein, die aus einer nicht vertrauenswürdigen oder nicht authentifizierten "
 "Quelle stammen."
 
-#: ../../library/marshal.rst:41
+#: ../../library/marshal.rst:37
 msgid ""
 "There are functions that read/write files as well as functions operating on "
 "bytes-like objects."
@@ -92,7 +79,7 @@ msgstr ""
 "Es gibt Funktionen, die Dateien lesen und schreiben, sowie Funktionen, die "
 "auf byte-ähnlichen Objekten arbeiten."
 
-#: ../../library/marshal.rst:46
+#: ../../library/marshal.rst:42
 msgid ""
 "Not all Python object types are supported; in general, only objects whose "
 "value is independent from a particular invocation of Python can be written "
@@ -102,14 +89,14 @@ msgstr ""
 "Modul nur Objekte schreiben und lesen, deren Wert von einem bestimmten "
 "Python-Aufruf unabhängig ist. Die folgenden Typen werden unterstützt:"
 
-#: ../../library/marshal.rst:50
+#: ../../library/marshal.rst:46
 msgid ""
 "Numeric types: :class:`int`, :class:`bool`, :class:`float`, :class:`complex`."
 msgstr ""
 "Numerische "
 "Typen: :class:`int`, :class:`bool`, :class:`float`, :class:`complex`."
 
-#: ../../library/marshal.rst:51
+#: ../../library/marshal.rst:47
 msgid ""
 "Strings (:class:`str`) and :class:`bytes`. :term:`Bytes-like objects <bytes-"
 "like object>` like :class:`bytearray` are marshalled as :class:`!bytes`."
@@ -118,7 +105,7 @@ msgstr ""
 "Objekte <bytes-like object>` wie :class:`bytearray` werden als :class:`!"
 "bytes` geschrieben."
 
-#: ../../library/marshal.rst:54
+#: ../../library/marshal.rst:50
 msgid ""
 "Containers: :class:`tuple`, :class:`list`, :class:`set`, :class:`frozenset`, "
 "and (since :data:`version` 5), :class:`slice`. It should be understood that "
@@ -130,13 +117,13 @@ msgstr ""
 "unterstützt werden, wenn die darin enthaltenen Werte selbst unterstützt "
 "werden. Rekursive Container werden ab :data:`version` 3 unterstützt."
 
-#: ../../library/marshal.rst:59
+#: ../../library/marshal.rst:55
 msgid ""
 "The singletons :const:`None`, :const:`Ellipsis` and :exc:`StopIteration`."
 msgstr ""
 "Die Singletons :const:`None`, :const:`Ellipsis` und :exc:`StopIteration`."
 
-#: ../../library/marshal.rst:60
+#: ../../library/marshal.rst:56
 msgid ""
 ":class:`code <types.CodeType>` objects, if *allow_code* is true. See note "
 "above about version dependence."
@@ -144,7 +131,7 @@ msgstr ""
 ":class:`code <types.CodeType>`-Objekte, wenn *allow_code* wahr ist. Siehe "
 "den Hinweis zur Versionsabhängigkeit weiter oben."
 
-#: ../../library/marshal.rst:65
+#: ../../library/marshal.rst:61
 msgid ""
 "Added format version 3, which supports marshalling recursive lists, sets and "
 "dictionaries."
@@ -152,7 +139,7 @@ msgstr ""
 "Formatversion 3 hinzugefügt, die das Schreiben rekursiver Listen, Mengen und "
 "Dictionaries unterstützt."
 
-#: ../../library/marshal.rst:67
+#: ../../library/marshal.rst:63
 msgid ""
 "Added format version 4, which supports efficient representations of short "
 "strings."
@@ -160,15 +147,15 @@ msgstr ""
 "Formatversion 4 hinzugefügt, die eine effiziente Darstellung kurzer "
 "Zeichenketten unterstützt."
 
-#: ../../library/marshal.rst:72
+#: ../../library/marshal.rst:68
 msgid "Added format version 5, which allows marshalling slices."
 msgstr "Formatversion 5 hinzugefügt, die das Schreiben von Slices erlaubt."
 
-#: ../../library/marshal.rst:75
+#: ../../library/marshal.rst:71
 msgid "The module defines these functions:"
 msgstr "Das Modul definiert diese Funktionen:"
 
-#: ../../library/marshal.rst:80
+#: ../../library/marshal.rst:76
 msgid ""
 "Write the value on the open file.  The value must be a supported type.  The "
 "file must be a writeable :term:`binary file`."
@@ -177,7 +164,7 @@ msgstr ""
 "unterstützten Typ sein. Die Datei muss eine beschreibbare :term:`Binärdatei "
 "<binary file>` sein."
 
-#: ../../library/marshal.rst:83
+#: ../../library/marshal.rst:79
 msgid ""
 "If the value has (or contains an object that has) an unsupported type, "
 "a :exc:`ValueError` exception is raised --- but garbage data will also be "
@@ -191,7 +178,7 @@ msgstr ""
 "Objekt lässt sich mit :func:`load` nicht korrekt wieder einlesen. :ref:`Code-"
 "Objekte <code-objects>` werden nur unterstützt, wenn *allow_code* wahr ist."
 
-#: ../../library/marshal.rst:88
+#: ../../library/marshal.rst:84
 msgid ""
 "The *version* argument indicates the data format that ``dump`` should use "
 "(see below)."
@@ -199,7 +186,7 @@ msgstr ""
 "Das Argument *version* gibt an, welches Datenformat ``dump`` verwenden soll "
 "(siehe unten)."
 
-#: ../../library/marshal.rst:91 ../../library/marshal.rst:131
+#: ../../library/marshal.rst:87 ../../library/marshal.rst:127
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``marshal.dumps`` with arguments "
 "``value``, ``version``."
@@ -207,12 +194,12 @@ msgstr ""
 "Löst ein :ref:`Auditing-Ereignis <auditing>` ``marshal.dumps`` mit den "
 "Argumenten ``value``, ``version`` aus."
 
-#: ../../library/marshal.rst:93 ../../library/marshal.rst:117
-#: ../../library/marshal.rst:133 ../../library/marshal.rst:151
+#: ../../library/marshal.rst:89 ../../library/marshal.rst:113
+#: ../../library/marshal.rst:129 ../../library/marshal.rst:147
 msgid "Added the *allow_code* parameter."
 msgstr "Der Parameter *allow_code* wurde hinzugefügt."
 
-#: ../../library/marshal.rst:99
+#: ../../library/marshal.rst:95
 msgid ""
 "Read one value from the open file and return it.  If no valid value is read "
 "(e.g. because the data has a different Python version's incompatible marshal "
@@ -228,7 +215,7 @@ msgstr ""
 "*allow_code* wahr ist. Die Datei muss eine lesbare :term:`Binärdatei <binary "
 "file>` sein."
 
-#: ../../library/marshal.rst:105
+#: ../../library/marshal.rst:101
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``marshal.load`` with no "
 "arguments."
@@ -236,7 +223,7 @@ msgstr ""
 "Löst ein :ref:`Auditing-Ereignis <auditing>` ``marshal.load`` ohne Argumente "
 "aus."
 
-#: ../../library/marshal.rst:109
+#: ../../library/marshal.rst:105
 msgid ""
 "If an object containing an unsupported type was marshalled "
 "with :func:`dump`, :func:`load` will substitute ``None`` for the "
@@ -246,7 +233,7 @@ msgstr ""
 "mit :func:`dump` geschrieben, setzt :func:`load` an die Stelle dieses Typs "
 "``None``."
 
-#: ../../library/marshal.rst:114
+#: ../../library/marshal.rst:110
 msgid ""
 "This call used to raise a ``code.__new__`` audit event for each code object. "
 "Now it raises a single ``marshal.load`` event for the entire load operation."
@@ -255,7 +242,7 @@ msgstr ""
 "Ereignis aus. Jetzt löst er für den gesamten Ladevorgang ein einzelnes "
 "``marshal.load``-Ereignis aus."
 
-#: ../../library/marshal.rst:123
+#: ../../library/marshal.rst:119
 msgid ""
 "Return the bytes object that would be written to a file by ``dump(value, "
 "file)``.  The value must be a supported type.  Raise a :exc:`ValueError` "
@@ -269,7 +256,7 @@ msgstr ""
 "Typ hat oder ein Objekt mit einem solchen Typ enthält. :ref:`Code-Objekte "
 "<code-objects>` werden nur unterstützt, wenn *allow_code* wahr ist."
 
-#: ../../library/marshal.rst:128
+#: ../../library/marshal.rst:124
 msgid ""
 "The *version* argument indicates the data format that ``dumps`` should use "
 "(see below)."
@@ -277,7 +264,7 @@ msgstr ""
 "Das Argument *version* gibt an, welches Datenformat ``dumps`` verwenden soll "
 "(siehe unten)."
 
-#: ../../library/marshal.rst:139
+#: ../../library/marshal.rst:135
 msgid ""
 "Convert the :term:`bytes-like object` to a value.  If no valid value is "
 "found, raise :exc:`EOFError`, :exc:`ValueError` "
@@ -290,7 +277,7 @@ msgstr ""
 "ausgelöst. :ref:`Code-Objekte <code-objects>` werden nur unterstützt, wenn "
 "*allow_code* wahr ist. Zusätzliche Bytes in der Eingabe werden ignoriert."
 
-#: ../../library/marshal.rst:144
+#: ../../library/marshal.rst:140
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``marshal.loads`` with argument "
 "``bytes``."
@@ -298,7 +285,7 @@ msgstr ""
 "Löst ein :ref:`Auditing-Ereignis <auditing>` ``marshal.loads`` mit dem "
 "Argument ``bytes`` aus."
 
-#: ../../library/marshal.rst:148
+#: ../../library/marshal.rst:144
 msgid ""
 "This call used to raise a ``code.__new__`` audit event for each code object. "
 "Now it raises a single ``marshal.loads`` event for the entire load operation."
@@ -307,11 +294,11 @@ msgstr ""
 "Ereignis aus. Jetzt löst er für den gesamten Ladevorgang ein einzelnes "
 "``marshal.loads``-Ereignis aus."
 
-#: ../../library/marshal.rst:155
+#: ../../library/marshal.rst:151
 msgid "In addition, the following constants are defined:"
 msgstr "Außerdem sind die folgenden Konstanten definiert:"
 
-#: ../../library/marshal.rst:159
+#: ../../library/marshal.rst:155
 msgid ""
 "Indicates the format that the module uses. Version 0 is the historical first "
 "version; subsequent versions add new features. Generally, a new version "
@@ -321,79 +308,109 @@ msgstr ""
 "erste Version, die späteren Versionen bringen jeweils neue Features hinzu. "
 "In der Regel wird eine neue Version mit ihrer Einführung zur Voreinstellung."
 
-#: ../../library/marshal.rst:165
+#: ../../library/marshal.rst:161
 msgid "Version"
 msgstr "Version"
 
-#: ../../library/marshal.rst:165
+#: ../../library/marshal.rst:161
 msgid "Available since"
 msgstr "Verfügbar ab"
 
-#: ../../library/marshal.rst:165
+#: ../../library/marshal.rst:161
 msgid "New features"
 msgstr "Neue Features"
 
-#: ../../library/marshal.rst:167
+#: ../../library/marshal.rst:163
 msgid "1"
 msgstr "1"
 
-#: ../../library/marshal.rst:167
+#: ../../library/marshal.rst:163
 msgid "Python 2.4"
 msgstr "Python 2.4"
 
-#: ../../library/marshal.rst:167
+#: ../../library/marshal.rst:163
 msgid "Sharing interned strings"
 msgstr "Gemeinsame Nutzung internierter Zeichenketten"
 
-#: ../../library/marshal.rst:169
+#: ../../library/marshal.rst:165
 msgid "2"
 msgstr "2"
 
-#: ../../library/marshal.rst:169
+#: ../../library/marshal.rst:165
 msgid "Python 2.5"
 msgstr "Python 2.5"
 
-#: ../../library/marshal.rst:169
+#: ../../library/marshal.rst:165
 msgid "Binary representation of floats"
 msgstr "Binärdarstellung von Gleitkommazahlen"
 
-#: ../../library/marshal.rst:171
+#: ../../library/marshal.rst:167
 msgid "3"
 msgstr "3"
 
-#: ../../library/marshal.rst:171 ../../library/marshal.rst:173
+#: ../../library/marshal.rst:167 ../../library/marshal.rst:169
 msgid "Python 3.4"
 msgstr "Python 3.4"
 
-#: ../../library/marshal.rst:171
+#: ../../library/marshal.rst:167
 msgid "Support for object instancing and recursion"
 msgstr "Unterstützung für Objektinstanzierung und Rekursion"
 
-#: ../../library/marshal.rst:173
+#: ../../library/marshal.rst:169
 msgid "4"
 msgstr "4"
 
-#: ../../library/marshal.rst:173
+#: ../../library/marshal.rst:169
 msgid "Efficient representation of short strings"
 msgstr "Effiziente Darstellung kurzer Zeichenketten"
 
-#: ../../library/marshal.rst:175
+#: ../../library/marshal.rst:171
 msgid "5"
 msgstr "5"
 
-#: ../../library/marshal.rst:175
+#: ../../library/marshal.rst:171
 msgid "Python 3.14"
 msgstr "Python 3.14"
 
-#: ../../library/marshal.rst:175
+#: ../../library/marshal.rst:171
 msgid "Support for :class:`slice` objects"
 msgstr "Unterstützung für :class:`slice`-Objekte"
 
+#: ../../library/marshal.rst:178
+msgid "Comparison with ``pickle``"
+msgstr ""
+
 #: ../../library/marshal.rst:180
+msgid ""
+"Although :mod:`pickle` appears to be very similar to :mod:`!marshal`, it "
+"serves a different audience and set of needs."
+msgstr ""
+
+#: ../../library/marshal.rst:183
+msgid ""
+"While :mod:`!marshal` is meant to be limited, and therefore less "
+"complex, :mod:`!pickle` aims to be a complete and extensible tool."
+msgstr ""
+
+#: ../../library/marshal.rst:186
+msgid ""
+"While :mod:`!marshal` supports a restricted set of supported "
+"datatypes, :mod:`!pickle` can be customized to support any user-defined "
+"types."
+msgstr ""
+
+#: ../../library/marshal.rst:189
+msgid ""
+"While :mod:`!marshal` produces data specific to the interpreter "
+"version, :mod:`!pickle` produces data in a format which is independent from "
+"Python versions."
+msgstr ""
+
+#: ../../library/marshal.rst:195
 msgid "Footnotes"
 msgstr "Fußnoten"
 
-#: ../../library/marshal.rst:181
+#: ../../library/marshal.rst:196
 msgid ""
 "The name of this module stems from a bit of terminology used by the "
 "designers of Modula-3 (amongst others), who use the term \"marshalling\" for "
@@ -408,26 +425,56 @@ msgstr ""
 "überführen (etwa in einen RPC-Puffer), und „unmarshalling“ bezeichnet den "
 "umgekehrten Vorgang."
 
-#: ../../library/marshal.rst:17
+#: ../../library/marshal.rst:16
 msgid "module"
 msgstr "module"
 
-#: ../../library/marshal.rst:17
+#: ../../library/marshal.rst:16
 msgid "pickle"
 msgstr "pickle"
 
-#: ../../library/marshal.rst:17
+#: ../../library/marshal.rst:16
 msgid "shelve"
 msgstr "shelve"
 
-#: ../../library/marshal.rst:44
+#: ../../library/marshal.rst:40
 msgid "object"
 msgstr "object"
 
-#: ../../library/marshal.rst:44
+#: ../../library/marshal.rst:40
 msgid "code"
 msgstr "Code"
 
-#: ../../library/marshal.rst:44
+#: ../../library/marshal.rst:40
 msgid "code object"
 msgstr "Codeobjekt"
+
+#~ msgid ""
+#~ "This is not a general \"persistence\" module.  For general persistence "
+#~ "and transfer of Python objects through RPC calls, see the "
+#~ "modules :mod:`pickle` and :mod:`shelve`.  The :mod:`!marshal` module "
+#~ "exists mainly to support reading and writing the \"pseudo-compiled\" code "
+#~ "for Python modules of :file:`.pyc` files. Therefore, the Python "
+#~ "maintainers reserve the right to modify the marshal format in backward "
+#~ "incompatible ways should the need arise. The format of code objects is "
+#~ "not compatible between Python versions, even if the version of the format "
+#~ "is the same. De-serializing a code object in the incorrect Python version "
+#~ "has undefined behavior. If you're serializing and de-serializing Python "
+#~ "objects, use the :mod:`pickle` module instead -- the performance is "
+#~ "comparable, version independence is guaranteed, and pickle supports a "
+#~ "substantially wider range of objects than marshal."
+#~ msgstr ""
+#~ "Dies ist kein allgemeines Modul zur „Persistenz“. Für allgemeine "
+#~ "Persistenz und für die Übertragung von Python-Objekten über RPC-Aufrufe "
+#~ "siehe die Module :mod:`pickle` und :mod:`shelve`. Das Modul :mod:`!"
+#~ "marshal` ist vor allem dafür da, den „pseudokompilierten“ Code von Python-"
+#~ "Modulen aus :file:`.pyc`-Dateien zu lesen und zu schreiben. Die Python-"
+#~ "Betreuer behalten sich deshalb vor, das marshal-Format bei Bedarf in "
+#~ "nicht rückwärtskompatibler Weise zu ändern. Das Format von Code-Objekten "
+#~ "ist zwischen Python-Versionen nicht kompatibel, selbst wenn die "
+#~ "Formatversion dieselbe ist. Ein Code-Objekt in der falschen Python-"
+#~ "Version zu deserialisieren hat undefiniertes Verhalten. Willst du Python-"
+#~ "Objekte serialisieren und deserialisieren, verwende stattdessen das "
+#~ "Modul :mod:`pickle` -- die Geschwindigkeit ist vergleichbar, "
+#~ "Versionsunabhängigkeit ist zugesichert, und pickle unterstützt deutlich "
+#~ "mehr Objekttypen als marshal."
