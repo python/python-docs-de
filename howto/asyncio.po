@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 03:05+0000\n"
+"POT-Creation-Date: 2026-12-28 03:05+0000\n"
 "PO-Revision-Date: 2026-12-17 21:49+0100\n"
 "Last-Translator: Swen Bachmann\n"
 "Language-Team: German (https://github.com/python/python-docs-de)\n"
@@ -971,13 +971,15 @@ msgstr ""
 "Kontextmanager aufräumen können."
 
 #: ../../howto/asyncio.rst:461
+#, fuzzy
 msgid ""
 "Since the exception is raised at an ``await``, a task can only be cancelled "
 "where it is suspended, and the code between two suspensions is never "
 "interrupted by cancellation. After cleaning up, a coroutine should re-"
 "raise :exc:`asyncio.CancelledError` instead of suppressing it. High-level "
 "APIs such as :func:`asyncio.timeout` and :class:`asyncio.TaskGroup` rely on "
-"it for proper cancellation of tasks."
+"it for proper cancellation of tasks. See :ref:`asyncio-cancellation` for how "
+"to handle cancellation in applications."
 msgstr ""
 "Da die Ausnahme an einem ``await`` ausgelöst wird, kann eine Task nur dort "
 "abgebrochen werden, wo sie angehalten ist, und der Code zwischen zwei "
@@ -987,11 +989,11 @@ msgstr ""
 "und :class:`asyncio.TaskGroup` sind für den korrekten Abbruch von Tasks "
 "darauf angewiesen."
 
-#: ../../howto/asyncio.rst:470
+#: ../../howto/asyncio.rst:472
 msgid "Implementing ``asyncio.sleep``"
 msgstr "``asyncio.sleep`` implementieren"
 
-#: ../../howto/asyncio.rst:472
+#: ../../howto/asyncio.rst:474
 msgid ""
 "All the operations which wait in asyncio work in the same way: create a "
 "future, arrange for its result to be set later and await on it. For "
@@ -1001,7 +1003,7 @@ msgstr ""
 "Future erzeugen, dafür sorgen, dass sein Ergebnis später gesetzt wird, und "
 "darauf warten. Beim Schlafen wird das Ergebnis von einem Timer gesetzt::"
 
-#: ../../howto/asyncio.rst:476
+#: ../../howto/asyncio.rst:478
 msgid ""
 "import asyncio\n"
 "import time\n"
@@ -1055,7 +1057,7 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../howto/asyncio.rst:502
+#: ../../howto/asyncio.rst:504
 msgid ""
 "tick\n"
 "tick\n"
@@ -1069,7 +1071,7 @@ msgstr ""
 "tick\n"
 "slept for 3.5 seconds"
 
-#: ../../howto/asyncio.rst:510
+#: ../../howto/asyncio.rst:512
 msgid ""
 "The ticker task keeps running while ``main()`` is sleeping, as ``sleep`` "
 "only suspends the task which awaits on it. Between the ticks the program "
@@ -1085,7 +1087,7 @@ msgstr ""
 "die schlafende Task abgebrochen wird, und genau das passiert am Ende mit der "
 "Ticker-Task. :func:`asyncio.sleep` ist genauso implementiert."
 
-#: ../../howto/asyncio.rst:517
+#: ../../howto/asyncio.rst:519
 msgid ""
 "Sleeping should not be implemented as a loop which checks the current time "
 "and yields to the event loop until the delay has elapsed. Such a loop is a "
@@ -1100,7 +1102,7 @@ msgstr ""
 "Ereignisschleife nie blockiert und ein CPU-Kern während der gesamten "
 "Schlafdauer zu 100 % ausgelastet ist."
 
-#: ../../howto/asyncio.rst:523
+#: ../../howto/asyncio.rst:525
 msgid ""
 "Note that the timer is not guaranteed to fire exactly after the delay. The "
 "callback is executed in the first iteration of the event loop after the "
@@ -1112,11 +1114,11 @@ msgstr ""
 "Ereignisschleife nach Fälligkeit des Timers ausgeführt. Blockiert zu diesem "
 "Zeitpunkt eine andere Task die Ereignisschleife, dauert das Schlafen länger."
 
-#: ../../howto/asyncio.rst:530
+#: ../../howto/asyncio.rst:532
 msgid "Waiting for I/O"
 msgstr "Auf I/O warten"
 
-#: ../../howto/asyncio.rst:532
+#: ../../howto/asyncio.rst:534
 msgid ""
 "Waiting for I/O works in the same way, except that the result of the future "
 "is set when a socket becomes ready. :meth:`loop.add_reader` registers a "
@@ -1128,7 +1130,7 @@ msgstr ""
 "registriert einen Callback, den die Ereignisschleife aufruft, wenn auf dem "
 "Socket Daten zum Lesen verfügbar sind::"
 
-#: ../../howto/asyncio.rst:537
+#: ../../howto/asyncio.rst:539
 msgid ""
 "import asyncio\n"
 "import socket\n"
@@ -1180,7 +1182,7 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../howto/asyncio.rst:562
+#: ../../howto/asyncio.rst:564
 msgid ""
 "waiting for data...\n"
 "b'ping'"
@@ -1188,7 +1190,7 @@ msgstr ""
 "waiting for data...\n"
 "b'ping'"
 
-#: ../../howto/asyncio.rst:567
+#: ../../howto/asyncio.rst:569
 msgid ""
 "The socket is non-blocking and ``sock.recv`` is called only after the "
 "operating system has reported that data is available, so the thread is never "
@@ -1198,7 +1200,7 @@ msgstr ""
 "nachdem das Betriebssystem gemeldet hat, dass Daten verfügbar sind. Der "
 "Thread blockiert also nie am Socket."
 
-#: ../../howto/asyncio.rst:571
+#: ../../howto/asyncio.rst:573
 msgid ""
 "This example requires an event loop based on :mod:`selectors`, which is the "
 "default on all platforms except Windows. Applications should "
@@ -1212,11 +1214,11 @@ msgstr ""
 "höheren :ref:`Streams <asyncio-streams>` verwenden, die auf allen "
 "Plattformen funktionieren und nach demselben Prinzip implementiert sind."
 
-#: ../../howto/asyncio.rst:579
+#: ../../howto/asyncio.rst:581
 msgid "Blocking the event loop"
 msgstr "Die Ereignisschleife blockieren"
 
-#: ../../howto/asyncio.rst:581
+#: ../../howto/asyncio.rst:583
 msgid ""
 "Since the event loop is a cooperative scheduler, a task which does not "
 "suspend blocks the event loop. While it is running, no other tasks are "
@@ -1226,7 +1228,7 @@ msgstr ""
 "die sich nicht anhält, die Ereignisschleife. Während sie läuft, werden keine "
 "anderen Tasks ausgeführt, keine Timer ausgelöst und kein I/O verarbeitet."
 
-#: ../../howto/asyncio.rst:585
+#: ../../howto/asyncio.rst:587
 msgid ""
 "In the following program a heartbeat should be printed every second, but it "
 "is delayed by a blocking call to :func:`time.sleep`::"
@@ -1235,7 +1237,7 @@ msgstr ""
 "er wird aber durch einen blockierenden Aufruf von :func:`time.sleep` "
 "verzögert::"
 
-#: ../../howto/asyncio.rst:588
+#: ../../howto/asyncio.rst:590
 msgid ""
 "import asyncio\n"
 "import time\n"
@@ -1275,7 +1277,7 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../howto/asyncio.rst:607
+#: ../../howto/asyncio.rst:609
 msgid ""
 "19:17:47 heartbeat\n"
 "19:17:48 heartbeat\n"
@@ -1293,7 +1295,7 @@ msgstr ""
 "19:17:52 heartbeat\n"
 "19:17:53 heartbeat"
 
-#: ../../howto/asyncio.rst:617
+#: ../../howto/asyncio.rst:619
 msgid ""
 "No heartbeat was printed for three seconds. The same happens with any call "
 "which takes long to return, such as blocking network or file I/O, a blocking "
@@ -1304,7 +1306,7 @@ msgstr ""
 "Netzwerk- oder Datei-I/O, ein blockierender Datenbanktreiber oder eine CPU-"
 "gebundene Berechnung."
 
-#: ../../howto/asyncio.rst:621
+#: ../../howto/asyncio.rst:623
 msgid ""
 "If an asynchronous version of the operation is available, it should be used "
 "instead. Otherwise the blocking call can be offloaded to a separate thread "
@@ -1318,15 +1320,15 @@ msgstr ""
 "ein Awaitable zurück, sodass die aufrufende Task angehalten wird, während "
 "der Aufruf läuft. Wird die Zeile ``time.sleep(3)`` ersetzt durch"
 
-#: ../../howto/asyncio.rst:629
+#: ../../howto/asyncio.rst:631
 msgid "await asyncio.to_thread(time.sleep, 3)"
 msgstr "await asyncio.to_thread(time.sleep, 3)"
 
-#: ../../howto/asyncio.rst:631
+#: ../../howto/asyncio.rst:633
 msgid "keeps the heartbeat running:"
 msgstr "läuft der Herzschlag weiter:"
 
-#: ../../howto/asyncio.rst:633
+#: ../../howto/asyncio.rst:635
 msgid ""
 "19:17:54 heartbeat\n"
 "19:17:55 heartbeat\n"
@@ -1350,7 +1352,7 @@ msgstr ""
 "19:18:00 heartbeat\n"
 "19:18:01 heartbeat"
 
-#: ../../howto/asyncio.rst:646
+#: ../../howto/asyncio.rst:648
 msgid ""
 "The :ref:`debug mode <asyncio-debug-mode>` of asyncio can be used to find "
 "such blocking calls. When it is enabled, for example using "
@@ -1362,11 +1364,11 @@ msgstr ""
 "``asyncio.run(main(), debug=True)``, werden Callbacks und Task-Schritte "
 "protokolliert, die länger als 100 Millisekunden dauern."
 
-#: ../../howto/asyncio.rst:653
+#: ../../howto/asyncio.rst:655
 msgid "Event loops and threads"
 msgstr "Ereignisschleifen und Threads"
 
-#: ../../howto/asyncio.rst:655
+#: ../../howto/asyncio.rst:657
 msgid ""
 "Since each thread can only run one event loop at a time, asyncio internally "
 "does book-keeping for each thread running an event loop and primarily stores "
@@ -1376,7 +1378,7 @@ msgstr ""
 "asyncio intern für jeden Thread mit laufender Ereignisschleife Buch und "
 "speichert hauptsächlich drei wichtige Zustandsteile:"
 
-#: ../../howto/asyncio.rst:659
+#: ../../howto/asyncio.rst:661
 msgid ""
 "**Current loop**: When a thread starts running an event loop, it sets its "
 "current loop to the instance of the running event loop. Once the event loop "
@@ -1391,7 +1393,7 @@ msgstr ""
 "Callbacks der laufenden Ereignisschleife zuzuordnen. Auf die aktuelle "
 "Schleife kann mit :func:`asyncio.get_running_loop` zugegriffen werden."
 
-#: ../../howto/asyncio.rst:666
+#: ../../howto/asyncio.rst:668
 msgid ""
 "**Tasks**: When a task is created, it is added to the set of tasks of the "
 "current event loop, and once the task is completed, it is removed from the "
@@ -1404,7 +1406,7 @@ msgstr ""
 "unabhängig verwalten. Auf die Menge der Tasks kann "
 "mit :func:`asyncio.all_tasks` zugegriffen werden."
 
-#: ../../howto/asyncio.rst:672
+#: ../../howto/asyncio.rst:674
 msgid ""
 "**Current task**: When a task starts executing, it is set as the current "
 "task for the event loop, and once the task completes or suspends by awaiting "
@@ -1421,7 +1423,7 @@ msgstr ""
 "die aktuelle Task angewiesen. Auf die aktuelle Task kann "
 "mit :func:`asyncio.current_task` zugegriffen werden."
 
-#: ../../howto/asyncio.rst:680
+#: ../../howto/asyncio.rst:682
 msgid ""
 "Multiple threads can each run their own event loop, and each thread only "
 "sees its own state::"
@@ -1429,7 +1431,7 @@ msgstr ""
 "Mehrere Threads können jeweils ihre eigene Ereignisschleife ausführen, und "
 "jeder Thread sieht nur seinen eigenen Zustand::"
 
-#: ../../howto/asyncio.rst:683
+#: ../../howto/asyncio.rst:685
 msgid ""
 "import asyncio\n"
 "import threading\n"
@@ -1467,7 +1469,7 @@ msgstr ""
 "for thread in threads:\n"
 "    thread.join()"
 
-#: ../../howto/asyncio.rst:701
+#: ../../howto/asyncio.rst:703
 msgid ""
 "Thread-1 (run): 1 task in this event loop\n"
 "Thread-3 (run): 1 task in this event loop\n"
@@ -1477,7 +1479,7 @@ msgstr ""
 "Thread-3 (run): 1 task in this event loop\n"
 "Thread-2 (run): 1 task in this event loop"
 
-#: ../../howto/asyncio.rst:707
+#: ../../howto/asyncio.rst:709
 msgid ""
 "An event loop and its futures and tasks are not thread-safe and should only "
 "be used from the thread running the event loop. To schedule a callback or a "
@@ -1494,7 +1496,7 @@ msgstr ""
 "und :func:`asyncio.run_coroutine_threadsafe` verwendet werden, die die "
 "Ereignisschleife auch aufwecken, wenn sie blockiert auf I/O wartet."
 
-#: ../../howto/asyncio.rst:714
+#: ../../howto/asyncio.rst:716
 msgid ""
 "Since all the tasks of an event loop run in a single thread, CPU-bound "
 "tasks, which would otherwise block the event loop, are typically offloaded "
@@ -1512,7 +1514,7 @@ msgstr ""
 "Auslagern weiterhin um den GIL. Der GIL verhindert außerdem, dass mehrere "
 "Ereignisschleifen in verschiedenen Threads parallel ausgeführt werden."
 
-#: ../../howto/asyncio.rst:722
+#: ../../howto/asyncio.rst:724
 msgid ""
 "The :term:`free-threaded build` of CPython removes the GIL, allowing "
 "multiple threads to execute in parallel. This means that the offloaded tasks "
@@ -1527,11 +1529,11 @@ msgstr ""
 "wodurch asyncio-Anwendungen über mehrere CPU-Kerne skalieren können. Weitere "
 "Einzelheiten siehe :ref:`asyncio-threading`."
 
-#: ../../howto/asyncio.rst:731
+#: ../../howto/asyncio.rst:733
 msgid "Summary"
 msgstr "Zusammenfassung"
 
-#: ../../howto/asyncio.rst:733
+#: ../../howto/asyncio.rst:735
 msgid ""
 "In this document, we explored how asyncio works internally. The event loop "
 "is a scheduler which executes the callbacks in its ready queue, and waits "
@@ -1549,7 +1551,7 @@ msgstr ""
 "und das Warten auf andere Tasks sind alle mit diesem Mechanismus "
 "implementiert."
 
-#: ../../howto/asyncio.rst:741
+#: ../../howto/asyncio.rst:743
 msgid ""
 "Since the scheduling is cooperative, blocking calls and CPU-bound work "
 "should be offloaded to separate threads so that the event loop can keep "
