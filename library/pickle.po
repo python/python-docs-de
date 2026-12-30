@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-22 12:07+0200\n"
+"POT-Creation-Date: 2026-12-28 03:05+0000\n"
 "PO-Revision-Date: 2025-09-16 00:01+0000\n"
 "Last-Translator: python-doc bot, 2025\n"
 "Language-Team: German (https://app.transifex.com/python-doc/teams/5390/de/)\n"
@@ -57,191 +57,187 @@ msgstr ""
 "du vertraust."
 
 #: ../../library/pickle.rst:32
+#, fuzzy
 msgid ""
 "It is possible to construct malicious pickle data which will **execute "
-"arbitrary code during unpickling**. Never unpickle data that could have come "
-"from an untrusted source, or that could have been tampered with."
+"arbitrary code during unpickling**.  For more detail, read "
+"the :ref:`security considerations <pickle-security>`."
 msgstr ""
 "Es ist möglich, bösartige Pickle-Daten zu konstruieren, die **beim "
 "Unpickling beliebigen Code ausführen**. Deserialisiere niemals Daten, die "
 "aus einer nicht vertrauenswürdigen Quelle stammen könnten oder die "
 "manipuliert worden sein könnten."
 
-#: ../../library/pickle.rst:36
+#: ../../library/pickle.rst:41
+#, fuzzy
+msgid "The pickle protocol"
+msgstr "persistent_id (pickle protocol)"
+
+#: ../../library/pickle.rst:46
 msgid ""
-"Consider signing data with :mod:`hmac` if you need to ensure that it has not "
-"been tampered with."
+"The \"pickle protocol\" is a versioned data format for encoding Python "
+"objects. The format is Python-specific: non-Python programs are not "
+"guaranteed to be able to reconstruct pickled Python objects."
 msgstr ""
-"Erwäge, Daten mit :mod:`hmac` zu signieren, wenn du sicherstellen musst, "
-"dass sie nicht manipuliert wurden."
 
-#: ../../library/pickle.rst:39
-msgid ""
-"Safer serialization formats such as :mod:`json` may be more appropriate if "
-"you are processing untrusted data. See :ref:`comparison-with-json`."
-msgstr ""
-"Sicherere Serialisierungsformate wie :mod:`json` sind möglicherweise besser "
-"geeignet, wenn du nicht vertrauenswürdige Daten verarbeitest. "
-"Siehe :ref:`comparison-with-json`."
-
-#: ../../library/pickle.rst:44
-msgid "Relationship to other Python modules"
-msgstr "Beziehung zu anderen Python-Modulen"
-
-#: ../../library/pickle.rst:47
-msgid "Comparison with ``marshal``"
-msgstr "Vergleich mit ``marshal``"
-
-#: ../../library/pickle.rst:49
-msgid ""
-"Python has a more primitive serialization module called :mod:`marshal`, but "
-"in general :mod:`!pickle` should always be the preferred way to serialize "
-"Python objects.  :mod:`marshal` exists primarily to support "
-"Python's :file:`.pyc` files."
-msgstr ""
-"Python hat ein primitiveres Serialisierungsmodul namens :mod:`marshal`, aber "
-"im Allgemeinen sollte :mod:`!pickle` immer der bevorzugte Weg sein, Python-"
-"Objekte zu serialisieren. :mod:`marshal` existiert hauptsächlich, um "
-"die :file:`.pyc`-Dateien von Python zu unterstützen."
-
-#: ../../library/pickle.rst:54
-msgid ""
-"The :mod:`!pickle` module differs from :mod:`marshal` in several significant "
-"ways:"
-msgstr ""
-"Das Modul :mod:`!pickle` unterscheidet sich in mehreren wesentlichen Punkten "
-"von :mod:`marshal`:"
-
-#: ../../library/pickle.rst:56
-msgid ""
-":mod:`marshal` cannot be used to serialize user-defined classes and their "
-"instances.  :mod:`!pickle` can save and restore class instances "
-"transparently, however the class definition must be importable and live in "
-"the same module as when the object was pickled."
-msgstr ""
-":mod:`marshal` kann nicht verwendet werden, um benutzerdefinierte Klassen "
-"und ihre Instanzen zu serialisieren. :mod:`!pickle` kann Klasseninstanzen "
-"dagegen transparent speichern und wiederherstellen, aber die "
-"Klassendefinition muss importierbar sein und im selben Modul liegen wie beim "
-"Serialisieren des Objekts."
-
-#: ../../library/pickle.rst:61
-msgid ""
-"The :mod:`marshal` serialization format is not guaranteed to be portable "
-"across Python versions.  Because its primary job in life is to "
-"support :file:`.pyc` files, the Python implementers reserve the right to "
-"change the serialization format in non-backwards compatible ways should the "
-"need arise. The :mod:`!pickle` serialization format is guaranteed to be "
-"backwards compatible across Python releases provided a compatible pickle "
-"protocol is chosen and pickling and unpickling code deals with Python 2 to "
-"Python 3 type differences if your data is crossing that unique breaking "
-"change language boundary."
-msgstr ""
-"Das Serialisierungsformat von :mod:`marshal` ist nicht garantiert zwischen "
-"Python-Versionen portabel. Weil seine Hauptaufgabe darin "
-"besteht, :file:`.pyc`-Dateien zu unterstützen, behalten sich die Python-"
-"Entwickler das Recht vor, das Serialisierungsformat bei Bedarf auf nicht "
-"abwärtskompatible Weise zu ändern. Das Serialisierungsformat von :mod:`!"
-"pickle` ist über Python-Versionen hinweg garantiert abwärtskompatibel, "
-"vorausgesetzt, es wird ein kompatibles Pickle-Protokoll gewählt und der Code "
-"zum Serialisieren und Deserialisieren berücksichtigt die Typunterschiede "
-"zwischen Python 2 und Python 3, falls deine Daten diese einzigartige, "
-"inkompatible Sprachgrenze überschreiten."
-
-#: ../../library/pickle.rst:74
-msgid "Comparison with ``json``"
-msgstr "Vergleich mit ``json``"
-
-#: ../../library/pickle.rst:76
-msgid ""
-"There are fundamental differences between the pickle protocols and `JSON "
-"(JavaScript Object Notation) <https://json.org>`_:"
-msgstr ""
-"Es gibt grundlegende Unterschiede zwischen den Pickle-Protokollen und `JSON "
-"(JavaScript Object Notation) <https://json.org>`_:"
-
-#: ../../library/pickle.rst:79
-msgid ""
-"JSON is a text serialization format (it outputs unicode text, although most "
-"of the time it is then encoded to ``utf-8``), while pickle is a binary "
-"serialization format;"
-msgstr ""
-"JSON ist ein Text-Serialisierungsformat (es gibt Unicode-Text aus, der meist "
-"anschließend nach ``utf-8`` kodiert wird), während Pickle ein binäres "
-"Serialisierungsformat ist."
-
-#: ../../library/pickle.rst:83
-msgid "JSON is human-readable, while pickle is not;"
-msgstr "JSON ist für Menschen lesbar, Pickle nicht."
-
-#: ../../library/pickle.rst:85
-msgid ""
-"JSON is interoperable and widely used outside of the Python ecosystem, while "
-"pickle is Python-specific;"
-msgstr ""
-"JSON ist interoperabel und wird außerhalb des Python-Ökosystems weit "
-"verbreitet verwendet, Pickle ist Python-spezifisch."
-
-#: ../../library/pickle.rst:88
-msgid ""
-"JSON, by default, can only represent a subset of the Python built-in types, "
-"and no custom classes; pickle can represent an extremely large number of "
-"Python types (many of them automatically, by clever usage of Python's "
-"introspection facilities; complex cases can be tackled by "
-"implementing :ref:`specific object APIs <pickle-inst>`);"
-msgstr ""
-"JSON kann standardmäßig nur eine Teilmenge der integrierten Python-Typen "
-"darstellen und keine eigenen Klassen. Pickle kann eine extrem große Anzahl "
-"von Python-Typen darstellen (viele davon automatisch durch geschickte "
-"Nutzung der Introspektionsfunktionen von Python, und komplexe Fälle lassen "
-"sich durch die Implementierung :ref:`spezifischer Objekt-APIs <pickle-inst>` "
-"lösen)."
-
-#: ../../library/pickle.rst:94
-msgid ""
-"Unlike pickle, deserializing untrusted JSON does not in itself create an "
-"arbitrary code execution vulnerability."
-msgstr ""
-"Anders als bei Pickle erzeugt das Deserialisieren nicht vertrauenswürdiger "
-"JSON-Daten für sich genommen keine Schwachstelle zur Ausführung beliebigen "
-"Codes."
-
-#: ../../library/pickle.rst:98
-msgid ""
-"The :mod:`json` module: a standard library module allowing JSON "
-"serialization and deserialization."
-msgstr ""
-"Das Modul :mod:`json`: ein Modul der Standardbibliothek, das JSON-"
-"Serialisierung und -Deserialisierung erlaubt."
-
-#: ../../library/pickle.rst:105
-msgid "Data stream format"
-msgstr "Format des Datenstroms"
-
-#: ../../library/pickle.rst:110
-msgid ""
-"The data format used by :mod:`!pickle` is Python-specific.  This has the "
-"advantage that there are no restrictions imposed by external standards such "
-"as JSON (which can't represent pointer sharing); however it means that non-"
-"Python programs may not be able to reconstruct pickled Python objects."
-msgstr ""
-"Das von :mod:`!pickle` verwendete Datenformat ist Python-spezifisch. Das hat "
-"den Vorteil, dass keine Einschränkungen durch externe Standards wie JSON "
-"bestehen (das gemeinsame Zeiger nicht darstellen kann). Es bedeutet aber, "
-"dass Nicht-Python-Programme serialisierte Python-Objekte möglicherweise "
-"nicht rekonstruieren können."
-
-#: ../../library/pickle.rst:115
+#: ../../library/pickle.rst:50
+#, fuzzy
 msgid ""
 "By default, the :mod:`!pickle` data format uses a relatively compact binary "
-"representation.  If you need optimal size characteristics, you can "
-"efficiently :doc:`compress <archiving>` pickled data."
+"representation.  If you need optimal size characteristics, you "
+"can :doc:`compress <archiving>` pickled data."
 msgstr ""
 "Standardmäßig verwendet das Datenformat von :mod:`!pickle` eine relativ "
 "kompakte binäre Darstellung. Wenn du optimale Größeneigenschaften brauchst, "
 "kannst du serialisierte Daten effizient :doc:`komprimieren <archiving>`."
 
-#: ../../library/pickle.rst:119
+#: ../../library/pickle.rst:54
+#, fuzzy
+msgid ""
+"There are six different protocols which can be used for pickling. The higher "
+"the protocol used, the more recent the version of Python needed to read the "
+"pickle produced."
+msgstr ""
+"Derzeit gibt es 6 verschiedene Protokolle, die zum Serialisieren verwendet "
+"werden können. Je höher das verwendete Protokoll, desto neuer die Python-"
+"Version, die zum Lesen des erzeugten Pickles nötig ist."
+
+#: ../../library/pickle.rst:61
+#, fuzzy
+msgid "Protocol"
+msgstr "Protokoll"
+
+#: ../../library/pickle.rst:62
+msgid "Added in"
+msgstr ""
+
+#: ../../library/pickle.rst:63
+msgid "Default since"
+msgstr ""
+
+#: ../../library/pickle.rst:64
+msgid "Version 0"
+msgstr ""
+
+#: ../../library/pickle.rst:65 ../../library/pickle.rst:66
+msgid "Python 1.2"
+msgstr ""
+
+#: ../../library/pickle.rst:67
+msgid "Version 1"
+msgstr ""
+
+#: ../../library/pickle.rst:68
+msgid "Python 1.5"
+msgstr ""
+
+#: ../../library/pickle.rst:69 ../../library/pickle.rst:72
+msgid "(never)"
+msgstr ""
+
+#: ../../library/pickle.rst:70
+msgid "Version 2"
+msgstr ""
+
+#: ../../library/pickle.rst:71
+msgid "Python 2.3"
+msgstr ""
+
+#: ../../library/pickle.rst:73
+msgid "Version 3"
+msgstr ""
+
+#: ../../library/pickle.rst:74 ../../library/pickle.rst:75
+msgid "Python 3.0"
+msgstr ""
+
+#: ../../library/pickle.rst:76
+msgid "Version 4"
+msgstr ""
+
+#: ../../library/pickle.rst:77
+msgid "Python 3.4"
+msgstr ""
+
+#: ../../library/pickle.rst:78 ../../library/pickle.rst:80
+msgid "Python 3.8"
+msgstr ""
+
+#: ../../library/pickle.rst:79
+msgid "Version 5"
+msgstr ""
+
+#: ../../library/pickle.rst:81
+msgid "Python 3.14"
+msgstr ""
+
+#: ../../library/pickle.rst:83
+msgid ""
+"For more detail, refer to the :ref:`history of the protocol <pickle-"
+"history>`."
+msgstr ""
+
+#: ../../library/pickle.rst:85
+msgid ""
+"In order to get the best performance and most up-to-date features, users "
+"of :mod:`!pickle` should choose the latest version of the protocol that they "
+"can, based on their compatibility requirements."
+msgstr ""
+
+#: ../../library/pickle.rst:91
+msgid "Pickle structure and opcodes"
+msgstr ""
+
+#: ../../library/pickle.rst:93
+msgid ""
+"A pickled object is a program.  When executed by a Python interpreter, the "
+"process we call \"unpickling\", that program builds a Python object which is "
+"the same as the original."
+msgstr ""
+
+#: ../../library/pickle.rst:97
+msgid ""
+"Pickled data consists of a series of opcodes, instructions for the "
+"unpickler, and their arguments.  An opcode is a single character in the data "
+"stream, and some opcodes consume an argument which immediately follows the "
+"opcode."
+msgstr ""
+
+#: ../../library/pickle.rst:101
+msgid ""
+"For example, the following pickle call prints the encoding of the integer "
+"``2``::"
+msgstr ""
+
+#: ../../library/pickle.rst:103
+msgid ""
+">>> import pickle\n"
+">>> pickle.dumps(2)\n"
+"b'\\x80\\x05K\\x02.'"
+msgstr ""
+
+#: ../../library/pickle.rst:107
+msgid "This data stream contains three instructions:"
+msgstr ""
+
+#: ../../library/pickle.rst:109
+msgid ""
+"\\x80 PROTO      5\n"
+"K    BININT1    2\n"
+".    STOP"
+msgstr ""
+
+#: ../../library/pickle.rst:115
+msgid ""
+"The first instruction declares the protocol version, 5; the second one "
+"creates a small integer, 2; and the final instruction stops execution.  All "
+"pickle encoding is expressed in terms of opcodes.  Several dedicated codes, "
+"called \"extension codes\", allow users to customize unpickling by referring "
+"to a registry of objects and classes.  See :mod:`copyreg` for the interface "
+"to the extension registry."
+msgstr ""
+
+#: ../../library/pickle.rst:122
 msgid ""
 "The module :mod:`pickletools` contains tools for analyzing data streams "
 "generated by :mod:`!pickle`.  :mod:`pickletools` source code has extensive "
@@ -252,109 +248,166 @@ msgstr ""
 "ausführliche Kommentare zu den Opcodes, die von den Pickle-Protokollen "
 "verwendet werden."
 
-#: ../../library/pickle.rst:123
-msgid ""
-"There are currently 6 different protocols which can be used for pickling. "
-"The higher the protocol used, the more recent the version of Python needed "
-"to read the pickle produced."
-msgstr ""
-"Derzeit gibt es 6 verschiedene Protokolle, die zum Serialisieren verwendet "
-"werden können. Je höher das verwendete Protokoll, desto neuer die Python-"
-"Version, die zum Lesen des erzeugten Pickles nötig ist."
-
-#: ../../library/pickle.rst:127
-msgid ""
-"Protocol version 0 is the original \"human-readable\" protocol and is "
-"backwards compatible with earlier versions of Python."
-msgstr ""
-"Protokollversion 0 ist das ursprüngliche „menschenlesbare“ Protokoll und mit "
-"früheren Python-Versionen abwärtskompatibel."
-
 #: ../../library/pickle.rst:130
-msgid ""
-"Protocol version 1 is an old binary format which is also compatible with "
-"earlier versions of Python."
-msgstr ""
-"Protokollversion 1 ist ein altes binäres Format, das ebenfalls mit früheren "
-"Python-Versionen kompatibel ist."
+msgid "What can be pickled and unpickled?"
+msgstr "Was lässt sich serialisieren und deserialisieren?"
 
-#: ../../library/pickle.rst:133
-msgid ""
-"Protocol version 2 was introduced in Python 2.3.  It provides much more "
-"efficient pickling of :term:`new-style classes <new-style class>`.  Refer "
-"to :pep:`307` for information about improvements brought by protocol 2."
+#: ../../library/pickle.rst:132
+msgid ":mod:`!pickle` supports all of the builtin types by default, including:"
 msgstr ""
-"Protokollversion 2 wurde in Python 2.3 eingeführt. Sie ermöglicht ein "
-"deutlich effizienteres Serialisieren von :term:`New-Style-Klassen <new-style "
-"class>`. Informationen zu den Verbesserungen von Protokoll 2 finden sich "
-"in :pep:`307`."
+
+#: ../../library/pickle.rst:134
+#, fuzzy
+msgid ""
+"built-in constants (``None``, ``True``, ``False``, ``Ellipsis``, "
+"and :data:`NotImplemented`)"
+msgstr ""
+"integrierte Konstanten (``None``, ``True``, ``False``, ``Ellipsis`` "
+"und :data:`NotImplemented`),"
 
 #: ../../library/pickle.rst:137
-msgid ""
-"Protocol version 3 was added in Python 3.0.  It has explicit support "
-"for :class:`bytes` objects and cannot be unpickled by Python 2.x.  This was "
-"the default protocol in Python 3.0--3.7."
-msgstr ""
-"Protokollversion 3 wurde in Python 3.0 hinzugefügt. Sie "
-"unterstützt :class:`bytes`-Objekte ausdrücklich und kann von Python 2.x "
-"nicht deserialisiert werden. Dies war das Standardprotokoll in Python "
-"3.0--3.7."
+#, fuzzy
+msgid "integers, floating-point numbers, complex numbers"
+msgstr "ganze Zahlen, Fließkommazahlen, komplexe Zahlen,"
+
+#: ../../library/pickle.rst:139
+#, fuzzy
+msgid "strings, bytes, bytearrays"
+msgstr "Zeichenketten, Bytes, Bytearrays,"
 
 #: ../../library/pickle.rst:141
-msgid ""
-"Protocol version 4 was added in Python 3.4.  It adds support for very large "
-"objects, pickling more kinds of objects, and some data format "
-"optimizations.  This was the default protocol in Python 3.8--3.13. Refer "
-"to :pep:`3154` for information about improvements brought by protocol 4."
+#, fuzzy
+msgid "tuples, lists, sets, and dictionaries containing only picklable objects"
 msgstr ""
-"Protokollversion 4 wurde in Python 3.4 hinzugefügt. Sie bringt Unterstützung "
-"für sehr große Objekte, das Serialisieren weiterer Objektarten und einige "
-"Optimierungen des Datenformats. Dies war das Standardprotokoll in Python "
-"3.8--3.13. Informationen zu den Verbesserungen von Protokoll 4 finden sich "
-"in :pep:`3154`."
+"Tupel, Listen, Mengen und Dictionarys, die nur serialisierbare Objekte "
+"enthalten,"
 
-#: ../../library/pickle.rst:147
+#: ../../library/pickle.rst:143
+#, fuzzy
 msgid ""
-"Protocol version 5 was added in Python 3.8.  It adds support for out-of-band "
-"data and speedup for in-band data.  It is the default protocol starting with "
-"Python 3.14.  Refer to :pep:`574` for information about improvements brought "
-"by protocol 5."
+"functions (built-in and user-defined) accessible from the top level of a "
+"module (but only those using :keyword:`def`, not :keyword:`lambda`)"
 msgstr ""
-"Protokollversion 5 wurde in Python 3.8 hinzugefügt. Sie bringt Unterstützung "
-"für Out-of-Band-Daten und eine Beschleunigung für In-Band-Daten. Sie ist "
-"seit Python 3.14 das Standardprotokoll. Informationen zu den Verbesserungen "
-"von Protokoll 5 finden sich in :pep:`574`."
+"Funktionen (integrierte und benutzerdefinierte), die von der obersten Ebene "
+"eines Moduls aus erreichbar sind (mit :keyword:`def`, "
+"nicht :keyword:`lambda`),"
+
+#: ../../library/pickle.rst:146
+#, fuzzy
+msgid "classes accessible from the top level of a module"
+msgstr "Klassen, die von der obersten Ebene eines Moduls aus erreichbar sind,"
+
+#: ../../library/pickle.rst:148
+msgid "Additionally, :mod:`!pickle` handles:"
+msgstr ""
+
+#: ../../library/pickle.rst:150
+#, fuzzy
+msgid ""
+"instances of classes which define the requisite hooks (see "
+"section :ref:`pickle-inst` for details)"
+msgstr ""
+"Instanzen solcher Klassen, für die das Ergebnis des Aufrufs "
+"von :meth:`~object.__getstate__` serialisierbar ist (Einzelheiten siehe "
+"Abschnitt :ref:`pickle-inst`)."
 
 #: ../../library/pickle.rst:153
 msgid ""
-"Serialization is a more primitive notion than persistence; although :mod:`!"
-"pickle` reads and writes file objects, it does not handle the issue of "
-"naming persistent objects, nor the (even more complicated) issue of "
-"concurrent access to persistent objects.  The :mod:`!pickle` module can "
-"transform a complex object into a byte stream and it can transform the byte "
-"stream into an object with the same internal structure.  Perhaps the most "
-"obvious thing to do with these byte streams is to write them onto a file, "
-"but it is also conceivable to send them across a network or store them in a "
-"database.  The :mod:`shelve` module provides a simple interface to pickle "
-"and unpickle objects on DBM-style database files."
+"weak references and the weak containers from the :mod:`weakref` module, "
+"provided that the weakly referenced objects are strongly referenced "
+"elsewhere in the same pickle (see :class:`weakref.ref`)"
 msgstr ""
-"Serialisierung ist ein primitiverer Begriff als Persistenz. Obwohl :mod:`!"
-"pickle` Dateiobjekte liest und schreibt, kümmert es sich weder um die "
-"Benennung persistenter Objekte noch um das (noch kompliziertere) Problem des "
-"gleichzeitigen Zugriffs auf persistente Objekte. Das Modul :mod:`!pickle` "
-"kann ein komplexes Objekt in einen Bytestrom umwandeln und den Bytestrom in "
-"ein Objekt mit derselben inneren Struktur zurückverwandeln. Am "
-"naheliegendsten ist es vielleicht, diese Bytesströme in eine Datei zu "
-"schreiben, aber es ist auch denkbar, sie über ein Netzwerk zu senden oder in "
-"einer Datenbank zu speichern. Das Modul :mod:`shelve` bietet eine einfache "
-"Schnittstelle zum Serialisieren und Deserialisieren von Objekten in "
-"Datenbankdateien im DBM-Stil."
+
+#: ../../library/pickle.rst:157
+#, fuzzy
+msgid ""
+"Note that functions and classes are pickled by fully :term:`qualified name`, "
+"not by value. [#]_  This means that only the function or class name is "
+"pickled, along with the name of the containing module and classes.  The "
+"defining module must be importable in the unpickling environment, and the "
+"module must contain the named object. [#]_"
+msgstr ""
+"Beachte, dass Funktionen (integrierte und benutzerdefinierte) über ihren "
+"vollständig :term:`qualifizierten Namen <qualified name>` serialisiert "
+"werden, nicht über ihren Wert. [#]_ Das bedeutet, dass nur der Funktionsname "
+"serialisiert wird, zusammen mit dem Namen des enthaltenden Moduls und der "
+"enthaltenden Klassen. Weder der Code der Funktion noch irgendwelche ihrer "
+"Funktionsattribute werden serialisiert. Das definierende Modul muss also in "
+"der Umgebung, in der deserialisiert wird, importierbar sein, und das Modul "
+"muss das benannte Objekt enthalten, andernfalls wird eine Ausnahme "
+"ausgelöst. [#]_"
+
+#: ../../library/pickle.rst:164
+msgid "Pickling and unpickling limitations"
+msgstr ""
 
 #: ../../library/pickle.rst:166
+#, fuzzy
+msgid ""
+"Attempts to pickle unpicklable objects will raise the :exc:`PicklingError` "
+"exception.  When this happens, an unspecified number of bytes may have "
+"already been produced.  Trying to pickle a highly recursive data structure "
+"may exceed the maximum recursion depth and raise a :exc:`RecursionError`."
+msgstr ""
+"Versuche, nicht serialisierbare Objekte zu serialisieren, lösen die "
+"Ausnahme :exc:`PicklingError` aus. Wenn das passiert, wurde möglicherweise "
+"bereits eine unbestimmte Anzahl von Bytes in die zugrunde liegende Datei "
+"geschrieben. Der Versuch, eine stark rekursive Datenstruktur zu "
+"serialisieren, kann die maximale Rekursionstiefe überschreiten, in diesem "
+"Fall wird ein :exc:`RecursionError` ausgelöst. Du kannst diese Grenze "
+"mit :func:`sys.setrecursionlimit` vorsichtig anheben."
+
+#: ../../library/pickle.rst:171
+msgid ""
+"Functions and classes are pickled by name, which means that function or "
+"class code and attributes are not pickled.  This means that function and "
+"class code can change between the environment which pickles an object and "
+"one which unpickles it.  For example, in the following example the class "
+"attribute ``attr`` is not stored in the pickled data::"
+msgstr ""
+
+#: ../../library/pickle.rst:177
+msgid ""
+"class Foo:\n"
+"    attr = 'A class attribute'\n"
+"\n"
+"picklestring = pickle.dumps(Foo)"
+msgstr ""
+"class Foo:\n"
+"    attr = 'A class attribute'\n"
+"\n"
+"picklestring = pickle.dumps(Foo)"
+
+#: ../../library/pickle.rst:182
+msgid ""
+"These restrictions are why picklable functions and classes must be defined "
+"at the top level of a module."
+msgstr ""
+"Diese Einschränkungen sind der Grund, warum serialisierbare Funktionen und "
+"Klassen auf der obersten Ebene eines Moduls definiert sein müssen."
+
+#: ../../library/pickle.rst:185
+msgid ""
+"Relatedly, when class instances are pickled, their class's code and data are "
+"not pickled along with them.  Only the instance data is pickled."
+msgstr ""
+
+#: ../../library/pickle.rst:188
+msgid ""
+"Pickling and unpickling does not do any checks on user-defined classes to "
+"see if the class definition has changed.  If you pickle an instance of a "
+"class, make changes to the class, and then unpickle the instance, new "
+"attributes may be missing and old ones may be present.  If you need to "
+"support such usage, consider using versioning or feature detection to "
+"identify and convert older data in a :meth:`~object.__setstate__` method at "
+"unpickling time."
+msgstr ""
+
+#: ../../library/pickle.rst:197
 msgid "Module Interface"
 msgstr "Modulschnittstelle"
 
-#: ../../library/pickle.rst:168
+#: ../../library/pickle.rst:199
 msgid ""
 "To serialize an object hierarchy, you simply call the :func:`dumps` "
 "function. Similarly, to de-serialize a data stream, you call "
@@ -368,11 +421,11 @@ msgstr ""
 "über das Serialisieren und Deserialisieren willst, kannst du "
 "ein :class:`Pickler`- beziehungsweise ein :class:`Unpickler`-Objekt erzeugen."
 
-#: ../../library/pickle.rst:173
+#: ../../library/pickle.rst:204
 msgid "The :mod:`!pickle` module provides the following constants:"
 msgstr "Das Modul :mod:`!pickle` stellt die folgenden Konstanten bereit:"
 
-#: ../../library/pickle.rst:178
+#: ../../library/pickle.rst:209
 msgid ""
 "An integer, the highest :ref:`protocol version <pickle-protocols>` "
 "available.  This value can be passed as a *protocol* value to "
@@ -384,7 +437,7 @@ msgstr ""
 "und :func:`dumps` sowie an den Konstruktor von :class:`Pickler` übergeben "
 "werden."
 
-#: ../../library/pickle.rst:185
+#: ../../library/pickle.rst:216
 msgid ""
 "An integer, the default :ref:`protocol version <pickle-protocols>` used for "
 "pickling.  May be less than :data:`HIGHEST_PROTOCOL`.  Currently the default "
@@ -401,19 +454,19 @@ msgstr ""
 "denen :pep:`3118`-kompatible Daten getrennt vom Haupt-Pickle-Strom "
 "übertragen werden können."
 
-#: ../../library/pickle.rst:194
+#: ../../library/pickle.rst:225
 msgid "The default protocol is 3."
 msgstr "Das Standardprotokoll ist 3."
 
-#: ../../library/pickle.rst:198
+#: ../../library/pickle.rst:229
 msgid "The default protocol is 4."
 msgstr "Das Standardprotokoll ist 4."
 
-#: ../../library/pickle.rst:202
+#: ../../library/pickle.rst:233
 msgid "The default protocol is 5."
 msgstr "Das Standardprotokoll ist 5."
 
-#: ../../library/pickle.rst:204
+#: ../../library/pickle.rst:235
 msgid ""
 "The :mod:`!pickle` module provides the following functions to make the "
 "pickling process more convenient:"
@@ -421,7 +474,7 @@ msgstr ""
 "Das Modul :mod:`!pickle` stellt die folgenden Funktionen bereit, um das "
 "Serialisieren bequemer zu machen:"
 
-#: ../../library/pickle.rst:209
+#: ../../library/pickle.rst:240
 msgid ""
 "Write the pickled representation of the object *obj* to the open :term:`file "
 "object` *file*.  This is equivalent to ``Pickler(file, protocol).dump(obj)``."
@@ -430,7 +483,7 @@ msgstr ""
 "geöffnete :term:`Dateiobjekt <file object>` *file*. Das entspricht "
 "``Pickler(file, protocol).dump(obj)``."
 
-#: ../../library/pickle.rst:213
+#: ../../library/pickle.rst:244
 msgid ""
 "Arguments *file*, *protocol*, *fix_imports* and *buffer_callback* have the "
 "same meaning as in the :class:`Pickler` constructor."
@@ -438,12 +491,12 @@ msgstr ""
 "Die Argumente *file*, *protocol*, *fix_imports* und *buffer_callback* haben "
 "dieselbe Bedeutung wie im Konstruktor von :class:`Pickler`."
 
-#: ../../library/pickle.rst:216 ../../library/pickle.rst:227
-#: ../../library/pickle.rst:319
+#: ../../library/pickle.rst:247 ../../library/pickle.rst:258
+#: ../../library/pickle.rst:350
 msgid "The *buffer_callback* argument was added."
 msgstr "Das Argument *buffer_callback* wurde hinzugefügt."
 
-#: ../../library/pickle.rst:221
+#: ../../library/pickle.rst:252
 msgid ""
 "Return the pickled representation of the object *obj* as a :class:`bytes` "
 "object, instead of writing it to a file."
@@ -451,7 +504,7 @@ msgstr ""
 "Gibt die serialisierte Darstellung des Objekts *obj* als :class:`bytes`-"
 "Objekt zurück, statt sie in eine Datei zu schreiben."
 
-#: ../../library/pickle.rst:224
+#: ../../library/pickle.rst:255
 msgid ""
 "Arguments *protocol*, *fix_imports* and *buffer_callback* have the same "
 "meaning as in the :class:`Pickler` constructor."
@@ -459,7 +512,7 @@ msgstr ""
 "Die Argumente *protocol*, *fix_imports* und *buffer_callback* haben dieselbe "
 "Bedeutung wie im Konstruktor von :class:`Pickler`."
 
-#: ../../library/pickle.rst:232
+#: ../../library/pickle.rst:263
 msgid ""
 "Read the pickled representation of an object from the open :term:`file "
 "object` *file* and return the reconstituted object hierarchy specified "
@@ -470,7 +523,7 @@ msgstr ""
 "angegebene rekonstruierte Objekthierarchie zurück. Das entspricht "
 "``Unpickler(file).load()``."
 
-#: ../../library/pickle.rst:236 ../../library/pickle.rst:251
+#: ../../library/pickle.rst:267 ../../library/pickle.rst:282
 msgid ""
 "The protocol version of the pickle is detected automatically, so no protocol "
 "argument is needed.  Bytes past the pickled representation of the object are "
@@ -480,7 +533,7 @@ msgstr ""
 "Argument *protocol* nötig. Bytes hinter der serialisierten Darstellung des "
 "Objekts werden ignoriert."
 
-#: ../../library/pickle.rst:240
+#: ../../library/pickle.rst:271
 msgid ""
 "Arguments *file*, *fix_imports*, *encoding*, *errors*, *strict* and "
 "*buffers* have the same meaning as in the :class:`Unpickler` constructor."
@@ -488,12 +541,12 @@ msgstr ""
 "Die Argumente *file*, *fix_imports*, *encoding*, *errors*, *strict* und "
 "*buffers* haben dieselbe Bedeutung wie im Konstruktor von :class:`Unpickler`."
 
-#: ../../library/pickle.rst:243 ../../library/pickle.rst:258
-#: ../../library/pickle.rst:433
+#: ../../library/pickle.rst:274 ../../library/pickle.rst:289
+#: ../../library/pickle.rst:464
 msgid "The *buffers* argument was added."
 msgstr "Das Argument *buffers* wurde hinzugefügt."
 
-#: ../../library/pickle.rst:248
+#: ../../library/pickle.rst:279
 msgid ""
 "Return the reconstituted object hierarchy of the pickled representation "
 "*data* of an object. *data* must be a :term:`bytes-like object`."
@@ -502,7 +555,7 @@ msgstr ""
 "*data* eines Objekts zurück. *data* muss ein :term:`Byte-ähnliches Objekt "
 "<bytes-like object>` sein."
 
-#: ../../library/pickle.rst:255
+#: ../../library/pickle.rst:286
 msgid ""
 "Arguments *fix_imports*, *encoding*, *errors*, *strict* and *buffers* have "
 "the same meaning as in the :class:`Unpickler` constructor."
@@ -510,11 +563,11 @@ msgstr ""
 "Die Argumente *fix_imports*, *encoding*, *errors*, *strict* und *buffers* "
 "haben dieselbe Bedeutung wie im Konstruktor von :class:`Unpickler`."
 
-#: ../../library/pickle.rst:262
+#: ../../library/pickle.rst:293
 msgid "The :mod:`!pickle` module defines three exceptions:"
 msgstr "Das Modul :mod:`!pickle` definiert drei Ausnahmen:"
 
-#: ../../library/pickle.rst:266
+#: ../../library/pickle.rst:297
 msgid ""
 "Common base class for the other pickling exceptions.  It inherits "
 "from :exc:`Exception`."
@@ -522,7 +575,7 @@ msgstr ""
 "Gemeinsame Basisklasse der anderen Ausnahmen beim Serialisieren. Sie erbt "
 "von :exc:`Exception`."
 
-#: ../../library/pickle.rst:271
+#: ../../library/pickle.rst:302
 msgid ""
 "Error raised when an unpicklable object is encountered by :class:`Pickler`. "
 "It inherits from :exc:`PickleError`."
@@ -530,7 +583,7 @@ msgstr ""
 "Fehler, der ausgelöst wird, wenn :class:`Pickler` auf ein nicht "
 "serialisierbares Objekt stößt. Er erbt von :exc:`PickleError`."
 
-#: ../../library/pickle.rst:274
+#: ../../library/pickle.rst:305
 msgid ""
 "Refer to :ref:`pickle-picklable` to learn what kinds of objects can be "
 "pickled."
@@ -538,7 +591,7 @@ msgstr ""
 "Welche Arten von Objekten sich serialisieren lassen, steht "
 "unter :ref:`pickle-picklable`."
 
-#: ../../library/pickle.rst:279
+#: ../../library/pickle.rst:310
 msgid ""
 "Error raised when there is a problem unpickling an object, such as a data "
 "corruption or a security violation.  It inherits from :exc:`PickleError`."
@@ -547,7 +600,7 @@ msgstr ""
 "Problem auftritt, etwa eine Datenbeschädigung oder eine "
 "Sicherheitsverletzung. Er erbt von :exc:`PickleError`."
 
-#: ../../library/pickle.rst:282
+#: ../../library/pickle.rst:313
 msgid ""
 "Note that other exceptions may also be raised during unpickling, including "
 "(but not necessarily limited to) AttributeError, EOFError, ImportError, and "
@@ -557,7 +610,7 @@ msgstr ""
 "können, darunter (aber nicht unbedingt beschränkt auf) AttributeError, "
 "EOFError, ImportError und IndexError."
 
-#: ../../library/pickle.rst:287
+#: ../../library/pickle.rst:318
 msgid ""
 "The :mod:`!pickle` module exports three "
 "classes, :class:`Pickler`, :class:`Unpickler` and :class:`PickleBuffer`:"
@@ -565,13 +618,13 @@ msgstr ""
 "Das Modul :mod:`!pickle` exportiert drei "
 "Klassen, :class:`Pickler`, :class:`Unpickler` und :class:`PickleBuffer`:"
 
-#: ../../library/pickle.rst:292
+#: ../../library/pickle.rst:323
 msgid "This takes a binary file for writing a pickle data stream."
 msgstr ""
 "Diese Klasse nimmt eine Binärdatei zum Schreiben eines Pickle-Datenstroms "
 "entgegen."
 
-#: ../../library/pickle.rst:294
+#: ../../library/pickle.rst:325
 msgid ""
 "The optional *protocol* argument, an integer, tells the pickler to use the "
 "given protocol; supported protocols are 0 to :data:`HIGHEST_PROTOCOL`. If "
@@ -584,7 +637,7 @@ msgstr ""
 "Standard :data:`DEFAULT_PROTOCOL`. Wird eine negative Zahl angegeben, "
 "wird :data:`HIGHEST_PROTOCOL` gewählt."
 
-#: ../../library/pickle.rst:299
+#: ../../library/pickle.rst:330
 msgid ""
 "The *file* argument must have a write() method that accepts a single bytes "
 "argument.  It can thus be an on-disk file opened for binary writing, "
@@ -596,7 +649,7 @@ msgstr ""
 "auf dem Datenträger sein, eine :class:`io.BytesIO`-Instanz oder ein "
 "beliebiges anderes eigenes Objekt, das diese Schnittstelle erfüllt."
 
-#: ../../library/pickle.rst:304
+#: ../../library/pickle.rst:335
 msgid ""
 "If *fix_imports* is true and *protocol* is less than 3, pickle will try to "
 "map the new Python 3 names to the old module names used in Python 2, so that "
@@ -606,7 +659,7 @@ msgstr ""
 "neuen Python-3-Namen auf die alten Modulnamen aus Python 2 abzubilden, damit "
 "der Pickle-Datenstrom mit Python 2 lesbar ist."
 
-#: ../../library/pickle.rst:308
+#: ../../library/pickle.rst:339
 msgid ""
 "If *buffer_callback* is ``None`` (the default), buffer views are serialized "
 "into *file* as part of the pickle stream."
@@ -614,7 +667,7 @@ msgstr ""
 "Ist *buffer_callback* ``None`` (der Standardwert), werden Pufferansichten "
 "als Teil des Pickle-Stroms in *file* serialisiert."
 
-#: ../../library/pickle.rst:311
+#: ../../library/pickle.rst:342
 msgid ""
 "If *buffer_callback* is not ``None``, then it can be called any number of "
 "times with a buffer view.  If the callback returns a false value (such as "
@@ -627,7 +680,7 @@ msgstr ""
 "Andernfalls wird der Puffer In-Band serialisiert, d. h. innerhalb des Pickle-"
 "Stroms."
 
-#: ../../library/pickle.rst:316
+#: ../../library/pickle.rst:347
 msgid ""
 "It is an error if *buffer_callback* is not ``None`` and *protocol* is "
 "``None`` or smaller than 5."
@@ -635,7 +688,7 @@ msgstr ""
 "Es ist ein Fehler, wenn *buffer_callback* nicht ``None`` ist und *protocol* "
 "``None`` oder kleiner als 5 ist."
 
-#: ../../library/pickle.rst:324
+#: ../../library/pickle.rst:355
 msgid ""
 "Write the pickled representation of *obj* to the open file object given in "
 "the constructor."
@@ -643,13 +696,13 @@ msgstr ""
 "Schreibt die serialisierte Darstellung von *obj* in das im Konstruktor "
 "angegebene geöffnete Dateiobjekt."
 
-#: ../../library/pickle.rst:329
+#: ../../library/pickle.rst:360
 msgid "Do nothing by default.  This exists so a subclass can override it."
 msgstr ""
 "Tut standardmäßig nichts. Es existiert, damit eine Unterklasse es "
 "überschreiben kann."
 
-#: ../../library/pickle.rst:331
+#: ../../library/pickle.rst:362
 msgid ""
 "If :meth:`persistent_id` returns ``None``, *obj* is pickled as usual.  Any "
 "other value causes :class:`Pickler` to emit the returned value as a "
@@ -664,11 +717,11 @@ msgstr ""
 "Beachte, dass der von :meth:`persistent_id` zurückgegebene Wert nicht selbst "
 "eine persistente ID haben kann."
 
-#: ../../library/pickle.rst:337 ../../library/pickle.rst:451
+#: ../../library/pickle.rst:368 ../../library/pickle.rst:482
 msgid "See :ref:`pickle-persistent` for details and examples of uses."
 msgstr "Einzelheiten und Verwendungsbeispiele siehe :ref:`pickle-persistent`."
 
-#: ../../library/pickle.rst:339
+#: ../../library/pickle.rst:370
 msgid ""
 "Add the default implementation of this method in the C implementation "
 "of :class:`!Pickler`."
@@ -676,7 +729,7 @@ msgstr ""
 "Die Standardimplementierung dieser Methode wurde in der C-Implementierung "
 "von :class:`!Pickler` hinzugefügt."
 
-#: ../../library/pickle.rst:345
+#: ../../library/pickle.rst:376
 msgid ""
 "A pickler object's dispatch table is a registry of *reduction functions* of "
 "the kind which can be declared using :func:`copyreg.pickle`.  It is a "
@@ -691,7 +744,7 @@ msgstr ""
 "Argument der zugehörigen Klasse entgegen und sollte dieselbe Schnittstelle "
 "wie eine Methode :meth:`~object.__reduce__` erfüllen."
 
-#: ../../library/pickle.rst:353
+#: ../../library/pickle.rst:384
 msgid ""
 "By default, a pickler object will not have a :attr:`dispatch_table` "
 "attribute, and it will instead use the global dispatch table managed by "
@@ -710,11 +763,11 @@ msgstr ""
 "Attribut :attr:`dispatch_table` hat, dieses als Standard-Dispatch-Tabelle "
 "für Instanzen dieser Klasse verwendet."
 
-#: ../../library/pickle.rst:362
+#: ../../library/pickle.rst:393
 msgid "See :ref:`pickle-dispatch` for usage examples."
 msgstr "Verwendungsbeispiele siehe :ref:`pickle-dispatch`."
 
-#: ../../library/pickle.rst:368
+#: ../../library/pickle.rst:399
 msgid ""
 "Special reducer that can be defined in :class:`Pickler` subclasses. This "
 "method has priority over any reducer in the :attr:`dispatch_table`.  It "
@@ -730,11 +783,11 @@ msgstr ""
 "``obj`` auf die in :attr:`dispatch_table` registrierten Reducer "
 "zurückzugreifen."
 
-#: ../../library/pickle.rst:374
+#: ../../library/pickle.rst:405
 msgid "For a detailed example, see :ref:`reducer_override`."
 msgstr "Ein ausführliches Beispiel siehe :ref:`reducer_override`."
 
-#: ../../library/pickle.rst:380
+#: ../../library/pickle.rst:411
 msgid ""
 "Deprecated. Enable fast mode if set to a true value.  The fast mode disables "
 "the usage of memo, therefore speeding the pickling process by not generating "
@@ -747,16 +800,16 @@ msgstr ""
 "sollte nicht mit selbstreferenziellen Objekten verwendet werden, andernfalls "
 "rekursiert :class:`Pickler` unendlich."
 
-#: ../../library/pickle.rst:386
+#: ../../library/pickle.rst:417
 msgid "Use :func:`pickletools.optimize` if you need more compact pickles."
 msgstr ""
 "Verwende :func:`pickletools.optimize`, wenn du kompaktere Pickles brauchst."
 
-#: ../../library/pickle.rst:390
+#: ../../library/pickle.rst:421
 msgid "Clears the pickler's \"memo\"."
 msgstr "Leert das „Memo“ des Picklers."
 
-#: ../../library/pickle.rst:392
+#: ../../library/pickle.rst:423
 msgid ""
 "The memo is the data structure that remembers which objects the pickler has "
 "already seen, so that shared or recursive objects are pickled by reference "
@@ -767,13 +820,13 @@ msgstr ""
 "Referenz und nicht per Wert serialisiert werden. Diese Methode ist nützlich, "
 "wenn Pickler wiederverwendet werden."
 
-#: ../../library/pickle.rst:400
+#: ../../library/pickle.rst:431
 msgid "This takes a binary file for reading a pickle data stream."
 msgstr ""
 "Diese Klasse nimmt eine Binärdatei zum Lesen eines Pickle-Datenstroms "
 "entgegen."
 
-#: ../../library/pickle.rst:402
+#: ../../library/pickle.rst:433
 msgid ""
 "The protocol version of the pickle is detected automatically, so no protocol "
 "argument is needed."
@@ -781,7 +834,7 @@ msgstr ""
 "Die Protokollversion des Pickles wird automatisch erkannt, daher ist kein "
 "Argument *protocol* nötig."
 
-#: ../../library/pickle.rst:405
+#: ../../library/pickle.rst:436
 msgid ""
 "The argument *file* must have three methods, a read() method that takes an "
 "integer argument, a readinto() method that takes a buffer argument and a "
@@ -798,7 +851,7 @@ msgstr ""
 "Objekt oder ein beliebiges anderes eigenes Objekt, das diese Schnittstelle "
 "erfüllt."
 
-#: ../../library/pickle.rst:412
+#: ../../library/pickle.rst:443
 msgid ""
 "The optional arguments *fix_imports*, *encoding* and *errors* are used to "
 "control compatibility support for pickle stream generated by Python 2. If "
@@ -823,7 +876,7 @@ msgstr ""
 "und :class:`~datetime.time`, die Python 2 serialisiert hat, ist "
 "``encoding='latin1'`` erforderlich."
 
-#: ../../library/pickle.rst:423
+#: ../../library/pickle.rst:454
 msgid ""
 "If *buffers* is ``None`` (the default), then all data necessary for "
 "deserialization must be contained in the pickle stream.  This means that the "
@@ -836,7 +889,7 @@ msgstr ""
 "instanziiert wurde (oder als :func:`dump` oder :func:`dumps` aufgerufen "
 "wurde)."
 
-#: ../../library/pickle.rst:428
+#: ../../library/pickle.rst:459
 msgid ""
 "If *buffers* is not ``None``, it should be an iterable of buffer-enabled "
 "objects that is consumed each time the pickle stream references an :ref:`out-"
@@ -848,7 +901,7 @@ msgstr ""
 "eine :ref:`Out-of-Band <pickle-oob>`-Pufferansicht verweist. Solche Puffer "
 "wurden dem *buffer_callback* eines Pickler-Objekts der Reihe nach übergeben."
 
-#: ../../library/pickle.rst:438
+#: ../../library/pickle.rst:469
 msgid ""
 "Read the pickled representation of an object from the open file object given "
 "in the constructor, and return the reconstituted object hierarchy specified "
@@ -859,11 +912,11 @@ msgstr ""
 "rekonstruierte Objekthierarchie zurück. Bytes hinter der serialisierten "
 "Darstellung des Objekts werden ignoriert."
 
-#: ../../library/pickle.rst:445
+#: ../../library/pickle.rst:476
 msgid "Raise an :exc:`UnpicklingError` by default."
 msgstr "Löst standardmäßig einen :exc:`UnpicklingError` aus."
 
-#: ../../library/pickle.rst:447
+#: ../../library/pickle.rst:478
 msgid ""
 "If defined, :meth:`persistent_load` should return the object specified by "
 "the persistent ID *pid*.  If an invalid persistent ID is encountered, "
@@ -873,7 +926,7 @@ msgstr ""
 "die persistente ID *pid* angibt. Stößt es auf eine ungültige persistente ID, "
 "sollte ein :exc:`UnpicklingError` ausgelöst werden."
 
-#: ../../library/pickle.rst:453
+#: ../../library/pickle.rst:484
 msgid ""
 "Add the default implementation of this method in the C implementation "
 "of :class:`!Unpickler`."
@@ -881,7 +934,7 @@ msgstr ""
 "Die Standardimplementierung dieser Methode wurde in der C-Implementierung "
 "von :class:`!Unpickler` hinzugefügt."
 
-#: ../../library/pickle.rst:459
+#: ../../library/pickle.rst:490
 msgid ""
 "Import *module* if necessary and return the object called *name* from it, "
 "where the *module* and *name* arguments are :class:`str` objects.  Note, "
@@ -893,17 +946,17 @@ msgstr ""
 "Beachte: Anders als der Name vermuten lässt, wird :meth:`find_class` auch "
 "zum Finden von Funktionen verwendet."
 
-#: ../../library/pickle.rst:464
+#: ../../library/pickle.rst:495
+#, fuzzy
 msgid ""
 "Subclasses may override this to gain control over what type of objects and "
-"how they can be loaded, potentially reducing security risks. Refer "
-"to :ref:`pickle-restrict` for details."
+"how they can be loaded."
 msgstr ""
 "Unterklassen können dies überschreiben, um Kontrolle darüber zu erhalten, "
 "welche Arten von Objekten wie geladen werden können, und so möglicherweise "
 "Sicherheitsrisiken verringern. Einzelheiten siehe :ref:`pickle-restrict`."
 
-#: ../../library/pickle.rst:468
+#: ../../library/pickle.rst:498
 msgid ""
 "Raises an :ref:`auditing event <auditing>` ``pickle.find_class`` with "
 "arguments ``module``, ``name``."
@@ -911,7 +964,7 @@ msgstr ""
 "Löst ein :ref:`Auditing-Ereignis <auditing>` ``pickle.find_class`` mit den "
 "Argumenten ``module``, ``name`` aus."
 
-#: ../../library/pickle.rst:472
+#: ../../library/pickle.rst:502
 msgid ""
 "A wrapper for a buffer representing picklable data.  *buffer* must be "
 "a :ref:`buffer-providing <bufferobjects>` object, such as a :term:`bytes-"
@@ -922,7 +975,7 @@ msgstr ""
 "ein :term:`Byte-ähnliches Objekt <bytes-like object>` oder ein N-"
 "dimensionales Array."
 
-#: ../../library/pickle.rst:476
+#: ../../library/pickle.rst:506
 msgid ""
 ":class:`PickleBuffer` is itself a buffer provider, therefore it is possible "
 "to pass it to other APIs expecting a buffer-providing object, such "
@@ -932,7 +985,7 @@ msgstr ""
 "andere APIs übergeben, die ein Puffer bereitstellendes Objekt erwarten, "
 "etwa :class:`memoryview`."
 
-#: ../../library/pickle.rst:480
+#: ../../library/pickle.rst:510
 msgid ""
 ":class:`PickleBuffer` objects can only be serialized using pickle protocol 5 "
 "or higher.  They are eligible for :ref:`out-of-band serialization <pickle-"
@@ -942,7 +995,7 @@ msgstr ""
 "höher serialisieren. Sie kommen für die :ref:`Out-of-Band-Serialisierung "
 "<pickle-oob>` in Frage."
 
-#: ../../library/pickle.rst:488
+#: ../../library/pickle.rst:518
 msgid ""
 "Return a :class:`memoryview` of the memory area underlying this buffer. The "
 "returned object is a one-dimensional, C-contiguous memoryview with format "
@@ -955,163 +1008,17 @@ msgstr ""
 "Bytes). :exc:`BufferError` wird ausgelöst, wenn der Puffer weder C- noch "
 "Fortran-zusammenhängend ist."
 
-#: ../../library/pickle.rst:495
+#: ../../library/pickle.rst:525
 msgid "Release the underlying buffer exposed by the PickleBuffer object."
 msgstr ""
 "Gibt den zugrunde liegenden Puffer frei, den das PickleBuffer-Objekt "
 "bereitstellt."
 
-#: ../../library/pickle.rst:501
-msgid "What can be pickled and unpickled?"
-msgstr "Was lässt sich serialisieren und deserialisieren?"
-
-#: ../../library/pickle.rst:503
-msgid "The following types can be pickled:"
-msgstr "Die folgenden Typen lassen sich serialisieren:"
-
-#: ../../library/pickle.rst:505
-msgid ""
-"built-in constants (``None``, ``True``, ``False``, ``Ellipsis``, "
-"and :data:`NotImplemented`);"
-msgstr ""
-"integrierte Konstanten (``None``, ``True``, ``False``, ``Ellipsis`` "
-"und :data:`NotImplemented`),"
-
-#: ../../library/pickle.rst:508
-msgid "integers, floating-point numbers, complex numbers;"
-msgstr "ganze Zahlen, Fließkommazahlen, komplexe Zahlen,"
-
-#: ../../library/pickle.rst:510
-msgid "strings, bytes, bytearrays;"
-msgstr "Zeichenketten, Bytes, Bytearrays,"
-
-#: ../../library/pickle.rst:512
-msgid ""
-"tuples, lists, sets, and dictionaries containing only picklable objects;"
-msgstr ""
-"Tupel, Listen, Mengen und Dictionarys, die nur serialisierbare Objekte "
-"enthalten,"
-
-#: ../../library/pickle.rst:514
-msgid ""
-"functions (built-in and user-defined) accessible from the top level of a "
-"module (using :keyword:`def`, not :keyword:`lambda`);"
-msgstr ""
-"Funktionen (integrierte und benutzerdefinierte), die von der obersten Ebene "
-"eines Moduls aus erreichbar sind (mit :keyword:`def`, "
-"nicht :keyword:`lambda`),"
-
-#: ../../library/pickle.rst:517
-msgid "classes accessible from the top level of a module;"
-msgstr "Klassen, die von der obersten Ebene eines Moduls aus erreichbar sind,"
-
-#: ../../library/pickle.rst:519
-msgid ""
-"instances of such classes for which the result of "
-"calling :meth:`~object.__getstate__` is picklable  (see section :ref:`pickle-"
-"inst` for details)."
-msgstr ""
-"Instanzen solcher Klassen, für die das Ergebnis des Aufrufs "
-"von :meth:`~object.__getstate__` serialisierbar ist (Einzelheiten siehe "
-"Abschnitt :ref:`pickle-inst`)."
-
-#: ../../library/pickle.rst:522
-msgid ""
-"Attempts to pickle unpicklable objects will raise the :exc:`PicklingError` "
-"exception; when this happens, an unspecified number of bytes may have "
-"already been written to the underlying file.  Trying to pickle a highly "
-"recursive data structure may exceed the maximum recursion depth, "
-"a :exc:`RecursionError` will be raised in this case.  You can carefully "
-"raise this limit with :func:`sys.setrecursionlimit`."
-msgstr ""
-"Versuche, nicht serialisierbare Objekte zu serialisieren, lösen die "
-"Ausnahme :exc:`PicklingError` aus. Wenn das passiert, wurde möglicherweise "
-"bereits eine unbestimmte Anzahl von Bytes in die zugrunde liegende Datei "
-"geschrieben. Der Versuch, eine stark rekursive Datenstruktur zu "
-"serialisieren, kann die maximale Rekursionstiefe überschreiten, in diesem "
-"Fall wird ein :exc:`RecursionError` ausgelöst. Du kannst diese Grenze "
-"mit :func:`sys.setrecursionlimit` vorsichtig anheben."
-
-#: ../../library/pickle.rst:529
-msgid ""
-"Note that functions (built-in and user-defined) are pickled by "
-"fully :term:`qualified name`, not by value. [#]_  This means that only the "
-"function name is pickled, along with the name of the containing module and "
-"classes.  Neither the function's code, nor any of its function attributes "
-"are pickled.  Thus the defining module must be importable in the unpickling "
-"environment, and the module must contain the named object, otherwise an "
-"exception will be raised. [#]_"
-msgstr ""
-"Beachte, dass Funktionen (integrierte und benutzerdefinierte) über ihren "
-"vollständig :term:`qualifizierten Namen <qualified name>` serialisiert "
-"werden, nicht über ihren Wert. [#]_ Das bedeutet, dass nur der Funktionsname "
-"serialisiert wird, zusammen mit dem Namen des enthaltenden Moduls und der "
-"enthaltenden Klassen. Weder der Code der Funktion noch irgendwelche ihrer "
-"Funktionsattribute werden serialisiert. Das definierende Modul muss also in "
-"der Umgebung, in der deserialisiert wird, importierbar sein, und das Modul "
-"muss das benannte Objekt enthalten, andernfalls wird eine Ausnahme "
-"ausgelöst. [#]_"
-
-#: ../../library/pickle.rst:536
-msgid ""
-"Similarly, classes are pickled by fully qualified name, so the same "
-"restrictions in the unpickling environment apply.  Note that none of the "
-"class's code or data is pickled, so in the following example the class "
-"attribute ``attr`` is not restored in the unpickling environment::"
-msgstr ""
-"Ebenso werden Klassen über ihren vollständig qualifizierten Namen "
-"serialisiert, daher gelten in der Umgebung, in der deserialisiert wird, "
-"dieselben Einschränkungen. Beachte, dass weder der Code noch die Daten der "
-"Klasse serialisiert werden, sodass im folgenden Beispiel das Klassenattribut "
-"``attr`` in der Umgebung, in der deserialisiert wird, nicht "
-"wiederhergestellt wird::"
-
-#: ../../library/pickle.rst:541
-msgid ""
-"class Foo:\n"
-"    attr = 'A class attribute'\n"
-"\n"
-"picklestring = pickle.dumps(Foo)"
-msgstr ""
-"class Foo:\n"
-"    attr = 'A class attribute'\n"
-"\n"
-"picklestring = pickle.dumps(Foo)"
-
-#: ../../library/pickle.rst:546
-msgid ""
-"These restrictions are why picklable functions and classes must be defined "
-"at the top level of a module."
-msgstr ""
-"Diese Einschränkungen sind der Grund, warum serialisierbare Funktionen und "
-"Klassen auf der obersten Ebene eines Moduls definiert sein müssen."
-
-#: ../../library/pickle.rst:549
-msgid ""
-"Similarly, when class instances are pickled, their class's code and data are "
-"not pickled along with them.  Only the instance data are pickled.  This is "
-"done on purpose, so you can fix bugs in a class or add methods to the class "
-"and still load objects that were created with an earlier version of the "
-"class.  If you plan to have long-lived objects that will see many versions "
-"of a class, it may be worthwhile to put a version number in the objects so "
-"that suitable conversions can be made by the "
-"class's :meth:`~object.__setstate__` method."
-msgstr ""
-"Ebenso werden beim Serialisieren von Klasseninstanzen der Code und die Daten "
-"ihrer Klasse nicht mitserialisiert. Nur die Instanzdaten werden "
-"serialisiert. Das geschieht absichtlich, damit du Fehler in einer Klasse "
-"beheben oder der Klasse Methoden hinzufügen und trotzdem Objekte laden "
-"kannst, die mit einer früheren Version der Klasse erzeugt wurden. Wenn du "
-"langlebige Objekte planst, die viele Versionen einer Klasse erleben werden, "
-"kann es sich lohnen, den Objekten eine Versionsnummer mitzugeben, damit die "
-"Methode :meth:`~object.__setstate__` der Klasse passende Umwandlungen "
-"vornehmen kann."
-
-#: ../../library/pickle.rst:561
+#: ../../library/pickle.rst:531
 msgid "Pickling Class Instances"
 msgstr "Klasseninstanzen serialisieren"
 
-#: ../../library/pickle.rst:565
+#: ../../library/pickle.rst:535
 msgid ""
 "In this section, we describe the general mechanisms available to you to "
 "define, customize, and control how class instances are pickled and unpickled."
@@ -1120,7 +1027,7 @@ msgstr ""
 "du definieren, anpassen und steuern kannst, wie Klasseninstanzen "
 "serialisiert und deserialisiert werden."
 
-#: ../../library/pickle.rst:568
+#: ../../library/pickle.rst:538
 msgid ""
 "In most cases, no additional code is needed to make instances picklable.  By "
 "default, pickle will retrieve the class and the attributes of an instance "
@@ -1138,7 +1045,7 @@ msgstr ""
 "initialisierte Instanz und stellt dann die gespeicherten Attribute wieder "
 "her. Der folgende Code zeigt eine Implementierung dieses Verhaltens::"
 
-#: ../../library/pickle.rst:575
+#: ../../library/pickle.rst:545
 msgid ""
 "def save(obj):\n"
 "    return (obj.__class__, obj.__dict__)\n"
@@ -1156,7 +1063,7 @@ msgstr ""
 "    obj.__dict__.update(attributes)\n"
 "    return obj"
 
-#: ../../library/pickle.rst:583
+#: ../../library/pickle.rst:553
 msgid ""
 "Classes can alter the default behaviour by providing one or several special "
 "methods:"
@@ -1164,7 +1071,7 @@ msgstr ""
 "Klassen können das Standardverhalten ändern, indem sie eine oder mehrere "
 "spezielle Methoden bereitstellen:"
 
-#: ../../library/pickle.rst:588
+#: ../../library/pickle.rst:558
 msgid ""
 "In protocols 2 and newer, classes that implement "
 "the :meth:`__getnewargs_ex__` method can dictate the values passed to "
@@ -1181,7 +1088,7 @@ msgstr ""
 "Konstruieren des Objekts ist. Diese werden beim Deserialisieren an die "
 "Methode :meth:`__new__` übergeben."
 
-#: ../../library/pickle.rst:596
+#: ../../library/pickle.rst:566
 msgid ""
 "You should implement this method if the :meth:`__new__` method of your class "
 "requires keyword-only arguments.  Otherwise, it is recommended for "
@@ -1192,12 +1099,12 @@ msgstr ""
 "Andernfalls wird aus Kompatibilitätsgründen "
 "empfohlen, :meth:`__getnewargs__` zu implementieren."
 
-#: ../../library/pickle.rst:600
+#: ../../library/pickle.rst:570
 msgid ":meth:`__getnewargs_ex__` is now used in protocols 2 and 3."
 msgstr ""
 ":meth:`__getnewargs_ex__` wird jetzt in den Protokollen 2 und 3 verwendet."
 
-#: ../../library/pickle.rst:606
+#: ../../library/pickle.rst:576
 msgid ""
 "This method serves a similar purpose as :meth:`__getnewargs_ex__`, but "
 "supports only positional arguments.  It must return a tuple of arguments "
@@ -1208,7 +1115,7 @@ msgstr ""
 "``args`` zurückgeben, das beim Deserialisieren an die "
 "Methode :meth:`__new__` übergeben wird."
 
-#: ../../library/pickle.rst:610
+#: ../../library/pickle.rst:580
 msgid ""
 ":meth:`__getnewargs__` will not be called if :meth:`__getnewargs_ex__` is "
 "defined."
@@ -1216,7 +1123,7 @@ msgstr ""
 ":meth:`__getnewargs__` wird nicht aufgerufen, wenn :meth:`__getnewargs_ex__` "
 "definiert ist."
 
-#: ../../library/pickle.rst:613
+#: ../../library/pickle.rst:583
 msgid ""
 "Before Python 3.6, :meth:`__getnewargs__` was called instead "
 "of :meth:`__getnewargs_ex__` in protocols 2 and 3."
@@ -1224,7 +1131,7 @@ msgstr ""
 "Vor Python 3.6 wurde in den Protokollen 2 und 3 :meth:`__getnewargs__` "
 "statt :meth:`__getnewargs_ex__` aufgerufen."
 
-#: ../../library/pickle.rst:620
+#: ../../library/pickle.rst:590
 msgid ""
 "Classes can further influence how their instances are pickled by overriding "
 "the method :meth:`__getstate__`.  It is called and the returned object is "
@@ -1236,7 +1143,7 @@ msgstr ""
 "aufgerufen, und das zurückgegebene Objekt wird anstelle eines "
 "Standardzustands als Inhalt der Instanz serialisiert. Es gibt mehrere Fälle:"
 
-#: ../../library/pickle.rst:625
+#: ../../library/pickle.rst:595
 msgid ""
 "For a class that has no instance :attr:`~object.__dict__` and "
 "no :attr:`~object.__slots__`, the default state is ``None``."
@@ -1244,7 +1151,7 @@ msgstr ""
 "Bei einer Klasse ohne Instanz-:attr:`~object.__dict__` und "
 "ohne :attr:`~object.__slots__` ist der Standardzustand ``None``."
 
-#: ../../library/pickle.rst:628
+#: ../../library/pickle.rst:598
 msgid ""
 "For a class that has an instance :attr:`~object.__dict__` and "
 "no :attr:`~object.__slots__`, the default state is ``self.__dict__``."
@@ -1252,7 +1159,7 @@ msgstr ""
 "Bei einer Klasse mit Instanz-:attr:`~object.__dict__` und "
 "ohne :attr:`~object.__slots__` ist der Standardzustand ``self.__dict__``."
 
-#: ../../library/pickle.rst:631
+#: ../../library/pickle.rst:601
 msgid ""
 "For a class that has an instance :attr:`~object.__dict__` "
 "and :attr:`~object.__slots__`, the default state is a tuple consisting of "
@@ -1264,7 +1171,7 @@ msgstr ""
 "Dictionarys: ``self.__dict__`` und ein Dictionary, das Slot-Namen auf Slot-"
 "Werte abbildet. Nur Slots, die einen Wert haben, sind im Letzteren enthalten."
 
-#: ../../library/pickle.rst:637
+#: ../../library/pickle.rst:607
 msgid ""
 "For a class that has :attr:`~object.__slots__` and no "
 "instance :attr:`~object.__dict__`, the default state is a tuple whose first "
@@ -1276,7 +1183,7 @@ msgstr ""
 "erstes Element ``None`` ist und dessen zweites Element ein Dictionary ist, "
 "das Slot-Namen auf Slot-Werte abbildet, wie im vorigen Punkt beschrieben."
 
-#: ../../library/pickle.rst:642
+#: ../../library/pickle.rst:612
 msgid ""
 "Added the default implementation of the ``__getstate__()`` method in "
 "the :class:`object` class."
@@ -1284,7 +1191,7 @@ msgstr ""
 "Die Standardimplementierung der Methode ``__getstate__()`` wurde in der "
 "Klasse :class:`object` hinzugefügt."
 
-#: ../../library/pickle.rst:649
+#: ../../library/pickle.rst:619
 msgid ""
 "Upon unpickling, if the class defines :meth:`__setstate__`, it is called "
 "with the unpickled state.  In that case, there is no requirement for the "
@@ -1297,7 +1204,7 @@ msgstr ""
 "Zustand ein Dictionary sein, und seine Einträge werden dem Dictionary der "
 "neuen Instanz zugewiesen."
 
-#: ../../library/pickle.rst:656
+#: ../../library/pickle.rst:626
 msgid ""
 "If :meth:`__reduce__` returns a state with value ``None`` at pickling, "
 "the :meth:`__setstate__` method will not be called upon unpickling."
@@ -1306,7 +1213,7 @@ msgstr ""
 "``None`` zurück, wird die Methode :meth:`__setstate__` beim Deserialisieren "
 "nicht aufgerufen."
 
-#: ../../library/pickle.rst:660
+#: ../../library/pickle.rst:630
 msgid ""
 "Refer to the section :ref:`pickle-state` for more information about how to "
 "use the methods :meth:`~object.__getstate__` "
@@ -1316,7 +1223,7 @@ msgstr ""
 "Methoden :meth:`~object.__getstate__` und :meth:`~object.__setstate__` "
 "stehen im Abschnitt :ref:`pickle-state`."
 
-#: ../../library/pickle.rst:665
+#: ../../library/pickle.rst:635
 msgid ""
 "At unpickling time, some methods "
 "like :meth:`~object.__getattr__`, :meth:`~object.__getattribute__`, "
@@ -1333,7 +1240,7 @@ msgstr ""
 "herzustellen, da :meth:`~object.__init__` beim Deserialisieren einer Instanz "
 "nicht aufgerufen wird."
 
-#: ../../library/pickle.rst:674
+#: ../../library/pickle.rst:644
 msgid ""
 "As we shall see, pickle does not use directly the methods described above.  "
 "In fact, these methods are part of the copy protocol which implements "
@@ -1347,7 +1254,7 @@ msgstr ""
 "Kopierprotokoll bietet eine einheitliche Schnittstelle, um die zum "
 "Serialisieren und Kopieren von Objekten nötigen Daten abzurufen. [#]_"
 
-#: ../../library/pickle.rst:680
+#: ../../library/pickle.rst:650
 msgid ""
 "Although powerful, implementing :meth:`~object.__reduce__` directly in your "
 "classes is error prone.  For this reason, class designers should use the "
@@ -1365,7 +1272,7 @@ msgstr ""
 "__reduce__` die einzige Möglichkeit ist oder zu effizienterem Serialisieren "
 "führt oder beides."
 
-#: ../../library/pickle.rst:689
+#: ../../library/pickle.rst:659
 msgid ""
 "The interface is currently defined as follows.  The :meth:`__reduce__` "
 "method takes no argument and shall return either a string or preferably a "
@@ -1376,7 +1283,7 @@ msgstr ""
 "Zeichenkette oder vorzugsweise ein Tupel zurückgeben (das zurückgegebene "
 "Objekt wird oft als „Reduce-Wert“ bezeichnet)."
 
-#: ../../library/pickle.rst:693
+#: ../../library/pickle.rst:663
 msgid ""
 "If a string is returned, the string should be interpreted as the name of a "
 "global variable.  It should be the object's local name relative to its "
@@ -1395,7 +1302,7 @@ msgstr ""
 "kein Instanzattribut ``__module__`` gesetzt ist. Dieses Verhalten ist "
 "typischerweise für Singletons nützlich."
 
-#: ../../library/pickle.rst:701
+#: ../../library/pickle.rst:671
 msgid ""
 "When a tuple is returned, it must be between two and six items long. "
 "Optional items can either be omitted, or ``None`` can be provided as their "
@@ -1406,7 +1313,7 @@ msgstr ""
 "``None`` als ihr Wert angegeben werden. Die Bedeutung der Elemente ist der "
 "Reihe nach:"
 
-#: ../../library/pickle.rst:707
+#: ../../library/pickle.rst:677
 msgid ""
 "A callable object that will be called to create the initial version of the "
 "object."
@@ -1414,7 +1321,7 @@ msgstr ""
 "Ein aufrufbares Objekt, das aufgerufen wird, um die Anfangsversion des "
 "Objekts zu erzeugen."
 
-#: ../../library/pickle.rst:710
+#: ../../library/pickle.rst:680
 msgid ""
 "A tuple of arguments for the callable object.  An empty tuple must be given "
 "if the callable does not accept any argument."
@@ -1422,7 +1329,7 @@ msgstr ""
 "Ein Tupel von Argumenten für das aufrufbare Objekt. Es muss ein leeres Tupel "
 "angegeben werden, wenn das aufrufbare Objekt keine Argumente akzeptiert."
 
-#: ../../library/pickle.rst:713
+#: ../../library/pickle.rst:683
 msgid ""
 "Optionally, the object's state, which will be passed to the "
 "object's :meth:`__setstate__` method as previously described.  If the object "
@@ -1434,7 +1341,7 @@ msgstr ""
 "keine solche Methode, muss der Wert ein Dictionary sein, das dem "
 "Attribut :attr:`~object.__dict__` des Objekts hinzugefügt wird."
 
-#: ../../library/pickle.rst:718
+#: ../../library/pickle.rst:688
 msgid ""
 "Optionally, an iterator (and not a sequence) yielding successive items. "
 "These items will be appended to the object either using ``obj.append(item)`` "
@@ -1455,7 +1362,7 @@ msgstr ""
 "Pickle-Protokollversion sowie von der Anzahl der anzuhängenden Elemente ab, "
 "daher müssen beide unterstützt werden.)"
 
-#: ../../library/pickle.rst:728
+#: ../../library/pickle.rst:698
 msgid ""
 "Optionally, an iterator (not a sequence) yielding successive key-value "
 "pairs.  These items will be stored to the object using ``obj[key] = "
@@ -1468,7 +1375,7 @@ msgstr ""
 "verwendet, kann aber von anderen Klassen genutzt werden, solange "
 "sie :meth:`__setitem__` implementieren."
 
-#: ../../library/pickle.rst:733
+#: ../../library/pickle.rst:703
 msgid ""
 "Optionally, a callable with a ``(obj, state)`` signature. This callable "
 "allows the user to programmatically control the state-updating behavior of a "
@@ -1482,12 +1389,12 @@ msgstr ""
 "Methode :meth:`__setstate__` von ``obj`` zu verwenden. Ist es nicht "
 "``None``, hat dieses Callable Vorrang vor :meth:`__setstate__` von ``obj``."
 
-#: ../../library/pickle.rst:739
+#: ../../library/pickle.rst:709
 msgid "The optional sixth tuple item, ``(obj, state)``, was added."
 msgstr ""
 "Das optionale sechste Tupelelement, ``(obj, state)``, wurde hinzugefügt."
 
-#: ../../library/pickle.rst:745
+#: ../../library/pickle.rst:715
 msgid ""
 "Alternatively, a :meth:`__reduce_ex__` method may be defined.  The only "
 "difference is this method should take a single integer argument, the "
@@ -1505,11 +1412,11 @@ msgstr ""
 "Version. Der Hauptzweck dieser Methode ist es, abwärtskompatible Reduce-"
 "Werte für ältere Python-Versionen bereitzustellen."
 
-#: ../../library/pickle.rst:757
+#: ../../library/pickle.rst:727
 msgid "Persistence of External Objects"
 msgstr "Persistenz externer Objekte"
 
-#: ../../library/pickle.rst:763
+#: ../../library/pickle.rst:733
 msgid ""
 "For the benefit of object persistence, the :mod:`!pickle` module supports "
 "the notion of a reference to an object outside the pickled data stream.  "
@@ -1524,7 +1431,7 @@ msgstr ""
 "[#]_ oder einfach ein beliebiges Objekt (für jedes neuere Protokoll) sein "
 "sollte."
 
-#: ../../library/pickle.rst:769
+#: ../../library/pickle.rst:739
 msgid ""
 "The resolution of such persistent IDs is not defined by the :mod:`!pickle` "
 "module; it will delegate this resolution to the user-defined methods on the "
@@ -1536,7 +1443,7 @@ msgstr ""
 "von Pickler und Unpickler, :meth:`~Pickler.persistent_id` "
 "beziehungsweise :meth:`~Unpickler.persistent_load`."
 
-#: ../../library/pickle.rst:774
+#: ../../library/pickle.rst:744
 msgid ""
 "To pickle objects that have an external persistent ID, the pickler must have "
 "a custom :meth:`~Pickler.persistent_id` method that takes an object as an "
@@ -1554,7 +1461,7 @@ msgstr ""
 "zurückgegeben, serialisiert der Pickler dieses Objekt zusammen mit einer "
 "Markierung, damit der Unpickler es als persistente ID erkennt."
 
-#: ../../library/pickle.rst:781
+#: ../../library/pickle.rst:751
 msgid ""
 "To unpickle external objects, the unpickler must have a "
 "custom :meth:`~Unpickler.persistent_load` method that takes a persistent ID "
@@ -1564,7 +1471,7 @@ msgstr ""
 "Methode :meth:`~Unpickler.persistent_load` haben, die ein persistentes ID-"
 "Objekt nimmt und das referenzierte Objekt zurückgibt."
 
-#: ../../library/pickle.rst:785
+#: ../../library/pickle.rst:755
 msgid ""
 "Here is a comprehensive example presenting how persistent ID can be used to "
 "pickle external objects by reference."
@@ -1572,7 +1479,7 @@ msgstr ""
 "Hier ist ein ausführliches Beispiel, das zeigt, wie sich persistente IDs "
 "verwenden lassen, um externe Objekte per Referenz zu serialisieren."
 
-#: ../../library/pickle.rst:788
+#: ../../library/pickle.rst:758
 msgid ""
 "# Simple example presenting how persistent ID can be used to pickle\n"
 "# external objects by reference.\n"
@@ -1764,11 +1671,11 @@ msgstr ""
 "if __name__ == '__main__':\n"
 "    main()\n"
 
-#: ../../library/pickle.rst:793
+#: ../../library/pickle.rst:763
 msgid "Dispatch Tables"
 msgstr "Dispatch-Tabellen"
 
-#: ../../library/pickle.rst:795
+#: ../../library/pickle.rst:765
 msgid ""
 "If one wants to customize pickling of some classes without disturbing any "
 "other code which depends on pickling, then one can create a pickler with a "
@@ -1778,7 +1685,7 @@ msgstr ""
 "Code zu stören, der vom Serialisieren abhängt, kann man einen Pickler mit "
 "einer privaten Dispatch-Tabelle erzeugen."
 
-#: ../../library/pickle.rst:799
+#: ../../library/pickle.rst:769
 msgid ""
 "The global dispatch table managed by the :mod:`copyreg` module is available "
 "as :data:`!copyreg.dispatch_table`.  Therefore, one may choose to use a "
@@ -1789,11 +1696,11 @@ msgstr ""
 "veränderte Kopie von :data:`!copyreg.dispatch_table` als private Dispatch-"
 "Tabelle verwenden."
 
-#: ../../library/pickle.rst:804
+#: ../../library/pickle.rst:774
 msgid "For example ::"
 msgstr "Zum Beispiel ::"
 
-#: ../../library/pickle.rst:806
+#: ../../library/pickle.rst:776
 msgid ""
 "f = io.BytesIO()\n"
 "p = pickle.Pickler(f)\n"
@@ -1805,7 +1712,7 @@ msgstr ""
 "p.dispatch_table = copyreg.dispatch_table.copy()\n"
 "p.dispatch_table[SomeClass] = reduce_SomeClass"
 
-#: ../../library/pickle.rst:811
+#: ../../library/pickle.rst:781
 msgid ""
 "creates an instance of :class:`pickle.Pickler` with a private dispatch table "
 "which handles the ``SomeClass`` class specially.  Alternatively, the code ::"
@@ -1814,7 +1721,7 @@ msgstr ""
 "Tabelle, die die Klasse ``SomeClass`` besonders behandelt. Alternativ der "
 "Code ::"
 
-#: ../../library/pickle.rst:815
+#: ../../library/pickle.rst:785
 msgid ""
 "class MyPickler(pickle.Pickler):\n"
 "    dispatch_table = copyreg.dispatch_table.copy()\n"
@@ -1828,7 +1735,7 @@ msgstr ""
 "f = io.BytesIO()\n"
 "p = MyPickler(f)"
 
-#: ../../library/pickle.rst:821
+#: ../../library/pickle.rst:791
 msgid ""
 "does the same but all instances of ``MyPickler`` will by default share the "
 "private dispatch table.  On the other hand, the code ::"
@@ -1836,7 +1743,7 @@ msgstr ""
 "macht dasselbe, aber alle Instanzen von ``MyPickler`` teilen sich "
 "standardmäßig die private Dispatch-Tabelle. Dagegen der Code ::"
 
-#: ../../library/pickle.rst:824
+#: ../../library/pickle.rst:794
 msgid ""
 "copyreg.pickle(SomeClass, reduce_SomeClass)\n"
 "f = io.BytesIO()\n"
@@ -1846,7 +1753,7 @@ msgstr ""
 "f = io.BytesIO()\n"
 "p = pickle.Pickler(f)"
 
-#: ../../library/pickle.rst:828
+#: ../../library/pickle.rst:798
 msgid ""
 "modifies the global dispatch table shared by all users of the :mod:`copyreg` "
 "module."
@@ -1854,11 +1761,11 @@ msgstr ""
 "verändert die globale Dispatch-Tabelle, die alle Benutzer des "
 "Moduls :mod:`copyreg` gemeinsam nutzen."
 
-#: ../../library/pickle.rst:833
+#: ../../library/pickle.rst:803
 msgid "Handling Stateful Objects"
 msgstr "Zustandsbehaftete Objekte behandeln"
 
-#: ../../library/pickle.rst:839
+#: ../../library/pickle.rst:809
 msgid ""
 "Here's an example that shows how to modify pickling behavior for a class. "
 "The :class:`!TextReader` class below opens a text file, and returns the line "
@@ -1879,7 +1786,7 @@ msgstr ""
 "Methoden :meth:`!__setstate__` und :meth:`!__getstate__` werden verwendet, "
 "um dieses Verhalten zu implementieren. ::"
 
-#: ../../library/pickle.rst:847
+#: ../../library/pickle.rst:817
 msgid ""
 "class TextReader:\n"
 "    \"\"\"Print and number lines in a text file.\"\"\"\n"
@@ -1955,11 +1862,11 @@ msgstr ""
 "        # Finally, save the file.\n"
 "        self.file = file"
 
-#: ../../library/pickle.rst:885
+#: ../../library/pickle.rst:855
 msgid "A sample usage might be something like this::"
 msgstr "Eine Beispielverwendung könnte etwa so aussehen::"
 
-#: ../../library/pickle.rst:887
+#: ../../library/pickle.rst:857
 msgid ""
 ">>> reader = TextReader(\"hello.txt\")\n"
 ">>> reader.readline()\n"
@@ -1979,11 +1886,11 @@ msgstr ""
 ">>> new_reader.readline()\n"
 "'3: Goodbye!'"
 
-#: ../../library/pickle.rst:899
+#: ../../library/pickle.rst:869
 msgid "Custom Reduction for Types, Functions, and Other Objects"
 msgstr "Eigene Reduktion für Typen, Funktionen und andere Objekte"
 
-#: ../../library/pickle.rst:903
+#: ../../library/pickle.rst:873
 msgid ""
 "Sometimes, :attr:`~Pickler.dispatch_table` may not be flexible enough. In "
 "particular we may want to customize pickling based on another criterion than "
@@ -1995,7 +1902,7 @@ msgstr ""
 "Kriterium als dem Typ des Objekts anpassen, oder man möchte das "
 "Serialisieren von Funktionen und Klassen anpassen."
 
-#: ../../library/pickle.rst:908
+#: ../../library/pickle.rst:878
 msgid ""
 "For those cases, it is possible to subclass from the :class:`Pickler` class "
 "and implement a :meth:`~Pickler.reducer_override` method. This method can "
@@ -2010,7 +1917,7 @@ msgstr ""
 "sie :data:`NotImplemented` zurückgeben, um auf das herkömmliche Verhalten "
 "zurückzufallen."
 
-#: ../../library/pickle.rst:913
+#: ../../library/pickle.rst:883
 msgid ""
 "If both the :attr:`~Pickler.dispatch_table` "
 "and :meth:`~Pickler.reducer_override` are defined, "
@@ -2020,7 +1927,7 @@ msgstr ""
 "auch :meth:`~Pickler.reducer_override` definiert, hat die "
 "Methode :meth:`~Pickler.reducer_override` Vorrang."
 
-#: ../../library/pickle.rst:918
+#: ../../library/pickle.rst:888
 msgid ""
 "For performance reasons, :meth:`~Pickler.reducer_override` may not be called "
 "for the following objects: ``None``, ``True``, ``False``, and exact "
@@ -2034,7 +1941,7 @@ msgstr ""
 "von :class:`int`, :class:`float`, :class:`bytes`, :class:`str`, :class:`dict`, :class:`set`, :class:`frozenset`, :class:`list` "
 "und :class:`tuple`."
 
-#: ../../library/pickle.rst:924
+#: ../../library/pickle.rst:894
 msgid ""
 "Here is a simple example where we allow pickling and reconstructing a given "
 "class::"
@@ -2042,7 +1949,7 @@ msgstr ""
 "Hier ist ein einfaches Beispiel, in dem wir das Serialisieren und "
 "Rekonstruieren einer bestimmten Klasse erlauben::"
 
-#: ../../library/pickle.rst:927
+#: ../../library/pickle.rst:897
 msgid ""
 "import io\n"
 "import pickle\n"
@@ -2100,11 +2007,11 @@ msgstr ""
 "assert unpickled_class.__name__ == \"MyClass\"\n"
 "assert unpickled_class.my_attribute == 1"
 
-#: ../../library/pickle.rst:959
+#: ../../library/pickle.rst:929
 msgid "Out-of-band Buffers"
 msgstr "Out-of-Band-Puffer"
 
-#: ../../library/pickle.rst:963
+#: ../../library/pickle.rst:933
 msgid ""
 "In some contexts, the :mod:`!pickle` module is used to transfer massive "
 "amounts of data.  Therefore, it can be important to minimize the number of "
@@ -2121,7 +2028,7 @@ msgstr ""
 "umwandelt, beinhaltet jedoch zwangsläufig das Kopieren von Daten in den und "
 "aus dem Pickle-Strom."
 
-#: ../../library/pickle.rst:970
+#: ../../library/pickle.rst:940
 msgid ""
 "This constraint can be eschewed if both the *provider* (the implementation "
 "of the object types to be transferred) and the *consumer* (the "
@@ -2134,11 +2041,11 @@ msgstr ""
 "Übertragungsmöglichkeiten unterstützen, die Pickle-Protokoll 5 und höher "
 "bietet."
 
-#: ../../library/pickle.rst:976
+#: ../../library/pickle.rst:946
 msgid "Provider API"
 msgstr "Provider-API"
 
-#: ../../library/pickle.rst:978
+#: ../../library/pickle.rst:948
 msgid ""
 "The large data objects to be pickled must implement "
 "a :meth:`~object.__reduce_ex__` method specialized for protocol 5 and "
@@ -2150,7 +2057,7 @@ msgstr ""
 "die für alle großen Daten eine :class:`PickleBuffer`-Instanz (statt z. B. "
 "eines :class:`bytes`-Objekts) zurückgibt."
 
-#: ../../library/pickle.rst:983
+#: ../../library/pickle.rst:953
 msgid ""
 "A :class:`PickleBuffer` object *signals* that the underlying buffer is "
 "eligible for out-of-band data transfer.  Those objects remain compatible "
@@ -2164,11 +2071,11 @@ msgstr ""
 "Consumer können sich aber auch dafür entscheiden, :mod:`!pickle` "
 "mitzuteilen, dass sie diese Puffer selbst behandeln."
 
-#: ../../library/pickle.rst:990
+#: ../../library/pickle.rst:960
 msgid "Consumer API"
 msgstr "Consumer-API"
 
-#: ../../library/pickle.rst:992
+#: ../../library/pickle.rst:962
 msgid ""
 "A communications system can enable custom handling of "
 "the :class:`PickleBuffer` objects generated when serializing an object graph."
@@ -2177,7 +2084,7 @@ msgstr ""
 "der :class:`PickleBuffer`-Objekte aktivieren, die beim Serialisieren eines "
 "Objektgraphen erzeugt werden."
 
-#: ../../library/pickle.rst:995
+#: ../../library/pickle.rst:965
 msgid ""
 "On the sending side, it needs to pass a *buffer_callback* argument "
 "to :class:`Pickler` (or to the :func:`dump` or :func:`dumps` function), "
@@ -2193,7 +2100,7 @@ msgstr ""
 "*buffer_callback* ansammelt, werden die Daten nicht in den Pickle-Strom "
 "kopiert, es wird nur eine billige Markierung eingefügt."
 
-#: ../../library/pickle.rst:1002
+#: ../../library/pickle.rst:972
 msgid ""
 "On the receiving side, it needs to pass a *buffers* argument "
 "to :class:`Unpickler` (or to the :func:`load` or :func:`loads` function), "
@@ -2211,7 +2118,7 @@ msgstr ""
 "Rekonstruktoren der Objekte erwarten, deren Serialisierung die "
 "ursprünglichen :class:`PickleBuffer`-Objekte erzeugt hat."
 
-#: ../../library/pickle.rst:1010
+#: ../../library/pickle.rst:980
 msgid ""
 "Between the sending side and the receiving side, the communications system "
 "is free to implement its own transfer mechanism for out-of-band buffers. "
@@ -2223,11 +2130,11 @@ msgstr ""
 "implementieren. Mögliche Optimierungen sind die Verwendung von gemeinsam "
 "genutztem Speicher oder datentypabhängiger Kompression."
 
-#: ../../library/pickle.rst:1016
+#: ../../library/pickle.rst:986
 msgid "Example"
 msgstr "Beispiel"
 
-#: ../../library/pickle.rst:1018
+#: ../../library/pickle.rst:988
 msgid ""
 "Here is a trivial example where we implement a :class:`bytearray` subclass "
 "able to participate in out-of-band buffer pickling::"
@@ -2236,7 +2143,7 @@ msgstr ""
 "von :class:`bytearray` implementieren, die am Out-of-Band-Puffer-"
 "Serialisieren teilnehmen kann::"
 
-#: ../../library/pickle.rst:1021
+#: ../../library/pickle.rst:991
 msgid ""
 "class ZeroCopyByteArray(bytearray):\n"
 "\n"
@@ -2280,7 +2187,7 @@ msgstr ""
 "            else:\n"
 "                return cls(obj)"
 
-#: ../../library/pickle.rst:1042
+#: ../../library/pickle.rst:1012
 msgid ""
 "The reconstructor (the ``_reconstruct`` class method) returns the buffer's "
 "providing object if it has the right type.  This is an easy way to simulate "
@@ -2291,7 +2198,7 @@ msgstr ""
 "eine einfache Möglichkeit, in diesem Spielzeugbeispiel Zero-Copy-Verhalten "
 "zu simulieren."
 
-#: ../../library/pickle.rst:1046
+#: ../../library/pickle.rst:1016
 msgid ""
 "On the consumer side, we can pickle those objects the usual way, which when "
 "unserialized will give us a copy of the original object::"
@@ -2300,7 +2207,7 @@ msgstr ""
 "serialisieren, was beim Deserialisieren eine Kopie des ursprünglichen "
 "Objekts ergibt::"
 
-#: ../../library/pickle.rst:1049
+#: ../../library/pickle.rst:1019
 msgid ""
 "b = ZeroCopyByteArray(b\"abc\")\n"
 "data = pickle.dumps(b, protocol=5)\n"
@@ -2314,7 +2221,7 @@ msgstr ""
 "print(b == new_b)  # True\n"
 "print(b is new_b)  # False: a copy was made"
 
-#: ../../library/pickle.rst:1055
+#: ../../library/pickle.rst:1025
 msgid ""
 "But if we pass a *buffer_callback* and then give back the accumulated "
 "buffers when unserializing, we are able to get back the original object::"
@@ -2323,7 +2230,7 @@ msgstr ""
 "gesammelten Puffer zurückgeben, erhalten wir das ursprüngliche Objekt "
 "zurück::"
 
-#: ../../library/pickle.rst:1058
+#: ../../library/pickle.rst:1028
 msgid ""
 "b = ZeroCopyByteArray(b\"abc\")\n"
 "buffers = []\n"
@@ -2339,7 +2246,7 @@ msgstr ""
 "print(b == new_b)  # True\n"
 "print(b is new_b)  # True: no copy was made"
 
-#: ../../library/pickle.rst:1065
+#: ../../library/pickle.rst:1035
 msgid ""
 "This example is limited by the fact that :class:`bytearray` allocates its "
 "own memory: you cannot create a :class:`bytearray` instance that is backed "
@@ -2355,178 +2262,49 @@ msgstr ""
 "und erlauben das Serialisieren ohne Kopie (oder mit so wenigen Kopien wie "
 "möglich) bei der Übertragung zwischen verschiedenen Prozessen oder Systemen."
 
-#: ../../library/pickle.rst:1072
+#: ../../library/pickle.rst:1042
 msgid ":pep:`574` -- Pickle protocol 5 with out-of-band data"
 msgstr ":pep:`574` -- Pickle-Protokoll 5 mit Out-of-Band-Daten"
 
-#: ../../library/pickle.rst:1078
-msgid "Restricting Globals"
-msgstr "Globale Namen einschränken"
+#: ../../library/pickle.rst:1048
+msgid "Security considerations"
+msgstr ""
 
-#: ../../library/pickle.rst:1083
+#: ../../library/pickle.rst:1050
 msgid ""
-"By default, unpickling will import any class or function that it finds in "
-"the pickle data.  For many applications, this behaviour is unacceptable as "
-"it permits the unpickler to import and invoke arbitrary code.  Just consider "
-"what this hand-crafted pickle data stream does when loaded::"
+":mod:`pickle` is not suitable for use with untrusted data.  Other data "
+"serialization formats, like JSON, encode data but do not encode instructions "
+"on how to load that data.  The pickle protocol, by contrast, includes code "
+"for the unpickler to run when reconstituting objects from their pickled "
+"format."
 msgstr ""
-"Standardmäßig importiert das Deserialisieren jede Klasse oder Funktion, die "
-"es in den Pickle-Daten findet. Für viele Anwendungen ist dieses Verhalten "
-"inakzeptabel, da es dem Unpickler erlaubt, beliebigen Code zu importieren "
-"und aufzurufen. Überlege nur, was dieser von Hand gebaute Pickle-Datenstrom "
-"beim Laden tut::"
 
-#: ../../library/pickle.rst:1088
+#: ../../library/pickle.rst:1055
 msgid ""
-">>> import pickle\n"
-">>> pickle.loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
-"hello world\n"
-"0"
+"Treat unpickling as executing arbitrary code.  A pickled object is a set of "
+"instructions -- a subroutine -- for reconstructing the original object."
 msgstr ""
-">>> import pickle\n"
-">>> pickle.loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
-"hello world\n"
-"0"
 
-#: ../../library/pickle.rst:1093
+#: ../../library/pickle.rst:1058
 msgid ""
-"In this example, the unpickler imports the :func:`os.system` function and "
-"then apply the string argument \"echo hello world\".  Although this example "
-"is inoffensive, it is not difficult to imagine one that could damage your "
-"system."
+"Only unpickle data from sources that you control, and ensure that your "
+"pickled data is not susceptible to tampering by malicious actors.  If "
+"pickled data is stored or sent somewhere it could be modified, consider "
+"signing it (for example, with :mod:`hmac`) and verifying the signature "
+"before unpickling."
 msgstr ""
-"In diesem Beispiel importiert der Unpickler die Funktion :func:`os.system` "
-"und wendet dann das Zeichenketten-Argument „echo hello world“ an. Obwohl "
-"dieses Beispiel harmlos ist, ist es nicht schwer, sich eines vorzustellen, "
-"das dein System beschädigen könnte."
 
-#: ../../library/pickle.rst:1097
+#: ../../library/pickle.rst:1063
 msgid ""
-"For this reason, you may want to control what gets unpickled by "
-"customizing :meth:`Unpickler.find_class`.  Unlike its name "
-"suggests, :meth:`Unpickler.find_class` is called whenever a global (i.e., a "
-"class or a function) is requested.  Thus it is possible to either completely "
-"forbid globals or restrict them to a safe subset."
+"Prefer other serialization and deserialization libraries, like :mod:`json`, "
+"when you do not need the full capabilities of :mod:`pickle`."
 msgstr ""
-"Aus diesem Grund möchtest du vielleicht steuern, was deserialisiert wird, "
-"indem du :meth:`Unpickler.find_class` anpasst. Anders als der Name vermuten "
-"lässt, wird :meth:`Unpickler.find_class` aufgerufen, sobald ein globaler "
-"Name (d. h. eine Klasse oder eine Funktion) angefordert wird. Deshalb ist es "
-"möglich, globale Namen entweder vollständig zu verbieten oder auf eine "
-"sichere Teilmenge einzuschränken."
 
-#: ../../library/pickle.rst:1103
-msgid ""
-"Here is an example of an unpickler allowing only few safe classes from "
-"the :mod:`builtins` module to be loaded::"
-msgstr ""
-"Hier ist ein Beispiel für einen Unpickler, der nur wenige sichere Klassen "
-"aus dem Modul :mod:`builtins` laden lässt::"
-
-#: ../../library/pickle.rst:1106
-msgid ""
-"import builtins\n"
-"import io\n"
-"import pickle\n"
-"\n"
-"safe_builtins = {\n"
-"    'range',\n"
-"    'complex',\n"
-"    'set',\n"
-"    'frozenset',\n"
-"    'slice',\n"
-"}\n"
-"\n"
-"class RestrictedUnpickler(pickle.Unpickler):\n"
-"\n"
-"    def find_class(self, module, name):\n"
-"        # Only allow safe classes from builtins.\n"
-"        if module == \"builtins\" and name in safe_builtins:\n"
-"            return getattr(builtins, name)\n"
-"        # Forbid everything else.\n"
-"        raise pickle.UnpicklingError(\"global '%s.%s' is forbidden\" %\n"
-"                                     (module, name))\n"
-"\n"
-"def restricted_loads(s):\n"
-"    \"\"\"Helper function analogous to pickle.loads().\"\"\"\n"
-"    return RestrictedUnpickler(io.BytesIO(s)).load()"
-msgstr ""
-"import builtins\n"
-"import io\n"
-"import pickle\n"
-"\n"
-"safe_builtins = {\n"
-"    'range',\n"
-"    'complex',\n"
-"    'set',\n"
-"    'frozenset',\n"
-"    'slice',\n"
-"}\n"
-"\n"
-"class RestrictedUnpickler(pickle.Unpickler):\n"
-"\n"
-"    def find_class(self, module, name):\n"
-"        # Only allow safe classes from builtins.\n"
-"        if module == \"builtins\" and name in safe_builtins:\n"
-"            return getattr(builtins, name)\n"
-"        # Forbid everything else.\n"
-"        raise pickle.UnpicklingError(\"global '%s.%s' is forbidden\" %\n"
-"                                     (module, name))\n"
-"\n"
-"def restricted_loads(s):\n"
-"    \"\"\"Helper function analogous to pickle.loads().\"\"\"\n"
-"    return RestrictedUnpickler(io.BytesIO(s)).load()"
-
-#: ../../library/pickle.rst:1132
-msgid "A sample usage of our unpickler working as intended::"
-msgstr ""
-"Eine Beispielverwendung unseres Unpicklers, der wie vorgesehen funktioniert::"
-
-#: ../../library/pickle.rst:1134
-msgid ""
-">>> restricted_loads(pickle.dumps([1, 2, range(15)]))\n"
-"[1, 2, range(0, 15)]\n"
-">>> restricted_loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
-"Traceback (most recent call last):\n"
-"  ...\n"
-"pickle.UnpicklingError: global 'os.system' is forbidden\n"
-">>> restricted_loads(b'cbuiltins\\neval\\n'\n"
-"...                  b'(S\\'getattr(__import__(\"os\"), \"system\")'\n"
-"...                  b'(\"echo hello world\")\\'\\ntR.')\n"
-"Traceback (most recent call last):\n"
-"  ...\n"
-"pickle.UnpicklingError: global 'builtins.eval' is forbidden"
-msgstr ""
-">>> restricted_loads(pickle.dumps([1, 2, range(15)]))\n"
-"[1, 2, range(0, 15)]\n"
-">>> restricted_loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
-"Traceback (most recent call last):\n"
-"  ...\n"
-"pickle.UnpicklingError: global 'os.system' is forbidden\n"
-">>> restricted_loads(b'cbuiltins\\neval\\n'\n"
-"...                  b'(S\\'getattr(__import__(\"os\"), \"system\")'\n"
-"...                  b'(\"echo hello world\")\\'\\ntR.')\n"
-"Traceback (most recent call last):\n"
-"  ...\n"
-"pickle.UnpicklingError: global 'builtins.eval' is forbidden"
-
-#: ../../library/pickle.rst:1151
-msgid ""
-"As our examples shows, you have to be careful with what you allow to be "
-"unpickled.  Therefore if security is a concern, you may want to consider "
-"alternatives such as the marshalling API in :mod:`xmlrpc.client` or third-"
-"party solutions."
-msgstr ""
-"Wie unsere Beispiele zeigen, musst du vorsichtig damit sein, was du "
-"deserialisieren lässt. Wenn Sicherheit ein Thema ist, solltest du daher "
-"Alternativen wie die Marshalling-API in :mod:`xmlrpc.client` oder Lösungen "
-"von Drittanbietern in Betracht ziehen."
-
-#: ../../library/pickle.rst:1158
+#: ../../library/pickle.rst:1068
 msgid "Performance"
 msgstr "Leistung"
 
-#: ../../library/pickle.rst:1160
+#: ../../library/pickle.rst:1070
 msgid ""
 "Recent versions of the pickle protocol (from protocol 2 and upwards) feature "
 "efficient binary encodings for several common features and built-in types. "
@@ -2537,18 +2315,18 @@ msgstr ""
 "Außerdem hat das Modul :mod:`!pickle` einen transparenten Optimierer, der in "
 "C geschrieben ist."
 
-#: ../../library/pickle.rst:1168
+#: ../../library/pickle.rst:1078
 msgid "Examples"
 msgstr "Beispiele"
 
-#: ../../library/pickle.rst:1170
+#: ../../library/pickle.rst:1080
 msgid ""
 "For the simplest code, use the :func:`dump` and :func:`load` functions. ::"
 msgstr ""
 "Für den einfachsten Code verwende die Funktionen :func:`dump` "
 "und :func:`load`. ::"
 
-#: ../../library/pickle.rst:1172
+#: ../../library/pickle.rst:1082
 msgid ""
 "import pickle\n"
 "\n"
@@ -2576,12 +2354,12 @@ msgstr ""
 "    # Pickle the 'data' dictionary using the highest protocol available.\n"
 "    pickle.dump(data, f, pickle.HIGHEST_PROTOCOL)"
 
-#: ../../library/pickle.rst:1186
+#: ../../library/pickle.rst:1096
 msgid "The following example reads the resulting pickled data. ::"
 msgstr ""
 "Das folgende Beispiel liest die dabei entstandenen serialisierten Daten. ::"
 
-#: ../../library/pickle.rst:1188
+#: ../../library/pickle.rst:1098
 msgid ""
 "import pickle\n"
 "\n"
@@ -2597,11 +2375,11 @@ msgstr ""
 "    # have to specify it.\n"
 "    data = pickle.load(f)"
 
-#: ../../library/pickle.rst:1203
+#: ../../library/pickle.rst:1113
 msgid "Command-line interface"
 msgstr "Befehlszeilenschnittstelle"
 
-#: ../../library/pickle.rst:1205
+#: ../../library/pickle.rst:1115
 msgid ""
 "The :mod:`!pickle` module can be invoked as a script from the command line, "
 "it will display contents of the pickle files. However, when the pickle file "
@@ -2616,71 +2394,114 @@ msgstr ""
 "Bytecode nicht ausführt, siehe :ref:`pickletools-CLI-Nutzung <pickletools-"
 "cli>`."
 
-#: ../../library/pickle.rst:1211
+#: ../../library/pickle.rst:1121
 msgid "python -m pickle pickle_file [pickle_file ...]"
 msgstr "python -m pickle pickle_file [pickle_file ...]"
 
-#: ../../library/pickle.rst:1215
+#: ../../library/pickle.rst:1125
 msgid "The following option is accepted:"
 msgstr "Die folgende Option wird akzeptiert:"
 
-#: ../../library/pickle.rst:1221
+#: ../../library/pickle.rst:1131
 msgid ""
 "A pickle file to read, or ``-`` to indicate reading from standard input."
 msgstr ""
 "Eine zu lesende Pickle-Datei oder ``-``, um das Lesen von der "
 "Standardeingabe anzugeben."
 
-#: ../../library/pickle.rst:1226
+#: ../../library/pickle.rst:1137
+#, fuzzy
+msgid "History of the pickle protocol"
+msgstr "persistent_id (pickle protocol)"
+
+#: ../../library/pickle.rst:1139
+msgid ""
+"The protocol for ``pickle`` has evolved over the course of multiple "
+"iterations:"
+msgstr ""
+
+#: ../../library/pickle.rst:1141
+msgid "Version 0: the original \"human-readable\" protocol."
+msgstr ""
+
+#: ../../library/pickle.rst:1142
+msgid "Version 1: updates pickle to a binary format."
+msgstr ""
+
+#: ../../library/pickle.rst:1143
+msgid ""
+"Version 2: improves efficiency, establishes version numbers, and introduces "
+"extensions via :mod:`copyreg`. See :pep:`307`."
+msgstr ""
+
+#: ../../library/pickle.rst:1144
+msgid ""
+"Verison 3: adds support for Python 3 features like :class:`bytes` objects."
+msgstr ""
+
+#: ../../library/pickle.rst:1145
+msgid ""
+"Version 4: makes multiple improvements, especially for pickling large "
+"objects. See :pep:`3154`."
+msgstr ""
+
+#: ../../library/pickle.rst:1146
+msgid ""
+"Version 5: makes further improvements for large objects and "
+"introduces :ref:`out-of-band buffer <pickle-oob>` support. See :pep:`574`."
+msgstr ""
+
+#: ../../library/pickle.rst:1150
 msgid "Module :mod:`copyreg`"
 msgstr "Modul :mod:`copyreg`"
 
-#: ../../library/pickle.rst:1227
+#: ../../library/pickle.rst:1151
 msgid "Pickle interface constructor registration for extension types."
 msgstr ""
 "Registrierung von Pickle-Schnittstellen-Konstruktoren für Erweiterungstypen."
 
-#: ../../library/pickle.rst:1229
+#: ../../library/pickle.rst:1153
 msgid "Module :mod:`pickletools`"
 msgstr "Modul :mod:`pickletools`"
 
-#: ../../library/pickle.rst:1230
+#: ../../library/pickle.rst:1154
 msgid "Tools for working with and analyzing pickled data."
 msgstr "Werkzeuge zum Arbeiten mit und Analysieren von serialisierten Daten."
 
-#: ../../library/pickle.rst:1232
+#: ../../library/pickle.rst:1156
 msgid "Module :mod:`shelve`"
 msgstr "Modul :mod:`shelve`"
 
-#: ../../library/pickle.rst:1233
+#: ../../library/pickle.rst:1157
 msgid "Indexed databases of objects; uses :mod:`!pickle`."
 msgstr "Indizierte Datenbanken von Objekten, verwendet :mod:`!pickle`."
 
-#: ../../library/pickle.rst:1235
+#: ../../library/pickle.rst:1159
 msgid "Module :mod:`copy`"
 msgstr "Modul :mod:`copy`"
 
-#: ../../library/pickle.rst:1236
+#: ../../library/pickle.rst:1160
 msgid "Shallow and deep object copying."
 msgstr "Flaches und tiefes Kopieren von Objekten."
 
-#: ../../library/pickle.rst:1238
+#: ../../library/pickle.rst:1162
 msgid "Module :mod:`marshal`"
 msgstr "Modul :mod:`marshal`"
 
-#: ../../library/pickle.rst:1239
+#: ../../library/pickle.rst:1163
 msgid "High-performance serialization of built-in types."
 msgstr "Hochleistungs-Serialisierung integrierter Typen."
 
-#: ../../library/pickle.rst:1243
+#: ../../library/pickle.rst:1167
 msgid "Footnotes"
 msgstr "Fußnoten"
 
-#: ../../library/pickle.rst:1244
-msgid "Don't confuse this with the :mod:`marshal` module"
+#: ../../library/pickle.rst:1168
+#, fuzzy
+msgid "Don't confuse this with the :mod:`marshal` module."
 msgstr "Verwechsle dies nicht mit dem Modul :mod:`marshal`"
 
-#: ../../library/pickle.rst:1246
+#: ../../library/pickle.rst:1170
 msgid ""
 "This is why :keyword:`lambda` functions cannot be pickled:  all :keyword:`!"
 "lambda` functions share the same name:  ``<lambda>``."
@@ -2688,15 +2509,13 @@ msgstr ""
 "Deshalb lassen sich :keyword:`lambda`-Funktionen nicht serialisieren: "
 "Alle :keyword:`!lambda`-Funktionen haben denselben Namen: ``<lambda>``."
 
-#: ../../library/pickle.rst:1249
+#: ../../library/pickle.rst:1173
 msgid ""
-"The exception raised will likely be an :exc:`ImportError` or "
-"an :exc:`AttributeError` but it could be something else."
+"If the class or name is missing, unpickling will raise an error -- most "
+"likely an :exc:`ImportError` or an :exc:`AttributeError`."
 msgstr ""
-"Die ausgelöste Ausnahme ist wahrscheinlich ein :exc:`ImportError` oder "
-"ein :exc:`AttributeError`, kann aber auch etwas anderes sein."
 
-#: ../../library/pickle.rst:1252
+#: ../../library/pickle.rst:1176
 msgid ""
 "The :mod:`copy` module uses this protocol for shallow and deep copying "
 "operations."
@@ -2704,7 +2523,7 @@ msgstr ""
 "Das Modul :mod:`copy` verwendet dieses Protokoll für flache und tiefe "
 "Kopiervorgänge."
 
-#: ../../library/pickle.rst:1255
+#: ../../library/pickle.rst:1179
 msgid ""
 "The limitation on alphanumeric characters is due to the fact that persistent "
 "IDs in protocol 0 are delimited by the newline character.  Therefore if any "
@@ -2744,34 +2563,459 @@ msgstr "flattening"
 msgid "pickling"
 msgstr "pickling"
 
-#: ../../library/pickle.rst:107
+#: ../../library/pickle.rst:43
 msgid "External Data Representation"
 msgstr "External Data Representation"
 
-#: ../../library/pickle.rst:672
+#: ../../library/pickle.rst:642
 msgid "copy"
 msgstr "copy"
 
-#: ../../library/pickle.rst:672
+#: ../../library/pickle.rst:642
 msgid "protocol"
 msgstr "Protokoll"
 
-#: ../../library/pickle.rst:759
+#: ../../library/pickle.rst:729
 msgid "persistent_id (pickle protocol)"
 msgstr "persistent_id (pickle protocol)"
 
-#: ../../library/pickle.rst:759
+#: ../../library/pickle.rst:729
 msgid "persistent_load (pickle protocol)"
 msgstr "persistent_load (pickle protocol)"
 
-#: ../../library/pickle.rst:835
+#: ../../library/pickle.rst:805
 msgid "__getstate__() (copy protocol)"
 msgstr "__getstate__() (copy protocol)"
 
-#: ../../library/pickle.rst:835
+#: ../../library/pickle.rst:805
 msgid "__setstate__() (copy protocol)"
 msgstr "__setstate__() (copy protocol)"
 
-#: ../../library/pickle.rst:1080
-msgid "find_class() (pickle protocol)"
-msgstr "find_class() (pickle protocol)"
+#~ msgid ""
+#~ "Consider signing data with :mod:`hmac` if you need to ensure that it has "
+#~ "not been tampered with."
+#~ msgstr ""
+#~ "Erwäge, Daten mit :mod:`hmac` zu signieren, wenn du sicherstellen musst, "
+#~ "dass sie nicht manipuliert wurden."
+
+#~ msgid ""
+#~ "Safer serialization formats such as :mod:`json` may be more appropriate "
+#~ "if you are processing untrusted data. See :ref:`comparison-with-json`."
+#~ msgstr ""
+#~ "Sicherere Serialisierungsformate wie :mod:`json` sind möglicherweise "
+#~ "besser geeignet, wenn du nicht vertrauenswürdige Daten verarbeitest. "
+#~ "Siehe :ref:`comparison-with-json`."
+
+#~ msgid "Relationship to other Python modules"
+#~ msgstr "Beziehung zu anderen Python-Modulen"
+
+#~ msgid "Comparison with ``marshal``"
+#~ msgstr "Vergleich mit ``marshal``"
+
+#~ msgid ""
+#~ "Python has a more primitive serialization module called :mod:`marshal`, "
+#~ "but in general :mod:`!pickle` should always be the preferred way to "
+#~ "serialize Python objects.  :mod:`marshal` exists primarily to support "
+#~ "Python's :file:`.pyc` files."
+#~ msgstr ""
+#~ "Python hat ein primitiveres Serialisierungsmodul namens :mod:`marshal`, "
+#~ "aber im Allgemeinen sollte :mod:`!pickle` immer der bevorzugte Weg sein, "
+#~ "Python-Objekte zu serialisieren. :mod:`marshal` existiert hauptsächlich, "
+#~ "um die :file:`.pyc`-Dateien von Python zu unterstützen."
+
+#~ msgid ""
+#~ "The :mod:`!pickle` module differs from :mod:`marshal` in several "
+#~ "significant ways:"
+#~ msgstr ""
+#~ "Das Modul :mod:`!pickle` unterscheidet sich in mehreren wesentlichen "
+#~ "Punkten von :mod:`marshal`:"
+
+#~ msgid ""
+#~ ":mod:`marshal` cannot be used to serialize user-defined classes and their "
+#~ "instances.  :mod:`!pickle` can save and restore class instances "
+#~ "transparently, however the class definition must be importable and live "
+#~ "in the same module as when the object was pickled."
+#~ msgstr ""
+#~ ":mod:`marshal` kann nicht verwendet werden, um benutzerdefinierte Klassen "
+#~ "und ihre Instanzen zu serialisieren. :mod:`!pickle` kann Klasseninstanzen "
+#~ "dagegen transparent speichern und wiederherstellen, aber die "
+#~ "Klassendefinition muss importierbar sein und im selben Modul liegen wie "
+#~ "beim Serialisieren des Objekts."
+
+#~ msgid ""
+#~ "The :mod:`marshal` serialization format is not guaranteed to be portable "
+#~ "across Python versions.  Because its primary job in life is to "
+#~ "support :file:`.pyc` files, the Python implementers reserve the right to "
+#~ "change the serialization format in non-backwards compatible ways should "
+#~ "the need arise. The :mod:`!pickle` serialization format is guaranteed to "
+#~ "be backwards compatible across Python releases provided a compatible "
+#~ "pickle protocol is chosen and pickling and unpickling code deals with "
+#~ "Python 2 to Python 3 type differences if your data is crossing that "
+#~ "unique breaking change language boundary."
+#~ msgstr ""
+#~ "Das Serialisierungsformat von :mod:`marshal` ist nicht garantiert "
+#~ "zwischen Python-Versionen portabel. Weil seine Hauptaufgabe darin "
+#~ "besteht, :file:`.pyc`-Dateien zu unterstützen, behalten sich die Python-"
+#~ "Entwickler das Recht vor, das Serialisierungsformat bei Bedarf auf nicht "
+#~ "abwärtskompatible Weise zu ändern. Das Serialisierungsformat von :mod:`!"
+#~ "pickle` ist über Python-Versionen hinweg garantiert abwärtskompatibel, "
+#~ "vorausgesetzt, es wird ein kompatibles Pickle-Protokoll gewählt und der "
+#~ "Code zum Serialisieren und Deserialisieren berücksichtigt die "
+#~ "Typunterschiede zwischen Python 2 und Python 3, falls deine Daten diese "
+#~ "einzigartige, inkompatible Sprachgrenze überschreiten."
+
+#~ msgid "Comparison with ``json``"
+#~ msgstr "Vergleich mit ``json``"
+
+#~ msgid ""
+#~ "There are fundamental differences between the pickle protocols and `JSON "
+#~ "(JavaScript Object Notation) <https://json.org>`_:"
+#~ msgstr ""
+#~ "Es gibt grundlegende Unterschiede zwischen den Pickle-Protokollen und "
+#~ "`JSON (JavaScript Object Notation) <https://json.org>`_:"
+
+#~ msgid ""
+#~ "JSON is a text serialization format (it outputs unicode text, although "
+#~ "most of the time it is then encoded to ``utf-8``), while pickle is a "
+#~ "binary serialization format;"
+#~ msgstr ""
+#~ "JSON ist ein Text-Serialisierungsformat (es gibt Unicode-Text aus, der "
+#~ "meist anschließend nach ``utf-8`` kodiert wird), während Pickle ein "
+#~ "binäres Serialisierungsformat ist."
+
+#~ msgid "JSON is human-readable, while pickle is not;"
+#~ msgstr "JSON ist für Menschen lesbar, Pickle nicht."
+
+#~ msgid ""
+#~ "JSON is interoperable and widely used outside of the Python ecosystem, "
+#~ "while pickle is Python-specific;"
+#~ msgstr ""
+#~ "JSON ist interoperabel und wird außerhalb des Python-Ökosystems weit "
+#~ "verbreitet verwendet, Pickle ist Python-spezifisch."
+
+#~ msgid ""
+#~ "JSON, by default, can only represent a subset of the Python built-in "
+#~ "types, and no custom classes; pickle can represent an extremely large "
+#~ "number of Python types (many of them automatically, by clever usage of "
+#~ "Python's introspection facilities; complex cases can be tackled by "
+#~ "implementing :ref:`specific object APIs <pickle-inst>`);"
+#~ msgstr ""
+#~ "JSON kann standardmäßig nur eine Teilmenge der integrierten Python-Typen "
+#~ "darstellen und keine eigenen Klassen. Pickle kann eine extrem große "
+#~ "Anzahl von Python-Typen darstellen (viele davon automatisch durch "
+#~ "geschickte Nutzung der Introspektionsfunktionen von Python, und komplexe "
+#~ "Fälle lassen sich durch die Implementierung :ref:`spezifischer Objekt-"
+#~ "APIs <pickle-inst>` lösen)."
+
+#~ msgid ""
+#~ "Unlike pickle, deserializing untrusted JSON does not in itself create an "
+#~ "arbitrary code execution vulnerability."
+#~ msgstr ""
+#~ "Anders als bei Pickle erzeugt das Deserialisieren nicht "
+#~ "vertrauenswürdiger JSON-Daten für sich genommen keine Schwachstelle zur "
+#~ "Ausführung beliebigen Codes."
+
+#~ msgid ""
+#~ "The :mod:`json` module: a standard library module allowing JSON "
+#~ "serialization and deserialization."
+#~ msgstr ""
+#~ "Das Modul :mod:`json`: ein Modul der Standardbibliothek, das JSON-"
+#~ "Serialisierung und -Deserialisierung erlaubt."
+
+#~ msgid "Data stream format"
+#~ msgstr "Format des Datenstroms"
+
+#~ msgid ""
+#~ "The data format used by :mod:`!pickle` is Python-specific.  This has the "
+#~ "advantage that there are no restrictions imposed by external standards "
+#~ "such as JSON (which can't represent pointer sharing); however it means "
+#~ "that non-Python programs may not be able to reconstruct pickled Python "
+#~ "objects."
+#~ msgstr ""
+#~ "Das von :mod:`!pickle` verwendete Datenformat ist Python-spezifisch. Das "
+#~ "hat den Vorteil, dass keine Einschränkungen durch externe Standards wie "
+#~ "JSON bestehen (das gemeinsame Zeiger nicht darstellen kann). Es bedeutet "
+#~ "aber, dass Nicht-Python-Programme serialisierte Python-Objekte "
+#~ "möglicherweise nicht rekonstruieren können."
+
+#~ msgid ""
+#~ "Protocol version 0 is the original \"human-readable\" protocol and is "
+#~ "backwards compatible with earlier versions of Python."
+#~ msgstr ""
+#~ "Protokollversion 0 ist das ursprüngliche „menschenlesbare“ Protokoll und "
+#~ "mit früheren Python-Versionen abwärtskompatibel."
+
+#~ msgid ""
+#~ "Protocol version 1 is an old binary format which is also compatible with "
+#~ "earlier versions of Python."
+#~ msgstr ""
+#~ "Protokollversion 1 ist ein altes binäres Format, das ebenfalls mit "
+#~ "früheren Python-Versionen kompatibel ist."
+
+#~ msgid ""
+#~ "Protocol version 2 was introduced in Python 2.3.  It provides much more "
+#~ "efficient pickling of :term:`new-style classes <new-style class>`.  Refer "
+#~ "to :pep:`307` for information about improvements brought by protocol 2."
+#~ msgstr ""
+#~ "Protokollversion 2 wurde in Python 2.3 eingeführt. Sie ermöglicht ein "
+#~ "deutlich effizienteres Serialisieren von :term:`New-Style-Klassen <new-"
+#~ "style class>`. Informationen zu den Verbesserungen von Protokoll 2 finden "
+#~ "sich in :pep:`307`."
+
+#~ msgid ""
+#~ "Protocol version 3 was added in Python 3.0.  It has explicit support "
+#~ "for :class:`bytes` objects and cannot be unpickled by Python 2.x.  This "
+#~ "was the default protocol in Python 3.0--3.7."
+#~ msgstr ""
+#~ "Protokollversion 3 wurde in Python 3.0 hinzugefügt. Sie "
+#~ "unterstützt :class:`bytes`-Objekte ausdrücklich und kann von Python 2.x "
+#~ "nicht deserialisiert werden. Dies war das Standardprotokoll in Python "
+#~ "3.0--3.7."
+
+#~ msgid ""
+#~ "Protocol version 4 was added in Python 3.4.  It adds support for very "
+#~ "large objects, pickling more kinds of objects, and some data format "
+#~ "optimizations.  This was the default protocol in Python 3.8--3.13. Refer "
+#~ "to :pep:`3154` for information about improvements brought by protocol 4."
+#~ msgstr ""
+#~ "Protokollversion 4 wurde in Python 3.4 hinzugefügt. Sie bringt "
+#~ "Unterstützung für sehr große Objekte, das Serialisieren weiterer "
+#~ "Objektarten und einige Optimierungen des Datenformats. Dies war das "
+#~ "Standardprotokoll in Python 3.8--3.13. Informationen zu den "
+#~ "Verbesserungen von Protokoll 4 finden sich in :pep:`3154`."
+
+#~ msgid ""
+#~ "Protocol version 5 was added in Python 3.8.  It adds support for out-of-"
+#~ "band data and speedup for in-band data.  It is the default protocol "
+#~ "starting with Python 3.14.  Refer to :pep:`574` for information about "
+#~ "improvements brought by protocol 5."
+#~ msgstr ""
+#~ "Protokollversion 5 wurde in Python 3.8 hinzugefügt. Sie bringt "
+#~ "Unterstützung für Out-of-Band-Daten und eine Beschleunigung für In-Band-"
+#~ "Daten. Sie ist seit Python 3.14 das Standardprotokoll. Informationen zu "
+#~ "den Verbesserungen von Protokoll 5 finden sich in :pep:`574`."
+
+#~ msgid ""
+#~ "Serialization is a more primitive notion than persistence; "
+#~ "although :mod:`!pickle` reads and writes file objects, it does not handle "
+#~ "the issue of naming persistent objects, nor the (even more complicated) "
+#~ "issue of concurrent access to persistent objects.  The :mod:`!pickle` "
+#~ "module can transform a complex object into a byte stream and it can "
+#~ "transform the byte stream into an object with the same internal "
+#~ "structure.  Perhaps the most obvious thing to do with these byte streams "
+#~ "is to write them onto a file, but it is also conceivable to send them "
+#~ "across a network or store them in a database.  The :mod:`shelve` module "
+#~ "provides a simple interface to pickle and unpickle objects on DBM-style "
+#~ "database files."
+#~ msgstr ""
+#~ "Serialisierung ist ein primitiverer Begriff als Persistenz. Obwohl :mod:`!"
+#~ "pickle` Dateiobjekte liest und schreibt, kümmert es sich weder um die "
+#~ "Benennung persistenter Objekte noch um das (noch kompliziertere) Problem "
+#~ "des gleichzeitigen Zugriffs auf persistente Objekte. Das Modul :mod:`!"
+#~ "pickle` kann ein komplexes Objekt in einen Bytestrom umwandeln und den "
+#~ "Bytestrom in ein Objekt mit derselben inneren Struktur zurückverwandeln. "
+#~ "Am naheliegendsten ist es vielleicht, diese Bytesströme in eine Datei zu "
+#~ "schreiben, aber es ist auch denkbar, sie über ein Netzwerk zu senden oder "
+#~ "in einer Datenbank zu speichern. Das Modul :mod:`shelve` bietet eine "
+#~ "einfache Schnittstelle zum Serialisieren und Deserialisieren von Objekten "
+#~ "in Datenbankdateien im DBM-Stil."
+
+#~ msgid "The following types can be pickled:"
+#~ msgstr "Die folgenden Typen lassen sich serialisieren:"
+
+#~ msgid ""
+#~ "Similarly, classes are pickled by fully qualified name, so the same "
+#~ "restrictions in the unpickling environment apply.  Note that none of the "
+#~ "class's code or data is pickled, so in the following example the class "
+#~ "attribute ``attr`` is not restored in the unpickling environment::"
+#~ msgstr ""
+#~ "Ebenso werden Klassen über ihren vollständig qualifizierten Namen "
+#~ "serialisiert, daher gelten in der Umgebung, in der deserialisiert wird, "
+#~ "dieselben Einschränkungen. Beachte, dass weder der Code noch die Daten "
+#~ "der Klasse serialisiert werden, sodass im folgenden Beispiel das "
+#~ "Klassenattribut ``attr`` in der Umgebung, in der deserialisiert wird, "
+#~ "nicht wiederhergestellt wird::"
+
+#~ msgid ""
+#~ "Similarly, when class instances are pickled, their class's code and data "
+#~ "are not pickled along with them.  Only the instance data are pickled.  "
+#~ "This is done on purpose, so you can fix bugs in a class or add methods to "
+#~ "the class and still load objects that were created with an earlier "
+#~ "version of the class.  If you plan to have long-lived objects that will "
+#~ "see many versions of a class, it may be worthwhile to put a version "
+#~ "number in the objects so that suitable conversions can be made by the "
+#~ "class's :meth:`~object.__setstate__` method."
+#~ msgstr ""
+#~ "Ebenso werden beim Serialisieren von Klasseninstanzen der Code und die "
+#~ "Daten ihrer Klasse nicht mitserialisiert. Nur die Instanzdaten werden "
+#~ "serialisiert. Das geschieht absichtlich, damit du Fehler in einer Klasse "
+#~ "beheben oder der Klasse Methoden hinzufügen und trotzdem Objekte laden "
+#~ "kannst, die mit einer früheren Version der Klasse erzeugt wurden. Wenn du "
+#~ "langlebige Objekte planst, die viele Versionen einer Klasse erleben "
+#~ "werden, kann es sich lohnen, den Objekten eine Versionsnummer mitzugeben, "
+#~ "damit die Methode :meth:`~object.__setstate__` der Klasse passende "
+#~ "Umwandlungen vornehmen kann."
+
+#~ msgid "Restricting Globals"
+#~ msgstr "Globale Namen einschränken"
+
+#~ msgid ""
+#~ "By default, unpickling will import any class or function that it finds in "
+#~ "the pickle data.  For many applications, this behaviour is unacceptable "
+#~ "as it permits the unpickler to import and invoke arbitrary code.  Just "
+#~ "consider what this hand-crafted pickle data stream does when loaded::"
+#~ msgstr ""
+#~ "Standardmäßig importiert das Deserialisieren jede Klasse oder Funktion, "
+#~ "die es in den Pickle-Daten findet. Für viele Anwendungen ist dieses "
+#~ "Verhalten inakzeptabel, da es dem Unpickler erlaubt, beliebigen Code zu "
+#~ "importieren und aufzurufen. Überlege nur, was dieser von Hand gebaute "
+#~ "Pickle-Datenstrom beim Laden tut::"
+
+#~ msgid ""
+#~ ">>> import pickle\n"
+#~ ">>> pickle.loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
+#~ "hello world\n"
+#~ "0"
+#~ msgstr ""
+#~ ">>> import pickle\n"
+#~ ">>> pickle.loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
+#~ "hello world\n"
+#~ "0"
+
+#~ msgid ""
+#~ "In this example, the unpickler imports the :func:`os.system` function and "
+#~ "then apply the string argument \"echo hello world\".  Although this "
+#~ "example is inoffensive, it is not difficult to imagine one that could "
+#~ "damage your system."
+#~ msgstr ""
+#~ "In diesem Beispiel importiert der Unpickler die "
+#~ "Funktion :func:`os.system` und wendet dann das Zeichenketten-Argument "
+#~ "„echo hello world“ an. Obwohl dieses Beispiel harmlos ist, ist es nicht "
+#~ "schwer, sich eines vorzustellen, das dein System beschädigen könnte."
+
+#~ msgid ""
+#~ "For this reason, you may want to control what gets unpickled by "
+#~ "customizing :meth:`Unpickler.find_class`.  Unlike its name "
+#~ "suggests, :meth:`Unpickler.find_class` is called whenever a global (i.e., "
+#~ "a class or a function) is requested.  Thus it is possible to either "
+#~ "completely forbid globals or restrict them to a safe subset."
+#~ msgstr ""
+#~ "Aus diesem Grund möchtest du vielleicht steuern, was deserialisiert wird, "
+#~ "indem du :meth:`Unpickler.find_class` anpasst. Anders als der Name "
+#~ "vermuten lässt, wird :meth:`Unpickler.find_class` aufgerufen, sobald ein "
+#~ "globaler Name (d. h. eine Klasse oder eine Funktion) angefordert wird. "
+#~ "Deshalb ist es möglich, globale Namen entweder vollständig zu verbieten "
+#~ "oder auf eine sichere Teilmenge einzuschränken."
+
+#~ msgid ""
+#~ "Here is an example of an unpickler allowing only few safe classes from "
+#~ "the :mod:`builtins` module to be loaded::"
+#~ msgstr ""
+#~ "Hier ist ein Beispiel für einen Unpickler, der nur wenige sichere Klassen "
+#~ "aus dem Modul :mod:`builtins` laden lässt::"
+
+#~ msgid ""
+#~ "import builtins\n"
+#~ "import io\n"
+#~ "import pickle\n"
+#~ "\n"
+#~ "safe_builtins = {\n"
+#~ "    'range',\n"
+#~ "    'complex',\n"
+#~ "    'set',\n"
+#~ "    'frozenset',\n"
+#~ "    'slice',\n"
+#~ "}\n"
+#~ "\n"
+#~ "class RestrictedUnpickler(pickle.Unpickler):\n"
+#~ "\n"
+#~ "    def find_class(self, module, name):\n"
+#~ "        # Only allow safe classes from builtins.\n"
+#~ "        if module == \"builtins\" and name in safe_builtins:\n"
+#~ "            return getattr(builtins, name)\n"
+#~ "        # Forbid everything else.\n"
+#~ "        raise pickle.UnpicklingError(\"global '%s.%s' is forbidden\" %\n"
+#~ "                                     (module, name))\n"
+#~ "\n"
+#~ "def restricted_loads(s):\n"
+#~ "    \"\"\"Helper function analogous to pickle.loads().\"\"\"\n"
+#~ "    return RestrictedUnpickler(io.BytesIO(s)).load()"
+#~ msgstr ""
+#~ "import builtins\n"
+#~ "import io\n"
+#~ "import pickle\n"
+#~ "\n"
+#~ "safe_builtins = {\n"
+#~ "    'range',\n"
+#~ "    'complex',\n"
+#~ "    'set',\n"
+#~ "    'frozenset',\n"
+#~ "    'slice',\n"
+#~ "}\n"
+#~ "\n"
+#~ "class RestrictedUnpickler(pickle.Unpickler):\n"
+#~ "\n"
+#~ "    def find_class(self, module, name):\n"
+#~ "        # Only allow safe classes from builtins.\n"
+#~ "        if module == \"builtins\" and name in safe_builtins:\n"
+#~ "            return getattr(builtins, name)\n"
+#~ "        # Forbid everything else.\n"
+#~ "        raise pickle.UnpicklingError(\"global '%s.%s' is forbidden\" %\n"
+#~ "                                     (module, name))\n"
+#~ "\n"
+#~ "def restricted_loads(s):\n"
+#~ "    \"\"\"Helper function analogous to pickle.loads().\"\"\"\n"
+#~ "    return RestrictedUnpickler(io.BytesIO(s)).load()"
+
+#~ msgid "A sample usage of our unpickler working as intended::"
+#~ msgstr ""
+#~ "Eine Beispielverwendung unseres Unpicklers, der wie vorgesehen "
+#~ "funktioniert::"
+
+#~ msgid ""
+#~ ">>> restricted_loads(pickle.dumps([1, 2, range(15)]))\n"
+#~ "[1, 2, range(0, 15)]\n"
+#~ ">>> restricted_loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
+#~ "Traceback (most recent call last):\n"
+#~ "  ...\n"
+#~ "pickle.UnpicklingError: global 'os.system' is forbidden\n"
+#~ ">>> restricted_loads(b'cbuiltins\\neval\\n'\n"
+#~ "...                  b'(S\\'getattr(__import__(\"os\"), \"system\")'\n"
+#~ "...                  b'(\"echo hello world\")\\'\\ntR.')\n"
+#~ "Traceback (most recent call last):\n"
+#~ "  ...\n"
+#~ "pickle.UnpicklingError: global 'builtins.eval' is forbidden"
+#~ msgstr ""
+#~ ">>> restricted_loads(pickle.dumps([1, 2, range(15)]))\n"
+#~ "[1, 2, range(0, 15)]\n"
+#~ ">>> restricted_loads(b\"cos\\nsystem\\n(S'echo hello world'\\ntR.\")\n"
+#~ "Traceback (most recent call last):\n"
+#~ "  ...\n"
+#~ "pickle.UnpicklingError: global 'os.system' is forbidden\n"
+#~ ">>> restricted_loads(b'cbuiltins\\neval\\n'\n"
+#~ "...                  b'(S\\'getattr(__import__(\"os\"), \"system\")'\n"
+#~ "...                  b'(\"echo hello world\")\\'\\ntR.')\n"
+#~ "Traceback (most recent call last):\n"
+#~ "  ...\n"
+#~ "pickle.UnpicklingError: global 'builtins.eval' is forbidden"
+
+#~ msgid ""
+#~ "As our examples shows, you have to be careful with what you allow to be "
+#~ "unpickled.  Therefore if security is a concern, you may want to consider "
+#~ "alternatives such as the marshalling API in :mod:`xmlrpc.client` or third-"
+#~ "party solutions."
+#~ msgstr ""
+#~ "Wie unsere Beispiele zeigen, musst du vorsichtig damit sein, was du "
+#~ "deserialisieren lässt. Wenn Sicherheit ein Thema ist, solltest du daher "
+#~ "Alternativen wie die Marshalling-API in :mod:`xmlrpc.client` oder "
+#~ "Lösungen von Drittanbietern in Betracht ziehen."
+
+#~ msgid ""
+#~ "The exception raised will likely be an :exc:`ImportError` or "
+#~ "an :exc:`AttributeError` but it could be something else."
+#~ msgstr ""
+#~ "Die ausgelöste Ausnahme ist wahrscheinlich ein :exc:`ImportError` oder "
+#~ "ein :exc:`AttributeError`, kann aber auch etwas anderes sein."
+
+#~ msgid "find_class() (pickle protocol)"
+#~ msgstr "find_class() (pickle protocol)"
